@@ -1,4 +1,4 @@
-"""B3 (Brasil, Bolsa, Balcão) COTAHIST annual files: official daily quotes of the cash equity market (market type
+"""B3 (the Brazilian exchange) COTAHIST annual files: official daily quotes of the cash equity market (market type
 010: stocks, units, ETFs, FIIs, BDRs), prices in BRL as traded, **not** adjusted for corporate actions; `v` is the
 number of shares traded. Keyless.
 """
