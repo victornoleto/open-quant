@@ -52,25 +52,25 @@ order by 1, 2
 
 # Per item: rows, duplicate keys, and gaps. A gap is a jump longer than `limit` between consecutive points of an
 # item whose typical spacing (median) is at most `cadence`: daily items skipping > 5 calendar days, minute bars
-# skipping > 4 days (a weekend is ~2.3).
-CHECK_SQL = """
-with pts as ({src}),
-steps as (select item, k, k - lag(k) over (partition by item order by k) step from pts),
-agg as (select item, count(*) rows_, count(*) - count(distinct k) dups, median(step) med,
-               count(*) filter (where step > interval {limit}) gaps, max(step) widest
-        from steps group by item)
-select '{table}' dataset, item, rows_, dups, gaps, widest::varchar widest from agg
- where med <= interval {cadence} or dups > 0
+# skipping > 4 days (a weekend is ~2.3). Items are checked one at a time, so memory stays bounded by the largest
+# single item (~10M rows) instead of the whole table.
+ITEM_SQL = """
+with steps as (select k, k - lag(k) over (order by k) step from ({src}) where item_id = ?)
+select count(*) rows_, count(*) - count(distinct k) dups, median(step) <= interval {cadence} regular,
+       count(*) filter (where step > interval {limit}) gaps, max(step)::varchar widest from steps
 """
 CHECKS = {
-    "series_point": ("select s.provider || ':' || s.kind || ':' || s.name item, p.d::timestamp k from series_point p "
-                     "join series s on s.id = p.series_id", "5 days", "3 days"),
-    "bar_1d": ("select i.provider || ':' || i.symbol item, d::timestamp k from bar_1d b join instrument i "
-               "on i.id = b.instrument_id", "5 days", "3 days"),
-    "bar_1m": ("select i.provider || ':' || i.symbol item, ts k from bar_1m b join instrument i "
-               "on i.id = b.instrument_id", "4 days", "1 hour"),
-    "bar_intraday": ("select i.provider || ':' || i.symbol || ':' || freq item, ts k from bar_intraday b "
-                     "join instrument i on i.id = b.instrument_id", "5 days", "1 day"),
+    "series_point": ("select series_id item_id, d::timestamp k from series_point",
+                     "select id, provider || ':' || kind || ':' || name from series", "5 days", "3 days"),
+    "bar_1d": ("select instrument_id item_id, d::timestamp k from bar_1d",
+               "select distinct i.id, i.provider || ':' || i.symbol from instrument i join bar_1d b on b.instrument_id = i.id",
+               "5 days", "3 days"),
+    "bar_1m": ("select instrument_id item_id, ts k from bar_1m",
+               "select distinct i.id, i.provider || ':' || i.symbol from instrument i join bar_1m b on b.instrument_id = i.id",
+               "4 days", "1 hour"),
+    "bar_intraday": ("select instrument_id * 100 + (freq = '1h')::int item_id, ts k from bar_intraday",
+                     "select distinct i.id * 100 + (b.freq = '1h')::int, i.provider || ':' || i.symbol || ':' || b.freq "
+                     "from instrument i join bar_intraday b on b.instrument_id = i.id", "5 days", "1 day"),
 }
 UNIQUE = {
     "option_eod": "instrument_id, quote_date, expiry, kind, strike",
@@ -94,9 +94,13 @@ def status() -> None:
 
 
 def check() -> int:
-    frames = [store.sql(CHECK_SQL.format(src=src, table=t, limit=limit, cadence=cad))
-              for t, (src, limit, cad) in CHECKS.items()]
-    report = pd.concat(frames).rename(columns={"rows_": "rows"})
+    rows = []
+    for table, (src, items, limit, cadence) in CHECKS.items():
+        sql = ITEM_SQL.format(src=src, limit=limit, cadence=cadence)
+        for item_id, label in store.sql(items).itertuples(index=False):
+            n, dups, regular, gaps, widest = store._con().execute(sql, [item_id]).fetchone()
+            rows.append((table, label, n, dups, gaps if regular else 0, widest))
+    report = pd.DataFrame(rows, columns=["dataset", "item", "rows", "dups", "gaps", "widest"])
     for table, key in UNIQUE.items():
         dups = store.sql(f"select count(*) - (select count(*) from (select distinct {key} from {table})) n from {table}").n[0]
         print(f"{table}: {dups} duplicate keys")
@@ -106,6 +110,31 @@ def check() -> int:
     if len(flagged):
         print(flagged.sort_values(["dataset", "gaps"], ascending=[True, False]).to_string(index=False))
     return 1 if (report.dups > 0).any() else 0
+
+
+def compact() -> None:
+    """Rewrites the file without the free blocks that table rewrites leave behind. The copy replaces the original
+    only after every table's row count matches."""
+    src = Path(store.DB)
+    tmp = src.with_name(src.stem + ".compact.duckdb")
+    tmp.unlink(missing_ok=True)
+    store.reset()
+    con = __import__("duckdb").connect(str(tmp), config=store._config())
+    try:
+        con.execute(f"attach '{src}' as old (read_only)")
+        con.execute("copy from database old to " + con.execute("select current_database()").fetchone()[0])
+        for (table,) in con.execute("select table_name from duckdb_tables() where database_name = 'old'").fetchall():
+            a = con.execute(f"select count(*) from old.{table}").fetchone()[0]
+            b = con.execute(f"select count(*) from {table}").fetchone()[0]
+            if a != b:
+                raise SystemExit(f"compact aborted: {table} has {a} rows, the copy {b}; {src} untouched")
+        con.execute("detach old")
+        con.execute("checkpoint")
+    finally:
+        con.close()
+    before = src.stat().st_size
+    tmp.replace(src)
+    print(f"{src}: {before / 2**30:.2f} → {src.stat().st_size / 2**30:.2f} GiB")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -123,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("status", help="rows and date range per dataset and provider")
     sub.add_parser("check", help="duplicates and gaps per dataset")
     sub.add_parser("providers", help="list discovered providers and their datasets")
+    sub.add_parser("compact", help="rewrite the file without free blocks")
     a = ap.parse_args(argv)
     if a.cmd == "init":
         with store.writer():
@@ -136,6 +166,8 @@ def main(argv: list[str] | None = None) -> int:
         status()
     elif a.cmd == "check":
         return check()
+    elif a.cmd == "compact":
+        compact()
     elif a.cmd == "providers":
         for name, mod in discover().items():
             print(f"{name:18} {', '.join(mod.datasets())}")

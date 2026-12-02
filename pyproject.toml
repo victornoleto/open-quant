@@ -4,6 +4,9 @@ version = "0.1.0"
 requires-python = ">=3.15"
 dependencies = ["oq-data"]
 
+[project.optional-dependencies]
+sync = ["oq-data[sync]"]
+
 [tool.uv]
 package = false
 

@@ -6,7 +6,10 @@ requires-python = ">=3.15"
 dependencies = ["duckdb>=2.0", "pandas>=3.1", "pyarrow>=26", "openpyxl>=3.1", "xlrd>=2.0"]
 
 [project.optional-dependencies]
-sync = ["yfinance>=0.2.60", "kaggle>=1.7"]
+sync = [
+    "yfinance>=0.2.60",
+    "kaggle>=1.7",
+]
 
 [project.scripts]
 oq-data = "oq_data.cli:main"

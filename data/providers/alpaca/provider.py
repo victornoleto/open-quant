@@ -62,7 +62,11 @@ def import_local(root: Path, con) -> dict[str, int]:
 def import_spliced(root: Path, con) -> int:
     """The legacy backtester's adjusted daily OHLC, only for tickers no provider holds raw daily bars for.
 
-    Run after every other provider's import, so their symbols are known."""
+    Run after every other provider's import, so their symbols are known. Earlier spliced rows are dropped first,
+    so a ticker that a raw provider now covers leaves this dataset."""
+    con.execute("delete from bar_1d where instrument_id in (select id from instrument where provider = ? "
+                "and asset_class = 'us-spliced')", [name])
+    con.execute("delete from instrument where provider = ? and asset_class = 'us-spliced'", [name])
     covered = {r[0] for r in con.execute("select distinct i.symbol from instrument i join bar_1d b on "
                                          "b.instrument_id = i.id where i.asset_class <> 'us-spliced'").fetchall()}
     files = [p for p in sorted((root / "tactical-backtester/data/ohlc").glob("*.csv")) if p.stem not in covered]

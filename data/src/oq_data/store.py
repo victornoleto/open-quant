@@ -40,6 +40,12 @@ from .paths import DB
 # cannot exhaust the machine (systemd-oomd kills the whole terminal session when it does).
 MEMORY_LIMIT = os.environ.get("OQ_DUCKDB_MEMORY", "6GB")
 
+
+def _config() -> dict:
+    """Every connection, reader or writer, is capped: a full-table query must spill to disk, never exhaust RAM."""
+    return {"TimeZone": "UTC", "memory_limit": MEMORY_LIMIT, "threads": 8, "preserve_insertion_order": False,
+            "temp_directory": str(Path(DB).parent / ".duckdb_tmp")}
+
 KINDS = ("total", "price", "indicator", "rate", "factor", "yield")
 HERE = Path(__file__).parent
 SORT_KEYS = {
@@ -69,7 +75,7 @@ def _con() -> duckdb.DuckDBPyConnection:
     if _reader is None:
         if not Path(DB).exists():
             raise _missing()
-        _reader = duckdb.connect(str(DB), read_only=True, config={"TimeZone": "UTC"})
+        _reader = duckdb.connect(str(DB), read_only=True, config=_config())
     return _reader
 
 
@@ -222,9 +228,7 @@ def writer() -> Iterator[duckdb.DuckDBPyConnection]:
     rewritten sorted by their read key, and the file is checkpointed."""
     reset()
     Path(DB).parent.mkdir(parents=True, exist_ok=True)
-    con = duckdb.connect(str(DB), config={"TimeZone": "UTC", "memory_limit": MEMORY_LIMIT, "threads": 8,
-                                          "temp_directory": str(Path(DB).parent / ".duckdb_tmp"),
-                                          "preserve_insertion_order": False})
+    con = duckdb.connect(str(DB), config=_config())
     _dirty.clear()
     try:
         con.execute((HERE / "schema.sql").read_text())

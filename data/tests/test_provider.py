@@ -44,3 +44,11 @@ def test_cli_init_status_and_check(db, capsys):
     assert "series/total" in capsys.readouterr().out
     assert cli.main(["check"]) == 0
     assert "0 with duplicates" in capsys.readouterr().out
+
+
+def test_cli_compact_keeps_every_row(db, capsys):
+    store.write("total", "SPY", s([1.0, 2.0, 3.0], "2020-01-01"), provider="alpha")
+    store.write("total", "SPY", s([4.0], "2021-01-01"), provider="alpha")
+    assert cli.main(["compact"]) == 0
+    assert "GiB" in capsys.readouterr().out
+    assert store.read("total", "SPY").tolist() == [4.0]

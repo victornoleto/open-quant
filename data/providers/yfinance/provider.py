@@ -39,6 +39,8 @@ def asset_class(symbol: str) -> str:
 
 def _frame(df: pd.DataFrame, adjusted: bool) -> pd.DataFrame:
     """Normalizes column names to the bar_1d schema; an adjusted copy gets `adj_c = c`."""
+    if df.shape[1] == 1:                                    # close-only copies name the column after the ticker
+        df = df.set_axis(["close"], axis=1)
     df = df.rename(columns=lambda c: str(c).strip().lower().replace(" ", "_"))
     df = df.rename(columns={"open": "o", "high": "h", "low": "l", "close": "c", "volume": "v", "adj_close": "adj_c",
                             "dividends": "div", "stock_splits": "split"})

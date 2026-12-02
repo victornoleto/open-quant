@@ -500,6 +500,11 @@ dependencies = [
     { name = "oq-data" },
 ]
 
+[package.optional-dependencies]
+sync = [
+    { name = "oq-data", extra = ["sync"] },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
@@ -507,7 +512,11 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "oq-data", editable = "data" }]
+requires-dist = [
+    { name = "oq-data", editable = "data" },
+    { name = "oq-data", extras = ["sync"], marker = "extra == 'sync'", editable = "data" },
+]
+provides-extras = ["sync"]
 
 [package.metadata.requires-dev]
 dev = [

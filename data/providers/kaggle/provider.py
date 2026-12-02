@@ -78,7 +78,8 @@ def import_local(root: Path, con) -> dict[str, int]:
             counts["bar_1d/br"] += store.put_bars_query(con, name, cls, "1d", f"""
                 select "Symbol" symbol, "Date"::date d, "Open" o, "High" h, "Low" l, "Close" c, "Volume"::double v,
                        "Adj Close" adj_c
-                from read_csv('{stocks / f}', header=true) where "Close" is not null""")
+                from read_csv('{stocks / f}', header=true) where "Close" is not null
+                qualify row_number() over (partition by "Symbol", "Date") = 1""")   # the file repeats ~37 rows a symbol
     return counts
 
 
