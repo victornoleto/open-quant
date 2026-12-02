@@ -1,11 +1,11 @@
 """Paths and source readers shared by load.py and bench.py.
 
-Every path can be overridden from the environment, so the study runs on another machine:
+Every path can be overridden from the environment or from the study's `.env` (see `.env.example`):
 
 | Variable | Default | What |
 |---|---|---|
 | `QUANTLAB_DATA_DIR` | `/var/www/victor/finances/quantlab/data` | 1m FX bars, Alpaca daily panel, SPY options |
-| `OQT_MARKET_SQLITE` | `legacy-backtester/data/market.sqlite` | the 87 daily series of the backtester |
+| `OQT_MARKET_SQLITE` | none, set it in `.env` | `data/market.sqlite` of the legacy backtester: the 87 daily series |
 | `BENCH_STORES` | `~/.cache/openquant/000-market-storage-benchmark` | where the five stores are built (~13 GB) |
 | `BENCH_PG_URI` | `postgresql://postgres:bench@127.0.0.1:5499/market` | the Postgres + TimescaleDB of `postgres.sh` |
 """
@@ -18,9 +18,14 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 STUDY = Path(__file__).resolve().parents[1]
+# The study's own .env, without overriding what the environment already sets.
+for _line in (STUDY / ".env").read_text().splitlines() if (STUDY / ".env").exists() else []:
+    _key, _sep, _value = _line.partition("=")
+    if _sep and not _key.lstrip().startswith("#"):
+        os.environ.setdefault(_key.strip(), _value.strip())
 RESULTS = STUDY / "results"
 QL = Path(os.environ.get("QUANTLAB_DATA_DIR", "/var/www/victor/finances/quantlab/data"))
-OQT_SQLITE = Path(os.environ.get("OQT_MARKET_SQLITE", "legacy-backtester/data/market.sqlite"))
+OQT_SQLITE = os.environ.get("OQT_MARKET_SQLITE")
 OUT = Path(os.environ.get("BENCH_STORES", Path.home() / ".cache/openquant/000-market-storage-benchmark"))
 PG_URI = os.environ.get("BENCH_PG_URI", "postgresql://postgres:bench@127.0.0.1:5499/market")
 PAIRS = ["eurusd", "gbpusd", "usdjpy", "audusd"]
@@ -28,6 +33,9 @@ PAIRS = ["eurusd", "gbpusd", "usdjpy", "audusd"]
 
 def src_daily() -> pa.Table:
     """(series_id int32, kind, name, d date32, v float64), sorted by series_id, d."""
+    if not OQT_SQLITE or not Path(OQT_SQLITE).exists():
+        raise FileNotFoundError(f"OQT_MARKET_SQLITE={OQT_SQLITE!r}: point it at the legacy backtester's "
+                                f"data/market.sqlite in {STUDY / '.env'} (see .env.example)")
     con = sqlite3.connect(OQT_SQLITE)
     rows = con.execute("select kind, name, date, value from series order by kind, name, date").fetchall()
     kinds, names, dates, vals = zip(*rows)
