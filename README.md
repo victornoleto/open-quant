@@ -1,10 +1,20 @@
-# open-quant-tools
+# open-quant
 
-Portfolio analysis in plain Python: every tool is a function that takes a request (a `dict`) and returns the numbers
-(a `dict`). No server, no account. You bring the market data.
+Quantitative research in plain Python: one market database, one set of portfolio tools, publishable studies.
+
+| Folder | Role |
+| --- | --- |
+| `data/` | DuckDB market store and the providers that import and sync it (`oq_data`, CLI `oq-data`): [data/README.md](data/README.md) |
+| `tools/` | portfolio backtests, Monte Carlo, optimization and retirement calculators (`oq_tools`) |
+| `studies/` | one folder per study, `NNN-slug/`, each with a publishable `REPORT.md` |
+
+## Tools
+
+Every tool is a function that takes a request (a `dict`) and returns the numbers (a `dict`). No server, no account.
+The tools read market data only through `oq_data.store`.
 
 ```python
-from open_quant_tools.features import backtest
+from oq_tools.core import backtest
 
 result = backtest.run({
     "start_date": "2010-01-01", "end_date": "2020-12-31", "start_val": 10000,
@@ -13,22 +23,22 @@ result = backtest.run({
 print(result["stats"][0]["cagr"])
 ```
 
-## Tools
+One module per tool, each with a `run(body)`, grouped in packages of `tools/src/oq_tools/`:
 
-One module per tool in `src/open_quant_tools/features/`, each with a `run(body)`:
-
-- **Backtesting**: `backtest`, `portfolio_comparison`, `analyze`, `dividend_analyzer`, `rebalancing_sensitivity`,
-  `lumpsum_dca`, `total_real_returns`, `turnover_tax`
-- **Tactical allocation**: `tactical`, `tactical_dca`, `tactical_what_if`, `grid_search`, `signal`, `dual_signal`,
-  `multi_tree`, `nine_sig`
-- **Optimization**: `optimizer`, `backtest_optimizer`, `efficient_frontier`, `interactive_frontier`, `mc_optimizer`,
-  `walk_forward`
-- **Simulation and retirement**: `montecarlo`, `lifecycle`, `sequence_risk`, `swr_calculator`, `dynamic_withdrawal`,
-  `dynamic_allocation_goal`, `retirement_savings`
-- **Leveraged funds**: `letf_analysis`, `letf_slippage`, `letf_calculator`
-- **Research**: `factor_regression`, `pca`, `research_charts`, `treasury_yields`, `chart`, `value_investing`,
-  `sp500_fair_value`, `sp500_market`
-- **Calculators**: `calculators`, `tvm`, `bond_etf`, `fund_portfolio`, `investment_fee`
+- **core**: `backtest`, `tickers` (series and synthetic tickers), `validate` (request checks), `market` (table helpers
+  over `oq_data.store`)
+- **portfolio**: `analyze`, `portfolio_comparison`, `dividend_analyzer`, `lumpsum_dca`, `nine_sig`,
+  `rebalancing_sensitivity`, `total_real_returns`, `treasury_yields`, `chart`
+- **tactical**: `tactical`, `tactical_optimize`, `tactical_ranked`, `tactical_dca`, `tactical_what_if`, `grid_search`,
+  `signal`, `dual_signal`, `multi_tree`, `research_charts`, `turnover_tax`
+- **optimization**: `optimizer`, `efficient_frontier`, `backtest_optimizer`, `interactive_frontier`, `walk_forward`,
+  `mc_optimizer`
+- **retirement**: `montecarlo`, `lifecycle`, `withdrawal_policies`, `swr_calculator`, `sequence_risk`,
+  `dynamic_withdrawal`, `dynamic_allocation_goal`, `retirement_savings`
+- **letf**: `letf_analysis`, `letf_slippage`, `letf_calculator`
+- **calculators**: `calculators`, `fund_portfolio`, `investment_fee`, `tvm`, `bond_etf`
+- **valuation**: `sp500_market`, `sp500_fair_value`, `value_investing`
+- **factors**: `factor_regression`, `pca`
 
 A malformed request raises `ValueError`; an option a tool does not implement raises `NotImplementedError`. Neither
 returns a number.
@@ -37,11 +47,12 @@ returns a number.
 
 ```sh
 uv sync
-git config core.hooksPath .githooks   # optional: the suite before each commit
+git config core.hooksPath .githooks   # optional: English gate and the whole suite before each commit
 ```
 
-Market data lives in one SQLite file, `data/market.sqlite` (not shipped). [docs/data.md](docs/data.md) has the schema
-and how to fill it. `OPEN_QUANT_TOOLS_HOME` moves the project directory, `OPEN_QUANT_TOOLS_DB` the database file.
+The market database (`data/db/market.duckdb`, not shipped) and how to fill it: [data/README.md](data/README.md).
+`OPEN_QUANT_DB` moves the database file; `OQ_TOOLS_LOCAL` moves the tools' local files (stored cases with third-party
+data, value investing texts), which default to the database folder.
 
 ## Tests
 
@@ -49,8 +60,10 @@ and how to fill it. `OPEN_QUANT_TOOLS_HOME` moves the project directory, `OPEN_Q
 uv run pytest -q --cov
 ```
 
-100% of lines and branches of `features/`. The suite replays stored requests against snapshots of this library's own
-results, plus property tests and invalid-input tests: [docs/testing.md](docs/testing.md). It needs the market database.
+Runs `tools/tests` and `data/tests`, with 100% of lines and branches of `oq_tools`. The tools suite replays stored
+requests against snapshots of the library's own results, plus property tests and invalid-input tests:
+[tools/docs/testing.md](tools/docs/testing.md). It needs the market database. `scripts/check_english.sh` keeps
+versioned text in English.
 
 ## License
 

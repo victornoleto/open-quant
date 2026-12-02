@@ -7,36 +7,42 @@ How the calculation is checked, what each gate guarantees and what is still open
 | Gate | Command | Guarantees |
 | --- | --- | --- |
 | Suite | `uv run pytest -q` | every test passes (~6 min) |
-| Coverage | `uv run pytest -q --cov` | 100% of lines and branches of `features/` (`fail_under` in `pyproject.toml`) |
+| Coverage | `uv run pytest -q --cov` | 100% of lines and branches of `oq_tools` (`fail_under` in the root `pyproject.toml`) |
 | Pre-commit | `.githooks/pre-commit` (`git config core.hooksPath .githooks`) | both of the above before each commit |
 
-The threshold lives in `[tool.coverage.report]`, not in `addopts`: a partial run (`pytest tests/test_x.py`) is not
+The threshold lives in `[tool.coverage.report]`, not in `addopts`: a partial run (`pytest tools/tests/test_x.py`) is not
 measured and does not fail for coverage; any run with `--cov` is.
 
 ## Layers
 
-1. **Snapshots** (`tests/test_snapshots.py`): 319 stored requests (`tests/requests/<tool>/<case>.json`) and direct
-   function calls (`tests/requests/calls/<module>.json`) are replayed, and a digest of each result is compared with
-   `tests/snapshots/`. The digest keeps, for every field, the values themselves (up to 5) or their count, sum, sum of
+1. **Snapshots** (`tools/tests/test_snapshots.py`): 319 stored requests (`tools/tests/requests/<tool>/<case>.json`) and direct
+   function calls (`tools/tests/requests/calls/<module>.json`) are replayed, and a digest of each result is compared with
+   `tools/tests/snapshots/`. The digest keeps, for every field, the values themselves (up to 5) or their count, sum, sum of
    absolute values, minimum and maximum; text goes into a hash. A change above 1e-9 of any field fails the test.
-2. **Invariants** (`tests/test_invariants.py`, hypothesis, derandomized): properties that hold for any input, with no
+2. **Invariants** (`tools/tests/test_invariants.py`, hypothesis, derandomized): properties that hold for any input, with no
    stored output involved. See below.
-3. **Invalid inputs** (`tests/test_invalid_inputs.py`, `tests/test_input_errors*.py`): a malformed request raises a
+3. **Invalid inputs** (`tools/tests/test_invalid_inputs.py`, `tools/tests/test_input_errors*.py`): a malformed request raises a
    clear error, never a number.
-4. **Units and edges** (`tests/test_<tool>.py`, `tests/test_backtest_edges.py`, `tests/test_engine_guards.py`): rules
+4. **Units and edges** (`tools/tests/test_<tool>.py`, `test_backtest_edges.py`, `test_engine_guards.py`): rules
    checked against hand-computed values, empty samples, single-session windows, iteration limits.
 
 A snapshot proves that a result did not change, not that it is right: the invariants and the unit checks carry the
 correctness. After an intended change of behaviour, regenerate and review the diff:
 
 ```sh
-uv run python tests/test_snapshots.py [case-prefix]
-git diff tests/snapshots
+uv run python tools/tests/test_snapshots.py [case-prefix]
+git diff tools/tests/snapshots
 ```
 
-The suite needs a filled market database (`docs/data.md`). The snapshots were taken with one particular database: with
-different series they will not match, and have to be regenerated. Cases whose request carries third-party data are read
-from `cases/` beside the database and are skipped when absent; coverage then falls below 100%.
+The suite needs a filled market database (`data/README.md`). The snapshots were taken with one particular set of
+series: with different series they will not match, and have to be regenerated. Two local settings make them match:
+
+- `data/db/priority.toml` (untracked) lists the private provider that holds those series first, so every read without
+  `provider=` gets the same series the snapshots were taken with. With the public default order the snapshots of tickers
+  held by several providers do not match.
+- Cases whose request carries third-party data are read from `cases/` under `OQ_TOOLS_LOCAL` (default: the folder of
+  the database, `data/db/`) and are skipped when absent; coverage then falls below 100%. The value investing texts
+  (`value_investing_texts.json`) live in the same folder.
 
 ## Invariants
 
@@ -57,7 +63,7 @@ from `cases/` beside the database and are skipped when absent; coverage then fal
 
 ## Invalid inputs
 
-`features/validate.py` runs before every tool that takes a request body (`@checked`). Rules:
+`oq_tools.core.validate` runs before every tool that takes a request body (`@checked`). Rules:
 
 - `start_date` / `end_date`: `YYYY-MM-DD` or empty; start not after end;
 - `allocation`: at least one asset, finite weights, adding up to 100%;
@@ -68,14 +74,14 @@ from `cases/` beside the database and are skipped when absent; coverage then fal
 
 Beyond the request itself:
 
-- unknown ticker: `store.read` raises `ValueError("unknown ticker …")`;
+- unknown ticker: `oq_data.store.read` raises `ValueError("unknown ticker …")`;
 - window without data: `backtest.sessions` raises when fewer than two sessions are common to all assets (one for the
   Tactical path, whose single session still holds a decision);
 - a fixed tactical allocation whose weights do not add up to 100%, an allocation that names an undefined signal, a
   Monte Carlo optimizer ticker without assumptions: `ValueError`;
-- an option the engine does not implement: `NotImplementedError` (`features.reject_unsupported`), never ignored.
+- an option the engine does not implement: `NotImplementedError` (`oq_tools.core.validate.reject_unsupported`), never ignored.
 
-`tests/test_invalid_inputs.py` applies 13 generic corruptions to the smallest stored request of each tool. Every case
+`tools/tests/test_invalid_inputs.py` applies 13 generic corruptions to the smallest stored request of each tool. Every case
 raises `ValueError`/`NotImplementedError`, except those listed in `ACCEPTED` with the reason each is a valid request.
 
 Known gaps (raw exception, not a silent number): a request missing a required key (`KeyError`), a wrong type in a
