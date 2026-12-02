@@ -1,0 +1,19 @@
+{
+ "name": "Trend with momentum and inverse-volatility defense",
+ "start_date": "2019-01-02",
+ "end_date": "2020-12-31",
+ "execution": "close",
+ "trading_cost": 0.05,
+ "tree": {"step": "root", "rebalance": "monthly", "children": [
+  {"step": "if", "children": [
+   {"step": "if-child", "lhs-fn": "current-price", "lhs-val": "SPY", "comparator": "gt",
+    "rhs-fn": "moving-average-price", "rhs-val": "SPY", "rhs-window-days": 200,
+    "children": [{"step": "filter", "sort-by-fn": "cumulative-return", "sort-by-fn-params": {"window": 60},
+                  "select-fn": "top", "select-n": 2,
+                  "children": [{"step": "asset", "ticker": "QQQ"}, {"step": "asset", "ticker": "SPY"},
+                               {"step": "group", "children": [{"step": "wt-cash-equal", "children": [
+                                {"step": "asset", "ticker": "TLT"}, {"step": "asset", "ticker": "GLD"}]}]}]}]},
+   {"step": "if-child", "is-else-condition?": true, "children": [
+    {"step": "wt-inverse-vol", "window-days": 20, "children": [
+     {"step": "asset", "ticker": "IEF"}, {"step": "asset", "ticker": "EQUITIES::BIL//USD"}]}]}]}]}
+}

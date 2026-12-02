@@ -1,0 +1,598 @@
+{
+ "name": "M4UX",
+ "start_date": "2011-02-23",
+ "end_date": "2025-12-31",
+ "execution": "next_open",
+ "min_change": 5,
+ "trading_cost": 0.05,
+ "tax_rate": 15,
+ "tree": {
+  "step": "root",
+  "rebalance": "daily",
+  "children": [
+   {
+    "step": "net-exposure",
+    "exposure": {
+     "QQQ": 2,
+     "SPY": 2,
+     "QLD": 3,
+     "PSQ": -1
+    },
+    "long": {
+     "ticker": "TQQQ",
+     "exposure": 3
+    },
+    "short": {
+     "ticker": "PSQ",
+     "exposure": -1
+    },
+    "children": [
+     {
+      "step": "wt-cash-equal",
+      "children": [
+       {
+        "step": "if",
+        "children": [
+         {
+          "step": "if-child",
+          "lhs-fn": "moving-average-price",
+          "lhs-val": "SPY",
+          "lhs-window-days": 21,
+          "comparator": "gt",
+          "rhs-fn": "moving-average-price",
+          "rhs-val": "SPY",
+          "rhs-window-days": 210,
+          "children": [
+           {
+            "step": "asset",
+            "ticker": "QQQ"
+           }
+          ]
+         },
+         {
+          "step": "if-child",
+          "is-else-condition?": true,
+          "children": [
+           {
+            "step": "if",
+            "children": [
+             {
+              "step": "if-child",
+              "lhs-fn": "relative-strength-index",
+              "lhs-val": "QQQ",
+              "lhs-window-days": 10,
+              "comparator": "lt",
+              "rhs-val": 30,
+              "rhs-fixed-value?": true,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "QQQ"
+               }
+              ]
+             },
+             {
+              "step": "if-child",
+              "is-else-condition?": true,
+              "children": [
+               {
+                "step": "if",
+                "children": [
+                 {
+                  "step": "if-child",
+                  "lhs-fn": "current-price",
+                  "lhs-val": "SPY",
+                  "comparator": "gt",
+                  "rhs-fn": "moving-average-price",
+                  "rhs-val": "SPY",
+                  "rhs-window-days": 31,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "QQQ"
+                   }
+                  ]
+                 },
+                 {
+                  "step": "if-child",
+                  "is-else-condition?": true,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "SHY"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "step": "if",
+        "children": [
+         {
+          "step": "if-child",
+          "lhs-fn": "relative-strength-index",
+          "lhs-val": "SPY",
+          "lhs-window-days": 60,
+          "comparator": "gt",
+          "rhs-val": 50,
+          "rhs-fixed-value?": true,
+          "children": [
+           {
+            "step": "if",
+            "children": [
+             {
+              "step": "if-child",
+              "lhs-fn": "relative-strength-index",
+              "lhs-val": "BND",
+              "lhs-window-days": 20,
+              "comparator": "gt",
+              "rhs-fn": "relative-strength-index",
+              "rhs-val": "SPY",
+              "rhs-window-days": 20,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "QLD"
+               }
+              ]
+             },
+             {
+              "step": "if-child",
+              "is-else-condition?": true,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "BIL"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "step": "if-child",
+          "is-else-condition?": true,
+          "children": [
+           {
+            "step": "if",
+            "children": [
+             {
+              "step": "if-child",
+              "lhs-fn": "relative-strength-index",
+              "lhs-val": "IEF",
+              "lhs-window-days": 200,
+              "comparator": "lt",
+              "rhs-fn": "relative-strength-index",
+              "rhs-val": "TLT",
+              "rhs-window-days": 200,
+              "children": [
+               {
+                "step": "if",
+                "children": [
+                 {
+                  "step": "if-child",
+                  "lhs-fn": "relative-strength-index",
+                  "lhs-val": "BND",
+                  "lhs-window-days": 20,
+                  "comparator": "gt",
+                  "rhs-fn": "relative-strength-index",
+                  "rhs-val": "SPY",
+                  "rhs-window-days": 20,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "QLD"
+                   }
+                  ]
+                 },
+                 {
+                  "step": "if-child",
+                  "is-else-condition?": true,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "BIL"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "step": "if-child",
+              "is-else-condition?": true,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "BIL"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "step": "if",
+        "children": [
+         {
+          "step": "if-child",
+          "lhs-fn": "moving-average-price",
+          "lhs-val": "SPY",
+          "lhs-window-days": 21,
+          "comparator": "gt",
+          "rhs-fn": "moving-average-price",
+          "rhs-val": "SPY",
+          "rhs-window-days": 210,
+          "children": [
+           {
+            "step": "if",
+            "children": [
+             {
+              "step": "if-child",
+              "lhs-fn": "relative-strength-index",
+              "lhs-val": "QQQ",
+              "lhs-window-days": 10,
+              "comparator": "gt",
+              "rhs-val": 80,
+              "rhs-fixed-value?": true,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "SHY"
+               }
+              ]
+             },
+             {
+              "step": "if-child",
+              "is-else-condition?": true,
+              "children": [
+               {
+                "step": "if",
+                "children": [
+                 {
+                  "step": "if-child",
+                  "lhs-fn": "relative-strength-index",
+                  "lhs-val": "QQQ",
+                  "lhs-window-days": 60,
+                  "comparator": "gt",
+                  "rhs-val": 60,
+                  "rhs-fixed-value?": true,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "SHY"
+                   }
+                  ]
+                 },
+                 {
+                  "step": "if-child",
+                  "is-else-condition?": true,
+                  "children": [
+                   {
+                    "step": "if",
+                    "children": [
+                     {
+                      "step": "if-child",
+                      "lhs-fn": "standard-deviation-return",
+                      "lhs-val": "QQQ",
+                      "lhs-window-days": 7,
+                      "comparator": "gt",
+                      "rhs-val": 3,
+                      "rhs-fixed-value?": true,
+                      "children": [
+                       {
+                        "step": "asset",
+                        "ticker": "SHY"
+                       }
+                      ]
+                     },
+                     {
+                      "step": "if-child",
+                      "is-else-condition?": true,
+                      "children": [
+                       {
+                        "step": "asset",
+                        "ticker": "QQQ"
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "step": "if-child",
+          "is-else-condition?": true,
+          "children": [
+           {
+            "step": "if",
+            "children": [
+             {
+              "step": "if-child",
+              "lhs-fn": "relative-strength-index",
+              "lhs-val": "QQQ",
+              "lhs-window-days": 10,
+              "comparator": "lt",
+              "rhs-val": 30,
+              "rhs-fixed-value?": true,
+              "children": [
+               {
+                "step": "if",
+                "children": [
+                 {
+                  "step": "if-child",
+                  "lhs-fn": "relative-strength-index",
+                  "lhs-val": "QQQ",
+                  "lhs-window-days": 2,
+                  "comparator": "lt",
+                  "rhs-val": 30,
+                  "rhs-fixed-value?": true,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "QQQ"
+                   }
+                  ]
+                 },
+                 {
+                  "step": "if-child",
+                  "is-else-condition?": true,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "SHY"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "step": "if-child",
+              "is-else-condition?": true,
+              "children": [
+               {
+                "step": "if",
+                "children": [
+                 {
+                  "step": "if-child",
+                  "lhs-fn": "current-price",
+                  "lhs-val": "SPY",
+                  "lhs-window-days": 5,
+                  "comparator": "gt",
+                  "rhs-fn": "moving-average-price",
+                  "rhs-val": "SPY",
+                  "rhs-window-days": 31,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "QQQ"
+                   }
+                  ]
+                 },
+                 {
+                  "step": "if-child",
+                  "is-else-condition?": true,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "SHY"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "step": "if",
+        "children": [
+         {
+          "step": "if-child",
+          "lhs-fn": "current-price",
+          "lhs-val": "SPY",
+          "comparator": "gt",
+          "rhs-fn": "moving-average-price",
+          "rhs-val": "SPY",
+          "rhs-window-days": 200,
+          "children": [
+           {
+            "step": "if",
+            "children": [
+             {
+              "step": "if-child",
+              "lhs-fn": "relative-strength-index",
+              "lhs-val": "QQQ",
+              "lhs-window-days": 10,
+              "comparator": "gt",
+              "rhs-val": 81,
+              "rhs-fixed-value?": true,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "PSQ"
+               }
+              ]
+             },
+             {
+              "step": "if-child",
+              "is-else-condition?": true,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "QQQ"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "step": "if-child",
+          "is-else-condition?": true,
+          "children": [
+           {
+            "step": "if",
+            "children": [
+             {
+              "step": "if-child",
+              "lhs-fn": "relative-strength-index",
+              "lhs-val": "QQQ",
+              "lhs-window-days": 10,
+              "comparator": "lt",
+              "rhs-val": 30,
+              "rhs-fixed-value?": true,
+              "children": [
+               {
+                "step": "asset",
+                "ticker": "QLD"
+               }
+              ]
+             },
+             {
+              "step": "if-child",
+              "is-else-condition?": true,
+              "children": [
+               {
+                "step": "if",
+                "children": [
+                 {
+                  "step": "if-child",
+                  "lhs-fn": "relative-strength-index",
+                  "lhs-val": "SPY",
+                  "lhs-window-days": 10,
+                  "comparator": "lt",
+                  "rhs-val": 30,
+                  "rhs-fixed-value?": true,
+                  "children": [
+                   {
+                    "step": "asset",
+                    "ticker": "SPY"
+                   }
+                  ]
+                 },
+                 {
+                  "step": "if-child",
+                  "is-else-condition?": true,
+                  "children": [
+                   {
+                    "step": "if",
+                    "children": [
+                     {
+                      "step": "if-child",
+                      "lhs-fn": "current-price",
+                      "lhs-val": "QQQ",
+                      "comparator": "lt",
+                      "rhs-fn": "moving-average-price",
+                      "rhs-val": "QQQ",
+                      "rhs-window-days": 20,
+                      "children": [
+                       {
+                        "step": "filter",
+                        "sort-by-fn": "relative-strength-index",
+                        "sort-by-window-days": 10,
+                        "select-fn": "top",
+                        "select-n": 1,
+                        "children": [
+                         {
+                          "step": "asset",
+                          "ticker": "PSQ"
+                         },
+                         {
+                          "step": "asset",
+                          "ticker": "SHY"
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "step": "if-child",
+                      "is-else-condition?": true,
+                      "children": [
+                       {
+                        "step": "asset",
+                        "ticker": "QQQ"
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "step": "if",
+      "children": [
+       {
+        "step": "if-child",
+        "lhs-fn": "current-price",
+        "lhs-val": "ZROZ",
+        "comparator": "gt",
+        "rhs-fn": "moving-average-price",
+        "rhs-val": "ZROZ",
+        "rhs-window-days": 200,
+        "children": [
+         {
+          "step": "asset",
+          "ticker": "ZROZ"
+         }
+        ]
+       },
+       {
+        "step": "if-child",
+        "is-else-condition?": true,
+        "children": [
+         {
+          "step": "asset",
+          "ticker": "BIL"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
