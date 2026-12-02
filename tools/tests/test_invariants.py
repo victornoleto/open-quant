@@ -7,7 +7,7 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
 from oq_tools.portfolio import analyze
@@ -104,6 +104,7 @@ def test_start_value_only_scales_the_result(allocation, window, freq, factor):
 @MANY
 @given(st.lists(st.floats(0, 1e6), min_size=2, max_size=5), st.floats(-1, 2),
        st.sampled_from(["CURRENT_WEIGHTS", "TARGET_WEIGHTS", "TICKER_ORDER", "REVERSE_ORDER"]))
+@example([1.453523799602408, 524285.2909762551], -1.0, "TICKER_ORDER")  # full withdrawal left a rounding residue: NaN
 def test_a_cashflow_moves_exactly_its_amount(holdings, fraction, mode):
     hold = np.array(holdings) + 1.0
     names = [f"T{i}" for i in range(len(hold))]

@@ -151,7 +151,9 @@ def apply_cashflow(hold: np.ndarray, amount: float, w: np.ndarray, tickers: list
             take = min(need, max(out[k], 0))
             out[k] -= take
             need -= take
-        if need > 0:  # not enough: the rest leaves at the current weights
+        # not enough: the rest leaves at the current weights. A full withdrawal can leave a rounding residue in
+        # `need` after every holding is sold; with nothing left there is nothing to spread it over.
+        if need > 0 and out.sum() > 0:
             out = out - need * out / out.sum()
         return out
     return hold + amount * (hold / v)
