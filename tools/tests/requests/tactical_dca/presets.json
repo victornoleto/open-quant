@@ -1,0 +1,230 @@
+{
+ "start_date": "2005-01-01",
+ "end_date": "2015-12-31",
+ "target_currency": "USD",
+ "adj_inflation": false,
+ "start_val": 0,
+ "reserve_start_val": 0,
+ "portfolio": {
+  "invest_dividends": true,
+  "rebalance_freq": "Yearly",
+  "rebalance_offset": 0,
+  "allocation": {
+   "SPYSIM": 100
+  },
+  "drag": 0,
+  "absolute_dev": 0,
+  "relative_dev": 0
+ },
+ "reserve_ticker": "CASHX",
+ "cashflow_legs": [
+  {
+   "amount": 1000,
+   "freq": "Monthly",
+   "offset": 0,
+   "until": "",
+   "cashflow_type": "DOLLAR"
+  }
+ ],
+ "one_time_cashflows": [],
+ "annual_cashflow_growth_rate": 0,
+ "adjust_cashflows_for_inflation": false,
+ "signals": [
+  {
+   "name": "SPYSIM drawdown 10%",
+   "use_total_return": true,
+   "tolerance": 0,
+   "indicator_1": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Drawdown",
+    "value": null,
+    "lookback": 0,
+    "delay": 0
+   },
+   "comparison": ">",
+   "indicator_2": {
+    "ticker": "",
+    "ticker_2": null,
+    "type": "Threshold",
+    "value": 10,
+    "lookback": null,
+    "delay": 0
+   }
+  },
+  {
+   "name": "SPYSIM drawdown 20%",
+   "use_total_return": true,
+   "tolerance": 0,
+   "indicator_1": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Drawdown",
+    "value": null,
+    "lookback": 0,
+    "delay": 0
+   },
+   "comparison": ">",
+   "indicator_2": {
+    "ticker": "",
+    "ticker_2": null,
+    "type": "Threshold",
+    "value": 20,
+    "lookback": null,
+    "delay": 0
+   }
+  },
+  {
+   "name": "SPYSIM drawdown 30%",
+   "use_total_return": true,
+   "tolerance": 0,
+   "indicator_1": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Drawdown",
+    "value": null,
+    "lookback": 0,
+    "delay": 0
+   },
+   "comparison": ">",
+   "indicator_2": {
+    "ticker": "",
+    "ticker_2": null,
+    "type": "Threshold",
+    "value": 30,
+    "lookback": null,
+    "delay": 0
+   }
+  }
+ ],
+ "derived_signals": [],
+ "aggregate_derived_signals": [],
+ "combined_signals": [],
+ "trading_cost": 0,
+ "strategies": [
+  {
+   "name": "Regular DCA copy",
+   "evaluation_freq": "Daily",
+   "evaluation_offset": 0,
+   "max_wait_days": null,
+   "rules": [
+    {
+     "name": "Invest available reserve",
+     "signals": [],
+     "ops": [],
+     "nots": [],
+     "amount_type": "RESERVE_PERCENT",
+     "amount": 100,
+     "allocation_mode": "FIXED_WEIGHTS",
+     "asset": null,
+     "weights": {},
+     "repeat": "EVERY_MATCH"
+    }
+   ]
+  },
+  {
+   "name": "Wait for a drawdown",
+   "evaluation_freq": "Daily",
+   "evaluation_offset": 0,
+   "max_wait_days": null,
+   "rules": [
+    {
+     "name": "Buy the dip",
+     "signals": [
+      "SPYSIM drawdown 10%"
+     ],
+     "ops": [],
+     "nots": [
+      false
+     ],
+     "amount_type": "RESERVE_PERCENT",
+     "amount": 100,
+     "allocation_mode": "FIXED_WEIGHTS",
+     "asset": null,
+     "weights": {},
+     "repeat": "EVERY_MATCH"
+    },
+    {
+     "name": "Hold reserve",
+     "signals": [],
+     "ops": [],
+     "nots": [],
+     "amount_type": "RESERVE_PERCENT",
+     "amount": 0,
+     "allocation_mode": "FIXED_WEIGHTS",
+     "asset": null,
+     "weights": {},
+     "repeat": "EVERY_MATCH"
+    }
+   ]
+  },
+  {
+   "name": "Drawdown ladder",
+   "evaluation_freq": "Daily",
+   "evaluation_offset": 0,
+   "max_wait_days": null,
+   "rules": [
+    {
+     "name": "Buy at 30% drawdown",
+     "signals": [
+      "SPYSIM drawdown 30%"
+     ],
+     "ops": [],
+     "nots": [
+      false
+     ],
+     "amount_type": "RESERVE_PERCENT",
+     "amount": 100,
+     "allocation_mode": "FIXED_WEIGHTS",
+     "asset": null,
+     "weights": {},
+     "repeat": "ON_ENTRY"
+    },
+    {
+     "name": "Buy at 20% drawdown",
+     "signals": [
+      "SPYSIM drawdown 20%"
+     ],
+     "ops": [],
+     "nots": [
+      false
+     ],
+     "amount_type": "RESERVE_PERCENT",
+     "amount": 50,
+     "allocation_mode": "FIXED_WEIGHTS",
+     "asset": null,
+     "weights": {},
+     "repeat": "ON_ENTRY"
+    },
+    {
+     "name": "Buy at 10% drawdown",
+     "signals": [
+      "SPYSIM drawdown 10%"
+     ],
+     "ops": [],
+     "nots": [
+      false
+     ],
+     "amount_type": "RESERVE_PERCENT",
+     "amount": 25,
+     "allocation_mode": "FIXED_WEIGHTS",
+     "asset": null,
+     "weights": {},
+     "repeat": "ON_ENTRY"
+    },
+    {
+     "name": "Hold reserve",
+     "signals": [],
+     "ops": [],
+     "nots": [],
+     "amount_type": "RESERVE_PERCENT",
+     "amount": 0,
+     "allocation_mode": "FIXED_WEIGHTS",
+     "asset": null,
+     "weights": {},
+     "repeat": "EVERY_MATCH"
+    }
+   ]
+  }
+ ]
+}

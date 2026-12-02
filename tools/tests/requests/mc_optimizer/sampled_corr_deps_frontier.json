@@ -1,0 +1,129 @@
+{
+ "tickers": [
+  "SPY",
+  "TLT"
+ ],
+ "weights": [
+  60,
+  40
+ ],
+ "leverage": [
+  1,
+  1
+ ],
+ "assumptions": [
+  {
+   "ticker": "SPY",
+   "cagr": {
+    "shape": "NORMAL",
+    "mean": 8,
+    "std": 2,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   },
+   "volatility": {
+    "shape": "NORMAL",
+    "mean": 18,
+    "std": 3,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   }
+  },
+  {
+   "ticker": "TLT",
+   "cagr": {
+    "shape": "NORMAL",
+    "mean": 4,
+    "std": 1.5,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   },
+   "volatility": {
+    "shape": "NORMAL",
+    "mean": 13,
+    "std": 3,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   }
+  }
+ ],
+ "tbill_rate": {
+  "shape": "NORMAL",
+  "mean": 3,
+  "std": 0.5,
+  "low": null,
+  "midpoint": null,
+  "high": null
+ },
+ "cagr_mode": "ABSOLUTE",
+ "correlation_matrix": [
+  [
+   1,
+   -0.2
+  ],
+  [
+   -0.2,
+   1
+  ]
+ ],
+ "sample_correlations": true,
+ "correlation_lower_matrix": [
+  [
+   1,
+   -0.5
+  ],
+  [
+   -0.5,
+   1
+  ]
+ ],
+ "correlation_upper_matrix": [
+  [
+   1,
+   0.1
+  ],
+  [
+   0.1,
+   1
+  ]
+ ],
+ "assumption_dependencies": [
+  {
+   "left": {
+    "kind": "TBILL_RATE"
+   },
+   "right": {
+    "kind": "CAGR",
+    "ticker": "SPY"
+   },
+   "strength": 0.5
+  }
+ ],
+ "scenarios": 100,
+ "seed": 42,
+ "objective": "MAX_CAGR",
+ "percentile": 5,
+ "secondary_objective": "MIN_VOLATILITY",
+ "secondary_percentile": 50,
+ "solver": "NSGA2",
+ "solve_speed": "FAST",
+ "min_leverage": 0,
+ "max_leverage": 2,
+ "min_exposure": [
+  null,
+  null
+ ],
+ "max_exposure": [
+  null,
+  null
+ ],
+ "leverage_constraints_by_ticker": false,
+ "max_ticker_leverage": [
+  null,
+  null
+ ]
+}

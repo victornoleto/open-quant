@@ -1,0 +1,18 @@
+[
+{"function": "fmt", "args": [-0.5], "kwargs": {}},
+{"function": "fmt", "args": [0.5], "kwargs": {}},
+{"function": "fmt", "args": [0], "kwargs": {}},
+{"function": "fmt", "args": [1.1], "kwargs": {}},
+{"function": "fmt", "args": [2.95891, 3], "kwargs": {}},
+{"function": "fmt", "args": [2.9589110047], "kwargs": {}},
+{"function": "fmt", "args": [3], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "2016-01-01", "end_date": "2020-01-01", "target_currency": "EUR", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "QQQ", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0, "financing_rate": "EFFRX", "borrowing_spread": 0.5, "swap_exposure_factor": 1.1}], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "2016-01-01", "end_date": "2020-01-01", "target_currency": "USD", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "QQQ?L=2", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0, "financing_rate": "EFFRX", "borrowing_spread": 0.5, "swap_exposure_factor": 1.1}], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "2019-06-01", "end_date": "2020-01-01", "target_currency": "USD", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "QQQ", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0, "financing_rate": "EFFRX", "borrowing_spread": 0.5, "swap_exposure_factor": 1.1}], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "1800-01-01", "end_date": "1800-12-31", "target_currency": "USD", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "QQQ", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0.2, "financing_rate": "EFFRX", "borrowing_spread": 0.6, "swap_exposure_factor": 1.0}], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "2015-06-01", "end_date": "2012-01-01", "target_currency": "USD", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "QQQ", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0.2, "financing_rate": "EFFRX", "borrowing_spread": 0.6, "swap_exposure_factor": 1.0}], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "2012-01-01", "end_date": "2015-06-01", "target_currency": "USD", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "ZZZZNOPE", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0.2, "financing_rate": "EFFRX", "borrowing_spread": 0.6, "swap_exposure_factor": 1.0}], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "2015-06-02", "end_date": "2015-06-02", "target_currency": "USD", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "QQQ", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0.2, "financing_rate": "EFFRX", "borrowing_spread": 0.6, "swap_exposure_factor": 1.0}], "kwargs": {}},
+{"function": "run", "args": [{"start_date": "not-a-date", "end_date": "2015-06-02", "target_currency": "USD", "start_value": 10000, "letf_ticker": "TQQQ", "underlying_ticker": "QQQ", "leverage": 3, "expense_ratio": 0.86, "underlying_expense_ratio": 0.2, "financing_rate": "EFFRX", "borrowing_spread": 0.6, "swap_exposure_factor": 1.0}], "kwargs": {}},
+{"function": "synthetic_ticker", "args": ["QQQ", -2, 0.5, 1.1, "EFFRX", 0.9, 0], "kwargs": {}}
+]

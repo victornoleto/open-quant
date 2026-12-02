@@ -1,0 +1,37 @@
+{
+ "start_date": "1970-01-01",
+ "end_date": "2000-01-01",
+ "start_val": 1000000,
+ "adj_inflation": false,
+ "adjust_cashflows_for_inflation": true,
+ "annual_cashflow_growth_rate": 0,
+ "benchmark_ticker": "SPYSIM",
+ "cashflow": -40000,
+ "cashflow_freq": "Yearly",
+ "cashflow_offset": 0,
+ "match_first_portfolio_income_cashflows": false,
+ "one_time_cashflows": [],
+ "rolling_window": 60,
+ "withdrawal_surface_include": false,
+ "withdrawal_surface_projection": "NONE",
+ "withdrawal_surface_projection_min_years": 10,
+ "withdrawal_surface_start_years": 5,
+ "withdrawal_surface_end_years": 50,
+ "withdrawal_surface_step_years": 1,
+ "target_currency": "USD",
+ "backtests": [
+  {
+   "invest_dividends": true,
+   "rebalance_freq": "Yearly",
+   "rebalance_offset": 0,
+   "allocation": {
+    "VTISIM": 60,
+    "IEFSIM": 40
+   },
+   "drag": 0,
+   "absolute_dev": 0,
+   "relative_dev": 0
+  }
+ ],
+ "cashflow_legs": []
+}

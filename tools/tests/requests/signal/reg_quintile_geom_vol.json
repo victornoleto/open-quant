@@ -1,0 +1,38 @@
+{
+ "start_date": "1990-01-01",
+ "end_date": "2020-01-01",
+ "target_currency": "USD",
+ "signal_freq": "Monthly",
+ "signal_offset": 0,
+ "signals": [
+  {
+   "name": "SPYSIM last 21-day Vol",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Volatility",
+    "value": null,
+    "lookback": 21,
+    "delay": 0
+   },
+   "op": null,
+   "right": null,
+   "use_total_return": true
+  }
+ ],
+ "forwards": [
+  {
+   "name": "",
+   "ticker": "SPYSIM",
+   "metric": "VOLATILITY",
+   "horizon_days": 21
+  }
+ ],
+ "splits": 1,
+ "fit_method": "REGRESSOGRAM",
+ "poly_degree": 1,
+ "reg_binning": "QUINTILE",
+ "reg_bins": 5,
+ "reg_custom_edges": null,
+ "reg_statistic": "GEOM"
+}

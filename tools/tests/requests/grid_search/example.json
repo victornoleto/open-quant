@@ -1,0 +1,203 @@
+{
+ "base_params": {
+  "name": "Example 1",
+  "start_date": "",
+  "end_date": "",
+  "start_val": 10000,
+  "adj_inflation": false,
+  "trading_cost": 0,
+  "rolling_window": 60,
+  "withdrawal_surface_include": false,
+  "withdrawal_surface_projection": "NONE",
+  "withdrawal_surface_projection_min_years": 10,
+  "withdrawal_surface_start_years": 5,
+  "withdrawal_surface_end_years": 50,
+  "withdrawal_surface_step_years": 1,
+  "signals": [
+   {
+    "name": "SPY > 200d SMA",
+    "indicator_1": {
+     "type": "Price",
+     "ticker": "spysim",
+     "ticker_2": null,
+     "value": null,
+     "lookback": null,
+     "delay": null
+    },
+    "comparison": ">",
+    "indicator_2": {
+     "type": "SMA",
+     "ticker": "spysim",
+     "ticker_2": null,
+     "value": null,
+     "lookback": "X",
+     "delay": null
+    },
+    "tolerance": 1
+   },
+   {
+    "name": "10Y treasury rising",
+    "indicator_1": {
+     "type": "T10Y",
+     "ticker": "",
+     "ticker_2": null,
+     "value": null,
+     "lookback": null,
+     "delay": null
+    },
+    "comparison": ">",
+    "indicator_2": {
+     "type": "T10Y",
+     "ticker": "",
+     "ticker_2": null,
+     "value": null,
+     "lookback": null,
+     "delay": "Y"
+    },
+    "tolerance": null
+   },
+   {
+    "name": "RSI < 90",
+    "indicator_1": {
+     "type": "RSI",
+     "ticker": "Z",
+     "ticker_2": null,
+     "value": null,
+     "lookback": 14,
+     "delay": null
+    },
+    "comparison": "<",
+    "indicator_2": {
+     "type": "Threshold",
+     "ticker": "",
+     "ticker_2": null,
+     "value": 90,
+     "lookback": null,
+     "delay": null
+    },
+    "tolerance": null
+   }
+  ],
+  "derived_signals": [
+   {
+    "name": "VIX - VIX3M < 3",
+    "expr": {
+     "op": "SUB",
+     "left": {
+      "type": "VIX",
+      "delay": null,
+      "value": null,
+      "ticker": "",
+      "lookback": null,
+      "ticker_2": null
+     },
+     "name": "VIX - VIX 3M",
+     "right": {
+      "type": "VIX3M",
+      "delay": null,
+      "value": null,
+      "ticker": "",
+      "lookback": null,
+      "ticker_2": null
+     }
+    },
+    "comparison": "<",
+    "threshold": 1,
+    "tolerance": null
+   }
+  ],
+  "allocations": [
+   {
+    "name": "Risk On",
+    "signals": [
+     "SPY > 200d SMA",
+     "RSI < 90",
+     "VIX - VIX3M < 3"
+    ],
+    "ops": [
+     "AND",
+     "AND"
+    ],
+    "nots": [
+     false,
+     false,
+     false
+    ],
+    "tickers": [
+     {
+      "ticker": "SPYSIM?L=3",
+      "percent": 50
+     },
+     {
+      "ticker": "Z",
+      "percent": 50
+     }
+    ],
+    "drag": 0
+   },
+   {
+    "name": "Risk Off long bonds",
+    "signals": [
+     "10Y treasury rising"
+    ],
+    "ops": [],
+    "nots": [
+     true
+    ],
+    "tickers": [
+     {
+      "ticker": "ZROZSIM",
+      "percent": 100
+     }
+    ],
+    "drag": 0
+   },
+   {
+    "name": "Risk Off short notes",
+    "signals": [],
+    "ops": [],
+    "nots": [],
+    "tickers": [
+     {
+      "ticker": "SHYSIM",
+      "percent": 100
+     }
+    ],
+    "drag": 0
+   }
+  ],
+  "trading_freq": "Daily",
+  "trading_offset": 0
+ },
+ "variables": [
+  {
+   "name": "X",
+   "values": [
+    50,
+    100,
+    150,
+    200,
+    250
+   ]
+  },
+  {
+   "name": "Y",
+   "values": [
+    14,
+    21,
+    42,
+    63
+   ]
+  },
+  {
+   "name": "Z",
+   "values": [
+    "GLDSIM",
+    "SLVSIM",
+    "KMLMSIM",
+    "DBMFSIM",
+    "GSGSIM"
+   ]
+  }
+ ]
+}

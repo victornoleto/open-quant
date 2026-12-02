@@ -1,0 +1,43 @@
+{
+ "tickers": [
+  "SPYSIM",
+  "TLTSIM",
+  "GLDSIM"
+ ],
+ "start_date": "1990-01-01",
+ "end_date": "2010-12-31",
+ "adj_inflation": false,
+ "target_currency": "USD",
+ "include_cash_overlay": false,
+ "allow_leverage": true,
+ "borrow_spread_pct": 2.0,
+ "max_leverage": 1.5,
+ "rebalance_freq": "Daily",
+ "rebalance_offset": 0,
+ "absolute_dev": 0.0,
+ "relative_dev": 0.0,
+ "return_objective": "Maximize CAGR",
+ "withdrawal_years": null,
+ "withdrawal_confidence": null,
+ "withdrawal_projection": "NONE",
+ "withdrawal_projection_min_years": 10.0,
+ "rolling_cagr_window_months": null,
+ "rolling_cagr_percentile": null,
+ "risk_objective": "Minimize Ulcer Index",
+ "solver": "NSGA2",
+ "solve_speed": "ULTRA_FAST",
+ "max_holdings": 3,
+ "min_weight_if_included": 0.0,
+ "min_weights": [
+  null,
+  null,
+  null
+ ],
+ "max_weights": [
+  null,
+  null,
+  null
+ ],
+ "n_points": 40,
+ "seed": 1
+}

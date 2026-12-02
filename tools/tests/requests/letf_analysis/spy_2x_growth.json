@@ -1,0 +1,13 @@
+{
+ "start_date": "2010-01-01",
+ "end_date": "2016-01-01",
+ "target_currency": "USD",
+ "start_value": 10000,
+ "underlying_ticker": "SPY",
+ "leverage": 2,
+ "expense_ratio": 0.6,
+ "borrowing_spread": 0.5,
+ "num_shuffles": 50,
+ "starting_annual_contribution": 1200,
+ "annual_contribution_growth_rate": 5
+}

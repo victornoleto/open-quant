@@ -1,0 +1,52 @@
+{
+ "start_date": "1990-01-01",
+ "end_date": "2020-01-01",
+ "target_currency": "USD",
+ "time_schedule": {
+  "horizon_years": 10,
+  "phases": [
+   {
+    "end_year": 5,
+    "annual_rate_pct": 3
+   },
+   {
+    "end_year": 10,
+    "annual_rate_pct": 5
+   }
+  ]
+ },
+ "wealth_policy": null,
+ "guardrail_policy": null,
+ "withdrawal_surface_projection": "NONE",
+ "withdrawal_surface_projection_min_years": 0,
+ "withdrawal_surface_start_years": 5,
+ "withdrawal_surface_end_years": 15,
+ "withdrawal_surface_step_years": 5,
+ "portfolios": [
+  {
+   "name": "Portfolio 1",
+   "investDividends": true,
+   "rebalanceFreq": "Quarterly",
+   "rebalanceOffset": 0,
+   "tickers": [
+    {
+     "ticker": "SPYSIM",
+     "percent": 60
+    },
+    {
+     "ticker": "TLTSIM",
+     "percent": 40
+    }
+   ],
+   "drag": 0,
+   "absoluteDev": 0,
+   "relativeDev": 0,
+   "rebalanceBandMode": "SYMMETRIC",
+   "absoluteDevBelow": 0,
+   "absoluteDevAbove": 0,
+   "relativeDevBelow": 0,
+   "relativeDevAbove": 0
+  }
+ ],
+ "analysis_type": "TIME_SCHEDULE"
+}

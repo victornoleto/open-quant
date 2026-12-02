@@ -1,0 +1,16 @@
+{
+ "tickers": "SPY TLT GLD",
+ "start_date": "",
+ "end_date": "2012-06-29",
+ "start_val": 10000,
+ "history_mode": "common",
+ "adj_inflation": true,
+ "normalization": "start",
+ "log_scale": true,
+ "show_trend": true,
+ "trend_mode": "fit",
+ "rolling_modes": {},
+ "rolling_years": 5,
+ "rolling_annualized": true,
+ "target_currency": "USD"
+}

@@ -1,0 +1,10 @@
+{
+ "tickers": "SPY TLT GLD VTI BND",
+ "start_date": "2008-01-01",
+ "end_date": "2024-01-01",
+ "start_val": 10000,
+ "adj_inflation": false,
+ "rolling_window": 60,
+ "corr_rolling_window": 60,
+ "target_currency": "USD"
+}

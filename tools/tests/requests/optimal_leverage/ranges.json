@@ -1,0 +1,273 @@
+{
+ "setup": {
+  "expense": 0.5,
+  "ffr": 4.5,
+  "leverageRange": "Uncapped",
+  "palette": "Red\u2013Green",
+  "pinned": null,
+  "rangeAsset": "None",
+  "rangePercentiles": "10th\u201390th",
+  "rangeYears": 10,
+  "relativeToUnderlying": true,
+  "resultView": "Table",
+  "selectedCagr": 6,
+  "selectedVolatility": 30,
+  "showMedian": false,
+  "spread": 0.5,
+  "swap": 1.05
+ },
+ "fund": {
+  "swap": 1.05,
+  "spread": 0.5,
+  "expense": 0.5,
+  "ffr": 4.5
+ },
+ "patch": {
+  "leverageRange": "Uncapped",
+  "ffr": 4.5,
+  "selectedCagr": 6,
+  "selectedVolatility": 30
+ },
+ "ranges": [
+  {
+   "min": "-Infinity",
+   "max": "Infinity",
+   "label": "Uncapped"
+  },
+  {
+   "min": -3,
+   "max": 5,
+   "label": "\u22123\u00d7 to 5\u00d7"
+  },
+  {
+   "min": -3,
+   "max": 3,
+   "label": "\u22123\u00d7 to 3\u00d7"
+  },
+  {
+   "min": -2,
+   "max": 2,
+   "label": "\u22122\u00d7 to 2\u00d7"
+  },
+  {
+   "min": -1,
+   "max": 3,
+   "label": "\u22121\u00d7 to 3\u00d7"
+  },
+  {
+   "min": 0,
+   "max": 5,
+   "label": "0\u00d7 to 5\u00d7"
+  },
+  {
+   "min": 0,
+   "max": 3,
+   "label": "0\u00d7 to 3\u00d7"
+  },
+  {
+   "min": 0,
+   "max": 2,
+   "label": "0\u00d7 to 2\u00d7"
+  },
+  {
+   "min": 1,
+   "max": 3,
+   "label": "1\u00d7 to 3\u00d7"
+  },
+  {
+   "min": 1,
+   "max": 2,
+   "label": "1\u00d7 to 2\u00d7"
+  }
+ ],
+ "range": "Uncapped",
+ "all": true,
+ "jInt": [
+  -4,
+  -3,
+  -2,
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "mInt": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45
+ ],
+ "boundaryVols": [
+  0,
+  5,
+  20,
+  40
+ ],
+ "tableCagrs": [
+  -4,
+  -2,
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24
+ ],
+ "tableVols": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32,
+  34
+ ],
+ "stationaryLev": [
+  -2,
+  -1,
+  -0.5,
+  0.5,
+  1.5,
+  2,
+  3,
+  4
+ ],
+ "stationaryVols": [
+  0,
+  10,
+  20,
+  30
+ ],
+ "points": [
+  [
+   3,
+   0
+  ],
+  [
+   3,
+   20
+  ],
+  [
+   -4,
+   0
+  ],
+  [
+   24,
+   0
+  ],
+  [
+   10,
+   20
+  ],
+  [
+   6,
+   30
+  ],
+  [
+   10,
+   15
+  ],
+  [
+   10,
+   30
+  ],
+  [
+   4,
+   30
+  ],
+  [
+   -4,
+   20
+  ]
+ ]
+}

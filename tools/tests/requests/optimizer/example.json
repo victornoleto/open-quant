@@ -1,0 +1,110 @@
+{
+ "tickers": [
+  "SPYSIM",
+  "ZROZSIM",
+  "TLTSIM",
+  "IEFSIM",
+  "GLDSIM",
+  "VBRSIM"
+ ],
+ "cagr": [
+  10.0,
+  4.6,
+  4.5,
+  4.4,
+  6.0,
+  10.0
+ ],
+ "volatility": [
+  18.0,
+  22.0,
+  14.0,
+  7.0,
+  20.0,
+  23.0
+ ],
+ "correlation_matrix": [
+  [
+   1.0,
+   -0.2,
+   -0.2,
+   -0.2,
+   0.0,
+   0.8
+  ],
+  [
+   -0.2,
+   1.0,
+   0.95,
+   0.9,
+   0.0,
+   -0.2
+  ],
+  [
+   -0.2,
+   0.95,
+   1.0,
+   0.9,
+   0.0,
+   -0.2
+  ],
+  [
+   -0.2,
+   0.9,
+   0.9,
+   1.0,
+   0.0,
+   -0.2
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.8,
+   -0.2,
+   -0.2,
+   -0.2,
+   0.0,
+   1.0
+  ]
+ ],
+ "tbill_rate": 3.0,
+ "min_leverage": 1.0,
+ "max_leverage": 2.0,
+ "max_volatility_constraint": 25.0,
+ "min_cagr_constraint": null,
+ "objective": "Maximize CAGR",
+ "min_exposure": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "max_exposure": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "leverage_constraints_by_ticker": false,
+ "max_ticker_leverage": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "compute_frontier": true,
+ "frontier_solve_speed": "FAST",
+ "frontier_n_points": 50
+}

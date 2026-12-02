@@ -1,0 +1,8 @@
+{
+ "tickers": "SPYSIM TLTSIM GLDSIM",
+ "start_date": "2003-01-15",
+ "end_date": "2019-06-20",
+ "target_currency": "USD",
+ "frequency": "MONTHLY",
+ "return_matrix": "CORRELATION"
+}

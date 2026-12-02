@@ -1,0 +1,61 @@
+{
+ "observation": "date",
+ "universe": [
+  "SPY"
+ ],
+ "start_date": "2006-01-01",
+ "end_date": "2020-12-31",
+ "target_currency": "USD",
+ "sampling": "Monthly",
+ "offset": 0,
+ "measures": [
+  {
+   "id": "momentum",
+   "label": "Prior 12-month return",
+   "ticker": "SPY",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "trailing",
+   "window": 12,
+   "window_unit": "months"
+  },
+  {
+   "id": "quarter",
+   "label": "Next three-month return",
+   "ticker": "SPY",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "forward",
+   "window": 3,
+   "window_unit": "months"
+  }
+ ],
+ "conditions": [],
+ "event": null,
+ "parity": "independent",
+ "summaries": {
+  "x": "momentum",
+  "y": "quarter",
+  "outcomes": [
+   "quarter"
+  ],
+  "fit": "bins",
+  "degree": 1,
+  "splits": 1,
+  "statistic": "MEDIAN",
+  "x_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  },
+  "y_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  }
+ }
+}

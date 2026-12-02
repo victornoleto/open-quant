@@ -1,0 +1,11 @@
+{
+"$.errors[]": {"items":0,"lists":1},
+"$.exposures[]": {"abs":156.989712696,"items":4,"lists":1,"max":50.5076272276,"min":-28.4948563478,"n":4,"sum":100.0},
+"$.frontier": "1:2ece29719035f640",
+"$.leverage": [1.28494856348],
+"$.opt_cagr": [8.35282957334],
+"$.opt_sharpe": [0.506069131112],
+"$.opt_vol": [12.0],
+"$.tickers[]": {"items":4,"lists":1,"other":4,"text":"c505b4ebdfa6b623"},
+"$.weights[]": {"abs":100.0,"items":4,"lists":1,"max":39.3071198826,"min":26.3348293236,"n":3,"other":1,"sum":100.0,"text":"2ece29719035f640"}
+}

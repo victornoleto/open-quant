@@ -1,0 +1,52 @@
+{
+ "tickers": [
+  "SPYSIM?L=3",
+  "SPYSIM",
+  "ZROZSIM",
+  "TLTSIM",
+  "IEFSIM",
+  "GLDSIM"
+ ],
+ "start_date": "",
+ "end_date": "",
+ "adj_inflation": false,
+ "target_currency": "USD",
+ "include_cash_overlay": true,
+ "allow_leverage": true,
+ "borrow_spread_pct": 0.5,
+ "max_leverage": 2.0,
+ "rebalance_freq": "Daily",
+ "rebalance_offset": 0,
+ "absolute_dev": 0.0,
+ "relative_dev": 0.0,
+ "return_objective": "Maximize CAGR",
+ "withdrawal_years": null,
+ "withdrawal_confidence": null,
+ "withdrawal_projection": "NONE",
+ "withdrawal_projection_min_years": 10.0,
+ "rolling_cagr_window_months": null,
+ "rolling_cagr_percentile": null,
+ "risk_objective": "Minimize Ulcer Index",
+ "solver": "NSGA2",
+ "solve_speed": "FAST",
+ "max_holdings": 6,
+ "min_weight_if_included": 0.0,
+ "min_weights": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "max_weights": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "n_points": 80,
+ "seed": null
+}

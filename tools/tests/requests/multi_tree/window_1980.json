@@ -1,0 +1,166 @@
+{
+ "start_date": "1980-01-01",
+ "end_date": "2020-01-01",
+ "target_currency": "USD",
+ "signal_freq": "Daily",
+ "signal_offset": 0,
+ "train_split_date": null,
+ "signals": [
+  {
+   "name": "Trend",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": 0
+   },
+   "op": "DIV",
+   "right": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 50,
+    "delay": 0
+   },
+   "use_total_return": true
+  },
+  {
+   "name": "Trend",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": 0
+   },
+   "op": "DIV",
+   "right": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 100,
+    "delay": 0
+   },
+   "use_total_return": true
+  },
+  {
+   "name": "SPYSIM Price / 150D SMA",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": 0
+   },
+   "op": "DIV",
+   "right": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 150,
+    "delay": 0
+   },
+   "use_total_return": true
+  },
+  {
+   "name": "SPYSIM Price / 200D SMA",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": 0
+   },
+   "op": "DIV",
+   "right": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 200,
+    "delay": 0
+   },
+   "use_total_return": true
+  },
+  {
+   "name": "SPYSIM last 14-day Vol",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Volatility",
+    "value": null,
+    "lookback": 14,
+    "delay": null
+   },
+   "op": null,
+   "right": null,
+   "use_total_return": true
+  },
+  {
+   "name": "SPYSIM last 21-day Vol",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Volatility",
+    "value": null,
+    "lookback": 21,
+    "delay": null
+   },
+   "op": null,
+   "right": null,
+   "use_total_return": true
+  },
+  {
+   "name": "SPYSIM last 30-day Vol",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Volatility",
+    "value": null,
+    "lookback": 30,
+    "delay": null
+   },
+   "op": null,
+   "right": null,
+   "use_total_return": true
+  },
+  {
+   "name": "SPYSIM last 42-day Vol",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Volatility",
+    "value": null,
+    "lookback": 42,
+    "delay": null
+   },
+   "op": null,
+   "right": null,
+   "use_total_return": true
+  }
+ ],
+ "forwards": [
+  {
+   "name": "",
+   "ticker": "SPYSIM",
+   "metric": "RETURN",
+   "horizon_days": 5
+  }
+ ],
+ "averaging_mode": "COMP",
+ "criterion": "MSE",
+ "max_leaves": 4,
+ "min_leaf_pct": 10.0,
+ "cv_folds": null,
+ "purge_days": null,
+ "grid_max_leaves": null,
+ "grid_min_leaf_pct": null
+}

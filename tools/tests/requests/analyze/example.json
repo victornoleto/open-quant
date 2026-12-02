@@ -1,0 +1,10 @@
+{
+ "tickers": "SPYSIM ZROZSIM TLTSIM GLDSIM VBRSIM KMLMSIM CASHX",
+ "start_date": "",
+ "end_date": "",
+ "start_val": 10000,
+ "adj_inflation": false,
+ "rolling_window": 60,
+ "corr_rolling_window": 60,
+ "target_currency": "USD"
+}

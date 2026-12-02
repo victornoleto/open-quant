@@ -1,0 +1,45 @@
+{
+ "start_date": "",
+ "end_date": "",
+ "target_currency": "USD",
+ "signal_freq": "Monthly",
+ "signal_offset": 0,
+ "signals": [
+  {
+   "name": "SPY / 200DMA",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": 0
+   },
+   "op": "DIV",
+   "right": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 200,
+    "delay": 0
+   },
+   "use_total_return": true
+  }
+ ],
+ "forwards": [
+  {
+   "name": "SPYSIM next 126-day return",
+   "ticker": "SPYSIM",
+   "metric": "RETURN",
+   "horizon_days": 126
+  }
+ ],
+ "splits": 1,
+ "fit_method": "POLY",
+ "poly_degree": 1,
+ "reg_binning": "UNIFORM",
+ "reg_bins": 2,
+ "reg_custom_edges": null,
+ "reg_statistic": "ARITH"
+}

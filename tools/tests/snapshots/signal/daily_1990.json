@@ -1,0 +1,19 @@
+{
+"$.chart_data.Value[]": {"items":3,"lists":1},
+"$.chart_data.Value[][]": {"abs":8345890246150.0,"items":22680,"lists":3,"max":1577750400,"min":-45.4328804398,"n":22680,"sum":8345890214590.0},
+"$.end_date": "1:3909c1d72e6fe563",
+"$.errors[]": {"items":0,"lists":1},
+"$.fit[]": {"items":2,"lists":1},
+"$.fit[][]": {"abs":866.186157904,"items":200,"lists":2,"max":18.1069228674,"min":0.609666063254,"n":200,"sum":866.186157904},
+"$.fit_poly.coeffs[]": {"abs":464.468304749,"items":3,"lists":1,"max":120.607591809,"min":-230.223374289,"n":3,"sum":4.02155617172},
+"$.fit_poly.degree": [2],
+"$.fit_poly.r2": [0.0190869519229],
+"$.fit_poly.terms[]": {"items":3,"lists":1,"other":3,"text":"9bc82aed9393ba4b"},
+"$.fit_poly.var_name": "1:1ee8d9b9fa76aa82",
+"$.fit_regressogram": "1:2ece29719035f640",
+"$.formats[]": {"items":2,"lists":1,"other":2,"text":"e4d131780867a59c"},
+"$.names[]": {"items":2,"lists":1,"other":2,"text":"53f4faca87af3005"},
+"$.segments[]": {"items":0,"lists":1},
+"$.start_date": "1:d43d388dbe8fc9c2",
+"$.strategy_start_date": "1:d43d388dbe8fc9c2"
+}

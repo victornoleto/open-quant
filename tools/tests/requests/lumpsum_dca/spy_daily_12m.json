@@ -1,0 +1,27 @@
+{
+ "start_date": "1970-01-01",
+ "end_date": "2020-01-01",
+ "adj_inflation": false,
+ "target_currency": "USD",
+ "invest_dividends": true,
+ "start_val": 10000.0,
+ "drag": 0.0,
+ "allocation": {
+  "SPYSIM": 100.0
+ },
+ "rebalance_freq": "Yearly",
+ "rebalance_offset": 0,
+ "absolute_dev": 0.0,
+ "relative_dev": 0.0,
+ "absolute_dev_below": null,
+ "absolute_dev_above": null,
+ "relative_dev_below": null,
+ "relative_dev_above": null,
+ "dca_cadence": "Daily",
+ "dca_horizon_months": 12,
+ "dca_num_contributions": null,
+ "money_on_side": "UNINVESTED",
+ "money_on_side_ticker": "",
+ "drawdown_filter_source": "PORTFOLIO",
+ "drawdown_threshold_pct": 5.0
+}

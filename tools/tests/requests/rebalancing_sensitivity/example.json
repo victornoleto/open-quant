@@ -1,0 +1,38 @@
+{
+ "start_date": "",
+ "end_date": "",
+ "adj_inflation": false,
+ "target_currency": "USD",
+ "invest_dividends": true,
+ "drag": 0.0,
+ "allocation": {
+  "SPYSIM?L=3": 50.0,
+  "ZROZSIM": 30.0,
+  "GLDSIM": 20.0
+ },
+ "frequencies": [
+  "Daily",
+  "Weekly",
+  "Monthly",
+  "Bi-monthly",
+  "Quarterly",
+  "Every 4 Months",
+  "Semiannually",
+  "Yearly"
+ ],
+ "include_calendar": true,
+ "absolute_band_sweep": {
+  "enabled": false,
+  "asymmetric_enabled": false,
+  "start": 1.0,
+  "end": 20.0,
+  "step": 1.0
+ },
+ "relative_band_sweep": {
+  "enabled": false,
+  "asymmetric_enabled": false,
+  "start": 1.0,
+  "end": 20.0,
+  "step": 1.0
+ }
+}

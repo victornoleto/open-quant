@@ -1,0 +1,88 @@
+{
+ "observation": "date",
+ "universe": [
+  "QQQ",
+  "SPY"
+ ],
+ "start_date": "2016-01-01",
+ "end_date": "2020-12-31",
+ "target_currency": "USD",
+ "sampling": "Monthly",
+ "offset": 0,
+ "measures": [
+  {
+   "id": "growth",
+   "label": "QQQ 12-month return",
+   "ticker": "QQQ",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "trailing",
+   "window": 12,
+   "window_unit": "months"
+  },
+  {
+   "id": "value",
+   "label": "SPY 12-month return",
+   "ticker": "SPY",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "trailing",
+   "window": 12,
+   "window_unit": "months"
+  },
+  {
+   "id": "spread",
+   "label": "QQQ minus SPY",
+   "ticker": "",
+   "source": "derived",
+   "metric": "difference",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "at_date",
+   "window": 1,
+   "window_unit": "months",
+   "left": "growth",
+   "right": "value"
+  },
+  {
+   "id": "rel",
+   "label": "QQQ over SPY",
+   "ticker": "",
+   "source": "derived",
+   "metric": "ratio",
+   "unit": "ratio",
+   "basis": "total",
+   "timing": "at_date",
+   "window": 1,
+   "window_unit": "months",
+   "left": "growth",
+   "right": "value"
+  }
+ ],
+ "conditions": [],
+ "event": null,
+ "parity": "independent",
+ "summaries": {
+  "x": "",
+  "y": "spread",
+  "outcomes": [],
+  "fit": "none",
+  "degree": 1,
+  "splits": 1,
+  "statistic": "ARITH",
+  "x_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  },
+  "y_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  }
+ }
+}

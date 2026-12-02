@@ -1,0 +1,92 @@
+{
+ "observation": "event",
+ "universe": [
+  "SPY"
+ ],
+ "start_date": "2000-01-01",
+ "end_date": "2020-12-31",
+ "target_currency": "USD",
+ "sampling": "Daily",
+ "offset": 0,
+ "measures": [
+  {
+   "id": "vix",
+   "label": "VIX close",
+   "ticker": "VIX",
+   "source": "vix",
+   "metric": "level",
+   "unit": "number",
+   "basis": "price",
+   "timing": "at_date",
+   "window": 1,
+   "window_unit": "sessions"
+  },
+  {
+   "id": "forward21",
+   "label": "Next 21-session SPY return",
+   "ticker": "SPY",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "forward",
+   "window": 21,
+   "window_unit": "sessions"
+  },
+  {
+   "id": "forward63",
+   "label": "Next 63-session SPY return",
+   "ticker": "SPY",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "forward",
+   "window": 63,
+   "window_unit": "sessions"
+  },
+  {
+   "id": "forward126",
+   "label": "Next 126-session SPY return",
+   "ticker": "SPY",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "forward",
+   "window": 126,
+   "window_unit": "sessions"
+  }
+ ],
+ "conditions": [],
+ "event": {
+  "measure": "vix",
+  "direction": "above",
+  "threshold": 30,
+  "cooldown": 21
+ },
+ "parity": "independent",
+ "summaries": {
+  "x": "vix",
+  "y": "forward21",
+  "outcomes": [
+   "forward21",
+   "forward63",
+   "forward126"
+  ],
+  "fit": "none",
+  "degree": 1,
+  "splits": 1,
+  "statistic": "ARITH",
+  "x_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  },
+  "y_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  }
+ }
+}

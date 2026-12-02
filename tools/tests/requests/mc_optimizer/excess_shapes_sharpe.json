@@ -1,0 +1,132 @@
+{
+ "tickers": [
+  "SPY",
+  "TLT",
+  "GLD"
+ ],
+ "weights": [
+  50,
+  30,
+  10
+ ],
+ "leverage": [
+  2,
+  1,
+  1
+ ],
+ "assumptions": [
+  {
+   "ticker": "SPY",
+   "cagr": {
+    "shape": "NORMAL",
+    "mean": 5,
+    "std": 1.5,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   },
+   "volatility": {
+    "shape": "TRIANGULAR",
+    "mean": 18,
+    "std": null,
+    "low": 15,
+    "midpoint": 18,
+    "high": 21
+   }
+  },
+  {
+   "ticker": "TLT",
+   "cagr": {
+    "shape": "NORMAL",
+    "mean": 1,
+    "std": 1,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   },
+   "volatility": {
+    "shape": "UNIFORM",
+    "mean": 16,
+    "std": null,
+    "low": 10,
+    "midpoint": null,
+    "high": 22
+   }
+  },
+  {
+   "ticker": "GLD",
+   "cagr": {
+    "shape": "NORMAL",
+    "mean": 2,
+    "std": 1.5,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   },
+   "volatility": {
+    "shape": "NORMAL",
+    "mean": 15,
+    "std": 2,
+    "low": null,
+    "midpoint": null,
+    "high": null
+   }
+  }
+ ],
+ "tbill_rate": {
+  "shape": "NORMAL",
+  "mean": 3,
+  "std": 0.5,
+  "low": null,
+  "midpoint": null,
+  "high": null
+ },
+ "cagr_mode": "EXCESS",
+ "correlation_matrix": [
+  [
+   1,
+   -0.2,
+   0.1
+  ],
+  [
+   -0.2,
+   1,
+   0.2
+  ],
+  [
+   0.1,
+   0.2,
+   1
+  ]
+ ],
+ "sample_correlations": false,
+ "correlation_lower_matrix": null,
+ "correlation_upper_matrix": null,
+ "assumption_dependencies": [],
+ "scenarios": 100,
+ "seed": 42,
+ "objective": "MAX_SHARPE",
+ "percentile": 50,
+ "secondary_objective": null,
+ "secondary_percentile": null,
+ "solver": "DE",
+ "solve_speed": "FAST",
+ "min_leverage": 0,
+ "max_leverage": 2,
+ "min_exposure": [
+  null,
+  null,
+  null
+ ],
+ "max_exposure": [
+  null,
+  50,
+  20
+ ],
+ "leverage_constraints_by_ticker": false,
+ "max_ticker_leverage": [
+  null,
+  null,
+  null
+ ]
+}

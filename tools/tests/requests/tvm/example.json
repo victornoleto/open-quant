@@ -1,0 +1,27 @@
+{
+ "start": 10000.0,
+ "end": 500000.0,
+ "cagr": 0.08,
+ "contribution": 500.0,
+ "years": 25.0,
+ "contribution_frequency": "MONTHLY",
+ "contribution_timing": "END",
+ "x_var": "YEARS",
+ "y_var": "END",
+ "c_var": "CAGR",
+ "x_samples": 200,
+ "c_samples": 5,
+ "range_mode": "AUTO",
+ "x_min": 5.0,
+ "x_max": 35.0,
+ "y_min": 100000.0,
+ "y_max": 2000000.0,
+ "sample_min": null,
+ "sample_max": null,
+ "c_levels": [
+  0.05,
+  0.07,
+  0.09,
+  0.11
+ ]
+}

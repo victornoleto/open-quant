@@ -1,0 +1,8 @@
+{
+ "tickers": "QQQSIM IEFSIM VTISIM",
+ "start_date": "2018-01-01",
+ "end_date": "2019-12-31",
+ "target_currency": "USD",
+ "frequency": "DAILY",
+ "return_matrix": "COVARIANCE"
+}

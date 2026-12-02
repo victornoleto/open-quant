@@ -1,0 +1,16 @@
+{
+ "start_date": "2015-03-16",
+ "end_date": "2020-08-20",
+ "start_val": 10000,
+ "target_currency": "USD",
+ "portfolio": {
+  "name": "SPY TLT",
+  "rebalance_freq": "Yearly",
+  "rebalance_offset": 0,
+  "allocation": {
+   "SPY": 60,
+   "TLT": 40
+  }
+ },
+ "comparison": null
+}

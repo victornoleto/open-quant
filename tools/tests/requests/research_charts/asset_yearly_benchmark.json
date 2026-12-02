@@ -1,0 +1,65 @@
+{
+ "observation": "asset",
+ "universe": [
+  "QQQ",
+  "VTI",
+  "GLD",
+  "TLT",
+  "IEF",
+  "BND",
+  "VXUS"
+ ],
+ "start_date": "2024-01-01",
+ "end_date": "2024-12-31",
+ "target_currency": "USD",
+ "sampling": "Yearly",
+ "offset": 0,
+ "measures": [
+  {
+   "id": "sector",
+   "label": "ETF return",
+   "ticker": "",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "concurrent",
+   "window": 1,
+   "window_unit": "years"
+  },
+  {
+   "id": "benchmark",
+   "label": "SPY",
+   "ticker": "SPY",
+   "source": "market",
+   "metric": "return",
+   "unit": "percent",
+   "basis": "total",
+   "timing": "concurrent",
+   "window": 1,
+   "window_unit": "years"
+  }
+ ],
+ "conditions": [],
+ "event": null,
+ "parity": "independent",
+ "summaries": {
+  "x": "",
+  "y": "sector",
+  "outcomes": [],
+  "fit": "none",
+  "degree": 1,
+  "splits": 1,
+  "statistic": "ARITH",
+  "x_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  },
+  "y_bins": {
+   "mode": "QUINTILE",
+   "count": 5,
+   "edges": []
+  }
+ }
+}

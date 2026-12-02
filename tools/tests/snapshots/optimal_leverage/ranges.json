@@ -1,0 +1,23 @@
+{
+"$.ranges[]": {"items":10,"lists":1},
+"$.ranges[].boundary[]": {"items":20,"lists":10},
+"$.ranges[].boundary[][]": {"abs":1142.26924896,"items":80,"lists":20,"max":117.602539626,"min":-40.7260341005,"n":72,"sum":804.623977612},
+"$.ranges[].boundary[][].error": "8:6156026a4bc78ebd",
+"$.ranges[].grid.columns": {"abs":460.0,"max":46,"min":46,"n":10,"sum":460.0},
+"$.ranges[].grid.flags[]": {"abs":8244.0,"items":17020,"lists":10,"max":16,"min":0,"n":17020,"sum":8244.0},
+"$.ranges[].grid.regimes[]": {"abs":53927.0,"items":17020,"lists":10,"max":4,"min":0,"n":17020,"sum":53927.0},
+"$.ranges[].grid.values[]": {"abs":83220.3220924,"items":17020,"lists":10,"max":2201.81736598,"min":-777.719945203,"n":16985,"other":35,"sum":70192.2320203,"text":"52e3370b43620747"},
+"$.ranges[].solve[]": {"items":100,"lists":10},
+"$.ranges[].solve[].cashCagr": {"abs":450.0,"max":4.5,"min":4.5,"n":100,"sum":450.0},
+"$.ranges[].solve[].excessCagr": {"abs":760.105547304,"max":108.927462202,"min":0.0,"n":97,"other":3,"sum":760.105547304,"text":"c6bc43ce9bbcef27"},
+"$.ranges[].solve[].flags": {"abs":92.0,"max":16,"min":0,"n":100,"sum":92.0},
+"$.ranges[].solve[].intervals[]": {"items":97,"lists":100},
+"$.ranges[].solve[].intervals[].high": {"abs":120.446814858,"max":5,"min":-3,"n":97,"sum":70.8824159537},
+"$.ranges[].solve[].intervals[].includeHigh": "97:6d73760c66d83f8a",
+"$.ranges[].solve[].intervals[].includeLow": "97:6d73760c66d83f8a",
+"$.ranges[].solve[].intervals[].low": {"abs":120.446814858,"max":5,"min":-3,"n":97,"sum":70.8824159537},
+"$.ranges[].solve[].leverage": {"abs":120.446814858,"max":5,"min":-3,"n":97,"other":3,"sum":70.8824159537,"text":"cd544032718a9144"},
+"$.ranges[].solve[].logGrowth": {"abs":11.6636046188,"max":0.845556898085,"min":-0.0408219945203,"n":97,"other":3,"sum":11.3370286627,"text":"c6bc43ce9bbcef27"},
+"$.ranges[].solve[].modeledCagr": {"abs":1389.1055473,"max":132.927462202,"min":-4.0,"n":97,"other":3,"sum":1357.1055473,"text":"c6bc43ce9bbcef27"},
+"$.ranges[].solve[].regime": {"abs":243.0,"max":4,"min":0,"n":100,"sum":243.0}
+}

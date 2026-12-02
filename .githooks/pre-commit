@@ -1,0 +1,10 @@
+#!/bin/sh
+# Local CI: versioned text is English only (scripts/check_english.sh) and the whole suite has to pass before each
+# commit, with 100% line and branch coverage of the calculation modules (pyproject.toml, [tool.coverage.report]).
+# Enable once per clone: git config core.hooksPath .githooks
+# Skip for one commit: git commit --no-verify
+# Limit: it runs the whole working tree, not only what is staged (~7 min).
+set -e
+cd "$(git rev-parse --show-toplevel)"
+scripts/check_english.sh
+exec uv run pytest -q --cov

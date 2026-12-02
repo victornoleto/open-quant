@@ -1,0 +1,19 @@
+[
+{"function": "_hypot", "args": [0, 0], "kwargs": {}},
+{"function": "_hypot", "args": [3, 4], "kwargs": {}},
+{"function": "_sign", "args": [-2], "kwargs": {}},
+{"function": "_sign", "args": [0], "kwargs": {}},
+{"function": "_sign", "args": [3], "kwargs": {}},
+{"function": "nondominated", "args": [[{"volatility": 10, "cagr": 4}, {"volatility": 10.000000005, "cagr": 5}, {"volatility": 12, "cagr": 4.5}]], "kwargs": {}},
+{"function": "refine", "args": [[0.5, 0.5], [[1, 0], [0, 1]], [0, 0]], "kwargs": {}},
+{"function": "refine", "args": [[0.5, 0.5], [[1, 1], [1, 1]], [0, 0]], "kwargs": {}},
+{"function": "refine", "args": [[1.0, 0.0], [[1, 0], [0, 1]], [0, 0]], "kwargs": {}},
+{"function": "run", "args": [{"tickers": ["TBILL"], "start_date": "1800-01-01", "end_date": "1800-12-31", "target_currency": "USD"}], "kwargs": {}},
+{"function": "run", "args": [{"tickers": ["spysim", "cashx"], "start_date": "2000-01-01", "end_date": "2003-12-31"}], "kwargs": {}},
+{"function": "run", "args": [{"tickers": ["ZZZZNOPE"], "start_date": "2000-01-01", "end_date": "2005-12-31", "target_currency": "USD"}], "kwargs": {}},
+{"function": "run", "args": [{"tickers": [], "start_date": "2000-01-01", "end_date": "2005-12-31", "target_currency": "USD"}], "kwargs": {}},
+{"function": "run", "args": [{"tickers": ["TBILL"], "start_date": "2015-06-01", "end_date": "2012-01-01", "target_currency": "USD"}], "kwargs": {}},
+{"function": "run", "args": [{"tickers": ["TBILL"], "start_date": "2015-06-02", "end_date": "2015-06-02", "target_currency": "USD"}], "kwargs": {}},
+{"function": "run", "args": [{"tickers": ["TBILL"], "start_date": "not-a-date", "end_date": "2015-06-02", "target_currency": "USD"}], "kwargs": {}},
+{"function": "run", "args": [{"tickers": ["SPYSIM"], "target_currency": "BRL"}], "kwargs": {}}
+]

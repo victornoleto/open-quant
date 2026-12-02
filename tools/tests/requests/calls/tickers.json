@@ -1,0 +1,5 @@
+[
+{"function": "parse", "args": ["QQQ?FROM=2015-01-01&PRIOR=(SPY?L=2)"], "kwargs": {}},
+{"function": "parse", "args": ["QQQ?L=2&junk"], "kwargs": {}},
+{"function": "parse", "args": ["QQQ?PRIOR=((SPY?L=2))"], "kwargs": {}}
+]

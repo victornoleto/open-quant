@@ -1,0 +1,70 @@
+{
+ "start_date": "1990-01-01",
+ "end_date": "2020-01-01",
+ "target_currency": "USD",
+ "signal_freq": "Monthly",
+ "signal_offset": 0,
+ "signal_x": {
+  "name": "SPYSIM Price / 200D SMA",
+  "left": {
+   "ticker": "SPYSIM",
+   "ticker_2": null,
+   "type": "Price",
+   "value": null,
+   "lookback": null,
+   "delay": null
+  },
+  "op": "DIV",
+  "right": {
+   "ticker": "SPYSIM",
+   "ticker_2": null,
+   "type": "SMA",
+   "value": null,
+   "lookback": 200,
+   "delay": null
+  },
+  "use_total_return": true
+ },
+ "signal_y": {
+  "name": "SPYSIM RSI(14)",
+  "left": {
+   "ticker": "SPYSIM",
+   "ticker_2": null,
+   "type": "RSI",
+   "value": null,
+   "lookback": 14,
+   "delay": null
+  },
+  "op": null,
+  "right": null,
+  "use_total_return": true
+ },
+ "forwards": [
+  {
+   "name": "",
+   "ticker": "SPYSIM",
+   "metric": "VOLATILITY",
+   "horizon_days": 21
+  },
+  {
+   "name": "",
+   "ticker": "SPYSIM",
+   "metric": "WIN_RATE",
+   "horizon_days": 21
+  },
+  {
+   "name": "",
+   "ticker": "SPYSIM",
+   "metric": "RETURN",
+   "horizon_days": 21
+  }
+ ],
+ "x_binning": "QUINTILE",
+ "x_bins": 2,
+ "x_custom_edges": null,
+ "y_binning": "QUINTILE",
+ "y_bins": 3,
+ "y_custom_edges": null,
+ "reg_statistic": "MEDIAN",
+ "splits": 1
+}

@@ -1,0 +1,38 @@
+{
+ "portfolio_count": 1,
+ "start_date": "",
+ "end_date": "2026-05-31",
+ "years": 20.0,
+ "simulations": 50,
+ "seed": 12345,
+ "start_val": 10000,
+ "target_currency": "USD",
+ "min_block_length_years": 20.0,
+ "max_block_length_years": 20.0,
+ "block_sampling_method": "WITH_REPLACEMENT",
+ "cashflow_mode": "CONTRIBUTE_FIXED_AMOUNT",
+ "level3_policy": null,
+ "time_policy": null,
+ "wealth_policy": null,
+ "guardrail_policy": null,
+ "cashflow_amount": 500,
+ "cashflow_percent": null,
+ "cashflow_freq": "Monthly",
+ "adjust_cashflows_for_inflation": false,
+ "portfolio": {
+  "reserve_tickers": [],
+  "name": "60/40",
+  "invest_dividends": true,
+  "rebalance_freq": "Yearly",
+  "rebalance_offset": 0,
+  "allocation": {
+   "VTISIM": 60,
+   "BNDSIM": 40
+  },
+  "drag": 0.0,
+  "absolute_dev": 0.0,
+  "relative_dev": 0.0
+ },
+ "portfolio_2": null,
+ "optimization": null
+}

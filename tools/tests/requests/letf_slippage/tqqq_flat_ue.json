@@ -1,0 +1,14 @@
+{
+ "start_date": "2012-01-01",
+ "end_date": "2015-06-01",
+ "target_currency": "USD",
+ "start_value": 10000,
+ "letf_ticker": "TQQQ",
+ "underlying_ticker": "QQQ",
+ "leverage": 3,
+ "expense_ratio": 0.86,
+ "underlying_expense_ratio": 0.2,
+ "financing_rate": "EFFRX",
+ "borrowing_spread": 0.6,
+ "swap_exposure_factor": 1.0
+}

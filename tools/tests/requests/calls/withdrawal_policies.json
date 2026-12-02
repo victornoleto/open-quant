@@ -1,0 +1,4 @@
+[
+{"function": "_reviews", "args": [5, "DAILY"], "kwargs": {}},
+{"function": "_reviews", "args": [64, "MONTHLY"], "kwargs": {}}
+]

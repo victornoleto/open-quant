@@ -1,0 +1,155 @@
+{
+ "name": "Example 1",
+ "start_date": "2005-01-01",
+ "end_date": "2015-12-31",
+ "start_val": 10000,
+ "adj_inflation": false,
+ "adjust_cashflows_for_inflation": false,
+ "annual_cashflow_growth_rate": 0.0,
+ "target_currency": "USD",
+ "benchmark_ticker": null,
+ "cashflow_legs": [],
+ "one_time_cashflows": [],
+ "rolling_window": 60,
+ "withdrawal_surface_include": false,
+ "withdrawal_surface_projection": "LOOP",
+ "withdrawal_surface_projection_min_years": 10.0,
+ "withdrawal_surface_start_years": 5.0,
+ "withdrawal_surface_end_years": 50.0,
+ "withdrawal_surface_step_years": 1.0,
+ "trading_cost": 0.1,
+ "short_term_tax_rate": 0.0,
+ "long_term_tax_rate": 0.0,
+ "tax_lot_method": "FIFO",
+ "include_turnover_taxes": false,
+ "signals": [
+  {
+   "tolerance": null,
+   "tolerance_mode": "SYMMETRIC",
+   "tolerance_below": null,
+   "tolerance_above": null,
+   "name": "SPY > 200d SMA",
+   "use_total_return": true,
+   "indicator_1": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": null
+   },
+   "comparison": ">",
+   "indicator_2": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 200,
+    "delay": null
+   }
+  }
+ ],
+ "derived_signals": [],
+ "aggregate_derived_signals": [],
+ "signal_display_order": [],
+ "combined_signals": [],
+ "mode": "BACKTEST",
+ "global_candidate_tickers": [],
+ "include_efficient_frontier": false,
+ "allocations": [
+  {
+   "name": "On",
+   "signals": [
+    "SPY > 200d SMA"
+   ],
+   "ops": [],
+   "nots": [
+    false
+   ],
+   "tickers": [
+    {
+     "ticker": "SPYSIM",
+     "percent": 60
+    },
+    {
+     "ticker": "TLTSIM",
+     "percent": 40
+    }
+   ],
+   "kind": "FIXED",
+   "rank_universe_tickers": [],
+   "rank_pairs": [],
+   "rank_metric": null,
+   "rank_selection": "TOP",
+   "rank_lookbacks": [],
+   "rank_lookback_aggregation": "EQUAL",
+   "rank_lookback_weights": [],
+   "rank_top_n": null,
+   "rank_threshold_comparison": null,
+   "rank_threshold_value": null,
+   "rank_threshold_reference_ticker": null,
+   "rank_fallback_ticker": null,
+   "rank_threshold_fallback_mode": "ALL_OR_NOTHING",
+   "rank_weighting": null,
+   "rank_score_tilt": null,
+   "rank_vol_lookback": null,
+   "rank_rp_vol_lookback": null,
+   "rank_rp_corr_lookback": null,
+   "rank_freq": null,
+   "rank_offset": null,
+   "candidate_tickers": [],
+   "optimize_objective": null,
+   "drag": 0,
+   "rebalance_freq": "Daily",
+   "rebalance_offset": 0,
+   "absolute_dev": 0,
+   "relative_dev": 0
+  },
+  {
+   "name": "Off",
+   "signals": [],
+   "ops": [],
+   "nots": [],
+   "tickers": [
+    {
+     "ticker": "SPYSIM",
+     "percent": 20
+    },
+    {
+     "ticker": "SHYSIM",
+     "percent": 80
+    }
+   ],
+   "kind": "FIXED",
+   "rank_universe_tickers": [],
+   "rank_pairs": [],
+   "rank_metric": null,
+   "rank_selection": "TOP",
+   "rank_lookbacks": [],
+   "rank_lookback_aggregation": "EQUAL",
+   "rank_lookback_weights": [],
+   "rank_top_n": null,
+   "rank_threshold_comparison": null,
+   "rank_threshold_value": null,
+   "rank_threshold_reference_ticker": null,
+   "rank_fallback_ticker": null,
+   "rank_threshold_fallback_mode": "ALL_OR_NOTHING",
+   "rank_weighting": null,
+   "rank_score_tilt": null,
+   "rank_vol_lookback": null,
+   "rank_rp_vol_lookback": null,
+   "rank_rp_corr_lookback": null,
+   "rank_freq": null,
+   "rank_offset": null,
+   "candidate_tickers": [],
+   "optimize_objective": null,
+   "drag": 0,
+   "rebalance_freq": "Daily",
+   "rebalance_offset": 0,
+   "absolute_dev": 0,
+   "relative_dev": 0
+  }
+ ],
+ "trading_freq": "Daily",
+ "trading_offset": 0
+}

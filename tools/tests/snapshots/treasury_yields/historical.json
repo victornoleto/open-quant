@@ -1,0 +1,7 @@
+{
+"$.dates[]": {"items":35815,"lists":1,"other":35815,"text":"469e87695198d32e"},
+"$.series[]": {"items":3,"lists":1},
+"$.series[].code": "3:6c5e91c36062234a",
+"$.series[].maturity_months": [3,120,240],
+"$.series[].values[]": {"abs":284214.201631,"items":107445,"lists":3,"max":17.14,"min":-0.756303791259,"n":71884,"other":35561,"sum":284164.995217,"text":"fc25df9bbd06db47"}
+}

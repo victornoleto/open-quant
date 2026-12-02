@@ -1,0 +1,25 @@
+{
+ "tickers": [
+  "SPYSIM",
+  "TLTSIM"
+ ],
+ "cagr": [
+  1,
+  7
+ ],
+ "volatility": [
+  22,
+  12
+ ],
+ "correlation_matrix": [
+  [
+   1,
+   -0.3
+  ],
+  [
+   -0.3,
+   1
+  ]
+ ],
+ "cash_mode": "borrow"
+}

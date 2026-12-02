@@ -1,0 +1,10 @@
+{
+ "tickers": [
+  "SPY",
+  "TLTSIM"
+ ],
+ "start_date": "1990-01-01",
+ "end_date": "2005-12-31",
+ "target_currency": "USD",
+ "borrowing_spread": 1.5
+}

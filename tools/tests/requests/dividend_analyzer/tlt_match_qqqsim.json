@@ -1,0 +1,25 @@
+{
+ "start_date": "2016-01-01",
+ "end_date": "2019-12-31",
+ "start_val": 10000,
+ "target_currency": "USD",
+ "portfolio": {
+  "name": "TLT",
+  "rebalance_freq": "None",
+  "rebalance_offset": 0,
+  "allocation": {
+   "TLT": 100
+  }
+ },
+ "comparison": {
+  "mode": "MATCH_PORTFOLIO_1_DISTRIBUTIONS",
+  "portfolio": {
+   "name": "QQQSIM",
+   "rebalance_freq": "None",
+   "rebalance_offset": 0,
+   "allocation": {
+    "QQQSIM": 100
+   }
+  }
+ }
+}

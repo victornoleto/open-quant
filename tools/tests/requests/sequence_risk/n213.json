@@ -1,0 +1,33 @@
+{
+ "start_date": "1990-01-01",
+ "end_date": "2020-01-01",
+ "target_currency": "USD",
+ "horizon_years": 1,
+ "scenario_count": 213,
+ "seed": 42,
+ "inflation_adjusted": false,
+ "starting_annual_contribution": 1200,
+ "annual_contribution_growth_rate": 0,
+ "cagr_variation_enabled": false,
+ "cagr_variation_pct_points": 0,
+ "portfolio": {
+  "name": "Portfolio 1",
+  "investDividends": true,
+  "rebalanceFreq": "Quarterly",
+  "rebalanceOffset": 0,
+  "tickers": [
+   {
+    "ticker": "SPYSIM",
+    "percent": 100
+   }
+  ],
+  "drag": 0,
+  "absoluteDev": 0,
+  "relativeDev": 0,
+  "rebalanceBandMode": "SYMMETRIC",
+  "absoluteDevBelow": 0,
+  "absoluteDevAbove": 0,
+  "relativeDevBelow": 0,
+  "relativeDevAbove": 0
+ }
+}

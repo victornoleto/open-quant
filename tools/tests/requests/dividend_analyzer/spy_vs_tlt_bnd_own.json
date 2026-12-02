@@ -1,0 +1,26 @@
+{
+ "start_date": "2016-01-01",
+ "end_date": "2019-12-31",
+ "start_val": 10000,
+ "target_currency": "USD",
+ "portfolio": {
+  "name": "SPY",
+  "rebalance_freq": "None",
+  "rebalance_offset": 0,
+  "allocation": {
+   "SPY": 100
+  }
+ },
+ "comparison": {
+  "mode": "OWN_DISTRIBUTIONS",
+  "portfolio": {
+   "name": "TLT BND",
+   "rebalance_freq": "Quarterly",
+   "rebalance_offset": 0,
+   "allocation": {
+    "TLT": 50,
+    "BND": 50
+   }
+  }
+ }
+}

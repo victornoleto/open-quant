@@ -1,0 +1,95 @@
+{
+ "start_date": "1990-01-01",
+ "end_date": "2020-01-01",
+ "target_currency": "USD",
+ "signal_freq": "Weekly",
+ "signal_offset": 0,
+ "train_split_date": "2010-01-01",
+ "signals": [
+  {
+   "name": "Trend",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": 0
+   },
+   "op": "DIV",
+   "right": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 50,
+    "delay": 0
+   },
+   "use_total_return": true
+  },
+  {
+   "name": "Trend",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Price",
+    "value": null,
+    "lookback": null,
+    "delay": 0
+   },
+   "op": "DIV",
+   "right": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "SMA",
+    "value": null,
+    "lookback": 100,
+    "delay": 0
+   },
+   "use_total_return": true
+  },
+  {
+   "name": "SPYSIM last 21-day Vol",
+   "left": {
+    "ticker": "SPYSIM",
+    "ticker_2": null,
+    "type": "Volatility",
+    "value": null,
+    "lookback": 21,
+    "delay": null
+   },
+   "op": null,
+   "right": null,
+   "use_total_return": true
+  }
+ ],
+ "forwards": [
+  {
+   "name": "",
+   "ticker": "SPYSIM",
+   "metric": "RETURN",
+   "horizon_days": 5
+  },
+  {
+   "name": "",
+   "ticker": "SPYSIM",
+   "metric": "VOLATILITY",
+   "horizon_days": 5
+  }
+ ],
+ "averaging_mode": "COMP",
+ "criterion": "MSE",
+ "max_leaves": null,
+ "min_leaf_pct": null,
+ "cv_folds": 3,
+ "purge_days": 5,
+ "grid_max_leaves": [
+  2,
+  3,
+  4
+ ],
+ "grid_min_leaf_pct": [
+  5,
+  10
+ ]
+}

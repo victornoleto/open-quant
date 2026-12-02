@@ -1,0 +1,16 @@
+{
+ "tickers": "VTISIM TLTSIM GLDSIM",
+ "start_date": "2006-03-15",
+ "end_date": "2019-08-20",
+ "start_val": 10000,
+ "history_mode": "common",
+ "adj_inflation": true,
+ "normalization": "start",
+ "log_scale": true,
+ "show_trend": true,
+ "trend_mode": "fit",
+ "rolling_modes": {},
+ "rolling_years": 5,
+ "rolling_annualized": true,
+ "target_currency": "USD"
+}

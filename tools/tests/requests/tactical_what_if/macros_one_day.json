@@ -1,0 +1,300 @@
+{
+ "base_params": {
+  "name": "Example 1",
+  "start_date": "2015-01-01",
+  "end_date": "2019-12-31",
+  "start_val": 10000,
+  "adj_inflation": false,
+  "adjust_cashflows_for_inflation": false,
+  "annual_cashflow_growth_rate": 0.0,
+  "target_currency": "USD",
+  "benchmark_ticker": null,
+  "cashflow_legs": [],
+  "one_time_cashflows": [],
+  "rolling_window": 60,
+  "withdrawal_surface_include": false,
+  "withdrawal_surface_projection": "LOOP",
+  "withdrawal_surface_projection_min_years": 10.0,
+  "withdrawal_surface_start_years": 5.0,
+  "withdrawal_surface_end_years": 50.0,
+  "withdrawal_surface_step_years": 1.0,
+  "trading_cost": 0.0,
+  "short_term_tax_rate": 0.0,
+  "long_term_tax_rate": 0.0,
+  "tax_lot_method": "FIFO",
+  "include_turnover_taxes": false,
+  "signals": [
+   {
+    "tolerance": 1.0,
+    "tolerance_mode": "SYMMETRIC",
+    "tolerance_below": null,
+    "tolerance_above": null,
+    "name": "SPY > 200d SMA",
+    "use_total_return": true,
+    "indicator_1": {
+     "ticker": "SPYSIM",
+     "ticker_2": null,
+     "type": "Price",
+     "value": null,
+     "lookback": null,
+     "delay": null
+    },
+    "comparison": ">",
+    "indicator_2": {
+     "ticker": "SPYSIM",
+     "ticker_2": null,
+     "type": "SMA",
+     "value": null,
+     "lookback": 200,
+     "delay": null
+    }
+   },
+   {
+    "tolerance": null,
+    "tolerance_mode": "SYMMETRIC",
+    "tolerance_below": null,
+    "tolerance_above": null,
+    "name": "10Y treasury rising",
+    "use_total_return": true,
+    "indicator_1": {
+     "ticker": "",
+     "ticker_2": null,
+     "type": "T10Y",
+     "value": null,
+     "lookback": null,
+     "delay": null
+    },
+    "comparison": ">",
+    "indicator_2": {
+     "ticker": "",
+     "ticker_2": null,
+     "type": "T10Y",
+     "value": null,
+     "lookback": null,
+     "delay": 21
+    }
+   },
+   {
+    "tolerance": null,
+    "tolerance_mode": "SYMMETRIC",
+    "tolerance_below": null,
+    "tolerance_above": null,
+    "name": "GLD RSI < 90",
+    "use_total_return": true,
+    "indicator_1": {
+     "ticker": "GLDSIM",
+     "ticker_2": null,
+     "type": "RSI",
+     "value": null,
+     "lookback": 14,
+     "delay": null
+    },
+    "comparison": "<",
+    "indicator_2": {
+     "ticker": "",
+     "ticker_2": null,
+     "type": "Threshold",
+     "value": 90,
+     "lookback": null,
+     "delay": null
+    }
+   }
+  ],
+  "derived_signals": [
+   {
+    "tolerance": null,
+    "tolerance_mode": "SYMMETRIC",
+    "tolerance_below": null,
+    "tolerance_above": null,
+    "name": "VIX - VIX3M < 3",
+    "use_total_return": true,
+    "expr": {
+     "name": "VIX - VIX 3M",
+     "left": {
+      "type": "VIX",
+      "ticker": "",
+      "ticker_2": null,
+      "value": null,
+      "lookback": null,
+      "delay": null
+     },
+     "op": "SUB",
+     "right": {
+      "type": "VIX3M",
+      "ticker": "",
+      "ticker_2": null,
+      "value": null,
+      "lookback": null,
+      "delay": null
+     }
+    },
+    "comparison": "<",
+    "threshold": 1.0
+   }
+  ],
+  "aggregate_derived_signals": [],
+  "signal_display_order": [],
+  "combined_signals": [],
+  "mode": "BACKTEST",
+  "global_candidate_tickers": [],
+  "include_efficient_frontier": false,
+  "allocations": [
+   {
+    "name": "Risk On",
+    "signals": [
+     "SPY > 200d SMA",
+     "GLD RSI < 90",
+     "VIX - VIX3M < 3"
+    ],
+    "ops": [
+     "AND",
+     "AND"
+    ],
+    "nots": [
+     false,
+     false,
+     false
+    ],
+    "tickers": [
+     {
+      "ticker": "SPYSIM?L=3",
+      "percent": 50
+     },
+     {
+      "ticker": "GLDSIM",
+      "percent": 50
+     }
+    ],
+    "kind": "FIXED",
+    "rank_universe_tickers": [],
+    "rank_pairs": [],
+    "rank_metric": null,
+    "rank_selection": "TOP",
+    "rank_lookbacks": [],
+    "rank_lookback_aggregation": "EQUAL",
+    "rank_lookback_weights": [],
+    "rank_top_n": null,
+    "rank_threshold_comparison": null,
+    "rank_threshold_value": null,
+    "rank_threshold_reference_ticker": null,
+    "rank_fallback_ticker": null,
+    "rank_threshold_fallback_mode": "ALL_OR_NOTHING",
+    "rank_weighting": null,
+    "rank_score_tilt": null,
+    "rank_vol_lookback": null,
+    "rank_rp_vol_lookback": null,
+    "rank_rp_corr_lookback": null,
+    "rank_freq": null,
+    "rank_offset": null,
+    "candidate_tickers": [],
+    "optimize_objective": null,
+    "drag": 0,
+    "rebalance_freq": "Daily",
+    "rebalance_offset": 0,
+    "absolute_dev": 0,
+    "relative_dev": 0
+   },
+   {
+    "name": "Risk Off long bonds",
+    "signals": [
+     "10Y treasury rising"
+    ],
+    "ops": [],
+    "nots": [
+     true
+    ],
+    "tickers": [
+     {
+      "ticker": "ZROZSIM",
+      "percent": 100
+     }
+    ],
+    "kind": "FIXED",
+    "rank_universe_tickers": [],
+    "rank_pairs": [],
+    "rank_metric": null,
+    "rank_selection": "TOP",
+    "rank_lookbacks": [],
+    "rank_lookback_aggregation": "EQUAL",
+    "rank_lookback_weights": [],
+    "rank_top_n": null,
+    "rank_threshold_comparison": null,
+    "rank_threshold_value": null,
+    "rank_threshold_reference_ticker": null,
+    "rank_fallback_ticker": null,
+    "rank_threshold_fallback_mode": "ALL_OR_NOTHING",
+    "rank_weighting": null,
+    "rank_score_tilt": null,
+    "rank_vol_lookback": null,
+    "rank_rp_vol_lookback": null,
+    "rank_rp_corr_lookback": null,
+    "rank_freq": null,
+    "rank_offset": null,
+    "candidate_tickers": [],
+    "optimize_objective": null,
+    "drag": 0,
+    "rebalance_freq": "Daily",
+    "rebalance_offset": 0,
+    "absolute_dev": 0,
+    "relative_dev": 0
+   },
+   {
+    "name": "Risk Off short notes",
+    "signals": [],
+    "ops": [],
+    "nots": [],
+    "tickers": [
+     {
+      "ticker": "SHYSIM",
+      "percent": 100
+     }
+    ],
+    "kind": "FIXED",
+    "rank_universe_tickers": [],
+    "rank_pairs": [],
+    "rank_metric": null,
+    "rank_selection": "TOP",
+    "rank_lookbacks": [],
+    "rank_lookback_aggregation": "EQUAL",
+    "rank_lookback_weights": [],
+    "rank_top_n": null,
+    "rank_threshold_comparison": null,
+    "rank_threshold_value": null,
+    "rank_threshold_reference_ticker": null,
+    "rank_fallback_ticker": null,
+    "rank_threshold_fallback_mode": "ALL_OR_NOTHING",
+    "rank_weighting": null,
+    "rank_score_tilt": null,
+    "rank_vol_lookback": null,
+    "rank_rp_vol_lookback": null,
+    "rank_rp_corr_lookback": null,
+    "rank_freq": null,
+    "rank_offset": null,
+    "candidate_tickers": [],
+    "optimize_objective": null,
+    "drag": 0,
+    "rebalance_freq": "Daily",
+    "rebalance_offset": 0,
+    "absolute_dev": 0,
+    "relative_dev": 0
+   }
+  ],
+  "trading_freq": "Daily",
+  "trading_offset": 0
+ },
+ "include_model_snapshots": true,
+ "future_points": [
+  {
+   "date": "2020-01-02",
+   "ticker_returns": {
+    "GLD": 2.0,
+    "SPY": -3.0
+   },
+   "macro_levels": {
+    "T10Y": 2.5,
+    "VIX": 30.0,
+    "VIX3M": 25.0
+   }
+  }
+ ]
+}

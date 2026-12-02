@@ -1,0 +1,17 @@
+{
+"$.c_range[]": {"abs":0.16,"items":2,"lists":1,"max":0.11,"min":0.05,"n":2,"sum":0.16},
+"$.c_var": "1:bc1d53c79cc46408",
+"$.errors[]": {"items":0,"lists":1},
+"$.points_invalid": [228],
+"$.points_total": [1444],
+"$.points_valid": [1216],
+"$.series[]": {"items":4,"lists":1},
+"$.series[].c_value": [0.05,0.07,0.09,0.11],
+"$.series[].points[]": {"items":1216,"lists":4},
+"$.series[].points[][]": {"abs":894899455.777,"items":2432,"lists":1216,"max":1999517.14612,"min":5.0,"n":2432,"sum":894899455.777},
+"$.solved_var": "1:801acedf452843a5",
+"$.x_range[]": {"abs":40.0,"items":2,"lists":1,"max":35.0,"min":5.0,"n":2,"sum":40.0},
+"$.x_var": "1:e2590b997b1cb252",
+"$.y_range[]": {"abs":2100000.0,"items":2,"lists":1,"max":2000000.0,"min":100000.0,"n":2,"sum":2100000.0},
+"$.y_var": "1:a1588e2ca446da9f"
+}

@@ -1,0 +1,22 @@
+{
+"$.chart_data.Value[]": {"items":3,"lists":1},
+"$.chart_data.Value[][]": {"abs":397080413941.0,"items":1080,"lists":3,"max":1574985600,"min":4.87952692415,"n":1080,"sum":397080413941.0},
+"$.end_date": "1:3909c1d72e6fe563",
+"$.errors[]": {"items":0,"lists":1},
+"$.fit[]": {"items":2,"lists":1},
+"$.fit[][]": {"abs":369.997298362,"items":20,"lists":2,"max":91.2828647918,"min":4.87952692415,"n":20,"sum":369.997298362},
+"$.fit_poly": "1:2ece29719035f640",
+"$.fit_regressogram.binning": "1:0b11e1a39740d2ad",
+"$.fit_regressogram.bins[]": {"items":5,"lists":1},
+"$.fit_regressogram.bins[].annualized": "5:5500b0af127aa495",
+"$.fit_regressogram.bins[].count": [72,72,72,72,72],
+"$.fit_regressogram.bins[].left": [4.87952692415,8.31391444099,10.9908058401,14.6970820529,19.2643564672],
+"$.fit_regressogram.bins[].right": [8.31391444099,10.9908058401,14.6970820529,19.2643564672,91.2828647918],
+"$.fit_regressogram.bins[].value": [10.5154873849,11.886318498,14.0397410595,19.6643185975,27.5454289816],
+"$.fit_regressogram.statistic": "1:d2b64a3427b244c6",
+"$.formats[]": {"items":2,"lists":1,"other":2,"text":"a6130a44e4d835ee"},
+"$.names[]": {"items":2,"lists":1,"other":2,"text":"4eeaca03efae8203"},
+"$.segments[]": {"items":0,"lists":1},
+"$.start_date": "1:d43d388dbe8fc9c2",
+"$.strategy_start_date": "1:d43d388dbe8fc9c2"
+}

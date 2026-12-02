@@ -1,0 +1,25 @@
+{
+ "start_date": "1995-01-01",
+ "end_date": "2019-12-31",
+ "target_currency": "USD",
+ "frequency": "MONTHLY",
+ "rf_source": "FF3RF",
+ "preset_factors": [
+  "FF3MKT",
+  "FF3SMB",
+  "FF3HML"
+ ],
+ "custom_factors": [],
+ "portfolio": {
+  "name": "VBR",
+  "invest_dividends": true,
+  "rebalance_freq": "Yearly",
+  "rebalance_offset": 0,
+  "allocation": {
+   "VBRSIM": 100
+  },
+  "drag": 0,
+  "absolute_dev": 0,
+  "relative_dev": 0
+ }
+}

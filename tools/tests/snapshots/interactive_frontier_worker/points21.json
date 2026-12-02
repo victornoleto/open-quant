@@ -1,0 +1,15 @@
+{
+"$.max_return_index": [20],
+"$.max_sharpe_point.cagr": [11.4954607859],
+"$.max_sharpe_point.volatility": [10.6070335841],
+"$.max_sharpe_point.weights[]": {"abs":100.0,"items":4,"lists":1,"max":47.5272366797,"min":9.29761788059e-09,"n":4,"sum":100.0},
+"$.max_sharpe_ratio": [0.902507634969],
+"$.min_risk_index": [0],
+"$.model_version": "1:f572faa4eef7e0fc",
+"$.points[]": {"items":21,"lists":1},
+"$.points[].cagr": {"abs":207.535816818,"max":15.4943500357,"min":2.48507779917,"n":21,"sum":207.535816818},
+"$.points[].volatility": {"abs":198.159558352,"max":18.810723261,"min":0.0,"n":21,"sum":198.159558352},
+"$.points[].weights[]": {"abs":2100.0,"items":84,"lists":21,"max":100.0,"min":0.0,"n":84,"sum":2100.0},
+"$.target_feasible": "1:dab41f82fd9fb561",
+"$.target_point": "1:2ece29719035f640"
+}

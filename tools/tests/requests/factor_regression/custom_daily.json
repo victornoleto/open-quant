@@ -1,0 +1,43 @@
+{
+ "start_date": "2018-01-01",
+ "end_date": "2019-12-31",
+ "target_currency": "USD",
+ "frequency": "DAILY",
+ "rf_source": "TBILL",
+ "preset_factors": [
+  "TERM_LONG"
+ ],
+ "custom_factors": [
+  {
+   "name": "EQ",
+   "mode": "MINUS_RF",
+   "base_ticker": "VTISIM",
+   "other_ticker": null
+  },
+  {
+   "name": "SIZE",
+   "mode": "MINUS_TICKER",
+   "base_ticker": "IWMSIM",
+   "other_ticker": "VTISIM"
+  },
+  {
+   "name": "GOLD",
+   "mode": "RAW",
+   "base_ticker": "GLDSIM",
+   "other_ticker": null
+  }
+ ],
+ "portfolio": {
+  "name": "SPY/GLD",
+  "invest_dividends": true,
+  "rebalance_freq": "Quarterly",
+  "rebalance_offset": 0,
+  "allocation": {
+   "SPYSIM": 70,
+   "GLDSIM": 30
+  },
+  "drag": 0,
+  "absolute_dev": 0,
+  "relative_dev": 0
+ }
+}
