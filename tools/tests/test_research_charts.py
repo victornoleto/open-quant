@@ -1,7 +1,7 @@
 
 import pytest
 
-from oq_tools.features import research_charts as rc
+from oq_tools.tactical import research_charts as rc
 
 
 

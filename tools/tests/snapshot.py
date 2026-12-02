@@ -9,16 +9,27 @@ the digest. Requests that carry third-party data live in `cases/` beside the mar
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
 import math
+import pkgutil
 from pathlib import Path
 
-from oq_tools.features import market
+import oq_tools
+from oq_tools.core import market
 
 HERE = Path(__file__).parent
 REQUESTS = HERE / "requests"
 LOCAL = market.LOCAL / "cases"  # requests that carry third-party data (bars, fundamentals): kept beside the database
 SNAPSHOTS = HERE / "snapshots"
+# Stored cases name a tool by its bare module name (`backtest`); this finds the package of oq_tools that holds it.
+MODULES = {info.name.rsplit(".", 1)[1]: info.name
+           for info in pkgutil.walk_packages(oq_tools.__path__, "oq_tools.") if not info.ispkg}
+
+
+def module(name: str):
+    """The tool module `name` (`backtest`, `tactical`…), whichever package of oq_tools holds it."""
+    return importlib.import_module(MODULES[name])
 RTOL, ATOL = 1e-9, 1e-9
 SHORT = 5  # fields with up to this many numbers are stored value by value
 

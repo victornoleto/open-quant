@@ -4,7 +4,7 @@
 import numpy as np
 import pytest
 
-from oq_tools.features import backtest_optimizer as bo
+from oq_tools.optimization import backtest_optimizer as bo
 
 
 def test_projection_with_caps_below_one_stays_feasible():

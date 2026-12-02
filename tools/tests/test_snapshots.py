@@ -1,6 +1,5 @@
 """Every stored request runs through its tool and the result must match the stored digest (see `snapshot.py`)."""
 
-import importlib
 import sys
 
 import pytest
@@ -12,7 +11,7 @@ pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database n
 
 def optimal_leverage(inputs: dict) -> dict:
     """The Optimal Leverage page for one fund: grid, loose points, range boundaries, table and stationary CAGRs."""
-    from oq_tools.features import letf_calculator as lc
+    from oq_tools.letf import letf_calculator as lc
 
     def one(opt) -> dict:
         def boundary(which, volatility):
@@ -36,7 +35,7 @@ def optimal_leverage(inputs: dict) -> dict:
 
 def letf_page(inputs: dict) -> dict:
     """The LETF Calculator page for one fund: table, heat map, baseline, one grid per leverage and the contour lines."""
-    from oq_tools.features import letf_calculator as lc
+    from oq_tools.letf import letf_calculator as lc
 
     fund, grids = inputs["fund"], {}
     for _, leverage, *_ in inputs["contours"]:
@@ -59,8 +58,7 @@ RUNNERS = {"turnover_tax_tactical": ("turnover_tax", "tactical_report"),
 def run(case: str):
     folder = case.split("/")[0]
     runner = RUNNERS.get(folder, (folder, "run"))
-    tool = runner if callable(runner) else getattr(importlib.import_module(f"oq_tools.features.{runner[0]}"),
-                                                   runner[1])
+    tool = runner if callable(runner) else getattr(snapshot.module(runner[0]), runner[1])
     try:
         return tool(snapshot.request(case))
     except (ValueError, NotImplementedError) as error:  # a request the tool refuses is a snapshot too
@@ -68,7 +66,7 @@ def run(case: str):
 
 
 def call(module: str, entry: dict):
-    function = getattr(importlib.import_module(f"oq_tools.features.{module}"), entry["function"])
+    function = getattr(snapshot.module(module), entry["function"])
     try:
         return function(*entry["args"], **entry["kwargs"])
     except Exception as error:  # the refusal itself is the result

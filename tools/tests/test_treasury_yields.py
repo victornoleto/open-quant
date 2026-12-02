@@ -1,6 +1,6 @@
 import pytest
 
-from oq_tools.features import treasury_yields as ty
+from oq_tools.portfolio import treasury_yields as ty
 
 
 def test_run_rejects_invalid_source():

@@ -10,8 +10,12 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from oq_tools.features import analyze, backtest as bt, backtest_optimizer as bo, montecarlo, optimizer
-from oq_tools.features import portfolio_comparison, tickers
+from oq_tools.portfolio import analyze
+from oq_tools.core import backtest as bt
+from oq_tools.optimization import backtest_optimizer as bo, optimizer
+from oq_tools.retirement import montecarlo
+from oq_tools.portfolio import portfolio_comparison
+from oq_tools.core import tickers
 from oq_data import store
 
 pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")

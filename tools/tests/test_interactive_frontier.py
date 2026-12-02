@@ -3,7 +3,7 @@
 
 import pytest
 
-from oq_tools.features import interactive_frontier as inf
+from oq_tools.optimization import interactive_frontier as inf
 
 
 def test_seed_labels_and_cash():

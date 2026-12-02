@@ -3,8 +3,10 @@
 import pytest
 
 import snapshot
-from oq_tools.features import (backtest_optimizer, dual_signal, efficient_frontier, multi_tree, reject_unsupported,
-                                   signal, tactical, tvm)
+from oq_tools.optimization import backtest_optimizer, efficient_frontier
+from oq_tools.tactical import dual_signal, multi_tree, signal, tactical
+from oq_tools.core.validate import reject_unsupported
+from oq_tools.calculators import tvm
 
 
 def _body(name: str) -> dict:

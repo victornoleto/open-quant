@@ -4,7 +4,7 @@
 import pytest
 
 from oq_data import store
-from oq_tools.features import nine_sig as ns
+from oq_tools.portfolio import nine_sig as ns
 
 
 pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")

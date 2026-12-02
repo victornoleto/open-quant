@@ -4,7 +4,8 @@ import math
 
 import pytest
 
-from oq_tools.features import bond_etf, calculators as calc, investment_fee as fee, retirement_savings as rs, tvm
+from oq_tools.calculators import bond_etf, calculators as calc, investment_fee as fee, tvm
+from oq_tools.retirement import retirement_savings as rs
 
 
 # --- calculators ---

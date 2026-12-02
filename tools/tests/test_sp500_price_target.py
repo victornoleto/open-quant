@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from oq_tools.features import sp500_market as mk
+from oq_tools.valuation import sp500_market as mk
 
 RTOL, ATOL = 1e-12, 1e-12
 

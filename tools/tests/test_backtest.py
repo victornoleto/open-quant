@@ -8,13 +8,13 @@ import pytest
 
 import snapshot
 from oq_data import store
-from oq_tools.features.backtest import run
+from oq_tools.core.backtest import run
 
 
 
 
 def test_ur_uv_needs_window_and_random_modifiers_refuse():
-    from oq_tools.features import tickers
+    from oq_tools.core import tickers
 
     with pytest.raises(ValueError, match="backtest window"):
         tickers.series("SPYSIM?UR=9&UV=20")
@@ -23,14 +23,14 @@ def test_ur_uv_needs_window_and_random_modifiers_refuse():
 
 
 def test_bond_curve_requires_all_parameters():
-    from oq_tools.features import tickers
+    from oq_tools.core import tickers
 
     with pytest.raises(ValueError, match="YL, YH, ML and MH"):
         tickers.series("B!YL=DGS7&YH=DGS10&ML=7&M=8.4&E=0.15")
 
 
 def test_glide_weights_interpolate_in_trading_days():
-    from oq_tools.features.backtest import glide_weights, holding_label
+    from oq_tools.core.backtest import glide_weights, holding_label
     idx = pd.bdate_range("2020-01-01", periods=11)
     anchors = [{"date": "", "weights": [100, 0]}, {"date": str(idx[4].date()), "weights": [60, 40]},
                {"date": "", "weights": [0, 100]}]

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from oq_data import store
-from oq_tools.features import sequence_risk as sq
+from oq_tools.retirement import sequence_risk as sq
 
 pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 

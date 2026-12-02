@@ -2,7 +2,7 @@
 
 import pytest
 
-from oq_tools.features import chart
+from oq_tools.portfolio import chart
 
 
 

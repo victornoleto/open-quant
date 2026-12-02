@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from oq_data import store
-from oq_tools.features import letf_analysis as la
+from oq_tools.letf import letf_analysis as la
 
 pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 

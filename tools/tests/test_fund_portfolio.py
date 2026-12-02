@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from oq_tools.features import fund_portfolio as fp
+from oq_tools.calculators import fund_portfolio as fp
 
 TWO, THREE = fp.two_default_plan(), fp.three_default_plan()
 EXPOSURES_2 = {"mode": "exposures", "exposureA": 120, "exposureB": 60, "expense": 0}

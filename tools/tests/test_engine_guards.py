@@ -7,8 +7,10 @@ import pytest
 
 import snapshot
 from oq_data import store
-from oq_tools.features import backtest_optimizer as bo
-from oq_tools.features import efficient_frontier, letf_analysis, sp500_market, walk_forward as wf
+from oq_tools.optimization import backtest_optimizer as bo
+from oq_tools.optimization import efficient_frontier, walk_forward as wf
+from oq_tools.letf import letf_analysis
+from oq_tools.valuation import sp500_market
 
 pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 

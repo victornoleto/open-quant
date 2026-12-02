@@ -1,6 +1,6 @@
 import pytest
 
-from oq_tools.features import pca
+from oq_tools.factors import pca
 
 
 

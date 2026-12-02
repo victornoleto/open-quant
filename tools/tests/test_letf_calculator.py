@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from oq_tools.features import letf_calculator as lc
+from oq_tools.letf import letf_calculator as lc
 
 RTOL, ATOL = 1e-12, 1e-12
 
