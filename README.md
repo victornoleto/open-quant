@@ -26,11 +26,13 @@ print(result["stats"][0]["cagr"])
 One module per tool, each with a `run(body)`, grouped in packages of `tools/src/oq_tools/`:
 
 - **core**: `backtest`, `tickers` (series and synthetic tickers), `validate` (request checks), `market` (table helpers
-  over `oq_data.store`)
+  over `oq_data.store`; real ETFs from daily bars), `sim` (share-based simulator: next-open fills, rebalancing band,
+  Brazilian tax)
 - **portfolio**: `analyze`, `portfolio_comparison`, `dividend_analyzer`, `lumpsum_dca`, `nine_sig`,
   `rebalancing_sensitivity`, `total_real_returns`, `treasury_yields`, `chart`
 - **tactical**: `tactical`, `tactical_optimize`, `tactical_ranked`, `tactical_dca`, `tactical_what_if`, `grid_search`,
-  `signal`, `dual_signal`, `multi_tree`, `research_charts`, `turnover_tax`
+  `signal`, `dual_signal`, `multi_tree`, `research_charts`, `turnover_tax`, `symphony` (Composer strategy trees,
+  netted exposure, traded by `sim`)
 - **optimization**: `optimizer`, `efficient_frontier`, `backtest_optimizer`, `interactive_frontier`, `walk_forward`,
   `mc_optimizer`
 - **retirement**: `montecarlo`, `lifecycle`, `withdrawal_policies`, `swr_calculator`, `sequence_risk`,
