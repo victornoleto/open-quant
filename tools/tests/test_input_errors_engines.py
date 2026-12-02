@@ -11,7 +11,7 @@ from test_input_errors import _body, _raises
 
 
 def test_monte_carlo_inputs():
-    from open_quant_tools.features import montecarlo
+    from oq_tools.features import montecarlo
 
     body = _body("montecarlo/one_block_withdraw_fixed")
     _raises(montecarlo.run, body, [({"optimization": {"objective": "MAX_SHARPE"}}, NotImplementedError, "optimization"),
@@ -19,7 +19,7 @@ def test_monte_carlo_inputs():
 
 
 def test_rebalancing_sensitivity_inputs():
-    from open_quant_tools.features import rebalancing_sensitivity as rs
+    from oq_tools.features import rebalancing_sensitivity as rs
 
     body = _body("rebalancing_sensitivity/sixty_forty_bands")
     asym = {"absolute_band_sweep": {**body["absolute_band_sweep"], "asymmetric_enabled": True}}
@@ -31,7 +31,7 @@ def test_rebalancing_sensitivity_inputs():
 
 
 def test_grid_search_and_what_if_inputs():
-    from open_quant_tools.features import grid_search, tactical_what_if as wi
+    from oq_tools.features import grid_search, tactical_what_if as wi
 
     grid = _body("grid_search/sma_ticker_window")
     with pytest.raises(NotImplementedError, match="USD"):
@@ -46,7 +46,7 @@ def test_grid_search_and_what_if_inputs():
 
 
 def test_pca_and_total_real_returns_need_common_history():
-    from open_quant_tools.features import pca, total_real_returns as trr
+    from oq_tools.features import pca, total_real_returns as trr
 
     body = _body("pca/corr_monthly")
     _raises(pca.run, body, [({"start_date": "1900-01-01", "end_date": "1900-12-31"}, ValueError, "no data in the window"),
@@ -56,7 +56,7 @@ def test_pca_and_total_real_returns_need_common_history():
 
 
 def test_horizon_longer_than_the_history():
-    from open_quant_tools.features import dynamic_withdrawal as dw, sequence_risk, swr_calculator, treasury_yields
+    from oq_tools.features import dynamic_withdrawal as dw, sequence_risk, swr_calculator, treasury_yields
 
     with pytest.raises(ValueError, match="shorter than the horizon"):
         sequence_risk.run({**_body("sequence_risk/spy_nominal"), "horizon_years": 60})
@@ -70,7 +70,7 @@ def test_horizon_longer_than_the_history():
 
 
 def test_turnover_tax_and_tactical_dca_inputs():
-    from open_quant_tools.features import tactical_dca, turnover_tax
+    from oq_tools.features import tactical_dca, turnover_tax
 
     body = _body("turnover_tax/taxes_fifo")
     port = {**body["base_params"]["backtests"][0], "cashflow_allocation": {"withdrawals": "TICKER_ORDER"}}
@@ -84,7 +84,7 @@ def test_turnover_tax_and_tactical_dca_inputs():
 
 
 def test_tactical_optimize_inputs():
-    from open_quant_tools.features import tactical_optimize as opt
+    from oq_tools.features import tactical_optimize as opt
 
     body = _body("tactical/optimize_cagr")
     first = body["allocations"][0]
@@ -93,7 +93,7 @@ def test_tactical_optimize_inputs():
 
 
 def test_optimizer_infeasible_constraints():
-    from open_quant_tools.features import optimizer
+    from oq_tools.features import optimizer
 
     body = _body("optimizer/sharpe_limits_cash")
     _raises(optimizer.run, body, [
@@ -109,7 +109,7 @@ def test_optimizer_infeasible_constraints():
 
 
 def test_js_arithmetic_of_the_leverage_calculator():
-    from open_quant_tools.features import letf_calculator as lc
+    from oq_tools.features import letf_calculator as lc
 
     assert math.isnan(lc._log1p(-2)) and math.isnan(lc._log1p(math.nan)) and lc._log1p(-1) == -math.inf
     assert lc._expm1(1e6) == math.inf
@@ -120,7 +120,7 @@ def test_js_arithmetic_of_the_leverage_calculator():
 
 
 def test_policy_reviews_start_after_the_first_full_period():
-    from open_quant_tools.features import withdrawal_policies as wp
+    from oq_tools.features import withdrawal_policies as wp
 
     assert wp._reviews(5, "DAILY").all()
     monthly = wp._reviews(64, "MONTHLY")
@@ -128,7 +128,7 @@ def test_policy_reviews_start_after_the_first_full_period():
 
 
 def test_analyze_window_shorter_than_the_rolling_window():
-    from open_quant_tools.features import analyze
+    from oq_tools.features import analyze
 
     short = analyze.run({**_body("analyze/etfs_2008"), "start_date": "2023-06-01"})
     charts = short["charts"]  # 7 months against a 60-month window: empty series, and no annual statistics
@@ -137,7 +137,7 @@ def test_analyze_window_shorter_than_the_rolling_window():
 
 
 def test_mc_optimizer_uniform_inverse_cdf():
-    from open_quant_tools.features import mc_optimizer
+    from oq_tools.features import mc_optimizer
 
     u = np.array([0.0, 0.25, 1.0])
     assert mc_optimizer._ppf({"shape": "UNIFORM", "low": 2, "high": 6}, u).tolist() == [2.0, 3.0, 6.0]
@@ -149,7 +149,7 @@ def _spread_fit(sw: float, sp: float, fr: np.ndarray, leverage: float = 3.0):
     """Synthetic fund that follows the model exactly: daily return = L·x − SW·(L−1)/252·(FR + SP) − ER/252."""
     import types
 
-    from open_quant_tools.features import letf_slippage as ls
+    from oq_tools.features import letf_slippage as ls
 
     n = len(fr)
     x = np.sin(np.arange(n)) * 1.5
@@ -161,7 +161,7 @@ def _spread_fit(sw: float, sp: float, fr: np.ndarray, leverage: float = 3.0):
 
 
 def test_letf_slippage_spread_and_swap_fit_modes():
-    from open_quant_tools.features import letf_slippage as ls
+    from oq_tools.features import letf_slippage as ls
 
     rising = np.linspace(0.5, 4.0, 400)  # financing rate that moves enough to fit SW and the spread together
     both = _spread_fit(1.2, 0.5, rising)
@@ -184,7 +184,7 @@ def test_letf_slippage_spread_and_swap_fit_modes():
 # --- Efficient Frontier and Backtest Optimizer ---
 
 def test_frontier_objectives_without_a_stored_case_still_form_a_frontier():
-    from open_quant_tools.features import efficient_frontier as ef
+    from oq_tools.features import efficient_frontier as ef
 
     body = {**_body("efficient_frontier/rolling_cagr"), "start_date": "2005-01-01", "end_date": "2010-12-31"}
     assert np.isnan(ef._pick(np.empty((0, 3)), 10)).all()
@@ -199,7 +199,7 @@ def test_frontier_objectives_without_a_stored_case_still_form_a_frontier():
 
 
 def test_backtest_optimizer_infeasible_weight_limits():
-    from open_quant_tools.features import backtest_optimizer as bo
+    from oq_tools.features import backtest_optimizer as bo
 
     body = _body("backtest_optimizer/sharpe_limits")
     _raises(bo.run, body, [({"min_weights": [50, 40, 30, None]}, ValueError, "infeasible"),
@@ -209,7 +209,7 @@ def test_backtest_optimizer_infeasible_weight_limits():
 
 
 def test_backtest_optimizer_projection_and_refinement_edges():
-    from open_quant_tools.features import backtest_optimizer as bo
+    from oq_tools.features import backtest_optimizer as bo
 
     space = bo.Space({"min_weight_if_included": 10}, 3)
     assert space.project(np.zeros(3)).tolist() == [1.0, 0.0, 0.0]  # nothing to rank: the first asset takes it all
@@ -224,7 +224,7 @@ def test_backtest_optimizer_projection_and_refinement_edges():
 # --- Dividend Portfolio Analyzer ---
 
 def test_dividend_match_mode_edges():
-    from open_quant_tools.features import dividend_analyzer as da
+    from oq_tools.features import dividend_analyzer as da
 
     body = _body("dividend_analyzer/tlt_match_qqqsim")
     other = lambda **change: {**body, "comparison": {**body["comparison"],
@@ -251,7 +251,7 @@ def _ledger(res: dict) -> list[dict]:
 
 
 def test_nine_sig_review_edges():
-    from open_quant_tools.features import nine_sig as ns
+    from oq_tools.features import nine_sig as ns
 
     quarterly, daily = _ledger(ns.run(_nine_sig())), _ledger(ns.run(_nine_sig(review_frequency="Daily")))
     assert len(daily) > 50 * len(quarterly)  # one review per session
@@ -266,7 +266,7 @@ def test_nine_sig_review_edges():
 
 
 def test_nine_sig_target_stays_flat_after_the_last_review_of_the_data():
-    from open_quant_tools.features import nine_sig as ns
+    from oq_tools.features import nine_sig as ns
 
     body = _nine_sig()
     res = ns.run({**body, "parameters": {**body["parameters"], "start_date": "2025-01-01", "end_date": "2030-01-01"}})
@@ -278,7 +278,7 @@ def test_nine_sig_target_stays_flat_after_the_last_review_of_the_data():
 
 
 def test_nine_sig_compares_with_a_regular_portfolio_of_two_assets():
-    from open_quant_tools.features import nine_sig as ns
+    from oq_tools.features import nine_sig as ns
 
     body = _body("nine_sig/plain")
     regular = {"id": "reg", "name": "mix", "kind": "REGULAR", "parameters": {
@@ -295,7 +295,7 @@ def _success_groups(res: dict) -> dict:
 
 
 def test_lifecycle_phase_modes_without_a_stored_case():
-    from open_quant_tools.features import lifecycle as lc
+    from oq_tools.features import lifecycle as lc
 
     body = _body("lifecycle/accumulate_coast_withdraw")
     accumulate, coast, withdraw = body["phases"]
@@ -316,7 +316,7 @@ def test_lifecycle_phase_modes_without_a_stored_case():
 
 
 def test_swr_calculator_portfolio_shapes():
-    from open_quant_tools.features import swr_calculator as sw
+    from oq_tools.features import swr_calculator as sw
 
     level3 = _body("swr_calculator/level3")
     port = level3["portfolios"][0]
@@ -331,7 +331,7 @@ def test_swr_calculator_portfolio_shapes():
 # --- Turnover, Walk-Forward, Monte Carlo ---
 
 def test_turnover_report_skips_tickers_without_sales():
-    from open_quant_tools.features import turnover_tax as tt
+    from oq_tools.features import turnover_tax as tt
 
     body = _body("turnover_tax/taxes_fifo")
     port = {**body["base_params"]["backtests"][0], "allocation": {"SPY": 60, "TLT": 40, "GLD": 0}}
@@ -340,7 +340,7 @@ def test_turnover_report_skips_tickers_without_sales():
 
 
 def test_walk_forward_without_rebalancing_between_optimizations():
-    from open_quant_tools.features import walk_forward as wf
+    from oq_tools.features import walk_forward as wf
 
     body = _body("walk_forward/invvol_quarterly")
     monthly, never = wf.run(body), wf.run({**body, "rebalance_freq": "None"})
@@ -349,7 +349,7 @@ def test_walk_forward_without_rebalancing_between_optimizations():
 
 
 def test_monte_carlo_balance_helper_without_a_paid_ledger():
-    from open_quant_tools.features import montecarlo as mc
+    from oq_tools.features import montecarlo as mc
 
     R = np.zeros((2, 3, 1))
     flow = np.array([[0.0, -40.0, -100.0], [0.0, 10.0, 0.0]])
@@ -360,7 +360,7 @@ def test_monte_carlo_balance_helper_without_a_paid_ledger():
 # --- LETF Calculator contours ---
 
 def test_contour_lines_on_grids_the_page_tables_never_produce():
-    from open_quant_tools.features import letf_calculator as lc
+    from oq_tools.features import letf_calculator as lc
 
     nan = math.nan
     row = lambda left, mid, right: [left] + [mid] * 9 + [right]
@@ -375,7 +375,7 @@ def test_contour_lines_on_grids_the_page_tables_never_produce():
 # --- Tactical optimize, grid search, optimizers ---
 
 def test_tactical_optimize_needs_days_in_the_allocation():
-    from open_quant_tools.features import tactical_optimize as opt
+    from oq_tools.features import tactical_optimize as opt
 
     body = _body("tactical/optimize_sharpe")
     signal = body["signals"][0]
@@ -385,7 +385,7 @@ def test_tactical_optimize_needs_days_in_the_allocation():
 
 
 def test_optimizer_without_volatility_or_return_constraints():
-    from open_quant_tools.features import optimizer
+    from oq_tools.features import optimizer
 
     body = _body("optimizer/sharpe_limits_cash")
     capped = optimizer.run(body)
@@ -395,7 +395,7 @@ def test_optimizer_without_volatility_or_return_constraints():
 
 
 def test_tactical_dca_day_without_a_matching_rule_buys_nothing():
-    from open_quant_tools.features import tactical_dca
+    from oq_tools.features import tactical_dca
 
     body = _body("tactical_dca/presets")
     ladder = body["strategies"][-1]
@@ -406,7 +406,7 @@ def test_tactical_dca_day_without_a_matching_rule_buys_nothing():
 
 
 def test_mc_optimizer_short_frontier_is_returned_whole():
-    from open_quant_tools.features import mc_optimizer as mco
+    from oq_tools.features import mc_optimizer as mco
 
     body = _body("mc_optimizer/sampled_corr_deps_frontier")
     scenarios = mco.sample(body)
@@ -417,7 +417,7 @@ def test_mc_optimizer_short_frontier_is_returned_whole():
 
 
 def test_grid_search_starts_every_combination_on_the_latest_first_day():
-    from open_quant_tools.features import grid_search as gs
+    from oq_tools.features import grid_search as gs
 
     body = _body("grid_search/sma_ticker_window")
     base = body["base_params"]
@@ -433,7 +433,7 @@ def test_grid_search_starts_every_combination_on_the_latest_first_day():
 
 
 def test_leverage_curve_stops_once_the_fund_is_wiped_out():
-    from open_quant_tools.features import letf_analysis as la
+    from oq_tools.features import letf_analysis as la
 
     body = {**_body("letf_analysis/spy_crisis_3x"), "underlying_ticker": "QQQ", "start_date": "2000-03-01", "end_date": "2002-10-01"}
     res = la.run(body)

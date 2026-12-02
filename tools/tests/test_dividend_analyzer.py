@@ -5,10 +5,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from open_quant_tools import store
-from open_quant_tools.features.dividend_analyzer import _run_match
+from oq_data import store
+from oq_tools.features.dividend_analyzer import _run_match
 
-pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (docs/data.md)")
+pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 
 
 

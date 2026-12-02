@@ -25,7 +25,7 @@ import math
 
 import numpy as np
 
-from open_quant_tools.features import mc_optimizer as mc
+from oq_tools.features import mc_optimizer as mc
 from .validate import checked
 
 OBJECTIVES = {"Maximize CAGR": "cagr", "Minimize Volatility": "vol", "Maximize Sharpe": "sharpe"}

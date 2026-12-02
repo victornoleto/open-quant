@@ -8,10 +8,10 @@ import importlib
 import pytest
 
 import snapshot
-from open_quant_tools import store
-from open_quant_tools.features import validate
+from oq_data import store
+from oq_tools.features import validate
 
-pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (docs/data.md)")
+pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 
 
 def walk(x, f, path=()):
@@ -109,7 +109,7 @@ def _smallest() -> dict[str, str]:
 
 def _module(tool: str):
     try:
-        return importlib.import_module(f"open_quant_tools.features.{tool}")
+        return importlib.import_module(f"oq_tools.features.{tool}")
     except ModuleNotFoundError:
         return None  # a folder that names a function of another module
 
@@ -156,7 +156,7 @@ def test_validation_rules():
 
 
 def test_windows_with_too_little_history_raise():
-    from open_quant_tools.features import dual_signal, factor_regression, mc_optimizer, pca, tactical, total_real_returns
+    from oq_tools.features import dual_signal, factor_regression, mc_optimizer, pca, tactical, total_real_returns
 
     two_sessions = {"start_date": "2015-06-02", "end_date": "2015-06-03"}
     for module, name in ((pca, "pca/sims3"), (factor_regression, "factor_regression/spy_ff3")):
@@ -169,7 +169,7 @@ def test_windows_with_too_little_history_raise():
     optimizer_body = _smallest_body(mc_optimizer)
     with pytest.raises(ValueError, match="no assumptions"):
         mc_optimizer.run({**optimizer_body, "tickers": optimizer_body["tickers"] + ["ZZZZ"]})
-    from open_quant_tools.features import backtest
+    from oq_tools.features import backtest
 
     simulated = _smallest_body(backtest)
     price_only = {**simulated["backtests"][0], "allocation": {"SPYSIM": 100}, "invest_dividends": False}

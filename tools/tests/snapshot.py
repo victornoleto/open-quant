@@ -3,7 +3,7 @@
 A snapshot is a compact digest of a result: for every field path (list positions collapsed), the values themselves when
 there are at most 5, otherwise how many there are, their sum, sum of absolute values, minimum and maximum; non-numeric
 values go into a hash. A change above 1e-9 of a field (relative to its magnitude) changes the digest. `tests/requests/<case>.json` holds the request, `tests/snapshots/<case>.json`
-the digest. Requests that carry third-party data live in `cases/` beside the market database instead. Regenerate after an intended change of behaviour: `uv run python tests/test_snapshots.py [case-prefix]`.
+the digest. Requests that carry third-party data live in `cases/` beside the market database instead. Regenerate after an intended change of behaviour: `uv run python tools/tests/test_snapshots.py [case-prefix]`.
 """
 
 from __future__ import annotations
@@ -13,11 +13,11 @@ import json
 import math
 from pathlib import Path
 
-from open_quant_tools import store
+from oq_tools.features import market
 
 HERE = Path(__file__).parent
 REQUESTS = HERE / "requests"
-LOCAL = store.DB.parent / "cases"  # requests that carry third-party data (bars, fundamentals): kept beside the database
+LOCAL = market.LOCAL / "cases"  # requests that carry third-party data (bars, fundamentals): kept beside the database
 SNAPSHOTS = HERE / "snapshots"
 RTOL, ATOL = 1e-9, 1e-9
 SHORT = 5  # fields with up to this many numbers are stored value by value
@@ -125,7 +125,7 @@ def _text_infinities(fields: dict) -> dict:
 def check(case: str, result) -> None:
     """Compares the digest of `result` with the stored one of `case`."""
     path = SNAPSHOTS / f"{case}.json"
-    assert path.exists(), f"no snapshot for {case}: run `uv run python tests/test_snapshots.py {case}`"
+    assert path.exists(), f"no snapshot for {case}: run `uv run python tools/tests/test_snapshots.py {case}`"
     diffs = differences(_text_infinities(digest(result)), json.loads(path.read_text()))
     assert not diffs, f"{case}: {len(diffs)} field(s) changed\n" + "\n".join(diffs[:30])
 

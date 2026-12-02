@@ -15,7 +15,7 @@ import copy
 import json
 from datetime import date, timedelta
 
-from .. import store
+from . import market
 from .validate import checked
 
 NOTES_TIMING = [
@@ -353,7 +353,7 @@ def extend_periods(projection: dict) -> list[dict]:
 def _texts() -> dict:
     """Metric definitions and notes attached to the operating-model projection: an optional file beside the market
     database (`value_investing_texts.json`, `{"metrics": [...], "notes": [...]}`)."""
-    path = store.DB.parent / "value_investing_texts.json"
+    path = market.LOCAL / "value_investing_texts.json"
     return json.loads(path.read_text()) if path.exists() else {"metrics": [], "notes": []}
 
 

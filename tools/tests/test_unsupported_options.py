@@ -3,7 +3,7 @@
 import pytest
 
 import snapshot
-from open_quant_tools.features import (backtest_optimizer, dual_signal, efficient_frontier, multi_tree, reject_unsupported,
+from oq_tools.features import (backtest_optimizer, dual_signal, efficient_frontier, multi_tree, reject_unsupported,
                                    signal, tactical, tvm)
 
 

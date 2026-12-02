@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 import snapshot
-from open_quant_tools.features import backtest as bt
+from oq_tools.features import backtest as bt
 
 
 def _body(name: str) -> dict:

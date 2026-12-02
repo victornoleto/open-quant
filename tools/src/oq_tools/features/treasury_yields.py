@@ -22,8 +22,8 @@ from functools import cache
 import numpy as np
 import pandas as pd
 
-from .. import store
-from ..store import load_fred, load_indicator
+from oq_data import store
+from .market import load_fred, load_indicator
 from . import tickers
 from .validate import checked
 

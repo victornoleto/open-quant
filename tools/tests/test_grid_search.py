@@ -2,10 +2,10 @@
 import pytest
 
 import snapshot
-from open_quant_tools.features import backtest as bt
-from open_quant_tools.features import grid_search as gs
-from open_quant_tools.features import tactical
-from open_quant_tools.features.tactical import run as tactical_run
+from oq_tools.features import backtest as bt
+from oq_tools.features import grid_search as gs
+from oq_tools.features import tactical
+from oq_tools.features.tactical import run as tactical_run
 
 
 CASE = "grid_search/sma_ticker_window"

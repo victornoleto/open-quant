@@ -5,10 +5,10 @@ import math
 import numpy as np
 import pytest
 
-from open_quant_tools import store
-from open_quant_tools.features import letf_analysis as la
+from oq_data import store
+from oq_tools.features import letf_analysis as la
 
-pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (docs/data.md)")
+pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 
 
 

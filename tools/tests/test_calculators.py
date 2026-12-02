@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from open_quant_tools.features import bond_etf, calculators, fund_portfolio as fp, investment_fee, retirement_savings
+from oq_tools.features import bond_etf, calculators, fund_portfolio as fp, investment_fee, retirement_savings
 
 RTOL, ATOL = 1e-12, 1e-12
 

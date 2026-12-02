@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 import snapshot
-from open_quant_tools.features import factor_regression, lumpsum_dca
+from oq_tools.features import factor_regression, lumpsum_dca
 
 
 def _body(name: str) -> dict:
@@ -95,7 +95,7 @@ def _measures(body: dict, index: int, **change) -> dict:
 
 
 def test_research_charts_inputs():
-    from open_quant_tools.features import research_charts as rc
+    from oq_tools.features import research_charts as rc
 
     rel = _body("research_charts/relationship")
     _raises(rc.run, rel, [({"observation": "x"}, ValueError, "observation"),
@@ -110,7 +110,7 @@ def test_research_charts_inputs():
 
 
 def test_research_charts_missing_values_carry_a_reason():
-    from open_quant_tools.features import research_charts as rc
+    from oq_tools.features import research_charts as rc
 
     derived = _body("research_charts/derived_spread")
     # 30-year trailing window: no history, so the derived measure built on it has no input either
@@ -129,7 +129,7 @@ def test_research_charts_missing_values_carry_a_reason():
 
 
 def test_research_charts_window_before_a_ticker_exists():
-    from open_quant_tools.features import research_charts as rc
+    from oq_tools.features import research_charts as rc
 
     rel = _body("research_charts/relationship")
     early = rc.run({**rel, "start_date": "1995-01-01", "end_date": "2003-12-31"})
@@ -140,7 +140,7 @@ def test_research_charts_window_before_a_ticker_exists():
 
 
 def test_research_charts_event_cooldown():
-    from open_quant_tools.features import research_charts as rc
+    from oq_tools.features import research_charts as rc
 
     crossing = _body("research_charts/vix_crossing")
     free = rc.run({**crossing, "event": {**crossing["event"], "cooldown": 0}})
@@ -150,7 +150,7 @@ def test_research_charts_event_cooldown():
 
 
 def test_research_charts_statistics_and_universe():
-    from open_quant_tools.features import research_charts as rc
+    from oq_tools.features import research_charts as rc
 
     assert rc._stat(np.array([]), "ARITH") is None and rc._stat(np.array([1.0, 3.0, 20.0]), "MEDIAN") == 3.0
     assert rc._stat(np.array([10.0, -10.0]), "GEOM") == pytest.approx((math.sqrt(1.1 * 0.9) - 1) * 100)
@@ -163,7 +163,7 @@ def test_research_charts_statistics_and_universe():
 # --- Tactical ---
 
 def test_tactical_inputs():
-    from open_quant_tools.features import tactical, tactical_ranked
+    from oq_tools.features import tactical, tactical_ranked
 
     body = _body("tactical/sma_tolerance")
     macd = {**body, "signals": [{**body["signals"][0], "indicator_1": {**body["signals"][0]["indicator_1"], "type": "MACD"}}]
@@ -184,7 +184,7 @@ def test_tactical_inputs():
 
 
 def test_tactical_tolerance_state_skips_days_without_a_signal():
-    from open_quant_tools.features import tactical
+    from oq_tools.features import tactical
 
     index = pd.bdate_range("2024-01-01", periods=6)
     left = pd.Series([np.nan, 100.0, 104.0, 106.0, 97.0, 94.0], index=index)
@@ -194,7 +194,7 @@ def test_tactical_tolerance_state_skips_days_without_a_signal():
 
 
 def test_tactical_signal_charts_follow_the_display_order():
-    from open_quant_tools.features import tactical
+    from oq_tools.features import tactical
 
     body = _body("tactical/window_1990")
     names = [c["name"] for c in tactical.run(body)["signal_charts"]]
@@ -204,7 +204,7 @@ def test_tactical_signal_charts_follow_the_display_order():
 
 
 def test_ranked_selection_edges():
-    from open_quant_tools.features import tactical_ranked as rk
+    from oq_tools.features import tactical_ranked as rk
 
     a = {**_body("tactical/ranked_threshold")["allocations"][0], "rank_threshold_comparison": None}
     pairs = [r for r, _ in rk.pairs(a)]
@@ -220,7 +220,7 @@ def test_ranked_selection_edges():
     assert set(out) == set(pairs[:2]) and sum(out.values()) == pytest.approx(2 / 3)
     single = _body("tactical/ranked_risk_parity")
     one = {**single, "allocations": [{**single["allocations"][0], "rank_top_n": 1}] + single["allocations"][1:]}
-    from open_quant_tools.features import tactical
+    from oq_tools.features import tactical
 
     assert tactical.run(one)["stats"][0]["cagr"] is not None  # one asset under risk parity is simply 100%
 
@@ -228,7 +228,7 @@ def test_ranked_selection_edges():
 # --- Signals ---
 
 def test_signal_inputs():
-    from open_quant_tools.features import multi_tree, signal
+    from oq_tools.features import multi_tree, signal
 
     body = _body("signal/daily_1990")
     sig, fwd = body["signals"][0], body["forwards"][0]
@@ -249,7 +249,7 @@ def test_signal_inputs():
 
 
 def test_tree_stops_growing_when_no_leaf_can_be_split():
-    from open_quant_tools.features import multi_tree
+    from oq_tools.features import multi_tree
 
     tree = _body("multi_tree/mae_arith")
     capped = multi_tree.run({**tree, "max_leaves": 4})
@@ -261,7 +261,7 @@ def test_tree_stops_growing_when_no_leaf_can_be_split():
 # --- Tickers ---
 
 def test_ticker_modifier_errors():
-    from open_quant_tools.features import tickers
+    from oq_tools.features import tickers
 
     with pytest.raises(NotImplementedError, match="bond"):
         tickers.series("B!Y=DGS10&M=10&ZZ=1")
@@ -279,7 +279,7 @@ def test_ticker_modifier_errors():
 # --- Chart ---
 
 def test_chart_inputs():
-    from open_quant_tools.features import chart
+    from oq_tools.features import chart
 
     body = {"symbol": "SCHD", "interval": "1d", "adjustment": "split"}
     bars = [{"time": "2024-01-02", "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 10}]
@@ -297,7 +297,7 @@ def test_chart_inputs():
 
 
 def test_tactical_window_with_a_single_session_keeps_its_only_decision():
-    from open_quant_tools.features import tactical
+    from oq_tools.features import tactical
 
     body = {**_body("tactical/sma_no_tolerance"), "start_date": ""}
     first_day = tactical.path(body)["px"].index[0]  # first session with every signal available
@@ -306,7 +306,7 @@ def test_tactical_window_with_a_single_session_keeps_its_only_decision():
 
 
 def test_tree_reports_the_mean_of_metrics_that_are_not_returns():
-    from open_quant_tools.features import multi_tree
+    from oq_tools.features import multi_tree
 
     tree = _body("multi_tree/mae_arith")
     root = multi_tree.run({**tree, "forwards": [{**tree["forwards"][0], "metric": "WIN_RATE"}]})["nodes"][0]

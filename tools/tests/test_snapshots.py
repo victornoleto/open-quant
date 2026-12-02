@@ -6,13 +6,13 @@ import sys
 import pytest
 
 import snapshot
-from open_quant_tools import store
+from oq_data import store
 
-pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (docs/data.md)")
+pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 
 def optimal_leverage(inputs: dict) -> dict:
     """The Optimal Leverage page for one fund: grid, loose points, range boundaries, table and stationary CAGRs."""
-    from open_quant_tools.features import letf_calculator as lc
+    from oq_tools.features import letf_calculator as lc
 
     def one(opt) -> dict:
         def boundary(which, volatility):
@@ -36,7 +36,7 @@ def optimal_leverage(inputs: dict) -> dict:
 
 def letf_page(inputs: dict) -> dict:
     """The LETF Calculator page for one fund: table, heat map, baseline, one grid per leverage and the contour lines."""
-    from open_quant_tools.features import letf_calculator as lc
+    from oq_tools.features import letf_calculator as lc
 
     fund, grids = inputs["fund"], {}
     for _, leverage, *_ in inputs["contours"]:
@@ -59,7 +59,7 @@ RUNNERS = {"turnover_tax_tactical": ("turnover_tax", "tactical_report"),
 def run(case: str):
     folder = case.split("/")[0]
     runner = RUNNERS.get(folder, (folder, "run"))
-    tool = runner if callable(runner) else getattr(importlib.import_module(f"open_quant_tools.features.{runner[0]}"),
+    tool = runner if callable(runner) else getattr(importlib.import_module(f"oq_tools.features.{runner[0]}"),
                                                    runner[1])
     try:
         return tool(snapshot.request(case))
@@ -68,7 +68,7 @@ def run(case: str):
 
 
 def call(module: str, entry: dict):
-    function = getattr(importlib.import_module(f"open_quant_tools.features.{module}"), entry["function"])
+    function = getattr(importlib.import_module(f"oq_tools.features.{module}"), entry["function"])
     try:
         return function(*entry["args"], **entry["kwargs"])
     except Exception as error:  # the refusal itself is the result
@@ -91,7 +91,7 @@ def test_direct_calls_match_snapshot(case):
     snapshot.check(case, calls(case))
 
 
-if __name__ == "__main__":  # regenerate: uv run python tests/test_snapshots.py [case-prefix]
+if __name__ == "__main__":  # regenerate: uv run python tools/tests/test_snapshots.py [case-prefix]
     prefix = sys.argv[1] if len(sys.argv) > 1 else ""
     for name in snapshot.cases(prefix):
         snapshot.save(name, run(name))

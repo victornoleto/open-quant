@@ -7,7 +7,7 @@ import pytest
 
 
 def test_statement_fallbacks():
-    from open_quant_tools.features import value_investing as vi
+    from oq_tools.features import value_investing as vi
 
     assert vi._resolve_fcf({"freeCashFlow": 5}) == (5, "reported")
     assert vi._resolve_fcf({"ncfo": 10, "capex": -3}) == (7, "calculated")
@@ -19,7 +19,7 @@ def test_statement_fallbacks():
 
 
 def test_derived_metrics_without_capital_or_working_capital_stay_empty():
-    from open_quant_tools.features import value_investing as vi
+    from oq_tools.features import value_investing as vi
 
     v = {"revenue": 100.0, "netinc": 10.0, "totalAssets": 200.0, "equity": 80.0}
     d = vi._derived(v, "annual", {"totalAssets": 180.0, "equity": 70.0}, None, 0.21, 0.08)
@@ -31,10 +31,9 @@ def test_derived_metrics_without_capital_or_working_capital_stay_empty():
 
 def test_projection_texts_are_optional(monkeypatch, tmp_path):
     """Metric definitions and notes come from an optional file beside the market database."""
-    from open_quant_tools import store
-    from open_quant_tools.features import value_investing
+    from oq_tools.features import market, value_investing
 
-    monkeypatch.setattr(store, "DB", tmp_path / "market.sqlite")
+    monkeypatch.setattr(market, "LOCAL", tmp_path)
     assert value_investing._texts() == {"metrics": [], "notes": []}
     (tmp_path / "value_investing_texts.json").write_text('{"metrics": [{"id": "roic"}], "notes": ["n"]}')
     assert value_investing._texts() == {"metrics": [{"id": "roic"}], "notes": ["n"]}

@@ -10,11 +10,11 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from open_quant_tools.features import analyze, backtest as bt, backtest_optimizer as bo, montecarlo, optimizer
-from open_quant_tools.features import portfolio_comparison, tickers
-from open_quant_tools import store
+from oq_tools.features import analyze, backtest as bt, backtest_optimizer as bo, montecarlo, optimizer
+from oq_tools.features import portfolio_comparison, tickers
+from oq_data import store
 
-pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (docs/data.md)")
+pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 
 FEW = settings(max_examples=10, deadline=None, derandomize=True, suppress_health_check=list(HealthCheck))
 MANY = settings(max_examples=200, deadline=None, derandomize=True)

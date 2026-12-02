@@ -31,7 +31,7 @@ from functools import cache
 import numpy as np
 import pandas as pd
 
-from .. import store as data
+from . import market as data
 from .backtest import PERIOD_KEYS
 from .dual_signal import _bin, edges
 from .signal import expression

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import snapshot
-from open_quant_tools.features import montecarlo as mc
+from oq_tools.features import montecarlo as mc
 
 BASE = {**snapshot.request("montecarlo/one_block_withdraw_pct"),
         "simulations": 60, "years": 20.0, "min_block_length_years": 2.0, "max_block_length_years": 10.0,

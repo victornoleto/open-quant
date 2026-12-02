@@ -1,6 +1,6 @@
 import numpy as np
 
-from open_quant_tools.features import efficient_frontier as ef
+from oq_tools.features import efficient_frontier as ef
 
 _cache: dict = {}
 

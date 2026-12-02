@@ -2,7 +2,7 @@
 # Versioned text is English only and names no third-party service as the origin of the calculations.
 # Prints every offending line and fails when there is one. Stored requests and snapshots (data, not prose) are skipped.
 cd "$(git rev-parse --show-toplevel)"
-files=$(git ls-files --cached --others --exclude-standard | grep -v -e '^tests/requests/' -e '^tests/snapshots/' -e '^uv.lock$' -e '^scripts/check_english.sh$')
+files=$(git ls-files --cached --others --exclude-standard | grep -v -e '^tools/tests/requests/' -e '^tools/tests/snapshots/' -e '^uv.lock$' -e '^scripts/check_english.sh$')
 hits=$(echo "$files" | xargs grep -n -I -i -E \
     -e '[ãõçáéíóúâêôàÃÕÇÁÉÍÓÚÂÊÔÀ]' \
     -e '\b(não|nao|para o|para a|então|carteira|retorno|pregão|aporte|retirada|também|está|são|uma|pelo|pela|quando|sem|mesmo|cada|onde|ainda)\b' \

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from open_quant_tools.features import factor_regression as fr
+from oq_tools.features import factor_regression as fr
 
 
 

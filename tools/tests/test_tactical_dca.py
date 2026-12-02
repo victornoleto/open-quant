@@ -1,7 +1,7 @@
 import pytest
 
 import snapshot
-from open_quant_tools.features.tactical_dca import run
+from oq_tools.features.tactical_dca import run
 
 
 def test_tactical_dca_unsupported_raises():

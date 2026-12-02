@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 import snapshot
-from open_quant_tools.features import lifecycle as lc
-from open_quant_tools.features import montecarlo as mc
+from oq_tools.features import lifecycle as lc
+from oq_tools.features import montecarlo as mc
 
 MC = snapshot.request("montecarlo/one_block_withdraw_pct")
 PORT = MC["portfolio"]

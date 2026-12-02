@@ -48,8 +48,8 @@ import math
 
 import numpy as np
 
-from open_quant_tools.features.efficient_frontier import _nondominated
-from open_quant_tools.features.montecarlo import summary_stats
+from oq_tools.features.efficient_frontier import _nondominated
+from oq_tools.features.montecarlo import summary_stats
 from .validate import checked
 
 SPREAD, EXPENSE = 0.005, 0.005  # 0.5% above T-bill on borrowing + 0.5% of expense per unit of leverage

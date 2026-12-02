@@ -22,8 +22,8 @@ from functools import cache
 import numpy as np
 import pandas as pd
 
-from .. import store
-from ..store import load
+from oq_data import store
+from .market import load
 
 TRADING_DAYS = 252
 START = 10_000.0

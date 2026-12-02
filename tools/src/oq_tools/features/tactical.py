@@ -22,7 +22,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from ..store import load_indicator
+from .market import load_indicator
 from . import backtest as bt, tactical_optimize, tactical_ranked as rk, turnover_tax
 from . import reject_unsupported
 from .signal import OPS, rsi

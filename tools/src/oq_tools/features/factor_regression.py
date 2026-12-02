@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from . import backtest as bt
-from .. import store as data
+from . import market as data
 from .tickers import native_start
 from .validate import checked
 

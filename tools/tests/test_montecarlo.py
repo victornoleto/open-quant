@@ -1,7 +1,7 @@
 
 import numpy as np
 
-from open_quant_tools.features import montecarlo as mc
+from oq_tools.features import montecarlo as mc
 
 
 def test_without_replacement_never_repeats_history():

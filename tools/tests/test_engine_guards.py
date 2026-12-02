@@ -6,11 +6,11 @@ import numpy as np
 import pytest
 
 import snapshot
-from open_quant_tools import store
-from open_quant_tools.features import backtest_optimizer as bo
-from open_quant_tools.features import efficient_frontier, letf_analysis, sp500_market, walk_forward as wf
+from oq_data import store
+from oq_tools.features import backtest_optimizer as bo
+from oq_tools.features import efficient_frontier, letf_analysis, sp500_market, walk_forward as wf
 
-pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (docs/data.md)")
+pytestmark = pytest.mark.skipif(not store.DB.exists(), reason="market database not found (data/README.md)")
 
 
 def test_frontier_refuses_what_it_does_not_model():
