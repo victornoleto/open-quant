@@ -21,6 +21,7 @@ writer at a time, across processes too. See data/README.md for the full schema.
 from __future__ import annotations
 
 import contextlib
+import os
 import functools
 import re
 import tomllib
@@ -32,6 +33,12 @@ import duckdb
 import pandas as pd
 
 from .paths import DB
+
+
+
+# Writes sort whole tables (hundreds of millions of rows): cap DuckDB's memory and let it spill to disk, so a load
+# cannot exhaust the machine (systemd-oomd kills the whole terminal session when it does).
+MEMORY_LIMIT = os.environ.get("OQ_DUCKDB_MEMORY", "6GB")
 
 KINDS = ("total", "price", "indicator", "rate", "factor", "yield")
 HERE = Path(__file__).parent
@@ -62,7 +69,7 @@ def _con() -> duckdb.DuckDBPyConnection:
     if _reader is None:
         if not Path(DB).exists():
             raise _missing()
-        _reader = duckdb.connect(str(DB), read_only=True)
+        _reader = duckdb.connect(str(DB), read_only=True, config={"TimeZone": "UTC"})
     return _reader
 
 
@@ -215,7 +222,9 @@ def writer() -> Iterator[duckdb.DuckDBPyConnection]:
     rewritten sorted by their read key, and the file is checkpointed."""
     reset()
     Path(DB).parent.mkdir(parents=True, exist_ok=True)
-    con = duckdb.connect(str(DB))
+    con = duckdb.connect(str(DB), config={"TimeZone": "UTC", "memory_limit": MEMORY_LIMIT, "threads": 8,
+                                          "temp_directory": str(Path(DB).parent / ".duckdb_tmp"),
+                                          "preserve_insertion_order": False})
     _dirty.clear()
     try:
         con.execute((HERE / "schema.sql").read_text())
@@ -230,18 +239,23 @@ def writer() -> Iterator[duckdb.DuckDBPyConnection]:
 
 
 def _insert(con: duckdb.DuckDBPyConnection, table: str, df: pd.DataFrame, fixed: dict) -> None:
-    cols = [c for c in con.execute(f"select * from {table} limit 0").df().columns]
     con.register("_src", df)
-    exprs = []
-    for c in cols:
-        if c in fixed:
-            exprs.append("?")
-        elif c in df.columns:
-            exprs.append(f'"{c}"')
-        else:
-            exprs.append("null")
-    con.execute(f"insert into {table} select {', '.join(exprs)} from _src", [fixed[c] for c in cols if c in fixed])
-    con.unregister("_src")
+    try:
+        _insert_from(con, table, "_src", fixed)
+    finally:
+        con.unregister("_src")
+
+
+def _insert_from(con: duckdb.DuckDBPyConnection, table: str, source: str, fixed: dict, joins: str = "",
+                 exprs: dict | None = None) -> None:
+    """insert into `table` from relation `source`: fixed values, then given expressions, then same-name columns,
+    else null."""
+    cols = con.execute(f"select * from {table} limit 0").df().columns
+    have = set(con.execute(f"select * from {source} limit 0").df().columns)
+    exprs = exprs or {}
+    select = ["?" if c in fixed else exprs[c] if c in exprs else f'src."{c}"' if c in have else "null" for c in cols]
+    con.execute(f"insert into {table} select {', '.join(select)} from {source} src {joins}",
+                [fixed[c] for c in cols if c in fixed])
     _dirty.add(table)
 
 
@@ -270,31 +284,51 @@ def series_in(con: duckdb.DuckDBPyConnection, provider: str, kind: str, name: st
 def instrument(con: duckdb.DuckDBPyConnection, provider: str, symbol: str, asset_class: str,
                tz: str | None = None) -> int:
     con.execute("insert into instrument (provider, symbol, asset_class, tz) values (?, ?, ?, ?) "
-                "on conflict (provider, symbol) do update set asset_class = excluded.asset_class, tz = excluded.tz",
+                "on conflict (provider, symbol) do update set tz = coalesce(excluded.tz, instrument.tz)",
                 [provider, symbol, asset_class, tz])
     return con.execute("select id from instrument where provider = ? and symbol = ?", [provider, symbol]).fetchone()[0]
 
 
+BAR_TABLES = {"1d": ("bar_1d", "d"), "1m": ("bar_1m", "ts")}
+
+
 def put_bars(con: duckdb.DuckDBPyConnection, provider: str, symbol: str, asset_class: str, freq: str,
              df: pd.DataFrame, tz: str | None = None) -> int:
-    """Writes bars, replacing the instrument's rows inside the time range `df` covers.
+    """Writes one symbol's bars, replacing its rows inside the time range `df` covers.
 
-    `df` has `d` (for `1d`) or `ts` plus any of o, h, l, c, v (and adj_c, div, split for `1d`)."""
+    `df` has `d` (for `1d`) or `ts`, plus any of o, h, l, c, v (and adj_c, div, split for `1d`)."""
     if df.empty:
         return 0
-    iid = instrument(con, provider, symbol, asset_class, tz)
-    if freq == "1d":
-        table, key, extra = "bar_1d", "d", {}
-        df = df.assign(d=pd.to_datetime(df["d"]).dt.date)
-    elif freq == "1m":
-        table, key, extra = "bar_1m", "ts", {}
-    else:
-        table, key, extra = "bar_intraday", "ts", {"freq": freq}
-    lo, hi = df[key].min(), df[key].max()
-    con.execute(f"delete from {table} where instrument_id = ? and {key} between ? and ?"
-                + (" and freq = ?" if extra else ""), [iid, lo, hi] + list(extra.values()))
-    _insert(con, table, df, {"instrument_id": iid, **extra})
-    return len(df)
+    con.register("_df", df)
+    try:
+        return put_bars_query(con, provider, asset_class, freq, "select ? symbol, * from _df", [symbol], tz)
+    finally:
+        con.unregister("_df")
+
+
+def put_bars_query(con: duckdb.DuckDBPyConnection, provider: str, asset_class: str, freq: str, query: str,
+                   params: list | None = None, tz: str | None = None) -> int:
+    """Writes the bars a query returns (`symbol` plus the bar table's column names), for any number of symbols.
+
+    Each symbol's rows inside the time range the query covers are replaced; rows outside it stay."""
+    table, key = BAR_TABLES.get(freq, ("bar_intraday", "ts"))
+    con.execute(f"create or replace temp table _bars as {query}", params or [])
+    if key == "d":
+        con.execute("update _bars set d = d::date")
+    n = con.execute("select count(*) from _bars").fetchone()[0]
+    if n:
+        for (sym,) in con.execute("select distinct symbol from _bars").fetchall():
+            instrument(con, provider, sym, asset_class, tz)
+        freq_cond = f" and t.freq = '{freq}'" if table == "bar_intraday" else ""
+        con.execute(f"""delete from {table} t using (
+            select i.id, min(b.{key}) lo, max(b.{key}) hi from _bars b join instrument i
+              on i.provider = ? and i.symbol = b.symbol group by i.id) r
+            where t.instrument_id = r.id and t.{key} between r.lo and r.hi{freq_cond}""", [provider])
+        exprs = {"instrument_id": "i.id"} | ({"freq": f"'{freq}'"} if table == "bar_intraday" else {})
+        _insert_from(con, table, "_bars", {}, f"join instrument i on i.provider = '{provider}' and i.symbol = src.symbol",
+                     exprs)
+    con.execute("drop table _bars")
+    return n
 
 
 def put_options(con: duckdb.DuckDBPyConnection, provider: str, underlying: str, df: pd.DataFrame) -> int:
