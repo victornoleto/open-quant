@@ -1,0 +1,60 @@
+{
+ "seconds": {
+  "parquet": {
+   "daily": 0.26,
+   "bars": 2.97,
+   "panel": 0.3,
+   "options": 3.48
+  },
+  "duckdb": {
+   "daily": 0.08,
+   "bars": 0.91,
+   "panel": 0.2,
+   "options": 0.78
+  },
+  "postgres": {
+   "daily": 1.17,
+   "bars": 51.54,
+   "panel": 2.44,
+   "options": 43.84
+  },
+  "timescale": {
+   "daily": 1.42,
+   "bars": 80.16,
+   "panel": 2.87,
+   "options": 70.2
+  },
+  "sqlite": {
+   "daily": 0.74,
+   "bars": 28.41,
+   "panel": 3.26,
+   "options": 32.25
+  }
+ },
+ "bytes": {
+  "postgres": {
+   "daily": 90693632,
+   "bars": 4098465792,
+   "panel": 187318272,
+   "options": 3509592064
+  },
+  "timescale": {
+   "daily": 12238848,
+   "bars": 855007232,
+   "panel": 63774720,
+   "options": 781172736
+  },
+  "parquet": {
+   "daily": 12448315,
+   "bars": 413974579,
+   "panel": 31044411,
+   "options": 285026874
+  },
+  "duckdb": {
+   "total": 655634432
+  },
+  "sqlite": {
+   "total": 3635822592
+  }
+ }
+}

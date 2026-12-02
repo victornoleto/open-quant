@@ -1,0 +1,200 @@
+{
+ "_connect": {
+  "parquet+duckdb": 67.25
+ },
+ "daily_one": {
+  "parquet+duckdb": {
+   "ms": 4.52,
+   "first_ms": 14.04,
+   "rows": 35489,
+   "checksum": 9293750920000.0,
+   "runs_ms": [
+    4.5,
+    4.24,
+    6.25,
+    6.67,
+    4.52
+   ]
+  }
+ },
+ "daily_all": {
+  "parquet+duckdb": {
+   "ms": 144.72,
+   "first_ms": 179.73,
+   "rows": 87,
+   "checksum": 55803551700000.0,
+   "runs_ms": [
+    179.8,
+    172.02,
+    144.72,
+    140.3,
+    142.72
+   ]
+  }
+ },
+ "bars_full": {
+  "parquet+duckdb": {
+   "ms": 735.79,
+   "first_ms": 669.95,
+   "rows": 9029709,
+   "checksum": 43257505.0,
+   "runs_ms": [
+    758.8,
+    728.39,
+    735.55,
+    735.79,
+    740.31
+   ]
+  }
+ },
+ "bars_year": {
+  "parquet+duckdb": {
+   "ms": 34.79,
+   "first_ms": 55.21,
+   "rows": 372275,
+   "checksum": 1699724.58,
+   "runs_ms": [
+    37.77,
+    34.79,
+    39.08,
+    32.73,
+    33.37
+   ]
+  }
+ },
+ "bars_1h": {
+  "parquet+duckdb": {
+   "ms": 57.12,
+   "first_ms": 54.36,
+   "rows": 67650,
+   "checksum": 303144.816,
+   "runs_ms": [
+    57.12,
+    52.97,
+    57.56,
+    52.53,
+    59.36
+   ]
+  }
+ },
+ "bars_daily4": {
+  "parquet+duckdb": {
+   "ms": 65.36,
+   "first_ms": 64.83,
+   "rows": 8160,
+   "checksum": 955957.312,
+   "runs_ms": [
+    65.36,
+    67.92,
+    61.68,
+    63.78,
+    66.32
+   ]
+  }
+ },
+ "panel_wide": {
+  "parquet+duckdb": {
+   "ms": 325.74,
+   "first_ms": 362.99,
+   "rows": 2741,
+   "checksum": 73613384700.0,
+   "runs_ms": [
+    332.0,
+    326.46,
+    325.74,
+    321.62,
+    319.48
+   ]
+  }
+ },
+ "panel_one": {
+  "parquet+duckdb": {
+   "ms": 6.2,
+   "first_ms": 8.94,
+   "rows": 2741,
+   "checksum": 284618394000.0,
+   "runs_ms": [
+    6.2,
+    9.02,
+    4.72,
+    6.7,
+    3.93
+   ]
+  }
+ },
+ "panel_xsec": {
+  "parquet+duckdb": {
+   "ms": 10.13,
+   "first_ms": 11.78,
+   "rows": 667,
+   "checksum": 8317121020.0,
+   "runs_ms": [
+    10.13,
+    11.88,
+    9.23,
+    9.33,
+    10.86
+   ]
+  }
+ },
+ "panel_monthly": {
+  "parquet+duckdb": {
+   "ms": 18.3,
+   "first_ms": 24.24,
+   "rows": 131,
+   "checksum": 1207.881,
+   "runs_ms": [
+    18.3,
+    18.76,
+    17.77,
+    18.87,
+    18.01
+   ]
+  }
+ },
+ "opt_chain": {
+  "parquet+duckdb": {
+   "ms": 6.36,
+   "first_ms": 9.06,
+   "rows": 11261,
+   "checksum": 7616081.4,
+   "runs_ms": [
+    6.36,
+    7.79,
+    6.89,
+    6.24,
+    4.99
+   ]
+  }
+ },
+ "opt_contract": {
+  "parquet+duckdb": {
+   "ms": 22.75,
+   "first_ms": 25.32,
+   "rows": 756,
+   "checksum": 335112.407,
+   "runs_ms": [
+    23.25,
+    22.75,
+    24.55,
+    21.85,
+    22.31
+   ]
+  }
+ },
+ "opt_agg": {
+  "parquet+duckdb": {
+   "ms": 38.53,
+   "first_ms": 39.28,
+   "rows": 518,
+   "checksum": 1863725.97,
+   "runs_ms": [
+    38.53,
+    39.77,
+    38.01,
+    52.54,
+    36.23
+   ]
+  }
+ }
+}

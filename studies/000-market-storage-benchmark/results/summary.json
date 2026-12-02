@@ -1,0 +1,47 @@
+{
+ "wins": {
+  "duckdb": 7,
+  "parquet+duckdb": 0,
+  "parquet": 4,
+  "timescale": 0,
+  "postgres": 0,
+  "sqlite": 2
+ },
+ "geomean_vs_duckdb": {
+  "duckdb": 1.0,
+  "parquet+duckdb": 2.33,
+  "parquet": 3.51,
+  "timescale": 7.84,
+  "postgres": 6.43,
+  "sqlite": 12.05
+ },
+ "results_identical": {
+  "daily_one": true,
+  "daily_all": true,
+  "bars_full": true,
+  "bars_year": true,
+  "bars_1h": true,
+  "bars_daily4": true,
+  "panel_wide": true,
+  "panel_one": true,
+  "panel_xsec": true,
+  "panel_monthly": true,
+  "opt_chain": true,
+  "opt_contract": true,
+  "opt_agg": true
+ },
+ "load_seconds": {
+  "parquet": 7.0,
+  "duckdb": 2.0,
+  "postgres": 99.0,
+  "timescale": 154.7,
+  "sqlite": 64.7
+ },
+ "disk_gb": {
+  "postgres": 7.89,
+  "timescale": 1.71,
+  "parquet": 0.74,
+  "duckdb": 0.66,
+  "sqlite": 3.64
+ }
+}
