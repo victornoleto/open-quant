@@ -1,0 +1,110 @@
+"""Each provider's import_local on a minimal copy of its on-disk layout, generated here."""
+import gzip
+import io
+import json
+import zipfile
+
+import pandas as pd
+import pytest
+
+from oq_data import store
+from oq_data.provider import discover
+
+P = discover()
+
+
+def gz(path, data: bytes):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(gzip.compress(data))
+
+
+def put(path, text: str | bytes):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    (path.write_bytes if isinstance(text, bytes) else path.write_text)(text)
+
+
+def run(name, root):
+    with store.writer() as con:
+        return P[name].import_local(root, con)
+
+
+def test_fred(db, tmp_path):
+    fred = "observation_date,DGS10\n2020-01-02,1.88\n2020-01-03,.\n2020-01-06,1.81\n"
+    gz(tmp_path / "portfolio/storage/raw/fred/v2/DGS10.csv.gz", fred.encode())
+    put(tmp_path / "tactical-backtester/data/proxy/FRED_DGS10.csv", "observation_date,DGS10\n2019-12-31,1.92\n2020-01-02,1.88\n")
+    put(tmp_path / "tactical-backtester/data/proxy/FRED_UNRATE.csv", "observation_date,UNRATE\n2020-01-01,3.5\n")
+    counts = run("fred", tmp_path)
+    assert counts == {"series/rate": 3, "series/indicator": 1}
+    assert store.read("rate", "DGS10").tolist() == [1.92, 1.88, 1.81]
+    assert store.read("indicator", "UNRATE").tolist() == [3.5]
+
+
+def ken_french_csv(col, rows):
+    lines = ["This file was created by ...", "", f",{col}"] + [f"{d},{v}" for d, v in rows] + ["", "Copyright"]
+    return "\n".join(lines).encode()
+
+
+def test_ken_french(db, tmp_path):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("F.csv", ken_french_csv("Mkt-RF,SMB,HML,RF", [("20200102", "0.86,-0.97,-0.35,0.006")]))
+    gz(tmp_path / "portfolio/storage/raw/kenfrench/v3/F-F_Research_Data_Factors_daily.zip.gz", buf.getvalue())
+    put(tmp_path / "quantlab/data/factors/ken_french/F-F_Momentum_Factor_daily.csv",
+        ken_french_csv("Mom", [("20200102", "1.5"), ("20200103", "-0.2")]))
+    assert run("ken_french", tmp_path) == {"series/factor": 6}
+    assert store.read("factor", "MKT-RF").tolist() == [0.86]
+    assert store.read("factor", "MOM").tolist() == [1.5, -0.2]
+
+
+def test_bcb(db, tmp_path):
+    chunk = json.dumps([{"data": "02/01/2020", "valor": "4.0213"}, {"data": "03/01/2020", "valor": "4.0507"}])
+    gz(tmp_path / "portfolio/storage/raw/bcb/v5/1-0.json.gz", chunk.encode())
+    put(tmp_path / "tactical-backtester/data/bcb/sgs_12.csv", "date,v\n2020-01-02,0.017\n")
+    put(tmp_path / "tactical-backtester/data/ptax.csv", "date,ptax_venda\n2019-12-31,4.0307\n2020-01-02,4.0213\n")
+    counts = run("bcb", tmp_path)
+    assert counts["series/price"] == 3 and counts["series/rate"] == 1
+    assert store.read("price", "SGS1").tolist() == [4.0307, 4.0213, 4.0507]
+
+
+def test_anbima(db, tmp_path):
+    day = "IMA-B;19/05/2023;9.213,470092;x\nIMA-B 5;19/05/2023;8.460,316574;x\n"
+    put(tmp_path / "tactical-backtester/data/anbima/20230519.csv", day.encode("latin1"))
+    assert run("anbima", tmp_path) == {"series/total": 2}
+    assert store.read("total", "IMA-B").tolist() == [9213.470092]
+
+
+def test_tesouro(db, tmp_path):
+    rows = ["Tipo Titulo;Data Vencimento;Data Base;Taxa Compra Manha;Taxa Venda Manha;PU Compra Manha;PU Venda Manha;PU Base Manha"]
+    for mat, rate in [("02/01/2021", "5,00"), ("02/01/2025", "9,00")]:
+        rows.append(f"Tesouro Prefixado;{mat};02/01/2020;0;{rate};0;0;0")
+    put(tmp_path / "quantlab/data/br/tesouro/raw/PrecoTaxaTesouroDireto.csv", "\n".join(rows))
+    run("tesouro", tmp_path)
+    assert store.read("yield", "BRPRE2Y").iloc[0] == pytest.approx(6.0, abs=0.01)
+    assert not store.has("yield", "BRPRE6M") and not store.has("yield", "BRREAL2Y")
+
+
+def test_shiller_and_worldbank(db, tmp_path):
+    shiller = pd.DataFrame([["Date", "P", "D", "E", "CAPE"], [1871.01, 4.44, 0.26, 0.4, None],
+                            [1871.1, 4.5, 0.27, 0.4, 10.0]])
+    buf = io.BytesIO()
+    shiller.to_excel(buf, sheet_name="Data", header=False, index=False)
+    gz(tmp_path / "portfolio/storage/raw/shiller/v1/ie_data.xls.gz", buf.getvalue())
+    pink = pd.DataFrame([["", "Gold"], ["2020M01", 1560.67], ["2020M02", ".."]])
+    buf = io.BytesIO()
+    pink.to_excel(buf, sheet_name="Monthly Prices", header=False, index=False)
+    gz(tmp_path / "portfolio/storage/raw/worldbank/v1/pink_sheet_monthly.xlsx.gz", buf.getvalue())
+    run("shiller", tmp_path)
+    run("worldbank", tmp_path)
+    spx = store.read("price", "SHILLER_SPX")
+    assert spx.tolist() == [4.44, 4.5] and list(spx.index.month) == [1, 10]
+    assert store.read("indicator", "SHILLER_CAPE").tolist() == [10.0]
+    assert store.read("price", "WB_GOLD").tolist() == [1560.67]
+
+
+def test_aqr(db, tmp_path):
+    sheet = pd.DataFrame([["note", None]] * 18 + [["Date", "All Macro Carry"], ["07/30/1926", 0.01], ["08/31/1926", -0.02]])
+    buf = io.BytesIO()
+    sheet.to_excel(buf, sheet_name="Century of Factor Premia", header=False, index=False)
+    put(tmp_path / "quantlab/data/factors/external/aqr/century_factor_premia_monthly.xlsx", buf.getvalue())
+    assert run("aqr", tmp_path) == {"series/factor": 2}
+    assert store.read("factor", "AQR_All_Macro_Carry").tolist() == pytest.approx([1.0, -2.0])

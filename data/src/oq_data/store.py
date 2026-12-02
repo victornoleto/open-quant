@@ -260,6 +260,13 @@ def put_series(con: duckdb.DuckDBPyConnection, provider: str, kind: str, name: s
     return len(df)
 
 
+def series_in(con: duckdb.DuckDBPyConnection, provider: str, kind: str, name: str) -> pd.Series:
+    """One provider's stored series through a writer connection (for incremental syncs); empty if absent."""
+    df = con.execute("select p.d, p.v from series_point p join series s on s.id = p.series_id "
+                     "where s.provider = ? and s.kind = ? and s.name = ? order by p.d", [provider, kind, name]).df()
+    return pd.Series(df["v"].to_numpy(dtype=float), index=pd.DatetimeIndex(df["d"]), dtype=float)
+
+
 def instrument(con: duckdb.DuckDBPyConnection, provider: str, symbol: str, asset_class: str,
                tz: str | None = None) -> int:
     con.execute("insert into instrument (provider, symbol, asset_class, tz) values (?, ?, ?, ?) "

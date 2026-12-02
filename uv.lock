@@ -533,16 +533,15 @@ version = "0.1.0"
 source = { editable = "data" }
 dependencies = [
     { name = "duckdb" },
+    { name = "openpyxl" },
     { name = "pandas" },
     { name = "pyarrow" },
+    { name = "xlrd" },
 ]
 
 [package.optional-dependencies]
 sync = [
     { name = "kaggle" },
-    { name = "openpyxl" },
-    { name = "requests" },
-    { name = "xlrd" },
     { name = "yfinance" },
 ]
 
@@ -550,11 +549,10 @@ sync = [
 requires-dist = [
     { name = "duckdb", specifier = ">=2.0" },
     { name = "kaggle", marker = "extra == 'sync'", specifier = ">=1.7" },
-    { name = "openpyxl", marker = "extra == 'sync'", specifier = ">=3.1" },
+    { name = "openpyxl", specifier = ">=3.1" },
     { name = "pandas", specifier = ">=3.1" },
     { name = "pyarrow", specifier = ">=26" },
-    { name = "requests", marker = "extra == 'sync'", specifier = ">=2.32" },
-    { name = "xlrd", marker = "extra == 'sync'", specifier = ">=2.0" },
+    { name = "xlrd", specifier = ">=2.0" },
     { name = "yfinance", marker = "extra == 'sync'", specifier = ">=0.2.60" },
 ]
 provides-extras = ["sync"]
