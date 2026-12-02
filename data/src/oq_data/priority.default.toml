@@ -1,0 +1,8 @@
+# Provider order readers use when they do not name a provider: the first one that has the series or the
+# symbol wins, then every other provider in alphabetical order. Copy to data/db/priority.toml to change it.
+order = [
+  "fred", "ken_french", "aqr", "shiller", "worldbank", "bcb", "anbima", "tesouro",
+  "alpaca", "tiingo", "yfinance", "cboe", "b3",
+  "histdata", "kaggle",
+  "sp500_membership",
+]

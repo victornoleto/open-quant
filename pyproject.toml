@@ -1,0 +1,20 @@
+[project]
+name = "open-quant"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = ["oq-data"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["data"]
+
+[tool.uv.sources]
+oq-data = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=6"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
