@@ -16,3 +16,8 @@ paths:
   Different vendors for the same instrument coexist; `priority.toml` picks which one readers get.
 - Network syncs that spend an API key, a quota or credits run only after the user says yes. Keyless public
   syncs (FRED, Ken French, yfinance) may run with one symbol to verify a change.
+- systemd-oomd kills the whole terminal when DuckDB pushes the session past its memory-pressure limit. Every
+  store connection is capped (`OQ_DUCKDB_MEMORY`, default 6GB); run `import`, bar syncs, `check`, `compact`,
+  full test runs and ad-hoc heavy SQL inside `systemd-run --user --quiet --wait --collect --pipe -p MemoryMax=10G
+  -p MemorySwapMax=0 --working-directory="$PWD" -E PATH="$PATH" uv run …`. Never run a window function over a
+  whole 1m table; filter by item first.
