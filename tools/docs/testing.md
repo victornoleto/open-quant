@@ -99,6 +99,49 @@ numeric field (`TypeError`), per-ticker lists of the wrong length in the optimiz
 
 ## Mutation testing
 
-Not run yet: it takes hours of CPU and needs an explicit go-ahead. Plan: `mutmut` on `backtest`, `montecarlo`,
-`lifecycle`, `withdrawal_policies`, `tactical` and `efficient_frontier`, one module at a time, each mutant running only
-that module's test file with `-x`. Survivors become tests or are listed here as equivalent mutants.
+`mutmut` 3 on the six engines, December 2026. Every survivor became a test (hand-computed values or invariants, never
+a regenerated snapshot) or is classified below; the per-mutant list is kept out of the repository.
+
+| module | generated | killed | equivalent | dead code |
+|---|---:|---:|---:|---:|
+| `withdrawal_policies` | 199 | 186 | 12 | 1 (`_reviews`, removal pending) |
+| `efficient_frontier` | 1,079 | 1,026 | 53 | 0 |
+| `montecarlo` | 2,225 | 2,151 | 60 | 14 (removed) |
+| `tactical` | 2,123 | 2,048 | 74 | 1 (removed) |
+| `lifecycle` | 3,315 | 3,189 | 106 | 20 (removal pending) |
+| `backtest` | 4,035 | 3,850 | 185 | 2 (removed, outside the counts) |
+
+The equivalent mutants fall into a few classes:
+
+- **defaults read the same way**: a default replaced by `None`, an empty value or an unknown key that the code
+  treats identically (no offset, no band, current weights, the monthly fallback);
+- **dtype dropped**: `dtype=None`, `astype(None)` or a missing `dtype=float` where the result is float64 anyway;
+- **exact float boundaries**: `<` against `<=` where the two sides differ only at an exact float equality;
+- **warnings only**: `np.errstate` and `warnings` arguments;
+- **unread values**: base-day rows, keys of an internal dict that nothing reads, outputs read only by another tool
+  whose stored cases do not distinguish them (stated per mutant);
+- **algebraic identities**: a positive constant factor or shift that cancels (ratios, drawdowns, correlation, the root
+  of an NPV), an affine map of a search objective, `rng.integers(h)` against `rng.integers(0, h)`;
+- **empty or degenerate input**: a guarded empty case that yields NaN or the same empty list either way;
+- **masked results**: `np.divide(..., where=...)` without `out` (uninitialised memory) or a branch of `np.where` that
+  is discarded, only where the holdings are zero;
+- **equivalent with today's data**: the market database makes the two sides equal (the 10-year and 2-year yields
+  start on the same day; the database ends on the anchor day of the tactical price scale). A data change can make
+  them killable.
+
+### Running it
+
+Manual only, never in pre-commit: a whole module takes hours. One module per run, from the repository root:
+
+```sh
+uv run python tools/scripts/mutate.py <module> [--max-children N] [mutant names...]
+uv run python tools/scripts/mutate.py --coverage <module>   # line coverage of the module by its selection
+```
+
+`mutate.py` holds the selection of each module (`SELECTIONS`: its source file, the test files and the stored cases
+that reach it), writes `tools/setup.cfg`, runs workers under `nice -n 10` with forkserver (DuckDB connections are not
+fork-safe), one BLAS thread and a 512 MB DuckDB cache each. Results stay in `tools/mutants/` (untracked); a rerun
+resumes the unchecked mutants. With 30 GB of RAM, more than 6 workers on `backtest` runs out of memory.
+
+When to run it again: after rewriting an engine, on that module only, and preferably only on the mutants of the
+functions that changed (pass their names). It takes minutes that way.
