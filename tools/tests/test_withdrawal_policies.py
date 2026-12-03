@@ -79,3 +79,65 @@ def test_level3_funds_fixed_real_spending():
     for a, row in zip(annual, r["scenarios"]["rows"]):
         if row["withdrawals"]["first_shortfall_day"] is None:
             np.testing.assert_allclose(a, 40_000, rtol=1e-9)
+
+
+
+
+# --- direct calls: rules a stored Monte Carlo request does not pin down -----------------------------------------------
+
+from oq_tools.retirement import withdrawal_policies as wp  # noqa: E402
+
+TIME_4PCT = {"cashflow_mode": "WITHDRAW_TIME_BASED", "adjust_cashflows_for_inflation": True,
+             "time_policy": {"phases": [{"end_year": 2, "annual_rate_pct": 4}]}}
+
+
+def _simulate(body: dict, R: np.ndarray, port: dict | None = None) -> dict:
+    """A policy over hand-made daily returns `R` (scenarios × days × assets), flat inflation, start value 1,000."""
+    port = port or {"allocation": {"A": 100}, "rebalance_freq": "Yearly"}
+    reb = mc.REBALANCE_DAYS.get(port.get("rebalance_freq"))
+    infl = np.ones((R.shape[0], R.shape[1] + 1))
+    return wp.simulate({"start_val": 1000.0, **body}, port, R, reb, infl, ["A", "B"][:R.shape[2]])
+
+
+def test_policy_pays_at_the_cashflow_frequency():
+    flat = np.zeros((1, 252, 1))
+    monthly, yearly = (_simulate({**TIME_4PCT, "cashflow_freq": f}, flat)["paid"][0] for f in ("Monthly", "Yearly"))
+    assert np.count_nonzero(monthly) == 12 and np.count_nonzero(yearly) == 1
+    assert monthly.sum() == pytest.approx(40) and yearly.sum() == pytest.approx(40)
+
+
+def test_policy_rebalances_like_the_monte_carlo_portfolio():
+    """Without `rebalance_freq` the Monte Carlo portfolio never rebalances, and its policy path neither."""
+    R = np.zeros((1, 504, 2))
+    R[0, ::2, 0], R[0, 1::2, 0] = 0.01, -0.0099  # A zigzags, B is flat: rebalancing changes the end value
+    body = {**TIME_4PCT, "cashflow_freq": "Monthly", "time_policy": {"phases": [{"end_year": 2, "annual_rate_pct": 0}]}}
+    yearly = _simulate(body, R, {"allocation": {"A": 50, "B": 50}, "rebalance_freq": "Yearly"})["values"][0, -1]
+    never = _simulate(body, R, {"allocation": {"A": 50, "B": 50}})["values"][0, -1]
+    buy_and_hold = 500 * np.prod(1 + R[0, :, 0]) + 500
+    assert never == pytest.approx(buy_and_hold, rel=1e-12) and yearly != pytest.approx(never, rel=1e-12)
+
+
+def test_cut_limit_day_is_the_day_the_limit_is_reached_even_the_last_one():
+    body = {"cashflow_mode": "WITHDRAW_GUARDRAILS", "cashflow_freq": "Daily", "adjust_cashflows_for_inflation": True,
+            "guardrail_policy": {"initial_annual_rate_pct": 5, "review_frequency": "DAILY", "upper_deviation_pct": 20,
+                                 "spending_reduction_pct": 10, "disable_cuts_final_years": 0,
+                                 "lower_deviation_pct": 99, "spending_increase_pct": 10, "fail_after_cuts": 1}}
+    R = np.zeros((2, 3, 1))
+    R[0, 2, 0] = -0.5  # scenario 0 halves on the last day: one cut, which is the limit; scenario 1 never cuts
+    s = _simulate(body, R)
+    assert s["cuts"].tolist() == [1, 0]
+    assert s["first_cut_limit_day"].tolist() == [3, -1]
+
+
+def test_take_empties_the_preferred_group_then_the_other_pro_rata():
+    h = np.array([[0.5, 1.0, 3.0]])
+    out = wp._take(h, np.array([[True, False, False]]), np.array([2.0]))
+    np.testing.assert_allclose(out, [[0.0, 1.0 - 0.375, 3.0 - 1.125]])  # 0.5 from A, then 1.5 split 1:3
+
+
+def test_shift_moves_value_pro_rata_into_the_destination_targets():
+    src, dst = np.array([True, True, False]), np.array([False, False, True])
+    targets = [np.array([0.5, 0.5, 0.0]), np.array([0.0, 0.0, 1.0])]
+    h = np.array([[0.4, 0.4, 0.0], [0.0, 0.0, 1.0]])  # second scenario: nothing left at the source
+    out = wp._shift(h, src, dst, np.array([0.2, 0.0]), targets)
+    np.testing.assert_allclose(out, [[0.3, 0.3, 0.2], [0.0, 0.0, 1.0]])

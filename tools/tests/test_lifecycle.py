@@ -85,3 +85,100 @@ def test_retirement_policy_indexes_from_phase_start():
     want = 0.04 * sim["start_value"][:, [1]] / 12 * infl_idx[:, pay] / infl_idx[:, [t0]]
     np.testing.assert_allclose(sim["scheduled"][:, pay - 1], want, rtol=1e-9)
     assert sim["scheduled"][:, t0:].sum() == pytest.approx(want.sum())
+
+
+# --- defaults and rules the two stored plans do not pin down (each kills mutants that survived them) -----------------
+
+RNG_R = np.random.default_rng(7).normal(0.0003, 0.015, (30, 10 * 252, 2))  # volatile: cuts, raises and refills happen
+INFL = np.c_[np.ones(30), np.cumprod(np.full((30, 10 * 252), 1.0001), axis=1)]
+TWO = {"allocation": {"A": 60, "B": 40}, "reserve_tickers": ["B"]}
+
+
+def _plan(phase: dict, port: dict | None = None) -> dict:
+    """One-phase plan over synthetic returns (30 scenarios × 10 years, two assets), start value 1,000."""
+    f = lc.prepare({"years": 10, "portfolio": port or TWO, **phase}, ["A", "B"], True, False)
+    return lc.simulate([f], RNG_R, INFL, 1000.0, RNG_R.shape[1])
+
+
+def _same(a: dict, b: dict) -> bool:
+    return all(np.array_equal(np.asarray(a[k]), np.asarray(b[k]), equal_nan=True) for k in a)
+
+
+GUARD = {"initial_annual_rate_pct": 5, "review_frequency": "ANNUAL", "upper_deviation_pct": 20,
+         "spending_reduction_pct": 10, "disable_cuts_final_years": 0, "lower_deviation_pct": 20,
+         "spending_increase_pct": 10}
+LEVEL3 = {"initial_annual_rate_pct": 5, "review_frequency": "ANNUAL", "drawdown_threshold_pct": 5, "refill_years": 2}
+BANDS = [{"min_real_wealth_multiple": 0, "annual_rate_pct": 3}, {"min_real_wealth_multiple": 1, "annual_rate_pct": 6}]
+POLICIES = {"WITHDRAW_GUARDRAILS": ("guardrail_policy", GUARD), "WITHDRAW_LEVEL3": ("level3_policy", LEVEL3),
+            "WITHDRAW_WEALTH_BASED": ("wealth_policy", {"bands": BANDS, "review_frequency": "DAILY"})}
+
+
+@pytest.mark.parametrize("mode", POLICIES)
+def test_omitted_policy_settings_take_their_defaults(mode):
+    key, full = POLICIES[mode]
+    bare = {"bands": BANDS} if "bands" in full else {}
+    assert _same(_plan({"cashflow_mode": mode, key: full}), _plan({"cashflow_mode": mode, key: bare}))
+
+
+@pytest.mark.parametrize("mode, setting, value", [
+    ("WITHDRAW_GUARDRAILS", "initial_annual_rate_pct", 6), ("WITHDRAW_GUARDRAILS", "review_frequency", "MONTHLY"),
+    ("WITHDRAW_GUARDRAILS", "upper_deviation_pct", 10), ("WITHDRAW_GUARDRAILS", "spending_reduction_pct", 20),
+    ("WITHDRAW_GUARDRAILS", "disable_cuts_final_years", 9), ("WITHDRAW_GUARDRAILS", "lower_deviation_pct", 10),
+    ("WITHDRAW_GUARDRAILS", "spending_increase_pct", 20), ("WITHDRAW_LEVEL3", "initial_annual_rate_pct", 6),
+    ("WITHDRAW_LEVEL3", "review_frequency", "MONTHLY"), ("WITHDRAW_LEVEL3", "drawdown_threshold_pct", 15),
+    ("WITHDRAW_LEVEL3", "refill_years", 4), ("WITHDRAW_WEALTH_BASED", "review_frequency", "ANNUAL")])
+def test_each_policy_setting_is_read(mode, setting, value):
+    key, full = POLICIES[mode]
+    assert not _same(_plan({"cashflow_mode": mode, key: full}), _plan({"cashflow_mode": mode, key: {**full, setting: value}}))
+
+
+def test_portfolio_and_phase_defaults():
+    pct = {"cashflow_mode": "WITHDRAW_PERCENT_OF_PORTFOLIO", "cashflow_percent": 0.4}
+    assert _same(_plan(pct), _plan({**pct, "cashflow_freq": "Monthly"}, {**TWO, "rebalance_freq": "Yearly", "drag": 0}))
+    assert not _same(_plan(pct), _plan({**pct, "cashflow_freq": "Yearly"}))
+    assert not _same(_plan(pct), _plan(pct, {**TWO, "drag": 1}))
+    assert _same(_plan({}), _plan({"cashflow_mode": "NO_CASHFLOWS"}))
+    assert not _same(_plan(pct), _plan({**pct, "cashflow_percent": 0.8}))
+
+
+def test_prepare_reads_weights_groups_policy_and_exit_rule():
+    port = {"allocation": {"A": 100}, "reserve_tickers": ["B"]}
+    f = lc.prepare({"years": 1, "portfolio": port, "cashflow_mode": "WITHDRAW_LEVEL3", "level3_policy": LEVEL3},
+                   ["A", "B"], True, False)
+    assert f["w"].tolist() == [1, 0] and len(f["groups"]) == 1 and f["pol"] is LEVEL3  # an empty reserve is no group
+    assert lc.prepare({"years": 1, "portfolio": TWO}, ["A", "B"], True, False)["res"].tolist() == [False, False]
+    for mode, (key, pol) in POLICIES.items():
+        assert lc.prepare({"years": 1, "portfolio": TWO, "cashflow_mode": mode, key: pol}, ["A", "B"], True, False)["pol"] is pol
+    np.testing.assert_allclose(lc.prepare({"years": 1, "portfolio": TWO, "cashflow_mode": "WITHDRAW_LEVEL3"},
+                                          ["A", "B"], True, False)["targets"], [[1, 0], [0, 1]])
+    goal = {"amount": 1}
+    phase = {"years": 1, "portfolio": TWO, "transition": {"goal": goal}}
+    assert lc.prepare(phase, ["A"], False, False)["goal"] is None  # transitions only in an advanced plan
+    assert lc.prepare(phase, ["A"], False, True)["goal"] is goal and lc.prepare(phase, ["A"], True, True)["goal"] is None
+    assert lc.prepare(phase, ["A"], False, True)["end"](10) == 10 + 252  # DURATION by default
+    year = {**phase, "transition": {"time_rule": "PLAN_YEAR", "end_year": 3}}
+    assert lc.prepare(year, ["A"], False, True)["end"](10) == 3 * 252
+    assert lc.prepare({**phase, "transition": {"time_rule": "GOAL_ONLY"}}, ["A"], False, True)["end"](10) == np.inf
+
+
+def test_goal_basis_and_comparison():
+    tot, infl = np.array([150.0]), np.array([2.0])  # 75 in real terms
+    assert lc._goal_met({"amount": 100}, tot, infl).tolist() == [False]
+    assert lc._goal_met({"amount": 100, "basis": "NOMINAL"}, tot, infl).tolist() == [True]
+    assert lc._goal_met({"amount": 100, "comparison": "AT_MOST"}, tot, infl).tolist() == [True]
+
+
+def test_review_days_and_kinds():
+    kk = np.array([1, 2, 252, 253, 505])
+    assert lc._review(kk, "ANNUAL").tolist() == [False, False, False, True, True]
+    assert lc._review(kk, "ANNUAL", True).tolist() == [True, False, False, True, True]
+    assert lc._review(kk, "DAILY").tolist() == [True] * 5
+    assert lc._review(np.array([22, 43]), "MONTHLY").tolist() == [True, True]
+    assert [lc.kind(m) for m in ("NO_CASHFLOWS", "CONTRIBUTE_FIXED_AMOUNT", "WITHDRAW_LEVEL3")] == [
+        "coasting", "accumulation", "withdrawal"]
+
+
+def test_band_below_the_lowest_minimum_takes_the_lowest_rate():
+    pol = {"bands": [{"min_real_wealth_multiple": 1, "annual_rate_pct": 4}, {"min_real_wealth_multiple": 2,
+                                                                             "annual_rate_pct": 5}]}
+    assert lc._band_rate(pol, np.array([0.5, 1.5, 3])).tolist() == [4, 4, 5]
