@@ -28,7 +28,24 @@ def _strings(obj) -> list[str]:
 
 
 def _norm(s: str) -> str:
+    s = re.sub(r"\s*percent\b", "%", s, flags=re.IGNORECASE)
     return re.sub(r"\s+", "", s.replace("−", "-").replace("–", "-")).lower()
+
+
+DECIMAL = re.compile(r"-?\d+\.\d+")
+
+
+def _found(value: str, text: str) -> bool:
+    """The normalized value is in the normalized text, not inside a longer number, or it is a decimal that a longer
+    decimal of the text rounds to (a model writes 0.578677 for 0.5786769963588398)."""
+    if re.search(rf"(?<![\d.]){re.escape(value)}(?!\d)", text):  # 53% must not match 153% or 0.0453%
+        return True
+    number = value.rstrip("%")
+    if not DECIMAL.fullmatch(number):
+        return False
+    digits = len(number.split(".")[1])
+    return any(len(n.split(".")[1]) > digits and round(float(n), digits) == float(number)
+               for n in DECIMAL.findall(text))
 
 
 def check(data: dict, input_text: str, *, topics: set[str], known_ids: set[str]) -> list[str]:
@@ -50,11 +67,11 @@ def check(data: dict, input_text: str, *, topics: set[str], known_ids: set[str])
         where, value = n.get("where", ""), _norm(n.get("value", ""))
         if where.strip().lower().startswith("frame"):
             continue
-        if value not in flat:
+        if not _found(value, flat):
             alerts.append(f"number {n.get('value')!r} ({n.get('metric')}) does not appear in the input")
             continue
         cited = [int(p) for p in P_REF.findall(where)]
-        if cited and not any(value in page_text.get(p + d, "") for p in cited for d in (-1, 0, 1)):
+        if cited and not any(_found(value, page_text.get(p + d, "")) for p in cited for d in (-1, 0, 1)):
             alerts.append(f"number {n.get('value')!r} ({n.get('metric')}) is not on {where} or the page next to them")
     alerts += [f"cited id does not exist: [{i}]" for s in _strings(data) for i in CITE.findall(s) if i not in known_ids]
     alerts += [f"topic outside the vocabulary: {t}" for t in data.get("topics", [])

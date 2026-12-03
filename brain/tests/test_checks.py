@@ -47,3 +47,20 @@ def test_a_number_must_sit_on_a_cited_page_or_next_to_it():
                         {"value": "-42 percent", "metric": "c"}]}                     # no page cited: anywhere
     assert check(data, text, topics=set(), known_ids=set()) == [
         "number '-42 percent' (b) is not on p. 1, p. 2 or the page next to them"]
+
+
+def test_percent_spelling_and_rounded_decimals_still_match_the_input():
+    text = "[PAGE 1]\nGrowth of 13.14 percent; Sharpe 0.5786769963588398; ratio 1.25\n"
+    data = {"numbers": [{"value": "13.14%", "metric": "a", "where": "p. 1"},
+                        {"value": "0.578677", "metric": "b", "where": "p. 1"},
+                        {"value": "0.5787", "metric": "c", "where": "p. 1"},
+                        {"value": "1.3", "metric": "d", "where": "p. 1"}]}       # 1.25 is not long enough to round
+    assert check(data, text, topics=set(), known_ids=set()) == ["number '1.3' (d) does not appear in the input"]
+
+
+def test_a_number_inside_a_longer_number_does_not_match():
+    text = "[PAGE 1]\nup 153% then 0.0453% and 0.5786769963, and a 53-week high\n"
+    data = {"numbers": [{"value": "53%", "metric": "a"}, {"value": "0.578", "metric": "b"},
+                        {"value": "53", "metric": "c"}]}
+    assert check(data, text, topics=set(), known_ids=set()) == [
+        "number '53%' (a) does not appear in the input", "number '0.578' (b) does not appear in the input"]

@@ -15,8 +15,10 @@ from typing import NamedTuple
 from oq_brain import checks, llm, quotes
 
 SCHEMA_VERSION = 1
-SINGLE_PASS_CHARS = 600_000
-CHUNK_CHARS = 150_000
+# The pilot (2026-12-03) cited the wrong page for 8 of 31 numbers in one 490k-character pass and for 1 of 31 by
+# map-reduce in 100k parts, at about the same cost: anything longer than one part goes through parts.
+SINGLE_PASS_CHARS = 100_000
+CHUNK_CHARS = 100_000
 MAP_MODEL = "claude-sonnet-5-5"
 REDUCE_MODEL = "claude-opus-5-5"
 PAGE_START = re.compile(r"(?=^\[PAGE \d+\]$)", re.MULTILINE)

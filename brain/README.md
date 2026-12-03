@@ -34,7 +34,7 @@ without quotation marks.
 | `checks` | deterministic alerts of a summary against its input: locators, numbers, cited ids, topics |
 | `quotes` | the quote gate |
 | `extract` | PDF -> Markdown with `[PAGE n]` before each PDF page (Docling, PyMuPDF fallback; extra `oq-brain[extract]`) |
-| `books` | book summaries: single pass up to 600k characters, map-reduce above; alerts; Markdown rendering |
+| `books` | book summaries: single pass up to 100k characters, map-reduce in 100k parts above (keeps page locators accurate); alerts; Markdown rendering |
 
 Book prompts, schema and topic vocabulary live in `brain/sources/books/` (`prompts/`, `topics.txt`). A book summary
 cites `p. n` as the PDF page, not the printed one.
