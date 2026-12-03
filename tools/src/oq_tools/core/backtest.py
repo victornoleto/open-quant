@@ -934,7 +934,7 @@ def withdrawal_stats(w: Windows) -> dict:
         f = w.final(x)
         out["sw"][f"af_{x}"] = f[f > 0].mean() if (f > 0).any() else np.nan
         out["pw"][f"af_{x}"] = f[f >= 1].mean() if (f >= 1).any() else np.nan
-    for key, series, floor in (("swr", w.swr, 0.0), ("pwr", w.pwr, 1.0)):
+    for key, series in (("swr", w.swr), ("pwr", w.pwr)):
         for x, q in SWR_LEVELS:
             rate = float(np.sort(series)[int(len(series) * q // 100)])  # index floor(q·N)
             ok = rate >= 0
