@@ -91,3 +91,12 @@ def test_distill_writes_summaries_skips_unchanged_and_honours_max(tmp_path, caps
     assert capsys.readouterr().out == "b-book: unchanged\n"
     assert cli.main(["distill", *root, "--force", "--map-model", "fail", "c-book"]) == 1
     assert capsys.readouterr().out == "FAILED c-book: Not logged in\n"
+
+
+def test_build_writes_once_and_check_fails_only_when_stale(tmp_path, capsys):
+    root = ["--root", str(tmp_path)]
+    assert cli.main(["build", *root, "--check"]) == 1
+    assert capsys.readouterr().out == "brain/BRAIN.md is out of date: run `uv run oq-brain build`\n"
+    assert cli.main(["build", *root]) == 0 and capsys.readouterr().out == "brain/BRAIN.md rebuilt\n"
+    assert cli.main(["build", *root]) == 0 and capsys.readouterr().out == ""
+    assert cli.main(["build", *root, "--check"]) == 0

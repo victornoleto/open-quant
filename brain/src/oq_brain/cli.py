@@ -6,7 +6,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from oq_brain import books, extract, llm, quotes
+from oq_brain import books, brain, extract, llm, quotes
 
 BOOKS = Path("brain/private/books")
 
@@ -78,6 +78,22 @@ def _distill(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def _build(args: argparse.Namespace) -> int:
+    path = Path(args.root) / "brain" / "BRAIN.md"
+    text = brain.build(Path(args.root))
+    current = path.read_text() if path.exists() else ""
+    if args.check:
+        if text != current:
+            print("brain/BRAIN.md is out of date: run `uv run oq-brain build`")
+            return 1
+        return 0
+    if text != current:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        print("brain/BRAIN.md rebuilt")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="oq-brain")
     sub = parser.add_subparsers(required=True)
@@ -98,5 +114,9 @@ def main(argv: list[str] | None = None) -> int:
     dis.add_argument("--map-model", default=books.MAP_MODEL)
     dis.add_argument("--reduce-model", default=books.REDUCE_MODEL)
     dis.set_defaults(func=_distill)
+    bld = sub.add_parser("build", help="rebuild brain/BRAIN.md from the summaries")
+    bld.add_argument("--root", default=".", help="repository root (default: current directory)")
+    bld.add_argument("--check", action="store_true", help="write nothing; fail when BRAIN.md is out of date")
+    bld.set_defaults(func=_build)
     args = parser.parse_args(argv)
     return args.func(args)

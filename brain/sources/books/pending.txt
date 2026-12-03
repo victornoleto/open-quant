@@ -1,0 +1,12 @@
+# Books with a legacy summary but no PDF on disk; each is distilled once its PDF lands in brain/private/books/raw/.
+Adaptive Markets: Financial Evolution at the Speed of Thought, Andrew W. Lo
+Big Data and Machine Learning in Quantitative Investment, Tony Guida (ed.)
+Cybernetic Analysis for Stocks and Futures, John F. Ehlers
+Cybernetic Trading Strategies, Murray A. Ruggiero Jr.
+Data-Driven Science and Engineering, Steven L. Brunton and J. Nathan Kutz
+Numerical Recipes in C, Second Edition, William H. Press et al.
+Risk Parity Fundamentals, Edward E. Qian
+Handbook of Sentiment Analysis in Finance, Gautam Mitra and Xiang Yu (eds.)
+Technical Analysis for Algorithmic Pattern Recognition, Prodromos E. Tsinaslanidis and Achilleas D. Zapranis
+Trading and Exchanges: Market Microstructure for Practitioners, Larry Harris
+The Universal Tactics of Successful Trend Trading, Brent Penfold
