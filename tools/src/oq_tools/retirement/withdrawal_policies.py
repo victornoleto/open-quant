@@ -34,8 +34,7 @@ def _reviews(n: int, freq: str) -> np.ndarray:
     return np.ones(n, bool) if k == 1 else ((days - 1) % k == 0) & (days > k)
 
 
-def simulate(body: dict, port: dict, R: np.ndarray, w: np.ndarray, reb: int | None, infl_idx: np.ndarray,
-             tickers: list[str]) -> dict:
+def simulate(body: dict, port: dict, R: np.ndarray, reb: int | None, infl_idx: np.ndarray, tickers: list[str]) -> dict:
     """A Monte Carlo policy = a Life Cycle plan with a single phase, from day 0 to the end (same engine)."""
     from oq_tools.retirement import lifecycle  # late import: lifecycle uses this module's rules
 

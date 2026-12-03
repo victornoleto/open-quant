@@ -49,7 +49,7 @@ def sample(body: dict, ports: list[dict] | None = None) -> dict:
     rets = lambda cols: px[cols].pct_change().to_numpy()[1:]
     ws = [np.array([p["allocation"].get(t, 0) for t in tickers], dtype=float) / 100 for p in ports]
     return {"index": px.index, "R": rets(tickers), "rf": rets(bt.RISK_FREE), "infl": rets("INFLATION"),
-            "tickers": tickers, "ws": ws, "w": ws[0]}
+            "tickers": tickers, "ws": ws}
 
 
 def draw(rng: np.random.Generator, size: int, n: int, body: dict) -> np.ndarray:
@@ -285,7 +285,6 @@ def _scenarios(ps: list[dict]) -> dict:
     if ps[0].get("withdrawals") and ps[0]["withdrawals"]["annual_rate"] is not None:  # sorted by the horizon rate
         rate = ps[0]["withdrawals"]["annual_rate"]
         rate_rows = {"rows": [], "portfolio_2_rows": [], "difference_rows": [], "ratio_rows": []}
-        order = np.argsort(rate, kind="stable")
         for key, label, q in levels:
             i = _pick(rate, q)  # as for the final value: nearest to the percentile, tie to the first
             rate_rows["rows"].append({"withdrawals": ps[0]["withdrawals"]["per_scenario"][i],
@@ -312,7 +311,7 @@ def _portfolio(body: dict, port: dict, w: np.ndarray, R, rf, infl, infl_idx, tic
     paid = np.zeros(R.shape[:2])
     policy = None
     if body.get("cashflow_mode") in wp.POLICY_MODES:
-        policy = wp.simulate(body, port, R, w, reb, infl_idx, tickers)
+        policy = wp.simulate(body, port, R, reb, infl_idx, tickers)
         paid, has_flow = -policy["paid"], True
         cf = _path(policy["values"], rf, infl, infl_idx)
     else:
@@ -328,8 +327,7 @@ def _portfolio(body: dict, port: dict, w: np.ndarray, R, rf, infl, infl_idx, tic
     elif body.get("cashflow_mode") in VARIABLE_MODES:
         scheduled = np.zeros_like(paid) if flow_pct is None else np.where(flow_pct < 0, 1e-12, 0) * np.ones_like(paid)
         report = withdrawal_report(body, paid, infl_idx, scheduled, body.get("cashflow_percent") or np.inf)
-    return {"cf": cf, "free": free, "has_flow": has_flow, "nominal": nominal, "real": real, "paid": paid,
-            "withdrawals": report,
+    return {"cf": cf, "free": free, "has_flow": has_flow, "nominal": nominal, "real": real, "withdrawals": report,
             "success": _success(cf["v"], cf["real_v"], body["start_val"], net)}
 
 
@@ -464,7 +462,7 @@ def evaluate(body: dict, data: dict, idx: np.ndarray) -> dict:
             blocks["ratio_"] = {"nominal": ratio(a["nominal"], b["nominal"], NOMINAL_KEYS),
                                 "real": ratio(a["real"], b["real"], REAL_KEYS), "ratio": True,
                                 "cf": {"v": a["cf"]["v"] / b["cf"]["v"], "real_v": a["cf"]["real_v"] / b["cf"]["real_v"]}}
-    out = {"distributions": {}, "scenarios": _scenarios(ps), "ports": ps}
+    out = {"distributions": {}, "scenarios": _scenarios(ps)}
     # real SWR/PWR are omitted under Level3
     real_keys = tuple(k for k in REAL_KEYS if k not in ("swr", "pwr")) \
         if body.get("cashflow_mode") == "WITHDRAW_LEVEL3" else REAL_KEYS

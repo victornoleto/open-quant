@@ -53,7 +53,7 @@ def _extend(v: pd.Series, ext: dict | None, key: str, macro: bool) -> pd.Series:
     return pd.concat([v, fut.astype(float)])
 
 
-def indicator(c: dict, total_return: bool = True, ext: dict | None = None) -> pd.Series | float:
+def indicator(c: dict, ext: dict | None = None) -> pd.Series | float:
     kind = c["type"]
     if kind in ("Threshold", "Value"):
         return float(c["value"])
