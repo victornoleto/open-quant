@@ -44,9 +44,18 @@ def check(data: dict, input_text: str, *, topics: set[str], known_ids: set[str])
                 alerts.append(f"t={sec} has no speech within {SPEECH_WINDOW} s in the input")
         alerts += [f"page p. {p} has no [PAGE {p}] marker in the input" for p in P_REF.findall(where) if p not in pages]
     flat = _norm(input_text)
+    page_text = {int(n): _norm(body) for n, body in re.findall(r"^\[PAGE (\d+)\]$(.*?)(?=^\[PAGE \d+\]$|\Z)",
+                                                               input_text, re.MULTILINE | re.DOTALL)}
     for n in data.get("numbers", []):
-        if not n.get("where", "").strip().lower().startswith("frame") and _norm(n.get("value", "")) not in flat:
+        where, value = n.get("where", ""), _norm(n.get("value", ""))
+        if where.strip().lower().startswith("frame"):
+            continue
+        if value not in flat:
             alerts.append(f"number {n.get('value')!r} ({n.get('metric')}) does not appear in the input")
+            continue
+        cited = [int(p) for p in P_REF.findall(where)]
+        if cited and not any(value in page_text.get(p + d, "") for p in cited for d in (-1, 0, 1)):
+            alerts.append(f"number {n.get('value')!r} ({n.get('metric')}) is not on {where} or the page next to them")
     alerts += [f"cited id does not exist: [{i}]" for s in _strings(data) for i in CITE.findall(s) if i not in known_ids]
     alerts += [f"topic outside the vocabulary: {t}" for t in data.get("topics", [])
                if t not in topics and not t.startswith("new:")]

@@ -38,3 +38,12 @@ def test_cited_ids_must_exist_and_links_or_checkboxes_are_not_ids():
 def test_topics_outside_the_vocabulary_and_duplicate_alerts_collapse():
     data = {"topics": ["leverage", "gold", "gold"]}
     assert check(data, "", topics={"leverage"}, known_ids=set()) == ["topic outside the vocabulary: gold"]
+
+
+def test_a_number_must_sit_on_a_cited_page_or_next_to_it():
+    text = "[PAGE 1]\nintro\n[PAGE 2]\nnothing\n[PAGE 3]\nnothing\n[PAGE 4]\nreturn of -42 percent\n"
+    data = {"numbers": [{"value": "-42 percent", "metric": "a", "where": "p. 3"},     # next page: tolerated
+                        {"value": "-42 percent", "metric": "b", "where": "p. 1, p. 2"},
+                        {"value": "-42 percent", "metric": "c"}]}                     # no page cited: anywhere
+    assert check(data, text, topics=set(), known_ids=set()) == [
+        "number '-42 percent' (b) is not on p. 1, p. 2 or the page next to them"]
