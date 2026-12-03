@@ -7,6 +7,9 @@ authors = [{ name = "Victor Noleto", email = "victornoleto95@gmail.com" }]
 requires-python = ">=3.15"
 dependencies = []
 
+[project.optional-dependencies]
+extract = ["docling>=2.156", "pymupdf4llm>=0.0.17"]
+
 [project.scripts]
 oq-brain = "oq_brain.cli:main"
 
