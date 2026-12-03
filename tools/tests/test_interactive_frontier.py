@@ -20,11 +20,11 @@ def test_seed_only_supports_usd():
 
 def test_frontier_validation():
     base = {"tickers": ["A", "B"], "cagr": [5, 6], "volatility": [10, 12], "correlation_matrix": [[1, 0], [0, 1]]}
-    for patch, msg in [({"tickers": ["A", "a"]}, "unique"), ({"cagr": [5]}, "align"), ({"cagr": [5, -100]}, "CAGR"),
-                       ({"volatility": [5, -1]}, "Volatility"), ({"cash_mode": "x"}, "exclude, include"),
+    for patch, msg in [({"tickers": ["A", "a"]}, "appears twice"), ({"cagr": [5]}, "in ticker order"), ({"cagr": [5, -100]}, "CAGR"),
+                       ({"volatility": [5, -1]}, "Each volatility"), ({"cash_mode": "x"}, "exclude, include or borrow"),
                        ({"max_cash_short": 901}, "cash short"), ({"borrowing_spread": 101}, "spread"),
-                       ({"target_volatility": -1}, "Target"), ({"correlation_matrix": [[1, 0.5], [0, 1]]}, "symmetric"),
-                       ({"correlation_matrix": [[1, 0], [0, 0.9]]}, "diagonal")]:
+                       ({"target_volatility": -1}, "Target"), ({"correlation_matrix": [[1, 0.5], [0, 1]]}, "must equal B with A"),
+                       ({"correlation_matrix": [[1, 0], [0, 0.9]]}, "correlation 1 with itself")]:
         with pytest.raises(ValueError, match=msg):
             inf.frontier({**base, **patch})
 
@@ -48,16 +48,16 @@ def test_js_math_helpers():
 
 def test_frontier_validation_of_shape_and_cash():
     base = _params(["A", "B"], [5, 6], [10, 12], 0)
-    bad = "Choose up to 15 assets plus one cash asset."
+    bad = "Use 1 to 15 assets, plus at most one cash asset."
     for patch, msg in [({"tickers": []}, bad), ({"tickers": ["A", " "]}, bad), ({"tickers": ["CASHX", "TBILL"]}, bad),
-                       ({"correlation_matrix": [[1, 0]]}, "square"),
-                       ({"correlation_matrix": [[1, 2], [2, 1]]}, "between -1 and 1"),
-                       ({"n_points": 5}, "resolution"), ({"cash_mode": "borrow"}, "requires a CASHX or TBILL")]:
+                       ({"correlation_matrix": [[1, 0]]}, "one row and one column"),
+                       ({"correlation_matrix": [[1, 2], [2, 1]]}, "Each correlation: -1 to 1"),
+                       ({"n_points": 5}, "Frontier points"), ({"cash_mode": "borrow"}, "needs a CASHX or TBILL")]:
         with pytest.raises(ValueError, match=msg):
             inf.frontier({**base, **patch})
     with pytest.raises(ValueError, match=bad):
         inf.frontier(_params(["A"], [5], [10], 0))  # a single asset has to be cash
-    with pytest.raises(ValueError, match="at least one non-cash asset"):
+    with pytest.raises(ValueError, match="at least one other asset"):
         inf.frontier(_params(["CASHX"], [3], [0], 0, cash_mode="exclude"))
     with pytest.raises(ValueError, match="positive semidefinite"):
         inf.frontier(_params(["A", "B", "C"], [5, 6, 7], [10, 12, 14], -0.9))

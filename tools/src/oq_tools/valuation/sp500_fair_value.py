@@ -101,7 +101,7 @@ def valuation(plan: dict, day: int, treasury: float, price: float) -> dict:  # B
     res = {"rows": [], "error": "", "fair": None, "upside": None, "explicitPV": None, "terminalPV": None,
            "impliedGrowth": None, "impliedReturn": None, "impliedPremium": None, "discountedTerminalBase": None}
     if not mk.finite(day) or not float(day).is_integer():
-        res["error"] = "A valid valuation date is required."
+        res["error"] = "Give a valuation date."
         return res
     day = int(day)
     year = mk.date_of(day).year
@@ -111,7 +111,7 @@ def valuation(plan: dict, day: int, treasury: float, price: float) -> dict:  # B
     years = plan["years"]
     years_ok = mk.finite(years) and float(years).is_integer() and 0 <= years <= 20
     if not years_ok:
-        res["error"] = "Choose a whole number of growth years from 0 to 20."
+        res["error"] = "Growth years must be a whole number, 0 to 20."
     years = int(years) if years_ok else 0
     paths = plan.get("paths") or {}
     n_rows = 3 + years
@@ -126,16 +126,16 @@ def valuation(plan: dict, day: int, treasury: float, price: float) -> dict:  # B
         conv = _path(plan["conversions"], paths.get("conversions"), t, plan["years"])
         prem = _path(plan["premiums"], paths.get("premiums"), t, plan["years"])
         if eps is None and not res["error"]:
-            res["error"] = (f"Enter a positive annual EPS estimate for {y}." if t < 3
-                            else "Enter an annual growth rate above −100% that produces finite EPS.")
+            res["error"] = (f"EPS for {y} must be above zero." if t < 3
+                            else "The growth rate must stay above −100% and keep EPS finite.")
         growth = _g((eps / prev_eps - 1) * 100) if eps is not None and prev_eps is not None else None
         cash = _conversion(eps, conv)
         if cash is None and not res["error"]:
-            res["error"] = f"Enter a conversion from 0% to 100% for {y}."
+            res["error"] = f"Cash conversion for {y} must be 0% to 100%."
         rate = _add_rate(treasury, prem)
         if rate is None and not res["error"]:
-            res["error"] = (f"Check the Treasury yield and nonnegative premium for {y}. "
-                            "Their sum must exceed −100%.")
+            res["error"] = (f"For {y}, the premium cannot be negative and Treasury yield plus premium "
+                            "must stay above −100%.")
         k = 1 if t else frac
         remaining = None if cash is None else _g(cash * k)
         disc = _g(disc * _pow((100 + rate) / 100, -k)) if disc is not None and rate is not None else None
@@ -152,10 +152,10 @@ def valuation(plan: dict, day: int, treasury: float, price: float) -> dict:  # B
     t_conv = _at(plan["conversions"], n_rows)
     t_cash0 = _conversion(prev_eps, t_conv)
     if t_cash0 is None and not res["error"]:
-        res["error"] = "Enter a terminal conversion from 0% to 100%."
+        res["error"] = "Terminal cash conversion must be 0% to 100%."
     if t_rate is None and not res["error"]:
-        res["error"] = ("Check the Treasury yield and nonnegative terminal premium. "
-                        "Their sum must exceed −100%.")
+        res["error"] = ("The terminal premium cannot be negative and Treasury yield plus premium "
+                        "must stay above −100%.")
     base = _g(t_cash0 * disc) if t_cash0 is not None and disc is not None else None
     res["discountedTerminalBase"] = base
     t_eps = _grow(prev_eps, t_g)
@@ -166,12 +166,12 @@ def valuation(plan: dict, day: int, treasury: float, price: float) -> dict:  # B
                         "remainingCash": t_cash, "pv": t_pv, "openingFairValue": None})
     res["terminalPV"] = t_pv
     if t_pv is None and not res["error"]:
-        res["error"] = "Terminal growth must exceed −100% and be below the terminal cost of equity."
+        res["error"] = "Terminal growth must be above −100% and under the terminal cost of equity."
     if pv_sum is not None and t_pv is not None and t_eps is not None:
         res["fair"] = _g(pv_sum + t_pv)
     if res["fair"] is None:
         if not res["error"]:
-            res["error"] = "The assumptions exceed the numerical range."
+            res["error"] = "These inputs overflow the numbers the model can compute."
     else:
         opening = _terminal(t_cash0, t_rate, t_g)
         res["rows"][n_rows]["openingFairValue"] = opening
@@ -333,7 +333,7 @@ def default_plan(forecasts: dict[int, dict], today: int, treasury: float) -> dic
 
 def _market_state(snap: dict, fallback: dict) -> dict:  # Gt
     if not isinstance(snap, dict):
-        raise ValueError("Missing market snapshot")
+        raise ValueError("No market data given")
     daily = {k: {"day": mk.parse_day(fallback[k]["date"]), "value": fallback[k]["value"]} for k in ("close", "treasury")}
     for o in mk.parse_snapshot(snap):
         if o["series"] in daily and o["date"] >= mk.iso(daily[o["series"]]["day"]):

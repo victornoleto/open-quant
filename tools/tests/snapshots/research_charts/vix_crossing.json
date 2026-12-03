@@ -29,7 +29,7 @@
 "$.exclusions.forward63: incomplete forward window": [1],
 "$.fit[]": {"items":0,"lists":1},
 "$.limiting_ticker": "1:be2dabd24f6ffbdf",
-"$.methodology[]": {"items":5,"lists":1,"other":5,"text":"643311950af97186"},
+"$.methodology[]": {"items":5,"lists":1,"other":5,"text":"eb2190987c6ccbb4"},
 "$.native_dual": "1:2ece29719035f640",
 "$.native_signal": "1:2ece29719035f640",
 "$.observations[]": {"items":34,"lists":1},

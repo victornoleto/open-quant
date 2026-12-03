@@ -34,12 +34,12 @@ def test_investment_fee_unit():
 def test_retirement_savings_unit():
     plan = retirement_savings.default_plan()
     assert retirement_savings.validate(plan)["error"] == ""
-    assert retirement_savings.validate({**plan, "currentAge": 120})["error"] == "Current age must be between 0 and 100."
-    assert retirement_savings.validate({**plan, "goal": 0})["error"] == "Enter a savings target greater than zero."
-    assert retirement_savings.validate({**plan, "cadence": "daily"})["error"] == "Choose a valid cadence."
-    assert retirement_savings.validate({**plan, "inflation": -100})["error"] == "Annual rates must be greater than −100%."
-    assert retirement_savings.validate({**plan, "contribution": None})["error"] == "Enter a contribution amount."
-    assert retirement_savings.validate({**plan, "goal": 1e300, "annualReturn": 50})["error"].startswith("These assumptions")
+    assert retirement_savings.validate({**plan, "currentAge": 120})["error"] == "Current age: 0 to 100."
+    assert retirement_savings.validate({**plan, "goal": 0})["error"] == "The savings target must be above zero."
+    assert retirement_savings.validate({**plan, "cadence": "daily"})["error"] == "cadence has an unknown value."
+    assert retirement_savings.validate({**plan, "inflation": -100})["error"] == "Every annual rate must be above −100%."
+    assert retirement_savings.validate({**plan, "contribution": None})["error"] == "Missing contribution."
+    assert retirement_savings.validate({**plan, "goal": 1e300, "annualReturn": 50})["error"].startswith("Up to age 100")
     assert retirement_savings.format_age(63.8254) == "63 yr 10 mo" and retirement_savings.format_age(40) == "40"
     # A target already met at the start and one that is never met.
     assert retirement_savings.model({**plan, "goal": 1000})[1]() == plan["currentAge"]
@@ -125,10 +125,10 @@ def test_stats_percentiles_and_bins():
 def test_bond_etf_unit():
     d = bond_etf.default_draft()
     assert bond_etf.run({**d, "years": 0}) is None
-    assert bond_etf.resolve({**d, "years": 2.5})["errors"] == ["Enter a whole investment horizon from 1 to 50 years."]
+    assert bond_etf.resolve({**d, "years": 2.5})["errors"] == ["Horizon: a whole number of years, 1 to 50."]
     assert bond_etf.resolve({**d, "startMax": 0.5})["errors"] == [
-        "Starting yields must be between 0% and 20%, with a span of at least 1 percentage point."]
-    with pytest.raises(ValueError, match="Starting yield must be between 0 and 20."):
+        "Starting yields: 0% to 20%, at least 1 percentage point apart."]
+    with pytest.raises(ValueError, match="Starting yield: 0 to 20."):
         bond_etf.linear_cagr(bond_etf.resolve(d)["assumptions"], 25, 4)
     # Without a yield change the paths coincide; the exact end 8 of the grid is included.
     s = bond_etf.scenario(bond_etf.resolve(d)["assumptions"], 4, 4, 1)

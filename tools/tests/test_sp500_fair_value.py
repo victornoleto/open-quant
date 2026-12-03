@@ -37,11 +37,11 @@ def test_sensitivity_axes():
 
 
 def test_validation_errors():
-    with pytest.raises(ValueError, match="Invalid market snapshot"):
+    with pytest.raises(ValueError, match="Market data is malformed"):
         mk.parse_snapshot({"version": 2, "observations": []})
-    with pytest.raises(ValueError, match="Invalid market observation"):
+    with pytest.raises(ValueError, match="A market data point is malformed"):
         mk.parse_snapshot({"version": 1, "observations": [{"series": "close", "date": "2026-02-30", "value": 1}]})
-    with pytest.raises(ValueError, match="Missing market snapshot"):
+    with pytest.raises(ValueError, match="No market data given"):
         fv._market_state(None, {})
 
 

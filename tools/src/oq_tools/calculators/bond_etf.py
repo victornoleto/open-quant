@@ -23,7 +23,7 @@ PATH_LABELS = {"linear": "Linear", "delayed": "Delayed", "early": "Early", "rise
 
 def _check(label: str, x: float, rng: tuple) -> None:  # H
     if not math.isfinite(x) or x < rng[0] or x > rng[1]:
-        raise ValueError(f"{label} must be between {rng[0]} and {rng[1]}.")
+        raise ValueError(f"{label}: {rng[0]} to {rng[1]}.")
 
 
 def _annuity(e: float, t: float, n: float, r: float) -> float:  # U
@@ -59,13 +59,13 @@ def linear_cagr(assump: dict, start: float, end: float) -> float:  # W
     y = assump["years"]
     _check("Holding period", y, LIMITS["years"])
     if int(y) != y:
-        raise ValueError("Holding period must be a whole year.")
+        raise ValueError("The holding period is a whole number of years.")
     _check("Target maturity", assump["maturity"], LIMITS["maturity"])
     _check("Annual expense", assump["expense"], LIMITS["expense"])
     _check("Starting yield", start, LIMITS["yield"])
     _check("Ending yield", end, LIMITS["yield"])
     if assump["mode"] not in ("coupon", "zero"):
-        raise ValueError("Choose coupon or zero-coupon.")
+        raise ValueError("Bond type is coupon or zero.")
     s = 12 * y
     return cagr_path(assump, start, lambda m: (start * (s - m) + end * m) / (200 * s))
 
@@ -87,7 +87,7 @@ def _feasible(e: float, t: float, n: float) -> bool:  # ve
 def scenario(assump: dict, start: float, end: float, excursion: float | None = None) -> dict:  # K
     base = linear_cagr(assump, start, end)
     if excursion is not None and (not math.isfinite(excursion) or excursion < 0):
-        raise ValueError("Excursion must be a finite, nonnegative number of percentage points.")
+        raise ValueError("The excursion is a finite number of percentage points, zero or more.")
     a = assump["years"] * 12
     o = end - start
     s = (start + end) / 2
@@ -153,7 +153,7 @@ def resolve(e: dict) -> dict:  # be
     c, l, u, d = (_num(e[k]) for k in ("startMin", "startMax", "endMin", "endMax"))
     errs = []
     if e["includeTemporary"] and not a:
-        errs.append("Enter a nonnegative excursion size in percentage points.")
+        errs.append("Excursion size: zero or more percentage points.")
 
     def within(x, rng):
         return math.isfinite(x) and rng[0] <= x <= rng[1]
@@ -161,16 +161,16 @@ def resolve(e: dict) -> dict:  # be
     m = math.isfinite(n) and n == int(n) and within(n, LIMITS["years"])
     h = within(r, LIMITS["fixedStartingYield"])
     if e["analysisMode"] == "fixed-start" and not h:
-        errs.append("Enter a starting yield from 0% to 8%.")
+        errs.append("Starting yield: 0% to 8%.")
     if e["analysisMode"] == "fixed-horizon" and not m:
-        errs.append("Enter a whole investment horizon from 1 to 50 years.")
+        errs.append("Horizon: a whole number of years, 1 to 50.")
     if not within(o, LIMITS["maturity"]):
-        errs.append("Enter an average maturity from 1 to 50 years.")
+        errs.append("Average maturity: 1 to 50 years.")
     if not within(s, LIMITS["expense"]):
-        errs.append("Enter an annual expense ratio from 0% to 1%.")
+        errs.append("Expense ratio: 0% to 1% a year.")
     for label, lo, hi in (("Starting", c, l), ("Ending", u, d)):
         if not within(lo, LIMITS["yield"]) or not within(hi, LIMITS["yield"]) or hi - lo < 0.999999999999:
-            errs.append(f"{label} yields must be between 0% and 20%, with a span of at least 1 percentage point.")
+            errs.append(f"{label} yields: 0% to 20%, at least 1 percentage point apart.")
     fixed_start = e["analysisMode"] == "fixed-start"
     return {"assumptions": {"years": 5 if (not m and fixed_start) else n, "maturity": o, "expense": s, "mode": mode},
             "startingYield": 4 if (not h and e["analysisMode"] == "fixed-horizon") else r,

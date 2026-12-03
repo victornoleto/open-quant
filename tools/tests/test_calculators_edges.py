@@ -89,12 +89,12 @@ def test_axis_skips_subdivisions_that_round_onto_a_tick():
 def test_retirement_messages():
     plan = rs.default_plan()
     error = lambda **change: rs.validate({**plan, **change})["error"]
-    assert rs.validate(None)["error"] == "Enter your retirement assumptions."
-    assert error(retirementAge=20) == "Retirement age must be between your current age and 100."
-    assert error(coastAge=10) == "Coasting age must be between your current age and 100."
-    assert error(initial=-1) == "Starting savings and contributions must be zero or more."
-    assert error(goal=" ").startswith("Enter ") and error(goal="x").startswith("Enter ") and error(goal=True).startswith("Enter ")
-    assert error(goal="1e400").startswith("Enter ")
+    assert rs.validate(None)["error"] == "No plan given."
+    assert error(retirementAge=20) == "Retirement age: from the current age up to 100."
+    assert error(coastAge=10) == "Coasting age: from the current age up to 100."
+    assert error(initial=-1) == "Savings and contributions cannot be negative."
+    assert error(goal=" ").startswith("Missing ") and error(goal="x").startswith("Missing ") and error(goal=True).startswith("Missing ")
+    assert error(goal="1e400").startswith("Missing ")
     assert rs.validate({**plan, "goal": "2000000"})["plan"]["goal"] == 2000000
     # fields the chosen mode does not use fall back to their defaults
     kept = rs.validate({**plan, "stop": "retirement", "coastAge": None, "increase": None})["plan"]
@@ -107,13 +107,13 @@ ASSUMPTIONS = {"years": 5, "maturity": 20, "expense": 0.1, "mode": "coupon"}
 
 
 def test_bond_etf_input_errors():
-    with pytest.raises(ValueError, match="whole year"):
+    with pytest.raises(ValueError, match="whole number of years"):
         bond_etf.linear_cagr({**ASSUMPTIONS, "years": 2.5}, 4, 4)
-    with pytest.raises(ValueError, match="Choose coupon or zero-coupon."):
+    with pytest.raises(ValueError, match="Bond type is coupon or zero."):
         bond_etf.linear_cagr({**ASSUMPTIONS, "mode": "x"}, 4, 4)
-    with pytest.raises(ValueError, match="Starting yield must be between 0 and 20."):
+    with pytest.raises(ValueError, match="Starting yield: 0 to 20."):
         bond_etf.linear_cagr(ASSUMPTIONS, 25, 4)
-    with pytest.raises(ValueError, match="Excursion must be"):
+    with pytest.raises(ValueError, match="The excursion is"):
         bond_etf.scenario(ASSUMPTIONS, 4, 4, -1)
 
 
@@ -130,13 +130,13 @@ def test_bond_etf_draft_parsing_and_messages():
     assert math.isnan(bond_etf._num(None)) and bond_etf._num("4.5") == 4.5
     draft = bond_etf.default_draft()
     errors = lambda **change: bond_etf.resolve({**draft, **change})["errors"]
-    assert errors(includeTemporary=True, excursionSize=-1) == ["Enter a nonnegative excursion size in percentage points."]
-    assert errors(analysisMode="fixed-start", startingYield=9) == ["Enter a starting yield from 0% to 8%."]
-    assert errors(years=2.5) == ["Enter a whole investment horizon from 1 to 50 years."]
-    assert errors(maturity=0) == ["Enter an average maturity from 1 to 50 years."]
-    assert errors(expense=2) == ["Enter an annual expense ratio from 0% to 1%."]
+    assert errors(includeTemporary=True, excursionSize=-1) == ["Excursion size: zero or more percentage points."]
+    assert errors(analysisMode="fixed-start", startingYield=9) == ["Starting yield: 0% to 8%."]
+    assert errors(years=2.5) == ["Horizon: a whole number of years, 1 to 50."]
+    assert errors(maturity=0) == ["Average maturity: 1 to 50 years."]
+    assert errors(expense=2) == ["Expense ratio: 0% to 1% a year."]
     assert errors(startMin=4, startMax=4.5) == \
-        ["Starting yields must be between 0% and 20%, with a span of at least 1 percentage point."]
+        ["Starting yields: 0% to 20%, at least 1 percentage point apart."]
     # an invalid horizon in fixed-start mode falls back to 5 years; an invalid start in fixed-horizon mode to 4%
     assert bond_etf.resolve({**draft, "analysisMode": "fixed-start", "years": "x"})["assumptions"]["years"] == 5
     assert bond_etf.resolve({**draft, "startingYield": 9})["startingYield"] == 4

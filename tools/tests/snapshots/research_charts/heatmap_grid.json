@@ -36,7 +36,7 @@
 "$.exclusions.next_month: incomplete forward window": [1],
 "$.fit[]": {"items":0,"lists":1},
 "$.limiting_ticker": "1:be2dabd24f6ffbdf",
-"$.methodology[]": {"items":3,"lists":1,"other":3,"text":"6f77fbe8f167e745"},
+"$.methodology[]": {"items":3,"lists":1,"other":3,"text":"af7c4ec57e304ae7"},
 "$.native_dual": "1:2ece29719035f640",
 "$.native_signal": "1:2ece29719035f640",
 "$.observations[]": {"items":60,"lists":1},

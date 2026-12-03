@@ -22,10 +22,10 @@ RANGES = {"narrow": {"ages": 5, "rates": 2}, "standard": {"ages": 10, "rates": 5
 
 ENUMS = {"cadence": list(CADENCES), "adjustment": ["inflation", "constant", "increase"], "stop": ["coast", "retirement"],
          "returnBasis": ["nominal", "real"], "targetBasis": ["nominal", "real"], "displayBasis": ["nominal", "real"]}
-NUMBERS = {"currentAge": "a current age", "initial": "starting savings", "contribution": "a contribution amount",
-           "increase": "an annual contribution increase", "coastAge": "a coasting age",
-           "annualReturn": "an annual investment return", "inflation": "an inflation rate",
-           "retirementAge": "a retirement age", "goal": "a savings target"}
+NUMBERS = {"currentAge": "current age", "initial": "starting savings", "contribution": "contribution",
+           "increase": "yearly contribution increase", "coastAge": "coasting age",
+           "annualReturn": "yearly return", "inflation": "inflation",
+           "retirementAge": "retirement age", "goal": "savings target"}
 
 
 def default_plan() -> dict:  # y
@@ -180,10 +180,10 @@ def validate(e) -> dict:  # B
         return {"plan": None, "error": m}
 
     if not isinstance(e, dict):
-        return err("Enter your retirement assumptions.")
+        return err("No plan given.")
     for k, allowed in ENUMS.items():
         if not isinstance(e.get(k), str) or e[k] not in allowed:
-            return err(f"Choose a valid {k}.")
+            return err(f"{k} has an unknown value.")
     n = {}
     for k, label in NUMBERS.items():
         a = _to_number(e.get(k))
@@ -191,21 +191,21 @@ def validate(e) -> dict:  # B
                           or (k == "increase" and e["adjustment"] != "increase")):
             a = default_plan()[k]
         if a is None:
-            return err(f"Enter {label}.")
+            return err(f"Missing {label}.")
         n[k] = a
     i = {**n, **{k: e[k] for k in ENUMS}}
     if i["currentAge"] < 0 or i["currentAge"] > 100:
-        return err("Current age must be between 0 and 100.")
+        return err("Current age: 0 to 100.")
     if i["retirementAge"] < i["currentAge"] or i["retirementAge"] > 100:
-        return err("Retirement age must be between your current age and 100.")
+        return err("Retirement age: from the current age up to 100.")
     if i["stop"] == "coast" and (i["coastAge"] < i["currentAge"] or i["coastAge"] > 100):
-        return err("Coasting age must be between your current age and 100.")
+        return err("Coasting age: from the current age up to 100.")
     if i["initial"] < 0 or i["contribution"] < 0:
-        return err("Starting savings and contributions must be zero or more.")
+        return err("Savings and contributions cannot be negative.")
     if i["goal"] <= 0:
-        return err("Enter a savings target greater than zero.")
+        return err("The savings target must be above zero.")
     if i["annualReturn"] <= -100 or i["inflation"] <= -100 or (i["adjustment"] == "increase" and i["increase"] <= -100):
-        return err("Annual rates must be greater than −100%.")
+        return err("Every annual rate must be above −100%.")
     a = 100 - i["currentAge"]
     o = math.log1p(i["annualReturn"] / 100)
     s = math.log1p(i["inflation"] / 100)
@@ -215,7 +215,7 @@ def validate(e) -> dict:  # B
     d = math.log(max(1, i["initial"], i["goal"], i["contribution"])) + math.log1p(52 * a)
     if (d + a * u > 700 or d + a * u - math.log(i["goal"]) > 700 or abs(s) * a > 700
             or math.log(i["goal"]) - abs(s) * a < -700):
-        return err("These assumptions exceed the numerical range through age 100. Reduce the rates or dollar amounts.")
+        return err("Up to age 100 these inputs overflow the numbers the model can compute; use smaller rates or amounts.")
     return {"plan": i, "error": ""}
 
 

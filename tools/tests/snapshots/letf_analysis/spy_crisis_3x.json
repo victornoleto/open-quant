@@ -445,7 +445,7 @@
 "$.leverage_vol_chart[]": {"items":2,"lists":1},
 "$.leverage_vol_chart[][]": {"abs":3701.43784634,"items":140,"lists":2,"max":137.503968384,"min":0.0,"n":140,"sum":3701.43784634},
 "$.limiting_ticker": "1:be2dabd24f6ffbdf",
-"$.notes[]": {"items":6,"lists":1,"other":6,"text":"c07205b64a812298"},
+"$.notes[]": {"items":5,"lists":1,"other":5,"text":"eb36f08134b2d6f0"},
 "$.optimal_expense_ratio": [0.0],
 "$.optimal_leverage": [0.08],
 "$.optimal_ticker": "1:7c781707b4446f0c",

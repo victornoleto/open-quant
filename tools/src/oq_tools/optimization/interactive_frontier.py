@@ -135,7 +135,7 @@ def psd(corr) -> tuple[list, list]:
     values, vectors = jacobi(sym, 1e-14)
     lo = min(values)
     if lo < -1e-8:
-        raise ValueError("Correlation matrix must be positive semidefinite.")
+        raise ValueError("The correlations do not form a valid (positive semidefinite) matrix.")
     factors = [[math.sqrt(values[k] if values[k] > 1e-14 else 0.0) * vectors[j][k] for j in range(n)]
                for k in range(n)]
     if lo >= 0:
@@ -156,7 +156,7 @@ def validate(p: dict) -> None:
     """Input checks."""
     tickers = p.get("tickers")
     n = len(tickers) if isinstance(tickers, list) else None
-    bad = "Choose up to 15 assets plus one cash asset."
+    bad = "Use 1 to 15 assets, plus at most one cash asset."
     if not isinstance(tickers, list) or n < 1 or n > 16 or any(not isinstance(t, str) or not t.strip()
                                                                 for t in tickers):
         raise ValueError(bad)
@@ -164,26 +164,26 @@ def validate(p: dict) -> None:
     if r > 1 or n - r > 15 or (n == 1 and not r):
         raise ValueError(bad)
     if len({t.strip().upper() for t in tickers}) != n:
-        raise ValueError("Tickers must be unique.")
+        raise ValueError("A ticker appears twice.")
     cagr, vol = p.get("cagr"), p.get("volatility")
     if not isinstance(cagr, list) or not isinstance(vol, list) or len(cagr) != n or len(vol) != n:
-        raise ValueError("CAGR and volatility must align with ticker order.")
+        raise ValueError("Give one CAGR and one volatility per ticker, in ticker order.")
     if any(not _finite(x) or x <= -100 or x > 1e3 for x in cagr):
-        raise ValueError("CAGR must be finite, greater than -100%, and at most 1000%.")
+        raise ValueError("Each CAGR: above -100% and up to 1000%.")
     if any(not _finite(x) or x < 0 or x > 1e3 for x in vol):
-        raise ValueError("Volatility must be finite and between 0% and 1000%.")
+        raise ValueError("Each volatility: 0% to 1000%.")
     c = p.get("correlation_matrix")
     if not isinstance(c, list) or len(c) != n or any(not isinstance(row, list) or len(row) != n for row in c):
-        raise ValueError("Correlation matrix must be square and align with tickers.")
+        raise ValueError("The correlation matrix needs one row and one column per ticker.")
     for i in range(n):
         for j in range(n):
             x = c[i][j]
             if not _finite(x) or x < -1 or x > 1:
-                raise ValueError("Correlations must be finite and between -1 and 1.")
+                raise ValueError("Each correlation: -1 to 1.")
             if i == j and abs(x - 1) > 1e-10:
-                raise ValueError("Correlation matrix diagonal must be 1.")
+                raise ValueError("Every asset has correlation 1 with itself.")
             if abs(x - c[j][i]) > 1e-10:
-                raise ValueError("Correlation matrix must be symmetric.")
+                raise ValueError("Correlation of A with B must equal B with A.")
     psd(c)
 
 
@@ -262,7 +262,7 @@ def smo(e, t, r, i, a=EPS):
         gap = m[n] - m[t_]
         if gap <= a:
             if not all(_finite(x) and x >= 0 for x in p) or abs(_sum(p) - 1) > 1e-10:  # pragma: no cover
-                raise ValueError("Frontier optimization produced infeasible weights.")
+                raise ValueError("The optimizer returned weights that break the constraints.")
             return p
         q = 2 * (f[t_][t_] + f[n][n] - 2 * f[t_][n])
         cstep = min(p[n], gap / q) if q > 0 else p[n]
@@ -273,7 +273,7 @@ def smo(e, t, r, i, a=EPS):
         if it % s == s - 1:
             p = refine(p, f, m)
             m = [2 * x - l[k] for k, x in enumerate(_matvec(f, p))]
-    raise ValueError("Frontier optimization did not converge for these assumptions.")  # pragma: no cover
+    raise ValueError("The frontier optimizer found no solution for these inputs.")  # pragma: no cover
 
 
 def nondominated(points: list) -> list:
@@ -333,7 +333,7 @@ def min_variance(e, t, r, solve, sign=lambda w: 0):
         h = t_
     if max(abs(x - p[k]) for k, x in enumerate(h)) <= 1e-9:  # pragma: no cover
         return p
-    raise ValueError("Minimum-variance frontier refinement did not converge.")  # pragma: no cover
+    raise ValueError("Refining the minimum-variance frontier found no solution.")  # pragma: no cover
 
 
 def tangency(pts, t, n, excess, cash_idx, point):
@@ -390,27 +390,27 @@ def frontier(params: dict) -> dict:
     npts = o.get("n_points")
     npts = 81 if npts is None else npts
     if not _finite(npts) or npts != int(npts) or npts < 10 or npts > 101:
-        raise ValueError("Frontier resolution must be between 10 and 101 points.")
+        raise ValueError("Frontier points: 10 to 101.")
     npts = int(npts)
     target = o.get("target_volatility")
     if target is not None and (not _finite(target) or target < 0):
-        raise ValueError("Target volatility must be finite and nonnegative.")
+        raise ValueError("Target volatility: a finite number, zero or more.")
     mode = o["cash_mode"] if "cash_mode" in o else "include"
     if mode not in ("exclude", "include", "borrow"):
-        raise ValueError("Choose exclude, include, or borrow cash.")
+        raise ValueError("Cash mode is exclude, include or borrow.")
     max_short = o["max_cash_short"] if "max_cash_short" in o else 100
     if not _finite(max_short) or max_short < 0 or max_short > 900:
-        raise ValueError("Maximum cash short must be finite and between 0% and 900%.")
+        raise ValueError("Maximum cash short: 0% to 900%.")
     spread = o["borrowing_spread"] if "borrowing_spread" in o else 0
     if not _finite(spread) or spread < 0 or spread > 100:
-        raise ValueError("Borrowing spread must be finite and between 0% and 100%.")
+        raise ValueError("Borrowing spread: 0% to 100%.")
     names = o["tickers"]
     v = next((k for k, t in enumerate(names) if is_cash(t)), -1)
     if mode == "borrow" and v == -1:
-        raise ValueError("Borrow cash requires a CASHX or TBILL asset.")
+        raise ValueError("Borrowing cash needs a CASHX or TBILL asset.")
     y = [k for k in range(len(names)) if not (mode == "exclude" and k == v)]
     if not y:
-        raise ValueError("Excluding cash requires at least one non-cash asset.")
+        raise ValueError("Without cash at least one other asset is needed.")
     b = max_short / 100 if mode == "borrow" else 0
     x = 1 + b
     S = spread / 100 if b > 0 else 0
@@ -458,7 +458,7 @@ def frontier(params: dict) -> dict:
             r[v] -= n
         if any((not math.isfinite(q)) or q < (-b if k == v else 0) for k, q in enumerate(r)) \
                 or abs(_sum(r) - 1) > 1e-10:  # pragma: no cover
-            raise ValueError("Frontier optimization produced infeasible weights.")
+            raise ValueError("The optimizer returned weights that break the constraints.")
         i = _sum(_dot(row, r) ** 2 for row in O)
         if i <= 1e-24 * kmax:
             i = 0.0

@@ -43,18 +43,18 @@ UNSUPPORTED_SOURCES = {"issuer": "company fundamentals (no local source)",
                        "synthetic": "illustrative generated series (no local source)"}
 
 M_BASE = [
-    "Returns use the unrounded endpoint ratio minus one, expressed in percent. Calendar windows use final "
-    "trading-session closes.",
-    "Reporting currency: USD. Each outcome uses its own available observations and denominator.",
-    "Return windows use the selected price or reinvested-dividend basis. Ordinary securities require "
-    "observed closes at both endpoints. Constructed and uploaded return series use their native histories.",
+    "A return is end value over start value minus one, in percent, computed before rounding. Calendar periods run "
+    "between the last closes of their sessions.",
+    "All values are in USD. Every outcome is measured on the observations it has, with its own count.",
+    "Returns follow the chosen basis, price only or with dividends reinvested. A regular security needs a real close "
+    "on both ends of the window; built and uploaded series keep their own history.",
 ]
-M_YEARS = ("Full calendar years start at the preceding year's final close. Partial first years and the latest year to "
-           "date use their actual observed dates and are not annualized.")
-M_DRAWDOWN = "Drawdown is the worst close-to-running-peak decline within each window, starting at its anchor close."
-M_VIX = "VIX uses genuine dated Cboe closes via FRED VIXCLS. Missing quotes remain missing."
-M_EVENT = ("Crossings use consecutive observed session closes. A retained crossing starts the {n}-session cooldown. "
-           "Event-close returns are descriptive.")
+M_YEARS = ("A full calendar year runs from the last close of the year before. A partial first year and the current year "
+           "use the dates actually observed, without annualizing.")
+M_DRAWDOWN = "Drawdown is the deepest fall from the highest close so far, counted from the first close of each window."
+M_VIX = "VIX comes from the Cboe closes published by FRED (VIXCLS); days without a quote stay empty."
+M_EVENT = ("A crossing compares two consecutive closes. Each kept crossing blocks the next {n} sessions. Returns "
+           "from the event close describe what followed; they are not a forecast.")
 
 OPS = {"gt": lambda a, b: a > b, "gte": lambda a, b: a >= b, "lt": lambda a, b: a < b, "lte": lambda a, b: a <= b,
        "eq": lambda a, b: a == b}

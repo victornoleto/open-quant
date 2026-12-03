@@ -462,7 +462,7 @@ def optimizer(fund: dict, rng: dict = DEFAULT_RANGE):
     def range_boundary_cagr(which: str, vol: float) -> float:
         lim = rng[which]
         if not math.isfinite(lim):
-            raise ValueError("A contour requires a finite leverage limit.")
+            raise ValueError("Contours need a finite leverage limit.")
         var = (vol / 100) ** 2
         c = _rate_exp(lim, r) + (lim - 0.5) * var
 

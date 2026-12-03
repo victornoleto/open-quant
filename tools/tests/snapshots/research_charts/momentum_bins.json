@@ -28,7 +28,7 @@
 "$.fit[]": {"items":2,"lists":1},
 "$.fit[][]": {"abs":230.008705868,"items":20,"lists":2,"max":53.2753269391,"min":-43.4350453652,"n":20,"sum":143.138615137},
 "$.limiting_ticker": "1:be2dabd24f6ffbdf",
-"$.methodology[]": {"items":3,"lists":1,"other":3,"text":"6f77fbe8f167e745"},
+"$.methodology[]": {"items":3,"lists":1,"other":3,"text":"af7c4ec57e304ae7"},
 "$.native_dual": "1:2ece29719035f640",
 "$.native_signal": "1:2ece29719035f640",
 "$.observations[]": {"items":180,"lists":1},

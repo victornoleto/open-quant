@@ -44,9 +44,9 @@ BLOCK_KEYS = ["target_currency", "currency_usage", "detail_level", "locked_tabs"
               "tbill_avg", "interest_rate_series", "interest_rate_labels"]  # output order
 EQUATION = "LETF return = slope × underlying return + intercept"
 NOTES = [
-    "Regression and slippage fits use aligned daily returns over the effective date range.",
-    "The constrained model uses the selected leverage, financing rate, borrowing spread, swap exposure factor, and "
-    "expense ratio; the fitted slippage term is the average residual.",
+    "Both fits run on daily returns of the fund and the underlying matched day by day over the common dates.",
+    "The constrained model fixes leverage, financing rate, borrowing spread, swap exposure factor and expense ratio "
+    "as entered; slippage is the mean of what the model leaves unexplained.",
 ]
 
 
@@ -248,15 +248,15 @@ def spread_swap_fit(fit: Fit, reg: dict) -> dict:
         "daily_residual": float(res.mean()), "annualized_residual": float(res.mean() * TD),
         "residual_std_daily": float(res.std(ddof=1)), "rmse_daily": float(np.sqrt((res ** 2).mean())),
         "mae_daily": float(np.abs(res).mean()),
-        "equation": "Observed financing cost term = SW × financing rate + SW × signed spread",
+        "equation": "Financing cost = SW × (financing rate + signed spread)",
         "synthetic_ticker": synthetic_ticker(fit.under, Lc, sp, sw, fit.fr_code, fit.er, fit.ue, 3),
         "fitted_chart": [_ts(fit), fit.y.tolist(), (fit.y - res).tolist()], "residual_chart": [_ts(fit), res.tolist()],
         "scatter_x": fit.fr.tolist(), "scatter_y": y.tolist(),
         "scatter_dates": [d.strftime("%Y-%m-%d") for d in fit.dates],
         "line_x": lx.tolist(), "line_y": (sw * (lx + sp_signed)).tolist(),
-        "notes": ["The spread and swap fit uses the regression-estimated leverage." if fitted else
-                  "The spread and swap fit uses the entered leverage.",
-                  "Fitted values are calibration diagnostics, not observed fund financing terms.", note],
+        "notes": ["Spread and swap are fitted at the leverage the regression estimated." if fitted else
+                  "Spread and swap are fitted at the leverage as entered.",
+                  "The fitted terms calibrate the model; they are not the fund's published financing terms.", note],
     }
 
 
@@ -292,6 +292,6 @@ def run(body: dict) -> dict:
         "financing_rate": fit.fr_code, "borrowing_spread": fit.sp, "swap_exposure_factor": fit.sw,
         "backtest": bk, "regression_fit": reg, "model_fit": model, "spread_swap_fit": spread_swap_fit(fit, reg),
         "summary_rows": summary_rows(fit, reg, model, bk["stats"]), "notes": NOTES + [
-            f"Average selected financing rate over the fit window was {model['average_financing_rate']:.2f}%."],
+            f"Mean financing rate across the fitted dates: {model['average_financing_rate']:.2f}%."],
         "errors": [],
     }

@@ -67,17 +67,16 @@ METRIC_CHARTS = (("cagr", "cagr"), ("vol", "std"), ("max_drawdown", "max_drawdow
                  ("longest_drawdown", "max_drawdown_years"), ("sharpe", "sharpe"), ("sortino", "sortino"),
                  ("calmar", "calmar"), ("ulcer_index", "ulcer_index"), ("upi", "upi"))
 NOTES = [
-    "LETF Analysis compares the underlying at 1x, the selected leverage, and the fixed leverage that maximizes CAGR "
-    "over the backtest window.",
-    "For 0x to 1x, the path is modeled as a daily rebalanced mix of TBILL and the underlying: r(x) = (1 - x) * r_f + "
-    "x * r_u. No spread or expense ratio is applied below 1x.",
-    "For leverage above 1x, expense ratio is scaled linearly by extra leverage: E(x) = selected_expense_ratio * (x - 1) "
-    "/ (selected_leverage - 1). Borrowing spread is kept constant across tested leverages.",
-    "Optimal leverage is found with a two-stage search: a coarse scan at 0.10x increments that stops once CAGR falls "
-    "below -90%, then a 0.01x refinement within +/-0.09x of the best coarse region.",
-    "A separate breakeven leverage search looks for the highest leverage with 0% CAGR by bracketing a sign change on "
-    "the coarse grid and refining it with bisection.",
-    "Pro+ and Max are positioned for richer LETF diagnostics as more tabs and outputs are added.",
+    "Three paths share the backtest window: the underlying unlevered, the chosen leverage, and the constant leverage "
+    "with the highest CAGR.",
+    "Leverage between 0x and 1x holds the underlying and T-bills, rebalanced daily: r(x) = (1 - x) * r_f + x * r_u, "
+    "with no spread and no expense ratio.",
+    "Above 1x the expense ratio grows in proportion to the leverage beyond 1x, E(x) = selected_expense_ratio * (x - 1) "
+    "/ (selected_leverage - 1); the borrowing spread is the same at every leverage tried.",
+    "The best leverage comes from a 0.10x grid, cut short when CAGR drops under -90%, then a 0.01x pass within 0.09x "
+    "of the best grid point.",
+    "The breakeven leverage is the largest one with a CAGR of zero: the grid brackets where CAGR changes sign and "
+    "bisection narrows it down.",
 ]
 
 

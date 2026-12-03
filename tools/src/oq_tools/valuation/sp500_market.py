@@ -333,7 +333,7 @@ def parse_selection(sel) -> dict:  # Y
         band = next((b for b in BANDS if b["value"] == sel["band"]), None)
         if since is not None and band:
             return {"since": since, "band": band["value"]}
-    raise ValueError("Unknown historical range selection.")
+    raise ValueError("No such historical range.")
 
 
 def selection_range(metric: dict | None, sel: dict) -> dict | None:  # percentiles of the chosen band
@@ -416,11 +416,11 @@ def metrics_history(series: list[dict], last_day: float, dgs10: str) -> dict:  #
 
 def parse_snapshot(snap) -> list[dict]:  # validates and returns the observations
     if not isinstance(snap, dict) or snap.get("version") != 1 or not isinstance(snap.get("observations"), list):
-        raise ValueError("Invalid market snapshot")
+        raise ValueError("Market data is malformed")
     for o in snap["observations"]:
         if (not isinstance(o, dict) or o.get("series") not in SERIES or not is_iso_date(o.get("date"))
                 or not finite(o.get("value")) or (o["series"] == "close" and o["value"] <= 0)):
-            raise ValueError("Invalid market observation")
+            raise ValueError("A market data point is malformed")
     return snap["observations"]
 
 
@@ -429,12 +429,12 @@ def parse_annual_estimates(snap) -> list[dict]:  # ie
     if est is None:
         return []
     if not isinstance(est, list):
-        raise ValueError("Invalid annual EPS estimates")
+        raise ValueError("The yearly EPS estimates are malformed")
     out = []
     for e in est:
         if (not isinstance(e, dict) or not safe_int(e.get("year")) or e["year"] < 1000 or e["year"] > 9999
                 or not is_iso_date(e.get("date")) or not finite(e.get("value"))):
-            raise ValueError("Invalid annual EPS estimate")
+            raise ValueError("A yearly EPS estimate is malformed")
         out.append({"year": e["year"], "day": parse_day(e["date"]), "value": e["value"]})
     return out
 

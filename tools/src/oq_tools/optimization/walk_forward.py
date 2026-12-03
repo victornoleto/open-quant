@@ -50,11 +50,11 @@ def _check(body: dict) -> None:
     if body.get("reopt_frequency", "quarterly") not in REOPT:
         raise NotImplementedError(f"Walk-Forward: reopt_frequency {body['reopt_frequency']!r}")
     if len(body["tickers"]) < 2:
-        raise ValueError("Walk-Forward: at least two tickers")
+        raise ValueError("Walk-Forward: needs two tickers or more")
     if not 1 <= body.get("lookback_years", 5) <= 100:
-        raise ValueError("Walk-Forward: lookback_years de 1 a 100")
+        raise ValueError("Walk-Forward: lookback_years from 1 to 100")
     if not 0 <= body.get("transaction_cost_bps", 0) <= 1e4:
-        raise ValueError("Walk-Forward: transaction_cost_bps de 0 a 10000")
+        raise ValueError("Walk-Forward: transaction_cost_bps from 0 to 10000")
     bw = body.get("benchmark_weights")
     if bw is not None and (len(bw) != len(body["tickers"]) or abs(sum(bw) - 100) > 1e-6):
         raise ValueError("Walk-Forward: benchmark_weights in ticker order, adding up to 100")
@@ -88,7 +88,7 @@ def schedule(body: dict, px: pd.DataFrame) -> list[dict]:
         train = 0 if expanding else max(int(idx.searchsorted(idx[d] - lookback, side="right")) - 1, 0)
         out.append({"decision": d, "train": train, "impl": d + 1, "start": d + 2})
     if not out:
-        raise ValueError("The period must extend past the lookback to measure out-of-sample performance.")
+        raise ValueError("The period ends inside the lookback, leaving no out-of-sample days to test.")
     for w, nxt in zip(out, out[1:] + [None]):
         w["end"] = nxt["impl"] if nxt else n - 1
     return out

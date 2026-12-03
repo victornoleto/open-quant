@@ -19,12 +19,12 @@ from oq_tools.core import market
 from oq_tools.core.validate import checked
 
 NOTES_TIMING = [
-    "The valuation date is end of day. Cash flow ending on or before it is excluded; the first future allocation is "
-    "prorated by actual remaining days.",
-    "Discount time uses actual days in each fiscal interval. Annual WACCs compound over the remaining fractional "
-    "interval and each later full year; terminal value uses the same cumulative divisor.",
-    "The selected date sets cash-flow timing, not historical data retrieval. Cash, debt and shares retain their "
-    "reported observation dates; no balance-sheet update to the valuation date is assumed.",
+    "Valuation happens at the close of the chosen date: cash flows up to that day are left out, and the next one "
+    "counts only for the days still ahead of it.",
+    "Discounting counts calendar days within each fiscal period. Each year's WACC applies to the partial period first "
+    "and then to every full year after it; the terminal value shares that running divisor.",
+    "The chosen date moves the cash-flow schedule only; the data are not re-read as of that date. Cash, debt and "
+    "share count stay at their reported dates, with no roll-forward of the balance sheet.",
 ]
 GROWTH_RANGE = (-50, 50)  # search range of the reverse DCF, in % (returned as growth_low/growth_high)
 # Per-year fields of a statement that become a sum in the TTM (flows) or have no value (per share / averages).
