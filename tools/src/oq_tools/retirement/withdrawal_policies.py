@@ -27,13 +27,6 @@ REVIEW_DAYS = {"DAILY": 1, "MONTHLY": 21, "QUARTERLY": 63, "ANNUAL": 252}
 POLICY_MODES = ("WITHDRAW_TIME_BASED", "WITHDRAW_WEALTH_BASED", "WITHDRAW_GUARDRAILS", "WITHDRAW_LEVEL3")
 
 
-def _reviews(n: int, freq: str) -> np.ndarray:
-    """Review days (1..n): after each complete period; daily starts on day 1."""
-    k = REVIEW_DAYS[freq]
-    days = np.arange(1, n + 1)
-    return np.ones(n, bool) if k == 1 else ((days - 1) % k == 0) & (days > k)
-
-
 def simulate(body: dict, port: dict, R: np.ndarray, reb: int | None, infl_idx: np.ndarray, tickers: list[str]) -> dict:
     """A Monte Carlo policy = a Life Cycle plan with a single phase, from day 0 to the end (same engine)."""
     from oq_tools.retirement import lifecycle  # late import: lifecycle uses this module's rules

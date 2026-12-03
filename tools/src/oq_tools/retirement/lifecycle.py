@@ -97,7 +97,6 @@ def simulate(phases: list[dict], R: np.ndarray, infl_idx: np.ndarray, sv: float,
     start_v, end_v = np.full(shape, np.nan), np.full(shape, np.nan)
     cuts, ups = np.zeros(shape, int), np.zeros(shape, int)
     breach, init_fail = np.zeros(shape, bool), np.zeros(shape, bool)
-    first_limit = np.full(shape, -1)
     vals, perf = np.empty((sims, n + 1)), np.empty((sims, n + 1))
     vals[:, 0], perf[:, 0] = sv, 100
     flows, sched = np.zeros((sims, n)), np.zeros((sims, n))
@@ -190,8 +189,6 @@ def simulate(phases: list[dict], R: np.ndarray, infl_idx: np.ndarray, sv: float,
                         cut = rv & (rate > r0 * (1 + pol.get("upper_deviation_pct", 20) / 100)) & (real > 0)
                         up = rv & (rate < r0 * (1 - pol.get("lower_deviation_pct", 20) / 100))
                         ids = np.nonzero(m)[0]
-                        blocked = cut & ~can_cut & (first_limit[ids, p] < 0)
-                        first_limit[ids[blocked], p] = t
                         cut &= can_cut
                         sp = np.where(cut, sp * (1 - pol.get("spending_reduction_pct", 10) / 100),
                                       np.where(up, sp * (1 + pol.get("spending_increase_pct", 10) / 100), sp))
@@ -287,7 +284,7 @@ def simulate(phases: list[dict], R: np.ndarray, infl_idx: np.ndarray, sv: float,
     return {"values": vals, "perf": perf, "flows": flows, "scheduled": sched, "scheduled_real": sched_real, "occupancy": occ, "entry": entry,
             "exit": exit_, "reason": reason, "start_value": start_v, "end_value": end_v, "cuts": cuts,
             "increases": ups, "breach": breach, "breach_day": breach_t, "reserve_paid": res_paid, "forced_growth_sales": forced,
-            "reserve_exhausted": exhausted, "init_fail": init_fail, "first_cut_limit_day": first_limit}
+            "reserve_exhausted": exhausted, "init_fail": init_fail}
 
 
 def _band_rate(pol: dict, mult: np.ndarray) -> np.ndarray:
@@ -322,7 +319,7 @@ def _stats_block(key: str, label: str, fmt: str, x: np.ndarray) -> dict:
             **(mc.summary_stats(x) if len(x) else dict.fromkeys(mc.SUMMARY_FIELDS))}
 
 
-def _ctx(sim: dict, phases: list[dict], infl_idx: np.ndarray, n: int) -> dict:
+def _ctx(sim: dict, phases: list[dict]) -> dict:
     """Daily masks derived from the simulation (day t = 1..n in columns 0..n−1)."""
     sims = len(sim["values"])
     paid, contrib = np.maximum(-sim["flows"], 0), np.maximum(sim["flows"], 0)
@@ -332,8 +329,7 @@ def _ctx(sim: dict, phases: list[dict], infl_idx: np.ndarray, n: int) -> dict:
     for p in range(len(phases)):
         ids = np.nonzero(sim["init_fail"][:, p])[0]
         init_day[ids, np.maximum(sim["entry"][ids, p] - 1, 0)] = True
-    breach_day = np.zeros_like(short)  # day the phase reaches the cut limit (counts from then on)
-    return {"sims": sims, "paid": paid, "contrib": contrib, "short": short, "init_day": init_day,
+    return {"sims": sims, "paid": paid, "contrib": contrib, "short": short,
             "failed": np.c_[np.zeros((sims, 1), bool), np.cumsum(short | init_day, axis=1) > 0]}
 
 
@@ -419,7 +415,7 @@ def _phase_metrics(sim, p, ctx, infl_idx) -> tuple[dict, dict]:
     return pick(nom), pick(real)
 
 
-def _phases(body, sim, phases, ctx, infl_idx, n, dynamic) -> list[dict]:
+def _phases(sim, phases, ctx, infl_idx, n, dynamic) -> list[dict]:
     out, t0 = [], 0
     for p, f in enumerate(phases):
         nom, real = _phase_metrics(sim, p, ctx, infl_idx)
@@ -428,12 +424,11 @@ def _phases(body, sim, phases, ctx, infl_idx, n, dynamic) -> list[dict]:
                            "values": [None if np.isnan(x) else float(x) for x in d[k]]} for k in ("ending_value", "cagr")]
         entered = (sim["entry"][:, p] >= 0) & (sim["reason"][:, p] != 5)
         accum = kind(f["mode"]) == "accumulation"
-        policy = f["mode"] in wp.POLICY_MODES
         t1 = min(t0 + quarter_days(f["phase"]["years"]), n) if p < len(phases) - 1 else n
         out.append({
             "level3_diagnostics": None, "name": f["phase"].get("name") or f"Phase {p + 1}", "cashflow_mode": f["mode"],
             "start_year": None if dynamic else t0 / TD, "end_year": None if dynamic else t1 / TD,
-            "progression": _progression(sim, p, f, ctx, infl_idx, n) if dynamic else None,
+            "progression": _progression(sim, p, f, ctx, infl_idx) if dynamic else None,
             "cut_limit_failures": int(sim["breach"][:, p].sum()) if f["pol"].get("fail_after_cuts") else None,
             "policy_initialization_failures": int(sim["init_fail"][:, p].sum()),
             "preservation_eligible_simulations": None if accum else int((entered & (sim["start_value"][:, p] > 0)).sum()),
@@ -443,7 +438,7 @@ def _phases(body, sim, phases, ctx, infl_idx, n, dynamic) -> list[dict]:
     return out
 
 
-def _progression(sim, p, f, ctx, infl_idx, n) -> dict:
+def _progression(sim, p, f, ctx, infl_idx) -> dict:
     reason, entry, exit_ = sim["reason"][:, p], sim["entry"][:, p], sim["exit"][:, p]
     reached = entry >= 0
     skipped = reached & (reason == 5)
@@ -534,7 +529,7 @@ def _withdrawals(sim, phases, ctx, infl_idx, n, dynamic) -> dict:
 def report(body: dict, sim: dict, phases: list[dict], rf, infl, infl_idx, n: int, dynamic: bool) -> dict:
     v, perf = sim["values"], sim["perf"]
     real_v = v / infl_idx
-    ctx = _ctx(sim, phases, infl_idx, n)
+    ctx = _ctx(sim, phases)
     pth = mc._path(perf, rf, infl, infl_idx)
     nominal = {**pth["nominal"], "ending_value": v[:, -1]}
     real = {**pth["real"], "ending_value": real_v[:, -1]}
@@ -570,7 +565,7 @@ def report(body: dict, sim: dict, phases: list[dict], rf, infl, infl_idx, n: int
                     "portfolio_value_range_paths": mc._range_paths(v), "real_portfolio_value_range_paths": mc._range_paths(real_v),
                     "portfolio_success_groups": _success(body, sim, phases, ctx, infl_idx, n, dynamic)},
         "distributions": {"metrics": mc._dist(nominal, keys), "real_metrics": mc._dist(real, keys)},
-        "phases": _phases(body, sim, phases, ctx, infl_idx, n, dynamic),
+        "phases": _phases(sim, phases, ctx, infl_idx, n, dynamic),
         "withdrawals": _withdrawals(sim, phases, ctx, infl_idx, n, dynamic),
         "scenarios": {"rows": rows, "portfolio_2_rows": [], "difference_rows": [], "ratio_rows": [],
                       "withdrawal_rate_scenarios": None},

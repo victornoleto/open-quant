@@ -121,14 +121,6 @@ def test_js_arithmetic_of_the_leverage_calculator():
     assert lc.format_leverage(-0.001, 0) == "0.00×" and lc.format_leverage(2.5e7, 0) == "2.50e+7×"
 
 
-def test_policy_reviews_start_after_the_first_full_period():
-    from oq_tools.retirement import withdrawal_policies as wp
-
-    assert wp._reviews(5, "DAILY").all()
-    monthly = wp._reviews(64, "MONTHLY")
-    assert np.flatnonzero(monthly).tolist() == [21, 42, 63]  # days 22, 43, 64: never the first period
-
-
 def test_analyze_window_shorter_than_the_rolling_window():
     from oq_tools.portfolio import analyze
 

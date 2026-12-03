@@ -104,11 +104,11 @@ a regenerated snapshot) or is classified below; the per-mutant list is kept out 
 
 | module | generated | killed | equivalent | dead code |
 |---|---:|---:|---:|---:|
-| `withdrawal_policies` | 199 | 186 | 12 | 1 (`_reviews`, removal pending) |
+| `withdrawal_policies` | 199 | 186 | 12 | 1 (removed) |
 | `efficient_frontier` | 1,079 | 1,026 | 53 | 0 |
 | `montecarlo` | 2,225 | 2,151 | 60 | 14 (removed) |
 | `tactical` | 2,123 | 2,048 | 74 | 1 (removed) |
-| `lifecycle` | 3,315 | 3,189 | 106 | 20 (removal pending) |
+| `lifecycle` | 3,315 | 3,189 | 106 | 20 (removed) |
 | `backtest` | 4,035 | 3,850 | 185 | 2 (removed, outside the counts) |
 
 The equivalent mutants fall into a few classes:

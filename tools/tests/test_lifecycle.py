@@ -272,10 +272,10 @@ def test_report_helpers():
     sim = {"values": np.zeros((2, 5)), "flows": -np.array([[0.2, 0, 0, 0], [0, 0, 0, 0]]),
            "scheduled": np.array([[0.5, 0, 0, 0], [0, 0, 0, 0]]), "init_fail": np.array([[False], [True]]),
            "entry": np.array([[0], [3]])}
-    ctx = lc._ctx(sim, [{}], None, 4)
+    ctx = lc._ctx(sim, [{}])
     assert ctx["short"][0, 0] and not ctx["short"][1].any()
     assert ctx["failed"].tolist() == [[False, True, True, True, True], [False, False, False, True, True]]
-    first = lc._ctx({**sim, "flows": np.zeros((2, 4)), "entry": np.array([[0], [0]])}, [{}], None, 4)
+    first = lc._ctx({**sim, "flows": np.zeros((2, 4)), "entry": np.array([[0], [0]])}, [{}])
     assert first["failed"][1].tolist() == [False, True, True, True, True]  # failing on entry at day 0 counts from day 1
 
 
@@ -426,7 +426,7 @@ def test_horizon_currency_and_criteria():
         steps = [{**plan[0], **({"transition": {"goal": {"amount": 1e9}}} if dyn else {})}, plan[1]]
         rep, sim = _evaluate(steps)
         phases = [lc.prepare({"portfolio": TWO, **p}, ["A", "B"], i == 1, dyn) for i, p in enumerate(steps)]
-        ctx = lc._ctx(sim, phases, None, None)
+        ctx = lc._ctx(sim, phases)
         ok = ~ctx["failed"][:, -1] & ~sim["breach"].any(axis=1)
         assert 0 < ok.mean() < 1
         assert rep["withdrawals"]["meets_withdrawal_criteria_percent"] == pytest.approx(ok.mean() * 100)
@@ -449,7 +449,7 @@ def test_progression_counts_follow_their_definitions():
             {"years": 3, "cashflow_mode": "WITHDRAW_WEALTH_BASED", "wealth_policy": {"bands": BANDS}}]
     rep, sim = _evaluate(plan)
     phases = [lc.prepare({"portfolio": TWO, **p}, ["A", "B"], i == 2, True) for i, p in enumerate(plan)]
-    ctx = lc._ctx(sim, phases, None, None)
+    ctx = lc._ctx(sim, phases)
     for p in (0, 1):
         prog = rep["phases"][p]["progression"]
         reason, entry, exit_ = sim["reason"][:, p], sim["entry"][:, p], sim["exit"][:, p]
@@ -481,5 +481,5 @@ def test_one_session_phase_metrics():
     assert sim["exit"][0, 0] == 1
     phases = [lc.prepare({"portfolio": TWO, **p}, ["A", "B"], i == 1, True) for i, p in enumerate(plan)]
     infl = np.ones((1, R.shape[1] + 1))
-    nom, _ = lc._phase_metrics(sim, 0, lc._ctx(sim, phases, None, None), infl)
+    nom, _ = lc._phase_metrics(sim, 0, lc._ctx(sim, phases), infl)
     assert nom["cagr"][0] == pytest.approx((1.001 ** 252 - 1) * 100)  # one session, annualized over 1/252 of a year
