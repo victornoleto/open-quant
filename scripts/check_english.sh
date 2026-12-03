@@ -6,10 +6,13 @@ cd "$(git rev-parse --show-toplevel)"
 terms=data/providers/private/forbidden_terms.txt
 [ -f "$terms" ] || terms=/dev/null
 files=$(git ls-files --cached --others --exclude-standard | grep -v -e '^tools/tests/requests/' -e '^tools/tests/snapshots/' -e '^uv.lock$' -e '^scripts/check_english.sh$')
-hits=$(echo "$files" | xargs grep -n -I -i -E \
-    -e '[ãõçáéíóúâêôàÃÕÇÁÉÍÓÚÂÊÔÀ]' \
-    -e '\b(não|nao|para o|para a|então|carteira|retorno|pregão|aporte|retirada|também|está|são|uma|pelo|pela|quando|sem|mesmo|cada|onde|ainda)\b' \
-    -e 'golden' -f "$terms" 2>/dev/null | grep -v -e 'golden-section' -e 'golden ratio')
+words='\b(não|nao|para o|para a|então|carteira|retorno|pregão|aporte|retirada|também|está|são|uma|pelo|pela|quando|sem|mesmo|cada|onde|ainda)\b'
+# Book summaries cite authors by name (López de Prado), so accented letters alone do not flag them; the word list does.
+summaries=$(echo "$files" | grep '^brain/sources/[^/]*/summary/')
+hits=$( { echo "$files" | grep -v '^brain/sources/[^/]*/summary/' | xargs grep -n -I -i -E \
+    -e '[ãõçáéíóúâêôàÃÕÇÁÉÍÓÚÂÊÔÀ]' -e "$words" -e 'golden' -f "$terms" 2>/dev/null
+  [ -n "$summaries" ] && echo "$summaries" | xargs grep -n -I -i -E -e "$words" -e 'golden' -f "$terms" 2>/dev/null
+} | grep -v -e 'golden-section' -e 'golden ratio')
 [ -z "$hits" ] && exit 0
 echo "$hits"
 exit 1

@@ -75,8 +75,11 @@ def public_violations(text: str) -> list[str]:
 
 def copied_runs(summary: str, source: str) -> list[str]:
     """Each maximal run of RUN_WORDS or more summary words that appears verbatim (case and punctuation ignored)
-    in the source."""
-    words = WORD.findall(" ".join(line for _, line in _body_lines(summary)).lower())
+    in the source. Headings and quotes are skipped: a title matches the title page, and a quote is literal by
+    design, limited by public_violations."""
+    prose = " ".join(INLINE.sub(" ", line) for _, line in _body_lines(summary)
+                     if not line.lstrip().startswith(("#", ">")))  # titles and quotes have their own limits
+    words = WORD.findall(prose.lower())
     src = WORD.findall(source.lower())
     grams = {tuple(src[i:i + RUN_WORDS]) for i in range(len(src) - RUN_WORDS + 1)}
     out, i = [], 0

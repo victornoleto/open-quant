@@ -1413,6 +1413,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+extract = [
+    { name = "oq-brain", extra = ["extract"] },
+]
 sync = [
     { name = "oq-data", extra = ["sync"] },
 ]
@@ -1428,11 +1431,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "oq-brain", editable = "brain" },
+    { name = "oq-brain", extras = ["extract"], marker = "extra == 'extract'", editable = "brain" },
     { name = "oq-data", editable = "data" },
     { name = "oq-data", extras = ["sync"], marker = "extra == 'sync'", editable = "data" },
     { name = "oq-tools", editable = "tools" },
 ]
-provides-extras = ["sync"]
+provides-extras = ["sync", "extract"]
 
 [package.metadata.requires-dev]
 dev = [

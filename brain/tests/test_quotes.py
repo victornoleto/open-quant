@@ -39,7 +39,7 @@ def test_check_file_adds_the_local_check_only_when_the_extraction_exists(tmp_pat
     summary = tmp_path / "brain/sources/books/summary/book-x-2020.md"
     summary.parent.mkdir(parents=True)
     text = "one two three four five six seven eight nine ten eleven twelve"
-    summary.write_text(_doc(f'"{text}"'))
+    summary.write_text(_doc(f'"{text}"\n\nIn short, {text}.'))
     rel = "brain/sources/books/summary/book-x-2020.md"
     assert quotes.check_file(summary, tmp_path) == [f"{rel}: line 4: quote without a locator (p. n, t=n or frame fNNN)"]
     extracted = tmp_path / "brain/private/books/extracted/book-x-2020"
@@ -55,3 +55,10 @@ def test_dossier_has_no_unit_extraction(tmp_path):
     dossier.write_text(_doc("Plain paraphrase."))
     (tmp_path / "brain/private/books/extracted").mkdir(parents=True)
     assert quotes.check_file(dossier, tmp_path) == []
+
+
+def test_copied_runs_ignore_headings_and_quotes_which_the_public_limits_govern():
+    source = "[PAGE 1] Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron."
+    run = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu"
+    summary = _doc(f"# {run}\n\n> \"{run}\" (p. 1)\n\nHe said “{run}” p. 1 and \"{run}\" p. 1.")
+    assert quotes.copied_runs(summary, source) == []

@@ -6,6 +6,7 @@ dependencies = ["oq-data", "oq-tools", "oq-brain"]
 
 [project.optional-dependencies]
 sync = ["oq-data[sync]"]
+extract = ["oq-brain[extract]"]
 
 [tool.uv]
 package = false

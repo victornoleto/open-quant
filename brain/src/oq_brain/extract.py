@@ -7,6 +7,7 @@ renders tables as Markdown."""
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -40,7 +41,7 @@ def _docling(pdf: Path) -> Pages:  # pragma: no cover  (needs the extract extra 
                               accelerator_options=AcceleratorOptions(device=AcceleratorDevice.AUTO))
     doc = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)}
                             ).convert(str(pdf)).document
-    return [(n, doc.export_to_markdown(page_no=n)) for n in sorted(doc.pages)]
+    return [(n, html.unescape(doc.export_to_markdown(page_no=n))) for n in sorted(doc.pages)]  # Docling escapes &, <, >
 
 
 def _pymupdf(pdf: Path) -> Pages:  # pragma: no cover  (needs the extract extra; run by hand on real PDFs)
