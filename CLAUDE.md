@@ -7,7 +7,7 @@ Quantitative research monorepo: one market database, one backtest engine, publis
 | `data/` | DuckDB market store and the providers that import and sync it (`oq_data`, CLI `oq-data`) |
 | `tools/` | backtest engine and research tools (`oq_tools`), reads market data only through `oq_data.store` |
 | `studies/` | one folder per study, `NNN-slug/`, each with a publishable `REPORT.md` |
-| `brain/` | knowledge absorbed from books, sites and videos (not built yet) |
+| `brain/` | knowledge absorbed from books, sites and videos (`oq_brain`, CLI `oq-brain`); sources not ported yet |
 
 `_migration/` is the private migration roadmap (untracked); read `_migration/MIGRATION.md` when moving code in
 from the legacy repositories.

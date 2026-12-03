@@ -1,5 +1,6 @@
 _migration/
 data/db/
+brain/private/
 data/providers/private/*
 !data/providers/private/README.md
 .env
