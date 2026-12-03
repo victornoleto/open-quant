@@ -10,6 +10,7 @@ resolution-markers = [
 [manifest]
 members = [
     "open-quant",
+    "oq-brain",
     "oq-data",
     "oq-tools",
 ]
@@ -610,6 +611,7 @@ name = "open-quant"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "oq-brain" },
     { name = "oq-data" },
     { name = "oq-tools" },
 ]
@@ -629,6 +631,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "oq-brain", editable = "brain" },
     { name = "oq-data", editable = "data" },
     { name = "oq-data", extras = ["sync"], marker = "extra == 'sync'", editable = "data" },
     { name = "oq-tools", editable = "tools" },
@@ -654,6 +657,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl", hash = "sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2", size = 250910, upload-time = "2024-06-28T14:03:41.161Z" },
 ]
+
+[[package]]
+name = "oq-brain"
+version = "0.1.0"
+source = { editable = "brain" }
 
 [[package]]
 name = "oq-data"

@@ -2,7 +2,7 @@
 name = "open-quant"
 version = "0.1.0"
 requires-python = ">=3.15"
-dependencies = ["oq-data", "oq-tools"]
+dependencies = ["oq-data", "oq-tools", "oq-brain"]
 
 [project.optional-dependencies]
 sync = ["oq-data[sync]"]
@@ -11,22 +11,23 @@ sync = ["oq-data[sync]"]
 package = false
 
 [tool.uv.workspace]
-members = ["data", "tools"]
+members = ["data", "tools", "brain"]
 
 [tool.uv.sources]
 oq-data = { workspace = true }
 oq-tools = { workspace = true }
+oq-brain = { workspace = true }
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-cov>=6", "hypothesis>=6.170.27", "mutmut>=3.10"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
-testpaths = ["tools/tests", "data/tests"]
+testpaths = ["tools/tests", "data/tests", "brain/tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["oq_tools"]
+source = ["oq_tools", "oq_brain"]
 
 [tool.coverage.report]
 # The gate: every line and branch of oq_tools is executed by the suite. It applies whenever pytest runs with --cov
