@@ -12,3 +12,5 @@ __pycache__/
 .playwright-cli/
 tools/private/
 TODO.md
+tools/setup.cfg
+tools/mutants/
