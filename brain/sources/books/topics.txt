@@ -1,0 +1,36 @@
+# Topic vocabulary for book summaries, one kebab-case topic per line. A summary may propose a new one as `new:<topic>`;
+# add it here once it is accepted.
+algorithmic-trading
+backtest-overfitting
+backtesting
+behavioral-finance
+carry
+cross-validation
+cycle-analysis
+diversification
+execution
+factor-investing
+futures
+kelly-criterion
+leverage
+leveraged-etfs
+machine-learning
+market-microstructure
+mean-reversion
+momentum
+optimization
+options
+portfolio-construction
+position-sizing
+regime-detection
+risk-management
+statistical-arbitrage
+statistical-testing
+systematic-trading
+tactical-allocation
+technical-analysis
+time-series
+trading-psychology
+trend-following
+volatility
+volatility-targeting

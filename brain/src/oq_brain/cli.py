@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import json
+from datetime import date
 from pathlib import Path
 
-from oq_brain import extract, quotes
+from oq_brain import books, extract, llm, quotes
 
 BOOKS = Path("brain/private/books")
 
@@ -41,6 +43,41 @@ def _extract(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def _distill(args: argparse.Namespace) -> int:
+    root = Path(args.root)
+    extracted = root / BOOKS / "extracted"
+    prompts = books.load_prompts(root / "brain/sources/books")
+    slugs = args.slugs or sorted(p.name for p in extracted.glob("*") if (p / "content.md").exists())
+    done = failed = 0
+    for slug in slugs:
+        if args.max is not None and done >= args.max:
+            print(f"stopped after --max {args.max}")
+            break
+        content = (extracted / slug / "content.md").read_text()
+        source = json.loads((extracted / slug / "meta.json").read_text())
+        out = root / "brain/sources/books/summary" / f"{slug}.md"
+        sha = books.input_sha(content, prompts, args.map_model, args.reduce_model)
+        if not args.force and out.exists() and books.input_sha_of(out.read_text()) == sha:
+            print(f"{slug}: unchanged")
+            continue
+        try:
+            data, usage = books.distill(content, prompts, map_model=args.map_model, reduce_model=args.reduce_model)
+        except llm.LLMError as e:
+            print(f"FAILED {slug}: {e}")
+            failed += 1
+            continue
+        done += 1
+        meta = {"source": {"pdf": source["source"], "sha256": source["sha256"], "pages": source["pages"]},
+                "distilled": {"date": date.today().isoformat(), "input_sha256": sha, "schema": books.SCHEMA_VERSION,
+                              "models": [args.map_model, args.reduce_model], **usage}}
+        found = books.alerts(data, content, books.render(data, slug=slug, meta=meta), prompts)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(books.render(data, slug=slug, meta={**meta, "alerts": found} if found else meta))
+        print(f"{slug}: {usage['calls']} calls, {usage['input_tokens']} in / {usage['output_tokens']} out tokens, "
+              f"US$ {usage['cost_usd']:.2f} API-equivalent, {usage['seconds']:.0f} s, {len(found)} alerts")
+    return 1 if failed else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="oq-brain")
     sub = parser.add_subparsers(required=True)
@@ -53,5 +90,13 @@ def main(argv: list[str] | None = None) -> int:
     ext.add_argument("--root", default=".", help="repository root (default: current directory)")
     ext.add_argument("--force", action="store_true", help="extract again even when the PDF did not change")
     ext.set_defaults(func=_extract)
+    dis = sub.add_parser("distill", help="extracted books -> summaries in brain/sources/books/summary (claude -p)")
+    dis.add_argument("slugs", nargs="*", help="extracted books to distill (default: all)")
+    dis.add_argument("--root", default=".", help="repository root (default: current directory)")
+    dis.add_argument("--max", type=int, help="stop after this many new summaries (a quota ceiling per run)")
+    dis.add_argument("--force", action="store_true", help="distill again even when nothing changed")
+    dis.add_argument("--map-model", default=books.MAP_MODEL)
+    dis.add_argument("--reduce-model", default=books.REDUCE_MODEL)
+    dis.set_defaults(func=_distill)
     args = parser.parse_args(argv)
     return args.func(args)

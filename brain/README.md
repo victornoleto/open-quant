@@ -33,8 +33,16 @@ without quotation marks.
 | `manifest` | incremental sync bookkeeping: pending items, vanished items, partial listings, recording a fetch |
 | `checks` | deterministic alerts of a summary against its input: locators, numbers, cited ids, topics |
 | `quotes` | the quote gate |
+| `extract` | PDF -> Markdown with `[PAGE n]` before each PDF page (Docling, PyMuPDF fallback; extra `oq-brain[extract]`) |
+| `books` | book summaries: single pass up to 600k characters, map-reduce above; alerts; Markdown rendering |
+
+Book prompts, schema and topic vocabulary live in `brain/sources/books/` (`prompts/`, `topics.txt`). A book summary
+cites `p. n` as the PDF page, not the printed one.
 
 ```sh
 uv run oq-brain check-quotes            # every summary and dossier
+uv sync --extra extract                 # once, for extraction (Docling pulls torch)
+uv run oq-brain extract                 # brain/private/books/raw/*.pdf -> extracted/, skips unchanged PDFs
+uv run oq-brain distill --max 5         # extracted books -> summaries, skips unchanged inputs
 uv run pytest brain/tests
 ```

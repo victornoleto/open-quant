@@ -1,0 +1,45 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["title", "authors", "year", "tldr", "concepts", "formulas", "strategies", "numbers", "limitations",
+              "glossary", "quotes", "topics"],
+ "properties": {
+  "title": {"type": "string"},
+  "authors": {"type": "string"},
+  "year": {"type": "string"},
+  "tldr": {"type": "array", "minItems": 3, "maxItems": 6, "items": {
+   "type": "object", "additionalProperties": false, "required": ["text", "where"],
+   "properties": {"text": {"type": "string"}, "where": {"type": "string"}}}},
+  "concepts": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false,
+   "required": ["name", "definition", "intuition", "when_to_use", "where"],
+   "properties": {"name": {"type": "string"}, "definition": {"type": "string"}, "intuition": {"type": "string"},
+                  "when_to_use": {"type": "string"}, "where": {"type": "string"}}}},
+  "formulas": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["name", "latex", "symbols", "use", "where"],
+   "properties": {"name": {"type": "string"}, "latex": {"type": "string"},
+                  "symbols": {"type": "array", "items": {
+                   "type": "object", "additionalProperties": false, "required": ["symbol", "meaning"],
+                   "properties": {"symbol": {"type": "string"}, "meaning": {"type": "string"}}}},
+                  "use": {"type": "string"}, "where": {"type": "string"}}}},
+  "strategies": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false,
+   "required": ["name", "edge", "signals", "parameters", "limitations", "where"],
+   "properties": {"name": {"type": "string"}, "edge": {"type": "string"}, "signals": {"type": "string"},
+                  "parameters": {"type": "string"}, "limitations": {"type": "string"}, "where": {"type": "string"}}}},
+  "numbers": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["value", "metric", "context", "nature", "where"],
+   "properties": {"value": {"type": "string"}, "metric": {"type": "string"}, "context": {"type": "string"},
+                  "nature": {"enum": ["backtest", "live", "projection", "argument"]}, "where": {"type": "string"}}}},
+  "limitations": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["text", "where"],
+   "properties": {"text": {"type": "string"}, "where": {"type": "string"}}}},
+  "glossary": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["term", "definition"],
+   "properties": {"term": {"type": "string"}, "definition": {"type": "string"}}}},
+  "quotes": {"type": "array", "maxItems": 3, "items": {
+   "type": "object", "additionalProperties": false, "required": ["text", "where"],
+   "properties": {"text": {"type": "string"}, "where": {"type": "string"}}}},
+  "topics": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "string"}}
+ }
+}

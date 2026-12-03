@@ -53,3 +53,41 @@ def test_extract_skips_unchanged_pdfs_and_reports_failures(tmp_path, capsys, mon
     assert capsys.readouterr().out == "a-book.pdf: unchanged\n"
     assert cli.main(["extract", "--root", str(tmp_path), "--force", str(raw / "a-book.pdf")]) == 0
     assert capsys.readouterr().out == "a-book.pdf: 1 pages, 11 chars via pymupdf (after docling: division by zero)\n"
+
+
+def test_distill_writes_summaries_skips_unchanged_and_honours_max(tmp_path, capsys, monkeypatch):
+    import shutil
+    from pathlib import Path
+
+    from oq_brain import books, llm
+    from test_books import CONTENT, DATA
+
+    shutil.copytree(Path(__file__).resolve().parents[1] / "sources/books", tmp_path / "brain/sources/books")
+    for slug in ("a-book", "b-book", "c-book"):
+        _write(tmp_path, f"brain/private/books/extracted/{slug}/content.md", CONTENT)
+        _write(tmp_path, f"brain/private/books/extracted/{slug}/meta.json",
+               '{"source": "x.pdf", "sha256": "abc", "pages": 2}')
+
+    def distill(content, prompts, **kw):
+        if kw["map_model"] == "fail":
+            raise llm.LLMError("Not logged in")
+        clean = {**DATA, "tldr": DATA["tldr"][:2] * 2, "numbers": DATA["numbers"][:1], "topics": ["leverage"]}
+        return (clean if kw["reduce_model"] == "clean" else DATA), {
+            "calls": 1, "cost_usd": 0.5, "input_tokens": 10, "output_tokens": 5, "seconds": 3.0}
+
+    monkeypatch.setattr(books, "distill", distill)
+    root = ["--root", str(tmp_path)]
+    assert cli.main(["distill", *root, "--max", "1", "--reduce-model", "clean"]) == 0
+    assert capsys.readouterr().out.splitlines() == [
+        "a-book: 1 calls, 10 in / 5 out tokens, US$ 0.50 API-equivalent, 3 s, 0 alerts", "stopped after --max 1"]
+    summary = (tmp_path / "brain/sources/books/summary/a-book.md").read_text()
+    assert "alerts:" not in summary and '"pages": 2' in summary
+
+    assert cli.main(["distill", *root, "a-book", "b-book"]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out[0].startswith("a-book: 1 calls") and out[1].endswith("3 alerts")  # the model changed: distilled again
+    assert "alerts: [" in (tmp_path / "brain/sources/books/summary/b-book.md").read_text()
+    assert cli.main(["distill", *root, "b-book"]) == 0
+    assert capsys.readouterr().out == "b-book: unchanged\n"
+    assert cli.main(["distill", *root, "--force", "--map-model", "fail", "c-book"]) == 1
+    assert capsys.readouterr().out == "FAILED c-book: Not logged in\n"
