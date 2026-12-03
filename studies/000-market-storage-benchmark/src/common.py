@@ -4,7 +4,7 @@ Every path can be overridden from the environment or from the study's `.env` (se
 
 | Variable | Default | What |
 |---|---|---|
-| `QUANTLAB_DATA_DIR` | `/var/www/victor/finances/quantlab/data` | 1m FX bars, Alpaca daily panel, SPY options |
+| `QUANTLAB_DATA_DIR` | `/var/www/victor/financas/quantlab/data` | 1m FX bars, Alpaca daily panel, SPY options |
 | `OQT_MARKET_SQLITE` | none, set it in `.env` | `data/market.sqlite` of the legacy backtester: the 87 daily series |
 | `BENCH_STORES` | `~/.cache/openquant/000-market-storage-benchmark` | where the five stores are built (~13 GB) |
 | `BENCH_PG_URI` | `postgresql://postgres:bench@127.0.0.1:5499/market` | the Postgres + TimescaleDB of `postgres.sh` |
@@ -24,7 +24,7 @@ for _line in (STUDY / ".env").read_text().splitlines() if (STUDY / ".env").exist
     if _sep and not _key.lstrip().startswith("#"):
         os.environ.setdefault(_key.strip(), _value.strip())
 RESULTS = STUDY / "results"
-QL = Path(os.environ.get("QUANTLAB_DATA_DIR", "/var/www/victor/finances/quantlab/data"))
+QL = Path(os.environ.get("QUANTLAB_DATA_DIR", "/var/www/victor/financas/quantlab/data"))
 OQT_SQLITE = os.environ.get("OQT_MARKET_SQLITE")
 OUT = Path(os.environ.get("BENCH_STORES", Path.home() / ".cache/openquant/000-market-storage-benchmark"))
 PG_URI = os.environ.get("BENCH_PG_URI", "postgresql://postgres:bench@127.0.0.1:5499/market")
