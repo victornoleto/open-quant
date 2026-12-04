@@ -62,3 +62,17 @@ def test_copied_runs_ignore_headings_and_quotes_which_the_public_limits_govern()
     run = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu"
     summary = _doc(f"# {run}\n\n> \"{run}\" (p. 1)\n\nHe said “{run}” p. 1 and \"{run}\" p. 1.")
     assert quotes.copied_runs(summary, source) == []
+
+
+def test_copied_runs_ignore_formulas_and_runs_of_numbers():
+    """A formula or a row of dates is not prose: copying it is not an authorship risk."""
+    formula = r"\bar\sigma^2\left(\bar\rho+\frac{1-\bar\rho}{N}\right) x(t)\hat\beta(t|t-1) a b c"
+    dates = "23/06/2016 17:01:59-24/06/2016 11:15:07 and 0.1 0.2 0.3 0.4"
+    source = f"[PAGE 1]\n{formula}\n{dates}\n"
+    summary = _doc(f"$$\n{formula}\n$$\n\nThe estimate ${formula}$ holds.\n\n| {dates} | p. 1 |")
+    assert quotes.copied_runs(summary, source) == []
+
+
+def test_dollar_amounts_do_not_hide_prose_from_the_copy_check():
+    run = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu"
+    assert quotes.copied_runs(_doc(f"It costs $5 and {run} then $10."), f"[PAGE 1]\n{run}\n") != []

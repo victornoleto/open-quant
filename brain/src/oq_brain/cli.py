@@ -65,6 +65,9 @@ def _distill(args: argparse.Namespace) -> int:
         except llm.LLMError as e:
             print(f"FAILED {slug}: {e}")
             failed += 1
+            if "limit" in str(e).lower():  # a spent subscription quota fails every book left: stop and rerun later
+                print("stopped: usage limit reached")
+                break
             continue
         done += 1
         meta = {"source": {"pdf": source["source"], "sha256": source["sha256"], "pages": source["pages"]},

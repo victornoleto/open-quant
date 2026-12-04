@@ -71,6 +71,8 @@ def test_distill_writes_summaries_skips_unchanged_and_honours_max(tmp_path, caps
     def distill(content, prompts, **kw):
         if kw["map_model"] == "fail":
             raise llm.LLMError("Not logged in")
+        if kw["map_model"] == "quota":
+            raise llm.LLMError("You've hit your 5-hour limit · resets 3am")
         clean = {**DATA, "tldr": DATA["tldr"][:2] * 2, "numbers": DATA["numbers"][:1], "topics": ["leverage"]}
         return (clean if kw["reduce_model"] == "clean" else DATA), {
             "calls": 1, "cost_usd": 0.5, "input_tokens": 10, "output_tokens": 5, "seconds": 3.0}
@@ -91,6 +93,9 @@ def test_distill_writes_summaries_skips_unchanged_and_honours_max(tmp_path, caps
     assert capsys.readouterr().out == "b-book: unchanged\n"
     assert cli.main(["distill", *root, "--force", "--map-model", "fail", "c-book"]) == 1
     assert capsys.readouterr().out == "FAILED c-book: Not logged in\n"
+    assert cli.main(["distill", *root, "--force", "--map-model", "quota", "a-book", "c-book"]) == 1
+    assert capsys.readouterr().out.splitlines() == [  # a spent quota fails every book left: stop at the first
+        "FAILED a-book: You've hit your 5-hour limit · resets 3am", "stopped: usage limit reached"]
 
 
 def test_build_writes_once_and_check_fails_only_when_stale(tmp_path, capsys):

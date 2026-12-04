@@ -19,6 +19,7 @@ TERM_WORDS = 4
 LOCATOR = re.compile(r"\bp\. \d+|\bt=\d+|\bframe f\d+", re.IGNORECASE)
 INLINE = re.compile(r'"([^"]+)"|“([^”]+)”')
 CODE = re.compile(r"`[^`]*`")
+MATH = re.compile(r"\$\$.*?\$\$|\$(?![\d\s])[^$\n]+?(?<!\s)\$", re.DOTALL)  # $x$, never "$5 and $10"
 WORD = re.compile(r"\w+")
 
 
@@ -79,7 +80,7 @@ def copied_runs(summary: str, source: str) -> list[str]:
     design, limited by public_violations."""
     prose = " ".join(INLINE.sub(" ", line) for _, line in _body_lines(summary)
                      if not line.lstrip().startswith(("#", ">")))  # titles and quotes have their own limits
-    words = WORD.findall(prose.lower())
+    words = WORD.findall(MATH.sub(" ", prose).lower())  # a formula is notation, not prose
     src = WORD.findall(source.lower())
     grams = {tuple(src[i:i + RUN_WORDS]) for i in range(len(src) - RUN_WORDS + 1)}
     out, i = [], 0
@@ -90,7 +91,9 @@ def copied_runs(summary: str, source: str) -> list[str]:
         end = i + 1
         while end <= len(words) - RUN_WORDS and tuple(words[end:end + RUN_WORDS]) in grams:
             end += 1
-        out.append("copied from the source: " + " ".join(words[i:end + RUN_WORDS - 1]))
+        run = words[i:end + RUN_WORDS - 1]
+        if sum(w.isalpha() for w in run) * 2 >= len(run):  # a row of numbers or dates is data, not prose
+            out.append("copied from the source: " + " ".join(run))
         i = end + RUN_WORDS - 1
     return out
 
