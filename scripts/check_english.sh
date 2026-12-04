@@ -12,7 +12,7 @@ summaries=$(echo "$files" | grep -E '^brain/(sources/[^/]*/summary/|BRAIN\.md$)'
 hits=$( { echo "$files" | grep -v -E '^brain/(sources/[^/]*/summary/|BRAIN\.md$)' | xargs grep -n -I -i -E \
     -e '[ãõçáéíóúâêôàÃÕÇÁÉÍÓÚÂÊÔÀ]' -e "$words" -e 'golden' -f "$terms" 2>/dev/null
   [ -n "$summaries" ] && echo "$summaries" | xargs grep -n -I -i -E -e "$words" -e 'golden' -f "$terms" 2>/dev/null
-} | grep -v -i -E -e 'golden-section' -e 'golden ratio' -e 'golden([ /-]death)?[ -]cross')
+} | grep -v -i -E -e 'golden-section' -e 'golden ratio' -e 'golden rule' -e 'golden([ /-]death)?[ -]cross')
 [ -z "$hits" ] && exit 0
 echo "$hits"
 exit 1
