@@ -1,5 +1,7 @@
 """`oq-brain returnstacked ...`: argument wiring, printed reports and exit codes (the work itself is faked)."""
 import json
+import shutil
+from pathlib import Path
 
 import pytest
 
@@ -60,3 +62,37 @@ def test_deep_catalog_and_reextract(root, monkeypatch, capsys):
     monkeypatch.setattr(sync, "reextract_pdfs", lambda base: ([], ["b.pdf: no text"]))
     assert cli.main(["returnstacked", "reextract-pdfs", "--root", str(root)]) == 1
     assert capsys.readouterr().out.splitlines()[-2:] == ["0 PDFs extracted", "  failed: b.pdf: no text"]
+
+
+def test_distill_reports_totals_rejects_unknown_ids_and_fails_on_a_failure(root, monkeypatch, capsys):
+    from oq_brain import llm
+    from oq_brain.returnstacked import distill, units
+
+    assert cli.main(["returnstacked", "distill", "--root", str(root)]) == 1
+    assert "local collection missing" in capsys.readouterr().out
+    (root / "brain/private/returnstacked/extracted").mkdir()
+    repo = Path(__file__).resolve().parents[2] / "brain/sources/returnstacked"
+    shutil.copytree(repo / "prompts", root / "brain/sources/returnstacked/prompts")
+    shutil.copy(repo / "topics.txt", root / "brain/sources/returnstacked/topics.txt")
+    unit = units.Unit("rs-post-a", "text", "A", "", "https://a/", "x.md", "text")
+    monkeypatch.setattr(units, "plan_units", lambda manifest, base: units.Assignment([unit], {}, {}))
+    seen = {}
+
+    def run(assignment, manifest, base, root_, prompts, **kw):
+        seen.update(kw)
+        return [distill.Outcome("rs-post-a", "written", ["x"], llm.Result({}, "", 0.5, 100, 20, 3.0)),
+                distill.Outcome("rs-post-b", "failed", error="boom")]
+    monkeypatch.setattr(distill, "run", run)
+    assert cli.main(["returnstacked", "distill", "rs-post-zzz", "--root", str(root)]) == 2
+    assert capsys.readouterr().out == "no unit with id: rs-post-zzz\n"
+    assert cli.main(["returnstacked", "distill", "rs-post-a", "--root", str(root), "--max", "3", "--model", "m",
+                     "--force"]) == 1
+    assert capsys.readouterr().out.splitlines()[-1] == \
+        "total: 1 written, 1 failed; in 100 out 20 tokens, US$ 0.50 API-equivalent, 3 s, 1 alerts"
+    assert (seen["only"], seen["limit"], seen["model"], seen["force"], seen["dry_run"]) == (["rs-post-a"], 3, "m", True,
+                                                                                           False)
+    monkeypatch.setattr(distill, "run", lambda *a, **k: [])
+    assert cli.main(["returnstacked", "distill", "--root", str(root), "--dry-run"]) == 0
+    monkeypatch.setattr(distill, "recompute", lambda *a: [distill.Outcome("rs-post-a", "recomputed", ["x", "y"])])
+    assert cli.main(["returnstacked", "alerts", "--root", str(root)]) == 0
+    assert capsys.readouterr().out.splitlines()[-1] == "1 summaries recomputed, 2 alerts"

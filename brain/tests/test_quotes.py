@@ -49,6 +49,19 @@ def test_check_file_adds_the_local_check_only_when_the_extraction_exists(tmp_pat
     assert quotes.check_file(summary, tmp_path)[1] == f"{rel}: copied from the source: {text}"
 
 
+def test_check_file_prefers_the_unit_input_a_source_keeps_in_units(tmp_path):
+    summary = tmp_path / "brain/sources/returnstacked/summary/post-x.md"
+    summary.parent.mkdir(parents=True)
+    text = "one two three four five six seven eight nine ten eleven twelve"
+    summary.write_text(_doc(f"In short, {text}."))
+    unit = tmp_path / "brain/private/returnstacked/units/post-x"
+    unit.mkdir(parents=True)
+    (unit / "input.md").write_text(f"[PARA 1]\n{text}")
+    (unit / "summary.json").write_text("{}")
+    assert quotes.check_file(summary, tmp_path) == [
+        f"brain/sources/returnstacked/summary/post-x.md: copied from the source: {text}"]
+
+
 def test_dossier_has_no_unit_extraction(tmp_path):
     dossier = tmp_path / "brain/sources/books/dossier/leverage.md"
     dossier.parent.mkdir(parents=True)

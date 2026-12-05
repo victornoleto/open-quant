@@ -100,13 +100,17 @@ def copied_runs(summary: str, source: str) -> list[str]:
 
 def check_file(path: Path, root: Path) -> list[str]:
     """Violations of one file, prefixed by its path relative to the repository `root`. A summary at
-    brain/sources/<source>/summary/<unit>.md is also compared with brain/private/<source>/extracted/<unit>/."""
+    brain/sources/<source>/summary/<unit>.md is also compared with its private text: brain/private/<source>/units/<unit>/
+    (the exact input a source distilled) when it exists, else brain/private/<source>/extracted/<unit>/."""
     rel = Path(os.path.relpath(path, root))
     text = path.read_text()
     out = public_violations(text)
     parts = rel.parts
     if len(parts) == 5 and parts[:2] == ("brain", "sources") and parts[3] == "summary":
-        extracted = root / "brain" / "private" / parts[2] / "extracted" / rel.stem
+        private = root / "brain" / "private" / parts[2]
+        extracted = private / "units" / rel.stem
+        if not extracted.is_dir():
+            extracted = private / "extracted" / rel.stem
         if extracted.is_dir():
             source = "\n".join(f.read_text(errors="replace") for f in sorted(extracted.rglob("*"))
                                if f.suffix in (".txt", ".md"))

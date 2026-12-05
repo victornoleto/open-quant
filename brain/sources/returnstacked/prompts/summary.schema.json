@@ -1,0 +1,36 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["document_date", "products", "topics", "speakers", "tldr", "claims", "numbers", "product_method",
+              "how_to_test", "caveats", "quotes"],
+ "properties": {
+  "document_date": {"type": "string"},
+  "products": {"type": "array", "items": {"type": "string"}},
+  "topics": {"type": "array", "items": {"type": "string"}},
+  "speakers": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["name", "affiliation"],
+   "properties": {"name": {"type": "string"}, "affiliation": {"type": "string"}}}},
+  "tldr": {"type": "array", "minItems": 3, "maxItems": 5, "items": {
+   "type": "object", "additionalProperties": false, "required": ["text", "where"],
+   "properties": {"text": {"type": "string"}, "where": {"type": "string"}}}},
+  "claims": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["key", "statement", "who", "where", "basis"],
+   "properties": {"key": {"type": "string"}, "statement": {"type": "string"}, "who": {"type": "string"},
+                  "where": {"type": "string"}, "basis": {"type": "string", "enum": ["argument", "backtest", "live"]}}}},
+  "numbers": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false,
+   "required": ["value", "metric", "series", "period", "as_of", "nature", "where"],
+   "properties": {"value": {"type": "string"}, "metric": {"type": "string"}, "series": {"type": "string"},
+                  "period": {"type": "string"}, "as_of": {"type": "string"},
+                  "nature": {"type": "string", "enum": ["backtest", "live", "projection", "argument"]},
+                  "where": {"type": "string"}}}},
+  "product_method": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["fact", "date", "change"],
+   "properties": {"fact": {"type": "string"}, "date": {"type": "string"}, "change": {"type": "boolean"}}}},
+  "how_to_test": {"type": "array", "items": {"type": "string"}},
+  "caveats": {"type": "array", "items": {"type": "string"}},
+  "quotes": {"type": "array", "maxItems": 3, "items": {
+   "type": "object", "additionalProperties": false, "required": ["text", "where"],
+   "properties": {"text": {"type": "string"}, "where": {"type": "string"}}}}
+ }
+}

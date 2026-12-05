@@ -1,0 +1,15 @@
+# Topic vocabulary for Return Stacked summaries, one kebab-case topic per line; shared with the book vocabulary
+# where the meaning is the same. A summary may propose a new one as `new:<topic>`; add it here once accepted.
+behavioral-finance
+bonds
+carry
+gold-bitcoin
+international
+leverage
+macro
+merger-arbitrage
+portable-alpha
+portfolio-construction
+replication
+retirement
+trend-following

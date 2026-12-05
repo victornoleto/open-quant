@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -68,6 +69,44 @@ def _reextract(args: argparse.Namespace) -> int:
     return _failed(failed)
 
 
+def _setup(args: argparse.Namespace):
+    """(base, manifest, assignment, prompts) for the absorption commands."""
+    from oq_brain.returnstacked import distill, units
+
+    base, _ = _paths(args)
+    if not (base / "extracted").exists():
+        raise RuntimeError(f"local collection missing ({base / 'extracted'}): copy it or run a sync")
+    manifest = mf.load(base / "manifest.json")
+    return base, manifest, units.plan_units(manifest, base), distill.load_prompts(Path(args.root) / SOURCE)
+
+
+def _distill(args: argparse.Namespace) -> int:
+    from oq_brain.returnstacked import distill
+
+    base, manifest, assignment, prompts = _setup(args)
+    unknown = sorted(set(args.ids) - {u.slug for u in assignment.units})
+    if unknown:
+        print("no unit with id: " + ", ".join(unknown))
+        return 2
+    outs = distill.run(assignment, manifest, base, Path(args.root), prompts, only=args.ids or None, limit=args.max,
+                       dry_run=args.dry_run, force=args.force, model=args.model)
+    done = [o.result for o in outs if o.result]
+    actions = ", ".join(f"{n} {a}" for a, n in Counter(o.action for o in outs).items())
+    print(f"total: {actions or 'nothing'}; in {sum(r.input_tokens for r in done)} out "
+          f"{sum(r.output_tokens for r in done)} tokens, US$ {sum(r.cost_usd for r in done):.2f} API-equivalent, "
+          f"{sum(r.seconds for r in done):.0f} s, {sum(len(o.alerts) for o in outs if o.result)} alerts")
+    return 1 if any(o.action == "failed" for o in outs) else 0
+
+
+def _alerts(args: argparse.Namespace) -> int:
+    from oq_brain.returnstacked import distill
+
+    base, _, assignment, prompts = _setup(args)
+    outs = distill.recompute(assignment, base, Path(args.root), prompts)
+    print(f"{len(outs)} summaries recomputed, {sum(len(o.alerts) for o in outs)} alerts")
+    return 0
+
+
 def _guarded(func):
     """Runs a command; a held lock or a missing setup is a message and exit code 1, not a traceback."""
     def run(args: argparse.Namespace) -> int:
@@ -108,3 +147,10 @@ def register(sub) -> None:
     p.add_argument("--force", action="store_true", help="redo a video that already has deep/timeline.md")
     add("catalog", _catalog, f"rewrite {SOURCE}/catalog.md from the manifest")
     add("reextract-pdfs", _reextract, "extract every PDF again from raw/ with [PAGE n] markers (no network)")
+    p = add("distill", _distill, "units -> English summaries in brain/sources/returnstacked/summary (claude -p)")
+    p.add_argument("ids", nargs="*", help="only these units (default: all)")
+    p.add_argument("--max", type=int, help="at most N calls this run (a quota ceiling); the rest stays pending")
+    p.add_argument("--model", help="force a model (default: Opus for videos and PDFs, Sonnet for the rest)")
+    p.add_argument("--dry-run", action="store_true", help="list what would be distilled, without calling or writing")
+    p.add_argument("--force", action="store_true", help="distill again even when nothing changed")
+    add("alerts", _alerts, "recompute every summary's alerts from the stored model JSON (no call)")
