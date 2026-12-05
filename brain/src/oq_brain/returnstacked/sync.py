@@ -84,17 +84,17 @@ def local_name(url: str) -> str:
     return f"{HOST_SHORT.get(parts.netloc, slug(parts.netloc))}/{slug(parts.path) or 'index'}"
 
 
-def _norm_title(t: str) -> str:
+def norm_title(t: str) -> str:
     t = re.sub(r"on[- ]demand|webinar|replay", " ", t.lower())
     return " ".join(re.sub(r"[^a-z0-9]+", " ", t).split())
 
 
 def match_title(title: str, videos: dict[str, str], cutoff: float = 0.8) -> str | None:
     """Id of the video whose title matches a landing page's (contained, or similar >= cutoff)."""
-    a = _norm_title(title)
+    a = norm_title(title)
     best, best_score = None, 0.0
     for vid, vt in videos.items():
-        b = _norm_title(vt)
+        b = norm_title(vt)
         if not b:
             continue
         score = 1.0 if (len(a) >= 15 and a in b) or (len(b) >= 15 and b in a) else \
