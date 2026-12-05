@@ -55,3 +55,29 @@ def test_is_current_compares_the_pdf_hash_with_meta(tmp_path):
     assert extract.is_current(pdf, out)
     pdf.write_bytes(b"%PDF-1.7 changed")
     assert not extract.is_current(pdf, out)
+
+
+def test_normalize_makes_the_hash_ignore_whitespace_noise():
+    a = extract.normalize("# T\r\n\r\n\r\n\r\ntext   \n")
+    b = extract.normalize("# T\n\ntext\n\n")
+    assert a == b == "# T\n\ntext\n" and extract.text_sha256(a) == extract.text_sha256(b)
+
+
+def test_main_content_prefers_the_post_body_over_page_chrome():
+    page = ("<html><head><title>Post X - Some Site</title></head><body><nav>menu</nav>"
+            "<div class='et_pb_post entry-content'><p>body</p></div><footer>footer</footer></body></html>")
+    title, html = extract.main_content(page, title_suffix=" - Some Site")
+    assert title == "Post X" and "body" in html and "menu" not in html and "footer" not in html
+
+
+def test_main_content_falls_back_to_main_and_then_to_the_whole_page():
+    assert "x" in extract.main_content("<html><body><main><p>x</p></main></body></html>")[1]
+    page = "<html><head><title>T</title></head></html>"
+    assert extract.main_content(page) == ("T", page)
+
+
+def test_page_document_puts_the_origin_in_a_header_above_the_body():
+    doc = extract.page_document("T", "https://a/", "post", "2024-01-02", "body\n", ["abcdefghijk"])
+    assert doc == ("# T\n\n- Source: https://a/\n- Kind: post\n- Date: 2024-01-02\n"
+                   "- Video: https://www.youtube.com/watch?v=abcdefghijk\n\n---\n\nbody\n")
+    assert extract.page_document("", "https://a/", "page", None, "b", []).startswith("# https://a/\n\n- Source")

@@ -9,6 +9,8 @@ dependencies = []
 
 [project.optional-dependencies]
 extract = ["docling>=2.156", "pymupdf4llm>=0.0.17,<2"]
+# web sources: requests passes the Cloudflare TLS check that blocks httpx/urllib; lxml reads sitemaps and page bodies
+sync = ["requests>=2.32", "lxml>=6"]
 
 [project.scripts]
 oq-brain = "oq_brain.cli:main"

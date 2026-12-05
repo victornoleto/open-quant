@@ -1488,13 +1488,19 @@ extract = [
     { name = "docling" },
     { name = "pymupdf4llm" },
 ]
+sync = [
+    { name = "lxml" },
+    { name = "requests" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "docling", marker = "extra == 'extract'", specifier = ">=2.156" },
+    { name = "lxml", marker = "extra == 'sync'", specifier = ">=6" },
     { name = "pymupdf4llm", marker = "extra == 'extract'", specifier = ">=0.0.17,<2" },
+    { name = "requests", marker = "extra == 'sync'", specifier = ">=2.32" },
 ]
-provides-extras = ["extract"]
+provides-extras = ["extract", "sync"]
 
 [[package]]
 name = "oq-data"
