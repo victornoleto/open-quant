@@ -67,7 +67,7 @@ def test_copied_runs_ignore_headings_and_quotes_which_the_public_limits_govern()
 def test_copied_runs_ignore_formulas_and_runs_of_numbers():
     """A formula or a row of dates is not prose: copying it is not an authorship risk."""
     formula = r"\bar\sigma^2\left(\bar\rho+\frac{1-\bar\rho}{N}\right) x(t)\hat\beta(t|t-1) a b c"
-    dates = "23/06/2016 17:01:59-24/06/2016 11:15:07 and 0.1 0.2 0.3 0.4"
+    dates = "23/06/2016 17:01:59-24/06/2016 11:15:07 and 0.1 0.2 0.3 0.4 CL HO RB NG GC LC _C _S _W SB HG CT KC"
     source = f"[PAGE 1]\n{formula}\n{dates}\n"
     summary = _doc(f"$$\n{formula}\n$$\n\nThe estimate ${formula}$ holds.\n\n| {dates} | p. 1 |")
     assert quotes.copied_runs(summary, source) == []

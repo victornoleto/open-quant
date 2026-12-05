@@ -92,7 +92,7 @@ def copied_runs(summary: str, source: str) -> list[str]:
         while end <= len(words) - RUN_WORDS and tuple(words[end:end + RUN_WORDS]) in grams:
             end += 1
         run = words[i:end + RUN_WORDS - 1]
-        if sum(w.isalpha() for w in run) * 2 >= len(run):  # a row of numbers or dates is data, not prose
+        if sum(w.isalpha() and len(w) > 2 for w in run) * 2 >= len(run):  # numbers, dates or tickers are data
             out.append("copied from the source: " + " ".join(run))
         i = end + RUN_WORDS - 1
     return out
