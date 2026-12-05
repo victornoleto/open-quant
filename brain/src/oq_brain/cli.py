@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from oq_brain import books, brain, extract, llm, quotes
+from oq_brain.returnstacked import cli as returnstacked_cli
 
 BOOKS = Path("brain/private/books")
 
@@ -121,5 +122,6 @@ def main(argv: list[str] | None = None) -> int:
     bld.add_argument("--root", default=".", help="repository root (default: current directory)")
     bld.add_argument("--check", action="store_true", help="write nothing; fail when BRAIN.md is out of date")
     bld.set_defaults(func=_build)
+    returnstacked_cli.register(sub)
     args = parser.parse_args(argv)
     return args.func(args)

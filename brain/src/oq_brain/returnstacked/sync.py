@@ -1,0 +1,331 @@
+"""Incremental sync of the Return Stacked collection: list what is published, compare it with the manifest and
+download and extract only what is pending (new, missing locally, or newer `lastmod` at the origin).
+
+Paths in the manifest are relative to brain/private/returnstacked/. The hash is the sha256 of the normalized
+Markdown of the main content, never of the raw HTML (nonces and trackers change on every visit); on a fund page it
+covers only the stable text. `changed_at` moves only when the hash moves. Network, Docling and yt-dlp come in as
+arguments, so the tests run offline."""
+from __future__ import annotations
+
+import difflib
+import fcntl
+import hashlib
+import logging
+import re
+import unicodedata
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from oq_brain import extract, manifest as mf, youtube
+from oq_brain.manifest import Item
+from oq_brain.returnstacked.inventory import CHANNEL, HOSTS, KNOWN_HOSTS
+from oq_brain.web import pdf_links, youtube_ids
+
+log = logging.getLogger(__name__)
+
+SOURCES = ("site", "pdf", "youtube")
+HOST_SHORT = {"www.returnstackedetfs.com": "etfs", "www.returnstacked.com": "rs", "lp.returnstacked.com": "lp"}
+TITLE_SUFFIX = " - Return Stacked"
+KIND_LABEL = {
+    "etfs-post": "Blog (returnstackedetfs.com)", "etfs-page": "Fund pages (returnstackedetfs.com)",
+    "etfs-podcast": "Podcasts (returnstackedetfs.com)", "post": "Posts (returnstacked.com)",
+    "podcast": "Podcasts (returnstacked.com)", "academic-review": "Academic reviews",
+    "page": "Pages (returnstacked.com)", "webinar": "Webinars (landing pages)", "pdf": "PDFs",
+    "youtube": "YouTube videos",
+}
+VOCAB = ("Return Stacked, return stacking, RSST, RSSY, RSSB, RSBT, RSSX, RSBY, RSBA, RSIT, "
+         "managed futures, trend following, carry, futures yield, roll yield, merger arbitrage, "
+         "portable alpha, capital efficiency, Corey Hoffstein, Rodrigo Gordillo, Adam Butler, "
+         "Mike Philbrick, Newfound Research, ReSolve Asset Management")
+AS_OF = re.compile(r"\bAs of \d{1,2}/\d{1,2}/\d{4}\b")
+
+
+# ---------- pure ----------
+
+def stable_text(md: str) -> str:
+    """A fund page without what changes daily: lines with "As of <date>" (NAV, holdings, performance, SEC yield)
+    and the table right after one. The fund data table (fee, inception) stays: it changes when the product does."""
+    out, last, in_table, drop = [], "", False, False
+    for line in md.split("\n"):
+        row = line.startswith("|")
+        if row and not in_table:  # a table starts: dropped when the last line with text was an "As of"
+            drop = bool(AS_OF.search(last))
+        in_table = row
+        if not (row and drop) and not AS_OF.search(line):
+            out.append(line)
+        if line.strip():
+            last = line
+    return extract.normalize("\n".join(out))
+
+
+def content_hash(kind: str, body: str) -> str:
+    return extract.text_sha256(stable_text(body) if kind == "etfs-page" else body)
+
+
+def post_date(body: str) -> str | None:
+    """Publication date on the first lines of a returnstacked.com post ("2023-07-13 | Education"); the sitemap
+    lastmod is the last edit (60 posts say 2026-06-23)."""
+    for line in body.split("\n")[:6]:
+        m = re.match(r"(\d{4})-(\d{1,2})-(\d{1,2})\b", line.strip())
+        if m:
+            return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}"
+    return None
+
+
+def slug(text: str) -> str:
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")
+
+
+def local_name(url: str) -> str:
+    parts = urlsplit(url)
+    return f"{HOST_SHORT.get(parts.netloc, slug(parts.netloc))}/{slug(parts.path) or 'index'}"
+
+
+def _norm_title(t: str) -> str:
+    t = re.sub(r"on[- ]demand|webinar|replay", " ", t.lower())
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", t).split())
+
+
+def match_title(title: str, videos: dict[str, str], cutoff: float = 0.8) -> str | None:
+    """Id of the video whose title matches a landing page's (contained, or similar >= cutoff)."""
+    a = _norm_title(title)
+    best, best_score = None, 0.0
+    for vid, vt in videos.items():
+        b = _norm_title(vt)
+        if not b:
+            continue
+        score = 1.0 if (len(a) >= 15 and a in b) or (len(b) >= 15 and b in a) else \
+            difflib.SequenceMatcher(None, a, b).ratio()
+        if score > best_score:
+            best, best_score = vid, score
+    return best if best_score >= cutoff else None
+
+
+def render_catalog(manifest: dict) -> str:
+    videos = {e["video_id"]: e.get("title", "") for e in manifest.values() if e.get("kind") == "youtube"}
+    by_kind: dict[str, list] = {}
+    for url, e in manifest.items():
+        by_kind.setdefault(e.get("kind"), []).append((url, e))
+    counts = ", ".join(f"{len(by_kind[k])} {k}" for k in KIND_LABEL if k in by_kind)
+    lines = ["# Return Stacked catalog", "",
+             "Generated by `uv run oq-brain returnstacked catalog` from the private manifest; do not edit by hand.",
+             "Issuer material: hypotheses to test, never evidence.", "", f"Items: {counts}."]
+    for kind, label in KIND_LABEL.items():
+        rows = sorted(by_kind.get(kind, []), key=lambda r: r[1].get("published") or r[1].get("lastmod") or "",
+                      reverse=True)
+        if not rows:
+            continue
+        lines += ["", f"## {label} ({len(rows)})", "", "| Date | Title | Video |", "|---|---|---|"]
+        for url, e in rows:
+            title = f"[{(e.get('title') or url).replace('|', '/')}]({url})"
+            title += " (gone from the site)" if e.get("status") == "gone" else ""
+            ids, via = e.get("youtube_ids") or [], ""
+            if not ids and kind == "webinar":
+                vid = match_title(e.get("title", ""), videos)
+                ids, via = ([vid], " (by title)") if vid else ([], "")
+            video = ", ".join(f"[{v}]({youtube.watch_url(v)})" for v in ids) + via
+            lines.append(f"| {(e.get('published') or e.get('lastmod') or '')[:10]} | {title} | {video} |")
+    return "\n".join(lines) + "\n"
+
+
+# ---------- extraction per kind ----------
+
+def process_html(f, it: Item, manifest: dict, today: str, base: Path, *,
+                 to_md: Callable[[str], str] = extract.html_to_markdown) -> list[Item]:
+    """Writes extracted/site/<host>/<slug>.md and records it; returns the linked PDFs the manifest lacks."""
+    if it.html is not None:
+        page, title, content = it.html, it.title, it.html
+    else:
+        r = f.get(it.url)
+        if r.status_code in (404, 410):
+            manifest.setdefault(it.url, {"kind": it.kind, "source": it.source})["status"] = "gone"
+            return []
+        r.raise_for_status()
+        page = r.text
+        title, content = extract.main_content(page, TITLE_SUFFIX)
+    body = extract.normalize(to_md(content))
+    published = it.published or post_date(body)
+    yt = youtube_ids(page)
+    rel = f"extracted/site/{local_name(it.url)}.md"
+    (base / rel).parent.mkdir(parents=True, exist_ok=True)
+    (base / rel).write_text(extract.page_document(title or it.title, it.url, it.kind,
+                                                  published or (it.lastmod or "")[:10] or None, body, yt))
+    outcome = mf.record(manifest, it.url, content_hash(it.kind, body), today, kind=it.kind, source=it.source,
+                        title=title or it.title, published=published, lastmod=it.lastmod, path=rel, youtube_ids=yt)
+    log.info("[%s] %s: %s", outcome, it.kind, title or it.url)
+    return [Item(u, "pdf", "linked", title=u.rsplit("/", 1)[-1], meta={"found_in": it.url})
+            for u in pdf_links(content, it.url, HOSTS, KNOWN_HOSTS) if u not in manifest]
+
+
+def process_pdf(f, it: Item, manifest: dict, today: str, base: Path, *, verify: bool, engines=None) -> None:
+    """raw/pdf/<name> and extracted/pdf/<slug>/content.md with [PAGE n] markers; extracts again only when the
+    bytes changed or the extraction is missing. On --verify, an unchanged ETag and length skip the download."""
+    entry = manifest.get(it.url) or {}
+    name = it.url.rsplit("/", 1)[-1]
+    raw = base / "raw" / "pdf" / name
+    rel_dir = f"extracted/pdf/{slug(Path(name).stem)}"
+    done = (base / rel_dir / "content.md").exists()
+    if verify and entry:
+        h = f.head(it.url)
+        if done and h.status_code == 200 and h.headers.get("etag") == entry.get("etag") and \
+                h.headers.get("content-length") == entry.get("length"):
+            log.info("[unchanged] pdf: %s (etag)", name)
+            return
+    r = f.get(it.url)
+    if r.status_code in (404, 410):
+        if entry:
+            entry["status"] = "gone"
+        return
+    r.raise_for_status()
+    digest = hashlib.sha256(r.content).hexdigest()
+    raw.parent.mkdir(parents=True, exist_ok=True)
+    raw.write_bytes(r.content)
+    if digest != entry.get("sha256") or not done:
+        extract.extract(raw, base / rel_dir, engines=engines)
+    outcome = mf.record(manifest, it.url, digest, today, kind="pdf", source=it.source, title=name,
+                        path=f"{rel_dir}/content.md", etag=r.headers.get("etag"),
+                        length=r.headers.get("content-length"), found_in=it.meta.get("found_in"))
+    log.info("[%s] pdf: %s", outcome, name)
+
+
+def process_youtube(it: Item, manifest: dict, today: str, base: Path, *, transcripts: bool, yt=youtube) -> None:
+    """extracted/youtube/<id>/info.md (the hashed text) and, once, transcript/timeline.md."""
+    vid = it.meta["id"]
+    meta = yt.info(vid)
+    md = youtube.info_markdown(meta)
+    rel = f"extracted/youtube/{vid}"
+    (base / rel).mkdir(parents=True, exist_ok=True)
+    (base / rel / "info.md").write_text(md)
+    transcript = f"{rel}/transcript/timeline.md"
+    if transcripts and not (base / transcript).exists():
+        yt.transcribe(meta, base / "raw" / "audio", base / rel / "transcript", vocab=VOCAB)
+    outcome = mf.record(manifest, it.url, extract.text_sha256(md), today, kind="youtube", source=it.source,
+                        video_id=vid, title=meta["title"], published=meta["published"], duration=meta["duration"],
+                        path=f"{rel}/info.md", transcript=transcript if (base / transcript).exists() else None,
+                        deep=manifest.get(it.url, {}).get("deep"))
+    log.info("[%s] youtube: %s", outcome, meta["title"])
+
+
+# ---------- commands ----------
+
+@contextmanager
+def lock(base: Path) -> Iterator[None]:
+    """sync, deep and update rewrite the whole manifest: one at a time."""
+    path = base / "raw" / ".sync.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as e:
+            raise RuntimeError(f"another sync, deep or update is running ({path})") from e
+        yield
+
+
+def status(base: Path, only: set[str], *, transcripts: bool = True, discover) -> dict:
+    """What a sync would do, without downloading content: pending counts by reason/kind and vanished URLs."""
+    manifest = mf.load(base / "manifest.json")
+    items, ok = discover(only)
+    pending: dict[str, int] = {}
+    for it, reason in mf.classify(items, manifest, base, transcripts=transcripts):
+        pending[f"{reason}/{it.kind}"] = pending.get(f"{reason}/{it.kind}", 0) + 1
+    gone, _ = mf.hold_partial(mf.vanished(items, manifest, ok), manifest, accept=False)
+    log.info("listed %d items (%s); manifest has %d", len(items), ", ".join(sorted(ok)), len(manifest))
+    return {"pending": dict(sorted(pending.items())), "gone": gone}
+
+
+def sync(base: Path, catalog: Path, only: set[str], f, *, today: str, discover, verify: bool = False,
+         limit: int | None = None, transcripts: bool = True, accept_gone: bool = False,
+         to_md: Callable[[str], str] = extract.html_to_markdown, engines=None, yt=youtube) -> list[tuple[str, str]]:
+    """Downloads and extracts the pending items, saving the manifest after each one; returns (url, error) of the
+    failures, which stay pending for the next run. With `limit` nothing is marked as gone."""
+    path = base / "manifest.json"
+    manifest = mf.load(path)
+    items, ok = discover(only)
+    queue = mf.classify(items, manifest, base, verify=verify, transcripts=transcripts)
+    if limit:
+        queue = queue[:limit]
+    else:
+        gone, held = mf.hold_partial(mf.vanished(items, manifest, ok), manifest, accept=accept_gone)
+        for src, n in held.items():
+            log.warning("%s: %d items would vanish at once; a partial listing is likelier (--accept-gone if real)",
+                        src, n)
+        for url in gone:
+            manifest[url]["status"] = "gone"
+            log.info("[gone] %s", url)
+    log.info("%d pending", len(queue))
+    errors = []
+    while queue:
+        it, reason = queue.pop(0)
+        try:
+            if it.kind == "pdf":
+                if "pdf" in only:
+                    process_pdf(f, it, manifest, today, base, verify=reason == "verify", engines=engines)
+            elif it.kind == "youtube":
+                process_youtube(it, manifest, today, base, transcripts=transcripts, yt=yt)
+            else:
+                queued = {q.url for q, _ in queue}
+                queue += [(p, "new") for p in process_html(f, it, manifest, today, base, to_md=to_md)
+                          if "pdf" in only and p.url not in queued]
+        except Exception as e:  # an item that fails stays pending and never stops the run
+            errors.append((it.url, f"{type(e).__name__}: {e}"))
+            log.error("%s: %s", it.url, e)
+        mf.save(manifest, path)
+    mf.save(manifest, path)
+    catalog.parent.mkdir(parents=True, exist_ok=True)
+    catalog.write_text(render_catalog(manifest))
+    return errors
+
+
+def priority_ids(base: Path) -> list[str]:
+    path = base / "priority.txt"
+    lines = path.read_text().splitlines() if path.exists() else []
+    return [ln.split("#")[0].strip() for ln in lines if ln.split("#")[0].strip()]
+
+
+def deep(base: Path, catalog: Path, ids: list[str], *, force: bool = False, diarize: bool = True,
+         keep_video: bool = False, yt=youtube) -> list[str]:
+    """Deep layer (frames, contact sheets, speakers) for `ids` or priority.txt; skips a video already done unless
+    `force`. Returns the failures."""
+    path = base / "manifest.json"
+    manifest = mf.load(path)
+    errors = []
+    for vid in ids or priority_ids(base):
+        rel = f"extracted/youtube/{vid}/deep"
+        try:
+            meta = yt.info(vid)
+            if force or not (base / rel / "timeline.md").exists():
+                yt.deep(meta, base / "raw" / "video", base / rel, vocab=VOCAB, diarize=diarize, keep_video=keep_video)
+        except Exception as e:  # one video failing (GPU, network) never stops the others
+            errors.append(f"{vid}: {e}")
+            continue
+        manifest.setdefault(youtube.watch_url(vid), {"kind": "youtube", "source": "youtube", "video_id": vid,
+                                                     "title": meta["title"]})["deep"] = f"{rel}/timeline.md"
+        mf.save(manifest, path)
+        log.info("[deep] %s -> %s/timeline.md", meta["title"], rel)
+    catalog.parent.mkdir(parents=True, exist_ok=True)
+    catalog.write_text(render_catalog(manifest))
+    return errors
+
+
+def reextract_pdfs(base: Path, *, engines=None) -> tuple[list[str], list[str]]:
+    """Extracts every manifest PDF again from raw/pdf/, in place, with [PAGE n] markers (no network). The manifest
+    hash covers the PDF bytes, so it does not change."""
+    done, failed = [], []
+    for url, e in sorted(mf.load(base / "manifest.json").items()):
+        if e.get("kind") != "pdf":
+            continue
+        name = url.rsplit("/", 1)[-1]
+        raw = base / "raw" / "pdf" / name
+        if not raw.exists():
+            failed.append(f"{name}: raw file missing")
+            continue
+        try:
+            extract.extract(raw, base / Path(e["path"]).parent, engines=engines)
+        except extract.ExtractError as err:
+            failed.append(str(err))
+            continue
+        done.append(name)
+    return done, failed
