@@ -22,7 +22,7 @@ def test_long_quote_missing_locator_and_too_many_quotes():
             '"a b c d" p. 2\n\n> e f g h\n> i j k l p. 3\n')
     assert quotes.public_violations(_doc(body)) == [
         "line 4: quote has 30 words (max 25)",
-        "line 6: quote without a locator (p. n, t=n or frame fNNN)",
+        "line 6: quote without a locator (p. n, para. n, t=n or frame fNNN)",
         "4 quotes (max 3)",
     ]
 
@@ -41,7 +41,7 @@ def test_check_file_adds_the_local_check_only_when_the_extraction_exists(tmp_pat
     text = "one two three four five six seven eight nine ten eleven twelve"
     summary.write_text(_doc(f'"{text}"\n\nIn short, {text}.'))
     rel = "brain/sources/books/summary/book-x-2020.md"
-    assert quotes.check_file(summary, tmp_path) == [f"{rel}: line 4: quote without a locator (p. n, t=n or frame fNNN)"]
+    assert quotes.check_file(summary, tmp_path) == [f"{rel}: line 4: quote without a locator (p. n, para. n, t=n or frame fNNN)"]
     extracted = tmp_path / "brain/private/books/extracted/book-x-2020"
     (extracted / "sub").mkdir(parents=True)
     (extracted / "sub/full.txt").write_text(f"[PAGE 1] {text}")
@@ -76,3 +76,7 @@ def test_copied_runs_ignore_formulas_and_runs_of_numbers():
 def test_dollar_amounts_do_not_hide_prose_from_the_copy_check():
     run = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu"
     assert quotes.copied_runs(_doc(f"It costs $5 and {run} then $10."), f"[PAGE 1]\n{run}\n") != []
+
+
+def test_a_paragraph_locator_counts():
+    assert quotes.public_violations(_doc('"one two three four five" (para. 7)')) == []

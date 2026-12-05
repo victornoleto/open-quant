@@ -1,7 +1,7 @@
 """Quote gate for versioned summaries and dossiers.
 
 Public check (versioned text only): each literal quote (a quoted span or a `>` block) has at most MAX_WORDS words
-and a locator (p. n, t=n or frame fNNN) in the same paragraph, and a file has at most MAX_QUOTES quotes.
+and a locator (p. n, para. n, t=n or frame fNNN) in the same paragraph, and a file has at most MAX_QUOTES quotes.
 Local check (only where brain/private/ holds the unit's extraction): no run of RUN_WORDS words of the summary
 appears verbatim in the extracted text, which catches copying without quotation marks."""
 from __future__ import annotations
@@ -16,7 +16,7 @@ RUN_WORDS = 12
 # Deliberate shortcut: a quoted span under TERM_WORDS words is a term ("risk parity"), not a quote. A short literal
 # phrase from a source therefore passes unlocated; if that matters, require a locator on every span instead.
 TERM_WORDS = 4
-LOCATOR = re.compile(r"\bp\. \d+|\bt=\d+|\bframe f\d+", re.IGNORECASE)
+LOCATOR = re.compile(r"\bp\. \d+|\bpara\. \d+|\bt=\d+|\bframe f\d+", re.IGNORECASE)
 INLINE = re.compile(r'"([^"]+)"|“([^”]+)”')
 CODE = re.compile(r"`[^`]*`")
 MATH = re.compile(r"\$\$.*?\$\$|\$(?![\d\s])[^$\n]+?(?<!\s)\$", re.DOTALL)  # $x$, never "$5 and $10"
@@ -68,7 +68,7 @@ def public_violations(text: str) -> list[str]:
         if (n := _words(quote)) > MAX_WORDS:
             out.append(f"line {line}: quote has {n} words (max {MAX_WORDS})")
         if not LOCATOR.search(para):
-            out.append(f"line {line}: quote without a locator (p. n, t=n or frame fNNN)")
+            out.append(f"line {line}: quote without a locator (p. n, para. n, t=n or frame fNNN)")
     if len(found) > MAX_QUOTES:
         out.append(f"{len(found)} quotes (max {MAX_QUOTES})")
     return out

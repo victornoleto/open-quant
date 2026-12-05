@@ -1,5 +1,5 @@
 """Deterministic alerts of a distilled summary against its input: locators, numbers, cited ids, topics."""
-from oq_brain.checks import check
+from oq_brain.checks import check, foreign_emails, missing_repo_paths, unknown_tickers
 
 INPUT = "[PAGE 3]\nThe fund returned 12.5% in 2024.\n[00:12:34] he says the ratio is 1.3\n[PAGE 4]\nmore"
 
@@ -64,3 +64,37 @@ def test_a_number_inside_a_longer_number_does_not_match():
                         {"value": "53", "metric": "c"}]}
     assert check(data, text, topics=set(), known_ids=set()) == [
         "number '53%' (a) does not appear in the input", "number '0.578' (b) does not appear in the input"]
+
+
+def test_composite_values_are_checked_part_by_part():
+    text = "[PAGE 1]\nreturns of 113%, 131% and 121%; thresholds T_1 = 3 and T_2 = 10\n"
+    data = {"numbers": [{"value": "113% / 131% / 121%", "metric": "a", "where": "p. 1"},
+                        {"value": "T_1 = 3, T_2 = 10", "metric": "b", "where": "p. 1"},
+                        {"value": "113%; 140%", "metric": "c", "where": "p. 1"}]}
+    assert check(data, text, topics=set(), known_ids=set()) == ["number '113%; 140%' (c) does not appear in the input"]
+
+
+def test_paragraph_locators_point_at_a_marker_and_numbers_sit_on_or_next_to_it():
+    text = "[PARA 1]\nintro\n\n[PARA 2]\nnothing\n\n[PARA 3]\nnothing\n\n[PARA 4]\nup 7.5% in 2024\n"
+    data = {"claims": [{"where": "para. 2"}, {"where": "para. 9"}],
+            "numbers": [{"value": "7.5%", "metric": "a", "where": "para. 3"},
+                        {"value": "7.5%", "metric": "b", "where": "para. 1"}]}
+    assert check(data, text, topics=set(), known_ids=set()) == [
+        "paragraph para. 9 has no [PARA 9] marker in the input",
+        "number '7.5%' (b) is not on para. 1 or the paragraph next to them"]
+
+
+def test_tickers_must_be_known_or_appear_in_the_input():
+    assert unknown_tickers(["RSST", "SPY", "ZZZZ"], {"RSST"}, "compared with SPY") == ["ZZZZ"]
+
+
+def test_emails_absent_from_the_input_are_reported():
+    assert foreign_emails(["ask ir@fund.com", "me@home.org wrote"], "contact ir@fund.com") == ["me@home.org"]
+
+
+def test_repo_paths_must_exist(tmp_path):
+    (tmp_path / "studies" / "001-x").mkdir(parents=True)
+    (tmp_path / "studies" / "001-x" / "REPORT.md").write_text("")
+    strings = ["see `studies/001-x/REPORT.md#why` and `tools/src/nope.py:12` and `other/x.py`",
+               "and `studies/001-x/`"]
+    assert missing_repo_paths(strings, tmp_path) == ["tools/src/nope.py"]

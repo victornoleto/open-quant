@@ -21,7 +21,7 @@ def test_check_quotes_scans_summaries_and_dossiers_by_default(tmp_path, capsys):
     assert cli.main(["check-quotes", "--root", str(tmp_path)]) == 1
     out = capsys.readouterr().out.splitlines()
     assert out == ["brain/sources/books/summary/book-a-2020.md: line 1: quote without a locator "
-                   "(p. n, t=n or frame fNNN)", "1 quote violation(s)"]
+                   "(p. n, para. n, t=n or frame fNNN)", "1 quote violation(s)"]
 
 
 def test_check_quotes_on_explicit_paths(tmp_path, capsys):

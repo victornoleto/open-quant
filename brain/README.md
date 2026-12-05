@@ -18,7 +18,7 @@ listing is `catalog.md`.
 
 ## Quote limit
 
-At most 25 words per literal quote and 3 quotes per file, each with a locator (`p. 12`, `t=754`, `frame f012`).
+At most 25 words per literal quote and 3 quotes per file, each with a locator (`p. 12`, `para. 4` in web text, `t=754`, `frame f012`).
 Everything else is paraphrase. `oq-brain check-quotes` enforces it in the pre-commit hook; where
 `brain/private/<source>/extracted/<unit>/` exists it also fails on any run of 12+ words copied from the source
 without quotation marks.
