@@ -5,7 +5,7 @@ Every path can be overridden from the environment or from the study's `.env` (se
 | Variable | Default | What |
 |---|---|---|
 | `QUANTLAB_DATA_DIR` | `/var/www/victor/financas/quantlab/data` | 1m FX bars, Alpaca daily panel, SPY options |
-| `OQT_MARKET_SQLITE` | none, set it in `.env` | `data/market.sqlite` of the legacy backtester: the 87 daily series |
+| `OQT_MARKET_SQLITE` | none, set it in `.env` | `data/market.sqlite` of the archived legacy backtester: the 87 daily series |
 | `BENCH_STORES` | `~/.cache/openquant/000-market-storage-benchmark` | where the five stores are built (~13 GB) |
 | `BENCH_PG_URI` | `postgresql://postgres:bench@127.0.0.1:5499/market` | the Postgres + TimescaleDB of `postgres.sh` |
 """
@@ -34,8 +34,8 @@ PAIRS = ["eurusd", "gbpusd", "usdjpy", "audusd"]
 def src_daily() -> pa.Table:
     """(series_id int32, kind, name, d date32, v float64), sorted by series_id, d."""
     if not OQT_SQLITE or not Path(OQT_SQLITE).exists():
-        raise FileNotFoundError(f"OQT_MARKET_SQLITE={OQT_SQLITE!r}: point it at the legacy backtester's "
-                                f"data/market.sqlite in {STUDY / '.env'} (see .env.example)")
+        raise FileNotFoundError(f"OQT_MARKET_SQLITE={OQT_SQLITE!r}: extract data/market.sqlite from the archived "
+                                f"legacy backtester repository and point it there in {STUDY / '.env'} (see .env.example)")
     con = sqlite3.connect(OQT_SQLITE)
     rows = con.execute("select kind, name, date, value from series order by kind, name, date").fetchall()
     kinds, names, dates, vals = zip(*rows)

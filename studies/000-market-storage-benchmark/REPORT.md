@@ -1,8 +1,8 @@
 ---
 title: "Where should market data live? Parquet vs DuckDB vs Postgres vs TimescaleDB vs SQLite on 57M real rows"
 slug: 000-market-storage-benchmark
-date: 2026-12-01
-status: draft
+date: 2026-12-04
+status: published
 language: en
 series: foundation
 asset_class: [us-etf, us-equity, fx, options]
@@ -124,11 +124,12 @@ TimescaleDB's compression does its job on disk: 4.6× smaller than plain Postgre
 
 ## Conclusion / what I'd run
 
-open-quant stores market data in **one DuckDB file** (`openquant.data`):
+open-quant stores market data in **one DuckDB file** (`data/db/market.duckdb`, read through `oq_data.store`; `OPEN_QUANT_DB` moves it):
 
-- Tables are sorted at load by the key studies read by (`series_id, d`; `sym, ts`; `symbol, d`; `quote_date, expiry, strike`). No indexes.
+- Every table is rewritten sorted by the key studies read by (`series_id, d`; `instrument_id, ts`; `instrument_id, d`; `instrument_id, quote_date, expiry, strike, kind`). No indexes: zonemaps skip the rest.
 - The store API pushes reductions into SQL (resample, month-end, aggregations) and returns pandas only at the end.
-- Studies open the file `read_only`. DuckDB allows many readers or one writer, and only the sync job writes.
+- Readers share one `read_only` connection per process. DuckDB allows many readers or one writer, and only the sync job writes.
+- Every connection is capped in memory (`OQ_DUCKDB_MEMORY`, 6 GB by default) and spills to disk, so a full-table sort cannot exhaust the machine.
 - Parquet stays as the exchange and backup format. `COPY … TO 'x.parquet'` is near-instant, and whole-history reads can use parquet directly if that 7× matters.
 
 What would change the decision: several processes writing at once, or a service exposing the data over a network. Then Postgres's concurrency becomes worth its cost.
@@ -149,7 +150,7 @@ uv run studies/000-market-storage-benchmark/src/run.py          # load (~6 min),
 uv run --with pytest pytest studies/000-market-storage-benchmark/tests
 ```
 
-The source paths are set by `QUANTLAB_DATA_DIR`, `OQT_MARKET_SQLITE`, `BENCH_STORES` and `BENCH_PG_URI` (see `src/common.py`). The stores take about 13 GB, including Postgres.
+The source paths are set by `QUANTLAB_DATA_DIR`, `OQT_MARKET_SQLITE`, `BENCH_STORES` and `BENCH_PG_URI` (see `src/common.py`). The 87 daily series come from `data/market.sqlite` in the archived legacy backtester repository (the store this benchmark replaced); extract it and point `OQT_MARKET_SQLITE` at it in the study's `.env`. The other three datasets come from the quantlab research archive. The committed `results/` are the measured run; `tests/` check them without rerunning. The stores take about 13 GB, including Postgres.
 
 ## References
 

@@ -1,4 +1,4 @@
-# Books with a legacy summary but no PDF on disk; each is distilled once its PDF lands in brain/private/books/raw/.
+# Books not summarized yet, each with what blocks it. Without a note: a legacy summary but no PDF on disk; it is distilled once the PDF lands in brain/private/books/raw/.
 Adaptive Markets: Financial Evolution at the Speed of Thought, Andrew W. Lo
 Big Data and Machine Learning in Quantitative Investment, Tony Guida (ed.)
 Cybernetic Analysis for Stocks and Futures, John F. Ehlers

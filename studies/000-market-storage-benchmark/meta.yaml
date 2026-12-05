@@ -10,7 +10,7 @@ outcome: rejected   # DuckDB fastest overall (geomean); Postgres 6.4x and Timesc
 decision: market data lives in one DuckDB file; parquet stays as the exchange and backup format
 candidates: [parquet, parquet+duckdb, duckdb, postgres, timescale, sqlite]
 datasets:
-  daily: {source: legacy backtester data/market.sqlite, rows: 1357719, series: 87}
+  daily: {source: archived legacy backtester repo data/market.sqlite, rows: 1357719, series: 87}
   bars: {source: quantlab data/fx/histdata_fx (EURUSD, GBPUSD, USDJPY, AUDUSD 1m), rows: 35325247}
   panel: {source: quantlab data/us/alpaca/daily.parquet, rows: 1794078, symbols: 751}
   options: {source: quantlab data/us/optionsdx/spy 2010-2023, rows: 18773993}
