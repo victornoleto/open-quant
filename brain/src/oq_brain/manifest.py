@@ -3,9 +3,23 @@ decides what an item is. An item is any object with `url` and `lastmod` (ISO dat
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
 
 GONE_MAX = 0.05
+
+
+@dataclass
+class Item:
+    """One thing a source publishes, as its listing reports it."""
+    url: str                      # canonical: the manifest key
+    kind: str
+    source: str                   # the listing that found it: only a fully listed source marks items as gone
+    title: str = ""
+    lastmod: str | None = None    # ISO; None when there is no cheap change signal
+    published: str | None = None
+    html: str | None = None       # content already at hand (a WordPress API answer): no fetch needed
+    meta: dict = field(default_factory=dict)
 
 
 def load(path: Path) -> dict:
