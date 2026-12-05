@@ -10,3 +10,6 @@ Handbook of Sentiment Analysis in Finance, Gautam Mitra and Xiang Yu (eds.)
 Technical Analysis for Algorithmic Pattern Recognition, Prodromos E. Tsinaslanidis and Achilleas D. Zapranis
 Trading and Exchanges: Market Microstructure for Practitioners, Larry Harris
 The Universal Tactics of Successful Trend Trading, Brent Penfold
+Evidence-Based Technical Analysis, David Aronson (scanned PDF: needs OCR)
+The Kelly Capital Growth Investment Criterion, Leonard C. MacLean, Edward O. Thorp and William T. Ziemba (scanned PDF: needs OCR)
+The Elements of Statistical Learning, Trevor Hastie, Robert Tibshirani and Jerome Friedman (extraction hung)

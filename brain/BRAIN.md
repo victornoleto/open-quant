@@ -544,6 +544,9 @@ Units known but not distilled yet.
 - Technical Analysis for Algorithmic Pattern Recognition, Prodromos E. Tsinaslanidis and Achilleas D. Zapranis (books)
 - Trading and Exchanges: Market Microstructure for Practitioners, Larry Harris (books)
 - The Universal Tactics of Successful Trend Trading, Brent Penfold (books)
+- Evidence-Based Technical Analysis, David Aronson (scanned PDF: needs OCR) (books)
+- The Kelly Capital Growth Investment Criterion, Leonard C. MacLean, Edward O. Thorp and William T. Ziemba (scanned PDF: needs OCR) (books)
+- The Elements of Statistical Learning, Trevor Hastie, Robert Tibshirani and Jerome Friedman (extraction hung) (books)
 
 <!-- AUTO:END -->
 
