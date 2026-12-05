@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import subprocess
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -131,6 +132,30 @@ def _alerts(args: argparse.Namespace) -> int:
     return 0
 
 
+def _update(args: argparse.Namespace) -> int:
+    """The full round (the weekly timer runs this one). Never commits: prints what to review and the `git add`."""
+    from oq_brain.returnstacked import update
+
+    base, catalog = _paths(args)
+    f = Fetcher()
+
+    def sync_fn(base_: Path) -> list:
+        return sync.sync(base_, catalog, set(sync.SOURCES), f, today=date.today().isoformat(),
+                         discover=lambda only: inventory.discover(f, only))
+
+    with sync.lock(base):
+        text, todo = update.run(Path(args.root), base, today=date.today(), sync_fn=None if args.no_sync else sync_fn,
+                                deep_fn=lambda base_, ids: sync.deep(base_, catalog, ids), max_items=args.max_items,
+                                model=args.model, dry_run=args.dry_run)
+    print(text)
+    if args.notify and todo:
+        try:
+            subprocess.run(["notify-send", "Return Stacked", text.split("\n", 1)[0]], check=False)
+        except OSError:
+            pass  # no notify-send (server, no desktop session): the journal is enough
+    return 0
+
+
 def _guarded(func):
     """Runs a command; a held lock or a missing setup is a message and exit code 1, not a traceback."""
     def run(args: argparse.Namespace) -> int:
@@ -180,4 +205,10 @@ def register(sub) -> None:
     p = add("dossier", _dossier, "summaries -> one dossier per product and topic (claude -p, Opus)")
     p.add_argument("--model", default=OPUS, help=f"model (default: {OPUS})")
     p.add_argument("--dry-run", action="store_true", help="list what would be written, without calling or writing")
+    p = add("update", _update, "weekly round: sync, deep, summaries, dossiers, BRAIN.md, catalog and digest")
+    p.add_argument("--dry-run", action="store_true", help="no sync, model call, deep or write")
+    p.add_argument("--no-sync", action="store_true", help="skip the sync (a backfill of summaries)")
+    p.add_argument("--max-items", type=int, default=25, help="summaries per round (default: 25)")
+    p.add_argument("--model", help="force a model (default: Opus for videos, PDFs and dossiers, Sonnet for the rest)")
+    p.add_argument("--notify", action="store_true", help="notify-send at the end when there is something to review")
     add("alerts", _alerts, "recompute every summary's alerts from the stored model JSON (no call)")

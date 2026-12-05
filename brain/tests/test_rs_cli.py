@@ -114,3 +114,33 @@ def test_dossier_passes_the_claims_table_and_fails_on_a_failure(root, monkeypatc
     assert cli.main(["returnstacked", "dossier", "--root", str(root), "--dry-run", "--model", "m"]) == 1
     assert seen == {"curated": [{"key": "k", "status": "partial"}], "model": "m", "dry_run": True}
     assert capsys.readouterr().out.splitlines()[-1].startswith("total: 1 failed;")
+
+
+def test_update_wires_sync_and_deep_prints_the_review_and_notifies(root, monkeypatch, capsys):
+    from oq_brain.returnstacked import update
+
+    seen, notified = {}, []
+
+    def run(root_, base, **kw):
+        seen.update(kw)
+        if kw["sync_fn"]:
+            kw["sync_fn"](base)
+        kw["deep_fn"](base, ["v1"])
+        return "Return Stacked update: 2 new\n- details", True
+    monkeypatch.setattr(update, "run", run)
+    monkeypatch.setattr(rs_cli, "Fetcher", lambda: None)
+    monkeypatch.setattr(sync, "sync", lambda *a, **k: [])
+    monkeypatch.setattr(sync, "deep", lambda base, catalog, ids, **k: [])
+    monkeypatch.setattr(rs_cli.subprocess, "run", lambda cmd, check: notified.append(cmd))
+    assert cli.main(["returnstacked", "update", "--root", str(root), "--notify", "--max-items", "5"]) == 0
+    assert capsys.readouterr().out == "Return Stacked update: 2 new\n- details\n"
+    assert seen["max_items"] == 5 and notified == [["notify-send", "Return Stacked", "Return Stacked update: 2 new"]]
+    assert cli.main(["returnstacked", "update", "--root", str(root), "--no-sync", "--dry-run"]) == 0
+    assert seen["sync_fn"] is None and seen["dry_run"] is True
+
+    def no_notify(cmd, check):
+        raise OSError("no desktop")
+    monkeypatch.setattr(rs_cli.subprocess, "run", no_notify)
+    assert cli.main(["returnstacked", "update", "--root", str(root), "--notify"]) == 0
+    monkeypatch.setattr(update, "run", lambda *a, **k: ("nothing to do", False))
+    assert cli.main(["returnstacked", "update", "--root", str(root), "--notify"]) == 0

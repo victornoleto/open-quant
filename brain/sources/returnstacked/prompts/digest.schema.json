@@ -1,0 +1,10 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["impacts"],
+ "properties": {
+  "impacts": {"type": "array", "items": {
+   "type": "object", "additionalProperties": false, "required": ["text", "sources"],
+   "properties": {"text": {"type": "string"}, "sources": {"type": "array", "minItems": 1, "items": {"type": "string"}}}}}
+ }
+}
