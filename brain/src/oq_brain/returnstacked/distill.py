@@ -198,7 +198,8 @@ def render(data: dict, unit: Unit, *, meta: dict) -> str:
             "## Claims", _bullets(claims), "## Numbers", table, "## Product & method", _bullets(method),
             "## How to test", _bullets([f"- {s}" for s in data["how_to_test"]]),
             "## Caveats", _bullets([f"- {s}" for s in data["caveats"]]),
-            "## Quotes", _bullets([f"> \"{q['text']}\" ({_where(q['where'], unit)})" for q in data["quotes"]])]
+            "## Quotes",  # a blank line between quotes: the gate reads adjacent `>` lines as one quote
+            "\n\n".join(f"> \"{q['text']}\" ({_where(q['where'], unit)})" for q in data["quotes"]) or NONE]
     head = "\n".join(f"{k}: {v if k == 'id' else j(v)}" for k, v in front.items())  # a bare id, as in books
     return f"---\n{head}\n---\n\n" + "\n\n".join(body) + "\n\n" + render_cuts(unit)
 

@@ -124,6 +124,12 @@ def test_render_writes_frontmatter_sections_links_and_cuts(env):
     assert text.count("_None._") == 6 and "## Cuts\n\n_No cut attached._" in text and 'authors: ""' in text
 
 
+def test_each_quote_is_its_own_paragraph_so_the_gate_counts_them_apart(env):
+    words = " ".join(f"w{i}" for i in range(20))
+    data = {**GOOD, "quotes": [{"text": words, "where": "t=1"}, {"text": words, "where": "t=2"}]}
+    assert quotes.public_violations(distill.render(data, _unit(env, "rs-post-trend-post"), meta={})) == []
+
+
 def test_render_links_a_batch_member_and_leaves_a_text_locator_alone(env):
     batch = _unit(env, "rs-cuts-2025")
     md = distill.render({**GOOD, "tldr": [{"text": "x", "where": "V3ccccccccc t=30"},
