@@ -224,3 +224,38 @@ def test_recompute_alerts_from_the_stored_json_without_a_call(env):
     assert [(o.slug, o.action) for o in outs] == [("rs-podcast-trend-carry", "recomputed")]
     assert "topic outside the vocabulary: gold" in outs[0].alerts and "gold" in summary.read_text()
     assert json.loads((unit_dir / "summary.json").read_text())["distilled"]["alerts"] == outs[0].alerts
+
+
+def _long_quote():
+    return {**GOOD, "quotes": [{"text": " ".join(f"w{i}" for i in range(30)), "where": "para. 1"}]}
+
+
+def test_a_gate_violation_gets_one_retry_with_the_violations_and_the_better_answer_wins(env):
+    base, manifest, root, a = env
+    answers = [_long_quote(), GOOD]
+    calls = []
+
+    def call(prompt, *, system, model, schema=None, read_dir=None):
+        calls.append(prompt)
+        return llm.Result(deepcopy(answers[len(calls) - 1]), "", 0.5, 1000, 200, 12.0)
+    outs = distill.run(a, manifest, base, root, PROMPTS, call=call, only=["rs-post-trend-post"])
+    assert len(calls) == 2 and "quote has 31 words (max 25)" in calls[1] and "Fix your" not in calls[0]
+    assert calls[1].startswith(calls[0]) and '"quotes"' in calls[1]
+    assert not any("quote has" in x for x in outs[0].alerts)
+    stored = json.loads((base / "units/post-trend-post/summary.json").read_text())
+    assert stored["data"] == GOOD and stored["distilled"]["cost_usd"] == 1.0 and stored["distilled"]["retried"] is True
+
+
+def test_a_failed_or_worse_retry_keeps_the_first_answer(env):
+    base, manifest, root, a = env
+    for second in (llm.LLMError("boom"), {**_long_quote(), "quotes": _long_quote()["quotes"] * 2}):
+        calls = []
+
+        def call(prompt, *, system, model, schema=None, read_dir=None):
+            calls.append(prompt)
+            if len(calls) == 2 and isinstance(second, Exception):
+                raise second
+            return llm.Result(deepcopy(_long_quote() if len(calls) == 1 else second), "", 0.5, 1000, 200, 12.0)
+        outs = distill.run(a, manifest, base, root, PROMPTS, call=call, only=["rs-post-trend-post"], force=True)
+        assert len(calls) == 2 and outs[0].action == "written"
+        assert sum("quote has" in x for x in outs[0].alerts) == 1

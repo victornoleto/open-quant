@@ -240,6 +240,33 @@ def known_ids(root: Path, assignment: Assignment) -> set[str]:
     return {*book_ids(root), *(u.slug for u in assignment.units)}
 
 
+def _gate(data: dict, text: str, unit: Unit) -> list[str]:
+    markdown = render(data, unit, meta={})
+    return quotes.public_violations(markdown) + quotes.copied_runs(markdown, text)
+
+
+def _retry_gate(result: llm.Result, prompt: str, text: str, unit: Unit, call, prompts: Prompts, model: str,
+                read_dir: Path | None) -> tuple[llm.Result, bool]:
+    """One more call when the answer breaks the quote gate (long quote, copied run): the model gets its answer and the
+    violations back. The answer with fewer violations wins; the cost adds up. A failed retry keeps the first answer."""
+    first = _gate(result.data, text, unit)
+    if not first:
+        return result, False
+    fix = (prompt + "\n\n## Fix your previous answer\n\nIt broke the quote rules (quotes at most 25 words; never 12 "
+           "or more words copied from the input outside `quotes`). Paraphrase these and return the whole JSON again:\n"
+           + "\n".join(f"- {v}" for v in first) + "\n\nPrevious answer:\n\n"
+           + json.dumps(result.data, ensure_ascii=False) + "\n")
+    try:
+        again = call(fix, system=prompts.system, model=model, schema=prompts.schema, read_dir=read_dir)
+    except llm.LLMError as e:
+        log.warning("%s: gate retry failed (%s); keeping the first answer", unit.slug, str(e).split("\n")[0][:200])
+        return result, False
+    best = again if len(_gate(again.data, text, unit)) < len(first) else result
+    total = llm.Result(best.data, best.text, result.cost_usd + again.cost_usd, result.input_tokens + again.input_tokens,
+                       result.output_tokens + again.output_tokens, result.seconds + again.seconds)
+    return total, True
+
+
 def run(assignment: Assignment, manifest: dict, base: Path, root: Path, prompts: Prompts, *, call=llm.call,
         only: list[str] | None = None, limit: int | None = None, dry_run: bool = False, force: bool = False,
         model: str | None = None, curated: list[str] | None = None, today: str | None = None) -> list[Outcome]:
@@ -282,9 +309,12 @@ def run(assignment: Assignment, manifest: dict, base: Path, root: Path, prompts:
             if "limit" in str(e).lower():  # a spent subscription quota fails every unit left: stop, rerun later
                 break
             continue
+        result, retried = _retry_gate(result, prompt, text, unit, call, prompts, chosen, read_dir)
         distilled = {"date": today or date.today().isoformat(), "input_sha256": sha, "schema": SCHEMA_VERSION,
                      "model": chosen, "cost_usd": round(result.cost_usd, 4), "input_tokens": result.input_tokens,
                      "output_tokens": result.output_tokens, "seconds": round(result.seconds)}
+        if retried:
+            distilled["retried"] = True
         found = alerts(result.data, text, render(result.data, unit, meta={"distilled": distilled}), prompts, root, ids)
         unit_dir = base / "units" / stem(unit.slug)
         _write(unit_dir / "input.md", text)
