@@ -47,8 +47,8 @@ STUDY_PATH = re.compile(r"(studies/[^\s`)\]|]+)")
 CURATED = f"""## {CURATED_HEADING}
 
 Written by hand; the build never touches it. One row per claim key a source made (`[key]` in the summaries) once a
-study has looked at it. Status: {", ".join(STATUS)}; confirmed, refuted or partial needs the study path in the Study
-column.
+study has looked at it. Status: {", ".join(STATUS)}.
+Confirmed, refuted or partial needs the study path in the Study column.
 
 | Key | Claim | Status | Study | Date |
 |---|---|---|---|---|

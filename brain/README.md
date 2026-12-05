@@ -35,6 +35,9 @@ without quotation marks.
 | `quotes` | the quote gate |
 | `extract` | PDF -> Markdown with `[PAGE n]` before each PDF page (Docling, PyMuPDF fallback; extra `oq-brain[extract]`) |
 | `brain` | builds `brain/BRAIN.md`: index, topics, TL;DR by entry, review queue, pending units |
+| `web` | polite HTTP (robots.txt, Crawl-delay, retries; `requests`, extra `oq-brain[sync]`), canonical URLs, PDF and YouTube links |
+| `youtube` | channel listing (yt-dlp), metadata, transcription and deep layer (video-frames, local GPU) |
+| `returnstacked` | the Return Stacked source: inventory, incremental sync, units, distill, dossiers, digest, weekly update |
 | `books` | book summaries: single pass up to 100k characters, map-reduce in 100k parts above (keeps page locators accurate); alerts; Markdown rendering |
 
 Book prompts, schema and topic vocabulary live in `brain/sources/books/` (`prompts/`, `topics.txt`). A book summary
@@ -47,4 +50,42 @@ uv run oq-brain extract                 # brain/private/books/raw/*.pdf -> extra
 uv run oq-brain distill --max 5         # extracted books -> summaries, skips unchanged inputs
 uv run oq-brain build                   # brain/BRAIN.md (the pre-commit hook runs --check)
 uv run pytest brain/tests
+```
+
+## Return Stacked source
+
+Material the issuer publishes (two websites, their PDFs, webinar pages and the YouTube channel), summarized as
+hypotheses to test. Raw and extracted files, the manifest, `priority.txt` and each unit's exact input and model JSON
+live in `brain/private/returnstacked/`; summaries, dossiers, digests, prompts and `catalog.md` live in
+`brain/sources/returnstacked/`.
+
+- **Sync** is incremental: an item is pending when it is new, missing locally or has a newer `lastmod`; the hash is
+  the sha256 of the normalized Markdown of the main content (stable text only on fund pages), and `changed_at` moves
+  only with it. It honors robots.txt and Crawl-delay (10 s: a full sync takes ~35 min) and holds back when more than
+  5% of a listing vanishes at once (`--accept-gone` when real).
+- **Units**: one summary per post, review, page, PDF, podcast (official transcript, aligned to its video) or long
+  video; short videos are cuts of a long one or join a yearly batch. Web text is cited as `para. n` (the unit input
+  numbers its paragraphs), PDFs as `p. n`, speech as `t=n`, slides as `frame fNNN`.
+- **Distill** runs `claude -p` (Opus for videos and PDFs, Sonnet for the rest) only when the hash of the input, prompt,
+  schema or model changes, and stops at the first spent-quota error. Alerts never block: they go to the frontmatter
+  and the BRAIN review queue; `alerts` recomputes them from the stored JSON without a call.
+- **Dossiers** sum the summaries per product and topic; the **digest** of a round says what changes for the studies.
+  The hand-written `Claims x evidence` table in BRAIN.md is the only place a claim gets a status.
+
+```sh
+uv sync --extra extract --extra sync                    # once: Docling, requests, lxml
+uv run oq-brain returnstacked status                    # what a sync would fetch (cheap listings)
+uv run oq-brain returnstacked sync                      # download and extract the pending items
+uv run oq-brain returnstacked deep                      # frames and speakers for priority.txt (GPU)
+uv run oq-brain returnstacked distill --max 25          # summaries, newest first, at most 25 calls
+uv run oq-brain returnstacked dossier                   # dossiers per product and topic
+uv run oq-brain returnstacked update                    # the weekly round; prints the `git add`, never commits
+```
+
+Weekly timer (user unit, no sudo; with `Linger=yes` it runs without a session):
+
+```sh
+systemctl --user link $PWD/brain/systemd/returnstacked-update.service
+systemctl --user enable --now $PWD/brain/systemd/returnstacked-update.timer
+journalctl --user -u returnstacked-update -n 40
 ```

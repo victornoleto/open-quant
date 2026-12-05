@@ -569,8 +569,8 @@ deliberately instead of averaging incompatible advice: scope each claim to its c
 ## Claims x evidence
 
 Written by hand; the build never touches it. One row per claim key a source made (`[key]` in the summaries) once a
-study has looked at it. Status: confirmed, refuted, partial, not tested, not testable; confirmed, refuted or partial needs the study path in the Study
-column.
+study has looked at it. Status: confirmed, refuted, partial, not tested, not testable.
+Confirmed, refuted or partial needs the study path in the Study column.
 
 | Key | Claim | Status | Study | Date |
 |---|---|---|---|---|
