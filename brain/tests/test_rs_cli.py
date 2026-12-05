@@ -96,3 +96,21 @@ def test_distill_reports_totals_rejects_unknown_ids_and_fails_on_a_failure(root,
     monkeypatch.setattr(distill, "recompute", lambda *a: [distill.Outcome("rs-post-a", "recomputed", ["x", "y"])])
     assert cli.main(["returnstacked", "alerts", "--root", str(root)]) == 0
     assert capsys.readouterr().out.splitlines()[-1] == "1 summaries recomputed, 2 alerts"
+
+
+def test_dossier_passes_the_claims_table_and_fails_on_a_failure(root, monkeypatch, capsys):
+    from oq_brain.returnstacked import distill, dossier
+
+    repo = Path(__file__).resolve().parents[2] / "brain/sources/returnstacked"
+    shutil.copytree(repo / "prompts", root / "brain/sources/returnstacked/prompts")
+    shutil.copy(repo / "topics.txt", root / "brain/sources/returnstacked/topics.txt")
+    (root / "brain/BRAIN.md").write_text("## Claims x evidence\n\n| Key | Status |\n|---|---|\n| `k` | partial |\n")
+    seen = {}
+
+    def run(root_, base, curated, prompts, **kw):
+        seen.update(curated=curated, **kw)
+        return [distill.Outcome("product-RSST", "failed", error="x")]
+    monkeypatch.setattr(dossier, "run", run)
+    assert cli.main(["returnstacked", "dossier", "--root", str(root), "--dry-run", "--model", "m"]) == 1
+    assert seen == {"curated": [{"key": "k", "status": "partial"}], "model": "m", "dry_run": True}
+    assert capsys.readouterr().out.splitlines()[-1].startswith("total: 1 failed;")

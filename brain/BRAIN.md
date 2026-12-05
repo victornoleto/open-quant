@@ -565,3 +565,12 @@ deliberately instead of averaging incompatible advice: scope each claim to its c
   and Masters `[book-statistically-sound-machine-learning-for-algorithmic-trading-david-aronson-and-timothy-masters-2013]`
   and Lopez de Prado `[book-advances-in-financial-machine-learning-marcos-lopez-de-prado-2018]` show how easily
   optimization manufactures overfit edges.
+
+## Claims x evidence
+
+Written by hand; the build never touches it. One row per claim key a source made (`[key]` in the summaries) once a
+study has looked at it. Status: confirmed, refuted, partial, not tested, not testable; confirmed, refuted or partial needs the study path in the Study
+column.
+
+| Key | Claim | Status | Study | Date |
+|---|---|---|---|---|

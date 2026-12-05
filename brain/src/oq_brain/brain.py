@@ -41,6 +41,56 @@ deliberately instead of averaging incompatible advice: scope each claim to its c
 """
 
 
+CURATED_HEADING = "Claims x evidence"
+STATUS = ("confirmed", "refuted", "partial", "not tested", "not testable")
+STUDY_PATH = re.compile(r"(studies/[^\s`)\]|]+)")
+CURATED = f"""## {CURATED_HEADING}
+
+Written by hand; the build never touches it. One row per claim key a source made (`[key]` in the summaries) once a
+study has looked at it. Status: {", ".join(STATUS)}; confirmed, refuted or partial needs the study path in the Study
+column.
+
+| Key | Claim | Status | Study | Date |
+|---|---|---|---|---|
+"""
+
+
+def parse_curated(md: str) -> list[dict]:
+    """Rows of the table under the claims heading: key, claim, status, study, date (backticks removed; the study
+    column keeps only its studies/ path when it has one)."""
+    lines = md.split("\n")
+    start = next((i for i, line in enumerate(lines) if line.strip() == f"## {CURATED_HEADING}"), None)
+    if start is None:
+        return []
+    table = []
+    for line in lines[start + 1:]:
+        if line.startswith("|"):
+            table.append([c.strip() for c in line.strip().strip("|").split("|")])
+        elif table or line.startswith("## "):
+            break
+    if len(table) < 2:
+        return []
+    header = [h.lower() for h in table[0]]
+    rows = []
+    for cells in table[2:]:
+        row = {h: c.strip("`") for h, c in zip(header, cells)}
+        if "study" in row and (found := STUDY_PATH.search(row["study"])):
+            row["study"] = found[1]
+        rows.append(row)
+    return rows
+
+
+def curated_alerts(rows: list[dict], root: Path) -> list[str]:
+    alerts = []
+    for r in rows:
+        status = r.get("status", "")
+        if status not in STATUS:
+            alerts.append(f"claims table: invalid status for `{r.get('key')}`: {status!r}")
+        elif status in STATUS[:3] and not (STUDY_PATH.fullmatch(r.get("study", "")) and (root / r["study"]).exists()):
+            alerts.append(f"claims table: `{r.get('key')}` is {status} without an existing study in the Study column")
+    return alerts
+
+
 def _entry(path: Path) -> dict:
     text = path.read_text()
     front = text.split("\n---\n", 1)[0]
@@ -51,7 +101,7 @@ def _entry(path: Path) -> dict:
             "tldr": [ln for ln in (tldr[1] if tldr else "").splitlines() if ln.startswith("- ")]}
 
 
-def _auto(entries: list[dict], pending: list[str]) -> str:
+def _auto(entries: list[dict], pending: list[str], dossiers: list[dict], curated: list[str]) -> str:
     out = [f"## Index ({len(entries)} entries)", ""]
     if entries:
         out += ["| Id | Title | Year | Topics |", "|---|---|---|---|"]
@@ -70,7 +120,11 @@ def _auto(entries: list[dict], pending: list[str]) -> str:
     for e in entries:
         out += [f"### {e['title']} ({e.get('year', '')})", "", f"`[{e['id']}]`, {e.get('authors', '')}", "",
                 *e["tldr"], ""]
-    review = [f"- `{e['id']}`: {len(e['alerts'])} alerts" for e in entries if e.get("alerts")]
+    if dossiers:
+        out += [f"## Dossiers ({len(dossiers)})", "", "Per product or topic, across the summaries of one source.", ""]
+        out += [f"- `{d['id']}`: {d['title']} ({len(d.get('members', []))} summaries)" for d in dossiers] + [""]
+    review = [f"- `{e['id']}`: {len(e['alerts'])} alerts" for e in [*entries, *dossiers] if e.get("alerts")]
+    review += [f"- {a}" for a in curated]
     out += ["## Review queue", "", "Summaries whose alerts (frontmatter `alerts`) wait for a human look.", "",
             *(review or ["_None._"]), "", "## Pending", "", "Units known but not distilled yet.", "",
             *(pending or ["_None._"])]
@@ -80,11 +134,14 @@ def _auto(entries: list[dict], pending: list[str]) -> str:
 def build(root: Path) -> str:
     """The new content of root/brain/BRAIN.md (the caller writes it or compares it)."""
     entries = sorted((_entry(p) for p in root.glob("brain/sources/*/summary/*.md")), key=lambda e: e["id"])
+    dossiers = sorted((_entry(p) for p in root.glob("brain/sources/*/dossier/*.md")), key=lambda e: e["id"])
     pending = [f"- {line.strip()} ({f.parent.name})" for f in sorted(root.glob("brain/sources/*/pending.txt"))
                for line in f.read_text().splitlines() if line.strip() and not line.startswith("#")]
-    auto = f"{AUTO_START}\n\n{_auto(entries, pending)}\n{AUTO_END}"
     path = root / "brain" / "BRAIN.md"
     existing = path.read_text() if path.exists() else ""
+    auto = f"{AUTO_START}\n\n{_auto(entries, pending, dossiers, curated_alerts(parse_curated(existing), root))}\n{AUTO_END}"
     if AUTO_START in existing and AUTO_END in existing:
-        return existing[:existing.index(AUTO_START)] + auto + existing[existing.index(AUTO_END) + len(AUTO_END):]
-    return f"{INTRO}\n{auto}\n\n{TENSIONS}"
+        text = existing[:existing.index(AUTO_START)] + auto + existing[existing.index(AUTO_END) + len(AUTO_END):]
+    else:
+        text = f"{INTRO}\n{auto}\n\n{TENSIONS}"
+    return text if f"## {CURATED_HEADING}" in text else text.rstrip("\n") + "\n\n" + CURATED

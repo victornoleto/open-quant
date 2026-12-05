@@ -9,6 +9,7 @@ from pathlib import Path
 
 from oq_brain import manifest as mf
 from oq_brain.returnstacked import PRIVATE, SOURCE, inventory, sync
+from oq_brain.books import REDUCE_MODEL as OPUS
 from oq_brain.web import Fetcher
 
 
@@ -80,6 +81,32 @@ def _setup(args: argparse.Namespace):
     return base, manifest, units.plan_units(manifest, base), distill.load_prompts(Path(args.root) / SOURCE)
 
 
+def _curated(args: argparse.Namespace) -> list[dict]:
+    from oq_brain import brain
+
+    path = Path(args.root) / "brain" / "BRAIN.md"
+    return brain.parse_curated(path.read_text()) if path.exists() else []
+
+
+def _total(outs) -> str:
+    done = [o.result for o in outs if o.result]
+    actions = ", ".join(f"{n} {a}" for a, n in Counter(o.action for o in outs).items())
+    return (f"total: {actions or 'nothing'}; in {sum(r.input_tokens for r in done)} out "
+            f"{sum(r.output_tokens for r in done)} tokens, US$ {sum(r.cost_usd for r in done):.2f} API-equivalent, "
+            f"{sum(r.seconds for r in done):.0f} s, {sum(len(o.alerts) for o in outs if o.result)} alerts")
+
+
+def _dossier(args: argparse.Namespace) -> int:
+    from oq_brain.returnstacked import dossier
+
+    base, _ = _paths(args)
+    root = Path(args.root)
+    outs = dossier.run(root, base, _curated(args), dossier.load_prompts(root / SOURCE), model=args.model,
+                       dry_run=args.dry_run)
+    print(_total(outs))
+    return 1 if any(o.action == "failed" for o in outs) else 0
+
+
 def _distill(args: argparse.Namespace) -> int:
     from oq_brain.returnstacked import distill
 
@@ -89,12 +116,9 @@ def _distill(args: argparse.Namespace) -> int:
         print("no unit with id: " + ", ".join(unknown))
         return 2
     outs = distill.run(assignment, manifest, base, Path(args.root), prompts, only=args.ids or None, limit=args.max,
-                       dry_run=args.dry_run, force=args.force, model=args.model)
-    done = [o.result for o in outs if o.result]
-    actions = ", ".join(f"{n} {a}" for a, n in Counter(o.action for o in outs).items())
-    print(f"total: {actions or 'nothing'}; in {sum(r.input_tokens for r in done)} out "
-          f"{sum(r.output_tokens for r in done)} tokens, US$ {sum(r.cost_usd for r in done):.2f} API-equivalent, "
-          f"{sum(r.seconds for r in done):.0f} s, {sum(len(o.alerts) for o in outs if o.result)} alerts")
+                       dry_run=args.dry_run, force=args.force, model=args.model,
+                       curated=[r["key"] for r in _curated(args) if r.get("key")])
+    print(_total(outs))
     return 1 if any(o.action == "failed" for o in outs) else 0
 
 
@@ -153,4 +177,7 @@ def register(sub) -> None:
     p.add_argument("--model", help="force a model (default: Opus for videos and PDFs, Sonnet for the rest)")
     p.add_argument("--dry-run", action="store_true", help="list what would be distilled, without calling or writing")
     p.add_argument("--force", action="store_true", help="distill again even when nothing changed")
+    p = add("dossier", _dossier, "summaries -> one dossier per product and topic (claude -p, Opus)")
+    p.add_argument("--model", default=OPUS, help=f"model (default: {OPUS})")
+    p.add_argument("--dry-run", action="store_true", help="list what would be written, without calling or writing")
     add("alerts", _alerts, "recompute every summary's alerts from the stored model JSON (no call)")
