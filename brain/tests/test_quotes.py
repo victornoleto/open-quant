@@ -93,3 +93,8 @@ def test_dollar_amounts_do_not_hide_prose_from_the_copy_check():
 
 def test_a_paragraph_locator_counts():
     assert quotes.public_violations(_doc('"one two three four five" (para. 7)')) == []
+
+
+def test_a_quoted_phrase_in_a_heading_is_a_title_not_a_quote():
+    text = "---\nid: x\n---\n\n# Managed Futures: “Don’t Call it a Comeback”\n\nbody\n"
+    assert quotes.public_violations(text) == []

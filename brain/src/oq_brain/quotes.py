@@ -59,6 +59,8 @@ def public_violations(text: str) -> list[str]:
         if all(line.lstrip().startswith(">") for line in lines):
             found.append((first, " ".join(line.lstrip()[1:] for line in lines), para))
             continue
+        if para.lstrip().startswith("#"):  # a heading quotes a title, not the source text
+            continue
         for m in INLINE.finditer(para):
             quote = m[1] or m[2]
             if _words(quote) >= TERM_WORDS:
