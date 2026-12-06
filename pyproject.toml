@@ -20,7 +20,7 @@ oq-tools = { workspace = true }
 oq-brain = { workspace = true }
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-cov>=6", "hypothesis>=6.170.27", "mutmut>=3.10"]
+dev = ["oq-tools[report]", "pytest>=8", "pytest-cov>=6", "hypothesis>=6.170.27", "mutmut>=3.10"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
