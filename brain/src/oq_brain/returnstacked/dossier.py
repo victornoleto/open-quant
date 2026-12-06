@@ -109,7 +109,9 @@ def render_tail(members: list[Path], curated: list[dict], keys: list[str]) -> st
     rows = [r for r in curated if r.get("key") in set(keys)]
     tested = [f"- **[{r['key']}]** {r.get('status') or 'not tested'}" + (f", `{r['study']}`" if r.get("study") else "")
               + (f" ({r['date']})" if r.get("date") else "") for r in rows]
-    listed = [f"- [{_id(p)}](../summary/{p.stem}.md): {_front(p.read_text()).get('title', '')}" for p in members]
+    nest = str.maketrans('\u201c\u201d"', "\u2018\u2019'")  # a title's quotes nest as single: they are not a quote
+    listed = [f"- [{_id(p)}](../summary/{p.stem}.md): {_front(p.read_text()).get('title', '').translate(nest)}"
+              for p in members]
     return ("## What the repo tested\n\n" + ("\n".join(tested) or "_No claim of this dossier in the claims table._")
             + "\n\n## Summaries\n\n" + "\n".join(listed) + "\n")
 

@@ -116,3 +116,12 @@ def test_a_curated_row_without_study_or_date(root, tmp_path):
                 call=fake())
     assert "- **[trend-helps]** not tested\n" in \
         (root / "brain/sources/returnstacked/dossier/product-RSST.md").read_text()
+
+
+def test_a_quoted_phrase_in_a_member_title_does_not_read_as_a_quote(tmp_path):
+    from oq_brain import quotes
+
+    p = tmp_path / "podcast-x.md"
+    p.write_text('---\nid: rs-podcast-x\ntitle: "Trend: “Don’t Call it a Comeback”"\n---\n')
+    tail = dossier.render_tail([p], [], [])
+    assert "‘Don’t Call it a Comeback’" in tail and quotes.public_violations(tail) == []
