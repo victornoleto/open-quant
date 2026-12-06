@@ -28,5 +28,5 @@ def test_duckdb_is_fastest_overall_and_postgres_wins_nothing():
 
 
 def test_figures_exist():
-    for name in ("fig01-query-latency.png", "fig02-slowdown-matrix.png", "fig03-load-and-disk.png"):
+    for name in ("fig01-query-latency.png", "fig02-slowdown-matrix.png", "fig03-load-time.png", "fig04-disk-size.png"):
         assert (STUDY / "assets" / name).stat().st_size > 10_000

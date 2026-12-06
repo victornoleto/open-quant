@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#   "duckdb>=2.0", "pyarrow>=26", "pandas>=3.1", "adbc-driver-postgresql>=1.13", "psycopg[binary]>=3.3", "matplotlib>=3.10",
+#   "duckdb>=2.0", "pyarrow>=26", "pandas>=3.1", "adbc-driver-postgresql>=1.13", "psycopg[binary]>=3.3",
 # ]
 # ///
 """Runs the whole study: load the five stores, time the queries (each backend in its own process), draw the figures.
@@ -51,7 +51,8 @@ def main():
             merged.setdefault(test, {}).update(v)
     (RESULTS / "bench.json").write_text(json.dumps(merged, indent=1))
     (RESULTS / "environment.json").write_text(json.dumps(environment(), indent=1))
-    subprocess.run([sys.executable, HERE / "figures.py"], check=True)
+    # Figures use oq_tools.report.charts, which lives in the workspace, not in this script's isolated environment.
+    subprocess.run(["uv", "run", "--project", str(HERE.parents[2]), "python", str(HERE / "figures.py")], check=True)
 
 
 if __name__ == "__main__":

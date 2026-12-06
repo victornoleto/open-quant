@@ -16,7 +16,7 @@ related: [000-market-storage-benchmark]
 
 - Every later study runs on `oq_tools`, this repository's backtest library. Before trusting 40 studies to it, I checked it two ways: against a commercial backtesting site it was built to match, and against two open-source libraries that share none of its code.
 - **Open libraries:** a 60/40 portfolio, a 3-asset band-rebalanced portfolio and an SMA200 timing rule, 2004–2026, give the **same daily curve** in `oq_tools`, `bt` and `vectorbt`: the largest gap on any day is **7e-12**, which is the rounding of chart values to cents. `quantstats` computes the same CAGR and max drawdown to the last digit.
-- **Reference site:** 41 tools, 253 stored requests, 43.8 million numeric fields compared. The median tool's 99th-percentile relative error is 9e-08; 28 of 41 tools stay under 1e-6 at the 99th percentile, and the rest are explained (fields the site rounds, a factor-data vintage, a tie in a median scenario). The 34 tests the suite rejects all fail on **wording**, never on a number: error messages and notes were rewritten so that no prose is copied from the site.
+- **Reference site:** 41 tools, 254 stored requests, 43.8 million numeric fields compared, and the suite passes in full. The median tool's 99th-percentile relative error is 9e-08; 28 of 41 tools stay under 1e-6 at the 99th percentile, and the rest are explained (fields the site rounds, a factor-data vintage, a tie in a median scenario). Error messages and notes were rewritten on purpose so that no prose is copied from the site; the comparator skips those text fields and compares every number around them.
 - The previous engine (April 2026) failed this same kind of check against every library, and nobody found out why before the harness was deleted. This time the check is part of the study and reruns with one command.
 
 ![The three portfolios in the three engines](assets/fig01-crosslib-curves.png)
@@ -79,7 +79,7 @@ CAGR and max drawdown match once the year convention is aligned: `quantstats` co
 | analyze | 2 | 6388081 | 147024 | 0 | 5.4e-05 | 1.0e+00 |
 | backtest | 33 | 20884065 | 154592 | 0 | 2.0e-04 | 1.5e+00 |
 | backtest_optimizer | 5 | 100 | 0 | 0 | 6.7e-07 | 8.8e-07 |
-| calculators | 7 | 93153 | 0 | 2 | 0.0e+00 | 1.2e-13 |
+| calculators | 7 | 93153 | 0 | 0 | 0.0e+00 | 1.2e-13 |
 | chart | 5 | 18849 | 0 | 0 | 2.0e-12 | 2.3e-12 |
 | dividend_analyzer | 5 | 127703 | 19 | 0 | 1.5e-05 | 2.3e-01 |
 | dual_signal | 4 | 294639 | 0 | 0 | 7.8e-06 | 1.0e-02 |
@@ -88,10 +88,10 @@ CAGR and max drawdown match once the year convention is aligned: `quantstats` co
 | efficient_frontier | 7 | 6386 | 0 | 0 | 2.1e-06 | 1.2e-03 |
 | factor_regression | 3 | 6615 | 0 | 0 | 4.9e-02 | 1.2e+00 |
 | grid_search | 1 | 58 | 0 | 0 | 1.7e-07 | 1.7e-07 |
-| interactive_frontier | 16 | 6388 | 3 | 5 | 3.0e-08 | 6.9e-06 |
-| letf_analysis | 4 | 352304 | 39 | 1 | 4.8e-07 | 1.0e+00 |
-| letf_calculator | 4 | 128521 | 16 | 2 | 2.0e-16 | 2.1e-14 |
-| letf_slippage | 8 | 92435 | 1907 | 4 | 1.0e-03 | 1.4e+00 |
+| interactive_frontier | 16 | 6388 | 0 | 0 | 3.0e-08 | 6.9e-06 |
+| letf_analysis | 4 | 352304 | 38 | 0 | 4.8e-07 | 1.0e+00 |
+| letf_calculator | 4 | 128521 | 0 | 0 | 2.0e-16 | 2.1e-14 |
+| letf_slippage | 8 | 92435 | 1895 | 0 | 1.0e-03 | 1.4e+00 |
 | lifecycle | 2 | 443281 | 20314 | 0 | 3.1e-01 | 4.6e-01 |
 | lumpsum_dca | 6 | 330695 | 241 | 0 | 8.6e-08 | 5.5e-04 |
 | mc_optimizer | 3 | 13632 | 0 | 0 | 3.5e-15 | 1.0e+00 |
@@ -102,11 +102,11 @@ CAGR and max drawdown match once the year convention is aligned: `quantstats` co
 | pca | 3 | 75 | 0 | 0 | 1.2e-07 | 1.3e-07 |
 | portfolio_comparison | 3 | 685143 | 0 | 0 | 1.1e-03 | 1.0e+00 |
 | rebalancing_sensitivity | 4 | 28852 | 0 | 0 | 4.7e-08 | 5.5e-08 |
-| research_charts | 12 | 2623 | 42 | 12 | 9.0e-06 | 1.0e-04 |
+| research_charts | 12 | 2623 | 0 | 0 | 9.0e-06 | 1.0e-04 |
 | sequence_risk | 5 | 119859 | 0 | 0 | 0.0e+00 | 2.4e-06 |
 | signal | 7 | 58304 | 0 | 0 | 1.5e-08 | 2.3e-04 |
-| sp500_fair_value | 5 | 4159 | 1 | 3 | 0.0e+00 | 0.0e+00 |
-| sp500_price_target | 5 | 2217 | 0 | 2 | 0.0e+00 | 0.0e+00 |
+| sp500_fair_value | 5 | 4637 | 0 | 0 | 0.0e+00 | 0.0e+00 |
+| sp500_price_target | 6 | 2302 | 0 | 0 | 0.0e+00 | 0.0e+00 |
 | swr_calculator | 13 | 1113200 | 0 | 0 | 1.9e-08 | 6.1e-04 |
 | tactical | 19 | 5458480 | 4853 | 0 | 4.2e-07 | 1.0e+00 |
 | tactical_dca | 2 | 59924 | 0 | 0 | 5.7e-10 | 2.7e-09 |
@@ -115,14 +115,14 @@ CAGR and max drawdown match once the year convention is aligned: `quantstats` co
 | treasury_yields | 3 | 434132 | 0 | 0 | 2.3e-04 | 2.0e-03 |
 | turnover_tax | 5 | 220862 | 0 | 0 | 2.2e-06 | 1.0e+00 |
 | tvm | 2 | 4876 | 0 | 0 | 2.1e-14 | 2.3e-14 |
-| value_investing | 5 | 5282 | 9 | 3 | 0.0e+00 | 5.6e-16 |
+| value_investing | 5 | 5282 | 0 | 0 | 0.0e+00 | 5.6e-16 |
 | walk_forward | 4 | 171845 | 4 | 0 | 2.0e-07 | 1.0e+00 |
 
 How to read it:
 
 - **Numeric fields** counts every number compared, list positions included: one backtest response carries tens of thousands (daily curves, rolling windows, drawdown episodes).
 - **Relative error** is |a − b| / max(|a|, |b|). The **p99** is what the typical field looks like. The **max** is dominated by numbers the site rounds before sending: a value the site shows as 0.00 against a local 0.004 counts as a relative error of 1.
-- **Outside tolerance** counts fields that miss the comparator's tolerance *before* the documented exceptions each test applies afterwards (fields the site rounds to 2 or 3 decimals, values it blanks without a reproducible pattern). **Failed tests** is what the suite actually rejects; see Caveats for each one.
+- **Outside tolerance** counts fields that miss the comparator's tolerance *before* the documented exceptions each test applies afterwards (fields the site rounds to 2 or 3 decimals, values it blanks without a reproducible pattern). **Failed tests** is what the suite actually rejects: none.
 
 ## What the old cross-library check taught
 
@@ -146,7 +146,7 @@ Three things changed:
 
 ## Caveats
 
-- **Failed tests are wording only.** `calculators` (2), `interactive_frontier` (5), `letf_analysis` (1), `letf_calculator` (2), `letf_slippage` (4), `research_charts` (12), `sp500_fair_value` (3), `sp500_price_target` (2), `value_investing` (3): every one compares a message or a note that was reworded on purpose, so the code carries no text from the site. The numbers in those responses are still compared and counted in the table.
+- **Reworded text is not compared.** Messages, notes, methodology and equation strings were rewritten so the code carries no text from the site; the comparator skips text-against-text differences in those fields (and the length of lists made only of such text). The numbers in those responses are still compared and counted in the table.
 - **`lifecycle`** has a p99 of 0.31 because one row of its 50-scenario report is the median scenario, and the median falls exactly between two ranks: a difference of 3e-8 in the final values picks the neighbor rank, so the whole row (thousands of fields) comes from the other scenario. The test checks that the local row is that neighbor.
 - **`factor_regression`**: the Fama-French factors the site uses are an older vintage of the files; SMB and HML differ by up to ~0.1 points a month, and the test allows that.
 - **Rounded fields:** the site rounds many outputs to 2 or 3 decimals before sending them, so the max relative error of most large tools is 1 (a 0.004 shown as 0.00). The p99 is the column to read.

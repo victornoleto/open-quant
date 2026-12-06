@@ -31,7 +31,7 @@
   },
   "calculators": {
    "cases": 7,
-   "failed_tests": 2,
+   "failed_tests": 0,
    "max_rel_err": 1.195903043162801e-13,
    "numeric_fields": 93153,
    "outside_tolerance": 0,
@@ -103,34 +103,34 @@
   },
   "interactive_frontier": {
    "cases": 16,
-   "failed_tests": 5,
+   "failed_tests": 0,
    "max_rel_err": 6.874955773955641e-06,
    "numeric_fields": 6388,
-   "outside_tolerance": 3,
+   "outside_tolerance": 0,
    "p99_rel_err": 2.9625029977315106e-08
   },
   "letf_analysis": {
    "cases": 4,
-   "failed_tests": 1,
+   "failed_tests": 0,
    "max_rel_err": 0.9999999907427173,
    "numeric_fields": 352304,
-   "outside_tolerance": 39,
+   "outside_tolerance": 38,
    "p99_rel_err": 4.774106855400479e-07
   },
   "letf_calculator": {
    "cases": 4,
-   "failed_tests": 2,
+   "failed_tests": 0,
    "max_rel_err": 2.075410750832864e-14,
    "numeric_fields": 128521,
-   "outside_tolerance": 16,
+   "outside_tolerance": 0,
    "p99_rel_err": 2.0344675359686077e-16
   },
   "letf_slippage": {
    "cases": 8,
-   "failed_tests": 4,
+   "failed_tests": 0,
    "max_rel_err": 1.3748421717171717,
    "numeric_fields": 92435,
-   "outside_tolerance": 1907,
+   "outside_tolerance": 1895,
    "p99_rel_err": 0.0010333448530598982
   },
   "lifecycle": {
@@ -215,10 +215,10 @@
   },
   "research_charts": {
    "cases": 12,
-   "failed_tests": 12,
+   "failed_tests": 0,
    "max_rel_err": 0.00010356887800279922,
    "numeric_fields": 2623,
-   "outside_tolerance": 42,
+   "outside_tolerance": 0,
    "p99_rel_err": 9.021657293406708e-06
   },
   "sequence_risk": {
@@ -239,17 +239,17 @@
   },
   "sp500_fair_value": {
    "cases": 5,
-   "failed_tests": 3,
+   "failed_tests": 0,
    "max_rel_err": 0.0,
-   "numeric_fields": 4159,
-   "outside_tolerance": 1,
+   "numeric_fields": 4637,
+   "outside_tolerance": 0,
    "p99_rel_err": 0.0
   },
   "sp500_price_target": {
-   "cases": 5,
-   "failed_tests": 2,
+   "cases": 6,
+   "failed_tests": 0,
    "max_rel_err": 0.0,
-   "numeric_fields": 2217,
+   "numeric_fields": 2302,
    "outside_tolerance": 0,
    "p99_rel_err": 0.0
   },
@@ -319,10 +319,10 @@
   },
   "value_investing": {
    "cases": 5,
-   "failed_tests": 3,
+   "failed_tests": 0,
    "max_rel_err": 5.623367798645649e-16,
    "numeric_fields": 5282,
-   "outside_tolerance": 9,
+   "outside_tolerance": 0,
    "p99_rel_err": 0.0
   },
   "walk_forward": {

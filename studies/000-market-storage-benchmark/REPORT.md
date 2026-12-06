@@ -101,7 +101,9 @@ Three patterns:
 
 ### Load time and disk
 
-![Load time and disk](assets/fig03-load-and-disk.png)
+![Load time](assets/fig03-load-time.png)
+
+![Size on disk](assets/fig04-disk-size.png)
 
 | | duckdb | parquet | sqlite | postgres | timescale |
 |---|---:|---:|---:|---:|---:|

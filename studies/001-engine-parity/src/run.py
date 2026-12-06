@@ -77,34 +77,22 @@ def parity_table(summary: dict) -> str:
 
 
 def figures(curves: dict) -> None:
-    import matplotlib.pyplot as plt
-    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
-    from oq_tools.report import figures as fg
+    from oq_tools.report import charts
 
-    with fg.theme():
-        fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=False)
-        for ax, (case, c) in zip(axes, curves.items()):
-            for (lib, s), style in zip(c.items(), fg.styles(3)):
-                s = s.loc[c["bt"].index[0]:]
-                ax.plot(s.index, s / s.iloc[0], label=lib, **style)
-            ax.set_yscale("log")
-            ax.yaxis.set_major_locator(LogLocator(subs=(1, 2, 4)))
-            ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-            ax.yaxis.set_minor_formatter(NullFormatter())
-            ax.set_title(case)
-        axes[0].legend()
-        axes[0].set_ylabel("growth of 1 (log)")
-        fg.save(fig, ASSETS / "fig01-crosslib-curves.png")
-
-        fig, ax = plt.subplots()
-        for (case, c), style in zip(curves.items(), fg.styles(3)):
-            a, b = c["oq_tools"].align(c["bt"], join="inner")
-            gap = ((a / a.iloc[0]) / (b / b.iloc[0]) - 1).abs().resample("ME").max().clip(lower=1e-16)
-            ax.plot(gap.index, gap, label=case, **{**style, "markevery": 12})
-        ax.set_yscale("log")
-        ax.set_ylabel("|oq_tools / bt - 1|, monthly max")
-        ax.legend()
-        fg.save(fig, ASSETS / "fig02-crosslib-gap.png")
+    c = curves["sma200"]  # the busiest case; the other two overlap just as closely (see the table)
+    start = c["bt"].index[0]
+    df = pd.DataFrame({lib: s.loc[start:] / s.loc[start:].iloc[0] for lib, s in c.items()})
+    charts.save(charts.line(df, title="SMA200 timing in three engines", log=True, y_title="growth of 1 (log)",
+                            subtitle="SPY above its 200-day average, else IEF; the three lines overlap exactly"),
+                ASSETS / "fig01-crosslib-curves.png")
+    gaps = {}
+    for case, cc in curves.items():
+        a, b = cc["oq_tools"].align(cc["bt"], join="inner")
+        gaps[case] = ((a / a.iloc[0]) / (b / b.iloc[0]) - 1).abs().resample("ME").max().clip(lower=1e-16)
+    charts.save(charts.line(pd.DataFrame(gaps), title="Gap between oq_tools and bt", log=True,
+                            y_title="|oq_tools / bt − 1|, monthly max",
+                            subtitle="Shrinks as portfolios grow: chart values are rounded to cents"),
+                ASSETS / "fig02-crosslib-gap.png")
 
 
 def main() -> None:
