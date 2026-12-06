@@ -2764,6 +2764,32 @@ approach.
 - Return target is cash + 4% a year over the long run. The managers say the history beat that target, but no index figure is given. ([t=864](https://www.youtube.com/watch?v=z7tR6xA-K68&t=864s), [t=953](https://www.youtube.com/watch?v=z7tR6xA-K68&t=953s))
 - Main caveat: the index went live around December 2024. The exposure history (2010-2024) and drawdown history (2010-2025) shown are therefore mostly hypothetical, and the model is retrained and recently got a new variable. ([t=1961](https://www.youtube.com/watch?v=z7tR6xA-K68&t=1961s), frame f010, frame f014)
 
+## Dossiers (21)
+
+Per product or topic, across the summaries of one source.
+
+- `rs-dossier-product-RSBA`: RSBA dossier (24 summaries)
+- `rs-dossier-product-RSBT`: RSBT dossier (31 summaries)
+- `rs-dossier-product-RSBY`: RSBY dossier (26 summaries)
+- `rs-dossier-product-RSIT`: RSIT dossier (11 summaries)
+- `rs-dossier-product-RSSB`: RSSB dossier (27 summaries)
+- `rs-dossier-product-RSST`: RSST dossier (35 summaries)
+- `rs-dossier-product-RSSX`: RSSX dossier (22 summaries)
+- `rs-dossier-product-RSSY`: RSSY dossier (27 summaries)
+- `rs-dossier-topic-behavioral-finance`: Topic behavioral-finance dossier (101 summaries)
+- `rs-dossier-topic-bonds`: Topic bonds dossier (76 summaries)
+- `rs-dossier-topic-carry`: Topic carry dossier (61 summaries)
+- `rs-dossier-topic-gold-bitcoin`: Topic gold-bitcoin dossier (37 summaries)
+- `rs-dossier-topic-international`: Topic international dossier (21 summaries)
+- `rs-dossier-topic-leverage`: Topic leverage dossier (174 summaries)
+- `rs-dossier-topic-macro`: Topic macro dossier (45 summaries)
+- `rs-dossier-topic-merger-arbitrage`: Topic merger-arbitrage dossier (41 summaries)
+- `rs-dossier-topic-portable-alpha`: Topic portable-alpha dossier (147 summaries)
+- `rs-dossier-topic-portfolio-construction`: Topic portfolio-construction dossier (206 summaries)
+- `rs-dossier-topic-replication`: Topic replication dossier (31 summaries)
+- `rs-dossier-topic-retirement`: Topic retirement dossier (19 summaries)
+- `rs-dossier-topic-trend-following`: Topic trend-following dossier (144 summaries)
+
 ## Review queue
 
 Summaries whose alerts (frontmatter `alerts`) wait for a human look.
@@ -2815,6 +2841,9 @@ Summaries whose alerts (frontmatter `alerts`) wait for a human look.
 - `rs-yt-pLH2r9mvyvs`: 1 alerts
 - `rs-yt-xdJOs_kSZZA`: 1 alerts
 - `rs-yt-z7tR6xA-K68`: 1 alerts
+- `rs-dossier-topic-bonds`: 3 alerts
+- `rs-dossier-topic-leverage`: 1 alerts
+- `rs-dossier-topic-portable-alpha`: 1 alerts
 
 ## Pending
 
