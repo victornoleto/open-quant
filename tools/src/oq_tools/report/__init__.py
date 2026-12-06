@@ -1,4 +1,4 @@
-"""Building blocks for study reports: figure styles, markdown tables and the generated studies index.
+"""Building blocks for study reports: charts, markdown tables and the generated studies index.
 
-Needs the `report` extra (`oq-tools[report]`: matplotlib, pyyaml).
+Needs the `report` extra (`oq-tools[report]`: plotly, kaleido, pyyaml).
 """

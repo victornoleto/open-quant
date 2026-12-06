@@ -1,0 +1,112 @@
+"""Charts: one theme for every figure, identity never by color alone, PNG and offline interactive HTML."""
+
+import shutil
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from oq_tools.report import charts
+
+IDX = pd.bdate_range("2020-01-01", periods=300)
+DF = pd.DataFrame({f"s{i}": np.linspace(1, 2 + i, len(IDX)) for i in range(4)}, IDX)
+chrome = pytest.mark.skipif(not (shutil.which("google-chrome") or shutil.which("chromium")),
+                            reason="PNG export needs Chrome (kaleido)")
+
+
+def test_palettes_have_eight_fixed_slots_and_dashes():
+    assert len(charts.LIGHT) == len(charts.DARK) == len(charts.DASHES) == 8
+
+
+@pytest.mark.parametrize("mode", ["light", "dark"])
+def test_theme_is_registered_and_minimal(mode):
+    t = charts.theme(mode)
+    assert list(t.layout.colorway) == (charts.LIGHT if mode == "light" else charts.DARK)
+    assert t.layout.font.family.startswith("Inter")
+    assert t.layout.xaxis.showgrid is False and t.layout.yaxis.showgrid is True
+    with pytest.raises(ValueError, match="light or dark"):
+        charts.theme("sepia")
+
+
+def test_line_colors_dashes_and_direct_labels():
+    fig = charts.line(DF, title="T", subtitle="S", y_title="growth", log=True)
+    lines = [t for t in fig.data if t.mode and "lines" in t.mode]
+    assert [t.line.color for t in lines] == charts.LIGHT[:4]
+    assert len({t.line.dash for t in lines}) == 4
+    labels = [a.text for a in fig.layout.annotations if a.text in DF.columns]
+    assert labels == list(DF.columns)  # <= 4 series: each line labeled at its end
+    assert fig.layout.yaxis.type == "log" and fig.layout.title.subtitle.text == "S"
+    assert fig.layout.xaxis.rangeselector.buttons  # time series get a period selector
+
+
+def test_more_than_four_series_have_a_legend_but_no_direct_labels():
+    wide = pd.DataFrame({f"s{i}": np.arange(3.0) for i in range(6)}, pd.bdate_range("2020-01-01", periods=3))
+    fig = charts.line(wide, title="T", percent=True)
+    assert not [a for a in fig.layout.annotations if a.text in wide.columns]
+    assert fig.layout.showlegend and fig.layout.yaxis.tickformat == ".0%"
+
+
+def test_non_time_index_has_no_period_selector_and_bars_can_stand():
+    fig = charts.line(pd.DataFrame({"a": [1.0, 2.0]}, index=[0, 1]), title="T")
+    assert not fig.layout.xaxis.rangeselector.buttons
+    bars = charts.bar(pd.DataFrame({"a": [1.0, 2.0]}, index=["x", "y"]), title="B")
+    assert bars.data[0].x == ("x", "y") and bars.data[0].text is None
+
+
+def test_a_ninth_series_is_refused():
+    with pytest.raises(ValueError, match="Other"):
+        charts.line(pd.DataFrame({f"s{i}": [1.0, 2.0] for i in range(9)}), title="T")
+
+
+def test_color_follows_the_name_not_the_position():
+    names = ["a", "b", "c"]
+    assert charts.color_for("c", names) == charts.LIGHT[2]
+    assert charts.color_for("c", names, "dark") == charts.DARK[2]
+    fig = charts.line(DF[["s2"]], title="T", names=list(DF.columns))
+    assert fig.data[0].line.color == charts.LIGHT[2]
+
+
+def test_area_is_for_drawdowns():
+    dd = pd.Series(np.minimum(0, np.sin(np.arange(50))) / 10, pd.bdate_range("2020-01-01", periods=50), name="dd")
+    fig = charts.area(dd, title="Drawdown")
+    assert fig.data[0].fill == "tozeroy" and fig.layout.yaxis.tickformat == ".0%"
+    with pytest.raises(ValueError, match="at or below zero"):
+        charts.area(dd.abs(), title="x")
+
+
+def test_bar_dot_heatmap_scatter():
+    cat = pd.DataFrame({"a": [1.0, 2.0], "b": [3.0, 4.0]}, index=["x", "y"])
+    bar = charts.bar(cat, title="B", orientation="h", value_format="{:.0f} s")
+    assert [t.marker.color for t in bar.data] == charts.LIGHT[:2] and bar.data[0].orientation == "h"
+    assert bar.data[0].text == ("1 s", "2 s")
+    dot = charts.dot(cat, title="D", log=True)
+    assert [t.marker.symbol for t in dot.data] == list(charts.SYMBOLS[:2]) and dot.layout.xaxis.type == "log"
+    heat = charts.heatmap(cat, title="H", text=cat.map(lambda v: f"{v:.0f}x"))
+    assert heat.data[0].colorscale[0][1] == charts.SEQUENTIAL[0] and heat.data[0].text[0][0] == "1x"
+    div = charts.heatmap(cat - 2.5, title="H", diverging=True)
+    assert div.data[0].zmid == 0 and div.data[0].colorscale[len(div.data[0].colorscale) // 2][1] == charts.NEUTRAL
+    pts = pd.DataFrame({"risk": [10, 12], "ret": [5, 6], "name": ["p", "q"], "group": ["g1", "g2"]})
+    sc = charts.scatter(pts, x="risk", y="ret", label="name", color="group", title="S")
+    assert [t.marker.color for t in sc.data] == charts.LIGHT[:2]
+    with pytest.raises(ValueError, match="3 colour groups"):
+        charts.scatter(pts.assign(group=list("ab")).iloc[[0, 1, 0, 1]].assign(group=list("abcd")),
+                       x="risk", y="ret", label="name", color="group", title="S")
+    plain = charts.scatter(pts, x="risk", y="ret", label="name", title="S")
+    assert len(plain.data) == 1
+
+
+def test_html_is_offline_and_toggles_theme(tmp_path):
+    out = charts.save(charts.line(DF, title="T"), tmp_path / "x" / "fig.html")
+    html = out.read_text()
+    assert '<script src="http' not in html and "oq-theme-toggle" in html and "prefers-color-scheme" in html
+
+
+@chrome
+def test_png(tmp_path):
+    out = charts.save(charts.line(DF, title="T"), tmp_path / "fig.png")
+    assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_unknown_extension(tmp_path):
+    with pytest.raises(ValueError, match=".png or .html"):
+        charts.save(charts.line(DF, title="T"), tmp_path / "fig.svg")
