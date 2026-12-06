@@ -28,21 +28,20 @@ def test_theme_is_registered_and_minimal(mode):
         charts.theme("sepia")
 
 
-def test_line_colors_dashes_and_direct_labels():
-    fig = charts.line(DF, title="T", subtitle="S", y_title="growth", log=True)
+def test_line_colors_dashes_and_one_legend_on_top():
+    fig = charts.line(DF, title="T", subtitle="S", y_title="growth", x_title="date", log=True)
     lines = [t for t in fig.data if t.mode and "lines" in t.mode]
     assert [t.line.color for t in lines] == charts.LIGHT[:4]
     assert len({t.line.dash for t in lines}) == 4
-    labels = [a.text for a in fig.layout.annotations if a.text in DF.columns]
-    assert labels == list(DF.columns)  # <= 4 series: each line labeled at its end
+    assert not fig.layout.annotations and fig.layout.showlegend  # the top legend names the lines, nothing at their ends
+    assert fig.layout.xaxis.title.text == "date" and fig.layout.yaxis.title.text == "growth"
     assert fig.layout.yaxis.type == "log" and fig.layout.title.subtitle.text == "S"
     assert fig.layout.xaxis.rangeselector.buttons  # time series get a period selector
 
 
-def test_more_than_four_series_have_a_legend_but_no_direct_labels():
+def test_percent_axis():
     wide = pd.DataFrame({f"s{i}": np.arange(3.0) for i in range(6)}, pd.bdate_range("2020-01-01", periods=3))
     fig = charts.line(wide, title="T", percent=True)
-    assert not [a for a in fig.layout.annotations if a.text in wide.columns]
     assert fig.layout.showlegend and fig.layout.yaxis.tickformat == ".0%"
 
 
@@ -112,13 +111,9 @@ def test_unknown_extension(tmp_path):
         charts.save(charts.line(DF, title="T"), tmp_path / "fig.svg")
 
 
-def test_direct_labels_never_overlap_when_lines_end_together():
-    idx = pd.date_range("2020-01-01", periods=3)
-    df = pd.DataFrame({"a": [1, 2, 3.0], "b": [1, 2, 3.0], "c": [1, 2, 3.01]}, idx)
-    for log in (False, True):
-        ys = sorted(a.y for a in charts.line(df, title="t", log=log).layout.annotations)
-        span = (np.log10(3.01) if log else 2.01)
-        assert all(b - a >= 0.04 * span - 1e-12 for a, b in zip(ys, ys[1:]))
+def test_axis_titles_stand_clear_of_tick_labels():
+    t = charts.theme("light").layout
+    assert t.yaxis.title.standoff >= 16 and t.xaxis.title.standoff >= 12
 
 
 def test_log_axis_labels_minor_ticks_with_full_numbers():

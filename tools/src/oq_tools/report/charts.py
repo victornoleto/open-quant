@@ -1,11 +1,11 @@
 """One look for every chart in the repository: a Plotly theme, five chart forms, PNG and offline interactive HTML.
 
 Direction: calm precision. White surface (dark: #191919), hairline horizontal grid, no frame, title on the left with
-a grey subtitle, horizontal legend above the plot, direct labels at the end of lines up to four series, Inter with
+a grey subtitle, one horizontal legend above the plot (nothing at the end of lines), axis titles clear of the ticks, Inter with
 tabular figures. Identity never rests on color alone: every series also has its own dash (lines) or symbol (dots).
 
 Palettes come from the dataviz method and pass its validator in both modes (categorical, fixed order, never cycled;
-light slots 2-5 sit below 3:1 on white, so direct labels, dashes and hover values are always on). A ninth series is
+light slots 2-5 sit below 3:1 on white, so the legend, dashes and hover values are always on). A ninth series is
 refused: fold the tail into "Other" or split the figure.
 
 PNG export goes through kaleido, which drives a local Chrome. HTML embeds plotly.js (no CDN) and a light/dark
@@ -32,8 +32,6 @@ GAIN, LOSS = "#0aac23", "#dc3c3d"  # status: always paired with a sign in the te
 FONT = 'Inter, "IBM Plex Sans", system-ui, sans-serif'
 INK = {"light": {"surface": "#ffffff", "text": "#191919", "muted": "#666666", "grid": "#ececec", "axis": "#bdbdbd"},
        "dark": {"surface": "#191919", "text": "#efefef", "muted": "#9c9c9c", "grid": "#2c2c2c", "axis": "#555555"}}
-DIRECT_LABELS = 4
-LABEL_GAP = 0.04  # minimum distance between direct labels, as a share of the plotted range  # up to this many series, each line is labeled at its end
 WIDTH, HEIGHT = 1200, 675
 TOP = 136  # px above the plot: title (28), subtitle (56), legend row (96)
 
@@ -51,12 +49,12 @@ def theme(mode: str = "light") -> go.layout.Template:
                    subtitle=dict(font=dict(size=13, color=ink["muted"]))),
         margin=dict(l=64, r=120, t=TOP, b=56),
         xaxis=dict(**axis, linecolor=ink["axis"], tickcolor=ink["axis"], tickfont=dict(color=ink["muted"]),
-                   title=dict(font=dict(color=ink["muted"], size=13)),
+                   title=dict(font=dict(color=ink["muted"], size=13), standoff=12),
                    hoverformat="%b %d, %Y",
                    rangeselector=dict(bgcolor="rgba(0,0,0,0)", activecolor=ink["grid"],
                                       font=dict(color=ink["text"], size=12))),
         yaxis=dict(showgrid=True, gridcolor=ink["grid"], zeroline=False, showline=False, ticks="", automargin=True,
-                   tickfont=dict(color=ink["muted"]), title=dict(font=dict(color=ink["muted"], size=13)),
+                   tickfont=dict(color=ink["muted"]), title=dict(font=dict(color=ink["muted"], size=13), standoff=16),
                    hoverformat=".4~g"),
         legend=dict(orientation="h", x=0, xanchor="left", yref="container", yanchor="top", bgcolor="rgba(0,0,0,0)",
                     font=dict(color=ink["muted"])),
@@ -90,8 +88,9 @@ def _layout(fig: go.Figure, title: str, subtitle: str | None, y_title: str | Non
     return fig
 
 
-def line(df: pd.DataFrame, *, title: str, subtitle: str | None = None, y_title: str | None = None, log: bool = False,
-         percent: bool = False, names: list[str] | None = None) -> go.Figure:
+def line(df: pd.DataFrame, *, title: str, subtitle: str | None = None, y_title: str | None = None,
+         x_title: str | None = None, log: bool = False, percent: bool = False,
+         names: list[str] | None = None) -> go.Figure:
     """One line per column (index = x). `names` is the full series list when `df` shows only some of them."""
     names = list(names or df.columns)
     _slots(names)
@@ -100,21 +99,13 @@ def line(df: pd.DataFrame, *, title: str, subtitle: str | None = None, y_title: 
         i = names.index(col)
         fig.add_trace(go.Scatter(x=df.index, y=df[col], name=str(col), mode="lines", meta=_meta(i),
                                  line=dict(color=LIGHT[i], dash=DASHES[i], width=2)))
-    if len(df.columns) <= DIRECT_LABELS:
-        axis = np.log10 if log else (lambda v: v)  # log axes place annotations in log10
-        values = axis(df.to_numpy(dtype=float)[np.isfinite(df.to_numpy(dtype=float))])
-        gap = LABEL_GAP * (float(values.max() - values.min()) or 1.0)
-        ends = sorted((float(axis(df[c].dropna().iloc[-1])), c) for c in df.columns)
-        y = -np.inf
-        for end, col in ends:  # lines that end together get their labels pushed apart, upward, by one gap each
-            y = max(end, y + gap)
-            fig.add_annotation(x=df[col].dropna().index[-1], y=y, text=str(col), xanchor="left", xshift=6)
     if isinstance(df.index, pd.DatetimeIndex):
         fig.update_xaxes(rangeselector=dict(buttons=[dict(count=1, step="year", stepmode="backward", label="1Y"),
                                                      dict(count=5, step="year", stepmode="backward", label="5Y"),
                                                      dict(count=10, step="year", stepmode="backward", label="10Y"),
                                                      dict(step="all", label="All")],
                                             x=1, xanchor="right", y=1.0, yanchor="bottom"))
+    fig.update_xaxes(title_text=x_title)
     fig.update_yaxes(type="log" if log else None, tickformat=".0%" if percent else ("~g" if log else None),
                      hoverformat=".1%" if percent else None)
     fig.update_layout(showlegend=len(df.columns) > 1)
