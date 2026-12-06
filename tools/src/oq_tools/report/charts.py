@@ -32,7 +32,8 @@ GAIN, LOSS = "#0aac23", "#dc3c3d"  # status: always paired with a sign in the te
 FONT = 'Inter, "IBM Plex Sans", system-ui, sans-serif'
 INK = {"light": {"surface": "#ffffff", "text": "#191919", "muted": "#666666", "grid": "#ececec", "axis": "#bdbdbd"},
        "dark": {"surface": "#191919", "text": "#efefef", "muted": "#9c9c9c", "grid": "#2c2c2c", "axis": "#555555"}}
-DIRECT_LABELS = 4  # up to this many series, each line is labeled at its end
+DIRECT_LABELS = 4
+LABEL_GAP = 0.04  # minimum distance between direct labels, as a share of the plotted range  # up to this many series, each line is labeled at its end
 WIDTH, HEIGHT = 1200, 675
 TOP = 136  # px above the plot: title (28), subtitle (56), legend row (96)
 
@@ -41,7 +42,8 @@ def theme(mode: str = "light") -> go.layout.Template:
     """The template every chart uses (`mode` "light" or "dark")."""
     if mode not in INK:
         raise ValueError(f"theme mode is light or dark, got {mode!r}")
-    ink, axis = INK[mode], dict(showgrid=False, zeroline=False, showline=True, ticks="outside", ticklen=4)
+    ink, axis = INK[mode], dict(showgrid=False, zeroline=False, showline=True, ticks="outside", ticklen=4,
+                                automargin=True)
     return go.layout.Template(layout=dict(
         font=dict(family=FONT, size=13, color=ink["text"]), colorway=LIGHT if mode == "light" else DARK,
         paper_bgcolor=ink["surface"], plot_bgcolor=ink["surface"], separators=".,",
@@ -49,11 +51,13 @@ def theme(mode: str = "light") -> go.layout.Template:
                    subtitle=dict(font=dict(size=13, color=ink["muted"]))),
         margin=dict(l=64, r=120, t=TOP, b=56),
         xaxis=dict(**axis, linecolor=ink["axis"], tickcolor=ink["axis"], tickfont=dict(color=ink["muted"]),
+                   title=dict(font=dict(color=ink["muted"], size=13)),
                    hoverformat="%b %d, %Y",
                    rangeselector=dict(bgcolor="rgba(0,0,0,0)", activecolor=ink["grid"],
                                       font=dict(color=ink["text"], size=12))),
-        yaxis=dict(showgrid=True, gridcolor=ink["grid"], zeroline=False, showline=False, ticks="",
-                   tickfont=dict(color=ink["muted"]), title=dict(font=dict(color=ink["muted"])), hoverformat=".4~g"),
+        yaxis=dict(showgrid=True, gridcolor=ink["grid"], zeroline=False, showline=False, ticks="", automargin=True,
+                   tickfont=dict(color=ink["muted"]), title=dict(font=dict(color=ink["muted"], size=13)),
+                   hoverformat=".4~g"),
         legend=dict(orientation="h", x=0, xanchor="left", yref="container", yanchor="top", bgcolor="rgba(0,0,0,0)",
                     font=dict(color=ink["muted"])),
         annotationdefaults=dict(font=dict(color=ink["muted"], size=12), showarrow=False),
@@ -81,7 +85,8 @@ def _layout(fig: go.Figure, title: str, subtitle: str | None, y_title: str | Non
     # Fixed pixel rows, whatever the height: title, then subtitle, then the legend, then the plot.
     fig.update_layout(template=theme("light"), title=dict(text=f"<b>{title}</b>", subtitle_text=subtitle,
                                                           y=1 - 20 / height),
-                      legend_y=1 - (96 if subtitle else 70) / height, yaxis_title=y_title, height=height, width=WIDTH)
+                      legend_y=1 - (96 if subtitle else 70) / height, yaxis_title=y_title, height=height, width=WIDTH,
+                      margin_t=TOP if fig.layout.showlegend is not False else TOP - 40)  # no legend row to keep
     return fig
 
 
@@ -96,17 +101,21 @@ def line(df: pd.DataFrame, *, title: str, subtitle: str | None = None, y_title: 
         fig.add_trace(go.Scatter(x=df.index, y=df[col], name=str(col), mode="lines", meta=_meta(i),
                                  line=dict(color=LIGHT[i], dash=DASHES[i], width=2)))
     if len(df.columns) <= DIRECT_LABELS:
-        for col in df.columns:
-            last = df[col].dropna()
-            y = float(np.log10(last.iloc[-1])) if log else float(last.iloc[-1])  # log axes place annotations in log10
-            fig.add_annotation(x=last.index[-1], y=y, text=str(col), xanchor="left", xshift=6)
+        axis = np.log10 if log else (lambda v: v)  # log axes place annotations in log10
+        values = axis(df.to_numpy(dtype=float)[np.isfinite(df.to_numpy(dtype=float))])
+        gap = LABEL_GAP * (float(values.max() - values.min()) or 1.0)
+        ends = sorted((float(axis(df[c].dropna().iloc[-1])), c) for c in df.columns)
+        y = -np.inf
+        for end, col in ends:  # lines that end together get their labels pushed apart, upward, by one gap each
+            y = max(end, y + gap)
+            fig.add_annotation(x=df[col].dropna().index[-1], y=y, text=str(col), xanchor="left", xshift=6)
     if isinstance(df.index, pd.DatetimeIndex):
         fig.update_xaxes(rangeselector=dict(buttons=[dict(count=1, step="year", stepmode="backward", label="1Y"),
                                                      dict(count=5, step="year", stepmode="backward", label="5Y"),
                                                      dict(count=10, step="year", stepmode="backward", label="10Y"),
                                                      dict(step="all", label="All")],
                                             x=1, xanchor="right", y=1.0, yanchor="bottom"))
-    fig.update_yaxes(type="log" if log else None, tickformat=".0%" if percent else None,
+    fig.update_yaxes(type="log" if log else None, tickformat=".0%" if percent else ("~g" if log else None),
                      hoverformat=".1%" if percent else None)
     fig.update_layout(showlegend=len(df.columns) > 1)
     return _layout(fig, title, subtitle, y_title)

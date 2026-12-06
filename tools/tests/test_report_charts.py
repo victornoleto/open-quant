@@ -110,3 +110,17 @@ def test_png(tmp_path):
 def test_unknown_extension(tmp_path):
     with pytest.raises(ValueError, match=".png or .html"):
         charts.save(charts.line(DF, title="T"), tmp_path / "fig.svg")
+
+
+def test_direct_labels_never_overlap_when_lines_end_together():
+    idx = pd.date_range("2020-01-01", periods=3)
+    df = pd.DataFrame({"a": [1, 2, 3.0], "b": [1, 2, 3.0], "c": [1, 2, 3.01]}, idx)
+    for log in (False, True):
+        ys = sorted(a.y for a in charts.line(df, title="t", log=log).layout.annotations)
+        span = (np.log10(3.01) if log else 2.01)
+        assert all(b - a >= 0.04 * span - 1e-12 for a, b in zip(ys, ys[1:]))
+
+
+def test_log_axis_labels_minor_ticks_with_full_numbers():
+    df = pd.DataFrame({"gap": [7e-12, 6e-12]}, pd.date_range("2020-01-01", periods=2))
+    assert charts.line(df, title="t", log=True).layout.yaxis.tickformat == "~g"
