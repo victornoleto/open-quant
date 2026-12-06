@@ -240,6 +240,14 @@ def known_ids(root: Path, assignment: Assignment) -> set[str]:
     return {*book_ids(root), *(u.slug for u in assignment.units)}
 
 
+def normalize(data: dict) -> dict:
+    """Drops a `new:` prefix from claim keys: the model borrows the topic convention to flag a fresh key, but a key is
+    new by not being in use, and the digest finds those by itself."""
+    for claim in data.get("claims", []):
+        claim["key"] = claim["key"].removeprefix("new:")
+    return data
+
+
 def _gate(data: dict, text: str, unit: Unit) -> list[str]:
     markdown = render(data, unit, meta={})
     return quotes.public_violations(markdown) + quotes.copied_runs(markdown, text)
@@ -310,6 +318,7 @@ def run(assignment: Assignment, manifest: dict, base: Path, root: Path, prompts:
                 break
             continue
         result, retried = _retry_gate(result, prompt, text, unit, call, prompts, chosen, read_dir)
+        normalize(result.data)
         distilled = {"date": today or date.today().isoformat(), "input_sha256": sha, "schema": SCHEMA_VERSION,
                      "model": chosen, "cost_usd": round(result.cost_usd, 4), "input_tokens": result.input_tokens,
                      "output_tokens": result.output_tokens, "seconds": round(result.seconds)}
@@ -334,6 +343,7 @@ def recompute(assignment: Assignment, base: Path, root: Path, prompts: Prompts) 
         if not (unit_dir / "summary.json").exists():
             continue
         stored = json.loads((unit_dir / "summary.json").read_text())
+        normalize(stored["data"])
         text = (unit_dir / "input.md").read_text()
         distilled = {k: v for k, v in stored["distilled"].items() if k != "alerts"}
         found = alerts(stored["data"], text, render(stored["data"], unit, meta={"distilled": distilled}), prompts,

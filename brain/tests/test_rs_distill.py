@@ -259,3 +259,19 @@ def test_a_failed_or_worse_retry_keeps_the_first_answer(env):
         outs = distill.run(a, manifest, base, root, PROMPTS, call=call, only=["rs-post-trend-post"], force=True)
         assert len(calls) == 2 and outs[0].action == "written"
         assert sum("quote has" in x for x in outs[0].alerts) == 1
+
+
+def test_a_new_prefix_on_a_claim_key_is_dropped_on_write_and_on_recompute(env):
+    base, manifest, root, a = env
+    data = deepcopy(GOOD)
+    data["claims"][0]["key"] = "new:" + data["claims"][0]["key"]
+    outs = distill.run(a, manifest, base, root, PROMPTS, call=fake(data), only=["rs-post-trend-post"])
+    path = base / "units/post-trend-post/summary.json"
+    assert json.loads(path.read_text())["data"]["claims"][0]["key"] == GOOD["claims"][0]["key"]
+    assert not any("key out of pattern" in x for x in outs[0].alerts)
+    stored = json.loads(path.read_text())
+    stored["data"]["claims"][0]["key"] = "new:" + GOOD["claims"][0]["key"]
+    path.write_text(json.dumps(stored))
+    distill.recompute(a, base, root, PROMPTS)
+    assert json.loads(path.read_text())["data"]["claims"][0]["key"] == GOOD["claims"][0]["key"]
+    assert "[new:" not in (root / "brain/sources/returnstacked/summary/post-trend-post.md").read_text()
