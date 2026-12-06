@@ -1,0 +1,337 @@
+{
+ "generated": "2026-12-06",
+ "tolerance": {
+  "atol": 1e-09,
+  "rtol": 1e-06
+ },
+ "tools": {
+  "analyze": {
+   "cases": 2,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 6388081,
+   "outside_tolerance": 147024,
+   "p99_rel_err": 5.415910952018421e-05
+  },
+  "backtest": {
+   "cases": 33,
+   "failed_tests": 0,
+   "max_rel_err": 1.486305064398685,
+   "numeric_fields": 20884065,
+   "outside_tolerance": 154592,
+   "p99_rel_err": 0.00020376219046933157
+  },
+  "backtest_optimizer": {
+   "cases": 5,
+   "failed_tests": 0,
+   "max_rel_err": 8.789292290700403e-07,
+   "numeric_fields": 100,
+   "outside_tolerance": 0,
+   "p99_rel_err": 6.706700968927926e-07
+  },
+  "calculators": {
+   "cases": 7,
+   "failed_tests": 2,
+   "max_rel_err": 1.195903043162801e-13,
+   "numeric_fields": 93153,
+   "outside_tolerance": 0,
+   "p99_rel_err": 0.0
+  },
+  "chart": {
+   "cases": 5,
+   "failed_tests": 0,
+   "max_rel_err": 2.2664361194609542e-12,
+   "numeric_fields": 18849,
+   "outside_tolerance": 0,
+   "p99_rel_err": 1.9817228843721747e-12
+  },
+  "dividend_analyzer": {
+   "cases": 5,
+   "failed_tests": 0,
+   "max_rel_err": 0.23452970318868652,
+   "numeric_fields": 127703,
+   "outside_tolerance": 19,
+   "p99_rel_err": 1.544497041208982e-05
+  },
+  "dual_signal": {
+   "cases": 4,
+   "failed_tests": 0,
+   "max_rel_err": 0.010277774929782922,
+   "numeric_fields": 294639,
+   "outside_tolerance": 0,
+   "p99_rel_err": 7.791906689824366e-06
+  },
+  "dynamic_allocation_goal": {
+   "cases": 3,
+   "failed_tests": 0,
+   "max_rel_err": 3.8168035312266814e-05,
+   "numeric_fields": 141634,
+   "outside_tolerance": 0,
+   "p99_rel_err": 2.1616400331488494e-07
+  },
+  "dynamic_withdrawal": {
+   "cases": 5,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 376617,
+   "outside_tolerance": 0,
+   "p99_rel_err": 2.3784483949871136e-08
+  },
+  "efficient_frontier": {
+   "cases": 7,
+   "failed_tests": 0,
+   "max_rel_err": 0.0012164611319387991,
+   "numeric_fields": 6386,
+   "outside_tolerance": 0,
+   "p99_rel_err": 2.065410189471923e-06
+  },
+  "factor_regression": {
+   "cases": 3,
+   "failed_tests": 0,
+   "max_rel_err": 1.1637485328470207,
+   "numeric_fields": 6615,
+   "outside_tolerance": 0,
+   "p99_rel_err": 0.04940006677619243
+  },
+  "grid_search": {
+   "cases": 1,
+   "failed_tests": 0,
+   "max_rel_err": 1.7055343683011667e-07,
+   "numeric_fields": 58,
+   "outside_tolerance": 0,
+   "p99_rel_err": 1.693040484579165e-07
+  },
+  "interactive_frontier": {
+   "cases": 16,
+   "failed_tests": 5,
+   "max_rel_err": 6.874955773955641e-06,
+   "numeric_fields": 6388,
+   "outside_tolerance": 3,
+   "p99_rel_err": 2.9625029977315106e-08
+  },
+  "letf_analysis": {
+   "cases": 4,
+   "failed_tests": 1,
+   "max_rel_err": 0.9999999907427173,
+   "numeric_fields": 352304,
+   "outside_tolerance": 39,
+   "p99_rel_err": 4.774106855400479e-07
+  },
+  "letf_calculator": {
+   "cases": 4,
+   "failed_tests": 2,
+   "max_rel_err": 2.075410750832864e-14,
+   "numeric_fields": 128521,
+   "outside_tolerance": 16,
+   "p99_rel_err": 2.0344675359686077e-16
+  },
+  "letf_slippage": {
+   "cases": 8,
+   "failed_tests": 4,
+   "max_rel_err": 1.3748421717171717,
+   "numeric_fields": 92435,
+   "outside_tolerance": 1907,
+   "p99_rel_err": 0.0010333448530598982
+  },
+  "lifecycle": {
+   "cases": 2,
+   "failed_tests": 0,
+   "max_rel_err": 0.46261116195474083,
+   "numeric_fields": 443281,
+   "outside_tolerance": 20314,
+   "p99_rel_err": 0.31432680346414044
+  },
+  "lumpsum_dca": {
+   "cases": 6,
+   "failed_tests": 0,
+   "max_rel_err": 0.0005517350413668772,
+   "numeric_fields": 330695,
+   "outside_tolerance": 241,
+   "p99_rel_err": 8.596432764255664e-08
+  },
+  "mc_optimizer": {
+   "cases": 3,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 13632,
+   "outside_tolerance": 0,
+   "p99_rel_err": 3.4893108030753314e-15
+  },
+  "montecarlo": {
+   "cases": 9,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 4307303,
+   "outside_tolerance": 0,
+   "p99_rel_err": 2.198191810066588e-08
+  },
+  "multi_tree": {
+   "cases": 5,
+   "failed_tests": 0,
+   "max_rel_err": 7.963317344173145e-07,
+   "numeric_fields": 453,
+   "outside_tolerance": 0,
+   "p99_rel_err": 5.510920624279021e-08
+  },
+  "nine_sig": {
+   "cases": 8,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 978248,
+   "outside_tolerance": 284,
+   "p99_rel_err": 2.2187293529077478e-08
+  },
+  "optimizer": {
+   "cases": 7,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 723,
+   "outside_tolerance": 0,
+   "p99_rel_err": 4.1475469206517686e-15
+  },
+  "pca": {
+   "cases": 3,
+   "failed_tests": 0,
+   "max_rel_err": 1.3059977025021944e-07,
+   "numeric_fields": 75,
+   "outside_tolerance": 0,
+   "p99_rel_err": 1.1910404027040921e-07
+  },
+  "portfolio_comparison": {
+   "cases": 3,
+   "failed_tests": 0,
+   "max_rel_err": 0.9999999369374302,
+   "numeric_fields": 685143,
+   "outside_tolerance": 0,
+   "p99_rel_err": 0.0011263660994246538
+  },
+  "rebalancing_sensitivity": {
+   "cases": 4,
+   "failed_tests": 0,
+   "max_rel_err": 5.5023745297967674e-08,
+   "numeric_fields": 28852,
+   "outside_tolerance": 0,
+   "p99_rel_err": 4.6621243738244455e-08
+  },
+  "research_charts": {
+   "cases": 12,
+   "failed_tests": 12,
+   "max_rel_err": 0.00010356887800279922,
+   "numeric_fields": 2623,
+   "outside_tolerance": 42,
+   "p99_rel_err": 9.021657293406708e-06
+  },
+  "sequence_risk": {
+   "cases": 5,
+   "failed_tests": 0,
+   "max_rel_err": 2.4017157855913347e-06,
+   "numeric_fields": 119859,
+   "outside_tolerance": 0,
+   "p99_rel_err": 0.0
+  },
+  "signal": {
+   "cases": 7,
+   "failed_tests": 0,
+   "max_rel_err": 0.00022738923755047204,
+   "numeric_fields": 58304,
+   "outside_tolerance": 0,
+   "p99_rel_err": 1.5452540536221415e-08
+  },
+  "sp500_fair_value": {
+   "cases": 5,
+   "failed_tests": 3,
+   "max_rel_err": 0.0,
+   "numeric_fields": 4159,
+   "outside_tolerance": 1,
+   "p99_rel_err": 0.0
+  },
+  "sp500_price_target": {
+   "cases": 5,
+   "failed_tests": 2,
+   "max_rel_err": 0.0,
+   "numeric_fields": 2217,
+   "outside_tolerance": 0,
+   "p99_rel_err": 0.0
+  },
+  "swr_calculator": {
+   "cases": 13,
+   "failed_tests": 0,
+   "max_rel_err": 0.0006113550596563797,
+   "numeric_fields": 1113200,
+   "outside_tolerance": 0,
+   "p99_rel_err": 1.899237041307891e-08
+  },
+  "tactical": {
+   "cases": 19,
+   "failed_tests": 0,
+   "max_rel_err": 1.0050000000000008,
+   "numeric_fields": 5458480,
+   "outside_tolerance": 4853,
+   "p99_rel_err": 4.150704980205507e-07
+  },
+  "tactical_dca": {
+   "cases": 2,
+   "failed_tests": 0,
+   "max_rel_err": 2.727642632643002e-09,
+   "numeric_fields": 59924,
+   "outside_tolerance": 0,
+   "p99_rel_err": 5.74312024634569e-10
+  },
+  "tactical_what_if": {
+   "cases": 2,
+   "failed_tests": 0,
+   "max_rel_err": 7.4222271764491004e-06,
+   "numeric_fields": 4820,
+   "outside_tolerance": 0,
+   "p99_rel_err": 1.509179674667753e-08
+  },
+  "total_real_returns": {
+   "cases": 2,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 431976,
+   "outside_tolerance": 6,
+   "p99_rel_err": 1.056876579815615e-06
+  },
+  "treasury_yields": {
+   "cases": 3,
+   "failed_tests": 0,
+   "max_rel_err": 0.0019554400255685847,
+   "numeric_fields": 434132,
+   "outside_tolerance": 0,
+   "p99_rel_err": 0.00022851572568322468
+  },
+  "turnover_tax": {
+   "cases": 5,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 220862,
+   "outside_tolerance": 0,
+   "p99_rel_err": 2.2028540600620413e-06
+  },
+  "tvm": {
+   "cases": 2,
+   "failed_tests": 0,
+   "max_rel_err": 2.2513361212945615e-14,
+   "numeric_fields": 4876,
+   "outside_tolerance": 0,
+   "p99_rel_err": 2.0730271009925926e-14
+  },
+  "value_investing": {
+   "cases": 5,
+   "failed_tests": 3,
+   "max_rel_err": 5.623367798645649e-16,
+   "numeric_fields": 5282,
+   "outside_tolerance": 9,
+   "p99_rel_err": 0.0
+  },
+  "walk_forward": {
+   "cases": 4,
+   "failed_tests": 0,
+   "max_rel_err": 1.0,
+   "numeric_fields": 171845,
+   "outside_tolerance": 4,
+   "p99_rel_err": 1.969000912828023e-07
+  }
+ }
+}

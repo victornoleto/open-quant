@@ -7,3 +7,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### infrastructure
 
 - [000 · Where should market data live? Parquet vs DuckDB vs Postgres vs TimescaleDB vs SQLite on 57M real rows](000-market-storage-benchmark/REPORT.md) — published
+
+### validation
+
+- [001 · Can the backtest engine be trusted? Parity with a reference site and a cross-check against bt and vectorbt](001-engine-parity/REPORT.md) — published
