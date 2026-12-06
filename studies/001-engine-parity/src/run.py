@@ -82,7 +82,7 @@ def figures(curves: dict) -> None:
     c = curves["sma200"]  # the busiest case; the other two overlap just as closely (see the table)
     start = c["bt"].index[0]
     df = pd.DataFrame({lib: s.loc[start:] / s.loc[start:].iloc[0] for lib, s in c.items()})
-    charts.save(charts.line(df, title="SMA200 timing in three engines", log=True, y_title="growth of 1 (log)",
+    charts.save(charts.line(df, title="SMA200 timing in three engines", log=True, y_title="growth of 1 (log)", x_title="date",
                             subtitle="SPY above its 200-day average, else IEF; the three lines overlap exactly"),
                 ASSETS / "fig01-crosslib-curves.png")
     gaps = {}
@@ -90,7 +90,7 @@ def figures(curves: dict) -> None:
         a, b = cc["oq_tools"].align(cc["bt"], join="inner")
         gaps[case] = ((a / a.iloc[0]) / (b / b.iloc[0]) - 1).abs().resample("ME").max().clip(lower=1e-16)
     charts.save(charts.line(pd.DataFrame(gaps), title="Gap between oq_tools and bt", log=True,
-                            y_title="|oq_tools / bt − 1|, monthly max",
+                            y_title="|oq_tools / bt − 1|, monthly max", x_title="month",
                             subtitle="Shrinks as portfolios grow: chart values are rounded to cents"),
                 ASSETS / "fig02-crosslib-gap.png")
 
