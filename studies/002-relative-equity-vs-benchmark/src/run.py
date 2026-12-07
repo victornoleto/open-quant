@@ -1,6 +1,6 @@
-"""Study 008: the three strategies of the original post judged against SPY by relative equity and the telltale.
+"""Study 002: the three strategies of the original post judged against SPY by relative equity and the telltale.
 
-`uv run python studies/008-relative-equity-vs-benchmark/src/run.py` writes results/ and assets/ and prints the
+`uv run python studies/002-relative-equity-vs-benchmark/src/run.py` writes results/ and assets/ and prints the
 REPORT tables. Bars and gates come from meta.yaml, written before the first run.
 """
 

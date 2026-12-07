@@ -1,6 +1,6 @@
 ---
 title: "Relative equity against the benchmark, and why the start date decides it"
-slug: 008-relative-equity-vs-benchmark
+slug: 002-relative-equity-vs-benchmark
 date: 2026-12-07
 status: draft
 language: en
@@ -236,7 +236,7 @@ four times, so costs are small.
   stays above SPY on 99% of days from 1986. Its weakness shows instead in the telltale (69% at 3 years) and in 2022
   (0.45× SPY from the start of that crisis).
 - **The start-date objection is right**, and the telltale now answers it by construction.
-- **Taxes**, asked about in the comments, are left for the rotation studies that follow (009, 010).
+- **Taxes**, asked about in the comments, are left for the LETF rotation studies that follow (the rotation hunt and QLD/TQQQ rotation).
 
 ## Conclusion / what I'd run
 
@@ -262,8 +262,8 @@ the number of independent periods beside each probability, and keeps absolute dr
 ## Reproduce
 
 ```bash
-uv run python studies/008-relative-equity-vs-benchmark/src/run.py
-uv run pytest -p no:cacheprovider studies/008-relative-equity-vs-benchmark/tests
+uv run python studies/002-relative-equity-vs-benchmark/src/run.py
+uv run pytest -p no:cacheprovider studies/002-relative-equity-vs-benchmark/tests
 ```
 
 ## References

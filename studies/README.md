@@ -16,4 +16,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### relative-equity
 
-- [008 · Relative equity against the benchmark, and why the start date decides it](008-relative-equity-vs-benchmark/REPORT.md) — draft
+- [002 · Relative equity against the benchmark, and why the start date decides it](002-relative-equity-vs-benchmark/REPORT.md) — draft
