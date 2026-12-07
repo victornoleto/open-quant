@@ -27,7 +27,7 @@ STUDY = Path(__file__).resolve().parents[1]
 RESULTS, ASSETS = STUDY / "results", STUDY / "assets"
 META = yaml.safe_load((STUDY / "meta.yaml").read_text())
 SERIES = {"QQQ": "QQQSIM", "QLD": "QLDSIM", "ZROZ": "ZROZSIM", "UPRO": "UPROSIM", "TMF": "TMFSIM", "SPY": "SPYSIM"}
-START, PEAK_2000 = "1986-01-02", "2000-03-24"
+START, PEAK_2000, POST_DATE = "1986-01-02", "2000-03-24", "2026-05-06"
 BENCH = "SPY"
 NAMES = ("QLD/ZROZ SMA200", "QLD/ZROZ vote 2", "HFEA 55/45")
 HORIZONS = (1, 3, 5, 10, 15, 20, 30)
@@ -112,6 +112,10 @@ def run() -> tuple[dict, dict]:
         item["crises"] = crisis_rows(eq, bench)
         item["robustness"] = {k: {**headline(v), **lens(v, bench)} for k, v in variants.items()}
         item["verdicts"] = verdicts(item)
+        # The post's own conditions as far as they are known: no cost, history up to its publication date.
+        cut = simulate(w.loc[:POST_DATE], px.loc[:POST_DATE], 0.0, schedule)
+        item["post_conditions"] = {**headline(cut), "relative": relative_summary(
+            relative_equity(cut, bench.loc[:POST_DATE]), warmup=META["bars"]["warmup"])}
         out["strategies"][name] = item
         curves[name], base[name] = variants, (w, schedule)
     matrix = np.column_stack([curves[n]["base"].pct_change().dropna().to_numpy() for n in NAMES])
@@ -203,13 +207,16 @@ def changed_table(s: dict) -> str:
         v = s["strategies"][n]
         now = {"sharpe": v["sharpe"], "max_drawdown": v["max_drawdown"], "pct_above": v["relative"]["pct_above"],
                "min": v["relative"]["min"], "end": v["relative"]["end"]}
+        pc = v["post_conditions"]
+        cond = {"sharpe": pc["sharpe"], "max_drawdown": pc["max_drawdown"], "pct_above": pc["relative"]["pct_above"],
+                "min": pc["relative"]["min"], "end": pc["relative"]["end"]}
         for key, label, fmt in (("sharpe", "Sharpe", "{:.3f}"), ("max_drawdown", "Max DD", "{:.0%}"),
                                 ("pct_above", "Days above SPY", "{:.2%}"), ("min", "Min ratio (post-warmup)", "{:.2f}"),
                                 ("end", "End ratio", "{:.1f}")):
             rows.append({"Strategy": n, "Metric": label,
                          "Post #53": "—" if post[key] is None else fmt.format(post[key]),
-                         "Now": fmt.format(now[key])})
-    return markdown_table(rows, ["Strategy", "Metric", "Post #53", "Now"])
+                         "No cost, to the post's date": fmt.format(cond[key]), "Now (base)": fmt.format(now[key])})
+    return markdown_table(rows, ["Strategy", "Metric", "Post #53", "No cost, to the post's date", "Now (base)"])
 
 
 TABLES = (summary_table, start_table, telltale_table, crisis_table, robustness_table, gates_table, changed_table)

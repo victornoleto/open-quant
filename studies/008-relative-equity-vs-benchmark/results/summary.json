@@ -376,6 +376,23 @@
     "post_bar": true,
     "telltale_bar": true
    },
+   "post_conditions": {
+    "cagr": 0.21937419677187453,
+    "sharpe": 0.7068221286111036,
+    "max_drawdown": -0.7802261723149286,
+    "end_multiple": 2983.478949940986,
+    "relative": {
+     "pct_above": 1.0,
+     "min": 1.4197451738752584,
+     "min_date": "1987-01-07",
+     "max": 38.771030169466094,
+     "end": 36.152430374460785,
+     "excess_cagr": 0.09301370852255242,
+     "max_relative_drawdown": -0.7234227413965362,
+     "n_days": 10164,
+     "warmup": 252
+    }
+   },
    "gates": {
     "passes": {
      "pbo": false,
@@ -822,6 +839,23 @@
     "post_bar": true,
     "telltale_bar": true
    },
+   "post_conditions": {
+    "cagr": 0.25816642109778165,
+    "sharpe": 0.764677488757908,
+    "max_drawdown": -0.8400624674647179,
+    "end_multiple": 10553.196918628393,
+    "relative": {
+     "pct_above": 0.9978813559322034,
+     "min": 0.8564243517101044,
+     "min_date": "1986-12-31",
+     "max": 127.87880297805813,
+     "end": 127.87880297805813,
+     "excess_cagr": 0.12778599834510884,
+     "max_relative_drawdown": -0.7687510801100312,
+     "n_days": 10164,
+     "warmup": 252
+    }
+   },
    "gates": {
     "passes": {
      "pbo": false,
@@ -1267,6 +1301,23 @@
    "verdicts": {
     "post_bar": true,
     "telltale_bar": true
+   },
+   "post_conditions": {
+    "cagr": 0.1666338517944417,
+    "sharpe": 0.6489574889081956,
+    "max_drawdown": -0.7082714467304118,
+    "end_multiple": 501.31051539812273,
+    "relative": {
+     "pct_above": 0.9903147699757869,
+     "min": 0.887427185084443,
+     "min_date": "1990-10-11",
+     "max": 15.220415477450066,
+     "end": 6.074651039275532,
+     "excess_cagr": 0.04573870450397277,
+     "max_relative_drawdown": -0.6747705989015704,
+     "n_days": 10164,
+     "warmup": 252
+    }
    },
    "gates": {
     "passes": {

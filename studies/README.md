@@ -11,3 +11,9 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### validation
 
 - [001 · Can the backtest engine be trusted? Parity with a reference site and a cross-check against bt and vectorbt](001-engine-parity/REPORT.md) — published
+
+## rotation
+
+### relative-equity
+
+- [008 · Relative equity against the benchmark, and why the start date decides it](008-relative-equity-vs-benchmark/REPORT.md) — draft
