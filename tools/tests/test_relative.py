@@ -1,12 +1,14 @@
 """Relative equity against a benchmark: the curve, its summary, rolling-entry windows and the telltale."""
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from oq_tools.core.relative import relative_equity, relative_summary
+from oq_tools.core.relative import relative_equity, relative_summary, telltale, windows
 
 
 def curve(values, start="2000-01-03") -> pd.Series:
@@ -67,3 +69,44 @@ def test_curve_errors(s, b, needle):
 def test_warmup_longer_than_ratio():
     with pytest.raises(ValueError, match="warmup"):
         relative_summary(relative_equity(curve([1, 2, 3]), curve([1, 1, 1])), warmup=3)
+
+
+def test_windows_match_naive_loop():
+    rng = np.random.default_rng(3)
+    s, b = curve(np.exp(np.cumsum(rng.normal(0, .01, 600)))), curve(np.exp(np.cumsum(rng.normal(0, .01, 600))))
+    win = windows(s, b, 1, warmup=5)
+    rows = [{"start": s.index[i], "end": s.index[i + 252], "growth_s": s.iloc[i + 252] / s.iloc[i],
+             "growth_b": b.iloc[i + 252] / b.iloc[i]} for i in range(5, 600 - 252)]
+    naive = pd.DataFrame(rows)
+    naive["ratio"] = naive.growth_s / naive.growth_b
+    assert len(win) == 600 - 1 - 252 - 5 + 1
+    pd.testing.assert_frame_equal(win, naive)
+
+
+def test_telltale_values():
+    win = pd.DataFrame({"ratio": [0.5, 1.0, 2.0, 4.0]})
+    t = telltale(win, 2)
+    assert t["n_windows"] == 4 and t["p_gt1"] == 0.5
+    assert t["median"] == 1.5 and t["mean"] == 1.875
+    assert t["gmean"] == pytest.approx(2 ** 0.5)
+    assert t["excess_ann_p50"] == pytest.approx(1.5 ** 0.5 - 1)
+    assert t["excess_ann_p10"] == pytest.approx(np.quantile([0.5, 1, 2, 4], .1) ** 0.5 - 1)
+    assert t["mean_when_lose"] == 0.5 and t["worst"] == 0.5 and t["best"] == 4.0
+    assert t["independent"] == round((4 - 1 + 504) / 504, 1)
+    assert [t[k] for k in ("p10", "p25", "p75", "p90")] == list(np.quantile([0.5, 1, 2, 4], [.1, .25, .75, .9]))
+
+
+def test_never_loses():
+    t = telltale(pd.DataFrame({"ratio": [1.1, 1.2]}), 1)
+    assert t["mean_when_lose"] is None
+    json.dumps(t)
+
+
+def test_window_longer_than_history():
+    with pytest.raises(ValueError, match="sessions.*years"):
+        windows(curve(np.linspace(1, 2, 300)), curve(np.linspace(1, 2, 300)), 1, warmup=50)
+
+
+def test_telltale_of_nothing():
+    with pytest.raises(ValueError, match="no windows"):
+        telltale(pd.DataFrame({"ratio": []}), 1)
