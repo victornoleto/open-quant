@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-SERIES = ("foundation", "static-leverage", "lrs", "return-stacking", "tactical", "brazil")
+SERIES = ("foundation", "static-leverage", "lrs", "rotation", "return-stacking", "tactical", "brazil")
 STATUS = ("draft", "published")
 REQUIRED = ("title", "slug", "date", "status", "language", "series")
 COMMAND = "uv run python -m oq_tools.report.studies"

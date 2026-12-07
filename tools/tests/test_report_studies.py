@@ -61,3 +61,11 @@ def test_main_writes_then_check_passes(tmp_path, capsys):
     assert "uv run python -m oq_tools.report.studies" in capsys.readouterr().out
     assert studies.main(["--root", str(tmp_path)]) == 0
     assert studies.main(["--check", "--root", str(tmp_path)]) == 0
+
+
+def test_rotation_series_sits_between_lrs_and_return_stacking(tmp_path):
+    make(tmp_path, "008-r", series="rotation", title="Rot")
+    make(tmp_path, "002-l", series="lrs", title="Lrs")
+    make(tmp_path, "011-s", series="return-stacking", title="Stack")
+    text = studies.index(tmp_path)
+    assert text.index("## lrs") < text.index("## rotation") < text.index("## return-stacking")
