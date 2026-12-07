@@ -17,7 +17,7 @@ import pandas as pd
 EULER_GAMMA = 0.5772156649015329
 TRADING_DAYS = 252
 _N = NormalDist()
-_FLAT = 1e-14  # a return deviation below this is rounding: the series does not vary
+FLAT = 1e-14  # a return deviation below this is rounding: the series does not vary
 _TAIL = -30.0  # below this Φ(x) nears the float floor (Φ(−37) underflows): use the asymptotic expansion
 
 
@@ -44,14 +44,14 @@ def sharpe(r: pd.Series, ppy: int = TRADING_DAYS) -> float:
     """Annualised Sharpe (risk-free 0, ddof 1); 0 when the returns do not vary."""
     r = pd.Series(r).dropna()
     sd = float(r.std(ddof=1))
-    return float(r.mean()) / sd * math.sqrt(ppy) if sd > _FLAT else 0.0
+    return float(r.mean()) / sd * math.sqrt(ppy) if sd > FLAT else 0.0
 
 
 def moments(r: pd.Series) -> tuple[float, float, float, int]:
     """(per-period Sharpe, skewness, raw kurtosis, observations)."""
     r = pd.Series(r).dropna()
     sd = float(r.std(ddof=1))
-    return (float(r.mean()) / sd if sd > _FLAT else 0.0, float(r.skew()), float(r.kurt()) + 3.0, len(r))
+    return (float(r.mean()) / sd if sd > FLAT else 0.0, float(r.skew()), float(r.kurt()) + 3.0, len(r))
 
 
 def psr(sr: float, sr_star: float, n_obs: float, skew: float, kurt: float) -> float:
