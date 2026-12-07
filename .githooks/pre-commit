@@ -1,8 +1,9 @@
 #!/bin/sh
 # Local CI: versioned text is English only (scripts/check_english.sh), quotes in brain/ stay within the limits
 # (oq-brain check-quotes), brain/BRAIN.md matches the summaries (oq-brain build --check), studies/README.md
-# matches the study frontmatter (oq_tools.report.studies --check) and the whole suite has to pass before each
-# commit, with 100% line and branch coverage of the calculation modules (pyproject.toml, [tool.coverage.report]).
+# matches the study frontmatter (oq_tools.report.studies --check), each study's tests pass in their own process
+# (scripts/test_studies.sh) and the whole suite has to pass before each commit, with 100% line and branch
+# coverage of the calculation modules (pyproject.toml, [tool.coverage.report]).
 # Enable once per clone: git config core.hooksPath .githooks
 # Skip for one commit: git commit --no-verify
 # Limit: it runs the whole working tree, not only what is staged (~7 min).
@@ -12,4 +13,5 @@ scripts/check_english.sh
 uv run oq-brain check-quotes
 uv run oq-brain build --check
 uv run python -m oq_tools.report.studies --check
+scripts/test_studies.sh
 exec uv run pytest -q --cov
