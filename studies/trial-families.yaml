@@ -1,3 +1,9 @@
 # Families of strategy trials (one hypothesis each), registered before their first run.
 # Fields: opened (date), hypothesis, differs_from, power. See oq_tools.validation.trials.
-{}
+relative-equity-lens:
+  opened: 2026-12-07
+  hypothesis: >
+    Judging LETF strategies by equity relative to SPY from 1986 overstates them; across entry dates (the telltale)
+    the QLD/ZROZ rotations beat SPY less often, and the HFEA basket fails both lenses.
+  differs_from: none (first family of the program)
+  power: 0.558 (five required gates, 40 years, Sharpe 0.5, n 3)
