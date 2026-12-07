@@ -28,11 +28,11 @@ def test_theme_is_registered_and_minimal(mode):
         charts.theme("sepia")
 
 
-def test_line_colors_dashes_and_one_legend_on_top():
+def test_line_colors_solid_lines_and_one_legend_on_top():
     fig = charts.line(DF, title="T", subtitle="S", y_title="growth", x_title="date", log=True)
     lines = [t for t in fig.data if t.mode and "lines" in t.mode]
     assert [t.line.color for t in lines] == charts.LIGHT[:4]
-    assert len({t.line.dash for t in lines}) == 4
+    assert {t.line.dash for t in lines} == {"solid"}  # dashes only when asked for
     assert not fig.layout.annotations and fig.layout.showlegend  # the top legend names the lines, nothing at their ends
     assert fig.layout.xaxis.title.text == "date" and fig.layout.yaxis.title.text == "growth"
     assert fig.layout.yaxis.type == "log" and fig.layout.title.subtitle.text == "S"
@@ -119,3 +119,20 @@ def test_axis_titles_stand_clear_of_tick_labels():
 def test_log_axis_labels_minor_ticks_with_full_numbers():
     df = pd.DataFrame({"gap": [7e-12, 6e-12]}, pd.date_range("2020-01-01", periods=2))
     assert charts.line(df, title="t", log=True).layout.yaxis.tickformat == "~g"
+
+
+def test_dashes_are_opt_in():
+    fig = charts.line(DF, title="T", dashes=True)
+    assert [t.line.dash for t in fig.data] == charts.DASHES[:4]
+
+
+def test_benchmark_is_black_and_the_strategy_keeps_the_primary_blue():
+    df = DF[["s3", "s0", "s1"]]
+    fig = charts.line(df, title="T", benchmark="s3")
+    color = {t.name: t.line.color for t in fig.data}
+    assert color == {"s3": charts.BENCHMARK["light"], "s0": charts.LIGHT[0], "s1": charts.LIGHT[1]}
+    bench = fig.data[0]  # drawn first, so the strategy line stays on top of it
+    assert bench.name == "s3" and bench.meta["oq"] == charts.BENCHMARK  # the HTML toggle swaps it to dark-mode ink
+    assert bench.legendrank > max(t.legendrank for t in fig.data[1:])  # but listed last in the legend
+    with pytest.raises(ValueError, match="benchmark 'x' is not a column"):
+        charts.line(df, title="T", benchmark="x")

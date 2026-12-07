@@ -2,10 +2,12 @@
 
 Direction: calm precision. White surface (dark: #191919), hairline horizontal grid, no frame, title on the left with
 a grey subtitle, one horizontal legend above the plot (nothing at the end of lines), axis titles clear of the ticks, Inter with
-tabular figures. Identity never rests on color alone: every series also has its own dash (lines) or symbol (dots).
+tabular figures. Lines are solid (dashes only on request); the legend and the hover values name every series, and
+dots also carry a symbol each. In a comparison against a benchmark, the benchmark is black and the study's main
+strategy keeps the primary blue (slot 0).
 
 Palettes come from the dataviz method and pass its validator in both modes (categorical, fixed order, never cycled;
-light slots 2-5 sit below 3:1 on white, so the legend, dashes and hover values are always on). A ninth series is
+light slots 2-5 sit below 3:1 on white, so the legend and hover values are always on). A ninth series is
 refused: fold the tail into "Other" or split the figure.
 
 PNG export goes through kaleido, which drives a local Chrome. HTML embeds plotly.js (no CDN) and a light/dark
@@ -23,6 +25,7 @@ import plotly.graph_objects as go
 
 LIGHT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 DARK = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
+BENCHMARK = {"light": "#000000", "dark": "#efefef"}  # black on white; the text ink on the dark surface
 DASHES = ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot", "solid", "dash"]
 SYMBOLS = ["circle", "square", "diamond", "triangle-up", "triangle-down", "x", "star", "hexagon"]
 SEQUENTIAL = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
@@ -90,15 +93,24 @@ def _layout(fig: go.Figure, title: str, subtitle: str | None, y_title: str | Non
 
 def line(df: pd.DataFrame, *, title: str, subtitle: str | None = None, y_title: str | None = None,
          x_title: str | None = None, log: bool = False, percent: bool = False,
-         names: list[str] | None = None) -> go.Figure:
-    """One line per column (index = x). `names` is the full series list when `df` shows only some of them."""
-    names = list(names or df.columns)
+         names: list[str] | None = None, benchmark: str | None = None, dashes: bool = False) -> go.Figure:
+    """One solid line per column (index = x). `names` is the full series list when `df` shows only some of them.
+
+    `benchmark` names the column drawn in black, under the others and last in the legend; the remaining series take
+    the palette slots in order, so the first one (the study's main strategy) is the primary blue. `dashes=True` gives
+    each series its own dash too, for the rare figure that needs it (print in greyscale, many overlapping lines)."""
+    if benchmark is not None and benchmark not in df.columns:
+        raise ValueError(f"benchmark {benchmark!r} is not a column of the frame: {list(df.columns)}")
+    names = [n for n in (names or df.columns) if n != benchmark]
     _slots(names)
     fig = go.Figure()
-    for col in df.columns:
+    if benchmark is not None:
+        fig.add_trace(go.Scatter(x=df.index, y=df[benchmark], name=str(benchmark), mode="lines", legendrank=2000,
+                                 meta={"oq": BENCHMARK}, line=dict(color=BENCHMARK["light"], width=2)))
+    for col in (c for c in df.columns if c != benchmark):
         i = names.index(col)
-        fig.add_trace(go.Scatter(x=df.index, y=df[col], name=str(col), mode="lines", meta=_meta(i),
-                                 line=dict(color=LIGHT[i], dash=DASHES[i], width=2)))
+        fig.add_trace(go.Scatter(x=df.index, y=df[col], name=str(col), mode="lines", meta=_meta(i), legendrank=1000 + i,
+                                 line=dict(color=LIGHT[i], dash=DASHES[i] if dashes else "solid", width=2)))
     if isinstance(df.index, pd.DatetimeIndex):
         fig.update_xaxes(rangeselector=dict(buttons=[dict(count=1, step="year", stepmode="backward", label="1Y"),
                                                      dict(count=5, step="year", stepmode="backward", label="5Y"),
