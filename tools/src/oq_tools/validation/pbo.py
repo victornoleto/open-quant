@@ -18,9 +18,11 @@ MIN_HONEST_N = 4  # with fewer configurations one CSCV run swings between ~0.02 
 _EPS = 1e-10
 
 
-def _sharpe_columns(m: np.ndarray) -> np.ndarray:
-    sd = m.std(axis=0)
-    return np.divide(m.mean(axis=0), sd, out=np.zeros(m.shape[1]), where=sd > 1e-12)
+def _sharpe(s1: np.ndarray, s2: np.ndarray, k: np.ndarray) -> np.ndarray:
+    """Per-column Sharpe (population std) from counts, sums and sums of squares; 0 for a flat column."""
+    mu = s1 / k[:, None]
+    sd = np.sqrt(np.maximum(s2 / k[:, None] - mu * mu, 0.0))
+    return np.divide(mu, sd, out=np.zeros_like(mu), where=sd > 1e-12)
 
 
 def pbo(returns: np.ndarray, n_blocks: int = 16) -> dict:
@@ -37,15 +39,20 @@ def pbo(returns: np.ndarray, n_blocks: int = 16) -> dict:
     n_blocks -= n_blocks % 2
     if n_blocks < 2:
         raise ValueError("n_blocks must round down to an even number >= 2")
+    # Every split's in-sample and out-of-sample Sharpe follows from per-block statistics: no pass over the rows per split.
     blocks = np.array_split(np.arange(T), n_blocks)
-    logits, below = [], 0
-    for combo in combinations(range(n_blocks), n_blocks // 2):
-        ins = np.concatenate([blocks[b] for b in combo])
-        oos = np.concatenate([blocks[b] for b in range(n_blocks) if b not in combo])
-        oos_sr = _sharpe_columns(r[oos])
-        best = int(np.argmax(_sharpe_columns(r[ins])))
-        rank = np.count_nonzero(oos_sr <= oos_sr[best]) / (N + 1)  # counts the winner itself (Masters)
-        below += rank <= 0.5
-        rr = min(max(rank, _EPS), 1 - _EPS)
-        logits.append(float(np.log(rr / (1 - rr))))
-    return {"pbo": below / len(logits), "logits": logits, "n_blocks": n_blocks, "n_combinations": len(logits)}
+    cnt = np.array([len(b) for b in blocks], dtype=float)
+    s1 = np.stack([r[b].sum(axis=0) for b in blocks])
+    s2 = np.stack([(r[b] ** 2).sum(axis=0) for b in blocks])
+    combos = list(combinations(range(n_blocks), n_blocks // 2))
+    m = np.zeros((len(combos), n_blocks))
+    for i, c in enumerate(combos):
+        m[i, list(c)] = 1.0
+    is1, is2, k_is = m @ s1, m @ s2, m @ cnt
+    ins = _sharpe(is1, is2, k_is)
+    oos = _sharpe(s1.sum(axis=0) - is1, s2.sum(axis=0) - is2, cnt.sum() - k_is)
+    best = oos[np.arange(len(m)), ins.argmax(axis=1)]
+    rank = (oos <= best[:, None]).sum(axis=1) / (N + 1)  # counts the winner itself (Masters)
+    rr = np.clip(rank, _EPS, 1 - _EPS)
+    return {"pbo": float((rank <= 0.5).mean()), "logits": np.log(rr / (1 - rr)).tolist(), "n_blocks": n_blocks,
+            "n_combinations": len(combos)}
