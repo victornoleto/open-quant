@@ -215,14 +215,24 @@
 | VXUS over VTI, peak | 2.3 | 2.3 | yes |
 | VXUS over VTI, now | 0.32 | 0.316 | yes |
 | premium VTI-VXUS 1970-2026 | 0.02 | 0.0203 | yes |
+| interval low VTI-VXUS 1970-2026 | -0.017 | -0.0176 | yes |
+| interval high VTI-VXUS 1970-2026 | 0.057 | 0.0561 | yes |
 | p VTI-VXUS 1970-2026 | 0.28 | 0.283 | yes |
 | premium VTI-VXUS 1970-1997 | 0.011 | 0.0111 | yes |
+| interval low VTI-VXUS 1970-1997 | -0.057 | -0.0566 | yes |
+| interval high VTI-VXUS 1970-1997 | 0.075 | 0.0759 | yes |
 | p VTI-VXUS 1970-1997 | 0.74 | 0.737 | yes |
 | premium VTI-VXUS 1998-2026 | 0.029 | 0.0293 | yes |
+| interval low VTI-VXUS 1998-2026 | -0.006 | -0.00559 | yes |
+| interval high VTI-VXUS 1998-2026 | 0.061 | 0.0613 | yes |
 | p VTI-VXUS 1998-2026 | 0.09 | 0.0853 | yes |
 | premium VTI-VT 1970-2026 | 0.009 | 0.00709 | yes |
+| interval low VTI-VT 1970-2026 | -0.011 | -0.0112 | yes |
+| interval high VTI-VT 1970-2026 | 0.029 | 0.0244 | yes |
 | p VTI-VT 1970-2026 | 0.35 | 0.438 | no |
 | premium VTI-VXUS 1994-2026 | 0.046 | 0.0426 | yes |
+| interval low VTI-VXUS 1994-2026 | 0.009 | 0.00557 | yes |
+| interval high VTI-VXUS 1994-2026 | 0.081 | 0.0779 | yes |
 | p VTI-VXUS 1994-2026 | 0.01 | 0.0191 | yes |
 | M80_20 median 10y change (points a year) | -0.4 | -0.41 | yes |
 | M80_20 P10 10y change (points a year) | 0.3 | 0.298 | yes |
@@ -263,6 +273,7 @@
 | CAPE tercile 3 median gap | 0.026 | 0.0259 | yes |
 | CAPE tercile 3 US wins | 0.63 | 0.631 | yes |
 | CAPE >= 35 starts | 34 | 34 | yes |
+| CAPE >= 35 median gap | -0.027 | -0.0274 | yes |
 
 <!-- vt_weight_table -->
 | US weight of the VT proxy | CAGR | max drawdown | CAGR above SPY, 10y | CAGR above SPY, 20y | median ratio, 20y |
@@ -270,3 +281,10 @@
 | 0.52 | 10.15% | -58.3% | 44% | 19% | 0.81 |
 | 0.5 | 10.15% | -58.3% | 45% | 19% | 0.81 |
 | 0.65 | 10.14% | -58.1% | 45% | 19% | 0.84 |
+
+<!-- variants_table -->
+| variant | window | mirror - G60 | mirror - G60 (30% GDE) | CURRENT - G60 | G60_BETA - G60 |
+|---|---|---|---|---|---|
+| base | 1999-12-31 to 2026-11-27 | +2.09 | +1.52 | +3.68 | -1.30 |
+| SPMO intercept zero | 1999-12-31 to 2026-11-27 | +1.81 | +1.33 | +4.07 | -0.90 |
+| since 2019-09-26 | 2019-09-26 to 2026-11-27 | +2.23 | +1.64 | +3.45 | -1.58 |

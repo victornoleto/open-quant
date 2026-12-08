@@ -14,10 +14,10 @@ related: [004-leveraged-vt, 006-return-stacked-core, 007-return-stacking-10626-m
 
 **TL;DR**
 
-- All seven registered bars pass, but each was fixed after reading the unpublished draft's numbers and the legacy study's, so they test the rebuild, not a fresh claim. From 1969-12-31 to 2026-10-30 US stocks (VTI) grew at 11.01% a year and ex-US stocks (VXUS) at 8.74%, against 11.07% for SPY; $10,000 ended at $3.79 million in VTI and $1.17 million in VXUS. VXUS beat SPY on CAGR in 40% of the rolling 10-year windows and in 0% of the 30-year ones, and its median 10-year final wealth was 0.83 of SPY's.
+- All seven registered bars pass (H4 only on the floor-of-levels reading of its wording, adopted after a first run with the paired reading failed), but each bar was fixed after reading the unpublished draft's numbers and the legacy study's, so they test the rebuild, not a fresh claim. From 1969-12-31 to 2026-10-30 US stocks (VTI) grew at 11.01% a year and ex-US stocks (VXUS) at 8.74%, against 11.07% for SPY; $10,000 ended at $3.79 million in VTI and $1.17 million in VXUS. VXUS beat SPY on CAGR in 40% of the rolling 10-year windows and in 0% of the 30-year ones, and its median 10-year final wealth was 0.83 of SPY's.
 - The US premium is positive but not distinguishable from zero over the whole record: VTI minus VXUS is +2.07 points a year with a 95% bootstrap interval of -1.7 to +5.5 and p = 0.259, so about 147 years of data would be needed to see it. Leadership comes in long regimes (ex-US in the 1970s and early 1980s, the US from 1985 to 1997 and from 2003 to 2016, ex-US around 1997 to 2003), and the last 10-year window ahead (entered 2016-10) favoured the US by 5.8 points a year. The valuation signal is weak: the Spearman correlation between the CAPE at the start and the next decade's gap is +0.17, and the lowest third of CAPE is the only one where ex-US won more often than not.
-- Ex-US did not cut the drawdown in USD. The maximum drawdown deepens at every 20% step of VXUS (-55.4% for VTI, -61.4% for VXUS), VXUS has the smaller drawdown than SPY in 16% of 10-year windows, and a 20% slice costs 0.4 points a year at the median while lifting the 10th-percentile 10-year CAGR by 0.26 points. The correlation of monthly returns went from about 0.5 before 2000 to about 0.85 since.
-- The global 60/30/10 factor portfolio (G60) made 9.97% a year over 2000-2026 against 13.64% for CURRENT, the portfolio the legacy work kept (-3.7 points, with the maximum drawdown -51.7% against -42.2%), and 12.06% for its US-only mirror. The legacy study's pre-tax gap to CURRENT was -4.8 points; this rebuild finds -3.9 (the 60/30/10 reads a little better here). Geography alone costs 2.1 points a year (G60 against the mirror) and 1.5 points with 30% gold stacked on both. The paired Sharpe differences in favour of the mirror are +0.079 (p = 0.038) and +0.057 (p = 0.034), with intervals that touch zero.
+- Ex-US did not cut the drawdown in USD. The maximum drawdown deepens at every 20% step of VXUS (-55.4% for VTI, -61.4% for VXUS), VXUS has the smaller drawdown than SPY in 16% of 10-year windows, and a 20% slice costs 0.4 points a year at the median while lifting the 10th-percentile 10-year CAGR by 0.26 points (a floor gain that is positive at 3 and 10 years only). The correlation of monthly returns went from about 0.5 before 2000 to about 0.85 since.
+- The global 60/30/10 factor portfolio (G60) made 9.97% a year over 2000-2026 against 13.64% for CURRENT, the portfolio the legacy work kept (-3.7 points, with the maximum drawdown -51.7% against -42.2%), and 12.06% for its US-only mirror. The legacy study's pre-tax gap to CURRENT was -4.8 points; this rebuild finds -3.9 (the 60/30/10 reads a little better here). G60 trails its US mirror by 2.1 points a year, and by 1.5 with 30% gold stacked on both; that gap mixes geography with stand-ins of unequal generosity (the SPMO proxy carries a +3.1% a year intercept fitted on 2015-2026 and the ex-US factor funds carry no premium before their launches), and it is 1.8 and 1.3 points with the intercept at zero and 2.2 and 1.6 since 2019-09-26, when every factor fund is real. The paired Sharpe differences in favour of the mirror are +0.079 (p = 0.038) and +0.057 (p = 0.034), with intervals that touch zero.
 - By the study's own gates one portfolio passes the five required ones: MIRROR_GDE30 (the US mirror with 30% GDE), at a deflated-Sharpe p of 0.040 for a family of n = 22 that is a floor, because the weights were chosen looking at 2000-2026. G60, G60_GDE30, US_MIRROR, CURRENT and SPY all fail the deflated Sharpe, and SPY also fails the bootstrap lower bound.
 
 ## Why
@@ -34,9 +34,9 @@ related: [004-leveraged-vt, 006-return-stacked-core, 007-return-stacking-10626-m
 
 **The premium.** The monthly gap of log returns, log(1 + r_VTI) - log(1 + r_X), resampled with the stationary bootstrap (mean block 12 months, 10,000 draws, seed 0). The premium is twelve times the mean; the interval is the 2.5 to 97.5 percentile; p is two-sided, the share of resampled means at least as far from the sample mean as the sample mean is from zero; the years needed are (1.96 x annual standard deviation / premium) squared.
 
-**The applied test.** Six portfolios over 1999-12-31 to 2026-11-27, weights restored at the last session of each month, 5 bps a side, through `oq_tools.core.sim`, before tax. G60 is RSST 30 / SPMO 20 / AVUV 10 / RSIT 15 / IDMO 10 / AVDV 5 / AVEM 10; G60_BETA is the same exposure with the factor funds replaced by their market (RSST 30 / SPY 30 / RSIT 15 / VXUS 25); US_MIRROR is RSST 50 / SPMO 33.3 / AVUV 16.7; G60_GDE30 and MIRROR_GDE30 are those two times 0.7 plus 30% GDE; CURRENT is RSST 30 / RSIT 15 / GDE 35 / a 20% sleeve. The fund series of RSST, GDE, AVUV, SPMO and UPRO are study 007's (which imports 006, 005 and 003): RSST is RSSTSIM before 2023, SPMO a proxy of SPY plus a momentum-factor loading before 2015, AVUV is VBRSIM before 2019, UPRO is UPROSIM less 0.91% a year before 2009. Four things are stand-ins built here because the database has no such series:
+**The applied test.** Six portfolios over 1999-12-31 to 2026-11-27, weights restored at the last session of each month, 5 bps a side, through `oq_tools.core.sim`, before tax. G60 is RSST 30 / SPMO 20 / AVUV 10 / RSIT 15 / IDMO 10 / AVDV 5 / AVEM 10; G60_BETA is the same exposure with the factor funds replaced by their market (RSST 30 / SPY 30 / RSIT 15 / VXUS 25); US_MIRROR is RSST 50 / SPMO 33.3 / AVUV 16.7; G60_GDE30 and MIRROR_GDE30 are those two times 0.7 plus 30% GDE; CURRENT is RSST 30 / RSIT 15 / GDE 35 / a 20% sleeve. The fund series of RSST, GDE, AVUV, SPMO and UPRO are study 007's (which imports 006, 005 and 003): RSST is RSSTSIM before 2023, SPMO a proxy of SPY plus a momentum-factor loading and a +3.1% a year intercept before 2015 (both fitted on the real fund's 2015-2026 history, so the intercept carries look-ahead), AVUV is VBRSIM before 2019, UPRO is UPROSIM less 0.91% a year before 2009. Four things are stand-ins built here because the database has no such series:
 
-- **RSIT** (launched 2026-05-06, so one year of history) is built as r(VXUS) + r(RSST) - r(SPY): the ex-US base under the same trend leg as RSST. The gap of RSIT over RSST is therefore the geography alone **by construction**; the correlation of the two trend legs is 1.000 by definition.
+- **RSIT** (launched 2026-05-06, so seven months of history) is built as r(VXUS) + r(RSST) - r(SPY): the ex-US base under the same trend leg as RSST. The gap of RSIT over RSST is therefore the geography alone **by construction**; the correlation of the two trend legs is 1.000 by definition.
 - **IDMO** is real from 2016-03-21 (its index changed that day; before it the fund held high beta) on VXUS less 0.25% a year; **AVDV** is real from 2019-09-26 on VXUS less 0.36%; **AVEM** is real from 2019-09-19 on VXUS less 0.33%. The monthly tracking error of each against VXUS over their real history is 7.6%, 6.9% and 7.9% a year (correlations 0.87, 0.95 and 0.91): they are not the market. No ex-US factor premium is added before the launches, because the database has no ex-US Ken French factors; the legacy work did the same for IDMO and AVEM and used factors (R2 0.68) for AVDV.
 - **The sleeve** is UPRO while SPYSIM closes above its 200-day average plus 2%, IEF while it closes below it less 2%, the state held in between; the signal is read at the close and acts the next session, with 5 bps on each leg at every switch. It was in UPRO on 75% of the sessions and switched 41 times.
 
@@ -147,7 +147,7 @@ Change against 100% VTI by VXUS weight (yearly rebalanced mixes, no cost). The m
 
 ![Median change in CAGR against 100% VTI](assets/fig05-mix-heatmap.png)
 
-H4 asks whether a 20% slice is insurance with a price: the median 10-year CAGR is below VTI's (-0.41 points a year) and the 10th percentile is above it (+0.26 points; the Sharpe at the 10th percentile is also higher, +0.035). On that reading **H4 passes**. It is a thin pass and it depends on the reading: the registered wording says "the 10th percentile is above it", which is the comparison of the two distributions' floors, and that is how the draft printed it; the first run of this study had implemented the other reading, the 10th percentile of the paired differences, which is -1.69 points and would have failed. The wording was not changed and the table above prints both. The insurance is also short-lived: the floor gain is +1.1 points at 3 years, +0.3 at 10, -0.8 at 30 for the 20% mix, and it is negative from 40% at 10 years.
+H4 asks whether a 20% slice is insurance with a price: the median 10-year CAGR is below VTI's (-0.41 points a year) and the 10th percentile is above it (+0.26 points; the Sharpe at the 10th percentile is also higher, +0.035). On that reading **H4 passes**. It is a thin pass and it depends on the reading. The median on levels is also below VTI's (-1.27 points). The floor gain of the 20% mix is positive only at 3 and 10 years: at 1, 5, 15, 20 and 30 years it is -0.67, -0.02, -0.22, -0.55 and -0.80 points. the registered wording says "the 10th percentile is above it", which is the comparison of the two distributions' floors, and that is how the draft printed it; the first run of this study had implemented the other reading, the 10th percentile of the paired differences, which is -1.69 points and would have failed. That first run was not committed (the author's log is the only record of it), so the reading is disclosed here rather than proved by the history; the bar and the wording in `meta.yaml` were not changed, and the table above prints both readings. The floor gain is +1.1 points at 3 years and +0.3 at 10 for the 20% mix, and it is negative from 40% at 10 years.
 
 ## Results: the bad times (H3)
 
@@ -182,7 +182,7 @@ The US CAPE (Shiller) of the entry month against the next 10 years' CAGR gap, 56
 | 15.3 to 23.3 | 187 | +7.4 | 83% |
 | 23.3 to 44.2 | 188 | +2.6 | 63% |
 
-The Spearman correlation is +0.17, inside the band of H5 (-0.3 to 0.3): **H5 passes**; the CAPE does not order the winner linearly. The shape is not nothing: when the CAPE started in the lowest third, ex-US won 61% of the decades; in the middle third the US won 83%. For the entries with CAPE at or above 35 (a **post hoc** cut, 34 entries from 1998-03 to 2001-02) ex-US won every decade, by a median of 2.8 points a year. The CAPE was 39.4 in 2026-11, above every start in the middle third (the highest is 23.3).
+The Spearman correlation is +0.17, inside the band of H5 (-0.3 to 0.3): **H5 passes**; the CAPE does not order the winner linearly. The shape is not nothing: when the CAPE started in the lowest third, ex-US won 61% of the decades; in the middle third the US won 83%. For the entries with CAPE at or above 35 (a **post hoc** cut, 34 entries from 1998-03 to 2001-02) ex-US won every decade, by a median of 2.8 points a year. The CAPE was 39.4 in 2026-11: in the highest third (23.3 to 44.2), where the median gap was +2.6, and above the post hoc cut of 35, where it was -2.8.
 
 ![CAPE against the next decade](assets/fig08-cape.png)
 
@@ -198,7 +198,7 @@ Over 1999-12-31 to 2026-11-27, no cost:
 | VXUS | 4.92% | 19.6% | -61.4% | 0.255 | 36,441 |
 | RSIT | 8.20% | 23.8% | -52.5% | 0.388 | 83,321 |
 
-RSST made 3.5 points a year more than SPY, and RSIT 3.3 more than VXUS, so the US-minus-ex-US gap is 3.2 points a year in the bare stocks and 3.4 in the stacked funds. RSIT beat RSST on CAGR in 24% of 10-year windows and in none of the 20-year ones. **This is by construction**: RSIT is built here as the ex-US base plus RSST's own trend leg, so the stack does not change the geography result, and no conclusion about the real RSIT (one year old) can be drawn from this section. The correlation of VXUS with SPY is 0.83; of RSIT with RSST, 0.88.
+RSST made 3.5 points a year more than SPY, and RSIT 3.3 more than VXUS, so the US-minus-ex-US gap is 3.2 points a year in the bare stocks and 3.4 in the stacked funds. RSIT beat RSST on CAGR in 24% of 10-year windows and in none of the 20-year ones. **This is by construction**: RSIT is built here as the ex-US base plus RSST's own trend leg, so the stack does not change the geography result, and no conclusion about the real RSIT (seven months old) can be drawn from this section. The correlation of daily VXUS and SPY returns is 0.83; of RSIT with RSST, 0.88.
 
 ![Stocks and their trend overlays](assets/fig09-stacked.png)
 
@@ -217,7 +217,7 @@ RSST made 3.5 points a year more than SPY, and RSIT 3.3 more than VXUS, so the U
 
 **H6 passes.** CURRENT makes 13.64% a year against 9.97% for G60 (+3.67 points, bar +2.0) with a maximum drawdown of -42.2% against -51.7%. The legacy study's decision, before the Brazilian tax, was -4.82 points; the rebuild finds -3.93.
 
-**H7 passes.** The US-only mirror makes 12.06% against G60's 9.97%, and with 30% GDE on both MIRROR_GDE30 makes 13.12% against 11.60% for G60_GDE30. The paired Sharpe differences (daily excess returns of the mirror over G60) are +0.079 (Jobson-Korkie-Memmel p = 0.038, 95% bootstrap interval -0.001 to +0.155) and +0.057 (p = 0.034, interval +0.001 to +0.111): each is at the edge of significance. Over every 10-year entry, G60 was ahead of the mirror in 10% of the windows (median ratio 0.76), ahead of CURRENT in none (median 0.65) and ahead of SPY in 41% (median 0.96); it was ahead of VT in all of them (median 1.28). The "beta only" version (G60_BETA, 8.67%) is 1.3 points behind G60: the factor funds are worth more than the market exposure they replace, and the geography still costs more.
+**H7 passes.** The US-only mirror makes 12.06% against G60's 9.97%, and with 30% GDE on both MIRROR_GDE30 makes 13.12% against 11.60% for G60_GDE30. The paired Sharpe differences (daily excess returns of the mirror over G60) are +0.079 (Jobson-Korkie-Memmel p = 0.038, 95% bootstrap interval -0.001 to +0.155) and +0.057 (p = 0.034, interval +0.001 to +0.111): each is at the edge of significance. Over every 10-year entry, G60 was ahead of the mirror in 10% of the windows (median ratio 0.76), ahead of CURRENT in none (median 0.65) and ahead of SPY in 41% (median 0.96); it was ahead of VT in all of them (median 1.28). The "beta only" version (G60_BETA, 8.67%) is 1.3 points behind G60, and 0.9 with the SPMO intercept at zero: the factor funds are worth something over the market exposure they replace, but a large part of it is the proxy's own intercept.
 
 ![G60 against its mirror and CURRENT](assets/fig10-global-60-30-10.png)
 
@@ -238,7 +238,7 @@ RSST made 3.5 points a year more than SPY, and RSIT 3.3 more than VXUS, so the U
 | CURRENT | 0.144 | 0.053 | 7/8 | 0.17 | pass | fail |
 | SPY | 0.144 | 0.256 | 6/8 | -0.01 | pass | fail |
 
-Only MIRROR_GDE30 passes all five, and by a thin margin on the deflated Sharpe (0.040 against the 0.05 cut). G60 fails the deflated Sharpe (0.134) and has a bootstrap lower bound of 0.04 at 99.9%; CURRENT fails it by 0.003 (0.053). The deflated Sharpe is a floor: the weights of 60/30/10 and CURRENT were chosen by the author looking at 2000-2026, and the 24 ex-US variants of another legacy study (015) are not counted.
+The deflated-Sharpe and bootstrap gates of the library use the Sharpe without a risk-free rate (G60's is 0.59 there against 0.489 in excess of CASHX). Only MIRROR_GDE30 passes all five, and by a thin margin on the deflated Sharpe (0.040 against the 0.05 cut). G60 fails the deflated Sharpe (0.134) and has a bootstrap lower bound of 0.04 at 99.9%; CURRENT fails it by 0.003 (0.053). Of the two monitoring gates (the last 12 and 3 months), every portfolio fails the 3-month one and CURRENT also fails the 12-month one; they are read after promotion and do not enter the verdict. The deflated Sharpe is a floor: the weights of 60/30/10 and CURRENT were chosen by the author looking at 2000-2026, and the 24 ex-US variants of another legacy study (015) are not counted.
 
 **Costs, delay and cadence.** CAGR of each portfolio with no cost, at 2x and 3x the 5 bps, one session later and with yearly and daily rebalancing:
 
@@ -268,6 +268,16 @@ No ordering changes: G60 stays below its mirror and below CURRENT in every colum
 
 G60 trails its mirror in both halves (6.0% against 7.0% to 2012; 13.6% against 16.8% since), so the result is not one era. CURRENT leads G60 in both. The price of CURRENT is in the sleeve and the 35% GDE: it is the deepest of the six in COVID (-39.0%) and in 2022 (-15.7%).
 
+**The factor stand-ins.** The gaps that carry H6 and H7 (points a year), in the base, with the SPMO proxy's intercept at zero, and since 2019-09-26, when SPMO, AVUV, AVDV, AVEM and IDMO are all real funds:
+
+| variant | window | mirror - G60 | mirror - G60 (30% GDE) | CURRENT - G60 | G60_BETA - G60 |
+|---|---|---|---|---|---|
+| base | 1999-12-31 to 2026-11-27 | +2.09 | +1.52 | +3.68 | -1.30 |
+| SPMO intercept zero | 1999-12-31 to 2026-11-27 | +1.81 | +1.33 | +4.07 | -0.90 |
+| since 2019-09-26 | 2019-09-26 to 2026-11-27 | +2.23 | +1.64 | +3.45 | -1.58 |
+
+The signs and the order of H6 and H7 hold in every variant; the sizes move by 0.1 to 0.4 points.
+
 **The panel.** The VT proxy weight of 0.50 and 0.65 instead of 0.52:
 
 | US weight of the VT proxy | CAGR | max drawdown | CAGR above SPY, 10y | CAGR above SPY, 20y | median ratio, 20y |
@@ -280,7 +290,7 @@ The proxy weight moves VT's 10-year share by about 1 point; it matters more at 3
 
 ## What changed vs the original post
 
-There was no published post. The draft (`post/reddit.md` of the legacy study, never published) is the object of this section, plus the legacy study of the 60/30/10 (`global-60-30-10`, dead end). Numbers below are from the draft's own series: VTISIM, VXUSSIM and SPYSIM with no splice, 1969-12-31 to 2026-09-30, no expense ratio, yearly rebalanced mixes. 93 of 99 cells fall inside the registered tolerances (3 points on a share, 0.03 on a ratio, 0.3 points a year on a CAGR gap, 0.005 on a premium, 0.05 on a p):
+There was no published post. The draft (`post/reddit.md` of the legacy study, never published) is the object of this section, plus the legacy study of the 60/30/10 (`global-60-30-10`, dead end). Numbers below are from the draft's own series: VTISIM, VXUSSIM and SPYSIM with no splice, 1969-12-31 to 2026-09-30, no expense ratio, yearly rebalanced mixes. 104 of 110 cells fall inside the tolerances (registered: 3 points on a share and 0.03 on a ratio; ad hoc, written in `run.py` before the first run and not in `meta.yaml`: 0.3 points a year on a CAGR gap, 0.005 on a premium, 0.01 on its interval, 0.05 on a p, 0.03 on a correlation, 0.05 on the Spearman, 10% on a final wealth):
 
 | cell | draft | rebuilt | within tolerance |
 |---|---|---|---|
@@ -335,14 +345,24 @@ There was no published post. The draft (`post/reddit.md` of the legacy study, ne
 | VXUS over VTI, peak | 2.3 | 2.3 | yes |
 | VXUS over VTI, now | 0.32 | 0.316 | yes |
 | premium VTI-VXUS 1970-2026 | 0.02 | 0.0203 | yes |
+| interval low VTI-VXUS 1970-2026 | -0.017 | -0.0176 | yes |
+| interval high VTI-VXUS 1970-2026 | 0.057 | 0.0561 | yes |
 | p VTI-VXUS 1970-2026 | 0.28 | 0.283 | yes |
 | premium VTI-VXUS 1970-1997 | 0.011 | 0.0111 | yes |
+| interval low VTI-VXUS 1970-1997 | -0.057 | -0.0566 | yes |
+| interval high VTI-VXUS 1970-1997 | 0.075 | 0.0759 | yes |
 | p VTI-VXUS 1970-1997 | 0.74 | 0.737 | yes |
 | premium VTI-VXUS 1998-2026 | 0.029 | 0.0293 | yes |
+| interval low VTI-VXUS 1998-2026 | -0.006 | -0.00559 | yes |
+| interval high VTI-VXUS 1998-2026 | 0.061 | 0.0613 | yes |
 | p VTI-VXUS 1998-2026 | 0.09 | 0.0853 | yes |
 | premium VTI-VT 1970-2026 | 0.009 | 0.00709 | yes |
+| interval low VTI-VT 1970-2026 | -0.011 | -0.0112 | yes |
+| interval high VTI-VT 1970-2026 | 0.029 | 0.0244 | yes |
 | p VTI-VT 1970-2026 | 0.35 | 0.438 | no |
 | premium VTI-VXUS 1994-2026 | 0.046 | 0.0426 | yes |
+| interval low VTI-VXUS 1994-2026 | 0.009 | 0.00557 | yes |
+| interval high VTI-VXUS 1994-2026 | 0.081 | 0.0779 | yes |
 | p VTI-VXUS 1994-2026 | 0.01 | 0.0191 | yes |
 | M80_20 median 10y change (points a year) | -0.4 | -0.41 | yes |
 | M80_20 P10 10y change (points a year) | 0.3 | 0.298 | yes |
@@ -383,8 +403,9 @@ There was no published post. The draft (`post/reddit.md` of the legacy study, ne
 | CAPE tercile 3 median gap | 0.026 | 0.0259 | yes |
 | CAPE tercile 3 US wins | 0.63 | 0.631 | yes |
 | CAPE >= 35 starts | 34 | 34 | yes |
+| CAPE >= 35 median gap | -0.027 | -0.0274 | yes |
 
-The six cells outside are all about VT: the draft's VT is the reference site's own series, which the database lacks, so VT here is the 0.52/0.48 proxy of the two simulated series (its $10k ends at $2.57 million against the draft's $2.26 million; 7.5% of 30-year windows ahead of SPY against 1%). Everything that depends on VTI, VXUS or SPY alone reproduces.
+The six cells outside are all about VT: the draft's VT is the reference site's own series, which the database lacks, so VT here is the 0.52/0.48 proxy of the two simulated series (its $10k ends at $2.57 million against the draft's $2.26 million; 7.5% of 30-year windows ahead of SPY against 1%). Every compared cell that depends on VTI, VXUS or SPY alone reproduces (the draft's real-terms drawdown durations are not compared: its figure is the longest stretch under water, not the deepest episode).
 
 The legacy study of the applied test, pre-tax, to 2026-09-30, rebuilt on the same window (CAGR, Sharpe, maximum drawdown; the legacy Sharpe may use another convention):
 
@@ -400,7 +421,7 @@ The legacy study of the applied test, pre-tax, to 2026-09-30, rebuilt on the sam
 
 Why the rebuild is not identical:
 
-- **Ex-US proxies and no factor premium.** The legacy work used Ken French ex-US factors for AVDV and VEA/VWO series; here IDMO, AVDV and AVEM are VXUS less an expense ratio before their launches, and G60's two ex-US factor sleeves therefore carry no premium before 2016 and 2019. The legacy G60 is 10.10%, here 10.51%.
+- **Ex-US proxies and no factor premium.** The legacy work used Ken French ex-US factors for AVDV and VEA/VWO series; here IDMO, AVDV and AVEM are VXUS less an expense ratio before their launches, so G60's ex-US factor sleeves carry no premium before 2016 and 2019. The legacy G60 is 10.10%, here 10.51%: higher despite the missing ex-US premium, so the gap comes from elsewhere (the SPMO intercept, the RSIT construction, the sleeve rules), and the stand-ins are not isolated one by one.
 - **RSIT** is built (VXUS plus the trend leg), not a fund.
 - **The window ends 2026-11-27**, two months after the legacy's; the legacy tables on its own window are the rows above.
 - **No tax.** The legacy decisions are after a 15% Brazilian tax (-4.3 and -1.0 points); this study has no tax model, so the comparison is with the legacy pre-tax numbers (-4.8).
@@ -412,16 +433,16 @@ Why the rebuild is not identical:
 
 ## Conclusion / what I'd run
 
-The descriptive result is the strongest part: over 1970 to 2026 the US beat ex-US stocks by 2.07 points a year, with an interval from -1.7 to +5.5, and the win rate of ex-US falls steadily with the horizon. A holder of a 20% slice paid about 0.4 points a year at the median and bought a slightly better floor. The study does not recommend a portfolio: no fund here was chosen by a test that survived the family's n, and the one portfolio that passes the five gates (MIRROR_GDE30) is a US-only mirror with gold. On the applied question, the global 60/30/10 loses to the portfolio the legacy work kept (-3.7 points a year before tax) and to its US-only mirror (-2.1 points; -1.5 with 30% GDE), in both halves of the period, which agrees with the legacy rejection. What I would run next: nothing of this as a fixed allocation; I would carry the finding, that geography has been the expensive part of the 60/30/10, into the study that compares the stacked international funds (015 in the migration order), with RSIT's real history when it has more than a year.
+The descriptive result is the strongest part: over 1970 to 2026 the US beat ex-US stocks by 2.07 points a year, with an interval from -1.7 to +5.5, and the win rate of ex-US falls with the horizon beyond 10 years (42%, 34%, 39%, 40%, 22%, 11%, 0% at 1 to 30 years). A holder of a 20% slice paid about 0.4 points a year at the median and bought a better floor at 3 and 10 years only, on the levels reading. The study does not recommend a portfolio: no fund here was chosen by a test that survived the family's n, and the one portfolio that passes the five gates (MIRROR_GDE30) is a US-only mirror with gold. On the applied question, the global 60/30/10 loses to the portfolio the legacy work kept (-3.7 points a year before tax) and to its US-only mirror (-2.1 points; -1.5 with 30% GDE), in both halves of the period, which agrees with the legacy rejection; the size of the mirror gap depends on the stand-ins (1.3 to 2.2 points across the variants). What I would run next: nothing of this as a fixed allocation; I would carry the finding, that geography has been the expensive part of the 60/30/10, into the study that compares the stacked international funds (015 in the migration order), with RSIT's real history when it has more than a year of it.
 
 ## Caveats
 
 - **The bars were fixed after reading the draft and the legacy.** They test the reconstruction, not a fresh claim; the family of 22 includes 8 legacy cells and is a floor for the deflated Sharpe.
 - **Overlapping windows.** The shares are of overlapping windows; the independent counts (5.7 at 10 years, 1.9 at 30) are the honest sample size.
 - **H4 depends on a reading.** The registered wording passes; the paired reading fails (see the section above). The report prints both.
-- **Funds with no real history.** RSIT is one year old and a built series here; IDMO, AVDV and AVEM are VXUS less an expense ratio before their launches and carry no ex-US factor premium; SPMO before 2015 is a proxy (study 007's R2 of 0.24); RSSTSIM is a proxy before 2023 (study 006: R2 0.874 against its components); VT before 2008 is a proxy.
+- **Funds with no real history.** RSIT is seven months old and a built series here; IDMO, AVDV and AVEM are VXUS less an expense ratio before their launches and carry no ex-US factor premium; SPMO before 2015 is a proxy (study 007's R2 of 0.24); RSSTSIM is a proxy before 2023 (study 006: R2 0.874 against its components); VT before 2008 is a proxy.
 - **Simulated ex-US before 1996** is the same as the developed-market series; it closes before New York (see Data & method).
-- **No tax and no Brazilian currency.** USD, before the 15% tax; the programme models none for this study.
+- **No tax and no Brazilian currency.** USD, before the 15% tax; the program models none for this study.
 - **Expense ratios before launch** are not charged on VTI, VXUS and SPY (0.03% to 0.09% a year); at 0.06% over 56 years that is about 3% of final wealth.
 - **Due diligence** (dates are the pages' own; nothing here is a recommendation). VXUS: Vanguard Total International Stock ETF, expense ratio 0.05%, tracks the FTSE Global All Cap ex US Index, inception 2011-01-26, about $162 billion of ETF-class assets (stockanalysis.com, read 2026-12-08, no as-of date; the Vanguard fact sheet of 2026-09-30 shows $163.2 billion for the ETF class and $649.3 billion for the fund). VT: Vanguard Total World Stock ETF, 0.06%, tracks the FTSE Global All Cap Index by sampling, inception 2008-06-24, about $84 billion on stockanalysis.com (2026-12-08) and about $102 billion on Yahoo Finance (2026-09-25): the sources disagree and the page that the issuer would settle it could not be read. RSIT: Return Stacked International Stocks & Managed Futures ETF, net and gross expense ratio 0.98%, $82.43 million of net assets, inception 2026-05-06, all from the issuer's own page as of 2026-12-07; its exposure is 100% international equity plus 100% managed futures (SG Trend Index, ReSolve as advisor); the page states no closure risk, but at $82 million and seven months old closure is a risk to price in. VTI, SPMO, AVUV, IDMO, AVDV, AVEM, UPRO, IEF, GDE and RSST appear as history or as stand-ins and did not get a new due diligence here; the 2026 figures for RSST, GDE, SPMO and AVUV are in studies 005, 006 and 007.
 

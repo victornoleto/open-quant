@@ -88,7 +88,7 @@ def test_the_gates_are_the_five_required_ones_and_the_overall_is_recomputed():
 
 def test_the_parity_with_the_draft_and_the_legacy_study_is_recorded():
     d = SUMMARY["parity"]["draft"]
-    assert d["window"] == ["1969-12-31", "2026-09-30"] and (d["n_within"], d["n"]) == (93, 99)
+    assert d["window"] == ["1969-12-31", "2026-09-30"] and (d["n_within"], d["n"]) == (104, 110)
     assert {c["cell"] for c in d["cells"] if not c["within"]} == {"VT CAGR above SPY, 20y", "VT CAGR above SPY, 30y", "VT wealth ratio median, 20y", "VT wealth ratio median, 30y",
                                                                   "$10k final, VT ($ million)", "p VTI-VT 1970-2026"}        # the draft's VT is the site's own series, not in the store
     g = SUMMARY["parity"]["legacy_global"]
@@ -101,6 +101,14 @@ def test_the_sleeve_and_the_stand_in_funds_are_recorded():
     assert a["info"]["avem_first"] == "2019-09-19" and a["info"]["er_pre"]["UPRO"] == 0.91
     assert 0.5 < a["sleeve"]["share_days_on_upro"] < 0.9 and a["sleeve"]["switches"] > 10
     assert SUMMARY["stacked"]["by_construction"] is True and SUMMARY["stacked"]["trend_leg_correlation"] == pytest.approx(1.0, abs=1e-9)
+
+
+def test_the_stand_in_variants_keep_the_signs_of_h6_and_h7():
+    v = SUMMARY["robustness"]["applied_variants"]
+    assert set(v) == {"base", "SPMO intercept zero", "since 2019-09-26"}
+    for k, x in v.items():
+        assert x["mirror_minus_g60"] > 0 and x["mirror_gde30_minus_g60_gde30"] > 0 and x["current_minus_g60"] > 0.02, k
+    assert round(100 * v["SPMO intercept zero"]["mirror_minus_g60"], 2) == 1.81 and round(100 * v["since 2019-09-26"]["mirror_minus_g60"], 2) == 2.23
 
 
 def test_the_vxussim_lag_is_the_registered_one():

@@ -82,12 +82,11 @@ DRAFT = {
         "M80_20": (-0.4, 0.3, -0.8, -0.3), "M60_40": (-0.9, -0.2, -1.7, -0.7), "M40_60": (-1.4, -0.6, -2.7, -1.1), "M20_80": (-2.0, -1.6, -3.7, -1.7),
         "VXUS": (-2.7, -2.7, -4.8, -2.4)},
     "drawdown": {"VTI": -0.55, "SPY": -0.55, "VT": -0.58, "VXUS": -0.61},
-    "drawdown_real_months": {"VTI": 154, "SPY": 157, "VT": 124, "VXUS": 122},
     "correlation": {"1970": 0.52, "1980": 0.50, "1990": 0.51, "2000": 0.85, "2010": 0.85, "2020": 0.86, "last": 0.72},
     "cape": {"terciles_n": (187, 187, 188), "terciles_median": (-0.015, 0.074, 0.026), "terciles_us_wins": (0.38, 0.83, 0.63), "spearman": 0.17, "ge35_n": 34, "ge35_median": -0.027},
 }
 # The legacy study of the applied test (global-60-30-10, status dead-end), 1999-12-31 to 2026-09-30, monthly, 5 bps, before the Brazilian
-# tax: CAGR, Sharpe, maximum drawdown, worst point against SPY (its "atual" is CURRENT here, "so beta" is G60_BETA).
+# tax: CAGR, Sharpe, maximum drawdown (the legacy study's "current" portfolio is CURRENT here and its "beta only" one is G60_BETA).
 LEGACY_GLOBAL = {"SPY": (0.0834, 0.48, -0.551), "VT": (0.0708, 0.39, -0.584), "CURRENT": (0.1492, 0.68, -0.413), "G60_BETA": (0.0922, 0.48, -0.537),
                  "G60": (0.1010, 0.52, -0.529), "G60_GDE30": (0.1193, 0.61, -0.505), "MIRROR_GDE30": (0.1288, 0.67, -0.473)}
 LEGACY_DECISIONS = {"CURRENT_to_G60_after_tax": -0.043, "CURRENT_to_G60_before_tax": -0.0482, "MIRROR_GDE30_to_G60_GDE30_after_tax": -0.010}
@@ -280,12 +279,13 @@ def vxussim_lag(px: pd.DataFrame) -> dict:
 
 # ---- the applied portfolios -------------------------------------------------------------------------
 
-def applied_funds(px: pd.DataFrame, mom: pd.Series) -> tuple[pd.DataFrame, dict]:
-    """The fund frame of the applied test on its common sessions: study 007's funds plus VXUS, VT, IEF, RSIT, IDMO, AVDV, AVEM and the SMA sleeve."""
+def applied_funds(px: pd.DataFrame, mom: pd.Series, spmo_alpha: bool = True) -> tuple[pd.DataFrame, dict]:
+    """The fund frame of the applied test on its common sessions: study 007's funds plus VXUS, VT, IEF, RSIT, IDMO, AVDV, AVEM and the SMA sleeve.
+    `spmo_alpha` False drops the intercept of the SPMO proxy (study 007's sensitivity)."""
     rules = C7.er_rules(px)
     er_pre = {f: r["deducted"] for f, r in rules.items()}
     spmo_fit = C7.fit_spmo(px["SPYSIM"].dropna(), px["SPMO"].dropna(), mom, "2015-10-13", "2026-09-30")
-    base = C7.build_funds(px, mom, er_pre, spmo_fit)
+    base = C7.build_funds(px, mom, er_pre, spmo_fit, spmo_alpha)
     idx = base.index
     if idx[0] != pd.Timestamp(str(META["datasets"]["start"]["applied"])):
         raise ValueError(f"the funds start on {idx[0].date()}, not on the registered base day {META['datasets']['start']['applied']}")
@@ -401,6 +401,19 @@ def applied_block(funds: pd.DataFrame, info: dict) -> tuple[dict, dict]:
     return out, {"allc": allc, "funds": funds}
 
 
+def applied_variants(px: pd.DataFrame, mom: pd.Series, funds: pd.DataFrame) -> dict:
+    """CAGR of the six portfolios and the three gaps that carry H6 and H7 in the base, with the SPMO proxy's intercept at zero, and over the
+    window since 2019-09-26 when every factor fund (SPMO, AVUV, AVDV, AVEM, IDMO) is a real fund."""
+    f0, _ = applied_funds(px, mom, spmo_alpha=False)
+    out = {}
+    for tag, f in (("base", funds), ("SPMO intercept zero", f0), ("since 2019-09-26", funds.loc["2019-09-26":])):
+        cagr = {n: R5.headline(curve(n, f, COST), f["TBILL"])["cagr"] for n in C.APPLIED}
+        out[tag] = {"window": [str(f.index[0].date()), str(f.index[-1].date())], "cagr": cagr, "mirror_minus_g60": cagr["US_MIRROR"] - cagr["G60"],
+                    "mirror_gde30_minus_g60_gde30": cagr["MIRROR_GDE30"] - cagr["G60_GDE30"], "current_minus_g60": cagr["CURRENT"] - cagr["G60"],
+                    "g60_beta_minus_g60": cagr["G60_BETA"] - cagr["G60"]}
+    return out
+
+
 def sleeve_summary(funds: pd.DataFrame) -> dict:
     return {"cagr": float(funds["SLEEVE"].iloc[-1] ** (365.25 / (funds.index[-1] - funds.index[0]).days) - 1)}
 
@@ -479,6 +492,8 @@ def draft_parity(blk: dict) -> dict:
     for tag, (p, lo, hi, pv, yrs) in d["premium"].items():
         b = blk["premium"][tag]
         cell(f"premium {tag}", p, b["premium"], 0.005)
+        cell(f"interval low {tag}", lo, b["ci_low"], 0.01)
+        cell(f"interval high {tag}", hi, b["ci_high"], 0.01)
         cell(f"p {tag}", pv, b["p"], 0.05)
     for name, (m10, p10, p30, m30) in d["mixes"].items():
         md = blk["mix_deltas"][name]
@@ -498,6 +513,7 @@ def draft_parity(blk: dict) -> dict:
         cell(f"CAPE tercile {k + 1} median gap", cp["terciles_median"][k], blk["cape"]["terciles"][k]["median_gap"], 0.01)
         cell(f"CAPE tercile {k + 1} US wins", cp["terciles_us_wins"][k], blk["cape"]["terciles"][k]["us_wins"], t["share"])
     cell("CAPE >= 35 starts", cp["ge35_n"], blk["cape"]["ge35"]["n"], 2)
+    cell("CAPE >= 35 median gap", cp["ge35_median"], blk["cape"]["ge35"]["median_gap"], 0.01)
     return {"window": blk["window"], "cells": cells, "n_within": int(sum(bool(c["within"]) for c in cells)), "n": len(cells)}
 
 
@@ -573,6 +589,7 @@ def run() -> tuple[dict, dict]:
     t = tick("applied funds", t0)
     app, extra_app = applied_block(funds, info)
     stk = stacked_block(funds)
+    robust["applied_variants"] = applied_variants(px, mom, funds)
     t = tick("applied portfolios", t0)
 
     out = {"rolling": base, "applied": app, "stacked": stk, "parity": {"draft": par, "legacy_global": app.pop("legacy_parity")}, "robustness": robust,
@@ -777,6 +794,12 @@ def parity_table(s: dict) -> str:
     return markdown_table(rows, list(rows[0]))
 
 
+def variants_table(s: dict) -> str:
+    rows = [{"variant": k, "window": f"{v['window'][0]} to {v['window'][1]}", "mirror - G60": f"{100 * v['mirror_minus_g60']:+.2f}", "mirror - G60 (30% GDE)": f"{100 * v['mirror_gde30_minus_g60_gde30']:+.2f}",
+             "CURRENT - G60": f"{100 * v['current_minus_g60']:+.2f}", "G60_BETA - G60": f"{100 * v['g60_beta_minus_g60']:+.2f}"} for k, v in s["robustness"]["applied_variants"].items()]
+    return markdown_table(rows, list(rows[0]))
+
+
 def vt_weight_table(s: dict) -> str:
     rows = []
     for w, v in s["robustness"]["vt_us_weight"].items():
@@ -787,7 +810,7 @@ def vt_weight_table(s: dict) -> str:
 
 
 TABLES = (scoreboard_table, headline_table, premium_table, regimes_table, mixes_table, drawdowns_table, cape_table, stacked_table, applied_table, gates_table, robustness_table, periods_table,
-          legacy_table, parity_table, vt_weight_table)
+          legacy_table, parity_table, vt_weight_table, variants_table)
 
 
 def main() -> None:
