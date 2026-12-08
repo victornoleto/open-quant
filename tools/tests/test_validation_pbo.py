@@ -52,11 +52,13 @@ def test_errors(r, blocks, needle):
         pbo(r, n_blocks=blocks)
 
 
-def naive_pbo(r, n_blocks):
+def naive_pbo(r, n_blocks, stat="sharpe"):
     """Reference: the split-by-split loop of the CSCV definition."""
     from itertools import combinations
 
     def sr(m):
+        if stat == "mean":
+            return m.mean(axis=0)
         sd = m.std(axis=0)
         return np.divide(m.mean(axis=0), sd, out=np.zeros(m.shape[1]), where=sd > 1e-12)
 
@@ -89,3 +91,37 @@ def test_is_fast_enough_for_the_power_simulator():
     t0 = time.perf_counter()
     pbo(noise(t=5040, n=20))
     assert time.perf_counter() - t0 < 1.0
+
+
+@pytest.mark.parametrize("t, n, blocks, seed", [(401, 6, 8, 0), (1000, 20, 10, 1)])
+def test_mean_matches_the_split_by_split_definition(t, n, blocks, seed):
+    r = noise(t=t, n=n, seed=seed)
+    r[:, 0] += 0.002 * seed
+    want, logits = naive_pbo(r, blocks, stat="mean")
+    got = pbo(r, n_blocks=blocks, stat="mean")
+    assert got["pbo"] == want
+    np.testing.assert_allclose(got["logits"], logits, rtol=1e-9)
+
+
+def test_mean_finds_the_planted_advantage_and_reports_the_winner_in_and_out_of_sample():
+    r = noise(t=800, n=30)
+    r[:, 7] += 0.004
+    out = pbo(r, n_blocks=8, stat="mean")
+    assert out["pbo"] < 0.05
+    assert len(out["is_best"]) == len(out["oos_best"]) == out["n_combinations"]
+    assert 0.5 * 0.004 < np.mean(out["oos_best"]) <= np.mean(out["is_best"]) * 1.5   # the edge survives out of sample
+    assert np.mean(out["oos_best"]) == pytest.approx(0.004, abs=0.0015)
+
+
+def test_mean_and_sharpe_can_disagree():
+    # column 0 grows more, column 1 is steadier: the mean picks 0, the Sharpe picks 1
+    t = 400
+    wobble = np.tile([0.03, -0.01], t // 2)
+    r = np.column_stack([wobble + 0.002, np.full(t, 0.001) + np.random.default_rng(2).normal(0, 0.0002, t),
+                         np.random.default_rng(3).normal(0, 0.01, t), np.random.default_rng(4).normal(0, 0.01, t)])
+    assert pbo(r, n_blocks=4, stat="mean")["oos_best"] != pbo(r, n_blocks=4)["oos_best"]
+
+
+def test_unknown_stat():
+    with pytest.raises(ValueError, match="stat"):
+        pbo(noise(t=100, n=5), n_blocks=4, stat="median")

@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, cross_signal, ema, ma_signal,
+from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, band_grid, cross_signal, ema, ma_signal,
                                     percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, vol_rank_signal,
                                     vol_signal)
 
@@ -404,3 +404,63 @@ def test_signals_are_zero_one_aligned_ints(name, values):
     assert out.index.equals(px.index)
     assert out.dtype == int
     assert set(out.unique()) <= {0, 1}
+
+
+# ---------- band_grid: every column is the single-pair signal ----------
+
+def walk(n=600, seed=0) -> pd.Series:
+    r = np.random.default_rng(seed).normal(0.0003, 0.012, n)
+    return series(100 * np.cumprod(1 + r))
+
+
+@pytest.mark.parametrize("kind", ["sma", "ema"])
+def test_band_grid_columns_equal_ma_signal(kind):
+    px = walk()
+    enters, exits = [0.0, 0.005, 0.02, 0.04], [0.0, 0.01, 0.03, 0.08]
+    grid = band_grid(px, 50, kind=kind, enters=enters, exits=exits)
+    assert grid.dtypes.eq(np.int8).all() and grid.index.equals(px.index)
+    assert list(grid.columns) == [(e, x) for e in enters for x in exits] and grid.columns.names == ["enter", "exit"]
+    for e in enters:
+        for x in exits:
+            want = ma_signal(px, 50, kind=kind, enter=e, exit=x)
+            np.testing.assert_array_equal(grid[(e, x)].to_numpy(), want.to_numpy())
+
+
+def test_band_grid_exact_edges_fall_where_ma_signal_puts_them():
+    # the average of [100, 100] is exactly 100: a close of 104 is on the upper edge, 97 on the lower one
+    px = series([100, 100, 104, 104.0001, 97.0001, 97, 100])
+    grid = band_grid(px, 2, enters=[0.0, 0.04], exits=[0.0, 0.03])
+    for (e, x), col in grid.items():
+        np.testing.assert_array_equal(col.to_numpy(), ma_signal(px, 2, enter=e, exit=x).to_numpy())
+
+
+def test_band_grid_is_off_through_the_warm_up():
+    grid = band_grid(walk(120), 100, enters=[0.0], exits=[0.0])
+    assert grid.iloc[:99].to_numpy().sum() == 0
+
+
+def test_band_grid_does_not_look_ahead():
+    px = walk(300)
+    cut = band_grid(px.iloc[:200], 50, enters=[0.0, 0.03], exits=[0.0, 0.03])
+    full = band_grid(px, 50, enters=[0.0, 0.03], exits=[0.0, 0.03]).iloc[:200]
+    pd.testing.assert_frame_equal(cut, full)
+
+
+@pytest.mark.parametrize("kwargs, error, needle", [
+    ({"enters": [], "exits": [0.0]}, ValueError, "enters"),
+    ({"enters": [[0.0]], "exits": [0.0]}, ValueError, "enters"),
+    ({"enters": [0.0], "exits": []}, ValueError, "exits"),
+    ({"enters": [-0.01], "exits": [0.0]}, ValueError, "enter band"),
+    ({"enters": [0.0], "exits": [1.0]}, ValueError, "exit band"),
+    ({"enters": [0.0], "exits": [0.0], "kind": "wma"}, ValueError, "kind"),
+])
+def test_band_grid_errors(kwargs, error, needle):
+    with pytest.raises(error, match=needle):
+        band_grid(walk(60), 10, **kwargs)
+
+
+def test_band_grid_validates_the_series_and_the_window():
+    with pytest.raises(ValueError, match="non-positive"):
+        band_grid(series([1, 0, 2]), 2, enters=[0.0], exits=[0.0])
+    with pytest.raises(TypeError, match="integer"):
+        band_grid(walk(60), 2.5, enters=[0.0], exits=[0.0])

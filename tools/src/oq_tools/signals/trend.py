@@ -4,7 +4,8 @@ cap, Aroon, Wilder's RSI, the AR(1) of returns and the percentile of the volatil
 Two layers. The indicators (`sma`, `ema`, `roc`, `realized_vol`, `aroon`, `rsi`, `ar1`, `percentile_rank`) are floats
 that are NaN while the window fills. The signals (`band`, `ma_signal`, `cross_signal`, `roc_signal`, `vol_signal`,
 `aroon_signal`, `rsi_signal`, `ar1_signal`, `vol_rank_signal`) are 0/1 ints on the input index, 0 through the warm-up,
-and causal: truncating the series, or rewriting its future, never changes an earlier value.
+and causal: truncating the series, or rewriting its future, never changes an earlier value. `band_grid` is `ma_signal`
+for a whole grid of entry and exit bands at once (a 0/1 `int8` frame, one column per pair).
 
 Hysteresis (`band`): the state turns on when the value is strictly above `reference · (1 + enter)`, turns off when
 it is at or below `reference · (1 − exit)`, and holds in between; it starts off. With `enter = exit = 0` that is the
@@ -69,8 +70,15 @@ def _kind(kind: str) -> None:
 def _hold(on: np.ndarray, off: np.ndarray, index: pd.Index) -> pd.Series:
     """The state after each day: 1 where `on`, 0 where `off`, the previous state elsewhere, 0 before the first. `on`
     and `off` must never both be true."""
-    state = pd.Series(np.where(on, 1.0, np.where(off, 0.0, np.nan)), index)
-    return state.ffill().fillna(0).astype(int)
+    return pd.Series(_hold_rows(on, off), index)
+
+
+def _hold_rows(on: np.ndarray, off: np.ndarray) -> np.ndarray:
+    """`_hold` on the rows of an array: `on` and `off` are T or T × N booleans, the state is the same shape, int."""
+    row = np.arange(len(on)).reshape((-1,) + (1,) * (on.ndim - 1))
+    last = np.maximum.accumulate(np.where(on | off, row, -1), axis=0)  # the last row that decided, -1 before the first
+    state = np.take_along_axis(on.astype(np.int8), np.maximum(last, 0), axis=0)
+    return np.where(last >= 0, state, 0).astype(int)
 
 
 def band(value: pd.Series, reference: pd.Series, enter: float = 0.0, exit: float = 0.0) -> pd.Series:
@@ -118,6 +126,35 @@ def ma_signal(prices: pd.Series, n: int, *, kind: str = "sma", enter: float = 0.
     _int("n", n, 1)
     _kind(kind)
     return band(prices, _average(prices, n, kind), enter, exit)
+
+
+def _levels(values, name: str) -> np.ndarray:
+    levels = np.asarray(values, float)
+    if levels.ndim != 1 or levels.size == 0:
+        raise ValueError(f"{name} must be a non-empty list of fractions (0.04 is 4%), got {values!r}")
+    return levels
+
+
+def band_grid(prices: pd.Series, n: int, *, kind: str = "sma", enters, exits) -> pd.DataFrame:
+    """`ma_signal(prices, n, kind=kind, enter=e, exit=x)` for every pair of `enters` × `exits` at once: the average is
+    computed once and the hysteresis runs on the whole T × (len(enters) · len(exits)) matrix, without a loop over the
+    pairs. The columns are a MultiIndex `(enter, exit)`, enter-major, and each one is identical to the single-pair
+    signal (0/1 `int8`; the same float edges, so an exact tie falls on the same side)."""
+    _check_prices(prices)
+    _int("n", n, 1)
+    _kind(kind)
+    enters, exits = _levels(enters, "enters"), _levels(exits, "exits")
+    for e in enters:
+        _bands(e, 0.0)
+    for x in exits:
+        _bands(0.0, x)
+    close, ref = prices.to_numpy(float)[:, None], _average(prices, n, kind).to_numpy(float)[:, None]
+    on = close > ref * (1 + enters)                 # T × len(enters)
+    off = ~(close > ref * (1 - exits))              # T × len(exits); not "<=": a NaN average turns the state off
+    shape = (len(prices), len(enters), len(exits))
+    state = _hold_rows(np.broadcast_to(on[:, :, None], shape), np.broadcast_to(off[:, None, :], shape))
+    columns = pd.MultiIndex.from_product([enters, exits], names=["enter", "exit"])
+    return pd.DataFrame(state.reshape(len(prices), -1).astype(np.int8), prices.index, columns)
 
 
 def cross_signal(prices: pd.Series, fast: int, slow: int, *, kind: str = "sma", enter: float = 0.0,

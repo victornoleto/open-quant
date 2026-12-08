@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from oq_tools.signals.composite import dip_shield, rearm, recession_alarm, vote
+from oq_tools.signals.composite import confirm, dip_shield, rearm, recession_alarm, vote
 from oq_tools.signals.trend import ar1_signal, ma_signal, vol_signal
 
 
@@ -330,3 +330,40 @@ def test_signals_are_zero_one_aligned_ints(name, values):
     assert out.index.equals(px.index)
     assert out.dtype == int
     assert set(out.unique()) <= {0, 1}
+
+
+# ---------- confirm: k closes in a row ----------
+
+def test_confirm_by_hand():
+    s = series([0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1], "2001-01-01").astype(int)
+    assert confirm(s, 1).tolist() == s.tolist()
+    # k = 2: on after two 1s in a row, off after two 0s in a row
+    assert confirm(s, 2).tolist() == [0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+    assert confirm(s, 3).tolist() == [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0]
+
+
+@pytest.mark.parametrize("k", [1, 2, 3, 5])
+def test_confirm_is_the_vote_over_the_state_and_its_lags(k):
+    rng = np.random.default_rng(k)
+    state = pd.DataFrame(rng.integers(0, 2, (300, 4)), pd.bdate_range("2000-01-03", periods=300), columns=list("abcd"))
+    got = confirm(state, k)
+    assert got.shape == state.shape and list(got.columns) == list("abcd")
+    for c in state:
+        votes = pd.concat([state[c].shift(i) for i in range(k)], axis=1).fillna(0).astype(int)
+        pd.testing.assert_series_equal(got[c], vote(votes, k, k_exit=1), check_names=False)
+        pd.testing.assert_series_equal(confirm(state[c], k), got[c], check_names=False)
+
+
+def test_confirm_longer_than_the_series_never_turns_on():
+    assert confirm(series([1, 1, 1], "2001-01-01").astype(int), 5).tolist() == [0, 0, 0]
+
+
+def test_confirm_rejects_what_it_cannot_read():
+    with pytest.raises(TypeError, match="Series or DataFrame"):
+        confirm([0, 1, 1], 2)
+    with pytest.raises(ValueError, match="NaN"):
+        confirm(series([0, np.nan, 1]), 2)
+    with pytest.raises(ValueError, match="0 and 1"):
+        confirm(series([0, 2, 1]), 2)
+    with pytest.raises(ValueError, match="at least 1"):
+        confirm(series([0, 1]).astype(int), 0)

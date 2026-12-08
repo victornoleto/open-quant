@@ -1,4 +1,5 @@
-"""Composite signals: a k-of-n vote with hysteresis, the recession alarm, dip+shield and the rearm window.
+"""Composite signals: a k-of-n vote with hysteresis, the k-closes confirmation of a state, the recession alarm, dip+shield
+and the rearm window.
 
 Same contract as `oq_tools.signals.trend`: daily in, 0/1 `int` out on the same index, causal (truncating the inputs,
 or rewriting their future, never changes an earlier value), 0 through the warm-up. They build on the trend signals,
@@ -13,7 +14,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from oq_tools.signals.trend import _check_prices, _check_series, _hold, _int, realized_vol, rsi
+from oq_tools.signals.trend import _check_prices, _check_series, _hold, _hold_rows, _int, realized_vol, rsi
 from oq_tools.signals.trend import sma as _sma
 
 
@@ -55,6 +56,22 @@ def vote(votes: pd.DataFrame, k: int, *, k_exit: int | None = None) -> pd.Series
     if k_exit > k:
         raise ValueError(f"k_exit ({k_exit}) must not be above k ({k}): the state would turn on and off at once")
     return _hold(counts >= k, counts < k_exit, votes.index)
+
+
+def confirm(state: pd.Series | pd.DataFrame, k: int) -> pd.Series | pd.DataFrame:
+    """The 0/1 `state` (a series, or a frame with one state per column) that only switches after `k` closes in a row on
+    the other side: on once the last `k` values are all 1, off once they are all 0, held in between, 0 at the start.
+    The same as `vote` over the state and its `k − 1` lags with `k_exit = 1` (days before the start count as 0), but one
+    rolling sum for every column at once. `k = 1` returns the state itself."""
+    if not isinstance(state, (pd.Series, pd.DataFrame)):
+        raise TypeError(f"state must be a pandas Series or DataFrame of 0/1, got {type(state).__name__}")
+    k = _int("k", k, 1)
+    flat = _binary(state, "state")
+    total = np.cumsum(flat, axis=0)
+    last_k = total.copy()
+    last_k[k:] -= total[:-k]                         # the sum of the last k values (fewer at the start)
+    out = _hold_rows(last_k >= k, last_k == 0)
+    return pd.Series(out, state.index) if isinstance(state, pd.Series) else pd.DataFrame(out, state.index, state.columns)
 
 
 # ---------- rearm window ----------
