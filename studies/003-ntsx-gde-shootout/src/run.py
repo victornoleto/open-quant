@@ -217,6 +217,7 @@ def periods(eq: pd.Series, bench: pd.Series, cash: pd.Series, name: str) -> dict
     for key, (a, b) in META["bars"]["sub_periods"].items():
         out[key] = headline(eq.loc[str(a):None if b is None else str(b)], cash)
     out["from_2000_peak"] = headline(eq.loc[PEAK:], cash)
+    out["to_post_date"] = headline(eq.loc[:POST_END], cash)   # the rebuilt version over the post's own window
     if name != BENCH_NAME:
         out["from_2000_peak"]["relative"] = relative_summary(relative_equity(eq.loc[PEAK:], bench.loc[PEAK:]), warmup=0)
     return out
@@ -263,6 +264,7 @@ def run() -> tuple[dict, dict]:
         item["gates"] = {"passes": g["passes"], "overall_pass": g["overall_pass"], "detail": g["gates"]}
         out["strategies"][name] = item
     out["edit"] = {"portfolios": {n: headline(edit_curves[n]["base"], cash) for n in NAMES}}
+    out["edit"]["to_post_date"] = {n: headline(edit_curves[n]["base"].loc[:POST_END], cash) for n in NAMES}
     out["edit"]["sharpe_gain"] = out["edit"]["portfolios"][EDIT]["sharpe"] - out["edit"]["portfolios"][BLEND]["sharpe"]
     out["edit"]["drawdown_gain"] = out["edit"]["portfolios"][EDIT]["max_drawdown"] - out["edit"]["portfolios"][BLEND]["max_drawdown"]
     out["edit"]["robustness"] = {v: {"blend": headline(edit_curves[BLEND][v], cash), "edit": headline(edit_curves[EDIT][v], cash)}
@@ -409,7 +411,8 @@ def parity_headline_table(s: dict) -> str:
         for k, p in post.items():
             rows.append({"Portfolio": n, "Metric": TOLERANCE_LABEL[k], "Post": _cell(k, p),
                          "Parity": _cell(k, v["headline"][k]), "Within tolerance": "yes" if v["within_tolerance"][k] else "no",
-                         "Rebuilt": _cell(k, s["strategies"][n]["headline"][k])})
+                         "Rebuilt to 2026-04-24": _cell(k, s["strategies"][n]["periods"]["to_post_date"][k]),
+                         "Rebuilt to 2026-11-27": _cell(k, s["strategies"][n]["headline"][k])})
     return markdown_table(rows, list(rows[0]))
 
 
@@ -442,7 +445,8 @@ def parity_edit_table(s: dict) -> str:
         for k, p in zip(("sharpe_rf0", "cagr", "max_drawdown"), post):
             rows.append({"Portfolio": n, "Metric": TOLERANCE_LABEL[k], "Post (edit image)": _cell(k, p),
                          "Parity": _cell(k, v["headline"][k]), "Within tolerance": "yes" if v["within_tolerance"][k] else "no",
-                         "Rebuilt": _cell(k, s["edit"]["portfolios"][n][k])})
+                         "Rebuilt to 2026-04-24": _cell(k, s["edit"]["to_post_date"][n][k]),
+                         "Rebuilt to 2026-11-27": _cell(k, s["edit"]["portfolios"][n][k])})
     return markdown_table(rows, list(rows[0]))
 
 
