@@ -2,7 +2,7 @@
 title: "The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026"
 slug: 006-return-stacked-core
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1u8ipif/returnstacked_core_the_trendgold_dial_rsst_vs_gde/

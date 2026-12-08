@@ -36,4 +36,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### return-stacking
 
-- [006 · The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026](006-return-stacked-core/REPORT.md) — draft
+- [006 · The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026](006-return-stacked-core/REPORT.md) — published
