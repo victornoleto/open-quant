@@ -7,3 +7,10 @@ relative-equity-lens:
     the QLD/ZROZ rotations beat SPY less often, and the HFEA basket fails both lenses.
   differs_from: none (first family of the program)
   power: 0.558 (five required gates, 40 years, Sharpe 0.5, n 3)
+static-leverage-blends:
+  opened: 2026-12-08
+  hypothesis: >
+    Static, yearly-rebalanced stacks of return-stacked funds (NTSX, GDE) beat SPY and the SSO/ZROZ/GLD mix on Sharpe
+    and on the rolling-window floor from 1986, and a 25% managed-futures sleeve (KMLM) improves the blend further.
+  differs_from: relative-equity-lens (static allocations, no signal, no rotation)
+  power: 0.369 (five required gates, 40 years, Sharpe 0.5, n 20)
