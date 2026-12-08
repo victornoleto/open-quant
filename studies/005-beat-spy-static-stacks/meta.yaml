@@ -83,7 +83,7 @@ bars:
   peak_entry: [2000-03-24, 2007-10-09]
 validation:                     # oq_tools.validation.gates; defaults unless overridden
   pbo: {}
-  dsr: {family: static-stack-dual-criterion}
+  dsr: {family: static-stack-dual-criterion, ledger_rows: 4}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

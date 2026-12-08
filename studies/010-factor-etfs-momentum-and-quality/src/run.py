@@ -597,7 +597,7 @@ def run() -> tuple[dict, dict]:
     t = tick("gates", t0)
     out = _plain(out)
     out["parity"] = parity_with_post(b, out)
-    out["n_trials"], out["n_trials_family"], out["seed"] = n_trials(), trials.family_n(META["family"]), SEED
+    out["n_trials"], out["n_trials_family"], out["seed"] = n_trials(), trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]), SEED
     out["verdicts"] = verdicts(out)
     return out, {"b": b, "mon": mon, "curves": curves}
 

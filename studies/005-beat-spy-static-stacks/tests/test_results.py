@@ -46,7 +46,7 @@ def test_registered_trials_match_the_ledger():
     with open(trials.LEDGER, newline="", encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r["study"] == META["slug"]]
     assert SUMMARY["n_trials_family"] == META["n_trials"] == len(run.NAMES)
-    assert trials.family_n(META["family"]) == META["n_trials"]
+    assert trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]) == META["n_trials"]
     for item in SUMMARY["strategies"].values():
         assert item["gates"]["detail"]["dsr"]["n_trials_family"] == META["n_trials"]
     assert sum(int(r["n_configs"]) for r in rows) == META["n_trials"]      # this study's lines, whatever a later study adds

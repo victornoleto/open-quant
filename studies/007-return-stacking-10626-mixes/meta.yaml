@@ -215,7 +215,7 @@ bars:
   sub_periods: {2000s: [2000-01-01, 2009-12-31], 2010s: [2010-01-01, 2019-12-31], 2020s: [2020-01-01, null], to_2019: [2000-01-01, 2019-12-31], since_2022: [2022-01-01, null]}
   chunk: 2000
 validation:                     # oq_tools.validation.gates; the PBO gate is computed outside run_gates (see pbo) because it
-  dsr: {family: return-stacking-mix-search}   # fixes 16 blocks and would need about 10 matrices of 1.1 GB for the 10,626 columns
+  dsr: {family: return-stacking-mix-search, ledger_rows: 9}   # fixes 16 blocks and would need about 10 matrices of 1.1 GB for the 10,626 columns
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

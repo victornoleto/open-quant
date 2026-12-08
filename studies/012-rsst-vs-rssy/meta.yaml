@@ -193,7 +193,7 @@ bars:
   warmup: 126
 validation:                     # oq_tools.validation.gates
   pbo: {}                       # live: on the daily returns of the ten live portfolios; long: on the five long-run configurations that need no synthetic carry
-  dsr: {family: trend-carry-overlay}
+  dsr: {family: trend-carry-overlay, ledger_rows: 23}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

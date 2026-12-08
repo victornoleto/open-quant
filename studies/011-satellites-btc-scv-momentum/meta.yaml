@@ -157,7 +157,7 @@ bars:
   warmup: 252
 validation:                     # oq_tools.validation.gates, on B4, B4_BTC5, SAT, FAC, F5 and SPY (window btc)
   pbo: {}                       # on the daily returns of the sixteen historical portfolios in window btc
-  dsr: {family: stack-satellites}
+  dsr: {family: stack-satellites, ledger_rows: 17}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

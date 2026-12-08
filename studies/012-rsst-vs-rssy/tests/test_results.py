@@ -43,7 +43,7 @@ def test_registered_trials_match_the_ledger():
         rows = [r for r in csv.DictReader(fh) if r["family"] == META["family"]]
     assert sum(int(r["n_configs"]) for r in rows if r["study"] == META["slug"]) == META["n_trials"] == 35
     assert SUMMARY["n_trials"]["total"] == META["n_trials"] and SUMMARY["n_trials_family"] == META["n_trials_family"] == 46 and len(rows) == 6
-    assert trials.family_n(META["family"]) == META["n_trials_family"]
+    assert trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]) == META["n_trials_family"]
     assert SUMMARY["n_trials"]["configurations"] == list(run.C.CONFIGURATIONS)
     for w, names in (("live", run.GATE_LIVE), ("long", ("RSST100", "F5"))):
         for n in names:

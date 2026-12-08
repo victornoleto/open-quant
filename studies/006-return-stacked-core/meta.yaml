@@ -112,7 +112,7 @@ bars:
     liquidation: the account sells everything at the close of the call and stays at 1x to the end
 validation:                     # oq_tools.validation.gates; defaults unless overridden
   pbo: {}
-  dsr: {family: return-stacked-core-dial}
+  dsr: {family: return-stacked-core-dial, ledger_rows: 7}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

@@ -43,6 +43,16 @@ def test_record_and_count(files):
     assert trials.totals(led) == {"lens": 8, "old": 2, "program": 10}
 
 
+def test_counts_stop_at_a_ledger_snapshot(files):
+    reg, led = files
+    for r in (row(), row("old", 2), row(n=5)):
+        trials.record(r, ledger=led, registry=reg)
+    assert trials.totals(led, rows=2) == {"lens": 3, "old": 2, "program": 5}
+    assert trials.family_n("lens", led, registry=reg, rows=1) == 3
+    with pytest.raises(ValueError, match="4 rows.*holds 3"):
+        trials.totals(led, rows=4)
+
+
 def test_record_rejects_unknown_family_and_empty_runs(files):
     reg, led = files
     with pytest.raises(ValueError, match="lens, old"):

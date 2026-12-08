@@ -143,7 +143,7 @@ bars:
   warmup: 252
 validation:                     # oq_tools.validation.gates, on SPMO, MTUM, QUAL, SPHQ, BLEND_SM, BLEND_MQ and SPY (window live, all real)
   pbo: {}                       # on the daily returns of the 16 configurations with the whole history in window pbo (all 18 but FMTM and GARP)
-  dsr: {family: factor-etf-selection}
+  dsr: {family: factor-etf-selection, ledger_rows: 14}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

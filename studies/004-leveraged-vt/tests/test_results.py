@@ -38,7 +38,7 @@ def test_stack_reproduces_study_003():
 
 def test_registered_trials_match_the_family():
     from oq_tools.validation import trials
-    assert trials.family_n(META["family"]) == META["n_trials"] == len(run.NAMES)
+    assert trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]) == META["n_trials"] == len(run.NAMES)
     for item in SUMMARY["strategies"].values():
         assert item["gates"]["detail"]["dsr"]["n_trials_family"] == META["n_trials"]
 

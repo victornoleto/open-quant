@@ -40,7 +40,7 @@ def test_what_changed_lists_the_post_numbers():
 
 def test_trial_family_is_registered_with_the_meta_count():
     from oq_tools.validation import trials
-    assert trials.family_n(META["family"]) == META["n_trials"]
+    assert trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]) == META["n_trials"]
 
 
 def test_figures_exist():

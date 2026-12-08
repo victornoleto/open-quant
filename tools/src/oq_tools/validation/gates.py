@@ -14,6 +14,7 @@ a study needs them). Citations: walk-forward Pardo (2008); DSR and PBO Lopez de 
 
 from __future__ import annotations
 
+import csv
 from collections.abc import Callable
 from pathlib import Path
 
@@ -81,8 +82,14 @@ def run_gates(equity: pd.Series, *, config: dict, rerun: Callable[[float], pd.Se
         if not family:
             raise ValueError("the dsr gate needs `validation.dsr.family` in meta.yaml: a family of "
                              f"{registry} (register it before the first run)")
-        n_fam = trials.family_n(family, ledger, registry=registry)
-        n_prog = trials.totals(ledger)["program"]
+        rows = cfg["dsr"].get("ledger_rows")
+        if rows is None:
+            with open(ledger, newline="", encoding="utf-8") as fh:
+                now = sum(1 for _ in csv.DictReader(fh))
+            raise ValueError(f"the dsr gate needs `validation.dsr.ledger_rows` in meta.yaml, the ledger rows this study "
+                             f"saw (the ledger holds {now} now: ledger_rows: {now} once its own rows are recorded)")
+        n_fam = trials.family_n(family, ledger, registry=registry, rows=rows)
+        n_prog = trials.totals(ledger, rows=rows)["program"]
         d_fam, d_prog = dsr(rets, n_fam), dsr(rets, n_prog)
         gates["dsr"] = {"family": family, "n_trials_family": n_fam, "n_trials_program": n_prog,
                         "p_value_family": d_fam["p_value"], "p_value_program": d_prog["p_value"],

@@ -27,7 +27,7 @@ def ledger(tmp_path):
 
 
 def config(**over):
-    c = {**ALL, "dsr": {"family": "fam"}, "bootstrap": {"resamples": 400}}
+    c = {**ALL, "dsr": {"family": "fam", "ledger_rows": 1}, "bootstrap": {"resamples": 400}}
     c.update(over)
     return c
 
@@ -56,7 +56,19 @@ def test_a_null_study_fails(ledger):
 
 def test_dsr_needs_a_family(ledger):
     with pytest.raises(ValueError, match="family"):
-        gates.run_gates(equity(1.0), config={"dsr": {}}, **ledger)
+        gates.run_gates(equity(1.0), config={"dsr": {"ledger_rows": 1}}, **ledger)
+
+
+def test_dsr_needs_a_ledger_snapshot(ledger):
+    with pytest.raises(ValueError, match="ledger_rows: 1"):
+        gates.run_gates(equity(1.0), config={"dsr": {"family": "fam"}}, **ledger)
+
+
+def test_dsr_ignores_rows_appended_after_the_snapshot(ledger):
+    with open(ledger["ledger"], "a") as fh:
+        fh.write("2026-12-08,fam,y,30,meta.yaml\n")
+    out = gates.run_gates(equity(1.0), config={"dsr": {"family": "fam", "ledger_rows": 1}}, **ledger)
+    assert out["gates"]["dsr"]["n_trials_family"] == 20 and out["gates"]["dsr"]["n_trials_program"] == 20
 
 
 def test_missing_inputs_fail_with_an_error(ledger):

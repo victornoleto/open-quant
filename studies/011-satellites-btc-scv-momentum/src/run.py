@@ -491,7 +491,7 @@ def run() -> tuple[dict, dict]:
     out["parity"] = parity_block(px, b)
     tick("parity", t0)
     out = _plain(out)
-    out["n_trials"], out["n_trials_family"], out["seed"] = n_trials(), trials.family_n(META["family"]), SEED
+    out["n_trials"], out["n_trials_family"], out["seed"] = n_trials(), trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]), SEED
     out["verdicts"] = verdicts(out)
     return out, {"b": b, "dfb": dfb, "dfn": dfn, "neutral": neutral}
 

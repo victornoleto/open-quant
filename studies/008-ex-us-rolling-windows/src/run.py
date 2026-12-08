@@ -593,7 +593,7 @@ def run() -> tuple[dict, dict]:
     t = tick("applied portfolios", t0)
 
     out = {"rolling": base, "applied": app, "stacked": stk, "parity": {"draft": par, "legacy_global": app.pop("legacy_parity")}, "robustness": robust,
-           "vxussim_lag": vxussim_lag(px), "n_trials": n_trials(), "n_trials_family": trials.family_n(META["family"]), "seed": SEED,
+           "vxussim_lag": vxussim_lag(px), "n_trials": n_trials(), "n_trials_family": trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]), "seed": SEED,
            "draft": {"window": par_blk["window"]}}
     out["verdicts"] = verdicts(out)
     out["window"] = {"rolling": base["window"], "applied": app["window"]}

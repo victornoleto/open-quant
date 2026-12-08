@@ -141,7 +141,7 @@ bars:
   sub_periods: {2000-2012: [2000-01-01, 2012-12-31], 2013-2026: [2013-01-01, null]}
 validation:                     # oq_tools.validation.gates, on G60, G60_GDE30, US_MIRROR, MIRROR_GDE30, CURRENT and SPY
   pbo: {}                       # on the daily returns of the eight applied curves (the six portfolios, SPY and VT)
-  dsr: {family: us-vs-ex-us-equity}
+  dsr: {family: us-vs-ex-us-equity, ledger_rows: 11}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

@@ -51,16 +51,21 @@ def record(row: dict, *, ledger: Path | str = LEDGER, registry: Path | str = REG
         csv.DictWriter(fh, COLUMNS).writerow({k: row[k] for k in COLUMNS})
 
 
-def totals(ledger: Path | str = LEDGER) -> dict[str, int]:
-    """{family: cumulative n, ..., "program": n of every family}."""
+def totals(ledger: Path | str = LEDGER, *, rows: int | None = None) -> dict[str, int]:
+    """{family: cumulative n, ..., "program": n of every family}. The ledger is append-only, so `rows` (the first
+    rows only) is the snapshot a study saw when it ran: later studies then never change its numbers."""
     with open(ledger, newline="", encoding="utf-8") as fh:
-        count = Counter()
-        for r in csv.DictReader(fh):
-            count[r["family"]] += int(r["n_configs"])
+        data = list(csv.DictReader(fh))
+    if rows is not None and rows > len(data):
+        raise ValueError(f"snapshot of {rows} rows asked, but {ledger} holds {len(data)}")
+    count = Counter()
+    for r in data[:rows]:
+        count[r["family"]] += int(r["n_configs"])
     return {**count, "program": sum(count.values())}
 
 
-def family_n(family: str, ledger: Path | str = LEDGER, *, registry: Path | str = REGISTRY) -> int:
-    """Cumulative n of one registered family (0 before its first ledger row)."""
+def family_n(family: str, ledger: Path | str = LEDGER, *, registry: Path | str = REGISTRY,
+             rows: int | None = None) -> int:
+    """Cumulative n of one registered family (0 before its first ledger row), up to the snapshot `rows`."""
     _known(family, registry)
-    return totals(ledger).get(family, 0)
+    return totals(ledger, rows=rows).get(family, 0)

@@ -41,7 +41,7 @@ def test_registered_trials_match_the_ledger():
         rows = [r for r in csv.DictReader(fh) if r["family"] == META["family"]]
     assert sum(int(r["n_configs"]) for r in rows if r["study"] == META["slug"]) == META["n_trials"] == 14
     assert SUMMARY["n_trials"]["total"] == META["n_trials"] and SUMMARY["n_trials_family"] == META["n_trials_family"] == 22
-    assert trials.family_n(META["family"]) == META["n_trials_family"] == META["n_trials"] + sum(META["legacy_trials"].values())
+    assert trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]) == META["n_trials_family"] == META["n_trials"] + sum(META["legacy_trials"].values())
     assert SUMMARY["n_trials"]["configurations"] == list(run.C.CONFIGURATIONS) and SUMMARY["n_trials"]["legacy"] == 8
     for n, item in SUMMARY["applied"]["strategies"].items():
         if "gates" in item:

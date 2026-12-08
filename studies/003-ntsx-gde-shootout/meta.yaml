@@ -65,7 +65,7 @@ bars:
   peak_entry: 2000-03-24
 validation:                     # oq_tools.validation.gates; defaults unless overridden
   pbo: {}
-  dsr: {family: static-leverage-blends}
+  dsr: {family: static-leverage-blends, ledger_rows: 2}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

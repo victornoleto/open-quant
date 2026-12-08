@@ -26,7 +26,7 @@ bars:
   telltale: {horizons: [10, 20], min_p: 0.75, min_excess: 0.03}
 validation:                     # oq_tools.validation.gates; defaults unless overridden
   pbo: {}
-  dsr: {family: relative-equity-lens}
+  dsr: {family: relative-equity-lens, ledger_rows: 1}
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}

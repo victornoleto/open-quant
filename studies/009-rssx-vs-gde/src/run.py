@@ -517,7 +517,7 @@ def run() -> tuple[dict, dict]:
            "funds": funds, "weights": wblock, "real_period": real_block(px, *real), "proxy_check": prox, "proxy_check_post_end": prox_post, "holdings": hold,
            "lookback": {v: {"main": funds["main"]["headline"]["RSSX" if v == "60W" else f"RSSX_{v}"]["cagr"]} for v in ("60W", *C.VARIANTS)},
            "portfolio": {"post": port_post, "main": port_main}, "robustness": robust, "gates": gates,
-           "parity": parity_block(funds["post"], port_post, prox_post, hold, split_post), "n_trials": n_trials(), "n_trials_family": trials.family_n(META["family"]), "seed": SEED}
+           "parity": parity_block(funds["post"], port_post, prox_post, hold, split_post), "n_trials": n_trials(), "n_trials_family": trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]), "seed": SEED}
     out["verdicts"] = verdicts(out)
     return _plain(out), {"fw": fw, "full": full, "w": w, "pf": pfs["main"], "extra": extra, "px": px, "lv": lv, "r": r, "ratio": (r["BTC"].rolling(60).std() / r["GOLD"].rolling(60).std()).dropna()}
 

@@ -659,7 +659,7 @@ def run(t0: float | None = None) -> tuple[dict, dict]:
            "aqr_premia": aqr["premia"], "gates": gates}
     out["parity"] = parity_block(post, long_out, legs["corr_weekly"], aqr, fit)
     out = _plain(out)
-    out["n_trials"], out["n_trials_family"], out["seed"] = n_trials(), trials.family_n(META["family"]), SEED
+    out["n_trials"], out["n_trials_family"], out["seed"] = n_trials(), trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]), SEED
     out["verdicts"] = verdicts(out)
     return out, {"b": b, "main": main, "prox": prox_series, "aqr": aqr, "long_x": long_x}
 
