@@ -68,3 +68,10 @@ factor-etf-selection:
     two-fund blend is the robust pick.
   differs_from: us-vs-ex-us-equity (a choice among single-factor funds of one market, not geography; a separate family keeps the counts of studies 003 to 009 unchanged)
   power: 0.179 (five required gates, table cell 10 years, Sharpe 0.8, 20 trials, n 1000)
+stack-satellites:
+  opened: 2026-12-08
+  hypothesis: >
+    Small satellites on a static return-stacked core (bitcoin, small-cap value, momentum) raise its return without paying for it in
+    risk-adjusted terms or tail risk, and bitcoin's historical edge is its drift.
+  differs_from: rssx-gold-bitcoin-stack (explicit satellites on a fixed four-fund stack, not a gold and bitcoin leg inside one slot; a separate family keeps the counts of studies 003 to 010 unchanged)
+  power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, 1000 trials, n 1000)

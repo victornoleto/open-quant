@@ -13,3 +13,6 @@ date,family,study,n_configs,source
 2026-12-08,rssx-gold-bitcoin-stack,009-rssx-vs-gde,21,meta.yaml
 2026-12-08,factor-etf-selection,010-factor-etfs-momentum-and-quality,18,meta.yaml
 2026-12-08,factor-etf-selection,legacy momentum-etfs-comparison SEIM ULVM,2,quantlab portfolio/notes/momentum-etfs-comparison.md (not rebuilt: not in the posts)
+2026-12-08,stack-satellites,011-satellites-btc-scv-momentum,22,meta.yaml
+2026-12-08,stack-satellites,legacy bitcoin-allocation P3 vehicles and sensitivities,28,quantlab studies/portfolio/bitcoin-allocation (not rebuilt: vehicles and Brazilian tax)
+2026-12-08,stack-satellites,legacy stack-factor-mix variants,7,quantlab studies/etf/stack-factor-mix (not rebuilt: RSSY/NTSD/Avantis replicas)
