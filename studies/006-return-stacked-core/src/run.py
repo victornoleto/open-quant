@@ -630,9 +630,9 @@ def held_outcome_table(s: dict) -> str:
                 r = c["realized"]
                 if r is not None:
                     rows.append({"Mix": mix, "Account leverage": L, "Maintenance": mm, "Called": c["call_date"], "Lowest equity / assets": c["min_ratio"],
-                                 "CAGR after the sale": None if r["wiped_out"] else r["cagr"], "Max DD": None if r["wiped_out"] else r["max_drawdown"],
+                                 "Account CAGR, whole window": None if r["wiped_out"] else r["cagr"], "Max DD": None if r["wiped_out"] else r["max_drawdown"],
                                  "End × start": None if r["wiped_out"] else r["end_multiple"]})
-    return markdown_table(rows, list(rows[0]), {"Account leverage": "{:.2f}x", "Maintenance": "{:.0%}", "Lowest equity / assets": "{:.3f}", "CAGR after the sale": PCT,
+    return markdown_table(rows, list(rows[0]), {"Account leverage": "{:.2f}x", "Maintenance": "{:.0%}", "Lowest equity / assets": "{:.3f}", "Account CAGR, whole window": PCT,
                                                 "Max DD": PCT, "End × start": "{:.1f}"}) if rows else "No loan held without reset is called."
 
 
@@ -715,7 +715,9 @@ def parity_margin_table(s: dict) -> str:
         cagr, mdd, sh = POST43_MARGIN[mix]
         for i, L in enumerate(LEVELS):
             g = m[mix][str(L)]
-            rows.append({"Mix": mix, "Account leverage": L, "Post CAGR": cagr[i], "Parity CAGR": g["cagr"], "Post max DD": mdd[i], "Parity max DD": g["max_drawdown"],
+            w = within(g, (cagr[i], mdd[i]), ("cagr", "max_drawdown"))
+            rows.append({"Mix": mix, "Account leverage": L, "Post CAGR": cagr[i], "Parity CAGR": g["cagr"], "CAGR within": "yes" if w["cagr"] else "no",
+                         "Post max DD": mdd[i], "Parity max DD": g["max_drawdown"], "Max DD within": "yes" if w["max_drawdown"] else "no",
                          "Parity gross": g["gross"], "Rebuilt CAGR": s["margin"]["base"]["accounts"][mix][str(L)]["cagr"],
                          "Rebuilt max DD": s["margin"]["base"]["accounts"][mix][str(L)]["max_drawdown"]})
     return markdown_table(rows, list(rows[0]), {"Account leverage": "{:.2f}x", "Post CAGR": PCT, "Parity CAGR": PCT, "Post max DD": "{:.0%}", "Parity max DD": "{:.1%}",
