@@ -16,3 +16,9 @@ date,family,study,n_configs,source
 2026-12-08,stack-satellites,011-satellites-btc-scv-momentum,22,meta.yaml
 2026-12-08,stack-satellites,legacy bitcoin-allocation P3 vehicles and sensitivities,28,quantlab studies/portfolio/bitcoin-allocation (not rebuilt: vehicles and Brazilian tax)
 2026-12-08,stack-satellites,legacy stack-factor-mix variants,7,quantlab studies/etf/stack-factor-mix (not rebuilt: RSSY/NTSD/Avantis replicas)
+2026-12-08,trend-carry-overlay,012-rsst-vs-rssy,35,meta.yaml
+2026-12-08,trend-carry-overlay,legacy rssy-proxy C2 and C2m (own carry from FX bonds and equities; daily and monthly),2,quantlab studies/portfolio/rssy-proxy (not rebuilt: no foreign short rates or futures curves in the database)
+2026-12-08,trend-carry-overlay,legacy rssy-proxy C3 (replication from EDGAR holdings; diagnostic),1,quantlab studies/portfolio/rssy-proxy (not rebuilt: no holdings history in the database)
+2026-12-08,trend-carry-overlay,legacy rssy-proxy C4 (C2 plus commodities; amendment after the result),1,quantlab studies/portfolio/rssy-proxy (not rebuilt: no futures curves in the database)
+2026-12-08,trend-carry-overlay,legacy rssy-proxy leg sensitivities (beta by regression RSSY/SPY and RSBY/AGG and RSBY/IEF),3,quantlab studies/portfolio/rssy-proxy (not rebuilt: RSBY is not in the database)
+2026-12-08,trend-carry-overlay,legacy rsst-vs-rssy sensitivities (normal eta; correlation stress; 2010+; beta by OLS),4,quantlab studies/portfolio/rsst-vs-rssy (rebuilt here as robustness and counted anyway)

@@ -75,3 +75,11 @@ stack-satellites:
     risk-adjusted terms or tail risk, and bitcoin's historical edge is its drift.
   differs_from: rssx-gold-bitcoin-stack (explicit satellites on a fixed four-fund stack, not a gold and bitcoin leg inside one slot; a separate family keeps the counts of studies 003 to 010 unchanged)
   power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, 1000 trials, n 1000)
+trend-carry-overlay:
+  opened: 2026-12-08
+  hypothesis: >
+    Splitting the stacked slot between a trend overlay (RSST) and a carry overlay (RSSY) does not pay: the two overlays are uncorrelated, but over the
+    real window the carry leg lost money and the 50/50 does not beat 100% RSST, the carry premium the 50/50 needs (about 1.6% a year) depends on the decade,
+    and there is no long public proxy of RSSY's carry leg.
+  differs_from: stack-satellites and return-stacked-core-dial (the choice between two overlay funds in one slot and a break-even premium on a synthetic carry leg, not satellites on a fixed stack or the GDE/RSST dial; a separate family keeps the counts of studies 003 to 011 unchanged)
+  power: 0.0 on the live window (2.5 years, below the table's first row) and 0.001 on 2000 to 2026 (five required gates, table cell 20 years, Sharpe 0.3, n 1000)

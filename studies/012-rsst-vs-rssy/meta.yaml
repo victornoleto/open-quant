@@ -1,0 +1,239 @@
+slug: 012-rsst-vs-rssy
+kind: study
+registered: 2026-12-08          # written and committed before the first run of any portfolio on market data
+question: >
+  Post #3 (2026-11-19, r/LETFs) tested Return Stacked's "diversify your diversifiers" pitch: RSST is the S&P 500 plus a trend program, RSSY the S&P 500
+  plus a carry program, and the issuer says holding both is better. Three questions. (A) Over the real common window (RSSY has traded since 2024-05-29),
+  do the issuer's verifiable claims and the low correlation between the trend leg and the carry leg hold, and does the 50/50 of the two funds beat
+  100% RSST? (B) RSSY has no long history, so the question is turned round: what average carry premium would the 50/50 need to beat 100% RSST over
+  2000 to 2026 on a synthetic carry leg built to behave like the real one, alone and in the 35% slot of the author's portfolio (F5: GDE 30, SPMO 20,
+  AVUV 15 and the 35% slot) after tax, and what does the decision rule fixed before the run say? (C) Is there a long public proxy of RSSY's carry leg
+  (AQR's carry series)? The post's answer (keep 100% RSST; break-even carry of about 1.6% a year; no proxy) is a hypothesis under test, not a premise.
+hypotheses:
+  # Rebuilt version. The live window is 2024-05-29 to 2026-11-27 (about 2.5 years): every interval is wide and the gates have almost no power there.
+  # The legs are the fund's daily return minus SPYSIM's (beta 1), as in the post. The Sharpe is in excess of CASHX from daily returns times sqrt(252).
+  # H1 to H8 were fixed after reading post #3; H9 and the form of H7 after reading the legacy rssy-proxy and rsst-vs-rssy studies (they test the
+  # reconstruction of its answers). Intervals: stationary bootstrap, 5,000 resamples, seed 7, 90%.
+  H1: >
+    The two overlays are uncorrelated on the live window (post; claim A2): the weekly (Friday to Friday) correlation of the trend leg (RSST - SPYSIM)
+    and the carry leg (RSSY - SPYSIM) has a point estimate in [-0.30, +0.30] and the upper end of its 90% interval is below 0.50.
+  H2: >
+    The 50/50 is not "more robust" on the live window (post; claim A8): its CAGR is below that of 100% RSST and the 90% interval of the Sharpe
+    difference (50/50 minus 100% RSST) contains zero.
+  H3: >
+    The carry overlay lost money over the live window (post): the arithmetic mean of the daily carry leg (RSSY - SPYSIM) times 252 is below zero.
+  H4: >
+    Trend did not protect (post): over the live window the trend leg has a negative cumulative return in every drawdown of the S&P 500 of at least 8%
+    (peak to trough at the close, found by rule).
+  H5: >
+    The break-even carry premium depends on the decade (post): the break-even mu* of the 50/50 against 100% RSST (median rule, isolated, RSST
+    2 points a year below its simulation) lies between AQR's carry premium since 2016-11 and since 2000 (about -0.68% and +3.22%, computed in the run
+    by the convention of `aqr_premia`).
+  H6: >
+    Diversification is worth at least 1.0 point of carry premium (post: about 1.5): the trend premium before the fee (arithmetic mean of the trend leg
+    of RSSTSIM times 252, less the 2-point haircut, plus 0.99%) minus mu* (median rule, isolated, haircut 2 points) is at least 0.010.
+  H7: >
+    The closed form agrees with the simulation (post: to 0.03 points): with daily rebalancing the growth of each portfolio is about its mean minus
+    half its variance, and the mu* this gives is within 0.5 points of the simulated median-rule mu*, isolated, at both haircuts.
+  H8: >
+    The post's decision rule says "keep 100% RSST", and for the reason the post gives (rule 2 fails). Rule, with tax and the 2-point haircut: (1) the
+    split F5_RSSY17 beats F5 in at least 95% of the paths at AQR's 2000+ premium; (2) its median CAGR gain over F5 is at least zero at a zero premium;
+    (3) the upper end of H1's interval is below 0.50. The bar passes when the verdict is "keep 100% RSST" with rule 1 true, rule 2 false and rule 3 true.
+  H9: >
+    There is no long proxy of the carry leg (legacy rssy-proxy; post): neither AQR's All Macro Carry (C0) nor the risk-parity mix of AQR's four carry
+    classes (C1), each less 0.99% a year, reaches a monthly correlation of 0.70 with the real monthly carry leg (2024-06 to 2026-02).
+family: trend-carry-overlay
+n_trials: 35                    # five isolated portfolios, five F5 slices, 23 grid points of the carry premium, two proxy candidates; the list is in `strategies`
+n_trials_family: 46             # plus 11 legacy trials, not rebuilt or rebuilt here only as robustness; see the ledger and n_trials_note
+n_trials_note: >
+  The configurations looked at: the five isolated portfolios (100/0, 70/30, 50/50, 30/70, 0/100 of RSST/RSSY), the five slices of the 35% slot of F5
+  (35/0, 25/10, 17.5/17.5, 10/25, 0/35), the 23 premia of the grid (-3.0% to +8.0% in steps of 0.5), and the two proxy candidates C0 and C1: 35 in all.
+  The four named AQR scenarios (evaluated exactly), the two haircuts, the beta grid 0.9/1.0/1.1 of the post's comment, OLS betas, the normal-noise,
+  correlation-stress and 2010-window sensitivities, the costs, D+1, yearly rebalancing, the pre-tax runs and the sub-windows are robustness of the same
+  configurations, not trials. The legacy studies also looked at 11 variants that are not trials here: rssy-proxy's C2, C2m, C3 and C4 (own carry from
+  FX, bonds and equities, then with commodities, then a replication from holdings: not rebuilt, the database has no futures curves, no foreign short
+  rates and no holdings history) and its three leg sensitivities (RSBY is not in the database), and the four sensitivities of rsst-vs-rssy (rebuilt here
+  as robustness and counted anyway, as the legacy counted them). H1 to H8 were fixed after reading post #3; H9 and the form of H7 after reading the
+  legacy studies. The portfolios, the premium grid and the rule were fixed by the legacy study, so the deflated Sharpe is a floor.
+power:                          # oq_tools.validation.power.p_pass
+  live:
+    p_pass_required_gates: 0.0  # years=2.5, sharpe=0.5, trials=35: below the table's first row (10 years), so it has no cell and returns 0.0 (n_sims 0): the gates cannot be passed on this window
+    expected_sharpe: 0.5
+  long:
+    p_pass_required_gates: 0.001   # years=27, sharpe=0.4, trials=35: the table's cell is 20 years, Sharpe 0.3, 1000 trials (35 rounds up to the 1000 column), 1000 simulations
+    expected_sharpe: 0.4        # in excess of T-bills
+funds:                          # daily series on the sessions of SPYSIM
+  RSST: "real from 2023-09-06 (Return Stacked, ER 0.99%). Long window: RSSTSIM, the trend leg of the reference site (SG CTA Trend) on the S&P 500, which carries its own 0.5% drag, less a haircut of 0 or 2 points a year (the 2-point case is the post's planning case: the real fund has trailed its simulation by about 4 points, about 1.9 of them structural)"
+  RSSY: "real from 2024-05-29 (Return Stacked, ER 0.99%). Long window: none exists (the reference site's series was withdrawn as unreliable); it is replaced by a synthetic carry leg (`synthetic_carry`), never by a fund series"
+  GDE: "real from 2022-03-17 (WisdomTree, ER 0.20%); before it study 011's leg (GDESIM less the ER where study 005's rule says so)"
+  SPMO: "real from 2015-10-12 (Invesco, ER 0.13%); before it study 010's proxy through study 011's leg"
+  AVUV: "real from 2019-09-26 (Avantis, ER 0.25%); before it VBRSIM through study 011's leg"
+  SPY: "SPYSIM, no expense ratio (study 005's convention): the benchmark and the base of the legs"
+  CASH: CASHX                   # BIL and IVV stop on 2026-11-06 in the database, so T-bills are CASHX
+  not_in_the_database: [RSBY, RSSYSIM, futures curves, foreign short rates, fund holdings history]
+  not_rebuilt: >
+    The legacy candidates C2, C2m, C3 and C4 of rssy-proxy (own carry from FX, bonds, equities and commodities; a replication from EDGAR holdings) and the
+    RSBY leg are not rebuilt: the database has no futures curves, no foreign short rates, no holdings history and no RSBY. They stay in the ledger and in the
+    report's caveats. Only C0 and C1 (AQR) are rebuilt.
+strategies:                     # target weights in %, restored at the last session of each month (live and isolated long), 5 bps a side, close execution
+  isolated:
+    RSST100: {RSST: 100}
+    MIX70_30: {RSST: 70, RSSY: 30}
+    MIX50_50: {RSST: 50, RSSY: 50}
+    MIX30_70: {RSST: 30, RSSY: 70}
+    RSSY100: {RSSY: 100}
+  f5_slices:                    # GDE 30, SPMO 20, AVUV 15 fixed, and the 35% slot split between RSST and RSSY
+    F5: {GDE: 30, MOM: 20, SCV: 15, RSST: 35, RSSY: 0}
+    F5_RSSY10: {GDE: 30, MOM: 20, SCV: 15, RSST: 25, RSSY: 10}
+    F5_RSSY17: {GDE: 30, MOM: 20, SCV: 15, RSST: 17.5, RSSY: 17.5}
+    F5_RSSY25: {GDE: 30, MOM: 20, SCV: 15, RSST: 10, RSSY: 25}
+    F5_RSSY35: {GDE: 30, MOM: 20, SCV: 15, RSST: 0, RSSY: 35}
+  benchmark: {SPY: 100}
+  mu_grid: {from: -0.03, to: 0.08, step: 0.005, points: 23}   # carry premium a year, before the 0.99% fee
+  proxy_candidates: [C0, C1]
+  live_rebalancing: monthly, 5 bps a side, no tax (the post's live portfolios)
+  long_isolated_rebalancing: monthly, 5 bps a side, no tax
+  long_f5_rebalancing: yearly at the last session of the year, executed one session later (D+1), 5 bps a side, 15% a year on the realised gain, average cost, no loss carried forward, in USD (the post paid Brazilian tax on US ETFs; the tax rule here is oq_tools.core.sim's, Law 14,754 in USD)
+  betas_grid: "the post's comment asks for the legs with 0.9, 1.0 and 1.1 times SPY subtracted, each leg on its own: nine combinations (robustness, not trials)"
+benchmark: SPYSIM buy-and-hold, no expense ratio
+windows:                        # every window's first session is its base day (level 1)
+  live: [2024-05-29, 2026-11-27]        # RSSY's first session is the base day, the first return is 2024-05-30
+  post_live: [2024-05-29, 2026-11-17]   # the post's window (the legacy stopped on 2026-11-17), for parity
+  long: [2000-01-03, 2026-11-27]        # RSSTSIM starts 1999-12-31
+  post_long: [2000-01-03, 2026-10-26]   # the post's long window (the legacy stopped on the last RSSTSIM day of its download), for parity
+  long_2010: [2010-01-04, 2026-11-27]   # sensitivity only
+  proxy_months: [2024-06, 2026-02]      # the first full month after launch to AQR's last month: 21 months
+  episodes:                             # leg returns are compounded daily legs between the closes of the two dates
+    E1: [2024-07-31, 2024-08-09]        # the yen carry unwind
+    E2: [2025-04-02, 2025-04-08]        # the tariff tantrum, fall
+    E2r: [2025-04-08, 2025-05-13]       # the tariff tantrum, recovery
+    E3: [2024-12-31, 2025-12-31]        # the year 2025
+    E4: [2025-12-31, 2026-03-31]        # the first quarter of 2026
+    E5: [2025-05-29, 2026-05-29]        # the issuer's "12 months" (claim A1, A4)
+    E6: [2024-05-29, 2025-05-29]        # the 12 months before them (claim A5)
+    E7_on: "every drawdown of SPYSIM of at least 8% in the live window, found by rule: an underwater stretch (from a close that is a running high to the next close that is) whose deepest close is at least 8% below that high; the episode runs from the high to that deepest close"
+  claim_a6_window: [2025-07-01, 2026-03-31]
+  claim_a1_window: [2025-05-29, 2026-05-29]
+claims:                         # the issuer's verifiable claims (post #3 and the legacy claims.md, written before the numbers); each one is a row of the report
+  A1: {claim: "RSST +57.06% and RSSY +48.48% in the 12 months to 2026-05-29, each more than 18 points above the S&P 500 (about +29.8%)", source: "webinar landing page", test: "total return of the two funds in claim_a1_window", rule: "confirmed when each number falls within 1 point of the claim (price against NAV and the cut-off explain that much)"}
+  A2: {claim: "the trend and carry overlays have low correlation, and turned negative during the Iran war", source: "webinar 21:31-21:56, 29:05; Q2 podcast", test: "weekly correlation of the legs over the live window with its 90% interval; the mean of the 63-session rolling correlation of the daily legs over March and April 2026", rule: "confirmed when the interval holds values at or below 0.30 and its upper end is below 0.50, and the March-April mean is below zero"}
+  A3: {claim: "carry has low correlation to stocks and positive returns in prolonged equity drawdowns", source: "RSSY product brief", test: "weekly correlation of the carry leg with SPYSIM minus CASHX; the carry leg's return in E1, E2 and every E7-on drawdown", rule: "the low correlation is confirmed when the absolute value is below 0.30; the drawdown part when the leg is positive in most of those episodes; the claim is confirmed when both hold (the issuer's own backtest index is not public: only the real fund is tested)"}
+  A4: {claim: "in the 12 months to May 2026 the 50/50 (rebalanced yearly) had less volatility and a smaller maximum drawdown than each fund", source: "webinar 34:45-35:40", test: "the 50/50 restored at the last session of each calendar year, 5 bps a side, from the first session of E5: volatility and maximum drawdown against RSST and RSSY over E5", rule: "confirmed when its maximum drawdown is shallower than both funds' and its volatility is below the mean of the two"}
+  A5: {claim: "in the 12 months to May 2025 both overlays did badly at the same time, with zero correlation", source: "webinar 29:36-29:51", test: "E6: the two legs' cumulative returns and their weekly correlation", rule: "confirmed when both legs are negative and the absolute weekly correlation is below 0.30"}
+  A6: {claim: "carry was net short equities from July 2025 to March 2026 while trend was long", source: "webinar 42:13-43:33", test: "weekly beta of each leg on SPYSIM's weekly return in claim_a6_window; the legs in E2", rule: "confirmed when the carry beta is below zero and the trend beta above zero"}
+  A7: {claim: "the carry leg was 'frustrating, arguably disappointing' from launch to the end of 2025", source: "Q4 2025 podcast 27:35-30:00", test: "the carry leg compounded from 2024-05-30 to 2025-12-31", rule: "confirmed when it is negative (the issuer admits it: a control on the marketing's honesty)"}
+  A8: {claim: "combined, trend and carry are 'more robust' than either alone", source: "webinar landing page; webinar 34:30", test: "the Sharpe of the 50/50 against each fund over the live window with a bootstrap interval", rule: "confirmed when the interval of the Sharpe difference against the better of the two is entirely above zero; otherwise 'not confirmed (small n)'"}
+synthetic_carry:                # Part B: the carry leg RSSY did not have before 2024
+  model: "c_t = a + beta_S (r_SPYSIM - r_CASHX)_t + beta_T trend_t + eta_t; the leg's fund is RSSY_syn = r_SPYSIM + c_t"
+  trend_t: "r(RSSTSIM) - r(SPYSIM) on the long window, daily"
+  betas: "weekly (Friday to Friday) OLS of the real carry leg on (SPYSIM minus CASHX, the real trend leg) over the live window; fixed, never fitted to a result"
+  noise: "stationary bootstrap (mean block 21 sessions) of the daily residuals of the same regression with the weekly betas, demeaned, stitched to cover the window; each seed scales the noise so the whole synthetic leg has the real leg's annual volatility"
+  constant: "a, per seed, so that the arithmetic mean of c_t times 252 equals mu - 0.0099 (mu is the premium before the 0.99% fee)"
+  seeds: 1000                   # the same noise draws at every premium of the grid (only mu changes)
+  seed: 7
+  haircuts: [0.0, 0.02]         # a year, subtracted from RSSTSIM's daily return; the main case is 0.02
+  main_haircut: 0.02
+  rsst_long: "RSSTSIM, plus the haircut, with no extra fee"
+  mu_star:
+    median_rule: "the smallest mu (linear interpolation on the grid) whose median over the seeds of the CAGR gain of the 50/50 (F5_RSSY17 in the slice) over 100% RSST (F5) is at least zero"
+    p95_rule: "the smallest mu whose share of seeds with a positive gain is at least 0.95"
+    where: [isolated (monthly, no tax), f5 slice (yearly D+1, tax)]
+  closed_form: "with daily rebalancing a portfolio's legs add: RSST = SPY + trend - h, 50/50 = SPY + 0.5 trend + 0.5 carry; growth g = 252 m - 252 s^2 / 2 from each portfolio's mean daily return m and variance s^2 (the variance does not depend on mu, the mean does linearly); mu*_closed solves g_50/50 = g_RSST with the seed-averaged m and s^2"
+  trend_premium: "mean of the trend leg of RSSTSIM times 252, less the haircut, plus 0.0099 (the premium before the fee, comparable to mu)"
+  sensitivities: ["noise Normal(0, 1) i.i.d. instead of the bootstrap of the residuals", "beta_T raised by bisection until the median over the seeds of the weekly correlation of the synthetic carry with the trend leg equals the upper end of the 90% interval of H1", "the 2010+ window"]
+  cagr_metric: "isolated: the CAGR of the equity curve, no tax; slice: the CAGR of the value after liquidation and tax (oq_tools.core.sim's liquidation_after_tax); both from 10,000 over the window's calendar days"
+  scenarios: {zero: 0.0, aqr_2000: "AQR 2000+ (aqr_premia)", aqr_2016: "AQR 2016-11+ (aqr_premia)", aqr_1926: "AQR 1926+ (aqr_premia), reference"}
+decision_rule:                  # H8, fixed before the run, from the legacy SPEC section 7
+  split: F5_RSSY17
+  base: F5
+  tax_rate: 0.15
+  haircut: 0.02
+  c1: "share of seeds in which F5_RSSY17 beats F5 at the AQR 2000+ premium is at least 0.95"
+  c2: "median CAGR gain of F5_RSSY17 over F5 at a zero premium is at least zero"
+  c3: "the upper end of the 90% interval of the weekly correlation of the legs (H1) is below 0.50"
+  otherwise: keep 100% RSST in the slot
+aqr_premia:                     # the convention that reproduces the post's +5.32%, +3.22% and -0.68%
+  series: AQR_All_Macro_Carry (monthly, % in the database), AQR's Century of Factor Premia
+  rule: "scale the monthly series to 10% annual volatility by the sample standard deviation of the whole series (1926-07 to 2026-02), then the arithmetic mean times 12 from the first month of each window"
+  windows: {aqr_1926: "1926-07", aqr_2000: "2000-01", aqr_2016: "2016-11"}
+  expected: {aqr_1926: 0.0532, aqr_2000: 0.0322, aqr_2016: -0.0068}
+proxy:
+  C0: "AQR All Macro Carry at 10% volatility (the full-sample scale above)"
+  C1: "AQR's four carry classes (equity indices, fixed income, currencies, commodities) in risk parity: weights proportional to 1/volatility of the previous 36 months, currencies only once they have 36 months, the mix scaled to 10% annual volatility by the previous 36 months of the composite (causal)"
+  target: "the real monthly carry leg (RSSY - SPYSIM compounded to month-ends) over proxy_months; each candidate is compared less 0.99% / 12 a month"
+  bar: {corr_min: 0.70, frequency: monthly}
+  also_reported: ["annual gap in the mean, the sign in 2025 and in January-February 2026", "the legacy's weekly correlation bar does not apply: the AQR series is monthly and ends in 2026-02, so the evidence is about 21 months"]
+parity:
+  post:
+    note: post #3 (2026-11-19, r/LETFs): the live window ends 2026-11-17 and the long window 2026-10-26 in the legacy run; the post's numbers come from the legacy study with the reference site's series, yfinance prices, BIL as cash and Brazilian tax in the slice
+    live: {cagr: {RSST100: 0.134, MIX50_50: 0.115, RSSY100: 0.092, SPY: 0.157}, sharpe: {MIX50_50: 0.45, RSST100: 0.47}, growth_of_10k: {SPY: 14300, RSST100: 13600, MIX50_50: 13100, RSSY100: 12400}}
+    legs: {corr_weekly: -0.06, corr_weekly_ci90: [-0.21, 0.09], carry_a_year: -0.056, trend_a_year: -0.002, rolling63_range: [-0.54, 0.48], rolling63_share_below_zero: 0.70, rolling63_mar_apr_2026_mean: -0.01, beta_ols: {RSST: 1.36, RSSY: 0.81}, corr_weekly_ols_beta: 0.05}
+    claims: {A1: [0.564, 0.486, 0.297], A3_corr_spy: -0.22, A4_mdd: [-0.069, -0.117, -0.074], A5: [-0.189, -0.240, -0.111, 0.136], A6_beta: [-0.53, 0.80], A7: -0.267, A8_dsharpe: [-0.02, -0.33, 0.39]}
+    episodes_leg_returns: {E1: [-0.028, 0.001], E2: [-0.076, -0.054], E2r: [0.014, -0.023], E3: [0.028, -0.182], E4: [0.046, 0.208], E5: [0.217, 0.140], E6: [-0.189, -0.240], E7: [-0.096, 0.015], E8: [-0.121, -0.060], E9: [-0.020, 0.214]}      # [trend, carry]
+    f5_live: {vol: [0.218, 0.199], max_drawdown: [-0.225, -0.215], cagr: [0.207, 0.200], sharpe: [0.78, 0.81]}      # F5 and F5_RSSY17
+    long: {betas: {beta_S: -0.20, beta_T: 0.05}, vol: 0.12, mu_star: {isolated_h2: 0.016, isolated_h0: 0.036, f5_h2: 0.019, f5_h0: 0.039}, mu_star_p95: {isolated_h2: 0.020, isolated_h0: 0.040, f5_h2: 0.024, f5_h0: 0.044}, closed_form: {h2: 0.015, h0: 0.035}, trend_premium_net_h2: 0.031, trend_premium_net_h0: 0.051, sharpe_break_even: [0.13, 0.30], mu_star_2010_h2: 0.006, aqr: [0.053, 0.032, -0.007]}
+    rule: {c1_p: 1.00, c1_median_gain: 0.0025, c2_gain: -0.0035, c3_upper: 0.09, verdict: keep_rsst}
+    not_reproducible: ["the 62% commodity share of the carry leg's variance (needs the C3 holdings replication)", "the holdings of 2026-11-17 and 2026-11-18 (a snapshot)", "BIL as cash (CASHX is used)", "the Brazilian tax of the slice (USD tax here)", "the reference site's SPYSIM and RSSTSIM if they differ from the database's"]
+  tolerance: {cagr: 0.005, vol: 0.01, max_drawdown: 0.02, sharpe: 0.05, corr: 0.05, beta: 0.05, leg_return: 0.01, mu_star: 0.003}
+bars:
+  h1: {window: live, point: [-0.30, 0.30], ci_upper_max: 0.50, frequency: weekly}
+  h2: {window: live, portfolio: MIX50_50, against: RSST100, cagr_below: true, sharpe_diff_ci_contains_zero: true}
+  h3: {window: live, leg: carry, mean_times_252_below: 0.0}
+  h4: {window: live, leg: trend, drawdown_min: 0.08, every_episode_negative: true}
+  h5: {haircut: 0.02, where: isolated, median_rule: true, lower: aqr_2016, upper: aqr_2000}
+  h6: {haircut: 0.02, where: isolated, median_rule: true, gap_min: 0.010}
+  h7: {where: isolated, haircuts: [0.0, 0.02], gap_max: 0.005}
+  h8: {rule: decision_rule, expected_verdict: keep_rsst, expected_c1: true, expected_c2: false, expected_c3: true, c1_p_min: 0.95, c3_upper_max: 0.50}
+  h9: {candidates: [C0, C1], corr_min: 0.70, frequency: monthly, months: proxy_months}
+  p_threshold: 0.95
+  bootstrap: {block_mean: 21, block_mean_weekly: 4, draws: 5000, ci: 0.90, kind: stationary, seed: 7}
+  rolling_corr_sessions: 63
+  rolling_windows_years: [1, 2]     # the relative lens on the live window uses 1 and 2 years; the long window 5 and 10
+  long_windows_years: [5, 10]
+  warmup: 126
+validation:                     # oq_tools.validation.gates
+  pbo: {}                       # live: on the daily returns of the ten live portfolios; long: on the five long-run configurations that need no synthetic carry
+  dsr: {family: trend-carry-overlay}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series:
+    live: [RSST100, MIX50_50, RSSY100, F5, F5_RSSY17]
+    long: [RSST100 (RSSTSIM less 2 points, monthly), F5 (RSSTSIM less 2 points, yearly D+1, no tax: the gates read the pre-tax curve)]
+  note: the live window is about 2.5 years, below the power table; the gates are run and reported as they come out, not as evidence
+seed: 7
+costs:
+  base_bps: 5                   # per side on traded value; the funds charge their expense ratio inside their price
+  stress: [2, 3]
+  tax_rate: 0.15                # only the taxed slice of the long window and the decision rule; the live portfolios and the isolated ones are pre-tax, as in the post
+  er: {RSST: 0.99, RSSY: 0.99, GDE: 0.20, SPMO: 0.13, AVUV: 0.25}      # % a year; the report's due diligence of 2026-12-08 names any difference
+  robustness: [no cost, 2x and 3x cost, D+1, yearly rebalancing, the beta grid 0.9/1.0/1.1 on each leg, OLS betas, the two haircuts, pre-tax slices, the sub-windows E5 and E6]
+execution:
+  base: monthly rebalancing at the close of the last session of each month, 5 bps a side, no tax (live and isolated long); yearly D+1 with tax for the long slices
+  robustness: [D+1, yearly, no cost, 2x and 3x cost]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return), AQR's carry series (store factor), and, only through study 011's legs, Ken French's daily MOM factor (the SPMO proxy before launch)
+  tickers: [RSST, RSSY, SPY, SPYSIM, CASHX, RSSTSIM, GDE, GDESIM, SPMO, AVUV, VBRSIM, KMLMSIM, DBMFSIM, IEFSIM, ZROZ, ZROZSIM, NTSX, MTUM, BTC-USD, IBIT, GLDSIM]
+  first_dates:                  # measured by the data check before the first run
+    RSST: 2023-09-06
+    RSSY: 2024-05-29
+    SPY: 1993-01-29
+    SPYSIM: 1885-03-20
+    CASHX: 1885-03-20
+    RSSTSIM: 1999-12-31
+    GDE: 2022-03-17
+    SPMO: 2015-10-12
+    AVUV: 2019-09-26
+  last_session: 2026-11-27      # the last session common to SPYSIM and the funds (BIL and IVV stop on 2026-11-06)
+  factors:
+    AQR_All_Macro_Carry: {first: 1926-07-30, last: 2026-02-27}
+    AQR_Equity_indices_Carry: {first: 1926-07-30, last: 2026-02-27}
+    AQR_Fixed_income_Carry: {first: 1926-07-30, last: 2026-02-27}
+    AQR_Currencies_Carry: {first: 1974-02-28, last: 2026-02-27}
+    AQR_Commodities_Carry: {first: 1926-07-30, last: 2026-02-27}
+origin_post: {url: "https://www.reddit.com/r/LETFs/comments/1y0fp69/rsst_vs_rssy_i_tested_return_stackeds_diversify/", id: 1y0fp69, date: 2026-11-19}
+legacy_paths:
+  - quantlab studies/portfolio/rsst-vs-rssy/ (SPEC.md, claims.md, REPORT.md, results/summary.json, post/reddit.md; read as context only)
+  - quantlab studies/portfolio/rssy-proxy/ (SPEC.md, REPORT.md, results/summary.json; read as context only)
