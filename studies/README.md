@@ -31,6 +31,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [008 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](008-ex-us-rolling-windows/REPORT.md) — published
 
+### factor-investing
+
+- [010 · Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg](010-factor-etfs-momentum-and-quality/REPORT.md) — draft
+
 ## rotation
 
 ### relative-equity

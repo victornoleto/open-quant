@@ -116,3 +116,38 @@ def test_the_figures_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
     assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    h, lv, bs = SUMMARY["long"]["long"]["headline"], SUMMARY["long"]["live"]["headline"], SUMMARY["blends"]["long"]["series"]
+    lb, vb = SUMMARY["long"]["long"]["bootstrap"], SUMMARY["long"]["live"]["bootstrap"]
+    fx, falls, par = SUMMARY["factors"], SUMMARY["crash"]["falls"], SUMMARY["parity"]
+    g = SUMMARY["gates"]["SPMO"]["detail"]
+    quoted = [f"{h['SPMO']['cagr']:.2%}", f"{h['MTUM']['cagr']:.2%}", f"{h['SPY']['cagr']:.2%}", f"{lb['SPMO>SPY']['p_better']:.3f}", f"{lb['MTUM>SPY']['p_better']:.3f}",
+              f"{vb['SPMO>MTUM']['p_better']:.3f}", f"{lv['SPMO']['cagr'] - lv['MTUM']['cagr']:+.2%}".replace("%", ""), f"{bs['BLEND_SM']['cagr']:.2%}", f"{bs['BLEND_SM']['max_drawdown']:.1%}",
+              f"{bs['MTUM']['max_drawdown']:.1%}", f"{fx['MOM']['t']:.2f}", f"{fx['RMW']['t']:.2f}", f"{fx['AQR_momentum']['corr_with_kf_mom']:.2f}",
+              f"{falls['FDMO']['late_jul']:.1%}", f"{falls['JMOM']['late_jul']:.1%}", f"{falls['SPY']['early_nov']:.1%}",
+              f"{g['pbo']['pbo']:.3f}", f"{par['n_real_within']} are within tolerance", f"{par['n_proxy_within']} are"]
+    assert [q for q in quoted if q not in report] == []
+    assert "id: 1xvjacz" in report and "id: 1d6db80" in report and "second_post" in report
+    assert "status: draft" in report or "status: published" in report
+    assert "no post" in report.split("## Why")[0] and "Quality: the same recipe (new, no post to compare)" in report
