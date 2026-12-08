@@ -164,3 +164,19 @@ def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
     assert round(b["B4"]["max_drawdown"] - b["B4_BTC5"]["max_drawdown"], 4) == 0.0254 and n["FAC"]["max_drawdown"] - n["B4"]["max_drawdown"] < -0.07
     assert "id: 1t343kn" in report and "second_post" in report and ("status: draft" in report or "status: published" in report)
     assert "**The earlier answer, \"bitcoin 0%" in report and "## What changed vs the original post" in report and "## Due diligence of the funds of the satellites" in report
+
+
+def test_the_cap_without_the_joint_crash_and_the_daily_sharpe_quoted_in_the_report():
+    report, cfg = (STUDY / "REPORT.md").read_text(), META["bars"]["h3"]
+    for y, expected in (("10y", 0.075), ("16y", 0.05)):
+        blk = SUMMARY["montecarlo"]["B4"][y]
+        ok = [float(b) for b in blk["deltas"]["S2"] if all(blk["deltas"][s][b]["p5_cagr"] >= -cfg["p5_cagr_worse_max"] - 1e-12 and blk["deltas"][s][b]["p_mdd40"] <= cfg["p_mdd40_up_max"] + 1e-12 for s in ("S2", "S3", "S5"))]
+        assert max(ok) == expected
+    assert "7.5% on B4 at 10 years and 5% at 16" in report
+    s4_b4, s4_f5 = (SUMMARY["montecarlo"][b]["10y"]["deltas"]["S4"]["0.025"]["p_mdd40"] for b in ("B4", "F5"))
+    assert (round(s4_b4 * 100, 1), round(s4_f5 * 100)) == (2.0, 2) and "+2.0 on B4 and +2 on F5" in report
+    n = SUMMARY["no_btc"]["headline"]
+    assert (f"{n['FAC']['sharpe_daily']:.3f}", f"{n['B4']['sharpe_daily']:.3f}") == ("0.650", "0.659") and "0.650 against 0.659" in report
+    assert round((SUMMARY["montecarlo"]["B4"]["10y"]["deltas"]["S4"]["0.05"]["p_mdd40"] - 0.05) * 5000) == 13 and "13 paths of 5,000" in report
+    z = SUMMARY["zroz_stress"]
+    assert (round(z["SAT"]["zroz_as_cash"]["max_drawdown"], 3), round(z["FAC"]["zroz_as_cash"]["max_drawdown"], 3)) == (-0.312, -0.297) and "-31.2% against -30.1% and -29.7% against -28.1%" in report
