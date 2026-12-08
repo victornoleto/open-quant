@@ -150,7 +150,7 @@ def periods(eq: pd.Series, bench: pd.Series, cash: pd.Series, name: str) -> dict
 
     for key, (a, b) in META["bars"]["sub_periods"].items():
         a = pd.Timestamp(str(a))
-        first = eq.loc[:a].index[-1] if eq.index[0] < a else eq.index[0]                 # base: the close before
+        first = eq.loc[:a].index[-1] if eq.index[0] < a else eq.index[0]                 # base: that day if it is a session, else the close before
         out[key] = cut(first, None if b is None else str(b))
     for peak in PEAKS:
         out[f"from_peak_{peak[:4]}"] = cut(peak)
@@ -174,6 +174,18 @@ def proxy_check(px: pd.DataFrame) -> dict:
     """Each stand-in for RSST (before its launch) against the real fund on its own history, from 2023-09-07."""
     real = px["RSST"].dropna()
     return {kind: overlap(real, (1 + S.rsst_before(px, kind).dropna()).cumprod()) for kind in S.RSST_VERSIONS}
+
+
+def rsst_er_sensitivity(px: pd.DataFrame, er_pre: dict, cash: pd.Series, base_cost: float, bench: pd.Series) -> dict:
+    """Diagnostic added after the first validation round: the KMLM series already carries KMLM's cost, so the RSST stand-in
+    (KMLMSIM less its own 0.99%) pays about 1.9% a year before 2023. The same portfolios with the stand-in charged only
+    what KMLMSIM does not already carry (the RSST ratio less KMLM's): Sharpe of the four, the rank among them and B4's
+    share of entry dates won on both criteria. Not a trial: the same six configurations, another cost."""
+    er = S.ER["RSST"] - S.ER["KMLM"]
+    funds = S.build_funds(px, er_pre, rsst_er=er).dropna().loc[START:]
+    eq = {n: simulate_portfolio(n, funds, base_cost) for n in FOUR}
+    return {"rsst_er": er, "sharpe": {n: headline(e, cash)["sharpe"] for n, e in eq.items()},
+            "b4_shares": {str(y): S.rolling_dual(eq[B4], bench, y)["share"] for y in HORIZONS}}
 
 
 # ---- parity ----------------------------------------------------------------------------------------
@@ -299,6 +311,7 @@ def run() -> tuple[dict, dict]:
     out["h3_test"] = sharpe_diff(excess(B4), excess(BENCH_NAME), seed=META["seed"])
     out["h3_rank"] = {n: out["strategies"][n]["headline"]["sharpe"] for n in META["bars"]["h3"]["rank_among"]}
     out["er_rule"] = {"rules": rules, "registered": META["costs"]["er_result"]}
+    out["rsst_er_sensitivity"] = rsst_er_sensitivity(px, er_pre, cash, base_cost, bench)
     out["rsst_proxy"] = proxy_check(px)
     out["parity"] = parity()
     out["walk_forward"], wf_weights = walk_forward(funds, cash)
@@ -467,6 +480,16 @@ def er_table(s: dict) -> str:
                                                 "Paid before launch (% a year)": "{:.2f}"})
 
 
+def rsst_er_table(s: dict) -> str:
+    d = s["rsst_er_sensitivity"]
+    rows = [{"Portfolio": n, "Sharpe, stand-in pays 0.99%": s["strategies"][n]["headline"]["sharpe"],
+             f"Sharpe, stand-in pays {d['rsst_er']:.2f}%": d["sharpe"][n]} for n in FOUR]
+    rows.append({"Portfolio": "B4 beats SPY on both, 10 / 20 years", "Sharpe, stand-in pays 0.99%":
+                 " / ".join(f"{s['strategies'][B4]['rolling_dual'][y]['share']:.1%}" for y in ("10", "20")),
+                 f"Sharpe, stand-in pays {d['rsst_er']:.2f}%": " / ".join(f"{d['b4_shares'][y]:.1%}" for y in ("10", "20"))})
+    return markdown_table(rows, list(rows[0]), {c: "{:.3f}" for c in list(rows[0])[1:]})
+
+
 def walk_forward_table(s: dict) -> str:
     rows = []
     for u, w in s["walk_forward"].items():
@@ -491,7 +514,8 @@ def weights_table(s: dict) -> str:
 
 
 TABLES = (headline_table, dual_table, rolling_table, by_entry_table, telltale_table, stress_table, periods_table, robustness_table,
-          gates_table, dsr_table, verdict_table, parity_table, delta_table, proxy_table, er_table, walk_forward_table, weights_table)
+          gates_table, dsr_table, verdict_table, parity_table, delta_table, proxy_table, er_table, rsst_er_table, walk_forward_table,
+          weights_table)
 
 
 # ---- figures ---------------------------------------------------------------------------------------

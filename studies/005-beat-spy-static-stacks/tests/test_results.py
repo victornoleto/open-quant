@@ -149,3 +149,19 @@ def test_report_frame_and_figures():
         assert f"assets/{name}.png" in REPORT
     for fund in ("NTSX", "GDE", "RSST", "ZROZ"):
         assert f"**{fund}**" in REPORT
+
+
+def test_the_rsst_cost_diagnostic_flips_the_rank_but_not_the_bars():
+    d = SUMMARY["rsst_er_sensitivity"]
+    assert d["rsst_er"] == pytest.approx(META["costs"]["er"]["RSST"] - META["costs"]["er"]["KMLM"])
+    assert max(d["sharpe"], key=d["sharpe"].get) == "B4" and max(SUMMARY["h3_rank"], key=SUMMARY["h3_rank"].get) == "L1"
+    assert d["b4_shares"]["10"] < META["bars"]["h4"]["min_share"] and d["b4_shares"]["20"] == 1.0
+    tldr = REPORT.split("**TL;DR**", 1)[1].split("\n## ", 1)[0]
+    assert f"{d['sharpe']['B4']:.3f}" in tldr and f"{d['b4_shares']['10']:.1%}" in tldr
+
+
+def test_h3_is_reported_as_one_sided_with_its_interval():
+    lo, hi = SUMMARY["h3_test"]["ci95"]
+    assert lo < 0 < hi
+    tldr = REPORT.split("**TL;DR**", 1)[1].split("\n## ", 1)[0]
+    assert f"{lo:.3f}" in tldr and f"{hi:.3f}" in tldr and "one-sided" in tldr

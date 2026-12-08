@@ -75,9 +75,10 @@ def rsst_proxy(spy: pd.Series, kmlm: pd.Series, cash: pd.Series, er: float = ER[
     return spy + sleeve - cash - er / 100 / TRADING_DAYS
 
 
-def rsst_before(px: pd.DataFrame, kind: str = "kmlm") -> pd.Series:
+def rsst_before(px: pd.DataFrame, kind: str = "kmlm", er: float = ER["RSST"]) -> pd.Series:
     """Daily returns of the stand-in `kind` for RSST (`RSST_VERSIONS`), from the first day all its legs exist (that day's
-    own return is the missing base day), over the whole history: the real fund is not spliced in."""
+    own return is the missing base day), over the whole history: the real fund is not spliced in. `er` (% a year) is the
+    cost the proxy pays (not `rsstsim`, a series of the store)."""
     r = {c: px[c].dropna().pct_change() for c in ("SPYSIM", "KMLMSIM", "CASHX", "DBMFSIM", "RSSTSIM")}
     if kind == "rsstsim":
         return r["RSSTSIM"]
@@ -85,24 +86,24 @@ def rsst_before(px: pd.DataFrame, kind: str = "kmlm") -> pd.Series:
         raise ValueError(f"unknown RSST version {kind!r}: use one of {RSST_VERSIONS}")
     dbmf = r["DBMFSIM"] if kind == "dbmf70_kmlm30" else None
     legs = [r["KMLMSIM"]] + ([dbmf] if dbmf is not None else [])
-    return rsst_proxy(r["SPYSIM"], r["KMLMSIM"], r["CASHX"], dbmf=dbmf).loc[max(s.index[0] for s in legs):]
+    return rsst_proxy(r["SPYSIM"], r["KMLMSIM"], r["CASHX"], er=er, dbmf=dbmf).loc[max(s.index[0] for s in legs):]
 
 
-def rsst_series(px: pd.DataFrame, kind: str = "kmlm") -> pd.Series:
+def rsst_series(px: pd.DataFrame, kind: str = "kmlm", er: float = ER["RSST"]) -> pd.Series:
     """Level series of RSST: the real fund from 2023-09-06 on the stand-in `kind` before it."""
-    return load_003().splice(px["RSST"].dropna(), rsst_before(px, kind))
+    return load_003().splice(px["RSST"].dropna(), rsst_before(px, kind, er))
 
 
-def build_funds(px: pd.DataFrame, er_pre: dict, rsst: str = "kmlm") -> pd.DataFrame:
+def build_funds(px: pd.DataFrame, er_pre: dict, rsst: str = "kmlm", rsst_er: float = ER["RSST"]) -> pd.DataFrame:
     """The ten fund series (columns `FUNDS`, levels) from the `load_prices` frame: each real fund from its launch, spliced
     by returns onto its simulated series less the expense ratio `er_pre[fund]` (% a year, 0 when absent) before the
-    launch. NTSX is study 003's proxy; RSST is `rsst_series`; SPY is SPYSIM, the benchmark itself (no expense ratio)."""
+    launch. NTSX is study 003's proxy; RSST is `rsst_series` (its stand-in pays `rsst_er`); SPY is SPYSIM, the benchmark itself (no expense ratio)."""
     p3 = load_003()
     r = {c: px[c].dropna().pct_change() for c in ("SPYSIM", "IEFSIM", "CASHX", *SIM.values())}
     spy = px["SPYSIM"].dropna()
     funds = {"SPY": spy / spy.iloc[0],
              "NTSX": p3.splice(px["NTSX"].dropna(), p3.ntsx_proxy(r["SPYSIM"], r["IEFSIM"], r["CASHX"])),
-             "RSST": rsst_series(px, rsst)}
+             "RSST": rsst_series(px, rsst, rsst_er)}
     for fund, sim in SIM.items():
         funds[fund] = p3.splice(px[fund].dropna(), p3.less_er(r[sim], er_pre.get(fund, 0.0) / 100))
     return pd.DataFrame(funds)[list(FUNDS)]

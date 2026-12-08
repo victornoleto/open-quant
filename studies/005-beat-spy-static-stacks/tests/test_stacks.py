@@ -255,3 +255,12 @@ def test_rsst_before_is_the_proxy_over_the_whole_history_without_the_fund():
     r = {c: px[c].dropna().pct_change() for c in ("SPYSIM", "KMLMSIM", "CASHX")}
     want = S.rsst_proxy(r["SPYSIM"], r["KMLMSIM"], r["CASHX"])
     assert np.allclose(got.dropna(), want.loc[got.dropna().index])
+
+
+def test_the_rsst_stand_in_pays_the_cost_it_is_given():
+    px = frame()
+    base, cheap = S.build_funds(px, {}), S.build_funds(px, {}, rsst_er=0.07)
+    launch = px["RSST"].dropna().index[0]
+    d = cheap["RSST"].pct_change() - base["RSST"].pct_change()
+    assert np.allclose(d.loc[:launch].iloc[1:], (0.99 - 0.07) / 100 / 252)
+    assert np.allclose(d.loc[launch:].iloc[1:], 0.0)                     # the real fund is the same
