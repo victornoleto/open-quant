@@ -2,3 +2,4 @@ date,family,study,n_configs,source
 2026-12-07,relative-equity-lens,002-relative-equity-vs-benchmark,3,meta.yaml
 2026-12-08,static-leverage-blends,003-ntsx-gde-shootout,6,meta.yaml
 2026-12-08,leveraged-index-hold,004-leveraged-vt,6,meta.yaml
+2026-12-08,static-stack-dual-criterion,005-beat-spy-static-stacks,6,meta.yaml
