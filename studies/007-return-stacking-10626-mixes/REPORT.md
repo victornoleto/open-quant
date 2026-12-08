@@ -567,7 +567,7 @@ Of the 53,130 mixes, 14.9% keep a worst point of -15% or better, and 24.0% of -1
 
 ## What changed vs the original post
 
-"Parity" is the same pipeline over the post's window (to 2026-09-30) and weights, with this study's fund series; it separates the effect of the window from the effect of the data. Where the post and the parity run differ the cause is the series (mainly the SPMO proxy); where parity and the rebuilt run differ the cause is the two months from 2026-10-01 to 2026-11-27 (ZMIX's end multiple falls from 23.4 to 21.7, about -7%) and the 5 bps a side that the parity run, like the post's steps 1 to 6, does not charge (0.5% of the end multiple).
+"Parity" is the same pipeline over the post's window (to 2026-09-30) and weights, with this study's fund series; it separates the effect of the window from the effect of the data. Where the post and the parity run differ the cause is the series (mainly the SPMO proxy); where parity and the rebuilt run differ the cause is the two months from 2026-10-01 to 2026-11-27 (ZMIX's end multiple falls from 23.4 to 21.7, about -7%, of which 0.5% is the 5 bps a side that the parity run, like the post's steps 1 to 6, does not charge).
 
 Steps 1 and 2: the mixes that do not hold SPMO match the post within the registered tolerances (CAGR 0.3 points, Sharpe 0.03, drawdown 2 points) on the post's window. EVEN does not (CAGR 14.0% against 13.6%) and SPMO alone does not (CAGR 12.9% against 9.0%, drawdown -45.8% against -61.9%): the post's SPMOSIM is not in the store, and the proxy is a regression on the real fund that ran 19.2% a year since 2015, with an intercept of 3.1% a year.
 
@@ -721,7 +721,7 @@ Comments of the post. None of the differences below is isolated. The likeliest s
 | 10.1: 40SPY/35GDE/25ZROZ, 1972-1999 (CAGR, max DD) | 13.9% / -34% | 13.7% / -40% |
 | 10.1: 50SPY/50GDE, 1972-1999 (CAGR, max DD) | 14.2% / -42% | 14.2% / -45% |
 
-Step 7, the static controls (re-picking a fixed mix every December among the 10,626). The post finds the C1 control (10.8%) above its dynamic C1 (9.1%) and the C2 control's Sharpe (0.58) below the dynamic one (0.64), and both processes beating their fixed mix in only 2 of 8 sub-blocks. Here the C1 control (10.1% before tax) is below the dynamic C1 (13.0%), reversing the post's order, the C2 control's Sharpe (0.54) is below the dynamic one (0.58), as in the post, and C1 beats NOB in 3 of 8 blocks, C2 beats ZMIX in 2 of 8. The cause of the reversal is not isolated (the rebuilt dynamic C1 is the one that differs most from the post).
+Step 7, the static controls (re-picking a fixed mix every December among the 10,626). The post finds the C1 control (10.8%) above its dynamic C1 (9.1%) and the C2 control's Sharpe (0.58) below the dynamic one (0.64), and both dynamic processes beating their fixed mix in only 2 of 8 sub-blocks. Here the C1 control (10.1% before tax) is below the dynamic C1 (13.0%), reversing the post's order, the C2 control's Sharpe (0.54) is below the dynamic one (0.58), as in the post, and C1 beats NOB in 3 of 8 blocks, C2 beats ZMIX in 2 of 8. The cause of the reversal is not isolated (the rebuilt dynamic C1 is the one that differs most from the post).
 
 Step 8, the searches. The post's uncapped winner is 75 GDE / 25 UPRO (2.53 times SPY's wealth, a worst point of -37%); here it is 80 GDE / 20 UPRO (2.35 times, -29.4%). With a cap on the worst point the post finds R40G50U10 (-18%, 2.16 times) and REL (-15%, 2.01 times); here the winners are RSST 5 / GDE 60 / SPMO 25 / UPRO 10 (2.15 times) and RSST 5 / GDE 50 / SPMO 35 / UPRO 10 (2.08 times). The post's search with ZROZ ends at 2.17 times; here 2.09 (cap -18%) and 1.99 (cap -15%). The capped winners hold 25% to 35% of SPMO, which before 2015 is the proxy with a 3.08% a year intercept, and the post's winners sit near RSST 35 to 45; the search was not re-run with the intercept set to zero, so the proxy is the probable cause but it is not shown.
 
@@ -732,7 +732,7 @@ Other differences:
 | SPMO before 2015 | SPMOSIM | SPY plus alpha plus beta on the momentum factor | the post's series is not in the store; the proxy is documented and its intercept varied |
 | Costs | none in steps 1 to 6 | 5 bps a side everywhere | the program's base cost; the effect is under 0.05 points of CAGR at 3x |
 | Window end | 2026-09-30 | 2026-11-27 | the store's last common session; shown by the parity run |
-| Sharpe | monthly excess of T-bills | daily excess of CASHX (the post's also shown) | the program's definition; the gap is 0.06 to 0.10 |
+| Sharpe | monthly excess of T-bills | daily excess of CASHX (the post's also shown) | the program's definition; the gap is 0.06 to 0.10 for the main mixes |
 | PBO at 16 blocks of the 10,626 | not applicable | not run | 12,870 combinations of 10,626 mixes do not fit in 10 GB; 10 blocks are the bar |
 | Six gradient-boosting rules | in the 944 | not rebuilt, counted in the family's n | no scikit-learn in the workspace; the six are one ledger line |
 | Finalist bootstrap and the 1990-1999 holdout of step 7 | reported (the holdout inconclusive) | not rebuilt | outside the eight registered bars |
