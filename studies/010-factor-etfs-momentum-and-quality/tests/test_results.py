@@ -99,10 +99,15 @@ def test_the_gates_are_the_five_required_ones_and_the_overall_is_recomputed():
 
 def test_the_parity_with_the_post_is_recorded():
     p = SUMMARY["parity"]
-    assert (p["n_real"], p["n_real_within"], p["n_proxy"], p["n_proxy_within"]) == (109, 97, 33, 15)
+    assert (p["n_real"], p["n_real_within"], p["n_proxy"], p["n_proxy_within"]) == (104, 92, 26, 11)
     assert all(c["kind"] in ("real", "proxy") for c in p["cells"]) and all("rebuilt" in c for c in p["cells"])
     out = {c["cell"] for c in p["cells"] if c["within"] is False and c["kind"] == "proxy"}
-    assert {"SPMO max drawdown, long", "SPMO CAGR, 1994-2004"} <= out
+    assert {"SPMO max drawdown, long", "prior record of the 5-year gap before 2021 (points)"} <= out
+    names = [c["cell"] for c in p["cells"]]
+    assert len(names) == len(set(names)), "each comparison is counted once"
+    assert {c["kind"] for c in p["cells"] if c["cell"].startswith("SPY CAGR, 19")} == {"real"}
+    r5 = SUMMARY["rotation"]["long"]["gap_5y_max_before_2021"]
+    assert r5["date"] < "2021-01-01" and 0.015 < r5["gap"] < 0.025  # the post's +5.7 (a 5-year gap, 2000) is not in the proxy
 
 
 def test_the_robustness_blocks_exist():

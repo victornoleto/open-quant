@@ -212,6 +212,9 @@ def rotation_block(b: dict) -> dict:
                "years_spmo_ahead": int((full > 0).sum()), "years_mtum_ahead": int((full < 0).sum()), "n_years": int(len(full)),
                "calendar_gap": {str(y): float(v) for y, v in cal.items()}, "year_record": {"year": int(full.idxmax()), "gap": float(full.max())},
                "record_before_2021": {"year": int(full[full.index < 2021].idxmax()), "gap": float(full[full.index < 2021].max())}}
+        if tag == "long":  # the post's "previous record" is a peak of this rolling 5-year gap, not of the calendar-year one
+            early = gap[gap.index < "2021-01-01"]
+            blk["gap_5y_max_before_2021"] = {"date": str(early.idxmax().date()), "gap": float(early.max())}
         if tag == "live":
             blk["spmo_beats_rsp_5y"] = float((C.rolling_cagr_diff(d["SPMO"], d["RSP"], 5) > 0).mean())
             blk["mtum_beats_rsp_5y"] = float((C.rolling_cagr_diff(d["MTUM"], d["RSP"], 5) > 0).mean())
@@ -425,6 +428,8 @@ def parity_block(s: dict, long_key: str) -> dict:
     cells = []
 
     def cell(name, want, got, tol, kind="real"):
+        if any(c["cell"] == name.removesuffix(" (OP comment)") and abs(c["post"] - want) < 0.0011 for c in cells):
+            return  # the post quotes some numbers twice (drawdown, blend table, OP comments); count each comparison once
         cells.append({"cell": name, "post": want, "got": None if got is None else float(got), "kind": kind,
                       "within": None if got is None else bool(abs(got - want) <= tol + 1e-12)})
 
@@ -439,14 +444,14 @@ def parity_block(s: dict, long_key: str) -> dict:
     for name, want in p["sub_periods_cagr"].items():
         k = "real" if name in ("2015-10 to now (both real)", "last 12 months") else "proxy"
         for n, v in want.items():
-            cell(f"{n} CAGR, {name}", v, sub[name][n]["cagr"], t["cagr"], k)
+            cell(f"{n} CAGR, {name}", v, sub[name][n]["cagr"], t["cagr"], "real" if n == "SPY" else k)
     ro, rl = p["rotation"], s["rotation"]
     cell("share of 5-year windows with MTUM ahead", ro["mtum_ahead_5y_share"], rl["long"]["share_5y_mtum_ahead"], 0.05, "proxy")
     cell("calendar years SPMO ahead", ro["calendar_years_spmo_ahead"], rl["long"]["years_spmo_ahead"], 1, "proxy")
     cell("calendar years MTUM ahead", ro["calendar_years_mtum_ahead"], rl["long"]["years_mtum_ahead"], 1, "proxy")
     for y, v in zip(range(2021, 2027), ro["spmo_gap_pp_2021_to_2026"]):
         cell(f"SPMO minus MTUM in {y} (points)", v, 100 * rl["live"]["calendar_gap"][str(y)], 1.0)
-    cell("prior record gap before 2021 (points)", ro["prior_record_gap_pp_2000"], 100 * rl["long"]["record_before_2021"]["gap"], 1.0, "proxy")
+    cell("prior record of the 5-year gap before 2021 (points)", ro["prior_record_gap_pp_2000"], 100 * rl["long"]["gap_5y_max_before_2021"]["gap"], 1.0, "proxy")
     for k, v in p["rules"].items():
         key = {"2020-12 to 2024-02": "2020-12-01 to 2024-02-29", "2024-03 to 2026-11": "2024-03-01 to 2026-11-27"}[k]
         for n, x in v.items():
@@ -470,7 +475,7 @@ def parity_block(s: dict, long_key: str) -> dict:
     cell("active corr FMTM-PDP, FMTM's life", ac["FMTM_PDP_fmtm_life"], af["FMTM"]["PDP"], t["corr"])
     dd = p["drawdown"]
     dl, dv = s["drawdown"]["long"], s["drawdown"]
-    cell("SPMO maximum drawdown, long", dd["SPMO_max"], dl["SPMO"]["max_drawdown"], t["max_drawdown"], "proxy")
+    cell("SPMO max drawdown, long", dd["SPMO_max"], dl["SPMO"]["max_drawdown"], t["max_drawdown"], "proxy")
     cell("SPMO longest time below a peak, long (years)", dd["SPMO_recovery_years"], dl["SPMO"]["longest"]["years"], 0.5, "proxy")
     cell("MTUM longest time below a peak, long (years)", dd["MTUM_recovery_years"], dl["MTUM"]["longest"]["years"], 0.5, "proxy")
     cell("SPY longest time below a peak, long (years)", dd["SPY_recovery_years"], dl["SPY"]["longest"]["years"], 0.5)
@@ -514,6 +519,7 @@ def parity_with_post(b: dict, out: dict) -> dict:
     sp = _plain({"long": long_block(bp), "rotation": rotation_block(bp), "etf8": etf8_block(bp), "active": active_block(bp), "drawdown": drawdown_block(bp),
                  "blends": blends_block(bp)[0], "crash": out["crash"]})
     par, reb = parity_block(sp, "long_post"), parity_block(out, "long")
+    assert [c["cell"] for c in par["cells"]] == [c["cell"] for c in reb["cells"]], "the two windows must list the same parity cells"
     for c, r in zip(par["cells"], reb["cells"]):
         c["rebuilt"], c["rebuilt_within"] = r["got"], r["within"]
     par["window_post_end"] = [sp["long"]["live"]["window"][0], sp["long"]["live"]["window"][1]]
@@ -714,6 +720,7 @@ def rotation_table(s: dict) -> str:
             {"Measure": "5-year gap SPMO − MTUM today (pp a year)", "Long (proxy before launch)": f"{100 * L['gap_5y_latest']:+.1f}", "Live (both real)": f"{100 * V['gap_5y_latest']:+.1f}"},
             {"Measure": "Largest calendar-year gap SPMO − MTUM (pp)", "Long (proxy before launch)": f"{100 * L['year_record']['gap']:+.1f} in {L['year_record']['year']}", "Live (both real)": f"{100 * V['year_record']['gap']:+.1f} in {V['year_record']['year']}"},
             {"Measure": "Largest gap before 2021 (pp)", "Long (proxy before launch)": f"{100 * L['record_before_2021']['gap']:+.1f} in {L['record_before_2021']['year']}", "Live (both real)": f"{100 * V['record_before_2021']['gap']:+.1f} in {V['record_before_2021']['year']}"},
+            {"Measure": "Largest 5-year gap before 2021 (pp a year, window end)", "Long (proxy before launch)": f"{100 * L['gap_5y_max_before_2021']['gap']:+.1f} ({L['gap_5y_max_before_2021']['date']})", "Live (both real)": None},
             {"Measure": "SPMO behind SPY in 5-year windows", "Long (proxy before launch)": _p(L["spmo_behind_spy_5y"], 0), "Live (both real)": _p(V["spmo_behind_spy_5y"], 0)},
             {"Measure": "MTUM behind SPY in 5-year windows", "Long (proxy before launch)": _p(L["mtum_behind_spy_5y"], 0), "Live (both real)": _p(V["mtum_behind_spy_5y"], 0)},
             {"Measure": "SPMO / MTUM ahead of RSP in 5-year windows", "Long (proxy before launch)": None, "Live (both real)": f"{_p(V['spmo_beats_rsp_5y'], 0)} / {_p(V['mtum_beats_rsp_5y'], 0)}"}]

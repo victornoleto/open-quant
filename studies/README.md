@@ -31,10 +31,6 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [008 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](008-ex-us-rolling-windows/REPORT.md) — published
 
-### factor-investing
-
-- [010 · Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg](010-factor-etfs-momentum-and-quality/REPORT.md) — draft
-
 ## rotation
 
 ### relative-equity
@@ -47,3 +43,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [006 · The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026](006-return-stacked-core/REPORT.md) — published
 - [009 · RSSX rebuilt the way its prospectus says, against GDE and a 100/100 GDE: the short real period, the bitcoin stress and the 35% slot](009-rssx-vs-gde/REPORT.md) — published
+
+### factor-investing
+
+- [010 · Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg](010-factor-etfs-momentum-and-quality/REPORT.md) — draft

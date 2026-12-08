@@ -12,7 +12,7 @@ second_post:
   url: https://www.reddit.com/r/ETFs/comments/1d6db80/qualitymomentum_etfs_seeking_opinions/
   id: 1d6db80
   date: 2024-06-02
-series: static-leverage
+series: return-stacking
 asset_class: [us-equity]
 topics: [factor-investing, momentum, quality, etf-selection, proxy-validation]
 related: [007-return-stacking-10626-mixes, 008-ex-us-rolling-windows]
@@ -22,16 +22,15 @@ related: [007-return-stacking-10626-mixes, 008-ex-us-rolling-windows]
 
 **TL;DR**
 
-- **The quality half of this study is new: no post has numbers to compare it with.** Post #6 (2026-11-13) is replicated for momentum, with a parity table against its printed numbers; post #141 (2024-06-02) only asked which quality and momentum ETFs to own, so for QUAL, SPHQ, JQUA and QGRO the study is the first run, and the one thesis that post stated is tested out of sample (H9). Six of the nine registered bars pass (H1, H2, H3, H4, H7, H8); H5, H6 and H9 fail. H1 to H6 were fixed after reading post #6 and the legacy note, so they test the reconstruction; H7 to H9 are new.
+- **The quality half of this study is new: no post has numbers to compare it with.** Post #6 (2026-11-13) is replicated for momentum, with a parity table against its printed numbers; post #141 (2024-06-02) only asked which quality and momentum ETFs to own, so for QUAL, SPHQ, JQUA and QGRO the study is the first run, and the one thesis that post stated is tested out of sample (H9). Six of the nine registered bars pass (H1, H2, H3, H4, H7, H8); H5, H6 and H9 fail, and no portfolio passes the five required gates (PBO 0.802; deflated Sharpe for the family of 20 p = 0.153 to 0.343, SPY included). H1 to H6 were fixed after reading post #6 and the legacy note, so they test the reconstruction; H7 to H9 are new.
 - **Momentum beat the market over 32 years, with no clear winner, on a proxy.** From 1994-06-01 to 2026-11-27 SPMO made 13.20% a year and MTUM 12.37%, against 10.81% for SPY (H1 passes: +2.4 and +1.6 points, the two 0.8 points apart). Before each launch the funds are SPY plus a beta on Ken French's MOM factor, less the fee, so this part of the comparison measures the factor, not the index recipes; the bootstrap probability that SPMO beats SPY is 0.952 and MTUM 0.835.
 - **SPMO's lead is real and recent, and the long history says leads rotate.** With both funds real (2015-10-12 to 2026-11-27) SPMO beats MTUM by +3.38 points a year (probability 0.965, interval +0.3 to +6.6), ahead in every year from 2021 to 2026 and by +8.4 and +6.1 points a year on either side of MTUM's rule change (H2 and H3 pass). On the proxy MTUM is ahead of SPMO in 60% of 5-year windows, in the real period in 17%.
 - **The eight momentum funds are two families, and they did not all fall together.** SPMO's closest fund by weekly active return is MTUM (0.75); the mean correlation within a family is 0.70 against 0.61 between them (H4 passes). In the 2026 crash FDMO and JMOM fell only 9.5% and 8.0% from the June peak by the end of July, under the 10% bar, so H5 fails; by early November every one of the eight was down 12.9% or more while SPY was down 3.0%.
-- **The 50/50 SPMO/MTUM blend is a middle path, not a free lunch (H6 fails by a hair), and quality is a different bet rather than a better one.** The blend made 12.80% with a drawdown of -47.4%, MTUM's -46.6% being the shallower of the two (bar: no deeper). Ken French's RMW is a real premium (t = 3.15, H7 passes) but QUAL, SPHQ, JQUA and QGRO made 13.0% to 14.1% against SPY's 13.6% from 2018-09 (no interval clears zero); their active returns are almost uncorrelated with momentum's (0.11 against 0.70 within momentum) and they barely fell in the crash (H8 passes). The post's thesis that the S&P 500 filtered SPHQ is the best quality fund fails (JQUA, not SPHQ, led after 2024-06; H9 fails), while its momentum half holds (SPMO first).
-- No portfolio passes the five required gates: PBO is 0.802 and the deflated Sharpe for the family of 20 is p = 0.153 to 0.343, for SPY as well.
+- **The 50/50 SPMO/MTUM blend is a middle path, not a free lunch (H6 fails by a hair), and quality is a different bet rather than a better one.** The blend made 12.80% with a drawdown of -47.4%, MTUM's -46.6% being the shallower of the two (bar: no deeper). Ken French's RMW is a real premium (t = 3.15, H7 passes) but QUAL, SPHQ, JQUA and QGRO made 13.0% to 14.1% against SPY's 13.6% from 2018-09 (no interval clears zero); their active returns are on average weakly related to momentum's (0.11 against 0.70 within momentum; QGRO is the exception, 0.27 to 0.68 with the large momentum funds) and by early November they had fallen less than any momentum fund (-1.7% to 9.8% from the June peak against 12.9% to 27.3%; a negative fall is a gain; H8 passes). The post's thesis that the S&P 500 filtered SPHQ is the best quality fund fails (JQUA, not SPHQ, led after 2024-06; H9 fails), while its momentum half holds (SPMO first).
 
 ## Why
 
-Post #6 (r/ETFs, 2026-11-13) compared eight US momentum ETFs, "8 funds, 8 different recipes", on 32 years of simulated history and reported that SPMO and MTUM both beat the S&P 500, that SPMO had led strongly since 2021, that MTUM's lag was not its new rules, that the funds form two families and that all of them fell in the 2026 crash, and asked whether a 50/50 blend of the two is the robust choice. Post #141 (r/ETFs, 2024-06-02) was a question, "quality/momentum ETFs, seeking opinions", listing QUAL, SPHQ, JQUA and QGRO next to MTUM, SPMO, JMOM, VFMO and QMOM and arguing that the S&P 500 filtered funds (SPHQ, SPMO) had proved better. This study replicates the first on the program's data with the long history made explicit, and applies the same recipe to the quality funds. **The quality half has no post with numbers to compare against**; the only claim to test is the thesis of #141, written down as H9 before any run on a quality fund.
+Post #6 (r/ETFs, 2026-11-13) compared eight US momentum ETFs, "8 funds, 8 different recipes", on 32 years of simulated history and reported that SPMO and MTUM both beat the S&P 500, that SPMO had led strongly since 2021, that MTUM's lag was not its new rules, that the funds form two families and that all of them fell in the 2026 crash, and recommended a 50/50 blend of the two as a default momentum sleeve ("the price of not knowing in advance"). Post #141 (r/ETFs, 2024-06-02) was a question, "quality/momentum ETFs, seeking opinions", listing QUAL, SPHQ, JQUA and QGRO next to MTUM, SPMO, JMOM, VFMO and QMOM and arguing that the S&P 500 filtered funds (SPHQ, SPMO) had proved better. This study replicates the first on the program's data with the long history made explicit, and applies the same recipe to the quality funds. **The quality half has no post with numbers to compare against**; the only claim to test is the thesis of #141, written down as H9 before any run on a quality fund.
 
 ## Data & method
 
@@ -96,11 +95,12 @@ The "last 12 months" row is not comparable with the post's: it starts on 2025-11
 | 5-year gap SPMO − MTUM today (pp a year) | +7.7 | +7.7 |
 | Largest calendar-year gap SPMO − MTUM (pp) | +12.9 in 2024 | +12.9 in 2024 |
 | Largest gap before 2021 (pp) | +4.7 in 2009 | +2.5 in 2016 |
+| Largest 5-year gap before 2021 (pp a year, window end) | +1.9 (2013-11-22) | — |
 | SPMO behind SPY in 5-year windows | 20% | 12% |
 | MTUM behind SPY in 5-year windows | 34% | 71% |
 | SPMO / MTUM ahead of RSP in 5-year windows | — | 97% / 57% |
 
-In the real period SPMO leads, and the lead is the largest of the sample: the 5-year gap is +7.7 points a year today and the largest calendar-year gap is +12.9 points in 2024. The proxy tells a different story for 1994-2015: MTUM ahead in 60% of 5-year windows and in 18 of 32 calendar years against 14 for SPMO, with the largest gap before 2021 only +4.7 points (2009). Because the proxy gap is (beta_SPMO - beta_MTUM) x MOM, with beta 0.31 for SPMO and 0.39 for MTUM, MTUM leads on the proxy whenever MOM is positive: the long-history "rotation" is MOM's sign times a fixed difference of 0.07, not a rotation of recipes. With the fitted intercept (robustness) the proxy gives SPMO a lead in 89% of 5-year windows instead; the intercept is the whole regime question.
+In the real period SPMO leads, and the lead is the largest of the sample: the 5-year gap is +7.7 points a year today and the largest calendar-year gap is +12.9 points in 2024. The proxy tells a different story over 1994-2026: MTUM ahead in 60% of 5-year windows and in 18 of 32 calendar years against 14 for SPMO, with the largest calendar-year gap before 2021 only +4.7 points (2009) and the largest 5-year gap before 2021 +1.9 points a year (window ending 2013-11-22). The post's "previous record" of +5.7 points in 2000, followed by about eight years of MTUM leading, is a peak of the 5-year gap in its simulated indexes; the proxy does not reproduce it (it has MTUM ahead in 2000). Because the proxy gap is (beta_SPMO - beta_MTUM) x MOM, with beta 0.31 for SPMO and 0.39 for MTUM, MTUM leads on the proxy whenever MOM is positive: the long-history "rotation" is MOM's sign times a fixed difference of 0.07, not a rotation of recipes. With the fitted intercept (robustness) the proxy gives SPMO a lead in 89% of 5-year windows instead; the intercept is the whole regime question.
 
 ![Return gap over every 5-year window](assets/fig02-rolling5y-diff.png)
 
@@ -188,7 +188,7 @@ Only SPMO and JMOM beat SPY from 2018-02, by +2.8 and +0.4 points a year; the st
 
 ![Correlation of the weekly active returns](assets/fig06-active-correlation.png)
 
-**H4 passes**: SPMO's closest fund is MTUM and the mean correlation within a family (0.70, 9 pairs) is above the mean between them (0.61, 12 pairs). The grouping is the post's, taken as given: the large, rules-based group (SPMO, MTUM, FDMO, JMOM) and the small or equal-weight group (VFMO, PDP, QMOM). The pair SPMO-QMOM (0.44) is what the grouping is for. FMTM is its own thing: in its life its active return is correlated 0.12 with SPMO's and 0.61 with PDP's, and MTUM, RSP and QUAL together explain only 0.21 of it (88 weeks).
+**H4 passes**: SPMO's closest fund is MTUM and the mean correlation within a family (0.70, 9 pairs) is above the mean between them (0.61, 12 pairs). The grouping is the post's, taken as given: the large, cap-weighted group (SPMO, MTUM, FDMO, JMOM) and the smaller or equal-weight group (VFMO, PDP, QMOM). (`meta.yaml` labels the first group "large and equal-weight", a slip of the pre-registration that is left as committed; the post says cap-weighted, and the groups are the same.) The pair SPMO-QMOM (0.44) is what the grouping is for. FMTM is its own thing: in its life its active return is correlated 0.12 with SPMO's and 0.61 with PDP's, and MTUM, RSP and QUAL together explain only 0.21 of it (88 weeks).
 
 What the funds load on, in daily regressions of each fund's active return on the five Ken French factors over the fund's own life (the t-statistic of MOM and RMW in brackets, classical, with no autocorrelation correction):
 
@@ -290,7 +290,7 @@ Since 2015-10 the blend made 15.13% against SPMO's 16.79% (the post's 16.1% agai
 
 None of the four differs from SPY in a way the bootstrap can see: the probabilities that each beats SPY run from 0.309 to 0.616. In the real period from 2015-10 QUAL made 13.49% and SPHQ 13.87% against SPY's 14.07%, and QUAL was behind SPY in 88% of 5-year windows. On the 32-year proxy, QUAL made 10.91% and SPHQ 10.42% against 10.81%: for these two the proxy is SPY less a fee with a thin RMW tilt (R2 0.03 and 0.02), and the table above says no more than that. Their loadings (table in the previous section) are small: QUAL +0.11 and JQUA +0.02 on RMW, SPHQ +0.19 (with +0.13 on MOM), QGRO -0.11: the quality funds hardly load on Ken French's profitability factor.
 
-*Families, and quality against momentum.* Within the four quality funds the active returns are weakly related (0.29 on average; QUAL-SPHQ 0.41, QUAL-JQUA 0.45, SPHQ-JQUA 0.42, QGRO with the others 0.13 to 0.19): QUAL, SPHQ and JQUA form a family, and QGRO (growth tilted, 187 stocks) a different bet.
+*Families, and quality against momentum.* Within the four quality funds the active returns are weakly related (0.29 on average; QUAL-SPHQ 0.41, QUAL-JQUA 0.45, SPHQ-JQUA 0.42, QGRO with the others 0.11 to 0.19): QUAL, SPHQ and JQUA form a family, and QGRO (growth tilted, 187 stocks) a different bet.
 
 | Measure | Value |
 |---|---|
@@ -326,12 +326,12 @@ None of the four differs from SPY in a way the bootstrap can see: the probabilit
 
 ## Due diligence of the twelve funds (read on 2026-12-08)
 
-The report compares these funds and ends up preferring some, so each gets a line. Sources are the issuers' own pages where the search reached them and aggregator pages (Pensions & Investments, Schwab, Yahoo Finance, StockAnalysis, ETF Central) where it did not; the as-of date of each figure is given and the figures of different pages do not always match. Nothing here is a recommendation.
+The report compares these funds and ends up preferring some, so each gets a line. Sources are the issuers' own pages where the search reached them and aggregator pages (Pensions & Investments, Schwab, Yahoo Finance, StockAnalysis, ETF Central) where it did not; the as-of date of each figure is given and the figures of different pages do not always match. Several asset figures are dated 2026-07-17 (SPMO, JMOM, PDP, JQUA, QGRO), about five months before the read date and older than a month, because no fresher page was reachable: treat them as orders of magnitude; none of them feeds a test. Sources marked "undated" show no as-of date. Nothing here is a recommendation.
 
 | Fund | Issuer, index or method | Expense ratio | Assets | Holdings | Last change | Closure risk | Source |
 |---|---|---|---|---|---|---|---|
 | SPMO | Invesco; S&P 500 Momentum Index, the ~100 S&P 500 stocks with the highest momentum scores, semi-annual reconstitution; sources disagree on the weights (market cap times score, or inverse volatility) and the primary S&P document was not read | 0.13% | about $20.9 billion (2026-07-17) | 97 | none found | low | etf.pionline.com/fund/SPMO (2026-07-17); tradingview.com (2026-12) |
-| MTUM | iShares (BlackRock); MSCI USA Momentum SR Variant Index; a forward stock split took effect 2026-11-05 | 0.15% | about $16.1 billion (2026-11-30) | 125 (2025-12-18) | MSCI's SR Variant methodology document is dated February 2024 (5% aggregation factor and 25% constraint, each with a 10% buffer); a side-by-side with the earlier rules was not found, so the post's claim that the rules changed in March 2024 is taken from the post | low | ishares.com/us/products/251614 (2026-11-30) |
+| MTUM | iShares (BlackRock); MSCI USA Momentum SR Variant Index; a forward stock split took effect 2026-11-05 | 0.15% | about $16.1 billion (2026-11-30) | 125 (2025-12-18) | MSCI's SR Variant methodology document is dated February 2024 (5% aggregation factor and 25% constraint, each with a 10% buffer); a side-by-side with the earlier rules was not found, so the post's claim that the current rules took effect at the February 2024 review is taken from the post | low | ishares.com/us/products/251614 (2026-11-30) |
 | FDMO | Fidelity; Fidelity U.S. Momentum Factor Index, quarterly | 0.15% | $832 million (2026-10-26) | 132 (2026-08-31) | none found | low to moderate | etfcentral.com/fund/FDMO (2026-10-26) |
 | JMOM | J.P. Morgan; JP Morgan US Momentum Factor Index (Russell 1000, 12-month return over volatility), quarterly | 0.12% | about $2.4 billion (2026-07-17) | about 292 to 297 | none found | low | etf.pionline.com/fund/JMOM (2026-07-17) |
 | PDP | Invesco; Dorsey Wright Technical Leaders Index, quarterly | 0.62% | about $1.47 billion (2026-07-17) | 101 (2026-10-28) | none found | low | schwab.wallst.com (2026-10-28) |
@@ -339,9 +339,9 @@ The report compares these funds and ends up preferring some, so each gets a line
 | QMOM | Alpha Architect; actively managed, 50 to 200 high-momentum US stocks | 0.28% | $419 million (2026-10-29) | 64 | none found | moderate | schwab.wallst.com (2026-10-29) |
 | FMTM | MarketDesk (Empirical Finance); active, at least 80% in US stocks with positive momentum over 1, 3, 6 or 12 months, monthly | 0.45% | about $277 to 279 million (2026-09/10) | 32 (2026-10-30) | launched 2025-03-20 | higher: 20 months old, small | etf.pionline.com/fund/FMTM (2026-09-02); schwab.wallst.com (2026-10-30) |
 | QUAL | iShares; MSCI USA Sector Neutral Quality Index | 0.15% | about $48 billion (2026-11-06) | not read | none found | low | schwab.wallst.com (2026-11-06) |
-| SPHQ | Invesco; S&P 500 Quality Index, the 100 highest scores on return on equity, accruals and leverage, semi-annual; one source says the fund switched to this index on 2016-03-21 (not confirmed by a primary document) | 0.15% net (some pages show 0.20% or 0.21% gross) | about $18.5 to 18.9 billion | 99 (2026-09-30); top ten about 45% | the 2016 switch, single-sourced | low | stockanalysis.com/etf/SPHQ; schwab.wallst.com (2026-11-25) |
-| JQUA | J.P. Morgan; JPMorgan U.S. Quality Factor ETF | 0.12% | $8.1 to 8.9 billion (2026-07-17) | not read | none found | low | etf.pionline.com/fund/JQUA (2026-07-17); schwab.wallst.com |
-| QGRO | American Century; American Century U.S. Quality Growth Index (tracked since 2023-05-31, before that a STOXX-named index) | 0.29% | about $1.98 billion (2026-07-17) | 187 (2026-06-30) | index change 2023-05-31 | low | americancentury.com (2026-06-30); etf.pionline.com/fund/QGRO |
+| SPHQ | Invesco; S&P 500 Quality Index, the 100 highest scores on return on equity, accruals and leverage, semi-annual; one source says the fund switched to this index on 2016-03-21 (not confirmed by a primary document) | 0.15% net (some pages show 0.20% or 0.21% gross) | about $18.5 to 18.9 billion | 99 (2026-09-30); top ten about 45% | the 2016 switch, single-sourced | low | stockanalysis.com/etf/SPHQ (undated); schwab.wallst.com (2026-11-25) |
+| JQUA | J.P. Morgan; JPMorgan U.S. Quality Factor ETF | 0.12% | $8.1 to 8.9 billion (2026-07-17) | not read | none found | low | etf.pionline.com/fund/JQUA (2026-07-17); schwab.wallst.com (undated) |
+| QGRO | American Century; American Century U.S. Quality Growth Index (tracked since 2023-05-31, before that a STOXX-named index) | 0.29% | about $1.98 billion (2026-07-17) | 187 (2026-06-30) | index change 2023-05-31 | low | americancentury.com (2026-06-30); etf.pionline.com/fund/QGRO (undated) |
 
 The expense ratios used for the proxies (SPMO 0.13%, MTUM 0.15%, QUAL 0.15%, SPHQ 0.15%) match the table above; the registered ER of SPHQ is the net one. The comparators (GARP, iShares MSCI USA Quality GARP ETF, 0.15%, launched 2020-01-14 per BlackRock's page; RSP, IWM, VTI, AVUV, AVLV) are not recommended here and have no due diligence in this study.
 
@@ -424,7 +424,7 @@ and the long sub-periods and the rotation under it:
 | 2005-2014 | 11.9% | 8.4% | 7.7% |
 | 5-year windows with MTUM ahead (fitted alpha) | 11% | — | — |
 
-With the intercept SPMO beats SPY by +4.87 points over 1994-2026 and MTUM by +1.80, but it is the same regime as the real life that the proxy was fitted on, carried back 20 years, which is why it is a robustness check and not the base. The quality funds move the other way (QUAL 10.67% and SPHQ 9.93%, both under SPY's 10.81%).
+With the intercept SPMO beats SPY by +4.88 points over 1994-2026 and MTUM by +1.80, but it is the same regime as the real life that the proxy was fitted on, carried back 20 years, which is why it is a robustness check and not the base. The quality funds move the other way (QUAL 10.67% and SPHQ 9.93%, both under SPY's 10.81%).
 
 **Costs and timing.** The blends hold two funds and restore the weights once a year, so cost barely matters (a 3-times cost moves no blend by more than 0.01 point) and trading the day after changes the CAGR by at most 0.01 point:
 
@@ -461,7 +461,7 @@ SPMO was ahead of SPY in 86% of 5-year windows, MTUM in 15%, QUAL in 14% and SPH
 
 ## What changed vs the original post
 
-**Post #141 has no numbers of its own**, only the thesis tested in H9; the table below is for post #6. The columns are the post's number, the rebuild over the post's own window (to 2026-11-12) and the rebuild over this study's window (to 2026-11-27); `kind` is `real` for cells that use real funds over the post's window and `proxy` for the long cells of SPMO and MTUM, which are not expected to match, because the post's series are the reference site's simulated indexes (the registered tolerances: CAGR 0.5 point, volatility 1 point, Sharpe 0.05, drawdown 2 points, correlation 0.05, tracking error 1 point; the other cells: shares 0.05, calendar-year counts 1, years 0.5, beta 0.05, gaps in points 1.0, crash falls 1 point). Of 109 cells with real funds, 97 are within tolerance; of 33 long proxy cells, 15 are.
+**Post #141 has no numbers of its own**, only the thesis tested in H9; the table below is for post #6. The columns are the post's number, the rebuild over the post's own window (to 2026-11-12) and the rebuild over this study's window (to 2026-11-27); `kind` is `real` for cells that use real funds over the post's window and `proxy` for the long cells of SPMO and MTUM, which are not expected to match, because the post's series are the reference site's simulated indexes (the registered tolerances: CAGR 0.5 point, volatility 1 point, Sharpe 0.05, drawdown 2 points, correlation 0.05, tracking error 1 point; the other cells: shares 0.05, calendar-year counts 1, years 0.5, beta 0.05, gaps in points 1.0, crash falls 1 point). Of 104 cells with real funds, 92 are within tolerance; of 26 long proxy cells, 11 are.
 
 | Cell | Post | Parity (to 2026-11-12) | Rebuilt (to 2026-11-27) | Kind | Within tolerance |
 |---|---|---|---|---|---|
@@ -479,10 +479,10 @@ SPMO was ahead of SPY in 86% of 5-year windows, MTUM in 15%, QUAL in 14% and SPH
 | SPY max drawdown, long | -0.552 | -0.552 | -0.552 | real | yes |
 | SPMO CAGR, 1994-2004 | 0.134 | 0.151 | 0.151 | proxy | no |
 | MTUM CAGR, 1994-2004 | 0.163 | 0.159 | 0.159 | proxy | yes |
-| SPY CAGR, 1994-2004 | 0.114 | 0.114 | 0.114 | proxy | yes |
+| SPY CAGR, 1994-2004 | 0.114 | 0.114 | 0.114 | real | yes |
 | SPMO CAGR, 2005-2014 | 0.081 | 0.083 | 0.083 | proxy | yes |
 | MTUM CAGR, 2005-2014 | 0.089 | 0.081 | 0.081 | proxy | no |
-| SPY CAGR, 2005-2014 | 0.076 | 0.077 | 0.077 | proxy | yes |
+| SPY CAGR, 2005-2014 | 0.076 | 0.077 | 0.077 | real | yes |
 | SPMO CAGR, 2015-10 to now (both real) | 0.177 | 0.177 | 0.168 | real | yes |
 | MTUM CAGR, 2015-10 to now (both real) | 0.145 | 0.144 | 0.134 | real | yes |
 | SPY CAGR, 2015-10 to now (both real) | 0.146 | 0.145 | 0.141 | real | yes |
@@ -498,7 +498,7 @@ SPMO was ahead of SPY in 86% of 5-year windows, MTUM in 15%, QUAL in 14% and SPH
 | SPMO minus MTUM in 2024 (points) | 13.000 | 12.949 | 12.949 | real | yes |
 | SPMO minus MTUM in 2025 (points) | 4.000 | 4.417 | 4.417 | real | yes |
 | SPMO minus MTUM in 2026 (points) | 2.000 | 2.059 | 2.860 | real | yes |
-| prior record gap before 2021 (points) | 5.700 | 4.703 | 4.703 | proxy | yes |
+| prior record of the 5-year gap before 2021 (points) | 5.700 | 1.885 | 1.885 | proxy | no |
 | SPMO CAGR, 2020-12 to 2024-02 | 0.145 | 0.145 | 0.145 | real | yes |
 | MTUM CAGR, 2020-12 to 2024-02 | 0.062 | 0.062 | 0.062 | real | yes |
 | SPY CAGR, 2020-12 to 2024-02 | 0.123 | 0.123 | 0.123 | real | yes |
@@ -558,7 +558,6 @@ SPMO was ahead of SPY in 86% of 5-year windows, MTUM in 15%, QUAL in 14% and SPH
 | active corr SPMO-MTUM, FMTM's life | 0.910 | 0.917 | 0.915 | real | yes |
 | active corr FMTM-SPMO, FMTM's life | 0.150 | 0.137 | 0.121 | real | yes |
 | active corr FMTM-PDP, FMTM's life | 0.630 | 0.622 | 0.611 | real | yes |
-| SPMO maximum drawdown, long | -0.620 | -0.482 | -0.482 | proxy | no |
 | SPMO longest time below a peak, long (years) | 13.000 | 5.667 | 5.667 | proxy | no |
 | MTUM longest time below a peak, long (years) | 5.400 | 5.462 | 5.462 | proxy | yes |
 | SPY longest time below a peak, long (years) | 6.600 | 6.590 | 6.590 | real | yes |
@@ -578,12 +577,8 @@ SPMO was ahead of SPY in 86% of 5-year windows, MTUM in 15%, QUAL in 14% and SPH
 | FMTM fall at early_nov | 0.160 | 0.160 | 0.160 | real | yes |
 | GARP fall at early_nov | 0.130 | 0.126 | 0.126 | real | yes |
 | SPY fall at early_nov | 0.030 | 0.030 | 0.030 | real | yes |
-| SPMO CAGR, long | 0.128 | 0.135 | 0.132 | proxy | no |
-| SPMO max drawdown, long | -0.620 | -0.482 | -0.482 | proxy | no |
 | SPMO worst 5 years a year, long | -0.108 | -0.045 | -0.045 | proxy | no |
 | SPMO share of 5-year windows behind SPY, long | 0.330 | 0.201 | 0.201 | proxy | no |
-| MTUM CAGR, long | 0.131 | 0.127 | 0.124 | proxy | yes |
-| MTUM max drawdown, long | -0.560 | -0.466 | -0.466 | proxy | no |
 | MTUM worst 5 years a year, long | -0.052 | -0.036 | -0.036 | proxy | no |
 | MTUM share of 5-year windows behind SPY, long | 0.250 | 0.338 | 0.339 | proxy | no |
 | BLEND_SM CAGR, long | 0.130 | 0.131 | 0.128 | proxy | yes |
@@ -592,15 +587,8 @@ SPMO was ahead of SPY in 86% of 5-year windows, MTUM in 15%, QUAL in 14% and SPH
 | BLEND_SM share of 5-year windows behind SPY, long | 0.240 | 0.244 | 0.244 | proxy | yes |
 | BLEND_SM CAGR since 2015 | 0.161 | 0.161 | 0.151 | real | yes |
 | SPMO CAGR since 2015 | 0.177 | 0.177 | 0.168 | real | yes |
-| SPMO CAGR, etf8 (OP comment) | 0.172 | 0.175 | 0.163 | real | yes |
-| JMOM CAGR, etf8 (OP comment) | 0.145 | 0.147 | 0.139 | real | yes |
-| SPY CAGR, etf8 (OP comment) | 0.140 | 0.141 | 0.135 | real | yes |
-| FDMO CAGR, etf8 (OP comment) | 0.133 | 0.133 | 0.125 | real | yes |
-| VFMO CAGR, etf8 (OP comment) | 0.132 | 0.134 | 0.128 | real | yes |
 | MTUM CAGR, etf8 (OP comment) | 0.122 | 0.125 | 0.113 | real | yes |
 | RSP CAGR, etf8 (OP comment) | 0.112 | 0.111 | 0.110 | real | yes |
-| PDP CAGR, etf8 (OP comment) | 0.108 | 0.110 | 0.103 | real | yes |
-| QMOM CAGR, etf8 (OP comment) | 0.105 | 0.107 | 0.100 | real | yes |
 | SPMO beats RSP in 5-year windows (share) | 0.950 | 0.971 | 0.971 | real | yes |
 | MTUM beats RSP in 5-year windows (share) | 0.470 | 0.570 | 0.569 | real | no |
 | active corr SPMO with RSP less SPY | -0.380 | -0.366 | -0.369 | real | yes |
@@ -610,9 +598,9 @@ SPMO was ahead of SPY in 86% of 5-year windows, MTUM in 15%, QUAL in 14% and SPH
 
 What explains the differences:
 
-- **The long window (proxy).** The post's SPMOSIM and MTUMSIM are the reference site's simulated indexes and are not in the database. The proxy here is SPY plus beta x MOM, so SPMO's long CAGR is 13.5% to 2026-11-12 against the post's 12.8% (its volatility 19.3% against 20.9%, its maximum drawdown -48.2% against -62%, 13 years to recover against 5.7) while MTUM's CAGR and Sharpe are inside the tolerance and its drawdown is not. The post's SPMO has a deeper tail than a factor slope on SPY can produce; the real fund, in 2015 to 2026, has a drawdown of -31.2%. The post's 62% is the index simulated through 2000-2002 and 2008, and cannot be tested here.
+- **The long window (proxy).** The post's SPMOSIM and MTUMSIM are the reference site's simulated indexes and are not in the database. The proxy here is SPY plus beta x MOM, so SPMO's long CAGR is 13.5% to 2026-11-12 against the post's 12.8% (its volatility 19.3% against 20.9%, its maximum drawdown -48.2% against -62%, the post's 13 years under a peak against 5.7 here) while MTUM's CAGR and Sharpe are inside the tolerance and its drawdown is not. The post's SPMO has a deeper tail than a factor slope on SPY can produce; the real fund, in 2015 to 2026, has a drawdown of -31.2%. The post's 62% is the index simulated through 2000-2002 and 2008, and cannot be tested here. For the same reason the post's rotation story is not reproduced: its "previous record" of +5.7 points in 2000 and the eight years of MTUM leading after it are not in the proxy (largest 5-year gap before 2021: +1.9 points, window ending 2013-11-22), and the post's headline that MTUM's index came out ahead over 32 years (13.1% against 12.8%) flips in the rebuild: SPMO 13.5% against MTUM 12.7% to 2026-11-12, a difference that is the proxy's beta on MOM and not a finding about the recipes.
 - **SPY** is the real fund and is inside the tolerance on the post's window (CAGR 10.81% on this study's window against 10.97% in the post, with the post's SPYSIM less 0.0945% a year).
-- **The real-period cells** (rules, calendar years, the eight funds from 2018-02, the correlations, the crash, the OP's comments) match the post to its precision in most cells: 97 of 109. The twelve cells outside the tolerance are the three of the "last 12 months" row (the registered window starts on 2025-11-28; the post's start is unknown), the volatility and drawdown of the 2018-02 risk table for SPMO, JMOM, VFMO, MTUM, PDP and SPY (ours are 1 to 3 points higher or deeper; the end date of that table is unknown), VFMO's beta (1.04 against 1.13) and the share of 5-year windows in which MTUM beats RSP (0.57 against 0.47, which depends on the window of the post's comment).
+- **The real-period cells** (rules, calendar years, the eight funds from 2018-02, the correlations, the crash, the OP's comments) match the post to its precision in most cells: 92 of 104. The twelve cells outside the tolerance are the three of the "last 12 months" row (the registered window starts on 2025-11-28; the post's start is unknown), the volatility and drawdown of the 2018-02 risk table for SPMO, JMOM, VFMO, MTUM, PDP and SPY (ours are 1 to 3 points higher or deeper; the end date of that table is unknown), VFMO's beta (1.04 against 1.13) and the share of 5-year windows in which MTUM beats RSP (0.57 against 0.47, which depends on the window of the post's comment).
 - **Window end.** The post is dated 2026-11-13; the data here run to 2026-11-27, two weeks of a fall that the post could not see. The "to 2026-11-27" column shows the effect: SPMO's real-period CAGR goes from 17.7% to 16.8%, and the 12-month return of every fund shrinks.
 - **Morningstar data** (style box, sectors, P/E, growth, star ratings, turnover and top ten) and the index methodologies cited in the post are not in the database and are not rebuilt; they enter only as the post's own citations and in the due diligence above.
 - **Data vendors.** The eight ETFs missing from the store come from Tiingo, the others from the store; the post's numbers come from the reference site's total-return series, so differences of 0.1 to 0.2 points in CAGR are expected and are inside the tolerance.
@@ -620,9 +608,9 @@ What explains the differences:
 
 ## Conclusion / what I'd run
 
-- **Momentum.** The factor is large and old (MOM 7.0% a year, t = 4.6; droughts of 10 years in 13% of windows), and over 32 years a momentum fund beat SPY by about +2.4 points a year on the proxy. Between SPMO and MTUM the real evidence favours SPMO for 2015 to 2026 (+3.4 points a year, probability 0.97) and says nothing about the recipes before 2015. If I held one momentum fund for the factor, I would take SPMO and size it as an equity tilt, not a replacement: its drawdown in the crash was larger than SPY's 24.1% against 3.0%, it is a concentrated portfolio, and the lead of the last five years is the record, not a forecast.
-- **The blend.** The 50/50 SPMO/MTUM gives a smoother path and a thinner tail over 5 years, at a lower return than SPMO and with no better maximum drawdown; whoever wants the lead of SPMO should not dilute it with MTUM, and whoever wants insurance against the rotation can accept the blend. It is not the free lunch the post's table suggests (H6).
-- **Quality.** I would not buy QUAL, SPHQ or JQUA for their long-run edge: there is none in the data (no probability of beating SPY above 0.62). I would hold one as a diversifier for momentum's crashes (correlation 0.11 with the momentum funds' active returns, a 9.8% worst fall in November), and the evidence favours JQUA (0.12%, $8 to 9 billion, the best Sharpe of the four since 2018-09, 14.1% a year) over QUAL for that, while SPHQ's lead over QUAL rotates year by year and its index is reported to have changed in 2016.
+- **Momentum.** The factor is large and old (MOM 7.0% a year, t = 4.6; droughts of 10 years in 13% of windows), and over 32 years a momentum fund beat SPY by about +2.4 points a year on the proxy. Between SPMO and MTUM the real evidence favours SPMO for 2015 to 2026 (+3.4 points a year, probability 0.97) and says nothing about the recipes before 2015. If I held one momentum fund for the recent record, I would take SPMO (it is the least factor-loaded of the large funds, R-squared 0.24 against MOM, so its lead is its own, concentrated recipe) and size it as an equity tilt, not a replacement: its drawdown in the crash was larger than SPY's 24.1% against 3.0%, it is a concentrated portfolio, and the lead of the last five years is the record, not a forecast.
+- **The blend.** The 50/50 SPMO/MTUM sits between its two legs: on the long proxy its maximum drawdown is -47.4% (SPMO -48.2%, MTUM -46.6%) and its worst 5 years -4.1% a year (SPMO -4.5%, MTUM -3.6%), with the volatility of SPMO (19.3% against 19.3%); in the real period its CAGR is 15.1% against 16.8% for SPMO and 13.4% for MTUM. Whoever wants the lead of SPMO should not dilute it with MTUM, and whoever wants insurance against the rotation can accept the blend. It is not the free lunch the post's table suggests (H6).
+- **Quality.** I would not buy QUAL, SPHQ or JQUA for their long-run edge: there is none in the data (no probability of beating SPY above 0.62). I would hold one as a diversifier for momentum's crashes (correlation 0.11 with the momentum funds' active returns, a 9.8% worst fall in November), and among the three similar funds JQUA has the best Sharpe since 2018-09 (14.1% a year, 0.12%, $8 to 9 billion), though no bootstrap here compares JQUA with QUAL, so that is a record and not a test, while SPHQ's lead over QUAL rotates year by year and its index is reported to have changed in 2016.
 - **What I would not conclude.** That any of these beats SPY by a margin the gates accept (none does), or that the 32-year history of the funds is an estimate of their own: before launch it is a factor slope.
 
 ## Caveats

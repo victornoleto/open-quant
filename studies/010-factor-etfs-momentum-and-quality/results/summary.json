@@ -960,6 +960,10 @@
     "year": 2009,
     "gap": 0.047031683674798264
    },
+   "gap_5y_max_before_2021": {
+    "date": "2013-11-22",
+    "gap": 0.018851277325008686
+   },
    "spmo_behind_spy_5y": 0.20075155369273015,
    "mtum_behind_spy_5y": 0.33906633906633904
   },
@@ -3850,7 +3854,7 @@
     "cell": "SPY CAGR, 1994-2004",
     "post": 0.114,
     "got": 0.11395636194783898,
-    "kind": "proxy",
+    "kind": "real",
     "within": true,
     "rebuilt": 0.11395636194783898,
     "rebuilt_within": true
@@ -3877,7 +3881,7 @@
     "cell": "SPY CAGR, 2005-2014",
     "post": 0.076,
     "got": 0.07663019329929566,
-    "kind": "proxy",
+    "kind": "real",
     "within": true,
     "rebuilt": 0.07663019329929566,
     "rebuilt_within": true
@@ -4018,13 +4022,13 @@
     "rebuilt_within": true
    },
    {
-    "cell": "prior record gap before 2021 (points)",
+    "cell": "prior record of the 5-year gap before 2021 (points)",
     "post": 5.7,
-    "got": 4.703168367479826,
+    "got": 1.8851277325008686,
     "kind": "proxy",
-    "within": true,
-    "rebuilt": 4.703168367479826,
-    "rebuilt_within": true
+    "within": false,
+    "rebuilt": 1.8851277325008686,
+    "rebuilt_within": false
    },
    {
     "cell": "SPMO CAGR, 2020-12 to 2024-02",
@@ -4558,15 +4562,6 @@
     "rebuilt_within": true
    },
    {
-    "cell": "SPMO maximum drawdown, long",
-    "post": -0.62,
-    "got": -0.48157536379071997,
-    "kind": "proxy",
-    "within": false,
-    "rebuilt": -0.48157536379071997,
-    "rebuilt_within": false
-   },
-   {
     "cell": "SPMO longest time below a peak, long (years)",
     "post": 13,
     "got": 5.66735112936345,
@@ -4738,24 +4733,6 @@
     "rebuilt_within": true
    },
    {
-    "cell": "SPMO CAGR, long",
-    "post": 0.128,
-    "got": 0.1349894144041348,
-    "kind": "proxy",
-    "within": false,
-    "rebuilt": 0.13199043035967462,
-    "rebuilt_within": true
-   },
-   {
-    "cell": "SPMO max drawdown, long",
-    "post": -0.62,
-    "got": -0.48157536379071997,
-    "kind": "proxy",
-    "within": false,
-    "rebuilt": -0.48157536379071997,
-    "rebuilt_within": false
-   },
-   {
     "cell": "SPMO worst 5 years a year, long",
     "post": -0.108,
     "got": -0.045138702447795054,
@@ -4771,24 +4748,6 @@
     "kind": "proxy",
     "within": false,
     "rebuilt": 0.20075155369273015,
-    "rebuilt_within": false
-   },
-   {
-    "cell": "MTUM CAGR, long",
-    "post": 0.131,
-    "got": 0.12696855446151023,
-    "kind": "proxy",
-    "within": true,
-    "rebuilt": 0.12367569448262493,
-    "rebuilt_within": false
-   },
-   {
-    "cell": "MTUM max drawdown, long",
-    "post": -0.56,
-    "got": -0.465848496839847,
-    "kind": "proxy",
-    "within": false,
-    "rebuilt": -0.465848496839847,
     "rebuilt_within": false
    },
    {
@@ -4864,51 +4823,6 @@
     "rebuilt_within": false
    },
    {
-    "cell": "SPMO CAGR, etf8 (OP comment)",
-    "post": 0.172,
-    "got": 0.17480065011815937,
-    "kind": "real",
-    "within": true,
-    "rebuilt": 0.16316747146109756,
-    "rebuilt_within": false
-   },
-   {
-    "cell": "JMOM CAGR, etf8 (OP comment)",
-    "post": 0.145,
-    "got": 0.14681530184907388,
-    "kind": "real",
-    "within": true,
-    "rebuilt": 0.13945403978920123,
-    "rebuilt_within": false
-   },
-   {
-    "cell": "SPY CAGR, etf8 (OP comment)",
-    "post": 0.14,
-    "got": 0.14107782985069628,
-    "kind": "real",
-    "within": true,
-    "rebuilt": 0.13534793195049688,
-    "rebuilt_within": true
-   },
-   {
-    "cell": "FDMO CAGR, etf8 (OP comment)",
-    "post": 0.133,
-    "got": 0.13338931284629285,
-    "kind": "real",
-    "within": true,
-    "rebuilt": 0.12489689314709353,
-    "rebuilt_within": false
-   },
-   {
-    "cell": "VFMO CAGR, etf8 (OP comment)",
-    "post": 0.132,
-    "got": 0.13415376986031458,
-    "kind": "real",
-    "within": true,
-    "rebuilt": 0.127607743839123,
-    "rebuilt_within": true
-   },
-   {
     "cell": "MTUM CAGR, etf8 (OP comment)",
     "post": 0.122,
     "got": 0.12478487738100096,
@@ -4924,24 +4838,6 @@
     "kind": "real",
     "within": true,
     "rebuilt": 0.1095669859983197,
-    "rebuilt_within": true
-   },
-   {
-    "cell": "PDP CAGR, etf8 (OP comment)",
-    "post": 0.108,
-    "got": 0.10950584336515302,
-    "kind": "real",
-    "within": true,
-    "rebuilt": 0.1033989701429685,
-    "rebuilt_within": true
-   },
-   {
-    "cell": "QMOM CAGR, etf8 (OP comment)",
-    "post": 0.105,
-    "got": 0.10730437119609369,
-    "kind": "real",
-    "within": true,
-    "rebuilt": 0.10009566988000194,
     "rebuilt_within": true
    },
    {
@@ -4999,10 +4895,10 @@
     "rebuilt_within": true
    }
   ],
-  "n_real": 109,
-  "n_real_within": 97,
-  "n_proxy": 33,
-  "n_proxy_within": 15,
+  "n_real": 104,
+  "n_real_within": 92,
+  "n_proxy": 26,
+  "n_proxy_within": 11,
   "not_reproducible": [
    "Morningstar style box",
    "sectors",

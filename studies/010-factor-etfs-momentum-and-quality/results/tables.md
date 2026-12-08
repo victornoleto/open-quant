@@ -40,6 +40,7 @@
 | 5-year gap SPMO − MTUM today (pp a year) | +7.7 | +7.7 |
 | Largest calendar-year gap SPMO − MTUM (pp) | +12.9 in 2024 | +12.9 in 2024 |
 | Largest gap before 2021 (pp) | +4.7 in 2009 | +2.5 in 2016 |
+| Largest 5-year gap before 2021 (pp a year, window end) | +1.9 (2013-11-22) | — |
 | SPMO behind SPY in 5-year windows | 20% | 12% |
 | MTUM behind SPY in 5-year windows | 34% | 71% |
 | SPMO / MTUM ahead of RSP in 5-year windows | — | 97% / 57% |
@@ -313,10 +314,10 @@
 | SPY max drawdown, long | -0.552 | -0.552 | -0.552 | real | yes |
 | SPMO CAGR, 1994-2004 | 0.134 | 0.151 | 0.151 | proxy | no |
 | MTUM CAGR, 1994-2004 | 0.163 | 0.159 | 0.159 | proxy | yes |
-| SPY CAGR, 1994-2004 | 0.114 | 0.114 | 0.114 | proxy | yes |
+| SPY CAGR, 1994-2004 | 0.114 | 0.114 | 0.114 | real | yes |
 | SPMO CAGR, 2005-2014 | 0.081 | 0.083 | 0.083 | proxy | yes |
 | MTUM CAGR, 2005-2014 | 0.089 | 0.081 | 0.081 | proxy | no |
-| SPY CAGR, 2005-2014 | 0.076 | 0.077 | 0.077 | proxy | yes |
+| SPY CAGR, 2005-2014 | 0.076 | 0.077 | 0.077 | real | yes |
 | SPMO CAGR, 2015-10 to now (both real) | 0.177 | 0.177 | 0.168 | real | yes |
 | MTUM CAGR, 2015-10 to now (both real) | 0.145 | 0.144 | 0.134 | real | yes |
 | SPY CAGR, 2015-10 to now (both real) | 0.146 | 0.145 | 0.141 | real | yes |
@@ -332,7 +333,7 @@
 | SPMO minus MTUM in 2024 (points) | 13.000 | 12.949 | 12.949 | real | yes |
 | SPMO minus MTUM in 2025 (points) | 4.000 | 4.417 | 4.417 | real | yes |
 | SPMO minus MTUM in 2026 (points) | 2.000 | 2.059 | 2.860 | real | yes |
-| prior record gap before 2021 (points) | 5.700 | 4.703 | 4.703 | proxy | yes |
+| prior record of the 5-year gap before 2021 (points) | 5.700 | 1.885 | 1.885 | proxy | no |
 | SPMO CAGR, 2020-12 to 2024-02 | 0.145 | 0.145 | 0.145 | real | yes |
 | MTUM CAGR, 2020-12 to 2024-02 | 0.062 | 0.062 | 0.062 | real | yes |
 | SPY CAGR, 2020-12 to 2024-02 | 0.123 | 0.123 | 0.123 | real | yes |
@@ -392,7 +393,6 @@
 | active corr SPMO-MTUM, FMTM's life | 0.910 | 0.917 | 0.915 | real | yes |
 | active corr FMTM-SPMO, FMTM's life | 0.150 | 0.137 | 0.121 | real | yes |
 | active corr FMTM-PDP, FMTM's life | 0.630 | 0.622 | 0.611 | real | yes |
-| SPMO maximum drawdown, long | -0.620 | -0.482 | -0.482 | proxy | no |
 | SPMO longest time below a peak, long (years) | 13.000 | 5.667 | 5.667 | proxy | no |
 | MTUM longest time below a peak, long (years) | 5.400 | 5.462 | 5.462 | proxy | yes |
 | SPY longest time below a peak, long (years) | 6.600 | 6.590 | 6.590 | real | yes |
@@ -412,12 +412,8 @@
 | FMTM fall at early_nov | 0.160 | 0.160 | 0.160 | real | yes |
 | GARP fall at early_nov | 0.130 | 0.126 | 0.126 | real | yes |
 | SPY fall at early_nov | 0.030 | 0.030 | 0.030 | real | yes |
-| SPMO CAGR, long | 0.128 | 0.135 | 0.132 | proxy | no |
-| SPMO max drawdown, long | -0.620 | -0.482 | -0.482 | proxy | no |
 | SPMO worst 5 years a year, long | -0.108 | -0.045 | -0.045 | proxy | no |
 | SPMO share of 5-year windows behind SPY, long | 0.330 | 0.201 | 0.201 | proxy | no |
-| MTUM CAGR, long | 0.131 | 0.127 | 0.124 | proxy | yes |
-| MTUM max drawdown, long | -0.560 | -0.466 | -0.466 | proxy | no |
 | MTUM worst 5 years a year, long | -0.052 | -0.036 | -0.036 | proxy | no |
 | MTUM share of 5-year windows behind SPY, long | 0.250 | 0.338 | 0.339 | proxy | no |
 | BLEND_SM CAGR, long | 0.130 | 0.131 | 0.128 | proxy | yes |
@@ -426,15 +422,8 @@
 | BLEND_SM share of 5-year windows behind SPY, long | 0.240 | 0.244 | 0.244 | proxy | yes |
 | BLEND_SM CAGR since 2015 | 0.161 | 0.161 | 0.151 | real | yes |
 | SPMO CAGR since 2015 | 0.177 | 0.177 | 0.168 | real | yes |
-| SPMO CAGR, etf8 (OP comment) | 0.172 | 0.175 | 0.163 | real | yes |
-| JMOM CAGR, etf8 (OP comment) | 0.145 | 0.147 | 0.139 | real | yes |
-| SPY CAGR, etf8 (OP comment) | 0.140 | 0.141 | 0.135 | real | yes |
-| FDMO CAGR, etf8 (OP comment) | 0.133 | 0.133 | 0.125 | real | yes |
-| VFMO CAGR, etf8 (OP comment) | 0.132 | 0.134 | 0.128 | real | yes |
 | MTUM CAGR, etf8 (OP comment) | 0.122 | 0.125 | 0.113 | real | yes |
 | RSP CAGR, etf8 (OP comment) | 0.112 | 0.111 | 0.110 | real | yes |
-| PDP CAGR, etf8 (OP comment) | 0.108 | 0.110 | 0.103 | real | yes |
-| QMOM CAGR, etf8 (OP comment) | 0.105 | 0.107 | 0.100 | real | yes |
 | SPMO beats RSP in 5-year windows (share) | 0.950 | 0.971 | 0.971 | real | yes |
 | MTUM beats RSP in 5-year windows (share) | 0.470 | 0.570 | 0.569 | real | no |
 | active corr SPMO with RSP less SPY | -0.380 | -0.366 | -0.369 | real | yes |
