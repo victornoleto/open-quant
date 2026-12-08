@@ -2,7 +2,7 @@
 title: "RSST vs RSSY: trend, carry or both? The live record since 2024, the carry premium that would justify the 50/50, and why there is no RSSYSIM"
 slug: 012-rsst-vs-rssy
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1y0fp69/rsst_vs_rssy_i_tested_return_stackeds_diversify/
