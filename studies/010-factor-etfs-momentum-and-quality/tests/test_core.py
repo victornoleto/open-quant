@@ -152,6 +152,14 @@ def test_recovery_years_counts_from_the_peak_to_the_new_high_or_to_the_end():
     assert not out["recovered"] and out["years"] == pytest.approx((idx[4] - idx[1]).days / 365.25)
 
 
+def test_longest_underwater_is_the_longest_stretch_between_two_highs():
+    idx = pd.date_range("2020-01-01", periods=7, freq="365D")
+    out = C.longest_underwater(pd.Series([1.0, 2.0, 1.0, 1.5, 2.0, 2.5, 1.0], idx))
+    assert out["years"] == pytest.approx((idx[4] - idx[1]).days / 365.25) and out["peak"] == str(idx[1].date()) and out["recovered"]
+    out = C.longest_underwater(pd.Series([1.0, 2.0, 1.0, 1.5, 1.9, 1.0, 1.0], idx))
+    assert out["years"] == pytest.approx((idx[6] - idx[1]).days / 365.25) and not out["recovered"]
+
+
 def test_worst_window_is_the_lowest_annualised_return_of_the_windows():
     r = np.r_[np.full(252, 0.001), np.full(252, -0.001), np.full(252, 0.001)]
     eq = level(r)

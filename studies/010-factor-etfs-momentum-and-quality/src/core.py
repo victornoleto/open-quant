@@ -83,7 +83,8 @@ def family_corr(corr: pd.DataFrame, groups: list[list[str]]) -> dict:
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             (within if where[a] == where[b] else between).append(float(corr.loc[a, b]))
-    return {"within": float(np.mean(within)), "between": float(np.mean(between)), "n_within": len(within), "n_between": len(between)}
+    mean = lambda x: float(np.mean(x)) if x else None  # noqa: E731
+    return {"within": mean(within), "between": mean(between), "n_within": len(within), "n_between": len(between)}
 
 
 def top_partner(corr: pd.DataFrame, name: str) -> str:
@@ -135,6 +136,15 @@ def recovery_years(eq: pd.Series) -> dict:
     end = back.index[0] if len(back) else eq.index[-1]
     return {"max_drawdown": float(dd.min()), "peak": str(peak.date()), "trough": str(trough.date()), "recovered": bool(len(back)),
             "years": float((end - peak).days / 365.25)}
+
+
+def longest_underwater(eq: pd.Series) -> dict:
+    """The longest stretch below a previous peak: years from a close that sets a high to the next one (to the last close for the final, open stretch)."""
+    hi = np.flatnonzero((eq == eq.cummax()).to_numpy())
+    ends = np.r_[hi[1:], len(eq) - 1]
+    years = np.asarray((eq.index[ends] - eq.index[hi]).days) / 365.25
+    i = int(np.argmax(years))
+    return {"years": float(years[i]), "peak": str(eq.index[hi[i]].date()), "end": str(eq.index[ends[i]].date()), "recovered": bool(not (i == len(hi) - 1 and hi[-1] != len(eq) - 1))}
 
 
 def worst_window(eq: pd.Series, years: int) -> float:
