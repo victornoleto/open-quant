@@ -418,3 +418,57 @@ def test_the_synthetic_simulation_runs_in_a_process_pool():
     g2, _ = S.simulate(rows, S.AUTHOR, False, 600, reps=4, workers=1)
     assert g1.shape == s1.shape == (4, 25)
     np.testing.assert_allclose(g1, g2)
+
+
+def test_universes_keep_their_on_and_off_keys():
+    """YAML 1.1 would turn `on` and `off` into booleans."""
+    assert G.UNIVERSES["U1"]["on"] == "UPROSIM" and G.UNIVERSES["U5"]["off"] == "IEFSIM" and str(G.UNIVERSES["end"]) == "2026-11-27"
+
+
+# ---- sections 6 and 7 helpers ----------------------------------------------------------------------
+
+import sectors as SE  # noqa: E402
+
+
+def sector_frame(total=1500, seed=3) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2001-01-02", periods=total)
+    r = rng.normal(0.0004, 0.012, total)
+    sig = pd.Series(100 * np.cumprod(1 + r), idx)
+    on = pd.Series(100 * np.cumprod(1 + 3 * r), idx)
+    sig.iloc[:20] = np.nan                                   # the signal starts 20 sessions late
+    on.iloc[:60] = np.nan                                    # the fund later still: it is not the fund that sets the start
+    return pd.DataFrame({"SIG": sig, "ON": on, "CASHX": 100 * np.cumprod(np.full(total, 1.00012))}, idx)
+
+
+def test_first_valid_plus_counts_sessions_after_the_first_close_of_the_columns():
+    f = sector_frame()
+    assert SE.first_valid_plus(f, ["SIG"], 300) == f.index[320]
+    assert SE.first_valid_plus(f, ["SIG", "ON"], 300) == f.index[360]
+
+
+def test_last_valid_is_the_earliest_last_close_and_stop_caps_it():
+    f = sector_frame()
+    f.loc[f.index[-10]:, "ON"] = np.nan
+    assert SE.last_valid(f, ["SIG", "ON"]) == f.index[-11]
+    assert SE.last_valid(f, ["SIG"], stop=f.index[100]) == f.index[100]
+
+
+def test_pair_block_starts_where_asked_and_holds_the_fund_over_the_same_days():
+    f = sector_frame()
+    start, end = SE.first_valid_plus(f, ["SIG"]), f.index[-1]
+    b = SE.pair_block(f, "SIG", "ON", "SIG", start, end)
+    assert b["span"] == [str(start.date()), str(end.date())]
+    years = (end - start).days / 365.25
+    held = (f["ON"].loc[end] / f["ON"].loc[start]) ** (1 / years) - 1
+    assert b["held"]["cagr"] == pytest.approx(held, abs=1e-3)       # the first day's return belongs to the base day
+    assert set(b) == {"span", "SMA200 0/0", "SMA200 +-2%", "+4/-3", "held", "index"}
+
+
+def test_variance_ratio_is_above_one_for_trends_and_below_one_for_reversals():
+    idx = pd.bdate_range("2000-01-03", periods=2400)
+    m = idx.to_series().groupby([idx.year, idx.month]).ngroup().to_numpy()
+    trend = np.where((m // 12) % 2 == 0, 0.02, -0.02) * 1.0     # a year up, a year down
+    revert = np.where(m % 2 == 0, 0.02, -0.02) * 1.0           # a month up, a month down
+    per_day = lambda x: pd.Series(100 * np.exp(np.cumsum(x / 21)), idx)  # noqa: E731
+    assert SE.variance_ratio(per_day(trend)) > 1 > SE.variance_ratio(per_day(revert))

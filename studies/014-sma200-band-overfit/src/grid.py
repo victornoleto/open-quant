@@ -38,7 +38,8 @@ METRICS = ["G", "S", "CAGR", "MDD", "Calmar", "TPY", "ON"]
 ERAS = ["full", "e1", "e2"]
 assert N_CELLS == _G["cells_per_universe"] == 76_296 and 10 * N_CELLS == _G["cells_total"] == 762_960
 assert BANDS[-1] == _G["enter"]["to"]
-UNIVERSES = META["universes"]
+# YAML 1.1 reads the keys `on` and `off` as booleans; they are put back so a universe is {signal, on, off, start, legs}
+UNIVERSES = {k: ({{True: "on", False: "off"}.get(a, a): b for a, b in v.items()} if isinstance(v, dict) else v) for k, v in META["universes"].items()}
 
 
 def cells_table() -> pd.DataFrame:

@@ -39,8 +39,8 @@ def pair_block(frame: pd.DataFrame, signal: str, on: str, index_col: str, start,
         pos, r = G.cell_run(s, *cell)
         m = G.summarize(r, pos, s.rc, s.window)
         out[name] = {"cagr": m["CAGR"], "mdd": m["MDD"], "tpy": m["TPY"], "sharpe": m["S"]}
-    held = np.cumprod(1 + s.r_on)
-    idx = np.cumprod(1 + np.nan_to_num(frame[index_col].pct_change().iloc[s.i0:s.i0 + s.T].to_numpy()))
+    held = np.cumprod(1 + s.r_on[1:])                       # the base day's own return is not earned: the first close is the purchase
+    idx = np.cumprod(1 + np.nan_to_num(frame[index_col].pct_change().iloc[s.i0 + 1:s.i0 + s.T].to_numpy()))
     years = (s.window[-1] - s.window[0]).days / 365.25
     out["held"] = {"cagr": float(held[-1] ** (1 / years) - 1), "mdd": float((held / np.maximum.accumulate(held) - 1).min())}
     out["index"] = {"cagr": float(idx[-1] ** (1 / years) - 1), "mdd": float((idx / np.maximum.accumulate(idx) - 1).min())}
@@ -62,15 +62,15 @@ def sectors_block(frame: pd.DataFrame, stop=None) -> dict:
     """Section 6: each pair over its own full period, the two halves of the semiconductor pairs, and the VGT / FTEC signals on TECL."""
     out = {"pairs": {}, "halves": {}, "ranks": {}}
     for name, (sig, on, idx_col) in PAIRS.items():
-        start = G.UNIVERSES["U1"]["start"] if sig in ("SPYSIM", "XLKSIM") else first_valid_plus(frame, [sig, on])
-        if sig == "QQQSIM":
-            start = first_valid_plus(frame, [sig])
+        start = G.UNIVERSES["U1"]["start"] if sig in ("SPYSIM", "XLKSIM") else first_valid_plus(frame, [sig])   # 300 sessions of the signal; the fund exists by then
+        if pd.isna(frame[on].loc[pd.Timestamp(start)]):
+            raise ValueError(f"{on} has no price on {start}, the first session of the pair {name}; check the data")
         end = last_valid(frame, [sig, on, "CASHX"], stop)
         out["pairs"][name] = pair_block(frame, sig, on, idx_col, start, end)
         out["ranks"][name] = {k: v for k, v in plane_rank(frame, sig, on, start, end).items() if k != "cagr"}
     for name in ("SMH -> USD (2x)", "SMH -> SOXL"):
         sig, on, idx_col = PAIRS[name]
-        a = first_valid_plus(frame, [sig, on])
+        a = first_valid_plus(frame, [sig])
         out["halves"][name] = {"2001-2013": pair_block(frame, sig, on, idx_col, a, "2013-12-31"),
                                "2014-end": pair_block(frame, sig, on, idx_col, "2014-01-02", last_valid(frame, [sig, on, "CASHX"], stop))}
     end = last_valid(frame, ["VGT", "FTEC", "TECLSIM", "CASHX"], stop)
@@ -88,7 +88,7 @@ def rule_cagr(frame: pd.DataFrame, signal: str, on: str, start, end, rule: tuple
 def map_semis(frame: pd.DataFrame, stop=None) -> np.ndarray:
     """CAGR plane of the SMA200 on SMH -> SOXL over its full period (post figure 6)."""
     sig, on, _ = PAIRS["SMH -> SOXL"]
-    return plane_rank(frame, sig, on, first_valid_plus(frame, [sig, on]), last_valid(frame, [sig, on, "CASHX"], stop))["cagr"]
+    return plane_rank(frame, sig, on, first_valid_plus(frame, [sig]), last_valid(frame, [sig, on, "CASHX"], stop))["cagr"]
 
 
 # ---- section 7: what the index is like ---------------------------------------------------------------
