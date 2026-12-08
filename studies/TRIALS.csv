@@ -3,3 +3,6 @@ date,family,study,n_configs,source
 2026-12-08,static-leverage-blends,003-ntsx-gde-shootout,6,meta.yaml
 2026-12-08,leveraged-index-hold,004-leveraged-vt,6,meta.yaml
 2026-12-08,static-stack-dual-criterion,005-beat-spy-static-stacks,6,meta.yaml
+2026-12-08,return-stacked-core-dial,006-return-stacked-core,248,meta.yaml
+2026-12-08,return-stacked-core-dial,legacy rsc-us-35-40-25,1,quantlab strategies/etf/rsc-us-35-40-25 (dead-end)
+2026-12-08,return-stacked-core-dial,legacy orthogonal-sleeve-spike,5,quantlab studies/_archive/orthogonal-sleeve-spike (kill)

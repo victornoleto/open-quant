@@ -28,3 +28,12 @@ static-stack-dual-criterion:
     and on maximum drawdown at once, across entry dates and against walk-forward weights.
   differs_from: static-leverage-blends (monthly rebalancing, four funds with managed futures and a duration sleeve, judged on the dual criterion; a separate family keeps the count of study 003 unchanged)
   power: 0.115 (five required gates, table cell 20 years, Sharpe 0.5, n 20)
+return-stacked-core-dial:
+  opened: 2026-12-08
+  hypothesis: >
+    With long Treasuries fixed at 25%, the GDE-to-RSST dial trades CAGR for drawdown at a near-constant Calmar, NTSX
+    as a fourth sleeve is dominated, the 35/40/25 core sits on a Sharpe plateau of the 5% simplex at every entry date
+    and beats SPY on CAGR and drawdown, and account margin on top of the embedded 1.7x lowers Sharpe at every step and
+    gets called at 1.5x (50% maintenance) and 1.75x (25%).
+  differs_from: static-stack-dual-criterion (three funds with the managed-futures sleeve inside RSST, a weight simplex instead of four fixed stacks, and external margin; a separate family keeps the counts of studies 003 and 005 unchanged)
+  power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
