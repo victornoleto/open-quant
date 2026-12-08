@@ -107,7 +107,7 @@
 | RSIT | 8.20% | 23.8% | -52.5% | 0.388 | 83,321 |
 
 <!-- applied_table -->
-| portfolio | CAGR | volatility | max drawdown | Sharpe | Calmar | $10k ends at | worst point vs SPY |
+| portfolio | CAGR | volatility | max drawdown | Sharpe (daily, excess of CASHX) | Calmar | $10k ends at | worst point vs SPY |
 |---|---|---|---|---|---|---|---|
 | G60 | 9.97% | 19.3% | -51.7% | 0.489 | 0.19 | 128,898 | -11.4% |
 | G60_BETA | 8.67% | 19.4% | -53.0% | 0.426 | 0.16 | 93,594 | -13.8% |
@@ -186,13 +186,13 @@
 | independent windows, 30y | 1.9 | 1.9 | yes |
 | VTI CAGR above SPY, 10y | 0.53 | 0.534 | yes |
 | VTI Sharpe above SPY, 10y | 0.43 | 0.427 | yes |
-| VTI drawdown smaller above SPY, 10y | 0.01 | 0.00712 | yes |
+| VTI drawdown shallower than SPY, 10y | 0.01 | 0.00712 | yes |
 | M80_20 CAGR above SPY, 10y | 0.46 | 0.463 | yes |
 | M80_20 Sharpe above SPY, 10y | 0.5 | 0.498 | yes |
-| M80_20 drawdown smaller above SPY, 10y | 0.24 | 0.237 | yes |
+| M80_20 drawdown shallower than SPY, 10y | 0.24 | 0.237 | yes |
 | M60_40 CAGR above SPY, 10y | 0.46 | 0.456 | yes |
 | M60_40 Sharpe above SPY, 10y | 0.48 | 0.477 | yes |
-| M60_40 drawdown smaller above SPY, 10y | 0.31 | 0.306 | yes |
+| M60_40 drawdown shallower than SPY, 10y | 0.31 | 0.306 | yes |
 | VXUS wealth ratio median, 1y | 0.96 | 0.962 | yes |
 | VXUS wealth ratio P10, 1y | 0.83 | 0.832 | yes |
 | VXUS wealth ratio P90, 1y | 1.18 | 1.18 | yes |

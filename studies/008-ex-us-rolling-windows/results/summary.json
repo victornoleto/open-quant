@@ -4706,7 +4706,7 @@
      "within": true
     },
     {
-     "cell": "VTI drawdown smaller above SPY, 10y",
+     "cell": "VTI drawdown shallower than SPY, 10y",
      "draft": 0.01,
      "rebuilt": 0.0071174377224199285,
      "within": true
@@ -4724,7 +4724,7 @@
      "within": true
     },
     {
-     "cell": "M80_20 drawdown smaller above SPY, 10y",
+     "cell": "M80_20 drawdown shallower than SPY, 10y",
      "draft": 0.24,
      "rebuilt": 0.23665480427046262,
      "within": true
@@ -4742,7 +4742,7 @@
      "within": true
     },
     {
-     "cell": "M60_40 drawdown smaller above SPY, 10y",
+     "cell": "M60_40 drawdown shallower than SPY, 10y",
      "draft": 0.31,
      "rebuilt": 0.30604982206405695,
      "within": true

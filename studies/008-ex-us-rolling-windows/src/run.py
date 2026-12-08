@@ -475,9 +475,9 @@ def draft_parity(blk: dict) -> dict:
         cell(f"VXUS drawdown smaller, {h}y", d["scoreboard"]["VXUS_dd"][h], sb["VXUS"][str(h)]["share_dd_smaller"], t["share"])
         cell(f"independent windows, {h}y", d["independent"][h], sb["VXUS"][str(h)]["independent"], 0.15)
     for name, key in (("VTI", "VTI_10"), ("M80_20", "M80_20_10"), ("M60_40", "M60_40_10")):
-        for j, lab in enumerate(("CAGR", "Sharpe", "drawdown smaller")):
+        for j, lab in enumerate(("CAGR above SPY", "Sharpe above SPY", "drawdown shallower than SPY")):
             got = (sb[name]["10"]["share_cagr"], sb[name]["10"]["share_sharpe"], sb[name]["10"]["share_dd_smaller"])[j]
-            cell(f"{name} {lab} above SPY, 10y", d["scoreboard"][key][j], got, t["share"])
+            cell(f"{name} {lab}, 10y", d["scoreboard"][key][j], got, t["share"])
     for h, (m, lo, hi) in d["ratio_vxus"].items():
         r = sb["VXUS"][str(h)]["ratio"]
         cell(f"VXUS wealth ratio median, {h}y", m, r["median"], t["ratio"])
@@ -749,7 +749,7 @@ def applied_table(s: dict) -> str:
     rows = []
     for n, v in s["applied"]["strategies"].items():
         h = v["headline"]
-        rows.append({"portfolio": n, "CAGR": _p(h["cagr"], 2), "volatility": _p(h["vol"]), "max drawdown": _p(h["max_drawdown"]), "Sharpe": f"{h['sharpe']:.3f}", "Calmar": f"{h['calmar']:.2f}",
+        rows.append({"portfolio": n, "CAGR": _p(h["cagr"], 2), "volatility": _p(h["vol"]), "max drawdown": _p(h["max_drawdown"]), "Sharpe (daily, excess of CASHX)": f"{h['sharpe']:.3f}", "Calmar": f"{h['calmar']:.2f}",
                      "$10k ends at": f"{h['end_multiple'] * INITIAL:,.0f}", "worst point vs SPY": _p(h["worst_vs_spy"])})
     return markdown_table(rows, list(rows[0]))
 
