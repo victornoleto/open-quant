@@ -165,3 +165,14 @@ def test_h3_is_reported_as_one_sided_with_its_interval():
     assert lo < 0 < hi
     tldr = REPORT.split("**TL;DR**", 1)[1].split("\n## ", 1)[0]
     assert f"{lo:.3f}" in tldr and f"{hi:.3f}" in tldr and "one-sided" in tldr
+
+
+def test_the_post_formula_diagnostic_is_reported_and_leaves_the_conclusion():
+    d = SUMMARY["post_formula"]
+    assert d["rsst_er"] == pytest.approx(META["costs"]["er"]["RSST"] + 2.0)
+    assert all(p["dual_vs_spy"]["dual"] for p in d["portfolios"].values())
+    t = d["tracking"]
+    assert f"{t['cagr_sim']:.2%}" in REPORT and f"{t['cagr_real']:.2%}" in REPORT and f"{t['corr']:.4f}" in REPORT
+    b4 = d["portfolios"]["B4"]
+    assert f"{b4['cagr']:.2%}" in REPORT and f"{b4['max_drawdown']:.1%}" in REPORT and f"{b4['sharpe']:.3f}" in REPORT
+    assert SUMMARY["verdicts"] == {"H1": True, "H2": False, "H3": False, "H4": False, "H5": True}      # diagnostics move no bar

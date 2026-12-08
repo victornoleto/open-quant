@@ -48,11 +48,6 @@ POST57 = {"SPY": (0.1137, -0.5520, 0.523), "L1": (0.1106, -0.2543, 0.729), "B4":
 POST58 = {"B4": (0.1396, -0.2865, 0.798), "L1": (0.1156, -0.2227, 0.782), "B2": (0.1461, -0.3621, 0.772),
           "T1": (0.1419, -0.3066, 0.744), MIX: (0.1347, -0.3984, 0.637), "SPY": (0.1148, -0.5514, 0.528)}
 POST_DELTA_MDD = {MIX: -0.1071, "T1": -0.0399, "L1": -0.0316, "B4": -0.0029, "B2": -0.0017}      # yearly -> monthly
-# Post 2's walk-forward table: (CAGR, max drawdown, Sharpe without a risk-free rate) of the static portfolio, then of
-# the walk-forward one.
-POST_G8 = {"B4": ((0.1147, -0.2653, 0.940), (0.1192, -0.2796, 0.879)),
-           "B2": ((0.1186, -0.3175, 0.886), (0.1222, -0.3437, 0.824)),
-           "T1": ((0.1186, -0.3619, 0.853), (0.1222, -0.3437, 0.824))}
 PARITY_VERSIONS = {"post_57": POST57, "post_58": POST58}
 WINDOW_LABEL = {"post_57": "Post 2: monthly, 1987-12-30 to 2026-04-29", "post_58": "Post 1: yearly, 1987-12-31 to 2026-04-30"}
 KEYS = ("cagr", "max_drawdown", "sharpe")
@@ -188,6 +183,18 @@ def rsst_er_sensitivity(px: pd.DataFrame, er_pre: dict, cash: pd.Series, base_co
             "b4_shares": {str(y): S.rolling_dual(eq[B4], bench, y)["share"] for y in HORIZONS}}
 
 
+def post_formula_diagnostic(px: pd.DataFrame, er_pre: dict, cash: pd.Series, base_cost: float, bench: pd.Series) -> dict:
+    """Diagnostic added after the second validation round: the post's own 70/30 formula is `100 SPYSIM + 70 DBMFSIM + 30
+    KMLMSIM - 100 CASHX?E=-2`, a cash leg that costs 2% a year more than the cash rate, which the registered version
+    (`dbmf70_kmlm30`, without that spread) leaves out. The stand-in with it (the RSST cost 0.99% plus 2.00%), its tracking
+    against the real fund and B2, T1 and B4 from 2000 on. Not a trial."""
+    er = S.ER["RSST"] + 2.0
+    real = px["RSST"].dropna()
+    funds = S.build_funds(px, er_pre, rsst="dbmf70_kmlm30", rsst_er=er).dropna().loc[RSST_START:]
+    return {"rsst_er": er, "tracking": overlap(real, (1 + S.rsst_before(px, "dbmf70_kmlm30", er).dropna()).cumprod()),
+            "portfolios": {n: lite(simulate_portfolio(n, funds, base_cost), bench, cash, n) for n in WITH_RSST}}
+
+
 # ---- parity ----------------------------------------------------------------------------------------
 
 def parity_run(name: str, version: str, freq: str | None = None) -> dict:
@@ -312,6 +319,7 @@ def run() -> tuple[dict, dict]:
     out["h3_rank"] = {n: out["strategies"][n]["headline"]["sharpe"] for n in META["bars"]["h3"]["rank_among"]}
     out["er_rule"] = {"rules": rules, "registered": META["costs"]["er_result"]}
     out["rsst_er_sensitivity"] = rsst_er_sensitivity(px, er_pre, cash, base_cost, bench)
+    out["post_formula"] = post_formula_diagnostic(px, er_pre, cash, base_cost, bench)
     out["rsst_proxy"] = proxy_check(px)
     out["parity"] = parity()
     out["walk_forward"], wf_weights = walk_forward(funds, cash)
@@ -490,6 +498,14 @@ def rsst_er_table(s: dict) -> str:
     return markdown_table(rows, list(rows[0]), {c: "{:.3f}" for c in list(rows[0])[1:]})
 
 
+def post_formula_table(s: dict) -> str:
+    reg, d = s["strategies"], s["post_formula"]
+    rows = [{"Portfolio": n, "Variant": v, "CAGR": r["cagr"], "Max DD": r["max_drawdown"], "Sharpe (excess)": r["sharpe"]}
+            for n in WITH_RSST for v, r in (("dbmf70_kmlm30, registered (no spread)", reg[n]["robustness"]["rsst_dbmf70_kmlm30"]),
+                                           ("with the post's 2% spread", d["portfolios"][n]))]
+    return markdown_table(rows, list(rows[0]), {"CAGR": PCT2, "Max DD": PCT2, "Sharpe (excess)": "{:.3f}"})
+
+
 def walk_forward_table(s: dict) -> str:
     rows = []
     for u, w in s["walk_forward"].items():
@@ -514,7 +530,7 @@ def weights_table(s: dict) -> str:
 
 
 TABLES = (headline_table, dual_table, rolling_table, by_entry_table, telltale_table, stress_table, periods_table, robustness_table,
-          gates_table, dsr_table, verdict_table, parity_table, delta_table, proxy_table, er_table, rsst_er_table, walk_forward_table,
+          gates_table, dsr_table, verdict_table, parity_table, delta_table, proxy_table, er_table, rsst_er_table, post_formula_table, walk_forward_table,
           weights_table)
 
 

@@ -84,8 +84,9 @@ B2, T1, B4, L1 and the SSO/GLD/ZROZ mix). This study merges the two posts: Post 
   Two funds pay before launch: TLT (the store's TLTSIM is the real fund from 2002 on, an index before) and GLD (GLDSIM is the
   gold price, 0.44 points a year above the fund). The other simulations are taken to carry costs of the order of the ratio. The
   rule has a limit: a CAGR gap near zero on the overlap cannot tell whether the part before launch is also net of cost, since some of these
-  series (ZROZSIM, TMFSIM, SSOSIM) match the fund only loosely day by day; the independent validation estimated the effect at about
-  0.04 points a year for B4 before 2009 and up to 0.1 to 0.2 for T1 and B2, so it does not change a verdict here.
+  series (ZROZSIM, TMFSIM, SSOSIM) match the fund only loosely day by day; the effect is at most the weight of such a fund times its ratio before its launch
+  (ZROZ 25% × 0.15% is 0.04 points a year in B4 until 2009; TMF 10% to 20% × 1.05% is 0.1 to 0.2 in B2 and T1 until 2009; SSO 50% × 0.89% is 0.45 in the mix before 2006),
+  so it does not change a verdict here.
 - **Portfolios** (weights by fund): B2 = NTSX 30 / GDE 30 / RSST 30 / TMF 10; T1 = NTSX 20 / GDE 35 / RSST 25 / TMF 20; B4 = NTSX 25 /
   GDE 25 / RSST 25 / ZROZ 25; L1 = NTSX 40 / GDE 25 / KMLM 17.5 / TLT 17.5; the popular mix 50/25/25 = SSO 50 / GLD 25 / ZROZ 25; SPY is
   SPYSIM, buy-and-hold, with no expense ratio (it favours SPY by about 0.09% a year). The posts' names are crossed: B2 is "Aggressive" in Post 1 and "Balanced"/"TMF10" in Post 2, T1 is "Balanced" in Post 1 and
@@ -97,12 +98,12 @@ B2, T1, B4, L1 and the SSO/GLD/ZROZ mix). This study merges the two posts: Post 
   window is shallower. By entry date it is counted on every session with a full window of `years × 252` sessions.
 - **Walk-forward (the second post's G8)**: `oq_tools.optimization.walk_forward`, objective Maximize Sharpe, a rolling 5-year training window,
   re-optimised every month (about 400 decisions per universe; chosen after timing a re-optimisation on synthetic data, about six
-  minutes for the three universes), 5 bps, against the static weights over the same out-of-sample dates (the static path is the walk-forward
+  minutes had three universes been optimised: B2 and T1 share one, so two are), 5 bps, against the static weights over the same out-of-sample dates (the static path is the walk-forward
   engine's own benchmark: the same calendar and cost). Universes: B4 = {NTSX, GDE, RSST, ZROZ}; B2 and T1 share {NTSX, GDE, RSST, TMF}.
 - **Parity version**: the posts' own components (SPYSIM, GDESIM, KMLMSIM, ZROZSIM, IEFSIM, `TLTSIM?L=3&E=1.05` and a negative
   CASHX leg for the financing) through `oq_tools.core.backtest.run`, no trade cost: Post 2 monthly with a drag per portfolio over
   1987-12-30 to 2026-04-29, Post 1 yearly without drag over 1987-12-31 to 2026-04-30.
-- **Power** (`oq_tools.validation.power`, table cell 20 years, Sharpe 0.5, six trials): 0.115, the chance that a strategy with a true Sharpe of 0.5
+- **Power** (`oq_tools.validation.power`: the table's cell at or below the request, 20 years, Sharpe 0.5, 20 trials, for a study of six): 0.115, the chance that a strategy with a true Sharpe of 0.5
   passes the five required gates. They are a weak filter and the study does not lean on them.
 - **Sharpe** is in excess of CASHX (the program's convention; the reference site's own is the same idea). The posts' walk-forward table uses a
   Sharpe without a risk-free rate, which is also reported. The paired Sharpe test is `oq_tools.validation.bootstrap.sharpe_diff`; a test counts as
@@ -277,10 +278,25 @@ more than the post's 0.29 and 0.17 (and the engine's +0.32 for B2 goes the other
 | rsstsim | 2023-09-07 | 810 | 1.0000 | 16.35% | 16.36% | 0.23% | 0.06% |
 
 The RSST that stands in before 2023-09-06 matters for B2, T1 and B4, which hold 25% to 30% of it. The post's stand-in (SPY + KMLM - cash) trails the real fund by 5.8 points
-a year since its launch (10.57% against 16.35%) with a correlation of 0.85, a 10.6% monthly tracking error and a 12.6% daily one. The post's alternative from 2000 (SPY + 70% DBMF + 30% KMLM - cash) overshoots by 1.8 points
+a year since its launch (10.57% against 16.35%) with a correlation of 0.85, a 10.6% monthly tracking error and a 12.6% daily one. The registered alternative from 2000 (SPY + 70% DBMF + 30% KMLM - cash, without the spread that the post's own formula carries; see below) overshoots by 1.8 points
 (a monthly tracking error of 5.8%); the store's own RSSTSIM tracks within 0.01 point only because, from the launch on, it is the real fund: the overlap says nothing about
 its part before 2023. From 2000 on, the three versions give B4 a CAGR of 10.95%, 11.16% and 11.14% and a maximum
-drawdown of -29.4%, -29.0% and -30.2% (the post's sensitivity: 11.00% and -29.60%), against SPY's 8.15% and -55.1%: the dual result does not depend on the stand-in. How much
+drawdown of -29.4%, -29.0% and -30.2% (the post's sensitivity: 11.00% and -29.60%), against SPY's 8.15% and -55.1%: the dual result does not depend on the stand-in.
+
+The post's own 70/30 formula is `100 SPYSIM + 70 DBMFSIM + 30 KMLMSIM - 100 CASHX?E=-2`: its cash leg costs 2% a year more than the cash rate, which the registered version leaves out
+(the registration cannot change after the run). A diagnostic added after the second validation round charges that spread on top of the RSST cost (2.99% in all). The stand-in then
+tracks the real fund better, 15.78% a year against 16.35% since the launch (monthly tracking error 5.8%, correlation 0.9293), and the stacks come out lower from 2000:
+
+| Portfolio | Variant | CAGR | Max DD | Sharpe (excess) |
+|---|---|---:|---:|---:|
+| B2 | dbmf70_kmlm30, registered (no spread) | 11.85% | -36.83% | 0.632 |
+| B2 | with the post's 2% spread | 11.27% | -37.14% | 0.601 |
+| T1 | dbmf70_kmlm30, registered (no spread) | 11.70% | -35.61% | 0.635 |
+| T1 | with the post's 2% spread | 11.21% | -35.93% | 0.608 |
+| B4 | dbmf70_kmlm30, registered (no spread) | 11.16% | -29.02% | 0.667 |
+| B4 | with the post's 2% spread | 10.67% | -29.29% | 0.637 |
+
+B4 with the post's formula is 10.67%, -29.3% and 0.637 (the post: 11.00%, -29.60%, 0.671); B2, T1 and B4 still beat SPY on both criteria over 2000-2026 under it. How much
 of 1987-1999 depends on it cannot be checked: there is no RSST, and no DBMF, before 2000.
 
 The stand-in has a second weak point, found by the independent validation. KMLMSIM is the simulation of a fund and by the registered rule it already carries KMLM's
@@ -411,8 +427,8 @@ are measured over 2000-2026 (their common window) and every B2, T1 and B4 varian
 | B4 | 0.000 | 0.000 |
 | L1 | 0.000 | 0.000 |
 
-The five required gates pass for every portfolio and for SPY, so the battery does not separate them: the PBO is 0.001 for all six because it is computed on six configurations that
-share most of their returns (a six-column matrix is a weak PBO), and the deflated Sharpe (computed on raw returns, without a risk-free rate) has p below 0.001 for the four stacks at n = 6 and at n = 21 (the 14 configurations of the author's sweep, 5 international variants,
+The five required gates pass for every portfolio and for SPY, so the battery does not separate them: the PBO is 0.001 for all six because the matrix it is computed on has six columns, two of them (SPY and the mix) clearly inferior in sample, so the best in sample stays
+the best out of it; the post reports a PBO of 0.5 to 0.9 on its 14-configuration grid, which it explains by the configurations being alike, and the six-column matrix here cannot say anything about that selection; and the deflated Sharpe (computed on raw returns, without a risk-free rate) has p below 0.001 for the four stacks at n = 6 and at n = 21 (the 14 configurations of the author's sweep, 5 international variants,
 SPY and the mix) and below 0.002 for SPY and the mix at n = 6, because a record of 39 years is very long. The monitoring gates fail for the portfolios that lost money in the last
 three months (all six, -5% for SPY and -9% to -12% for the others) and, over the last 12 months, for T1 (-3.4%) and the mix (-0.7%). The last 12 months matter: B4 returned 0.5% against SPY's 8.4%.
 
@@ -462,17 +478,17 @@ The posts' own numbers against the parity run (the posts' components through the
 | Rebalancing | yearly (Post 1), monthly (Post 2) | monthly, with yearly and daily as variants | Post 2's cadence; the change in drawdown is reproduced above |
 | Expense ratios | none (Post 1), a drag per portfolio (Post 2) | one per fund, paid by the series before launch only when the simulation is an index | explicit, and the real fund series already carries its own |
 | Trade cost | none | 5 bps a side | the program's convention |
-| Window | 1987-12-30 to 2026-04-29 (Post 2) | 1987-12-31 to 2026-11-27 | KMLMSIM's first day sets the start (the post's 1987-12-30 is its own first day); the end is the last session every series shares |
+| Window | 1987-12-30 to 2026-04-29 (Post 2) | 1987-12-31 to 2026-11-27 | KMLMSIM's first day, 1987-12-31, sets the start (the engine's parity run of Post 2 starts there too; the post prints 1987-12-30); the end is the last session every series shares |
 | Funds | simulated components (SPYSIM, GDESIM, KMLMSIM, ZROZSIM, ...) with a drag | real funds from launch (NTSX 2018, GDE 2022, RSST 2023, ...), simulated series before | the posts' components are the simulations throughout; the real series carry the funds' own costs and tracking |
 | RSST before launch | SPY + KMLM - cash | the same, with the post's 70/30 DBMF/KMLM version and RSSTSIM as variants | the post's long-window choice, kept as the base |
 | B2 and T1 names | "Aggressive"/"Balanced" (Post 1), "TMF10"/"gold-heavy" (Post 2) | B2 and T1 by weights | the weights are the same |
-| Gates | PBO, DSR, walk-forward, OOS 70/30, forward stress, bootstrap, cross-library with the post's thresholds | the program's seven (`oq_tools.validation.gates`) with its thresholds | the program's own battery, not a re-run of the post's |
+| Gates | PBO (0.5 to 0.9 on its 14-configuration grid), DSR, walk-forward (G3, a drawdown limit per window that any leveraged strategy fails in 2008 and 2022), OOS 70/30, forward stress, bootstrap, cross-library with the post's thresholds | the program's seven (`oq_tools.validation.gates`) with its thresholds | the program's own battery, not a re-run of the post's |
 | G8 | max-Sharpe on rolling 5-year windows, SLSQP | the engine's search of `oq_tools.optimization`, same objective and window, monthly, 5 bps | the post's solver is not available; the comparison is on excess Sharpe |
-| Portfolios not rebuilt | B1, B3, B5, T2, T3, L2, M1-M4, LRS, SSO and UPRO buy-and-hold, G3 (TQQQ/SMA), G4 (international) | not reproduced | the weights of most are not published in full; G3 is a tactical family and G4 needs RSSBSIM, which is not in the store |
+| Portfolios not rebuilt | B1, B3, B5, T2, T3, L2, M1-M4, LRS, SSO and UPRO buy-and-hold, G3 (TQQQ/SMA), G4 (international) | not reproduced | out of scope: the question is the four portfolios of the title (G3 is a tactical family; G4 also needs RSSBSIM, which is not in the store) |
 
 The posts' numbers reproduce closely. In Post 2's parity (monthly, with drags), all 16 cells printed are within the registered tolerance; B4's maximum drawdown is -29.09% against the post's -28.94%. In Post 1's (yearly, no drag) all 18 are. The rebuilt numbers
 sit near Post 2's, not Post 1's: B4's CAGR is 13.32% rebuilt against 13.31% in Post 2 and 13.96% in Post 1. What moved the first post's numbers to the second's is the two changes together, the expense ratios and the monthly cadence (the cadence on the drawdown of T1, L1 and the mix), not a change of weights. The post's
-sensitivity (SPY + 70% DBMF + 30% KMLM - cash from 2000: B4 11.00%, -29.60%, 0.671) is reproduced as 11.16%, -29.0% and 0.667. The post's walk-forward table gives static Sharpes (no risk-free rate) of 0.940, 0.886 and 0.853 against 0.879, 0.824 and 0.824; here, over 1993-2026
+sensitivity (SPY + 70% DBMF + 30% KMLM - cash from 2000: B4 11.00%, -29.60%, 0.671) is reproduced as 10.67%, -29.3% and 0.637 with the post's own formula (the diagnostic) and as 11.16%, -29.0% and 0.667 without its 2% spread (the registered version). The post's walk-forward table gives static Sharpes (no risk-free rate) of 0.940, 0.886 and 0.853 against 0.879, 0.824 and 0.824; here, over 1993-2026
 and with the engine's own optimiser, 0.912, 0.867 and 0.843 against 0.797, 0.731 and 0.731: the same direction, a wider gap.
 
 ## Conclusion / what I'd run
@@ -494,14 +510,14 @@ Fund due diligence (Rule 6) for the funds of B4, from the issuers' pages with th
 ## Caveats
 
 - **Selection.** B2, T1, B4 and L1 are the winners of the author's sweep of 14 configurations (iteration 038 of a legacy hunt loop that ran more than 30 iterations
-  before the post, and, per the independent validation, whose own verdict files record a cumulative trial count in the thousands), plus the G3 variants and LRS of Post 2 and 5 international variants. The ledger counts the six this study
-  looks at, as study 003 does, and n = 21 is a lower bound of what the selection used: the deflated Sharpe does not account for it. The history is also the one the weights were chosen on: the results are in-sample as to the weights.
+  before the post, and, per the independent validation, whose own verdict files record a cumulative trial count of 4,228 and more), plus the G3 variants and LRS of Post 2 and 5 international variants. The ledger counts the six this study
+  looks at, as study 003 does, and n = 21 is a lower bound of what the selection used: the deflated Sharpe does not account for it. The post itself reports a PBO of 0.5 to 0.9 on its 14-configuration grid; the PBO of 0.001 here is on six columns, including SPY and the mix, and says nothing about that selection. The history is also the one the weights were chosen on: the results are in-sample as to the weights.
 - **RSST** before 2023-09-06 is a stand-in that tracks the real fund badly (10.6% monthly tracking error, a CAGR 5.8 points below it since launch); the three versions agree from 2000, nothing can be said about 1987-1999.
   RSST is 25% of B4 and 30% of B2. The stand-in is charged 0.99% on top of a series that already carries KMLM's cost, and the rank in H3 depends on it (see the RSST section).
 - **The window has no 1980-82** (KMLMSIM starts on 1987-12-31), when gold and long Treasuries were poor; a commenter noted it. The 1987 crash is also outside it.
 - **Young funds**: NTSX (2018), GDE (2022) and RSST (2023) are three to eight years old; before them the series are simulations.
 - **SPY has no expense ratio** here (about 0.09% a year in favour of SPY); taxes are not modelled (the posts assume a tax-free account for static portfolios, and distributions of the stacked funds are taxable in a taxable account).
-- **The paired tests and gates** treat volatility as the risk; the PBO has six columns and the deflated Sharpe's p is 0.000, which only says the record is long.
+- **The paired tests and gates** treat volatility as the risk; the PBO has six columns, two of them clearly inferior in sample, and the deflated Sharpe's p is near zero, which only says the record is long.
 - **Not rebuilt**: B1, B3, B5, T2, T3, L2, M1-M4, LRS, SSO and UPRO buy-and-hold, G3 and G4 (RSSBSIM is not in the store). TMF (B2, T1), TLT and KMLM (L1), and SSO and GLD (the mix) appear only as historical series; none is recommended, so none has a fund due diligence.
 - The reference site could not be queried (its API spends credits): the posts' numbers are read from their tables and images, and the parity version is the site's formula as the program implements it.
 
