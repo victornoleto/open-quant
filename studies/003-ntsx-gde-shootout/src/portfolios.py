@@ -86,9 +86,10 @@ def next_session(index: pd.DatetimeIndex, dates: pd.DatetimeIndex) -> pd.Datetim
     return index[pos[pos < len(index)]]
 
 
-def parity_request(name: str, start: str, end: str) -> dict:
+def parity_request(name: str, start: str, end: str, freq: str | None = None) -> dict:
     """Request of `oq_tools.core.backtest.run` for the post's allocation by component: no cost, no inflation,
-    yearly rebalancing (monthly with the post's drag for the SSO/ZROZ/GLD mix)."""
+    yearly rebalancing (monthly for the SSO/ZROZ/GLD mix) unless `freq` ("Daily", the post's own caveat) says otherwise;
+    the mix always carries the post's drag."""
     monthly = name == "SSO/ZROZ/GLD"
     return {"start_date": start, "end_date": end, "start_val": 10_000_000, "adj_inflation": False,
             "adjust_cashflows_for_inflation": False, "annual_cashflow_growth_rate": 0, "benchmark_ticker": "SPYSIM",
@@ -97,7 +98,7 @@ def parity_request(name: str, start: str, end: str) -> dict:
             "withdrawal_surface_include": False, "withdrawal_surface_projection": "NONE",
             "withdrawal_surface_projection_min_years": 10, "withdrawal_surface_start_years": 5,
             "withdrawal_surface_end_years": 50, "withdrawal_surface_step_years": 1, "target_currency": "USD",
-            "backtests": [{"invest_dividends": True, "rebalance_freq": "Monthly" if monthly else "Yearly",
+            "backtests": [{"invest_dividends": True, "rebalance_freq": freq or ("Monthly" if monthly else "Yearly"),
                            "rebalance_offset": 0, "allocation": dict(PARITY[name]),
                            "drag": POST_DRAG if monthly else 0, "absolute_dev": 0, "relative_dev": 0}],
             "cashflow_legs": []}

@@ -25,6 +25,7 @@ from oq_tools.core.relative import relative_equity, relative_summary, telltale, 
 from oq_tools.report.tables import markdown_table
 from oq_tools.validation.bootstrap import sharpe_diff
 from oq_tools.validation.gates import run_gates
+from oq_tools.validation.sharpe import dsr
 
 STUDY = Path(__file__).resolve().parents[1]
 RESULTS, ASSETS = STUDY / "results", STUDY / "assets"
@@ -63,6 +64,9 @@ POST_EDIT = {"SPY": (0.69, 0.115, -0.55), "NTSX": (0.82, 0.126, -0.45), "NTSX+GD
 POST_COMMENT = {"SPY": (0.42, 0.1064, 0.1706, -0.5514), "NTSX": (0.47, 0.1127, 0.1562, -0.4559),
                 "NTSX+GDE": (0.51, 0.1237, 0.1664, -0.4347), "GDE": (0.45, 0.1303, 0.2319, -0.6789),
                 "SSO/ZROZ/GLD": (0.40, 0.1073, 0.1882, -0.5093)}
+# the reference site's own output in the OP's reply (1986-01-02 to 2026-04-24, yearly rebalance): CAGR, volatility,
+# max drawdown, Sharpe over T-bills
+POST_SITE = {"NTSX+GDE": (0.1331, 0.1714, -0.4347, 0.63), "SPY": (0.1149, 0.1846, -0.5514, 0.51)}
 POST_P5 = (0.130, -0.48)                               # CAGR and max drawdown of the SSO/ZROZ/GLD row
 
 
@@ -184,30 +188,41 @@ def parity_block(name: str, eq: pd.Series, head: dict) -> dict:
             "rolling_20y": P.rolling_summary(P.rolling_cagr(eq, 20)), "stress": stress_returns(eq)}
 
 
-def parity(end: str = POST_END) -> dict:
+def parity(end: str = POST_END, freq: str | None = None) -> tuple[dict, dict]:
+    """The registered parity version (`freq` None: yearly, SSO/ZROZ/GLD monthly) or, with freq "Daily", the post's own
+    caveat ("daily reweighting"), which the study added after its first validation."""
     main, edit, comment, curves = {}, {}, {}, {}
     for name in FIVE:
-        head, eq = parity_run(name, START, end)
+        head, eq = parity_run(name, START, end, P.parity_request(name, START, end, freq))
         post = dict(zip(("sharpe_rf0", "cagr", "vol", "max_drawdown"), POST_HEADLINE[name]))
         main[name] = {**parity_block(name, eq, head), "within_tolerance": within(head, post)}
         curves[name] = eq
     for name in NAMES:
-        head, eq = parity_run(name, EDIT_START, end)
+        head, eq = parity_run(name, EDIT_START, end, P.parity_request(name, EDIT_START, end, freq))
         post = dict(zip(("sharpe_rf0", "cagr", "max_drawdown"), POST_EDIT[name]))
         edit[name] = {"headline": head, "within_tolerance": within(head, post)}
-    for name in FIVE:
-        head, _ = parity_run(name, *COMMENT_WINDOW)
-        post = dict(zip(("sharpe", "cagr", "vol", "max_drawdown"), POST_COMMENT[name]))
-        comment[name] = {"headline": head, "within_tolerance": within(head, post)}
-    # Where the SSO/ZROZ/GLD mix leaves the post: its rebalancing frequency and its 0.89% drag.
-    diag = {}
-    for label, freq, drag in (("monthly, drag 0.89 (the post)", "Monthly", P.POST_DRAG), ("monthly, no drag", "Monthly", 0),
-                              ("yearly, drag 0.89", "Yearly", P.POST_DRAG), ("yearly, no drag", "Yearly", 0)):
-        body = P.parity_request("SSO/ZROZ/GLD", START, end)
-        body["backtests"][0].update(rebalance_freq=freq, drag=drag)
-        head, _ = parity_run("SSO/ZROZ/GLD", START, end, body)
-        diag[label] = {k: head[k] for k in ("cagr", "vol", "max_drawdown", "sharpe_rf0")}
-    return {"main": main, "edit_window": edit, "comment_window": comment, "p5_diagnostic": diag}, curves
+    out = {"main": main, "edit_window": edit}
+    if freq is None:
+        for name in FIVE:
+            head, _ = parity_run(name, *COMMENT_WINDOW)
+            post = dict(zip(("sharpe", "cagr", "vol", "max_drawdown"), POST_COMMENT[name]))
+            comment[name] = {"headline": head, "within_tolerance": within(head, post)}
+        site = {}
+        for name, post in POST_SITE.items():
+            head = main[name]["headline"]
+            site[name] = {"headline": head, "within_tolerance": within(head, dict(zip(("cagr", "vol", "max_drawdown", "sharpe"), post)))}
+        # Where the SSO/ZROZ/GLD mix leaves the post: its rebalancing frequency and its 0.89% drag.
+        diag = {}
+        for label, rebal, drag in (("monthly, drag 0.89 (registered)", "Monthly", P.POST_DRAG),
+                                   ("monthly, no drag", "Monthly", 0), ("yearly, drag 0.89", "Yearly", P.POST_DRAG),
+                                   ("yearly, no drag", "Yearly", 0), ("daily, drag 0.89", "Daily", P.POST_DRAG),
+                                   ("daily, no drag", "Daily", 0)):
+            body = P.parity_request("SSO/ZROZ/GLD", START, end)
+            body["backtests"][0].update(rebalance_freq=rebal, drag=drag)
+            head, _ = parity_run("SSO/ZROZ/GLD", START, end, body)
+            diag[label] = {k: head[k] for k in ("cagr", "vol", "max_drawdown", "sharpe_rf0")}
+        out.update(comment_window=comment, site_reply=site, p5_diagnostic=diag)
+    return out, curves
 
 
 # ---- the study -------------------------------------------------------------------------------------
@@ -215,7 +230,8 @@ def parity(end: str = POST_END) -> dict:
 def periods(eq: pd.Series, bench: pd.Series, cash: pd.Series, name: str) -> dict:
     out = {}
     for key, (a, b) in META["bars"]["sub_periods"].items():
-        out[key] = headline(eq.loc[str(a):None if b is None else str(b)], cash)
+        first = eq.loc[:str(a)].index[-1:] if eq.index[0] < pd.Timestamp(str(a)) else eq.index[:1]   # base: the close before
+        out[key] = headline(eq.loc[first[0]:None if b is None else str(b)], cash)
     out["from_2000_peak"] = headline(eq.loc[PEAK:], cash)
     out["to_post_date"] = headline(eq.loc[:POST_END], cash)   # the rebuilt version over the post's own window
     if name != BENCH_NAME:
@@ -274,6 +290,9 @@ def run() -> tuple[dict, dict]:
                                  seed=META["seed"])
     out["proxy_check"] = proxy_check(px)
     out["parity"], parity_curves = parity()
+    out["parity_daily"], _ = parity(freq="Daily")
+    edit_rets = edit_curves[EDIT]["base"].pct_change().dropna()
+    out["edit"]["dsr_p_n11"] = dsr(edit_rets, 11)["p_value"]   # the post charts six sleeve candidates beside its five portfolios
     out = _plain(out)
     out["verdicts"] = verdicts(out)
     return out, {"curves": curves, "edit_curves": edit_curves, "bench": bench, "parity_curves": parity_curves}
@@ -385,7 +404,7 @@ def verdict_table(s: dict) -> str:
     best = lambda d: max(d, key=d.get)  # noqa: E731
     rows = [{"Hypothesis": "H1 top excess Sharpe and beats SPY", "Measured":
              f"blend {sharpe[BLEND]:.2f}, best: {best(sharpe)} {max(sharpe.values()):.2f}; diff vs SPY {h1['diff']:+.2f}, "
-             f"p = {h1['p_jkm']:.3f}", "Result": "pass" if v["H1"] else "fail"},
+             f"p = {h1['p_jkm']:.3f} (Jobson-Korkie-Memmel), {1 - h1['p_diff_pos']:.3f} (bootstrap)", "Result": "pass" if v["H1"] else "fail"},
             {"Hypothesis": "H2 top 10y 5th percentile, at least 5.0%", "Measured":
              f"blend {p5[BLEND]:.1%}, best: {best(p5)} {max(p5.values()):.1%}", "Result": "pass" if v["H2"] else "fail"},
             {"Hypothesis": "H3 KMLM edit: Sharpe +0.10, drawdown 8 points shallower", "Measured":
@@ -407,10 +426,12 @@ def _cell(metric: str, v: float) -> str:
 def parity_headline_table(s: dict) -> str:
     rows = []
     for n, v in s["parity"]["main"].items():
+        d = s["parity_daily"]["main"][n]
         post = dict(zip(("sharpe_rf0", "cagr", "vol", "max_drawdown"), POST_HEADLINE[n]))
         for k, p in post.items():
             rows.append({"Portfolio": n, "Metric": TOLERANCE_LABEL[k], "Post": _cell(k, p),
-                         "Parity": _cell(k, v["headline"][k]), "Within tolerance": "yes" if v["within_tolerance"][k] else "no",
+                         "Parity (yearly)": _cell(k, v["headline"][k]), "Within": "yes" if v["within_tolerance"][k] else "no",
+                         "Parity (daily)": _cell(k, d["headline"][k]), "Within (daily)": "yes" if d["within_tolerance"][k] else "no",
                          "Rebuilt to 2026-04-24": _cell(k, s["strategies"][n]["periods"]["to_post_date"][k]),
                          "Rebuilt to 2026-11-27": _cell(k, s["strategies"][n]["headline"][k])})
     return markdown_table(rows, list(rows[0]))
@@ -423,7 +444,8 @@ def parity_rolling_table(s: dict) -> str:
                               (20, POST_ROLL_20[n], ("mean", "min", "p5"))):
             for k, p in zip(keys, post):
                 rows.append({"Portfolio": n, "Statistic": f"{y}y {k.replace('p_below_5', 'P(< 5%)').replace('p5', '5th pct')}",
-                             "Post": f"{p:.1%}", "Parity": f"{s['parity']['main'][n][f'rolling_{y}y'][k]:.1%}",
+                             "Post": f"{p:.1%}", "Parity (yearly)": f"{s['parity']['main'][n][f'rolling_{y}y'][k]:.1%}",
+                             "Parity (daily)": f"{s['parity_daily']['main'][n][f'rolling_{y}y'][k]:.1%}",
                              "Rebuilt": f"{s['strategies'][n][f'rolling_{y}y'][k]:.1%}"})
     return markdown_table(rows, list(rows[0]))
 
@@ -433,7 +455,8 @@ def parity_stress_table(s: dict) -> str:
     for period, post in POST_STRESS.items():
         for n, p in zip(FIVE, post):
             rows.append({"Period": period, "Portfolio": n, "Post": f"{p:.0%}",
-                         "Parity": _pct(s["parity"]["main"][n]["stress"][period], "{:.0%}"),
+                         "Parity (yearly)": _pct(s["parity"]["main"][n]["stress"][period], "{:.0%}"),
+                         "Parity (daily)": _pct(s["parity_daily"]["main"][n]["stress"][period], "{:.0%}"),
                          "Rebuilt": _pct(s["strategies"][n]["stress"][period], "{:.0%}")})
     return markdown_table(rows, list(rows[0]))
 
@@ -441,12 +464,23 @@ def parity_stress_table(s: dict) -> str:
 def parity_edit_table(s: dict) -> str:
     rows = []
     for n, post in POST_EDIT.items():
-        v = s["parity"]["edit_window"][n]
+        v, d = s["parity"]["edit_window"][n], s["parity_daily"]["edit_window"][n]
         for k, p in zip(("sharpe_rf0", "cagr", "max_drawdown"), post):
             rows.append({"Portfolio": n, "Metric": TOLERANCE_LABEL[k], "Post (edit image)": _cell(k, p),
-                         "Parity": _cell(k, v["headline"][k]), "Within tolerance": "yes" if v["within_tolerance"][k] else "no",
+                         "Parity (yearly)": _cell(k, v["headline"][k]), "Within": "yes" if v["within_tolerance"][k] else "no",
+                         "Parity (daily)": _cell(k, d["headline"][k]), "Within (daily)": "yes" if d["within_tolerance"][k] else "no",
                          "Rebuilt to 2026-04-24": _cell(k, s["edit"]["to_post_date"][n][k]),
                          "Rebuilt to 2026-11-27": _cell(k, s["edit"]["portfolios"][n][k])})
+    return markdown_table(rows, list(rows[0]))
+
+
+def parity_site_table(s: dict) -> str:
+    rows = []
+    for n, post in POST_SITE.items():
+        v = s["parity"]["site_reply"][n]
+        for k, p in zip(("cagr", "vol", "max_drawdown", "sharpe"), post):
+            rows.append({"Portfolio": n, "Metric": TOLERANCE_LABEL[k], "Reference site (OP reply)": _cell(k, p),
+                         "Parity (yearly)": _cell(k, v["headline"][k]), "Within": "yes" if v["within_tolerance"][k] else "no"})
     return markdown_table(rows, list(rows[0]))
 
 
@@ -477,7 +511,7 @@ def proxy_table(s: dict) -> str:
 
 TABLES = (headline_table, rolling_table, stress_table, periods_table, edit_table, edit_robustness_table,
           telltale_table, relative_table, robustness_table, gates_table, verdict_table, parity_headline_table,
-          parity_rolling_table, parity_stress_table, parity_edit_table, parity_comment_table, p5_table, proxy_table)
+          parity_rolling_table, parity_stress_table, parity_edit_table, parity_site_table, parity_comment_table, p5_table, proxy_table)
 
 
 # ---- figures ---------------------------------------------------------------------------------------

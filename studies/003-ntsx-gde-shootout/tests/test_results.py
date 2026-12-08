@@ -55,6 +55,16 @@ def test_prose_quotes_the_verdicts():
     assert f"{s['strategies'][run.BLEND]['telltale']['10']['p_gt1']:.0%}" in tldr
 
 
+def test_prose_quotes_the_parity_counts():
+    def count(block, key):
+        cells = [v for n in SUMMARY[block][key].values() for v in n["within_tolerance"].values()]
+        return f"{sum(cells)} of {len(cells)}"
+    assert count("parity_daily", "main") == "19 of 20" and count("parity_daily", "edit_window") == "17 of 18"
+    assert count("parity", "main") == "17 of 20" and count("parity", "edit_window") == "14 of 18"
+    assert count("parity", "comment_window") == "20 of 20"
+    assert "19 of 20" in REPORT and "17 of 18" in REPORT and "17 of 20" in REPORT
+
+
 def test_figures_exist_and_are_linked():
     names = ("fig01-equity", "fig02-drawdowns", "fig03-rolling-10y-cagr", "fig04-relative-to-spy", "fig05-telltale",
              "fig06-kmlm-edit", "fig07-kmlm-edit-drawdown")

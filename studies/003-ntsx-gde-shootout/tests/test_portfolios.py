@@ -114,6 +114,8 @@ def test_parity_request_shape():
     assert port["rebalance_freq"] == "Monthly" and port["drag"] == 0.89
     assert P.parity_request("NTSX", "1986-01-02", "2026-04-24")["backtests"][0]["rebalance_freq"] == "Yearly"
     assert P.parity_request("NTSX", "1986-01-02", "2026-04-24")["backtests"][0]["drag"] == 0
+    daily = P.parity_request("SSO/ZROZ/GLD", "1986-01-02", "2026-04-24", "Daily")["backtests"][0]
+    assert daily["rebalance_freq"] == "Daily" and daily["drag"] == 0.89     # the post's "daily reweighting" setting
 
 
 def test_rolling_cagr_of_constant_growth_is_constant():
