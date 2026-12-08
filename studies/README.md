@@ -25,6 +25,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### return-stacking
 
 - [005 · Do B2, T1, B4 and L1 beat SPY on CAGR and max drawdown at once? Four static stacks, 1987-2026](005-beat-spy-static-stacks/REPORT.md) — published
+- [007 · 10,626 static return-stacked mixes, the premium they borrow from the past, how overfit the best one is and 938 dynamic rules that lose, 2000-2026](007-return-stacking-10626-mixes/REPORT.md) — draft
 
 ## rotation
 

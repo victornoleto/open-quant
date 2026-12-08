@@ -120,3 +120,34 @@ def test_the_figures_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
     assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    st, h1 = SUMMARY["strategies"], SUMMARY["h1_test"]
+    quoted = [f"{st['ZMIX']['headline']['cagr']:.2%}", f"{st[run.BENCH]['headline']['cagr']:.2%}", f"{st['ZMIX']['headline']['max_drawdown']:.1%}",
+              f"{h1['diff']:+.3f}", f"{h1['p_jkm']:.3f}", f"{1 - h1['p_diff_pos']:.3f}", f"{SUMMARY['sweep']['share_dual']:.1%}",
+              f"{SUMMARY['pbo']['mixes_10626']['pbo']:.3f}", f"{SUMMARY['dynamic']['pbo']['n_blocks_10']['pbo']:.3f}", f"{SUMMARY['n_trials_family']:,}",
+              f"{SUMMARY['dynamic']['tracks']['C1']['cagr_after_tax']:.2%}", f"{SUMMARY['dynamic']['tracks']['NOB']['cagr_after_tax']:.2%}",
+              f"{SUMMARY['dynamic']['tracks']['C2']['sharpe_after_tax']:.3f}", f"{SUMMARY['dynamic']['tracks']['ZMIX']['sharpe_after_tax']:.3f}",
+              f"{st['ZMIX']['gates']['detail']['dsr']['p_value_family']:.3f}", f"{SUMMARY['bootstrap']['half']['ZMIX']['p_worse']:.1%}",
+              f"{SUMMARY['bootstrap']['half']['R10G90']['p_worse']:.1%}"]
+    assert [q for q in quoted if q not in report] == []

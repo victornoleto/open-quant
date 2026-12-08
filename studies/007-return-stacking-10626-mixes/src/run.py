@@ -770,6 +770,14 @@ def _cell(k: str, v) -> str:
     return f"{v:.2f}" if k.startswith("sharpe") else f"{v:.1%}"
 
 
+SPACES = {"mixes_10626": "10,626 mixes", "mixes_1771_no_zroz": "1,771 mixes without ZROZ", "mixes_231_bonds": "231 mixes of RSST, GDE and ZROZ"}
+
+
+def _id(rule: str) -> str:
+    """A rule id for a markdown table cell: its pipes would end the cell."""
+    return rule.replace("|", "\\|")
+
+
 def _w(w: dict) -> str:
     return " / ".join(f"{k} {w[k] * 100:g}" for k in w)
 
@@ -932,7 +940,7 @@ def premium_table(s: dict) -> str:
 
 def drag_table(s: dict) -> str:
     h = s["haircut"]
-    rows = [{"Premium kept": k, **{leg: x for leg, x in h["drags_per_year"][k].items()}} for k in ("0.5", "0.0")]
+    rows = [{"Premium kept": {"0.5": "half", "0.0": "none"}[k], **{leg: x for leg, x in h["drags_per_year"][k].items()}} for k in ("0.5", "0.0")]
     return markdown_table(rows, list(rows[0]), {c: "{:.2%}" for c in list(rows[0])[1:]})
 
 
@@ -963,7 +971,7 @@ def bootstrap_table(s: dict) -> str:
 def pbo_table(s: dict) -> str:
     p = s["pbo"]
     r16 = p["robustness_16_blocks"]
-    rows = [{"Space": k, "Configurations": p[k]["n_configs"], "PBO, 10 blocks": p[k]["pbo"], "Combinations": p[k]["n_combinations"],
+    rows = [{"Space": SPACES[k], "Configurations": p[k]["n_configs"], "PBO, 10 blocks": p[k]["pbo"], "Combinations": p[k]["n_combinations"],
              "PBO, 16 blocks": r16[k]["pbo"] if isinstance(r16[k], dict) else None} for k in ("mixes_10626", "mixes_1771_no_zroz", "mixes_231_bonds")]
     d = s["dynamic"]["pbo"]
     rows.append({"Space": "dynamic rules (938)", "Configurations": d["n_blocks_10"]["n_configs"], "PBO, 10 blocks": d["n_blocks_10"]["pbo"], "Combinations": d["n_blocks_10"]["n_combinations"],
@@ -1000,7 +1008,7 @@ def blocks_table(s: dict) -> str:
 
 def choice_table(s: dict) -> str:
     c1, c2 = s["dynamic"]["tracks"]["C1"]["chosen"], s["dynamic"]["tracks"]["C2"]["chosen"]
-    rows = [{"December": y, "C1 chooses": c1[y], "C2 chooses": c2[y]} for y in c1]
+    rows = [{"December": y, "C1 chooses": _id(c1[y]), "C2 chooses": _id(c2[y])} for y in c1]
     return markdown_table(rows, list(rows[0]))
 
 
@@ -1015,9 +1023,9 @@ def families_table(s: dict) -> str:
 def legacy_rule_table(s: dict) -> str:
     d = s["dynamic"]
     lb, bh = d["legacy_best"], d["best_hindsight"]
-    rows = [{"Rule": lb["id"], "CAGR": lb["cagr"], "Sharpe (excess)": lb["sharpe"], "Max DD": lb["max_drawdown"], "DSR p (family)": lb["dsr"]["p_value_family"],
+    rows = [{"Rule": _id(lb["id"]), "CAGR": lb["cagr"], "Sharpe (excess)": lb["sharpe"], "Max DD": lb["max_drawdown"], "DSR p (family)": lb["dsr"]["p_value_family"],
              "Permutation p (Sharpe)": lb["permutation"]["p_value_sharpe"], "Permutation median Sharpe": lb["permutation"]["sharpe_perm_median"], "Gates passed (required)": sum(lb["passes"][x] for x in REQUIRED)},
-            {"Rule": bh["id"] + " (best in hindsight)", "CAGR": bh["cagr"], "Sharpe (excess)": bh["sharpe"], "Max DD": bh["max_drawdown"], "DSR p (family)": None,
+            {"Rule": _id(bh["id"]) + " (best in hindsight)", "CAGR": bh["cagr"], "Sharpe (excess)": bh["sharpe"], "Max DD": bh["max_drawdown"], "DSR p (family)": None,
              "Permutation p (Sharpe)": None, "Permutation median Sharpe": None, "Gates passed (required)": None}]
     return markdown_table(rows, list(rows[0]), {"CAGR": PCT2, "Sharpe (excess)": SH, "Max DD": PCT2, "DSR p (family)": "{:.3f}", "Permutation p (Sharpe)": "{:.3f}", "Permutation median Sharpe": SH})
 
@@ -1121,7 +1129,7 @@ def parity_step5_table(s: dict) -> str:
 
 
 def parity_pbo_table(s: dict) -> str:
-    rows = [{"Space": k, "Post's PBO": post, "Parity": s["parity"]["pbo"][k]["pbo"], "Rebuilt": s["pbo"][k]["pbo"]} for k, post in POST19["step6"].items()]
+    rows = [{"Space": SPACES[k], "Post's PBO": post, "Parity": s["parity"]["pbo"][k]["pbo"], "Rebuilt": s["pbo"][k]["pbo"]} for k, post in POST19["step6"].items()]
     return markdown_table(rows, list(rows[0]), {"Parity": "{:.3f}", "Rebuilt": "{:.3f}"})
 
 

@@ -256,8 +256,8 @@
 <!-- drag_table -->
 | Premium kept | gold | trend | zroz | tlt | avuv | spmo |
 |---|---:|---:|---:|---:|---:|---:|
-| 0.5 | 3.42% | 1.56% | 1.49% | 1.07% | 1.44% | 1.78% |
-| 0.0 | 6.83% | 3.12% | 2.98% | 2.15% | 2.88% | 3.56% |
+| half | 3.42% | 1.56% | 1.49% | 1.07% | 1.44% | 1.78% |
+| none | 6.83% | 3.12% | 2.98% | 2.15% | 2.88% | 3.56% |
 
 <!-- bonds_table -->
 | Portfolio | Weights | CAGR | CAGR, half premium | Sharpe (excess) | Max DD | Calendar 2022 | CAGR since 2022 |
@@ -302,9 +302,9 @@
 <!-- pbo_table -->
 | Space | Configurations | PBO, 10 blocks | Combinations | PBO, 16 blocks |
 |---|---:|---:|---:|---:|
-| mixes_10626 | 10626 | 0.877 | 252 | — |
-| mixes_1771_no_zroz | 1771 | 0.730 | 252 | 0.833 |
-| mixes_231_bonds | 231 | 0.710 | 252 | 0.687 |
+| 10,626 mixes | 10626 | 0.877 | 252 | — |
+| 1,771 mixes without ZROZ | 1771 | 0.730 | 252 | 0.833 |
+| 231 mixes of RSST, GDE and ZROZ | 231 | 0.710 | 252 | 0.687 |
 | dynamic rules (938) | 938 | 0.869 | 252 | 0.914 |
 
 <!-- tracks_table -->
@@ -345,27 +345,27 @@
 <!-- choice_table -->
 | December | C1 chooses | C2 chooses |
 |---|---|---|
-| 2005 | mom_rel|score=retvol|L=1|k=3|weight=iv | risk|method=hrp|window=3|est=sample|cap=1.0 |
-| 2006 | mom_abs|signal=excess|L=3|cut=prorata|base=ZMIX | risk|method=hrp|window=3|est=sample|cap=1.0 |
-| 2007 | mom_rel|score=retvol|L=1|k=3|weight=iv | risk|method=hrp|window=3|est=sample|cap=1.0 |
-| 2008 | mom_abs|signal=excess|L=3|cut=prorata|base=ZMIX | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2009 | mom_abs|signal=excess|L=3|cut=prorata|base=ZMIX | regime|signal=sma12|on=R40G60|off=CASH |
-| 2010 | mom_rel|score=ret|L=3|k=1|weight=ew | risk|method=hrp|window=3|est=sample|cap=1.0 |
-| 2011 | mom_rel|score=ret|L=3|k=1|weight=ew | risk|method=hrp|window=3|est=sample|cap=1.0 |
-| 2012 | mom_rel|score=ret|L=3|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2013 | mom_rel|score=ret|L=3|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2014 | mom_rel|score=ret|L=3|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2015 | mom_rel|score=ret|L=3|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2016 | mom_rel|score=retvol|L=3|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2017 | mom_rel|score=retvol|L=4|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2018 | mom_rel|score=retvol|L=4|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2019 | mom_rel|score=retvol|L=2|k=2|weight=iv | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2020 | mom_rel|score=retvol|L=3|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2021 | mom_rel|score=retvol|L=4|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2022 | mom_rel|score=retvol|L=4|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2023 | mom_rel|score=retvol|L=4|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2024 | mom_rel|score=retvol|L=4|k=1|weight=ew | risk|method=minvar|window=3|est=sample|cap=1.0 |
-| 2025 | mom_rel|score=retvol|L=4|k=1|weight=ew | risk|method=hrp|window=3|est=sample|cap=0.4 |
+| 2005 | mom_rel\|score=retvol\|L=1\|k=3\|weight=iv | risk\|method=hrp\|window=3\|est=sample\|cap=1.0 |
+| 2006 | mom_abs\|signal=excess\|L=3\|cut=prorata\|base=ZMIX | risk\|method=hrp\|window=3\|est=sample\|cap=1.0 |
+| 2007 | mom_rel\|score=retvol\|L=1\|k=3\|weight=iv | risk\|method=hrp\|window=3\|est=sample\|cap=1.0 |
+| 2008 | mom_abs\|signal=excess\|L=3\|cut=prorata\|base=ZMIX | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2009 | mom_abs\|signal=excess\|L=3\|cut=prorata\|base=ZMIX | regime\|signal=sma12\|on=R40G60\|off=CASH |
+| 2010 | mom_rel\|score=ret\|L=3\|k=1\|weight=ew | risk\|method=hrp\|window=3\|est=sample\|cap=1.0 |
+| 2011 | mom_rel\|score=ret\|L=3\|k=1\|weight=ew | risk\|method=hrp\|window=3\|est=sample\|cap=1.0 |
+| 2012 | mom_rel\|score=ret\|L=3\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2013 | mom_rel\|score=ret\|L=3\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2014 | mom_rel\|score=ret\|L=3\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2015 | mom_rel\|score=ret\|L=3\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2016 | mom_rel\|score=retvol\|L=3\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2017 | mom_rel\|score=retvol\|L=4\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2018 | mom_rel\|score=retvol\|L=4\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2019 | mom_rel\|score=retvol\|L=2\|k=2\|weight=iv | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2020 | mom_rel\|score=retvol\|L=3\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2021 | mom_rel\|score=retvol\|L=4\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2022 | mom_rel\|score=retvol\|L=4\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2023 | mom_rel\|score=retvol\|L=4\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2024 | mom_rel\|score=retvol\|L=4\|k=1\|weight=ew | risk\|method=minvar\|window=3\|est=sample\|cap=1.0 |
+| 2025 | mom_rel\|score=retvol\|L=4\|k=1\|weight=ew | risk\|method=hrp\|window=3\|est=sample\|cap=0.4 |
 
 <!-- families_table -->
 | Family | Rules | C1 best in hindsight, CAGR | C1 walk-forward, CAGR | C2 best in hindsight, Sharpe | C2 walk-forward, Sharpe |
@@ -388,8 +388,8 @@
 <!-- legacy_rule_table -->
 | Rule | CAGR | Sharpe (excess) | Max DD | DSR p (family) | Permutation p (Sharpe) | Permutation median Sharpe | Gates passed (required) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| regime|signal=sma8|on=R40G60|off=ZMIX | 15.16% | 0.74 | -31.61% | 0.490 | 0.004 | 0.72 | 3 |
-| mom_rel|score=retvol|L=4|k=1|weight=ew (best in hindsight) | 17.12% | 0.74 | -31.48% | — | — | — | — |
+| regime\|signal=sma8\|on=R40G60\|off=ZMIX | 15.16% | 0.74 | -31.61% | 0.490 | 0.004 | 0.72 | 3 |
+| mom_rel\|score=retvol\|L=4\|k=1\|weight=ew (best in hindsight) | 17.12% | 0.74 | -31.48% | — | — | — | — |
 
 <!-- rel_named_table -->
 | Portfolio | Final wealth × SPY | Windows ahead | Worst point (daily) | Worst point (month ends) | Longest stretch behind (months) | Half premium: final wealth | Half premium: worst point |
@@ -552,9 +552,9 @@
 <!-- parity_pbo_table -->
 | Space | Post's PBO | Parity | Rebuilt |
 |---|---:|---:|---:|
-| mixes_10626 | 0.92 | 0.742 | 0.877 |
-| mixes_1771_no_zroz | 0.8 | 0.635 | 0.730 |
-| mixes_231_bonds | 0.65 | 0.647 | 0.710 |
+| 10,626 mixes | 0.92 | 0.742 | 0.877 |
+| 1,771 mixes without ZROZ | 0.8 | 0.635 | 0.730 |
+| 231 mixes of RSST, GDE and ZROZ | 0.65 | 0.647 | 0.710 |
 
 <!-- parity_step7_table -->
 | Track | Post CAGR / Sharpe / max DD / CAGR after tax | Rebuilt CAGR / Sharpe (no risk-free) / max DD / CAGR after tax |
