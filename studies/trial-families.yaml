@@ -37,3 +37,11 @@ return-stacked-core-dial:
     gets called at 1.5x (50% maintenance) and 1.75x (25%).
   differs_from: static-stack-dual-criterion (three funds with the managed-futures sleeve inside RSST, a weight simplex instead of four fixed stacks, and external margin; a separate family keeps the counts of studies 003 and 005 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
+return-stacking-mix-search:
+  opened: 2026-12-08
+  hypothesis: >
+    Static mixes of stacked funds (RSST, GDE) with ZROZ, AVUV and SPMO beat SPY on return and drawdown over 2000-2026
+    across the whole 5% weight grid, the edge shrinks but survives half the diversifier premium, fine-tuning the weights
+    is overfit, and walk-forward re-selection over 944 pre-registered dynamic rules loses to the fixed mixes out of sample.
+  differs_from: return-stacked-core-dial (five funds and the SPY-relative lens instead of three funds and account margin, a 10,626-mix grid instead of the 231-node simplex, and the dynamic rules; a separate family keeps the counts of studies 003 to 006 unchanged)
+  power: 0.0 (five required gates, table cell 20 years, Sharpe 0.5, n 100000)

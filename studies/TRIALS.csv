@@ -6,3 +6,5 @@ date,family,study,n_configs,source
 2026-12-08,return-stacked-core-dial,006-return-stacked-core,248,meta.yaml
 2026-12-08,return-stacked-core-dial,legacy rsc-us-35-40-25,1,quantlab strategies/etf/rsc-us-35-40-25 (dead-end)
 2026-12-08,return-stacked-core-dial,legacy orthogonal-sleeve-spike,5,quantlab studies/_archive/orthogonal-sleeve-spike (kill)
+2026-12-08,return-stacking-mix-search,007-return-stacking-10626-mixes,70246,meta.yaml
+2026-12-08,return-stacking-mix-search,legacy diversification-return-stacking gbm rules,6,quantlab studies/etf/diversification-return-stacking (not rebuilt: no scikit-learn)
