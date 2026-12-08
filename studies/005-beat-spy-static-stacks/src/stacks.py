@@ -75,19 +75,22 @@ def rsst_proxy(spy: pd.Series, kmlm: pd.Series, cash: pd.Series, er: float = ER[
     return spy + sleeve - cash - er / 100 / TRADING_DAYS
 
 
-def rsst_series(px: pd.DataFrame, kind: str = "kmlm") -> pd.Series:
-    """Level series of RSST: the real fund from 2023-09-06 on the proxy `kind` before it (`RSST_VERSIONS`)."""
+def rsst_before(px: pd.DataFrame, kind: str = "kmlm") -> pd.Series:
+    """Daily returns of the stand-in `kind` for RSST (`RSST_VERSIONS`), from the first day all its legs exist (that day's
+    own return is the missing base day), over the whole history: the real fund is not spliced in."""
     r = {c: px[c].dropna().pct_change() for c in ("SPYSIM", "KMLMSIM", "CASHX", "DBMFSIM", "RSSTSIM")}
     if kind == "rsstsim":
-        before = r["RSSTSIM"]
-    elif kind in ("kmlm", "dbmf70_kmlm30"):
-        used = [r["KMLMSIM"]] + ([r["DBMFSIM"]] if kind == "dbmf70_kmlm30" else [])
-        # the proxy exists from the later of its legs' first days, whose own return is the missing base day
-        before = rsst_proxy(r["SPYSIM"], r["KMLMSIM"], r["CASHX"], dbmf=r["DBMFSIM"] if kind == "dbmf70_kmlm30" else None)
-        before = before.loc[max(s.index[0] for s in used):]
-    else:
+        return r["RSSTSIM"]
+    if kind not in ("kmlm", "dbmf70_kmlm30"):
         raise ValueError(f"unknown RSST version {kind!r}: use one of {RSST_VERSIONS}")
-    return load_003().splice(px["RSST"].dropna(), before)
+    dbmf = r["DBMFSIM"] if kind == "dbmf70_kmlm30" else None
+    legs = [r["KMLMSIM"]] + ([dbmf] if dbmf is not None else [])
+    return rsst_proxy(r["SPYSIM"], r["KMLMSIM"], r["CASHX"], dbmf=dbmf).loc[max(s.index[0] for s in legs):]
+
+
+def rsst_series(px: pd.DataFrame, kind: str = "kmlm") -> pd.Series:
+    """Level series of RSST: the real fund from 2023-09-06 on the stand-in `kind` before it."""
+    return load_003().splice(px["RSST"].dropna(), rsst_before(px, kind))
 
 
 def build_funds(px: pd.DataFrame, er_pre: dict, rsst: str = "kmlm") -> pd.DataFrame:
@@ -135,11 +138,12 @@ def rolling_dual(a: pd.Series, b: pd.Series, years: int) -> dict:
 
 # ---- walk-forward weights against the static ones --------------------------------------------------
 
-def walk_forward_g8(px: pd.DataFrame, universe, static: dict, cfg: dict, seed: int = 0) -> dict:
+def walk_forward_g8(px: pd.DataFrame, universe, static: dict, cfg: dict, seed: int = 0, decided: tuple | None = None) -> dict:
     """The second post's G8: the Sharpe-maximising weights of a rolling training window, reoptimised on a schedule, against
     the static weights `static` over the same out-of-sample dates. `px` holds the fund levels of `universe` and CASHX;
     `cfg` is the registered `walk_forward` block. Both paths come from `oq_tools.optimization.walk_forward.simulate`
-    (monthly rebalancing, the same cost), the static one as its benchmark."""
+    (monthly rebalancing, the same cost), the static one as its benchmark. Two portfolios of one universe differ only in
+    the static weights: pass the first one's `decided` (windows, weights, solver info) to skip the optimisation."""
     from oq_tools.optimization import walk_forward as wf
 
     universe = list(universe)
@@ -149,15 +153,17 @@ def walk_forward_g8(px: pd.DataFrame, universe, static: dict, cfg: dict, seed: i
             "lookback_years": cfg["lookback_years"], "reopt_frequency": cfg["reopt_frequency"],
             "transaction_cost_bps": cfg["transaction_cost_bps"], "rebalance_freq": "Monthly", "seed": seed,
             "start_val": 10_000, "benchmark_weights": [static[f] * 100 for f in universe]}
-    wins = wf.schedule(body, px)
-    weights, info = wf.decide(body, px, wins)
+    if decided is None:
+        wins = wf.schedule(body, px)
+        decided = (wins, *wf.decide(body, px, wins))
+    wins, weights, info = decided
     sim = wf.simulate(body, px, wins, weights)
     idx = sim["index"]
     w = pd.DataFrame(np.array(weights), px.index[[x["impl"] for x in wins]], universe)
     target = pd.Series(static)[universe]
     return {"strategy": pd.Series(sim["strategy"]["v"], idx), "static": pd.Series(sim["benchmark"]["v"], idx), "weights": w,
             "n_reoptimizations": len(wins), "max_drift": float((w - target).abs().to_numpy().max()),
-            "n_previous": sum(i["status"] == "previous" for i in info)}
+            "n_previous": sum(i["status"] == "previous" for i in info), "decided": (wins, weights, info)}
 
 
 # ---- parity ----------------------------------------------------------------------------------------

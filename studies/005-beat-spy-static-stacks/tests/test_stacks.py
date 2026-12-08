@@ -209,6 +209,8 @@ def test_walk_forward_g8_shapes_and_dates():
     assert np.allclose(w.sum(axis=1), 1.0) and (w >= -1e-12).all().all()
     assert out["max_drift"] == pytest.approx((w - 0.25).abs().to_numpy().max())
     assert out["strategy"].iloc[0] == out["static"].iloc[0] == 10_000.0
+    again = S.walk_forward_g8(px, ["A", "B", "C", "D"], {"A": 0.40, "B": 0.30, "C": 0.20, "D": 0.10}, cfg, seed=0, decided=out["decided"])
+    assert np.allclose(again["weights"], w) and not np.allclose(again["static"], out["static"])   # same weights, another static path
 
 
 # ---- the parity requests ---------------------------------------------------------------------------
@@ -244,3 +246,12 @@ def test_parity_rebalance_override_for_the_monthly_to_yearly_delta():
 def test_unknown_rsst_version_is_refused():
     with pytest.raises(ValueError, match="unknown RSST version"):
         S.rsst_series(frame(), "nope")
+
+
+def test_rsst_before_is_the_proxy_over_the_whole_history_without_the_fund():
+    px = frame()
+    got = S.rsst_before(px, "kmlm")
+    assert got.index[-1] == DAYS[-1] and got.index[0] == DAYS[0]
+    r = {c: px[c].dropna().pct_change() for c in ("SPYSIM", "KMLMSIM", "CASHX")}
+    want = S.rsst_proxy(r["SPYSIM"], r["KMLMSIM"], r["CASHX"])
+    assert np.allclose(got.dropna(), want.loc[got.dropna().index])
