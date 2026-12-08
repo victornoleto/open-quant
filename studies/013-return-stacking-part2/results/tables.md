@@ -243,13 +243,13 @@
 | no cost | 14.9% | 13.8% | -40.6% | 0.60 |
 | cost 2x | 14.8% | 13.7% | -40.6% | 0.60 |
 | cost 3x | 14.7% | 13.6% | -40.7% | 0.60 |
-| same close | 14.3% | 13.2% | -41.7% | 0.58 |
-| one session later | 14.4% | 13.3% | -41.7% | 0.58 |
-| daily rebalance | 15.0% | 13.3% | -40.8% | 0.58 |
-| yearly rebalance | 15.0% | 14.1% | -38.8% | 0.62 |
-| d plus 1 rebalance | 14.9% | 13.8% | -40.5% | 0.60 |
+| switch at the signal's close | 14.3% | 13.2% | -41.7% | 0.58 |
+| switch one session later | 14.4% | 13.3% | -41.7% | 0.58 |
+| rebalance daily | 15.0% | 13.3% | -40.8% | 0.58 |
+| rebalance yearly | 15.0% | 14.1% | -38.8% | 0.62 |
+| rebalance the day after month-end | 14.9% | 13.8% | -40.5% | 0.60 |
 | half premium | 12.7% | 11.7% | -41.7% | 0.52 |
-| exit tbills | 14.5% | 13.4% | -41.8% | 0.59 |
+| exit into T-bills | 14.5% | 13.4% | -41.8% | 0.59 |
 | entry 2003-01-02 | — | 16.7% | -40.7% | 0.73 |
 | SPY from 2003-01-02 | — | 11.2% | -55.1% | 0.57 |
 | entry 2010-01-04 | — | 17.4% | -33.9% | 0.77 |
@@ -267,9 +267,9 @@
 <!-- t_sleeve_robust -->
 | variant | CAGR | Max DD |
 |---|---|---|
-| execution t_plus_0_same_close | 16.6% | -57% |
-| execution t_plus_1_base | 15.6% | -79% |
-| execution t_plus_2_one_later | 14.9% | -78% |
+| switch at the signal's close | 16.6% | -57% |
+| base: switch at the next close | 15.6% | -79% |
+| switch at the close after next | 14.9% | -78% |
 | cost 0x | 15.7% | -79% |
 | cost 1x | 15.6% | -79% |
 | cost 2x | 15.4% | -79% |

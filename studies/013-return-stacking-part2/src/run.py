@@ -1038,13 +1038,18 @@ def t_bug(s: dict) -> str:
     return tb(rows, ["signal", "CAGR after tax", "Max DD", "x SPY", "first session on"])
 
 
+ROBUST_LABEL = {"same_close": "switch at the signal's close", "one_session_later": "switch one session later", "daily_rebalance": "rebalance daily",
+                "yearly_rebalance": "rebalance yearly", "d_plus_1_rebalance": "rebalance the day after month-end", "exit_tbills": "exit into T-bills"}
+SLEEVE_LABEL = {"t_plus_0_same_close": "switch at the signal's close", "t_plus_1_base": "base: switch at the next close", "t_plus_2_one_later": "switch at the close after next"}
+
+
 def t_robust(s: dict) -> str:
     r = s["robustness"]
     rows = []
     for k, v in r.items():
         if k in ("entries", "sub_periods"):
             continue
-        rows.append({"variant": k.replace("_", " "), "CAGR before tax": pc(v["pre"]["cagr"]), "CAGR after tax": pc(v["net"]["cagr"]), "Max DD after tax": pc(v["net"]["max_drawdown"]), "Sharpe after tax": f"{v['net']['sharpe']:.2f}"})
+        rows.append({"variant": ROBUST_LABEL.get(k, k.replace("_", " ")), "CAGR before tax": pc(v["pre"]["cagr"]), "CAGR after tax": pc(v["net"]["cagr"]), "Max DD after tax": pc(v["net"]["max_drawdown"]), "Sharpe after tax": f"{v['net']['sharpe']:.2f}"})
     for k, v in r["entries"].items():
         rows.append({"variant": f"entry {k}", "CAGR before tax": None, "CAGR after tax": pc(v["final"]["cagr"]), "Max DD after tax": pc(v["final"]["max_drawdown"]), "Sharpe after tax": f"{v['final']['sharpe']:.2f}"})
         rows.append({"variant": f"SPY from {k}", "CAGR before tax": None, "CAGR after tax": pc(v["spy"]["cagr"]), "Max DD after tax": pc(v["spy"]["max_drawdown"]), "Sharpe after tax": f"{v['spy']['sharpe']:.2f}"})
@@ -1059,7 +1064,7 @@ def t_subperiods(s: dict) -> str:
 
 def t_sleeve_robust(s: dict) -> str:
     sl = s["sleeve"]
-    rows = [{"variant": f"execution {k}", "CAGR": pc(v["cagr"]), "Max DD": pc(v["max_drawdown"], 0)} for k, v in sl["lag"].items()]
+    rows = [{"variant": SLEEVE_LABEL.get(k, k), "CAGR": pc(v["cagr"]), "Max DD": pc(v["max_drawdown"], 0)} for k, v in sl["lag"].items()]
     rows += [{"variant": f"cost {k}", "CAGR": pc(v["cagr"]), "Max DD": pc(v["max_drawdown"], 0)} for k, v in sl["cost"].items()]
     rows += [{"variant": "UPRO <-> T-bills from 1927-12-30", "CAGR": pc(sl["tbills_1928"]["cagr"]), "Max DD": pc(sl["tbills_1928"]["max_drawdown"], 0)},
              {"variant": "UPRO <-> T-bills from 1885-03-20", "CAGR": pc(sl["tbills_1885"]["cagr"]), "Max DD": pc(sl["tbills_1885"]["max_drawdown"], 0)}]
