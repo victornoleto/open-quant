@@ -1,0 +1,197 @@
+slug: 008-ex-us-rolling-windows
+kind: study
+registered: 2026-12-08          # written and committed before the first run of any window or portfolio on market data
+question: >
+  How often, by how much and when did ex-US stocks (VXUS) beat US stocks (SPY, VTI) in rolling windows of 1 to 30 years
+  from 1970 to 2026; is the US premium a signal or noise (a stationary bootstrap of the monthly gap); did ex-US stocks cut
+  the drawdown in USD; what is a slice of ex-US worth in a VTI/VXUS mix; does the US CAPE order the winner of the next
+  decade; and, as an applied test, does a global 60/30/10 factor portfolio (RSST 30 / SPMO 20 / AVUV 10 // RSIT 15 / IDMO
+  10 / AVDV 5 // AVEM 10) beat the portfolio the legacy work kept and lose to its US-only mirror over 2000-2026?
+hypotheses:
+  H1: >
+    Scoreboard: VXUS has a higher CAGR than SPY in 30% to 50% of the rolling 10-year windows and in at most 10% of the
+    rolling 30-year windows (month-end entries, 1969-12-31 to 2026-10-30).
+  H2: >
+    The US premium is noise: the premium of VTI over VXUS (twelve times the mean monthly gap of log returns, 1970-01 to
+    2026-10) is positive and its stationary-bootstrap two-sided p-value (mean block 12 months, 10,000 draws, centred at the
+    mean) is at least 0.05, so the 95% interval includes zero.
+  H3: >
+    No protection in USD: the maximum drawdown of the full period (daily) gets deeper at every 20% step of VXUS in a
+    VTI/VXUS mix (0, 20, 40, 60, 80, 100%, rebalanced yearly), and VXUS has a smaller maximum drawdown than SPY in at most
+    25% of the rolling 10-year windows.
+  H4: >
+    A small slice is insurance with a price: with 20% of VXUS the median rolling 10-year CAGR is below that of 100% VTI
+    and the 10th percentile is above it.
+  H5: >
+    The US CAPE does not order the winner: the Spearman correlation between the CAPE at the start month and the 10-year
+    CAGR gap VTI minus VXUS lies between -0.3 and 0.3.
+  H6: >
+    The legacy rejection holds on the rebuild: the portfolio the legacy work kept (CURRENT: RSST 30 / RSIT 15 / GDE 35 /
+    a 20% SMA-gated UPRO-or-IEF sleeve) has a CAGR at least 2 percentage points above G60 (the global 60/30/10) and a
+    shallower maximum drawdown, 2000-2026, before tax.
+  H7: >
+    Geography with the same structure: the US-only mirror (RSST 50 / SPMO 33.3 / AVUV 16.7) has a higher CAGR than G60, and
+    the mirror with 30% GDE (MIRROR_GDE30) has a higher CAGR than G60 with 30% GDE (G60_GDE30). The paired Sharpe difference
+    is reported without a bar.
+family: us-vs-ex-us-equity
+n_trials: 14                    # VTI, VXUS, VT, the four mixes M80/20, M60/40, M40/60, M20/80, G60, G60_BETA, US_MIRROR, G60_GDE30, MIRROR_GDE30, CURRENT and SPY
+legacy_trials: {global-60-30-10 gde grid: 8}
+n_trials_family: 22
+n_trials_note: >
+  The configurations looked at: three funds (VTI, VXUS, VT), the four intermediate VTI/VXUS mixes (the 100/0 and 0/100
+  corners are VTI and VXUS), the six applied portfolios (G60, G60_BETA, US_MIRROR, G60_GDE30, MIRROR_GDE30, CURRENT) and SPY.
+  RSST and RSIT of the stacked section are single funds already described, not chosen portfolios, and the 2000-2026 SPY,
+  RSST, VT, VXUS and RSIT lines of that section reuse series counted above. The legacy work picked the GDE 30% overlay
+  (G*) from a grid of 9 (three sources times 10, 20 and 30%); the cell that was kept is G60_GDE30 and MIRROR_GDE30 here,
+  and the other 8 cells are not rebuilt, so they enter the family as their own ledger line. Cost and rebalancing variants, the
+  sub-periods, the alternative US weights of the VT proxy (0.50 and 0.65), the real-fund splice and the shorter panel end are
+  robustness of the same configurations, not trials. The bars were fixed after reading the numbers of the unpublished draft
+  and of the legacy study, so they test the rebuild, not a fresh claim. The 60/30/10 and the current portfolio are the
+  author's (weights chosen looking at 2000-2026), and the 24 ex-US variants of another legacy study (015) belong to that
+  study, so the deflated Sharpe is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=26, sharpe=0.5, trials=22), table 6dda3df
+  p_pass_required_gates: 0.005  # the table's cell at or below the request: 20 years, Sharpe 0.5, n 1000 (5 of 1000 simulations)
+  expected_sharpe: 0.5          # in excess of T-bills
+funds:                          # columns of the fund frame; each real fund from its launch, spliced by returns onto its simulated series
+  VTI: real VTI from 2001-05-31 on VTISIM (no extra expense ratio before it; the fund charges 0.03%)
+  VXUS: real VXUS from 2011-01-28 on VXUSSIM (no extra expense ratio before it; the fund charges 0.05% to 0.09%)
+  VT: study 004's `build_vt` with us_weight 0.52 (proxy of VTISIM and VXUSSIM until 2008-06-26, the real VT after it)
+  SPY: "SPYSIM buy-and-hold (the program's convention: no expense ratio)"
+  RSST: real RSST from 2023-09-06 on RSSTSIM (study 006); pays nothing extra before
+  GDE: real GDE from 2022-03-17 on GDESIM
+  AVUV: real AVUV from 2019-09-26 on VBRSIM (study 007)
+  SPMO: real SPMO from 2015-10-12 on a proxy, SPY + alpha + beta x (Ken French MOM / 100) (study 007)
+  UPRO: real UPRO from 2009-06-25 on UPROSIM less 0.91% a year
+  IEF: real IEF from 2002-07-26 on IEFSIM
+  RSIT: not a fund the database has (no RSIT, no RSITSIM). Built as r(VXUS) + r(RSST) - r(SPY) = the ex-US base under the same trend leg as RSST
+  IDMO: real IDMO from 2016-03-21 (its index changed that day; before it the fund held high beta) on VXUS less 0.25% a year
+  AVDV: real AVDV from 2019-09-26 on VXUS less 0.36% a year
+  AVEM: real AVEM from 2019-09-19 (Tiingo; the Alpaca sync failed) on VXUS less 0.33% a year
+  SLEEVE: the 20% sleeve of CURRENT, UPRO while SPYSIM closes above its 200-day average plus 2%, IEF below it less 2%, the state held in between; signal at the close, effective the next session, 5 bps on each leg at every switch
+  factor_note: >
+    No ex-US factor premium is added before the launch of IDMO, AVDV and AVEM: the database has no ex-US Ken French factors,
+    so those three are the ex-US market less their expense ratio until they exist. The legacy work did the same for IDMO and
+    AVEM and used Ken French ex-US factors (R2 0.68) for AVDV.
+strategies:
+  rolling:                      # month-end entries, no cost (index funds), the mixes restored at the last session of each year
+    VTI: 100% VTI
+    VXUS: 100% VXUS
+    VT: the VT series
+    M80_20: VTI 80 / VXUS 20
+    M60_40: VTI 60 / VXUS 40
+    M40_60: VTI 40 / VXUS 60
+    M20_80: VTI 20 / VXUS 80
+    SPY: SPYSIM buy-and-hold (the benchmark)
+  applied:                      # target weights restored at the close of the last session of each month, 5 bps a side
+    G60: RSST 30 / SPMO 20 / AVUV 10 / RSIT 15 / IDMO 10 / AVDV 5 / AVEM 10
+    G60_BETA: RSST 30 / SPY 30 / RSIT 15 / VXUS 25          # beta only: SPMO and AVUV as SPY, IDMO, AVDV and AVEM as VXUS
+    US_MIRROR: RSST 50 / SPMO 33.33 / AVUV 16.67
+    G60_GDE30: 0.7 x G60 + GDE 30
+    MIRROR_GDE30: 0.7 x US_MIRROR + GDE 30
+    CURRENT: RSST 30 / RSIT 15 / GDE 35 / SLEEVE 20
+    SPY: SPYSIM buy-and-hold
+    VT: the VT series, buy-and-hold
+stacked_section:                # descriptive: SPY, RSST, VT, VXUS and RSIT over 2000-2026, no cost; the gap of RSIT over RSST is zero by construction
+  funds: [SPY, RSST, VT, VXUS, RSIT]
+benchmark: SPY buy-and-hold (SPYSIM total return); VT as the secondary benchmark of the rolling section
+rolling:
+  panel: {start: 1969-12-31, end: 2026-10-30, note: "month-end entries; the last complete month in the database is October 2026"}
+  horizons: [1, 3, 5, 10, 15, 20, 30]
+  statistics: [n windows, independent windows (panel years / horizon), median, P10, P90, worst, best, share above]
+  windows: CAGR from month-end levels; Sharpe from monthly returns in excess of the monthly CASHX, annualised by the square root of 12; maximum drawdown from daily closes inside the window; wealth ratio against SPY and VT
+  premium:
+    gap: log(1 + r_VTI) - log(1 + r_X), monthly
+    bootstrap: {block_mean_months: 12, draws: 10000, ci: 0.95, p: two-sided, share of |boot - mean| >= |mean|, years_needed: "(1.96 x annual sd / premium)^2"}
+    pairs: [[VTI, VXUS, 1970-01, 2026-10], [VTI, VXUS, 1970-01, 1997-12], [VTI, VXUS, 1998-01, 2026-10], [VTI, VXUS, 1994-01, 2026-10, post hoc], [VTI, VT, 1970-01, 2026-10]]
+    post_hoc: "The 1994 cut is the draft's own addition after it saw its result (the first listing of the ex-US series after 1993); reported as post hoc, never as a bar."
+  extras: [leadership regimes of at least 12 consecutive starts, calendar years, last 12 months, 36-month correlation by decade, nominal and real drawdowns (INFLATION), the CAPE at the start month, VXUS over VTI, $10k final wealth]
+  cape: {series: SHILLER_CAPE, join: the CAPE of the start month, terciles: 3, post_hoc_cut: "CAPE >= 35"}
+  vxussim_lag: >
+    The simulated ex-US series closes before New York does, so its daily returns correlate with the US ones one day later as
+    well as the same day. Windows, Sharpe and correlations therefore use monthly returns; the maximum drawdown stays daily
+    as in the draft. The correlation of daily returns with the ex-US series lagged by -1, 0 and +1 day is measured in the data check.
+parity:
+  draft:
+    note: the unpublished draft post; the simulated series of the reference site with no expense ratio, 1969-12-31 to 2026-09-30, no splice
+    series: [VTISIM, VXUSSIM, SPYSIM, CASHX]
+    window: [1969-12-31, 2026-09-30]
+    rows: [scoreboard of VXUS and VT against SPY, wealth ratios, premium, mixes, drawdowns, correlation, CAPE terciles]
+  legacy_global:
+    note: quantlab studies/etf/global-60-30-10 (dead-end), 1999-12-31 to 2026-09-30, monthly, 5 bps, before the Brazilian tax
+    pre_tax_cagr: {SPY: 8.34, VT: 7.08, current: 14.92, beta_only: 9.22, G60: 10.10, G60_GDE30: 11.93, MIRROR_GDE30: 12.88}
+    note_tax: the legacy decisions are after a 15% BRL tax; this study models none, so the pre-tax gap (14.92 - 10.10 = -4.82) is the comparison
+bars:
+  h1: {portfolio: VXUS, against: SPY, metric: cagr, h10_share: [0.30, 0.50], h30_share_max: 0.10}
+  h2: {pair: [VTI, VXUS], period: [1970-01, 2026-10], premium_min: 0.0, p_min: 0.05, block_mean_months: 12, draws: 10000}
+  h3: {mixes: [0, 20, 40, 60, 80, 100], max_drawdown: deeper, vxus_h10_smaller_dd_share_max: 0.25}
+  h4: {mix: 20, horizon: 10, median_gap: negative, p10_gap: positive}
+  h5: {horizon: 10, spearman_range: [-0.3, 0.3]}
+  h6: {portfolio: CURRENT, against: G60, min_cagr_gap: 0.02, min_drawdown_gap: 0.0}
+  h7: {pairs: [[US_MIRROR, G60], [MIRROR_GDE30, G60_GDE30]], cagr: higher}
+  horizons: [1, 3, 5, 10, 15, 20, 30]
+  regime_min_starts: 12
+  warmup: 252
+  parity_tolerance: {cagr: 0.003, sharpe: 0.03, vol: 0.005, max_drawdown: 0.02, share: 0.03, ratio: 0.03}   # labels the What changed tables; share and ratio are for cells of the scoreboard
+  rolling_windows_years: [10]
+  stress:
+    dot-com: [2000-03-24, 2002-10-09]
+    GFC: [2007-10-09, 2009-03-09]
+    COVID: [2020-02-19, 2020-03-23]
+    calendar 2022: [2022-01-01, 2022-12-31]
+  sub_periods: {2000-2012: [2000-01-01, 2012-12-31], 2013-2026: [2013-01-01, null]}
+validation:                     # oq_tools.validation.gates, on G60, G60_GDE30, US_MIRROR, MIRROR_GDE30, CURRENT and SPY
+  pbo: {}                       # on the daily returns of the eight applied curves (the six portfolios, SPY and VT)
+  dsr: {family: us-vs-ex-us-equity}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per side on traded value in the applied section; the rolling section has none (index funds, as the draft)
+  stress: [2, 3]
+  er:                           # % a year charged before a fund's launch (the real series already carries its own)
+    UPRO: 0.91
+    IDMO: 0.25
+    AVDV: 0.36
+    AVEM: 0.33
+  er_rule: >
+    As in studies 005 to 007 (the studies' er_rules): UPROSIM is the index and pays 0.91% before the launch; GDE, AVUV
+    carry their cost or an index gap already. The ex-US factor funds pay their ratio on the ex-US market, as above.
+execution:
+  base: monthly restore of the target weights at the close of the last session of the month (applied); the rolling mixes yearly
+  robustness: [no cost, 2x and 3x cost, one session later (D+1), yearly and daily rebalancing; fund SIM x spliced real in the rolling panel; the panel to 2026-09-30; the VT weight 0.50 and 0.65]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception), plus the Ken French MOM factor and the Shiller CAPE
+  tickers: [SPYSIM, VTISIM, VXUSSIM, CASHX, INFLATION, RSSTSIM, GDESIM, IEFSIM, UPROSIM, VBRSIM, VTI, VXUS, VT, SPY, RSST, SPMO, AVUV, AVDV, IDMO, AVEM, IEF, GDE, UPRO]
+  indicators: [{kind: indicator, name: SHILLER_CAPE}, {kind: factor, name: MOM}]
+  start: {rolling: 1969-12-31, applied: 1999-12-31}   # VXUSSIM starts 1969-12-31; RSSTSIM, the first applied series, 1999-12-31
+  first_dates:                  # measured by the data check, before the first run
+    VTISIM: 1926-06-30
+    VXUSSIM: 1969-12-31
+    VTI: 2001-05-31
+    VXUS: 2011-01-28
+    VT: 2008-06-26
+    SPMO: 2015-10-12
+    AVUV: 2019-09-26
+    AVDV: 2019-09-26
+    IDMO: 2012-02-24
+    AVEM: 2019-09-19
+    SHILLER_CAPE: 1871-01
+  last_session: 2026-11-27
+  avem: {source: tiingo, rows: 1814, first: 2019-09-19, last: 2026-12-07, note: "oq-data sync alpaca --symbols AVEM failed with a DuckDB unfinished-result error in the provider (not touched: data/ is out of scope); Tiingo supplied it"}
+  vt_proxy: {us_weight: 0.52, fit: {tracking_error_monthly: 0.01226, grid: 0.30-0.80 step 0.01, window: 2008-06-27 to 2026-11-27}, robustness: [0.50, 0.65]}
+  vxussim_lag:                  # correlation of daily VTISIM and VXUSSIM returns with the ex-US series shifted by -1, 0 and +1 day
+    1970-1989: [0.06, 0.435, 0.111]
+    1990-2007: [0.166, 0.524, -0.005]
+    2008-2026: [-0.098, 0.887, -0.078]
+  stand_in_overlap:             # the real fund against VXUS over their common days (monthly tracking error against VXUS, annualised)
+    IDMO_since_2016-03-21: {n: 2688, corr_daily: 0.59, corr_monthly: 0.867, tracking_error_monthly: 0.0755}
+    AVDV: {n: 1802, corr_daily: 0.926, corr_monthly: 0.948, tracking_error_monthly: 0.0693}
+    AVEM: {n: 1807, corr_daily: 0.919, corr_monthly: 0.912, tracking_error_monthly: 0.0788}
+  not_in_the_database: [VTSIM, VEASIM, VWOSIM, RSITSIM, RSIT, SPMOSIM, ex-US Ken French factors]
+draft_post: {path: "quantlab studies/etf/ex-us-rolling-windows/post/reddit.md", note: "never published"}
+legacy_paths:
+  - quantlab etf/ex-us-rolling-windows (REPORT.md, results/summary.json, post/reddit.md: the draft; read as context only)
+  - quantlab etf/global-60-30-10 (REPORT.md, status dead-end: the applied test, 1999-2026)

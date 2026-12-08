@@ -45,3 +45,11 @@ return-stacking-mix-search:
     is overfit, and walk-forward re-selection over 944 pre-registered dynamic rules loses to the fixed mixes out of sample.
   differs_from: return-stacked-core-dial (five funds and the SPY-relative lens instead of three funds and account margin, a 10,626-mix grid instead of the 231-node simplex, and the dynamic rules; a separate family keeps the counts of studies 003 to 006 unchanged)
   power: 0.0 (five required gates, table cell 20 years, Sharpe 0.5, n 100000)
+us-vs-ex-us-equity:
+  opened: 2026-12-08
+  hypothesis: >
+    US stocks did not beat ex-US stocks reliably over 1970-2026 in rolling windows, the US premium is indistinguishable
+    from zero, ex-US stocks did not cut the drawdown in USD, and a global 60/30/10 factor portfolio loses to the US-only
+    mirror and to the stacked portfolio it would replace over 2000-2026.
+  differs_from: leveraged-index-hold (unlevered geography and fixed VTI/VXUS mixes, not leverage on one world index; a separate family keeps the counts of studies 003 to 007 unchanged)
+  power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
