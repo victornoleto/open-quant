@@ -258,6 +258,8 @@ the number of independent periods beside each probability, and keeps absolute dr
 - PBO is not meaningful with three strategies; the gate result is reported as computed.
 - The trial ledger starts with this study: the vote-of-2 rule came from a large search in an earlier, unported
   repository, so its DSR at n = 3 is optimistic.
+- No fund due diligence (Rule 6): the study recommends no product; QLD, ZROZ, UPRO and TMF appear only as
+  historical examples.
 
 ## Reproduce
 
