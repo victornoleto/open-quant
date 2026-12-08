@@ -22,3 +22,4 @@ date,family,study,n_configs,source
 2026-12-08,trend-carry-overlay,legacy rssy-proxy C4 (C2 plus commodities; amendment after the result),1,quantlab studies/portfolio/rssy-proxy (not rebuilt: no futures curves in the database)
 2026-12-08,trend-carry-overlay,legacy rssy-proxy leg sensitivities (beta by regression RSSY/SPY and RSBY/AGG and RSBY/IEF),3,quantlab studies/portfolio/rssy-proxy (not rebuilt: RSBY is not in the database)
 2026-12-08,trend-carry-overlay,legacy rsst-vs-rssy sensitivities (normal eta; correlation stress; 2010+; beta by OLS),4,quantlab studies/portfolio/rsst-vs-rssy (rebuilt here as robustness and counted anyway)
+2026-12-08,leveraged-sleeve-signal,013-return-stacking-part2,162,meta.yaml

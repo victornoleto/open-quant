@@ -83,3 +83,12 @@ trend-carry-overlay:
     and there is no long public proxy of RSSY's carry leg.
   differs_from: stack-satellites and return-stacked-core-dial (the choice between two overlay funds in one slot and a break-even premium on a synthetic carry leg, not satellites on a fixed stack or the GDE/RSST dial; a separate family keeps the counts of studies 003 to 011 unchanged)
   power: 0.0 on the live window (2.5 years, below the table's first row) and 0.001 on 2000 to 2026 (five required gates, table cell 20 years, Sharpe 0.3, n 1000)
+leveraged-sleeve-signal:
+  opened: 2026-12-08
+  hypothesis: >
+    A 20% leveraged-ETF sleeve (UPRO) switched by a moving average of SPY beats the factor satellite on drawdown in the return-stacked core
+    without falling further behind SPY, the band of the average is overfit when it is tested outside 2000-2026, a neighbourhood rule over a
+    grid of 128 settings picks SMA200 +-2% (same long-run return, a quarter of the switches), the exit into the rest of the portfolio is worse
+    than T-bills, and the exit into IEF is at least as good as T-bills.
+  differs_from: return-stacking-mix-search (a leveraged sleeve and a moving-average signal, not static weights over the same five funds; a separate family keeps the counts of studies 003 to 012 unchanged)
+  power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
