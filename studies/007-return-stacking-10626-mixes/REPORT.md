@@ -2,7 +2,7 @@
 title: "10,626 static return-stacked mixes, the premium they borrow from the past, how overfit the best one is and 938 dynamic rules that lose, 2000-2026"
 slug: 007-return-stacking-10626-mixes
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1xejrbz/return_stacking_backtest_10626_mixes_of_rsst_gde/
