@@ -404,7 +404,7 @@ def verdict_table(s: dict) -> str:
     best = lambda d: max(d, key=d.get)  # noqa: E731
     rows = [{"Hypothesis": "H1 top excess Sharpe and beats SPY", "Measured":
              f"blend {sharpe[BLEND]:.2f}, best: {best(sharpe)} {max(sharpe.values()):.2f}; diff vs SPY {h1['diff']:+.2f}, "
-             f"p = {h1['p_jkm']:.3f} (Jobson-Korkie-Memmel), {1 - h1['p_diff_pos']:.3f} (bootstrap)", "Result": "pass" if v["H1"] else "fail"},
+             f"p = {h1['p_jkm']:.3f} (Jobson-Korkie-Memmel), {1 - h1['p_diff_pos']:.4f} (bootstrap)", "Result": "pass" if v["H1"] else "fail"},
             {"Hypothesis": "H2 top 10y 5th percentile, at least 5.0%", "Measured":
              f"blend {p5[BLEND]:.1%}, best: {best(p5)} {max(p5.values()):.1%}", "Result": "pass" if v["H2"] else "fail"},
             {"Hypothesis": "H3 KMLM edit: Sharpe +0.10, drawdown 8 points shallower", "Measured":

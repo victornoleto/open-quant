@@ -21,7 +21,7 @@ related: [002-relative-equity-vs-benchmark]
 - The post's five static portfolios, rebuilt with fund series and an explicit NTSX proxy over 1986-01-02 to 2026-11-27,
   keep the post's ranking: the NTSX 66% / GDE 34% blend has the highest Sharpe in excess of T-bills (0.60, against 0.51
   for SPY) and the best 5th percentile of the rolling 10-year CAGR (5.4%, with GDE next at 5.3%; both are above the post's 5% line).
-- Two of the four pre-registered bars fail. The Sharpe gain over SPY is +0.09 with p = 0.055 (0.050 by bootstrap), just
+- Two of the four pre-registered bars fail. The Sharpe gain over SPY is +0.09 with p = 0.055 (0.0503 by bootstrap), just
   short of 0.05 either way (H1).
   The telltale against SPY is the real miss: the blend ends ahead of SPY in 66% of 10-year windows, not the 75% the
   bar asked for (H4), although it is 99% over 20 years.
@@ -273,7 +273,7 @@ independent windows, so the 99% is a handful of observations, not certainty.
 
 | Hypothesis | Measured | Result |
 |---|---|---|
-| H1 top excess Sharpe and beats SPY | blend 0.60, best: NTSX+GDE 0.60; diff vs SPY +0.09, p = 0.055 (Jobson-Korkie-Memmel), 0.050 (bootstrap) | fail |
+| H1 top excess Sharpe and beats SPY | blend 0.60, best: NTSX+GDE 0.60; diff vs SPY +0.09, p = 0.055 (Jobson-Korkie-Memmel), 0.0503 (bootstrap) | fail |
 | H2 top 10y 5th percentile, at least 5.0% | blend 5.4%, best: NTSX+GDE 5.4% | pass |
 | H3 KMLM edit: Sharpe +0.10, drawdown 8 points shallower | Sharpe +0.11, drawdown +16.1% | pass |
 | H4 telltale vs SPY at 10 and 20 years: P >= 0.75, excess >= 1.0% | 10y P 66%, excess 1.2%; 20y P 99%, excess 2.5% | fail |
@@ -324,7 +324,8 @@ bars were not changed after the run.
 | NTSX+GDE+KMLM | d_plus_1 | 12.0% | 0.71 | -28.8% | 7.4% | 56.8% | 100.0% | 0.3% |
 | NTSX+GDE+KMLM | daily_rebalance | 11.9% | 0.69 | -31.8% | 7.4% | 56.0% | 100.0% | 0.3% |
 
-Costs of 2x and 3x change nothing visible: the portfolios trade at most once a year, and three of them hold one fund.
+Costs of 2x and 3x move CAGR, Sharpe and drawdown by 0.1 point or less: the portfolios trade at most once a year, and
+three of them hold one fund. The largest move is SSO/ZROZ/GLD's 10-year P(> 1), from 63.8% to 63.1% at 3x.
 D+1 execution and daily rebalancing move the blend by less than 0.1 point of CAGR. SSO/ZROZ/GLD, the only monthly
 portfolio, is the one that moves: daily rebalancing lifts its CAGR from 12.4% to 13.0%.
 
@@ -341,7 +342,7 @@ The seven gates of `oq_tools.validation`, with n = 6 for the family:
 
 All six portfolios pass the five required gates, SPY included. The gates ask whether a curve has a positive edge
 over zero (PBO 0.05 on the six-curve matrix, DSR p at most 0.0016, 8 of 8 positive walk-forward windows,
-lower bound of the 99.9% Sharpe interval between 0.22 and 0.47), not whether it beats SPY, which the verdicts below
+lower bound of the 99.9% Sharpe interval between 0.22 and 0.47), not whether it beats SPY, which the verdicts above
 and the telltale do. The monitoring gates are read after promotion: the 12-month return is negative for GDE and
 SSO/ZROZ/GLD, and the 3-month return is negative for all six.
 
@@ -504,9 +505,34 @@ The differences, in order of size:
    rebalancing the parity run reproduces the post's tables: 19 of 20 headline cells and 17 of 18 in the edit window
    are within the registered tolerance (0.3 points of CAGR, 0.03 of Sharpe, 0.5 of volatility, 2 of drawdown), and
    the rolling cells land within 0.5 points of the post's and the stress cells within 2.5 points (SSO/ZROZ/GLD's
-   GFC and 2008 rows are the widest). The registered parity setting, yearly, differs mostly in
-   drawdown (the blend's -43.5% against -44.0%, the edit's -28.0% against -32.0%) and reproduces the reference
-   site's own output in the author's reply, which used yearly rebalancing:
+   GFC and 2008 rows are the widest). The registered parity setting, yearly, differs mostly in drawdown (the blend's
+   -43.5% against -44.0%, the edit's -28.0% against -32.0%) and matches the reference site's own output in the
+   author's reply (first table below; the image does not state the setting, the match implies yearly). The same
+   yearly request on the 1968-2024 window falls within the tolerance for all 20 cells of that reply (last table
+   above); for SSO/ZROZ/GLD the gaps there are 0.27 points of CAGR, 0.3 of volatility and 0.8 of drawdown, so the
+   engine is close to the reference site's but not exact for the mix. The post's tables came from the author's own
+   daily-rebalanced runs.
+3. **SSO/ZROZ/GLD.** The post's largest divergence under the registered setting (CAGR 11.9% against 13.0%, drawdown
+   -51.7% against -48.0%) closes with daily rebalancing and the post's 0.89% drag: 12.6% CAGR, 19.3% volatility,
+   -49.2% drawdown, 0.71 Sharpe, so only the CAGR stays outside the tolerance (0.4 points below the post's); the
+   0.27-point residual in the 1968-2024 window has the same sign, so part of that gap is the engine's. Without
+   the drag the CAGR is 13.6%, above the post's number (second table below). The drag also counts the expense ratio of
+   SSO twice, because SSOSIM already carries it (SSO against SSOSIM, 14.90% against 14.92%); the rebuilt version has
+   no drag and gets 12.4%, and 12.8% over the post's window.
+4. **Longer window.** The data runs to 2026-11-27, seven months past the post. The rebuilt blend's CAGR goes from 13.2%
+   over the post's window to 12.8%, GDE's from 14.1% to 13.3%. Over the post's own window the rebuilt GDE (14.1%)
+   and blend (13.2%) come within 0.2 points of the post's 14.2% and 13.4%.
+5. **Fund costs.** The rebuilt NTSX carries a 0.20% expense ratio the parity version lacks, and is the real fund after
+   2018: over the post's window its CAGR is 12.3% against 12.6% in the daily parity run. The post said NTSX and GDE
+   already carried theirs; GDESIM does, and the 90/60 stack does not.
+6. **The edit's drawdown.** The post's edit image reads -32% for NTSX+GDE+KMLM; daily parity gives -31.7%, yearly
+   parity -28.0% and the rebuilt version -28.8%. The difference is the rebalancing, not the KMLM series.
+7. **The post's own text.** The edit's text mixes windows: "CAGR 12.5% vs 13.2%" is the 1988-2026 figure, while the headline table has 13.4% for
+   the blend over 1986-2026. The text's "Sharpe from 0.82" is the 1986 headline figure (the 1988 image gives the blend 0.81). All are
+   reproduced above.
+
+The reference site's own output for the blend and SPY, in the author's reply (1986-01-02 to 2026-04-24), against the
+yearly parity run:
 
 | Portfolio | Metric | Reference site (OP reply) | Parity (yearly) | Within |
 |---|---|---|---|---|
@@ -519,12 +545,7 @@ The differences, in order of size:
 | SPY | Max DD | -55.1% | -55.1% | yes |
 | SPY | Sharpe (excess) | 0.51 | 0.51 | yes |
 
-   The same yearly request on the 1968-2024 window reproduces the author's reply for all 20 cells (table above).
-   So the engine is the reference site's, and the post's tables came from the author's own daily-rebalanced runs.
-3. **SSO/ZROZ/GLD.** The post's largest divergence under the registered setting (CAGR 11.9% against 13.0%, drawdown
-   -51.7% against -48.0%) closes with daily rebalancing and the post's 0.89% drag: 12.6% CAGR, 19.3% volatility,
-   -49.2% drawdown, 0.71 Sharpe, so only the CAGR stays outside the tolerance (0.4 points below the post's).
-   Without the drag it is 13.6%, above the post's number:
+The SSO/ZROZ/GLD mix under each rebalancing frequency and drag, against the post's table:
 
 | SSO/ZROZ/GLD, parity engine | CAGR | Vol | Max DD | Sharpe (rf 0) |
 |---|---:|---:|---:|---:|
@@ -535,19 +556,6 @@ The differences, in order of size:
 | daily, drag 0.89 | 12.6% | 19.3% | -49.2% | 0.71 |
 | daily, no drag | 13.6% | 19.3% | -48.5% | 0.76 |
 | the post's table | 13.0% | 19.5% | -48.0% | 0.72 |
-
-   The drag also counts the expense ratio of SSO twice, because SSOSIM already carries it (SSO against SSOSIM, 14.90%
-   against 14.92%); the rebuilt version has no drag and gets 12.4%, and 12.8% over the post's window.
-4. **Longer window.** The data runs to 2026-11-27, seven months past the post. The rebuilt blend's CAGR goes from 13.2%
-   over the post's window to 12.8%, GDE's from 14.1% to 13.3%. Over the post's own window the rebuilt GDE (14.1%)
-   and blend (13.2%) come within 0.2 points of the post's 14.2% and 13.4%.
-5. **Fund costs.** The rebuilt NTSX carries a 0.20% expense ratio the parity version lacks, and is the real fund after
-   2018: over the post's window its CAGR is 12.3% against 12.6% in the daily parity run. The post said NTSX and GDE
-   already carried theirs; GDESIM does, and the 90/60 stack does not.
-6. **The edit's drawdown.** The post's edit image reads -32% for NTSX+GDE+KMLM; daily parity gives -31.7%, yearly
-   parity -28.0% and the rebuilt version -28.8%. The difference is the rebalancing, not the KMLM series.
-7. **The post's own text.** The edit reads "13.2% to 12.5%" in its text, the 1988-2026 figure; the headline table has
-   13.4% for the blend over 1986-2026. Both are reproduced above.
 
 ## Conclusion / what I'd run
 
@@ -584,9 +592,10 @@ liquidation of the fund:
   numbers the post printed from them, read from the post's tables and images and from the author's replies, and a
   parity engine that reproduces the author's own 1968-2024 numbers.
 - The post's chart of the edit shows six sleeve candidates beside its five portfolios (KMLM 50/35/15 and 40/35/25,
-  RSSB+GDE+KMLM 50/30/20, RSST 50/35/15 and 40/35/25, NTSX+RSST 50/50) and the author's note spoke of about ten; the
-  edit is the best-Sharpe pick of them, and the H3 pass is in-sample. `meta.yaml` registered six trials (the five
-  portfolios and the edit) and says "about ten" for the author's search; the candidates count eleven. At n = 11 the
+  RSSB+GDE+KMLM 50/30/20, RSST 50/35/15 and 40/35/25, NTSX+RSST 50/50); the edit is the best-Sharpe pick of them, and
+  the H3 pass is in-sample. `meta.yaml` registered six trials (the five portfolios and the edit) and says "about ten"
+  for the author's search, an estimate made before the chart was counted; with the five portfolios the chart holds
+  eleven curves. At n = 11 the
   DSR p of the edit is 0.000014, so the gate verdict does not move, but the selection bias is real.
 - KMLMSIM before 2020 is a simulation of a trend model, "trend on a narrow universe" in the replies' words; the real
   KMLM's rules (carry, a wider universe) differ. The edit's numbers depend on it for 33 of 39 years.
@@ -595,6 +604,8 @@ liquidation of the fund:
 - GDE is simulated before 2022-03-17 (GDESIM) and NTSX before 2018-08-02 (the proxy above, 6.0% tracking error against
   the fund). GLDSIM is the gold price and the study takes its 0.40% expense ratio out.
 - The telltale at 15 years and more holds fewer than three independent periods.
+- The author's reply image for the period since 2010 (the blend against QQQSIM and leveraged QQQSIM) is not reproduced.
+- The "Full window" rows of NTSX+GDE+KMLM in the sub-period table start on 1987-12-31, the day KMLMSIM starts.
 - No taxes and no cash interest; GDE's large distributions would matter in a taxable account.
 - Sharpe and the gates treat volatility as the risk; the post's critics asked for time under water and CVaR, which
   this study does not add.
