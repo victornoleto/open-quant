@@ -108,8 +108,8 @@ def test_the_gates_are_the_five_required_ones_and_the_overall_is_recomputed():
 
 def test_the_parity_with_the_post_is_recorded():
     p = SUMMARY["parity"]
-    assert p["window"] == ["2016-11-04", "2026-10-26"] and (p["n_within"], p["n"]) == (47, 65)
-    assert {c["cell"] for c in p["cells"] if not c["within"]} >= {"RSSX gap to the real fund (a year)", "CUR_GDE max drawdown"}
+    assert p["window"] == ["2016-11-04", "2026-10-26"] and (p["n_within"], p["n"]) == (51, 63)
+    assert {c["cell"] for c in p["cells"] if c["within"] is False} >= {"RSSX gap to the real fund (a year)", "CUR_GDE max drawdown"}
 
 
 def test_the_robustness_blocks_exist_and_the_long_window_has_no_504_variant():
@@ -161,3 +161,10 @@ def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
     assert [q for q in quoted if q not in report] == []
     assert "origin_post" in report and "id: 1xnypgf" in report
     assert "status: draft" in report or "status: published" in report
+
+
+def test_the_portfolio_edge_is_in_the_first_half_only():
+    st = SUMMARY["portfolio"]["main"]["strategies"]
+    first, second = "2016-11 to 2021-10", "2021-11 to 2026-11"
+    assert st["CUR_RSSX"]["sub_periods"][first]["cagr"] > st["CUR_GDE"]["sub_periods"][first]["cagr"] + 0.07
+    assert st["CUR_RSSX"]["sub_periods"][second]["cagr"] < st["CUR_GDE"]["sub_periods"][second]["cagr"]

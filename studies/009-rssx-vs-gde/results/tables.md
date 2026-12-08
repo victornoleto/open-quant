@@ -122,15 +122,15 @@
 | 20.9% | 6.6% | 46.2% | 0% | 24% | 39.4% | 4.1 | 7.6 | 1.5 |
 
 <!-- portfolio_table -->
-| portfolio | CAGR before tax | CAGR after tax (liquidation) | CAGR of the net curve | volatility | Sharpe | max drawdown | P(beats CUR_GDE) | interval (points a year) |
+| portfolio | CAGR before tax | CAGR after tax (liquidation) | CAGR of the net curve | volatility | Sharpe (monthly) | max drawdown | P(beats CUR_GDE) | interval (points a year) |
 |---|---|---|---|---|---|---|---|---|
-| CUR_GDE | 19.2% | 17.2% | 18.2% | 22.7% | 0.74 | -39.0% | n/a | n/a |
-| CUR_GDE100 | 19.8% | 17.7% | 18.8% | 23.5% | 0.75 | -40.0% | 0.98 | +0.1 to +1.2 |
-| CUR_RSSX | 23.0% | 20.6% | 21.7% | 24.7% | 0.82 | -41.9% | 0.95 | -0.0 to +7.7 |
-| CUR_BTCN | 20.0% | 17.8% | 18.8% | 24.7% | 0.72 | -42.0% | 0.59 | -2.8 to +4.6 |
-| SPLIT_25_10 | 20.3% | 18.2% | 19.2% | 23.2% | 0.77 | -39.8% | 0.95 | +0.0 to +2.2 |
-| SPLIT_20_15 | 20.8% | 18.7% | 19.7% | 23.5% | 0.78 | -40.2% | 0.95 | +0.0 to +3.3 |
-| SPY | 15.1% | n/a | n/a | 18.1% | 0.73 | -33.7% | n/a | n/a |
+| CUR_GDE | 19.2% | 17.2% | 18.2% | 22.7% | 0.80 | -39.0% | n/a | n/a |
+| CUR_GDE100 | 19.8% | 17.7% | 18.8% | 23.5% | 0.80 | -40.0% | 0.98 | +0.1 to +1.2 |
+| CUR_RSSX | 23.0% | 20.6% | 21.7% | 24.7% | 0.85 | -41.9% | 0.95 | -0.0 to +7.7 |
+| CUR_BTCN | 20.0% | 17.8% | 18.8% | 24.7% | 0.75 | -42.0% | 0.59 | -2.8 to +4.6 |
+| SPLIT_25_10 | 20.3% | 18.2% | 19.2% | 23.2% | 0.82 | -39.8% | 0.95 | +0.0 to +2.2 |
+| SPLIT_20_15 | 20.8% | 18.7% | 19.7% | 23.5% | 0.83 | -40.2% | 0.95 | +0.0 to +3.3 |
+| SPY | 15.1% | n/a | n/a | 18.1% | 0.84 | -33.7% | n/a | n/a |
 
 <!-- robustness_table -->
 | variant | CUR_GDE | CUR_GDE100 | CUR_RSSX | CUR_BTCN | SPLIT_20_15 | CUR_RSSX minus CUR_GDE (points) |
@@ -160,6 +160,16 @@
 | GDE | 22.3% | 19.8% | -34.4% | -34.3% | -7.3% | -33.1% | -18.9% |
 | GDE100 | 24.5% | 21.1% | -37.7% | -37.9% | -8.5% | -36.2% | -21.3% |
 | SPY | 19.4% | 11.0% | -33.7% | -24.4% | -4.5% | -33.7% | -18.1% |
+
+<!-- portfolio_periods_table -->
+| portfolio | 2016-11 to 2021-10 CAGR | 2021-11 to 2026-11 CAGR | 2016-11 to 2021-10 max drawdown | 2021-11 to 2026-11 max drawdown |
+|---|---|---|---|---|
+| CUR_GDE | 23.8% | 12.7% | -39.0% | -22.8% |
+| CUR_GDE100 | 24.6% | 13.2% | -40.0% | -23.4% |
+| CUR_RSSX | 31.8% | 12.4% | -41.9% | -27.7% |
+| CUR_BTCN | 29.4% | 9.1% | -42.0% | -29.0% |
+| SPLIT_25_10 | 26.1% | 12.6% | -39.8% | -23.7% |
+| SPLIT_20_15 | 27.2% | 12.6% | -40.2% | -24.6% |
 
 <!-- gates_table -->
 | series | PBO | DSR p (family n) | walk-forward | bootstrap low | cost stress | all five |
@@ -213,32 +223,32 @@
 | RSSX80_COST gap to the real fund (a year) | 0.036 | 0.0395 | yes |
 | GDE rebuilt weekly correlation with the real GDE | 0.981 | 0.983 | yes |
 | GDE rebuilt gap to the real GDE (a year) | 0.001 | -7.34e-05 | yes |
-| holdings mean error, 60-session window (points) | 5.9 | 6.75 | yes |
-| holdings mean error, 504-session window (points) | 1.9 | 1.57 | yes |
+| holdings mean error, 60-session window (points) | 5.9 | 6.75 | no tolerance registered |
+| holdings mean error, 504-session window (points) | 1.9 | 1.57 | no tolerance registered |
 | P(RSSX>GDE) | 0.95 | 0.964 | yes |
 | P(GDE100>GDE) | 0.96 | 0.991 | yes |
 | P(RSSX_BTCN>GDE100) | 0.49 | 0.529 | yes |
 | CUR_GDE CAGR after tax | 0.206 | 0.201 | no |
 | CUR_GDE volatility | 0.222 | 0.224 | yes |
-| CUR_GDE Sharpe | 0.91 | 0.821 | no |
+| CUR_GDE Sharpe (monthly) | 0.91 | 0.887 | yes |
 | CUR_GDE max drawdown | -0.338 | -0.39 | no |
 | CUR_GDE100 CAGR after tax | 0.211 | 0.208 | yes |
 | CUR_GDE100 volatility | 0.23 | 0.232 | yes |
-| CUR_GDE100 Sharpe | 0.91 | 0.826 | no |
+| CUR_GDE100 Sharpe (monthly) | 0.91 | 0.891 | yes |
 | CUR_GDE100 max drawdown | -0.349 | -0.4 | no |
 | CUR_RSSX CAGR after tax | 0.246 | 0.241 | no |
 | CUR_RSSX volatility | 0.241 | 0.243 | yes |
-| CUR_RSSX Sharpe | 0.97 | 0.91 | no |
+| CUR_RSSX Sharpe (monthly) | 0.97 | 0.954 | yes |
 | CUR_RSSX max drawdown | -0.369 | -0.419 | no |
 | CUR_BTCN CAGR after tax | 0.215 | 0.209 | no |
 | CUR_BTCN volatility | 0.241 | 0.243 | yes |
-| CUR_BTCN Sharpe | 0.86 | 0.805 | no |
+| CUR_BTCN Sharpe (monthly) | 0.86 | 0.842 | yes |
 | CUR_BTCN max drawdown | -0.371 | -0.421 | no |
 | SPLIT_25_10 CAGR after tax (legacy split) | 0.217 | 0.212 | yes |
-| SPLIT_25_10 Sharpe (legacy split) | 0.93 | 0.851 | no |
+| SPLIT_25_10 Sharpe (legacy split, monthly) | 0.93 | 0.911 | yes |
 | SPLIT_25_10 max drawdown (legacy split) | -0.347 | -0.398 | no |
 | SPLIT_20_15 CAGR after tax (legacy split) | 0.223 | 0.218 | no |
-| SPLIT_20_15 Sharpe (legacy split) | 0.94 | 0.864 | no |
+| SPLIT_20_15 Sharpe (legacy split, monthly) | 0.94 | 0.922 | yes |
 | SPLIT_20_15 max drawdown (legacy split) | -0.352 | -0.402 | no |
 
 <!-- telltale_table -->

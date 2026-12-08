@@ -60,7 +60,6 @@ FUND_PAIRS = (("RSSX", "GDE"), ("GDE100", "GDE"), ("RSSX", "GDE100"), ("RSSX", "
 PORT_PAIRS = (("CUR_GDE100", "CUR_GDE"), ("CUR_RSSX", "CUR_GDE"), ("CUR_BTCN", "CUR_GDE"), ("CUR_BTCN", "CUR_GDE100"), ("SPLIT_25_10", "CUR_GDE"),
               ("SPLIT_20_15", "CUR_GDE"), ("CUR_RSSX", "CUR_GDE100"))
 GATED = ("RSSX", "GDE", "GDE100", "CUR_RSSX", "CUR_GDE", "SPLIT_20_15", "SPY")
-HOLD_TOL = 0.01          # not registered: labels the holdings rows of the What changed table (one point of bitcoin share)
 
 # Published holdings of the real RSSX (SEC filings and the fund's own page): date, source, net assets, BTC futures notional, IBIT, micro gold
 # futures notional, S&P 500 ETF, micro E-mini notional, all in US dollars. BTC share of the leg = (BTC futures + IBIT) / (that + gold futures).
@@ -299,7 +298,7 @@ def liq_cagr(res, eq: pd.Series) -> float:
 def port_summary(name: str, res, pf: pd.DataFrame) -> dict:
     cash = pf["TBILL"]
     g, n = res.gross.equity, res.net.equity
-    return {"weights": C.PORTFOLIOS[name], "before_tax": R5.headline(g, cash.reindex(g.index).ffill()), "net_curve": R5.headline(n, cash.reindex(n.index).ffill()),
+    return {"weights": C.PORTFOLIOS[name], "before_tax": headline(g / INITIAL, cash), "net_curve": headline(n / INITIAL, cash),
             "cagr_liquidation": liq_cagr(res, n), "cagr_before_tax": R5.headline(g, cash.reindex(g.index).ffill())["cagr"],
             "tax_paid": float(res.net.taxes["tax"][~res.net.taxes["pending"]].sum()), "trade_days": int(res.net.trade_days)}
 
@@ -309,7 +308,7 @@ def portfolio_block(pf: pd.DataFrame, full: bool = True) -> tuple[dict, dict]:
     cash = pf["TBILL"]
     out = {"window": [str(pf.index[0].date()), str(pf.index[-1].date())], "strategies": {n: port_summary(n, r, pf) for n, r in runs.items()}}
     spy = pf["SPY"]
-    out["strategies"]["SPY"] = {"before_tax": R5.headline(INITIAL * spy, cash), "cagr_before_tax": R5.headline(INITIAL * spy, cash)["cagr"]}
+    out["strategies"]["SPY"] = {"before_tax": headline(spy / spy.iloc[0], cash), "cagr_before_tax": R5.headline(INITIAL * spy, cash)["cagr"]}
     net = {n: r.net.equity for n, r in runs.items()}
     out["bootstrap"] = {f"{a}>{b}": C.cagr_diff_bootstrap(net[a].pct_change().dropna(), net[b].pct_change().dropna(), BOOT["block_mean"], BOOT["draws"], SEED) for a, b in PORT_PAIRS}
     if full:
@@ -369,7 +368,9 @@ def parity_block(post_blk: dict, port_post: dict, proxy: dict, hold: dict, split
     cells = []
 
     def cell(name, want, got, tol):
-        cells.append({"cell": name, "post": want, "rebuilt": None if got is None else float(got), "within": None if got is None else within(got, want, tol)})
+        """`tol` None: the cell is shown with no verdict (the study registered no tolerance for it)."""
+        cells.append({"cell": name, "post": want, "rebuilt": None if got is None else float(got),
+                      "within": None if got is None or tol is None else within(got, want, tol)})
 
     h = post_blk["headline"]
     for n, (c, v, s, d) in p["funds_alone"].items():
@@ -385,7 +386,7 @@ def parity_block(post_blk: dict, port_post: dict, proxy: dict, hold: dict, split
     cell("GDE rebuilt weekly correlation with the real GDE", rc["GDE_corr"], proxy["GDE"]["corr"], t["corr"])
     cell("GDE rebuilt gap to the real GDE (a year)", rc["GDE_gap"], proxy["GDE"]["gap"], t["cagr"])
     for k, v in p["holdings_mean_error_pp"].items():
-        cell(f"holdings mean error, {k}-session window (points)", v, 100 * hold["mean_abs_error"][str(k)], 100 * HOLD_TOL)
+        cell(f"holdings mean error, {k}-session window (points)", v, 100 * hold["mean_abs_error"][str(k)], None)
     bs = post_blk["bootstrap"]
     for pair, want in (("RSSX>GDE", 0.95), ("GDE100>GDE", 0.96), ("RSSX_BTCN>GDE100", 0.49)):
         cell(f"P({pair})", want, bs[pair]["p_better"], t["p"])
@@ -393,13 +394,13 @@ def parity_block(post_blk: dict, port_post: dict, proxy: dict, hold: dict, split
     for n, (c, v, s, d) in p["portfolio_after_tax"].items():
         cell(f"{n} CAGR after tax", c, st[n]["net_curve"]["cagr"], t["cagr"])
         cell(f"{n} volatility", v, st[n]["net_curve"]["vol"], t["vol"])
-        cell(f"{n} Sharpe", s, st[n]["net_curve"]["sharpe"], t["sharpe"])
+        cell(f"{n} Sharpe (monthly)", s, st[n]["net_curve"]["sharpe_monthly"], t["sharpe"])
         cell(f"{n} max drawdown", d, st[n]["net_curve"]["max_drawdown"], t["max_drawdown"])
     for n, (c, s, d) in LEGACY_SPLIT.items():
         cell(f"{n} CAGR after tax (legacy split)", c, split[n]["net_curve"]["cagr"], t["cagr"])
-        cell(f"{n} Sharpe (legacy split)", s, split[n]["net_curve"]["sharpe"], t["sharpe"])
+        cell(f"{n} Sharpe (legacy split, monthly)", s, split[n]["net_curve"]["sharpe_monthly"], t["sharpe"])
         cell(f"{n} max drawdown (legacy split)", d, split[n]["net_curve"]["max_drawdown"], t["max_drawdown"])
-    return {"window": post_blk["window"], "cells": cells, "n_within": int(sum(bool(c["within"]) for c in cells)), "n": len(cells)}
+    return {"window": post_blk["window"], "cells": cells, "n_within": int(sum(bool(c["within"]) for c in cells)), "n": sum(c["within"] is not None for c in cells), "n_shown": len(cells)}
 
 
 # ---- trials and verdicts ---------------------------------------------------------------------------
@@ -685,10 +686,10 @@ def portfolio_table(s: dict) -> str:
         h = st[n]
         b = bs.get(f"{n}>CUR_GDE")
         rows.append({"portfolio": n, "CAGR before tax": _p(h["cagr_before_tax"]), "CAGR after tax (liquidation)": _p(h["cagr_liquidation"]), "CAGR of the net curve": _p(h["net_curve"]["cagr"]),
-                     "volatility": _p(h["net_curve"]["vol"]), "Sharpe": f"{h['net_curve']['sharpe']:.2f}", "max drawdown": _p(h["net_curve"]["max_drawdown"]),
+                     "volatility": _p(h["net_curve"]["vol"]), "Sharpe (monthly)": f"{h['net_curve']['sharpe_monthly']:.2f}", "max drawdown": _p(h["net_curve"]["max_drawdown"]),
                      "P(beats CUR_GDE)": "n/a" if b is None else f"{b['p_better']:.2f}", "interval (points a year)": "n/a" if b is None else f"{100 * b['ci_low']:+.1f} to {100 * b['ci_high']:+.1f}"})
     spy = st["SPY"]["before_tax"]
-    rows.append({"portfolio": "SPY", "CAGR before tax": _p(spy["cagr"]), "CAGR after tax (liquidation)": "n/a", "CAGR of the net curve": "n/a", "volatility": _p(spy["vol"]), "Sharpe": f"{spy['sharpe']:.2f}",
+    rows.append({"portfolio": "SPY", "CAGR before tax": _p(spy["cagr"]), "CAGR after tax (liquidation)": "n/a", "CAGR of the net curve": "n/a", "volatility": _p(spy["vol"]), "Sharpe (monthly)": f"{spy['sharpe_monthly']:.2f}",
                  "max drawdown": _p(spy["max_drawdown"]), "P(beats CUR_GDE)": "n/a", "interval (points a year)": "n/a"})
     return markdown_table(rows, list(rows[0]))
 
@@ -716,6 +717,16 @@ def periods_table(s: dict) -> str:
     return markdown_table(rows, list(rows[0]))
 
 
+def portfolio_periods_table(s: dict) -> str:
+    """The two halves of the post window for the portfolios, on the net curve (the tax already paid, no liquidation)."""
+    rows = []
+    for n, h in s["portfolio"]["main"]["strategies"].items():
+        if "sub_periods" in h:
+            p = h["sub_periods"]
+            rows.append({"portfolio": n, **{f"{k} CAGR": _p(v["cagr"]) for k, v in p.items()}, **{f"{k} max drawdown": _p(v["max_drawdown"]) for k, v in p.items()}})
+    return markdown_table(rows, list(rows[0]))
+
+
 def gates_table(s: dict) -> str:
     rows = []
     for n, d in s["gates"].items():
@@ -726,7 +737,7 @@ def gates_table(s: dict) -> str:
 
 
 def parity_table(s: dict) -> str:
-    rows = [{"cell": c["cell"], "post": f"{c['post']:.3g}", "rebuilt": "n/a" if c["rebuilt"] is None else f"{c['rebuilt']:.3g}", "within tolerance": "yes" if c["within"] else "no"} for c in s["parity"]["cells"]]
+    rows = [{"cell": c["cell"], "post": f"{c['post']:.3g}", "rebuilt": "n/a" if c["rebuilt"] is None else f"{c['rebuilt']:.3g}", "within tolerance": "no tolerance registered" if c["within"] is None else "yes" if c["within"] else "no"} for c in s["parity"]["cells"]]
     return markdown_table(rows, list(rows[0]))
 
 
@@ -739,7 +750,7 @@ def telltale_table(s: dict) -> str:
 
 
 TABLES = (funds_table, funds_post_table, funds_long_table, bootstrap_table, lookback_table, calendar_table, real_period_table, proxy_table, holdings_table, implied_table, weights_table,
-          portfolio_table, robustness_table, funds_robustness_table, periods_table, gates_table, parity_table, telltale_table)
+          portfolio_table, robustness_table, funds_robustness_table, periods_table, portfolio_periods_table, gates_table, parity_table, telltale_table)
 
 
 def main() -> None:

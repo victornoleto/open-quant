@@ -22,7 +22,7 @@ related: [003-ntsx-gde-shootout, 006-return-stacked-core, 008-ex-us-rolling-wind
 - The edge is the bitcoin bet, not the stacking. With bitcoin's average return cut to gold's (same path and volatility, so the same weights) RSSX falls to 22.91%, level with the 100/100 GDE (22.85%): the probability that it beats the 100/100 GDE is 0.495. The 100/100 GDE itself is a small, near-certain gain over GDE (+1.8 points a year, probability 0.975). The split of the sample says the same: RSSX made 46.6% a year from 2016-11 to 2021-10 and 19.0% from 2021-11 to 2026-11, where GDE made 19.8%.
 - The real common period is short and decides nothing. The real RSSX has existed since 2025-05-30 (377 sessions, 1.49 years): it returned +6.9% against +25.8% for the real GDE. The proxy follows it closely (weekly correlation 0.994, CAGR gap -1.1 points a year, higher than the fixed 80/20 version's 0.987 and +4.0), but the post found the gap with the opposite sign on its window (+1.6 points, another bitcoin series, a month shorter), and 78 weekly returns cannot tell a 60-session rule from a 504-session one on returns alone.
 - The published holdings do tell them apart. Over six dates from 2025-07-31 to 2026-11-03 the model's bitcoin share of the leg is 6.8 points away from the fund's with a 60-session volatility window and 1.6 points away with 504; a regression of the real fund's weekly returns on SPY, GLD and IBIT implies 30.6% bitcoin (R2 0.996), against a 38.4% mean for the 60-session model and 29.6% for the 504-session one. The 60-session window is the post's choice; the CAGR moves by at most 3.3 points across nine window variants.
-- In the 35% slot of the current portfolio, after the 15% tax, RSSX adds 3.5 points a year to GDE (20.6% against 17.2%, liquidation basis; probability 0.949, interval -0.0 to +7.7) at a deeper drawdown (-41.9% against -39.0%); with bitcoin at gold's drift the gain is +0.7 points and the probability 0.588. The owner's 20/15 split adds 1.5 points (probability 0.952). No series passes the five required gates (the deflated Sharpe of RSSX is p = 0.072 for a family of n = 21, a floor).
+- In the 35% slot of the current portfolio, after the 15% tax, RSSX adds 3.5 points a year to GDE (20.6% against 17.2%, liquidation basis; probability 0.949, interval -0.0 to +7.7) at a deeper drawdown (-41.9% against -39.0%); with bitcoin at gold's drift the gain is +0.7 points and the probability 0.588. The owner's 20/15 split adds 1.5 points (probability 0.952). The gain is all in the first half of the sample: from 2021-11 CUR_RSSX makes 12.4% a year against 12.7% for CUR_GDE. No series passes the five required gates (the deflated Sharpe of RSSX is p = 0.072 for a family of n = 21, a floor).
 
 ## Why
 
@@ -69,7 +69,7 @@ The real RSSX returned +6.9% in these 18 months against +25.8% for the real GDE,
 | GDE | real GDE | 2022-03-17 | 2026-11-27 | 245 | 0.983 | 4.6% | -0.0 | 140.8% | 140.9% |
 | GDE100 | real GDE | 2022-03-17 | 2026-11-27 | 245 | 0.983 | 5.2% | +1.4 | 154.2% | 140.9% |
 
-H1 passes: the 60-session RSSX has a weekly correlation of 0.994 with the real fund and a CAGR gap of -1.1 points a year (the bar was at least 0.98 and at most 3.0 in absolute value), and the correlation is higher than the fixed 80/20 version's (0.987). H2 passes: the calibrated spread is 0.70% (the bar was 0.5 to 1.5) and the rebuilt GDE's weekly correlation with the real one is 0.983 (at least 0.97), with a CAGR gap of -0.0 points a year by construction. Three cautions. The sign of the RSSX gap is not stable: the post found the simulation 1.6 points above the real fund over its window (to 2026-10-26, with another bitcoin series) and this run finds it 1.1 below; I did not separate the effect of the extra month from that of the series. The 504-session version is +1.9 points and the fixed 80/20 +4.0 (+5.4 without fee and spread), so on returns alone the 80/20 is the worst proxy and the two risk-parity windows are indistinguishable at this sample size. And the 100/100 GDE tracks the real GDE less well (gap +1.4) because it is a different fund.
+H1 passes: the 60-session RSSX has a weekly correlation of 0.994 with the real fund and a CAGR gap of -1.1 points a year (the bar was at least 0.98 and at most 3.0 in absolute value), and the correlation is higher than the fixed 80/20 version's (0.987). H2 passes: the calibrated spread is 0.70% (the bar was 0.5 to 1.5) and the rebuilt GDE's weekly correlation with the real one is 0.983 (at least 0.97), with a CAGR gap of -0.0 points a year by construction. Three cautions. The sign of the RSSX gap is not stable: the post found the simulation 1.6 points above the real fund over its window (to 2026-10-26, with another bitcoin series) and this run finds it 1.1 below; the two differences (a window one month longer, another bitcoin series) are not separated here, so the sign of the gap is read as within about two points of zero (the 504-session version is +1.9). The fixed 80/20 +4.0 (+5.4 without fee and spread), so on returns alone the 80/20 is the worst proxy and the two risk-parity windows are indistinguishable at this sample size. And the 100/100 GDE tracks the real GDE less well (gap +1.4) because it is a different fund.
 
 **H7 (the holdings).** The fund publishes its holdings (SEC N-CSRS, N-PORT and N-CSR filings and the issuer's page). Bitcoin's share of the gold and bitcoin leg at the six dates the study could read, against the model's share for five volatility windows (as of the last session on or before each date):
 
@@ -83,7 +83,7 @@ H1 passes: the 60-session RSSX has a weekly correlation of 0.994 with the real f
 | 2026-11-03 | 34.7% | 46.2% | 37.6% | 39.5% | 39.6% | 36.0% | 100% | $101M |
 | mean absolute error |  | 10.0 points | 6.8 points | 6.7 points | 4.0 points | 1.6 points |  |  |
 
-The model with 504 sessions is 1.6 points from the real share on average and the one with 60 sessions 6.8 points (H7 passes: the slower window is closer). The 60-session model holds more bitcoin than the fund on all six dates; the real share rises slowly, from 25.1% to 34.7%, like a volatility estimate of about two years. The prospectus wording the post quotes expects 5% to 25% in bitcoin; the real fund has been above it since the second date. The second check does not depend on the model's returns at all: a regression, with an intercept, of the real fund's weekly returns on those of SPY, GLD and IBIT.
+The model with 504 sessions is 1.6 points from the real share on average and the one with 60 sessions 6.8 points (H7 passes: the slower window is closer). The 60-session model holds more bitcoin than the fund on all six dates; the real share rises slowly, from 25.1% to 34.7%, like a volatility estimate of about two years. The prospectus wording the post quotes expects 5% to 25% in bitcoin; the real fund was above it on all six dates (25.1% on the first). The second check does not depend on the model's returns at all: a regression, with an intercept, of the real fund's weekly returns on those of SPY, GLD and IBIT.
 
 | weeks | from | to | beta SPY | beta GLD | beta IBIT | R2 | implied bitcoin share | model, 60 sessions (mean) | model, 504 sessions (mean) |
 |---:|---|---|---|---|---|---|---|---|---|
@@ -178,23 +178,23 @@ H4 passes: with bitcoin's drift cut to gold's, RSSX_BTCN makes 22.91% a year, ag
 | 252M | 34.5% | yes |
 | 504W | 33.7% | yes |
 
-H6 passes: the nine variants span 31.2% to 34.5%, 3.3 points, all above GDE's 21.1%. The monthly and the slower windows are 1 to 2.5 points above the 60-session weekly one; nothing in this range changes the conclusion.
+H6 passes: the nine variants span 31.2% to 34.5%, 3.3 points, all above GDE's 21.1%. The slower windows are 0.7 to 2.5 points above the 60-session weekly one (the 20-session weekly is 0.8 below, the 20-session monthly ties); nothing in this range changes the conclusion.
 
 ![RSSX CAGR by volatility window](assets/fig08-lookback.png)
 
 ## Results: in the portfolio (H8) and the 20/15 split
 
-| portfolio | CAGR before tax | CAGR after tax (liquidation) | CAGR of the net curve | volatility | Sharpe | max drawdown | P(beats CUR_GDE) | interval (points a year) |
+| portfolio | CAGR before tax | CAGR after tax (liquidation) | CAGR of the net curve | volatility | Sharpe (monthly) | max drawdown | P(beats CUR_GDE) | interval (points a year) |
 |---|---|---|---|---|---|---|---|---|
-| CUR_GDE | 19.2% | 17.2% | 18.2% | 22.7% | 0.74 | -39.0% | n/a | n/a |
-| CUR_GDE100 | 19.8% | 17.7% | 18.8% | 23.5% | 0.75 | -40.0% | 0.98 | +0.1 to +1.2 |
-| CUR_RSSX | 23.0% | 20.6% | 21.7% | 24.7% | 0.82 | -41.9% | 0.95 | -0.0 to +7.7 |
-| CUR_BTCN | 20.0% | 17.8% | 18.8% | 24.7% | 0.72 | -42.0% | 0.59 | -2.8 to +4.6 |
-| SPLIT_25_10 | 20.3% | 18.2% | 19.2% | 23.2% | 0.77 | -39.8% | 0.95 | +0.0 to +2.2 |
-| SPLIT_20_15 | 20.8% | 18.7% | 19.7% | 23.5% | 0.78 | -40.2% | 0.95 | +0.0 to +3.3 |
-| SPY | 15.1% | n/a | n/a | 18.1% | 0.73 | -33.7% | n/a | n/a |
+| CUR_GDE | 19.2% | 17.2% | 18.2% | 22.7% | 0.80 | -39.0% | n/a | n/a |
+| CUR_GDE100 | 19.8% | 17.7% | 18.8% | 23.5% | 0.80 | -40.0% | 0.98 | +0.1 to +1.2 |
+| CUR_RSSX | 23.0% | 20.6% | 21.7% | 24.7% | 0.85 | -41.9% | 0.95 | -0.0 to +7.7 |
+| CUR_BTCN | 20.0% | 17.8% | 18.8% | 24.7% | 0.75 | -42.0% | 0.59 | -2.8 to +4.6 |
+| SPLIT_25_10 | 20.3% | 18.2% | 19.2% | 23.2% | 0.82 | -39.8% | 0.95 | +0.0 to +2.2 |
+| SPLIT_20_15 | 20.8% | 18.7% | 19.7% | 23.5% | 0.83 | -40.2% | 0.95 | +0.0 to +3.3 |
+| SPY | 15.1% | n/a | n/a | 18.1% | 0.84 | -33.7% | n/a | n/a |
 
-H8 passes: with RSSX in the 35% slot the portfolio makes 20.6% a year after tax on the liquidation basis against 17.2% for the GDE version (+3.5 points), the probability that it is ahead is 0.949 (the interval of the bar's bootstrap, -0.0 to +7.7, touches zero) and it is ahead in every 3-year window (the telltale below); the Sharpe is 0.82 against 0.74. It costs a deeper drawdown (-41.9% against -39.0%) and more tax (4,055 against 2,483 dollars on a 10,000 start, because the stacked fund realises more). With bitcoin at gold's drift the portfolio (CUR_BTCN) makes 17.8%, 0.6 points above the GDE version, with probability 0.588: the gain is bitcoin's. A 100/100 GDE adds 0.6 points (17.7%) with probability 0.976. The owner's split of 2026-11-04, GDE 20 / RSSX 15, makes 18.7% (+1.5 points over CUR_GDE, probability 0.952, interval 0.0 to +3.3) at a drawdown of -40.2%; 25/10 makes 18.2%.
+H8 passes: with RSSX in the 35% slot the portfolio makes 20.6% a year after tax on the liquidation basis against 17.2% for the GDE version (+3.5 points), the probability that it is ahead is 0.949 (the interval of the bar's bootstrap, -0.0 to +7.7, touches zero) and it is ahead in 99.9% of the 3-year windows (1,521 overlapping windows, 3 independent ones; the worst has it at 0.998 of the GDE version's wealth, the telltale below); the Sharpe, from monthly returns, is 0.85 against 0.80. It costs a deeper drawdown (-41.9% against -39.0%) and more tax (4,055 against 2,483 dollars on a 10,000 start, because the stacked fund realises more). With bitcoin at gold's drift the portfolio (CUR_BTCN) makes 17.8%, 0.7 points above the GDE version, with probability 0.588: the gain is bitcoin's. A 100/100 GDE adds 0.6 points (17.7%) with probability 0.976. The owner's split of 2026-11-04, GDE 20 / RSSX 15, makes 18.7% (+1.5 points over CUR_GDE, probability 0.952, interval 0.0 to +3.3) at a drawdown of -40.2%; 25/10 makes 18.2%.
 
 ![The 35% slot of the current portfolio, after tax](assets/fig09-portfolio.png)
 
@@ -214,7 +214,7 @@ H8 passes: with RSSX in the 35% slot the portfolio makes 20.6% a year after tax 
 | SPLIT_20_15 | 0.290 | 0.162 | 7/8 | -0.02 | pass | fail |
 | SPY | 0.290 | 0.205 | 7/8 | -0.00 | fail | fail |
 
-No series passes the five required gates. The deflated Sharpe, the out-of-sample block and the forward stress fail for all of them, RSSX's p being 0.072 for a family of n = 21 (0.806 for the program's 70,570 trials); the family is a floor, because the 60-day window was the author's, chosen before reading the holdings, and the portfolio and the 20/15 split are the author's too. The power of the five gates at 10 years and a Sharpe of 0.8 for this many trials is about 1% (the table's cell: 12 of 1,000 simulations).
+No series passes the five required gates. The deflated Sharpe and the forward stress fail for all of them and the out-of-sample block for every one but SPY, RSSX's p being 0.072 for a family of n = 21 (0.806 for the program's 70,570 trials); the family is a floor, because the 60-day window was the author's, chosen before reading the holdings, and the portfolio and the 20/15 split are the author's too. The power of the five gates at 10 years and a Sharpe of 0.8 for this many trials is about 1% (the table's cell: 12 of 1,000 simulations).
 
 **Financing, fees and the other GDE.** The funds with the spread 0.5 points lower and higher, the RSSX fee doubled, study 007's GDE (GDESIM spliced on the real GDE) and the real funds spliced onto the rebuilt ones (the real RSSX from 2025-05-30 and the real GDE from 2022-03-17), over the window `main`:
 
@@ -253,6 +253,19 @@ The gap of CUR_RSSX over CUR_GDE is +3.2 to +3.5 points in every variant; the co
 | SPY | 19.4% | 11.0% | -33.7% | -24.4% | -4.5% | -33.7% | -18.1% |
 
 This is the study's main caveat on the result: RSSX made 46.6% a year from 2016-11 to 2021-10 against 22.3% for GDE, and 19.0% from 2021-11 to 2026-11 against 19.8%. Bitcoin's rise is in the first half; in the second RSSX lost more than GDE in 2022 (-34.6% against -18.9%) and in the COVID window (-42.1% against -33.1%).
+
+The same halves for the portfolios of the post window, on the net curve (the tax already paid):
+
+| portfolio | 2016-11 to 2021-10 CAGR | 2021-11 to 2026-11 CAGR | 2016-11 to 2021-10 max drawdown | 2021-11 to 2026-11 max drawdown |
+|---|---|---|---|---|
+| CUR_GDE | 23.8% | 12.7% | -39.0% | -22.8% |
+| CUR_GDE100 | 24.6% | 13.2% | -40.0% | -23.4% |
+| CUR_RSSX | 31.8% | 12.4% | -41.9% | -27.7% |
+| CUR_BTCN | 29.4% | 9.1% | -42.0% | -29.0% |
+| SPLIT_25_10 | 26.1% | 12.6% | -39.8% | -23.7% |
+| SPLIT_20_15 | 27.2% | 12.6% | -40.2% | -24.6% |
+
+The reversal is in the portfolio too: CUR_RSSX is 8.0 points a year ahead of CUR_GDE in the first half and 0.3 behind in the second, and its drawdown in the second half is deeper (-27.7% against -22.8%).
 
 **The long window.** From 2015-09-17 to 2026-11-27, 11.2 years, the same funds (no 504-session variant; the bitcoin history is too short):
 
@@ -337,35 +350,35 @@ The post (2026-11-04, r/LETFs) is the source of every bar. The comparison on its
 | RSSX80_COST gap to the real fund (a year) | 0.036 | 0.0395 | yes |
 | GDE rebuilt weekly correlation with the real GDE | 0.981 | 0.983 | yes |
 | GDE rebuilt gap to the real GDE (a year) | 0.001 | -7.34e-05 | yes |
-| holdings mean error, 60-session window (points) | 5.9 | 6.75 | yes |
-| holdings mean error, 504-session window (points) | 1.9 | 1.57 | yes |
+| holdings mean error, 60-session window (points) | 5.9 | 6.75 | no tolerance registered |
+| holdings mean error, 504-session window (points) | 1.9 | 1.57 | no tolerance registered |
 | P(RSSX>GDE) | 0.95 | 0.964 | yes |
 | P(GDE100>GDE) | 0.96 | 0.991 | yes |
 | P(RSSX_BTCN>GDE100) | 0.49 | 0.529 | yes |
 | CUR_GDE CAGR after tax | 0.206 | 0.201 | no |
 | CUR_GDE volatility | 0.222 | 0.224 | yes |
-| CUR_GDE Sharpe | 0.91 | 0.821 | no |
+| CUR_GDE Sharpe (monthly) | 0.91 | 0.887 | yes |
 | CUR_GDE max drawdown | -0.338 | -0.39 | no |
 | CUR_GDE100 CAGR after tax | 0.211 | 0.208 | yes |
 | CUR_GDE100 volatility | 0.23 | 0.232 | yes |
-| CUR_GDE100 Sharpe | 0.91 | 0.826 | no |
+| CUR_GDE100 Sharpe (monthly) | 0.91 | 0.891 | yes |
 | CUR_GDE100 max drawdown | -0.349 | -0.4 | no |
 | CUR_RSSX CAGR after tax | 0.246 | 0.241 | no |
 | CUR_RSSX volatility | 0.241 | 0.243 | yes |
-| CUR_RSSX Sharpe | 0.97 | 0.91 | no |
+| CUR_RSSX Sharpe (monthly) | 0.97 | 0.954 | yes |
 | CUR_RSSX max drawdown | -0.369 | -0.419 | no |
 | CUR_BTCN CAGR after tax | 0.215 | 0.209 | no |
 | CUR_BTCN volatility | 0.241 | 0.243 | yes |
-| CUR_BTCN Sharpe | 0.86 | 0.805 | no |
+| CUR_BTCN Sharpe (monthly) | 0.86 | 0.842 | yes |
 | CUR_BTCN max drawdown | -0.371 | -0.421 | no |
 | SPLIT_25_10 CAGR after tax (legacy split) | 0.217 | 0.212 | yes |
-| SPLIT_25_10 Sharpe (legacy split) | 0.93 | 0.851 | no |
+| SPLIT_25_10 Sharpe (legacy split, monthly) | 0.93 | 0.911 | yes |
 | SPLIT_25_10 max drawdown (legacy split) | -0.347 | -0.398 | no |
 | SPLIT_20_15 CAGR after tax (legacy split) | 0.223 | 0.218 | no |
-| SPLIT_20_15 Sharpe (legacy split) | 0.94 | 0.864 | no |
+| SPLIT_20_15 Sharpe (legacy split, monthly) | 0.94 | 0.922 | yes |
 | SPLIT_20_15 max drawdown (legacy split) | -0.352 | -0.402 | no |
 
-On the post's window 47 of 65 cells are inside the tolerance. The funds alone match well: the CAGR, volatility and drawdown of SPY, gold (but its Sharpe), bitcoin, GDE, GDE100, RSSX, RSSX80_COST and RSSX_BTCN are all within; the three probabilities of the bootstrap too (0.964, 0.991 and 0.529 against 0.95, 0.96 and 0.49), and the weekly correlations against the real funds. The 18 cells outside are of three kinds. The gold Sharpe (0.645 against 0.73) is a convention of the excess return, not of the series. The RSSX gap to the real fund is -1.1 where the post had +1.6: the window ends a month later and the bitcoin series is another one, and the study did not separate the two. And all the portfolio cells that miss (CAGR after tax 0.5 points low, Sharpe 0.05 to 0.1 low, maximum drawdown 5 points deeper) come from the sleeves: the post's sleeves are the reference site's RSSTSIM, RSITSIM and its own tactical engine; here RSST is study 006's proxy, RSIT is built from study 008's stand-in, the 200-day sleeve is study 008's rule and the tax is the program's simulator. I did not trace which of the three explains the deeper drawdown, which is present in every portfolio alike (the gaps between portfolios do compare: CUR_RSSX over CUR_GDE is +3.5 points here against +4.0 in the post).
+On the post's window 51 of 63 cells that carry a registered tolerance are inside it (two more, the holdings errors, are shown without one). The portfolio Sharpe is compared on monthly returns, like the post's own funds table, and the portfolio cells are read on the net curve (the tax already paid), not on the liquidation basis of the headline. The funds alone match well: the CAGR, volatility and drawdown of SPY, gold (but its Sharpe), bitcoin, GDE, GDE100, RSSX, RSSX80_COST and RSSX_BTCN are all within; the three probabilities of the bootstrap too (0.964, 0.991 and 0.529 against 0.95, 0.96 and 0.49), and the weekly correlations against the real funds. The 12 cells outside are of three kinds. The gold Sharpe (0.645 against 0.73) misses and this study did not find why. The RSSX gap to the real fund is -1.1 where the post had +1.6: the window ends a month later and the bitcoin series is another one, and the study did not separate the two. And all the portfolio cells that miss (CAGR after tax 0.5 points low, maximum drawdown 5 points deeper) come from the sleeves: the post's sleeves are the reference site's RSSTSIM, RSITSIM and its own tactical engine; here RSST is study 006's proxy, RSIT is built from study 008's stand-in, the 200-day sleeve is study 008's rule and the tax is the program's simulator. I did not trace which of the three explains the deeper drawdown, which is present in every portfolio alike (the gaps between portfolios do compare: CUR_RSSX over CUR_GDE is +3.5 points here against +4.0 in the post).
 
 What is different from the post, and why:
 
@@ -373,7 +386,7 @@ What is different from the post, and why:
 |---|---|---|---|
 | Bitcoin series | the reference site's BTCSIM, from 2010-07-19 | `BTC-USD` (yfinance), from 2014-09-17, on the S&P 500 sessions | the database has no BTCSIM; the Kaggle one-minute table is not used |
 | Long window | 2011-07 to 2026-10 (RSSX_BTCN 23.4%, probability 0.81 against the 100/100 GDE) | 2015-09-17 to 2026-11-27 (23.7%, 0.58) | four years shorter, so the stressed gain is less certain |
-| End of the sample | 2026-10-26 | 2026-11-27 | the real RSSX's total return since launch fell from +31.8% (the post) to +6.9%; the main-window CAGR of RSSX is 31.96% against 35.4% on the post's window |
+| End of the sample | 2026-10-26 | 2026-11-27 | the real RSSX's total return since launch is +6.9% to 2026-11-27 (the legacy report printed +31.8% for its window); the main-window CAGR of RSSX is 31.96% against 35.4% on the post's window |
 | GDE | GDESIM, the site's series, calibration on the real GDE to 2026-10 | the database's real `GDE` for the calibration; spread 0.70% against 0.90% | the calibration window and the real series differ |
 | Bootstrap | moving blocks of 63 sessions, 5,000 draws, difference of CAGR from log means | stationary blocks (mean 63), 5,000 draws, seed 0, difference of CAGRs | the program's tool; wider intervals (RSSX over GDE on the post's window: +0.8 to +25.5 against +0.2 to +19.4) |
 | RSIT, RSST, sleeve, tax | RSITSIM, RSSTSIM, the site's tactical engine, "my country's annual tax" | RSIT built (no RSITSIM), study 006's RSST, study 008's sleeve, the simulator's Law 14,754 tax | the stand-ins are what the database has; the drawdown differs |
@@ -385,7 +398,7 @@ The post's own comment thread says the 504-session window may be the better vers
 
 ## Conclusion / what I'd run
 
-The rebuild supports the post. RSSX beat GDE by 10.9 points a year over ten years with a 0.957 probability, and that is bitcoin's drift: remove it and the fund ties a 100/100 GDE. In the 35% slot after tax the swap adds 3.5 points at a 2.9-point deeper drawdown, but the interval of the gain touches zero, and at the fund level the edge is in the first half of the sample. The real fund, in the 18 months it has existed, trailed GDE by 18.9 points. The proxy is good enough to read the ten years (the correlation is 0.994, the holdings agree in direction, and the 504-session window agrees in level), not good enough to say which volatility window the fund uses from returns alone.
+The rebuild supports the post. RSSX beat GDE by 10.9 points a year over ten years with a 0.957 probability, and that is bitcoin's drift: remove it and the fund ties a 100/100 GDE. In the 35% slot after tax the swap adds 3.5 points at a 3.0-point deeper drawdown, but the interval of the gain touches zero, and the edge is in the first half of the sample, at the fund level and in the portfolio: from 2016-11 to 2021-10 CUR_RSSX makes 31.8% a year against 23.8% for CUR_GDE, from 2021-11 to 2026-11 12.4% against 12.7% (the owner's 20/15 split, 12.6%), on the net curve. The real fund, in the 18 months it has existed, trailed GDE by 18.9 points. The proxy tracks the real fund's weekly returns closely over 18 months (correlation 0.994, a gap of -1.1 points a year, the holdings' bitcoin share 6.8 points off with 60 sessions and 1.6 with 504), which supports reading the rebuilt series, but 18 months with one bitcoin cycle cannot show that it holds across the ten years, and the returns alone do not say which volatility window the fund uses.
 
 What I would run: the owner's split, GDE 20 / RSSX 15, only if the owner holds the view that bitcoin keeps beating gold; the study cannot give that view, and its gates do not confirm the edge (the deflated Sharpe p is above 0.05 for every series). The sub-period split is the warning: since 2021-11 RSSX has not beaten GDE. The 100/100 GDE is the cheaper way to more of the same exposure, but it does not exist as an ETF.
 
@@ -399,7 +412,7 @@ What I would run: the owner's split, GDE 20 / RSSX 15, only if the owner holds t
 - **GLDSIM carries a 0.40% expense ratio** and is used as the price of gold; a gold-futures fund would pay its own cost in the fee and the spread.
 - **The tax model** is the simulator's (average cost per ticker, the first session of the next year); the post's engine is not reproduced, so the after-tax figures are comparable between portfolios here, not with the post's to the decimal.
 - **The calibration spread 0.70% is shorter** than the post's 0.90% because the window and the real series are the database's.
-- **Due diligence** (read on 2026-12-08 from the issuers' own pages; nothing here is a recommendation). **RSSX**, Return Stacked U.S. Stocks & Gold/Bitcoin ETF (returnstackedetfs.com, page dated 2026-12-07): adviser Tidal Investments, sub-advisers Newfound Research and ReSolve Asset Management, inception 2025-05-29, net expense ratio 0.67% (gross not shown; one aggregator lists 0.68%), net assets $77.69 million and 3,925,000 shares on 2026-12-07 (the holdings table says $76.39 million on 2026-12-08), NAV 19.79 with a 0.57% premium, a 30-day SEC yield of 0.50% (2026-11-30), distributions expected annually. The strategy is $1 of U.S. equity exposure and $1 of gold and bitcoin exposure per dollar, the split set by risk parity so each asset contributes equal risk, with no numeric range on the page. Holdings on 2026-12-08, as a share of net assets: SPYM 70.51%, S&P 500 micro E-mini futures 32.09%, micro gold futures 66.54%, CME bitcoin futures 25.99%, IBIT 6.89%, a government money-market fund 8.95%, other cash 13.64%. The page states no closure risk; at about $78 million (it held $101.3 million in the 2026-11-03 holdings used above) and 18 months old, closure is a risk to price in, and the issuer shows no fund flows. **GDE**, WisdomTree Efficient Gold Plus Equity Strategy Fund (wisdomtree.com, as of 2026-12-07): inception 2022-03-17, net expense ratio 0.20% (gross not shown), total assets about $354.9 million and 7,500,000 shares, NAV 47.315 with a 0.347% premium and a 30-day median spread of 0.41%. The stated objective is total return from U.S.-listed gold futures and U.S. large-cap equities, directly or through a wholly-owned subsidiary; the fund is actively managed and relies on quantitative models; it holds 94.03% in gold futures and 87.95% in equities with 12.05% in cash and collateral, which is not the exact 90/90 of the rebuild (the page states no 90/90 target). A large annual distribution is normal for it (US$8.58 on 2026-10-27, a yield the page annualises to 18.14%); its NAV return over the year to 2026-11-30 was -10.48%. No flow, closure or minimum-size statement is on the page; at the post's 2026-11-04 date the author reported $383 million and -$92 million of outflows year to date. **RSST, UPRO, IEF, IBIT, RSIT, JPFP** are slots of the portfolio, not the object of this study: RSST, UPRO and RSIT have a due diligence of 2026-12-04 to 2026-12-07 in studies 006, 007 and 008 (RSIT: 0.98%, $82.43 million, launched 2026-05-06); IEF and IBIT appear as history or as the benchmark of the regression and got none here; JPFP has no series in the database and is modelled as RSST.
+- **Due diligence** (read on 2026-12-08 from the issuers' own pages; nothing here is a recommendation). **RSSX**, Return Stacked U.S. Stocks & Gold/Bitcoin ETF (returnstackedetfs.com, page dated 2026-12-07): adviser Tidal Investments, sub-advisers Newfound Research and ReSolve Asset Management, inception 2025-05-29 (first session 2025-05-30), net expense ratio 0.67% (gross not shown; one aggregator lists 0.68%), net assets $77.69 million and 3,925,000 shares on 2026-12-07 (the holdings table says $76.39 million on 2026-12-08), NAV 19.79 with a 0.57% premium, a 30-day SEC yield of 0.50% (2026-11-30), distributions expected annually. The strategy is $1 of U.S. equity exposure and $1 of gold and bitcoin exposure per dollar, the split set by risk parity so each asset contributes equal risk, with no numeric range on the page. Holdings on 2026-12-08, as a share of net assets: SPYM 70.51%, S&P 500 micro E-mini futures 32.09%, micro gold futures 66.54%, CME bitcoin futures 25.99%, IBIT 6.89%, a government money-market fund 8.95%, other cash 13.64%. The page states no closure risk; at about $78 million (it held $101.3 million in the 2026-11-03 holdings used above) and 18 months old, closure is a risk to price in, and the issuer shows no fund flows. **GDE**, WisdomTree Efficient Gold Plus Equity Strategy Fund (wisdomtree.com, as of 2026-12-07): inception 2022-03-17, net expense ratio 0.20% (gross not shown), total assets about $354.9 million and 7,500,000 shares, NAV 47.315 with a 0.347% premium and a 30-day median spread of 0.41%. The stated objective is total return from U.S.-listed gold futures and U.S. large-cap equities, directly or through a wholly-owned subsidiary; the fund is actively managed and relies on quantitative models; it holds 94.03% in gold futures and 87.95% in equities with 12.05% in cash and collateral, which is not the exact 90/90 of the rebuild (the page states no 90/90 target). A large annual distribution is normal for it (US$8.58 on 2026-10-27, a yield the page annualises to 18.14%); its NAV return over the year to 2026-11-30 was -10.48%. No flow, closure or minimum-size statement is on the page; at the post's 2026-11-04 date the author reported $383 million and -$92 million of outflows year to date. **RSST, UPRO, IEF, IBIT, RSIT, JPFP** are slots of the portfolio, not the object of this study: RSST, UPRO and RSIT have a due diligence of 2026-12-04 to 2026-12-07 in studies 006, 007 and 008 (RSIT: 0.98%, $82.43 million, launched 2026-05-06); IEF and IBIT appear as history or as the benchmark of the regression and got none here; JPFP has no series in the database and is modelled as RSST.
 
 ## Reproduce
 
