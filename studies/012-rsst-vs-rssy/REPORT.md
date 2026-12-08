@@ -175,7 +175,7 @@ The claims and their rules were written into `meta.yaml` before the run:
 | A7 | the carry leg was 'frustrating, arguably disappointing' from launch to the end of 2025 | carry leg to 2025-12-31 -26.8% | confirmed |
 | A8 | combined, trend and carry are 'more robust' than either alone | Sharpe gap of the 50/50 against RSST +0.00 (90% -0.31 to +0.40) | not confirmed |
 
-The issuer's numbers in A1, A5 and A7 are accurate; A4 holds under the registered rule, but taken literally (less volatile than each fund) it fails against RSSY alone (15.8% against 13.3%). The one the marketing leaves out is A8: the 50/50 has the same Sharpe as RSST, and the showcase window (E5) is the best of the six registered windows for both funds, while the year before it (E6) is negative for both. A3 reads "not confirmed" here and "confirmed" in the post: the rule asks for a positive carry leg in most of the episodes E1, E2 and E7 onwards; the leg is positive in E1, E7 and E9 and negative in E2, E8 and E10, so with E10 added it is 3 of 6, not a majority (3 of 5 without it). The substance did not change: the carry leg's correlation with the S&P 500 is -0.25 and its gains are concentrated in one episode (E9).
+The issuer's numbers in A1, A5 and A7 are accurate; A4 holds under the registered rule, but taken literally (less volatile than each fund) it fails against RSSY alone (15.8% against 13.3%). The one the marketing leaves out is A8: the 50/50 has the same Sharpe as RSST, and the showcase window (E5) is the best of the eleven episodes for both funds (RSST 56.4%, RSSY 48.6%), while the year before it (E6) is negative for both. A3 reads "not confirmed" here and "confirmed" in the post: the rule asks for a positive carry leg in most of the episodes E1, E2 and E7 onwards; the leg is positive in E1, E7 and E9 and negative in E2, E8 and E10, so with E10 added it is 3 of 6, not a majority (3 of 5 without it, a majority only because E1's carry leg is +0.04%). The substance did not change: the carry leg's correlation with the S&P 500 is -0.25 and its gains are concentrated in one episode (E9).
 
 ## Part B: how good does carry need to be? (2000 to 2026, no RSSYSIM)
 
@@ -299,7 +299,7 @@ No series passes the required gates: the deflated Sharpe fails everywhere (p 0.1
 
 ## What changed vs the original post
 
-The post's windows end on 2026-11-17 (live) and 2026-10-26 (long). The comparison below re-runs both on the post's windows ("post window"); the study's own windows run to 2026-11-27. A cell is `within` when the rebuilt value is within the tolerance of `meta.yaml` (the 90 cells are in `results/tables.md`, `parity_table`): **83 of 90 are within**.
+The post's windows end on 2026-11-17 (live) and 2026-10-26 (long). The comparison below re-runs both on the post's windows ("post window"); the study's own windows run to 2026-11-27. A cell is `within` when the rebuilt value is within the tolerance of `meta.yaml` (the 90 cells are in `results/tables.md`, `parity_table`; the four decision-rule cells compare with the study window): **83 of 90 are within**.
 
 | Item | Post | Rebuilt (post window) | Rebuilt (to 2026-11-27) | Why |
 |---|---|---|---|---|
