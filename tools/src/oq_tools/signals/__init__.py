@@ -1,0 +1,8 @@
+"""Tactical signals: daily prices in, a 0/1 series out, on the same index.
+
+A signal is causal (the value on day t uses prices up to t and nothing later), 0 while its indicator is still warming
+up, and 0 on the first day when a tolerance band leaves the state open. Tolerances are fractions (0.04 is 4%). The
+caller decides when the position changes: the series says what the rule holds at each close.
+
+Ported from the legacy LETF indicator registry and the Aroon and band-rotation studies.
+"""

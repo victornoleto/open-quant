@@ -1,0 +1,189 @@
+"""Trend signals: a moving average with an asymmetric tolerance band, an average crossover, ROC, a realized-volatility
+cap and Aroon.
+
+Two layers. The indicators (`sma`, `ema`, `roc`, `realized_vol`, `aroon`) are floats that are NaN while the window
+fills. The signals (`band`, `ma_signal`, `cross_signal`, `roc_signal`, `vol_signal`, `aroon_signal`) are 0/1 ints on
+the input index, 0 through the warm-up, and causal: truncating the series, or rewriting its future, never changes an
+earlier value.
+
+Hysteresis (`band`): the state turns on when the value is strictly above `reference · (1 + enter)`, turns off when
+it is at or below `reference · (1 − exit)`, and holds in between; it starts off. With `enter = exit = 0` that is the
+plain `value > reference`, with no memory. Two edge cases against the legacy code: with a band, a first valid day
+inside the band stays off until the upper edge is crossed (`oq_tools.tactical` compares plainly on that day), and
+turning off at the exact lower edge (`<=`) differs from the legacy `<` only when the two floats tie exactly.
+
+Ported from the legacy LETF indicator registry and the Aroon and band-rotation studies.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from numpy.lib.stride_tricks import sliding_window_view
+
+from oq_tools.core.relative import TRADING_DAYS
+
+
+# ---------- validation (the trust boundary: callers pass market series) ----------
+
+def _check_prices(prices: pd.Series, name: str = "prices") -> None:
+    if not isinstance(prices, pd.Series):
+        raise TypeError(f"{name} must be a pandas Series of daily prices, got {type(prices).__name__}")
+    if not (prices.index.is_monotonic_increasing and prices.index.is_unique):
+        raise ValueError(f"{name} index must be strictly increasing, with no repeated dates: sort it and drop "
+                         "duplicates before calling")
+    values = prices.to_numpy(float)
+    bad = ~np.isfinite(values) | (values <= 0)
+    if bad.any():
+        i = int(bad.argmax())
+        raise ValueError(f"{name} have a missing or non-positive value ({values[i]}) on {prices.index[i]}: pass "
+                         "closing prices that are positive and finite, and drop dates before the series starts")
+
+
+def _int(name: str, value: int, low: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+        raise TypeError(f"{name} must be an integer number of days, got {value!r}")
+    if value < low:
+        raise ValueError(f"{name} must be at least {low}, got {value}")
+    return int(value)
+
+
+def _bands(enter: float, exit: float) -> None:
+    if not (np.isfinite(enter) and enter >= 0):
+        raise ValueError(f"enter band must be finite and >= 0 (a fraction: 0.04 is 4%), got {enter}")
+    if not (np.isfinite(exit) and 0 <= exit < 1):
+        raise ValueError(f"exit band must be finite and in [0, 1) (a fraction: 0.03 is 3%), got {exit}")
+
+
+def _kind(kind: str) -> None:
+    if kind not in ("sma", "ema"):
+        raise ValueError(f"kind must be 'sma' or 'ema', got {kind!r}")
+
+
+# ---------- the hysteresis state machine ----------
+
+def _hold(on: np.ndarray, off: np.ndarray, index: pd.Index) -> pd.Series:
+    """The state after each day: 1 where `on`, 0 where `off`, the previous state elsewhere, 0 before the first. `on`
+    and `off` must never both be true."""
+    state = pd.Series(np.where(on, 1.0, np.where(off, 0.0, np.nan)), index)
+    return state.ffill().fillna(0).astype(int)
+
+
+def band(value: pd.Series, reference: pd.Series, enter: float = 0.0, exit: float = 0.0) -> pd.Series:
+    """On above `reference · (1 + enter)`, off at or below `reference · (1 − exit)`, held in between, off at the start.
+
+    NaN in either series (the warm-up of an average) switches the state off, so it restarts from off afterwards.
+    `reference` must not be negative (the edges would cross)."""
+    for name, s in (("value", value), ("reference", reference)):
+        if not isinstance(s, pd.Series):
+            raise TypeError(f"{name} must be a pandas Series, got {type(s).__name__}")
+    if not value.index.equals(reference.index):
+        raise ValueError("value and reference must share the same index: align them before calling")
+    _bands(enter, exit)
+    if (reference < 0).any():
+        raise ValueError("reference is negative somewhere: the band edges are only ordered for a positive reference")
+    on = value > reference * (1 + enter)
+    off = ~(value > reference * (1 - exit))  # not "<=": a NaN must turn the state off
+    return _hold(on.to_numpy(), off.to_numpy(), value.index)
+
+
+# ---------- moving averages ----------
+
+def _average(prices: pd.Series, n: int, kind: str) -> pd.Series:
+    if kind == "sma":
+        return prices.rolling(n, min_periods=n).mean()
+    return prices.ewm(span=n, adjust=False, min_periods=n).mean()  # seeded on the first price, masked until n prices
+
+
+def sma(prices: pd.Series, n: int) -> pd.Series:
+    """Simple average of the last `n` closes; NaN until `n` closes exist."""
+    _check_prices(prices)
+    return _average(prices, _int("n", n, 1), "sma")
+
+
+def ema(prices: pd.Series, n: int) -> pd.Series:
+    """Exponential average with span `n` (alpha 2 / (n + 1)), seeded on the first close; NaN until `n` closes exist."""
+    _check_prices(prices)
+    return _average(prices, _int("n", n, 1), "ema")
+
+
+def ma_signal(prices: pd.Series, n: int, *, kind: str = "sma", enter: float = 0.0, exit: float = 0.0) -> pd.Series:
+    """1 while the close is above its `n`-day average by the `enter` / `exit` band (see `band`). `kind` is "sma" or
+    "ema". `ma_signal(px, 200)` is `px > px.rolling(200).mean()`; `enter=0.04, exit=0.03` is a +4% / −3% band."""
+    _check_prices(prices)
+    _int("n", n, 1)
+    _kind(kind)
+    return band(prices, _average(prices, n, kind), enter, exit)
+
+
+def cross_signal(prices: pd.Series, fast: int, slow: int, *, kind: str = "sma", enter: float = 0.0,
+                 exit: float = 0.0) -> pd.Series:
+    """1 while the `fast` average is above the `slow` one by the `enter` / `exit` band: the golden-cross rule."""
+    _check_prices(prices)
+    _int("fast", fast, 1)
+    _int("slow", slow, 1)
+    if fast >= slow:
+        raise ValueError(f"fast ({fast}) must be shorter than slow ({slow})")
+    _kind(kind)
+    return band(_average(prices, fast, kind), _average(prices, slow, kind), enter, exit)
+
+
+# ---------- rate of change ----------
+
+def roc(prices: pd.Series, n: int) -> pd.Series:
+    """Change over `n` days, `price / price[n days ago] − 1`; NaN for the first `n` days."""
+    _check_prices(prices)
+    return prices / prices.shift(_int("n", n, 1)) - 1
+
+
+def roc_signal(prices: pd.Series, n: int, *, threshold: float = 0.0) -> pd.Series:
+    """1 while the `n`-day change is strictly above `threshold` (a fraction); 0 during the warm-up."""
+    if not np.isfinite(threshold):
+        raise ValueError(f"threshold must be finite, got {threshold}")
+    return (roc(prices, n) > threshold).astype(int)
+
+
+# ---------- realized volatility ----------
+
+def realized_vol(prices: pd.Series, n: int, *, log: bool = False) -> pd.Series:
+    """Sample standard deviation (ddof 1) of the last `n` daily returns × √252, as a fraction (0.40 is 40%).
+
+    Simple returns by default; `log=True` uses log returns. The first value is on day `n`."""
+    _check_prices(prices)
+    _int("n", n, 2)
+    returns = np.log(prices).diff() if log else prices.pct_change()
+    return returns.rolling(n).std() * np.sqrt(TRADING_DAYS)
+
+
+def vol_signal(prices: pd.Series, n: int, cap: float, *, log: bool = False) -> pd.Series:
+    """1 while the `n`-day realized volatility is strictly below `cap` (a fraction); 0 during the warm-up."""
+    if not (np.isfinite(cap) and cap > 0):
+        raise ValueError(f"cap must be positive and finite (a fraction: 0.40 is 40%), got {cap}")
+    return (realized_vol(prices, n, log=log) < cap).astype(int)
+
+
+# ---------- Aroon ----------
+
+def aroon(prices: pd.Series, n: int) -> pd.DataFrame:
+    """Aroon up and down, 0 to 100, over the last `n + 1` closes: `(n − days since the high) / n · 100`, and the same
+    for the low. A tie goes to the most recent extreme. NaN until day `n`."""
+    _check_prices(prices)
+    _int("n", n, 1)
+    x = prices.to_numpy(float)
+    up, down = np.full(len(x), np.nan), np.full(len(x), np.nan)
+    if len(x) > n:
+        recent_first = sliding_window_view(x, n + 1)[:, ::-1]  # argmax picks the first hit: the most recent
+        up[n:] = (n - recent_first.argmax(axis=1)) / n * 100
+        down[n:] = (n - recent_first.argmin(axis=1)) / n * 100
+    return pd.DataFrame({"up": up, "down": down}, prices.index)
+
+
+def aroon_signal(prices: pd.Series, n: int, threshold: float) -> pd.Series:
+    """1 once the oscillator `up − down` is above `threshold`, 0 once it is at or below `−threshold`, held in
+    between; 0 through the warm-up. `0 <= threshold < 100`. The oscillator moves in steps of 100 / n, so it can sit
+    exactly on `−threshold` (the legacy rule turned off only below it)."""
+    if not (np.isfinite(threshold) and 0 <= threshold < 100):
+        raise ValueError(f"threshold must be in [0, 100), got {threshold}")
+    out = aroon(prices, n)
+    osc = out["up"] - out["down"]
+    return _hold((osc > threshold).to_numpy(), ~(osc > -threshold).to_numpy(), prices.index)
