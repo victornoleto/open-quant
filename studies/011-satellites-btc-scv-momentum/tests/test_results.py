@@ -131,3 +131,36 @@ def test_the_figures_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
     assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    b, n, d, g = SUMMARY["btc"]["headline"], SUMMARY["no_btc"]["headline"], SUMMARY["drift"], SUMMARY["role"]
+    mc, par, bs = SUMMARY["montecarlo"]["B4"]["10y"], SUMMARY["parity"], SUMMARY["bootstrap"]
+    s4 = mc["deltas"]["S4"]["0.05"]["p_mdd40"]
+    quoted = [f"{b['B4']['cagr']:.2%}", f"{b['B4_BTC5']['cagr']:.2%}", f"{b['SAT']['cagr']:.2%}", f"{b['SAT_ZROZ']['cagr']:.2%}", f"{n['FAC']['cagr']:.2%}", f"{n['B4']['cagr']:.2%}",
+              f"{b['B4_BTC5']['max_drawdown']:.1%}", f"{n['FAC']['max_drawdown']:.1%}", f"{n['B4']['max_drawdown']:.1%}", f"{b['B4_BTC5']['sharpe']:.2f}", f"{b['SAT']['sharpe']:.2f}",
+              f"{d['gain_b4_btc5'] * 100:+.2f}", f"{d['gain_b4_btc5n'] * 100:+.2f}", f"{d['share']:.0%}", f"{bs['btc']['B4_BTC5>B4']['p_better']:.3f}", f"{s4 * 100:+.2f}",
+              f"{g['whole']['tail_beta']['1%']['beta']:+.2f}", f"{g['corr_from']['corr']:.2f}", f"{par['n_comparable_within']} are within tolerance", f"{mc['cap'] * 100:.1f}%"]
+    assert [q for q in quoted if q not in report] == []
+    assert round(b["B4"]["max_drawdown"] - b["B4_BTC5"]["max_drawdown"], 4) == 0.0254 and n["FAC"]["max_drawdown"] - n["B4"]["max_drawdown"] < -0.07
+    assert "id: 1t343kn" in report and "second_post" in report and ("status: draft" in report or "status: published" in report)
+    assert "**The earlier answer, \"bitcoin 0%" in report and "## What changed vs the original post" in report and "## Due diligence of the funds of the satellites" in report
