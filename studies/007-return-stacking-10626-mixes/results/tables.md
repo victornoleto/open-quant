@@ -152,6 +152,13 @@
 | NOB | d_plus_1 | 13.1% | 0.60 | -47.0% | 10.1% | yes |
 | NOB | yearly_rebalance | 12.9% | 0.59 | -47.4% | 9.9% | yes |
 | NOB | daily_rebalance | 13.0% | 0.60 | -47.0% | 10.1% | yes |
+| EVEN | base | 13.4% | 0.62 | -46.3% | 10.6% | yes |
+| EVEN | no_cost | 13.4% | 0.62 | -46.3% | 10.6% | yes |
+| EVEN | cost_2x | 13.4% | 0.62 | -46.3% | 10.6% | yes |
+| EVEN | cost_3x | 13.3% | 0.62 | -46.3% | 10.5% | yes |
+| EVEN | d_plus_1 | 13.4% | 0.62 | -46.2% | 10.6% | yes |
+| EVEN | yearly_rebalance | 13.3% | 0.61 | -46.6% | 10.5% | yes |
+| EVEN | daily_rebalance | 13.4% | 0.62 | -46.1% | 10.6% | yes |
 | HALF | base | 13.6% | 0.61 | -46.4% | 11.0% | yes |
 | HALF | no_cost | 13.6% | 0.61 | -46.4% | 11.0% | yes |
 | HALF | cost_2x | 13.6% | 0.61 | -46.4% | 11.0% | yes |
@@ -181,17 +188,17 @@
 | C2 (track) | fail | pass | pass | pass | pass | fail | fail | fail |
 
 <!-- dsr_table -->
-| Portfolio | n (family) | DSR p (family) | DSR p (program) | PBO of its search space |
-|---|---:|---:|---:|---:|
-| ZMIX | 70252 | 0.592 | 0.592 | 0.877 |
-| ZAV | 70252 | 0.605 | 0.605 | 0.877 |
-| NOB | 70252 | 0.771 | 0.771 | 0.877 |
-| EVEN | 70252 | 0.736 | 0.736 | 0.877 |
-| HALF | 70252 | 0.757 | 0.758 | 0.877 |
-| REL | 70252 | 0.840 | 0.841 | 0.877 |
-| SPY | 70252 | 0.957 | 0.957 | 0.877 |
-| C1 (track) | 70252 | 0.882 | 0.882 | 0.869 |
-| C2 (track) | 70252 | 0.849 | 0.849 | 0.869 |
+| Portfolio | n (family) | DSR p (family) | DSR p (program) | PBO, 10,626 mixes | PBO, 938 rules |
+|---|---:|---:|---:|---:|---:|
+| ZMIX | 70252 | 0.592 | 0.592 | 0.877 | — |
+| ZAV | 70252 | 0.605 | 0.605 | 0.877 | — |
+| NOB | 70252 | 0.771 | 0.771 | 0.877 | — |
+| EVEN | 70252 | 0.736 | 0.736 | 0.877 | — |
+| HALF | 70252 | 0.757 | 0.758 | 0.877 | — |
+| REL | 70252 | 0.840 | 0.841 | 0.877 | — |
+| SPY | 70252 | 0.957 | 0.957 | 0.877 | — |
+| C1 (track) | 70252 | 0.882 | 0.882 | — | 0.869 |
+| C2 (track) | 70252 | 0.849 | 0.849 | — | 0.869 |
 
 <!-- verdict_table -->
 | Hypothesis | Measured | Result |
@@ -557,13 +564,13 @@
 | 231 mixes of RSST, GDE and ZROZ | 0.65 | 0.647 | 0.710 |
 
 <!-- parity_step7_table -->
-| Track | Post CAGR / Sharpe / max DD / CAGR after tax | Rebuilt CAGR / Sharpe (no risk-free) / max DD / CAGR after tax |
+| Track | Post CAGR / Sharpe / max DD / CAGR after tax | Rebuilt CAGR / Sharpe (monthly, excess) / max DD / CAGR after tax |
 |---|---|---|
-| C1 | 9.1% / 0.46 / -39% / 7.4% | 13.0% / 0.68 / -37% / 10.9% |
-| NOB | 15.2% / 0.80 / -47% / 14.4% | 14.5% / 0.74 / -47% / 13.7% |
-| C2 | 10.0% / 0.64 / -25% / 8.5% | 9.2% / 0.72 / -26% / 7.9% |
-| ZMIX | 13.6% / 0.83 / -32% / 12.6% | 13.3% / 0.84 / -32% / 12.2% |
-| SPY | 11.2% / 0.67 / -55% / 11.2% | 10.8% / 0.63 / -55% / 10.8% |
+| C1 | 9.1% / 0.46 / -39% / 7.4% | 13.0% / 0.65 / -37% / 10.9% |
+| NOB | 15.2% / 0.80 / -47% / 14.4% | 14.5% / 0.77 / -47% / 13.7% |
+| C2 | 10.0% / 0.64 / -25% / 8.5% | 9.2% / 0.58 / -26% / 7.9% |
+| ZMIX | 13.6% / 0.83 / -32% / 12.6% | 13.3% / 0.80 / -32% / 12.2% |
+| SPY | 11.2% / 0.67 / -55% / 11.2% | 10.8% / 0.65 / -55% / 10.8% |
 
 <!-- parity_step8_table -->
 | Portfolio | Post: wealth / ahead / worst / stretch | Parity | Rebuilt | Post half: wealth / worst | Parity half | Rebuilt half |

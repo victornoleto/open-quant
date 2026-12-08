@@ -346,6 +346,11 @@ def relative_search(fr: Frame, cols: tuple, cost: float, chunk: int = 8000) -> t
 def track_head(g: pd.Series, n: pd.Series, cash: pd.Series) -> dict:
     """A walk-forward track: the headline before and after the 15% tax (the curve `net` of the simulator pays it on the first session of the next year)."""
     gh, nh = R5.headline(g, cash), R5.headline(n, cash)
+    for h, s in ((gh, g), (nh, n)):                      # the post's Sharpe: monthly returns in excess of T-bills, annualised by the square root of 12
+        pos = np.unique(np.r_[0, SW.month_ends(s.index)])
+        eq, cm = s.to_numpy()[pos], cash.reindex(s.index).to_numpy()[pos]
+        ex = eq[1:] / eq[:-1] - cm[1:] / cm[:-1]
+        h["sharpe_post"] = float(ex.mean() / ex.std(ddof=1) * np.sqrt(12))
     return {"gross": gh, "net": nh, "cagr_after_tax": nh["cagr"], "sharpe_after_tax": nh["sharpe"]}
 
 
@@ -841,7 +846,7 @@ def periods_table(s: dict) -> str:
 
 def robustness_table(s: dict) -> str:
     rows = []
-    for n in ("ZMIX", "ZAV", "NOB", "HALF", "REL"):
+    for n in ("ZMIX", "ZAV", "NOB", "EVEN", "HALF", "REL"):
         for k, r in s["strategies"][n]["robustness"].items():
             rows.append({"Portfolio": n, "Variant": k, "CAGR": r["cagr"], "Sharpe (excess)": r["sharpe"], "Max DD": r["max_drawdown"], "10y 5th pct": r["rolling_10y_p5"],
                          "Both vs SPY": _yn(r["dual_vs_spy"]["dual"])})
@@ -859,12 +864,12 @@ def gates_table(s: dict) -> str:
 
 def dsr_table(s: dict) -> str:
     rows = [{"Portfolio": n, "n (family)": v["gates"]["detail"]["dsr"]["n_trials_family"], "DSR p (family)": v["gates"]["detail"]["dsr"]["p_value_family"],
-             "DSR p (program)": v["gates"]["detail"]["dsr"]["p_value_program"], "PBO of its search space": s["pbo"]["mixes_10626"]["pbo"]} for n, v in s["strategies"].items() if "gates" in v]
+             "DSR p (program)": v["gates"]["detail"]["dsr"]["p_value_program"], "PBO, 10,626 mixes": s["pbo"]["mixes_10626"]["pbo"], "PBO, 938 rules": None} for n, v in s["strategies"].items() if "gates" in v]
     for n, v in s["dynamic"]["gates"].items():
         d = v["detail"]["dsr"]
         rows.append({"Portfolio": f"{n} (track)", "n (family)": d["n_trials_family"], "DSR p (family)": d["p_value_family"], "DSR p (program)": d["p_value_program"],
-                     "PBO of its search space": s["dynamic"]["pbo"]["n_blocks_10"]["pbo"]})
-    return markdown_table(rows, list(rows[0]), {"DSR p (family)": "{:.3f}", "DSR p (program)": "{:.3f}", "PBO of its search space": "{:.3f}"})
+                     "PBO, 10,626 mixes": None, "PBO, 938 rules": s["dynamic"]["pbo"]["n_blocks_10"]["pbo"]})
+    return markdown_table(rows, list(rows[0]), {"DSR p (family)": "{:.3f}", "DSR p (program)": "{:.3f}", "PBO, 10,626 mixes": "{:.3f}", "PBO, 938 rules": "{:.3f}"})
 
 
 def verdict_table(s: dict) -> str:
@@ -1138,7 +1143,7 @@ def parity_step7_table(s: dict) -> str:
     for n, (cagr, sh, mdd, tax) in POST19["step7"].items():
         t = s["dynamic"]["tracks"][n]
         rows.append({"Track": n, "Post CAGR / Sharpe / max DD / CAGR after tax": f"{cagr:.1%} / {sh:.2f} / {mdd:.0%} / {tax:.1%}",
-                     "Rebuilt CAGR / Sharpe (no risk-free) / max DD / CAGR after tax": f"{t['gross']['cagr']:.1%} / {t['gross']['sharpe_rf0']:.2f} / {t['gross']['max_drawdown']:.0%} / {t['cagr_after_tax']:.1%}"})
+                     "Rebuilt CAGR / Sharpe (monthly, excess) / max DD / CAGR after tax": f"{t['gross']['cagr']:.1%} / {t['gross']['sharpe_post']:.2f} / {t['gross']['max_drawdown']:.0%} / {t['cagr_after_tax']:.1%}"})
     return markdown_table(rows, list(rows[0]))
 
 

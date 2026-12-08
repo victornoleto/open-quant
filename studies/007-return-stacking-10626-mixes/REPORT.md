@@ -18,13 +18,11 @@ related: [006-return-stacked-core, 005-beat-spy-static-stacks, 003-ntsx-gde-shoo
 
 **TL;DR**
 
-- All eight registered bars pass, and every one was set after reading the post's numbers, so they test the rebuild, not the claim. Over 1999-12-31 to 2026-11-27 the 40/35/25 mix (ZMIX: RSST 40 / GDE 35 / ZROZ 25) has a CAGR of 12.12% against SPY's 8.11% (+4.01 points) and a maximum drawdown of -31.5% against -55.1% (23.6 points shallower). The paired Sharpe difference is +0.267 (0.668 against 0.400), p = 0.027 (Jobson-Korkie-Memmel) and 0.025 (bootstrap), with a 95% interval of 0.001 to 0.522: a real edge on this history, measured loosely.
-- The edge is wide, not a point: 97.3% of the 10,626 mixes of RSST, GDE, ZROZ, AVUV and SPMO in steps of 5% (10,342) beat SPY on both criteria (the post says 95.5%). It thins at the edges, where a mix holds no ZROZ (93.8%) or more than half in it (78.7%), and it depends on the premium of the diversifiers: with half of it 89.5% still beat SPY on both, with none 40.5% do, and 96.4% still have a shallower drawdown.
-- The five main mixes keep a CAGR above SPY's with half the premium (9.8% to 11.0%) and a shallower drawdown with none (-32.9% to -49.9% against -55.1%); with none, their CAGR is 7.6% to 8.6%, level with SPY's 8.1%. Gold carries most of it: the premium haircut is 3.4% a year for gold at half.
-- A 2x ZROZ or TMF sleeve in place of the 25% ZROZ adds 0.45 points of CAGR at best (12.57% against 12.12%), lowers the Sharpe (0.634 and 0.615 against 0.668) and loses 28.3% and 30.0% in calendar 2022 against 17.1%. In bootstrap paths at half the premium, the chance that the maximum drawdown is worse than SPY's is 2.4% for ZMIX and 1.4% for ZAV, and 45.1%, 54.6% and 57.2% for NOB_SSO, R30G60S10 and R10G90.
-- Picking the best of the 10,626 is overfit: the probability of backtest overfitting is 0.877 (the post says 0.92; a parity run on the post's window gives 0.742, still above the 0.5 bar). The deflated Sharpe at the family's n of 70,252 is 0.592 for ZMIX and no portfolio, SPY included, passes the five required gates: by the study's own gates no mix here is a deployable edge.
-- The 938 rebuilt dynamic rules lose to the fixed mixes out of sample (2006-2026, 5 bps, D+1, 15% tax): the track that re-picks the best CAGR rule each December makes 10.89% after tax against 13.73% for NOB, and the track that re-picks by Sharpe has a Sharpe of 0.498 against ZMIX's 0.681; the PBO of the 938 rules is 0.869. The rule that wins in hindsight over the full window (mom_rel, 17.1%) is not the one chosen year by year.
-- In the SPY-relative lens, ZUPRO (RSST 40 / GDE 30 / ZROZ 20 / UPRO 10) has its longest stretch behind SPY at 36 months against 120 for ZAV, and the best of 53,130 mixes with a worst point no deeper than -15% (RSST 5 / GDE 50 / SPMO 35 / UPRO 10) holds 10% in UPRO and ends at 2.08 times SPY's wealth. Both lenses are right; they answer different questions, and the relative one is sensitive to the premium (half: 1.50 times).
+- All eight registered bars pass, but each was set after reading the post's numbers, so they test the rebuild, not the claim. Over 1999-12-31 to 2026-11-27 the 40/35/25 mix (ZMIX: RSST 40 / GDE 35 / ZROZ 25) has a CAGR of 12.12% against SPY's 8.11% and a maximum drawdown of -31.5% against -55.1%; the paired Sharpe difference is +0.267 (0.668 against 0.400), p = 0.027 (Jobson-Korkie-Memmel) and 0.025 (bootstrap), with a 95% interval of 0.001 to 0.522: a real edge on this history, measured loosely. It is wide, not a point: 97.3% of the 10,626 mixes of RSST, GDE, ZROZ, AVUV and SPMO in steps of 5% beat SPY on both criteria (the post says 95.5%), thinning where a mix holds no ZROZ (93.8%) or more than half in it (78.7%).
+- It depends on the premium the diversifiers earned in 2000-2026, mostly gold. With half of it the five main mixes make 9.8% to 11.0% (SPY 8.1%) and 89.5% of the 10,626 still win on both criteria; with none they make 7.6% to 8.6%, level with SPY, 40.5% of the 10,626 win on both and 96.4% still have a shallower drawdown. A 2x ZROZ or TMF sleeve in place of the 25% ZROZ adds 0.45 points of CAGR at best, lowers the Sharpe and loses 28.3% and 30.0% in 2022 against 17.1%. In bootstrap paths at half the premium the chance of a drawdown worse than SPY's is 2.4% for ZMIX and 1.4% for ZAV, and 45.1%, 54.6% and 57.2% for NOB_SSO, R30G60S10 and R10G90.
+- Picking the best of the 10,626 is overfit: the probability of backtest overfitting is 0.877 (the post says 0.92; a parity run on the post's window gives 0.742, still above the 0.5 bar). The deflated-Sharpe p at the family's n of 70,252 is 0.592 for ZMIX, and no portfolio, SPY included, passes the five required gates (the deflated Sharpe and the PBO fail for every one): by the study's own gates no mix here is a deployable edge.
+- The 938 rebuilt dynamic rules lose to the fixed mixes out of sample (2006-2026, 5 bps, D+1, 15% tax): the track that re-picks the best CAGR rule each December makes 10.89% after tax against 13.73% for NOB, the track that re-picks by Sharpe has a Sharpe of 0.498 against ZMIX's 0.681, and the PBO of the 938 rules is 0.869. The rule that wins in hindsight over the full window (mom_rel, 17.1%) is C1's pick in only 7 of 21 Decembers, from 2017 on.
+- In the SPY-relative lens, ZUPRO (RSST 40 / GDE 30 / ZROZ 20 / UPRO 10) has its longest stretch behind SPY at 36 months against 120 for ZAV, and the best of 53,130 mixes with a worst point no deeper than -15% (RSST 5 / GDE 50 / SPMO 35 / UPRO 10) holds 10% in UPRO and ends at 2.08 times SPY's wealth; at half the premium that falls to 1.50 times. The post's search result (REL, 2.01 times) is not reproduced exactly, and the winner holds 35% of SPMO, a proxy before 2015.
 
 ## Why
 
@@ -126,7 +124,7 @@ Seven more portfolios of the post, the single funds and the variants:
 | SPMO100 | SPMO 100 | 12.01% | 0.58 | -45.80% | 2.1% | +3.90 | +9.35 |
 | ZROZ100 | ZROZ 100 | 5.05% | 0.24 | -65.52% | -6.0% | -3.06 | -10.38 |
 
-ZMIX has the shallowest drawdown among the named mixes (-31.5%) and the highest Sharpe of the five (0.668, ZAV 0.664); the no-bond mixes buy 1 to 1.5 points of CAGR with 15 points of drawdown. REL, the post's best mix for the relative lens, does not beat SPY on drawdown from a peak (-55.9% against -55.1%).
+ZMIX has the shallowest drawdown among the named mixes (-31.5%) and the highest Sharpe of the five (0.668, ZAV 0.664); the no-bond mixes buy 0.9 to 1.5 points of CAGR with 15 points of drawdown. REL, the post's best mix for the relative lens, does not beat SPY on drawdown from a peak (-55.9% against -55.1%).
 
 | Portfolio | CAGR gap vs SPY (pp) | Max DD gap vs SPY (pp) | Better CAGR | Shallower DD | Both |
 |---|---:|---:|---|---|---|
@@ -250,7 +248,7 @@ By decade, ZMIX beats SPY on both criteria in the 2000s and to 2019, and not in 
 | Max DD | -0.514 | -0.401 | -0.279 |
 | Sharpe (excess) | 0.540 | 0.638 | 0.704 |
 
-By the weight of ZROZ the picture is the one of the figure: without bonds a mix is deeper (median -48.4%) and 93.8% still win; 20% to 50% of ZROZ gives shallower drawdowns (-33.6% and -30.1%) and every mix wins; beyond 55% the bonds take over and the CAGR median falls to 8.9%:
+By the weight of ZROZ the picture is the one of the figure: without bonds a mix is deeper (median -48.4%) and 93.8% still win; 20% to 50% of ZROZ gives shallower drawdowns (-33.6% and -30.1%) and every mix wins; from 55% the bonds take over and the CAGR median falls to 8.9%:
 
 | ZROZ weight | Mixes | Beat SPY on both | Median CAGR | Median max DD |
 |---|---:|---:|---:|---:|
@@ -260,7 +258,7 @@ By the weight of ZROZ the picture is the one of the figure: without bonds a mix 
 | 35-50% | 1665 | 100.0% | 10.5% | -30.1% |
 | 55-100% | 715 | 78.7% | 8.9% | -39.8% |
 
-The top mixes by CAGR are corners of gold (GDE 100%: 14.69%, -52.7%); by Sharpe they hold 30% of ZROZ and 55% to 60% of momentum and small-cap value, with a CAGR near 11.6%:
+The top mixes by CAGR are corners of gold (GDE 100%: 14.69%, -52.7%); by Sharpe they hold 30% of ZROZ, 40% to 50% of small-cap value and momentum and no RSST, with a CAGR near 11.6%:
 
 | Ranked by | Rank | Weights | CAGR | Max DD | Sharpe (excess) |
 |---|---:|---|---:|---:|---:|
@@ -443,7 +441,7 @@ Picked in hindsight over the out-of-sample window, a rule does much better than 
 | ml | 6 | 13.6% | 11.6% | 0.68 | 0.54 |
 | all | 938 | 19.9% | 13.0% | 0.84 | 0.59 |
 
-The rule the post singles out (a regime switch: R40G60 when SPY is above its 8-month average, ZMIX otherwise) makes 15.16% over the full window with a Sharpe of 0.74 and a drawdown of -31.6%. A block permutation test of the order of its monthly weights (Sharpe with no risk-free deduction: 0.84 against a permuted median of 0.72) gives p = 0.004, where the post reports 0.03; the timing is not nothing, but the test is for one rule singled out after the fact, so its p ignores the search. Counted at the family's n, its deflated Sharpe p is 0.490 and it passes three of the five required gates (walk-forward, bootstrap, cost stress), failing the deflated Sharpe, the last 12 months and the last 3 months.
+The rule the post singles out (a regime switch: R40G60 when SPY is above its 8-month average, ZMIX otherwise) makes 15.16% over the full window with a Sharpe of 0.74 and a drawdown of -31.6%. A block permutation test of the order of its monthly weights (Sharpe with no risk-free deduction: 0.84 against a permuted median of 0.72) gives p = 0.004, where the post reports 0.03; the timing is not nothing, but the test is for one rule singled out after the fact, so its p ignores the search. Counted at the family's n, its deflated-Sharpe p is 0.490 and it passes three of the five required gates (walk-forward, bootstrap, cost stress), failing the deflated Sharpe and the PBO (and, outside the required five, the monitoring gates of the last 12 and 3 months).
 
 | Rule | CAGR | Sharpe (excess) | Max DD | DSR p (family) | Permutation p (Sharpe) | Permutation median Sharpe | Gates passed (required) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -516,6 +514,13 @@ Of the 53,130 mixes, 14.9% keep a worst point of -15% or better, and 24.0% of -1
 | NOB | d_plus_1 | 13.1% | 0.60 | -47.0% | 10.1% | yes |
 | NOB | yearly_rebalance | 12.9% | 0.59 | -47.4% | 9.9% | yes |
 | NOB | daily_rebalance | 13.0% | 0.60 | -47.0% | 10.1% | yes |
+| EVEN | base | 13.4% | 0.62 | -46.3% | 10.6% | yes |
+| EVEN | no_cost | 13.4% | 0.62 | -46.3% | 10.6% | yes |
+| EVEN | cost_2x | 13.4% | 0.62 | -46.3% | 10.6% | yes |
+| EVEN | cost_3x | 13.3% | 0.62 | -46.3% | 10.5% | yes |
+| EVEN | d_plus_1 | 13.4% | 0.62 | -46.2% | 10.6% | yes |
+| EVEN | yearly_rebalance | 13.3% | 0.61 | -46.6% | 10.5% | yes |
+| EVEN | daily_rebalance | 13.4% | 0.62 | -46.1% | 10.6% | yes |
 | HALF | base | 13.6% | 0.61 | -46.4% | 11.0% | yes |
 | HALF | no_cost | 13.6% | 0.61 | -46.4% | 11.0% | yes |
 | HALF | cost_2x | 13.6% | 0.61 | -46.4% | 11.0% | yes |
@@ -531,7 +536,7 @@ Of the 53,130 mixes, 14.9% keep a worst point of -15% or better, and 24.0% of -1
 | REL | yearly_rebalance | 13.5% | 0.57 | -53.1% | 9.4% | yes |
 | REL | daily_rebalance | 13.5% | 0.56 | -55.3% | 9.2% | no |
 
-- **Gates**: no portfolio, SPY included, passes the five required gates (the deflated Sharpe at n = 70,252 and the last three months), and the PBO gate fails in every search space. The deflated Sharpe is a floor, since the named mixes were chosen by the post after seeing the data and those looks are in no ledger of this program; the power table's nearest cell (20 years, Sharpe 0.5, n of 100,000) passes the required gates in 0 of 1,000 simulations, so the verdict is a property of the n, not only of these mixes.
+- **Gates**: no portfolio, SPY included, passes the five required gates: the deflated Sharpe at n = 70,252 and the PBO fail for every one (and the monitoring gate of the last three months fails as well). The deflated Sharpe is a floor, since the named mixes were chosen by the post after seeing the data and those looks are in no ledger of this program; the power table's nearest cell (20 years, Sharpe 0.5, n of 100,000) passes the required gates in 0 of 1,000 simulations, so the verdict is a property of the n, not only of these mixes.
 
 | Portfolio | dsr | walk_forward | bootstrap | cost_stress | oos_block | forward_stress | pbo | Required 5 |
 |---|---|---|---|---|---|---|---|---|
@@ -545,24 +550,24 @@ Of the 53,130 mixes, 14.9% keep a worst point of -15% or better, and 24.0% of -1
 | C1 (track) | fail | pass | pass | pass | pass | fail | fail | fail |
 | C2 (track) | fail | pass | pass | pass | pass | fail | fail | fail |
 
-| Portfolio | n (family) | DSR p (family) | DSR p (program) | PBO of its search space |
-|---|---:|---:|---:|---:|
-| ZMIX | 70252 | 0.592 | 0.592 | 0.877 |
-| ZAV | 70252 | 0.605 | 0.605 | 0.877 |
-| NOB | 70252 | 0.771 | 0.771 | 0.877 |
-| EVEN | 70252 | 0.736 | 0.736 | 0.877 |
-| HALF | 70252 | 0.757 | 0.758 | 0.877 |
-| REL | 70252 | 0.840 | 0.841 | 0.877 |
-| SPY | 70252 | 0.957 | 0.957 | 0.877 |
-| C1 (track) | 70252 | 0.882 | 0.882 | 0.869 |
-| C2 (track) | 70252 | 0.849 | 0.849 | 0.869 |
+| Portfolio | n (family) | DSR p (family) | DSR p (program) | PBO, 10,626 mixes | PBO, 938 rules |
+|---|---:|---:|---:|---:|---:|
+| ZMIX | 70252 | 0.592 | 0.592 | 0.877 | — |
+| ZAV | 70252 | 0.605 | 0.605 | 0.877 | — |
+| NOB | 70252 | 0.771 | 0.771 | 0.877 | — |
+| EVEN | 70252 | 0.736 | 0.736 | 0.877 | — |
+| HALF | 70252 | 0.757 | 0.758 | 0.877 | — |
+| REL | 70252 | 0.840 | 0.841 | 0.877 | — |
+| SPY | 70252 | 0.957 | 0.957 | 0.877 | — |
+| C1 (track) | 70252 | 0.882 | 0.882 | — | 0.869 |
+| C2 (track) | 70252 | 0.849 | 0.849 | — | 0.869 |
 
 - **SPMO proxy without its intercept**: with alpha set to zero the share of the 10,626 that beat SPY on both is 96.8% (97.3% with the intercept); the bar holds.
 - **16-block PBO**: 0.833 for the 1,771 mixes without ZROZ, 0.687 for the 231 and 0.914 for the 938 rules, all above 0.5.
 
 ## What changed vs the original post
 
-"Parity" is the same pipeline over the post's window (to 2026-09-30) and weights, with this study's fund series; it separates the effect of the window from the effect of the data. Where the post and the parity run differ the cause is the series (mainly the SPMO proxy), where parity and the rebuilt run differ the cause is the two months from 2026-10-01 to 2026-11-27, in which ZMIX lost 10.6% in the last three months.
+"Parity" is the same pipeline over the post's window (to 2026-09-30) and weights, with this study's fund series; it separates the effect of the window from the effect of the data. Where the post and the parity run differ the cause is the series (mainly the SPMO proxy); where parity and the rebuilt run differ the cause is the two months from 2026-10-01 to 2026-11-27 (ZMIX's end multiple falls from 23.4 to 21.7, about -7%) and the 5 bps a side that the parity run, like the post's steps 1 to 6, does not charge (0.5% of the end multiple).
 
 Steps 1 and 2: the mixes that do not hold SPMO match the post within the registered tolerances (CAGR 0.3 points, Sharpe 0.03, drawdown 2 points) on the post's window. EVEN does not (CAGR 14.0% against 13.6%) and SPMO alone does not (CAGR 12.9% against 9.0%, drawdown -45.8% against -61.9%): the post's SPMOSIM is not in the store, and the proxy is a regression on the real fund that ran 19.2% a year since 2015, with an intercept of 3.1% a year.
 
@@ -683,15 +688,15 @@ Step 6, the PBO. All three spaces are above 0.5 in the post, in the parity run a
 | 1,771 mixes without ZROZ | 0.8 | 0.635 | 0.730 |
 | 231 mixes of RSST, GDE and ZROZ | 0.65 | 0.647 | 0.710 |
 
-Step 7, the dynamic rules. Both runs agree on the direction: C1 trails NOB and C2's Sharpe trails ZMIX's. The size differs: the post's C1 (9.1% before tax) is 6 points below its NOB (15.2%), the rebuilt C1 (13.0%) is 1.6 points below NOB (14.5%); C2's Sharpe is 0.64 against 0.83 in the post and 0.72 against 0.84 here (both without a risk-free deduction). The cause is not isolated: the rules are rebuilt in numpy with exact optimisers where the post used SLSQP, and 938 of the 944 are rebuilt. The post's PBO of C1 and C2 (0.58 and 0.83) is for a different selection than the PBO of the 938 rules (0.869) read here.
+Step 7, the dynamic rules. Both runs agree on the direction: C1 trails NOB and C2's Sharpe trails ZMIX's. The size differs: the post's C1 (9.1% before tax) is 6 points below its NOB (15.2%), the rebuilt C1 (13.0%) is 1.6 points below NOB (14.5%); C2's Sharpe is 0.64 against 0.83 in the post and 0.58 against 0.80 here (monthly, excess of T-bills, in both). The cause is not isolated: the rules are rebuilt in numpy with exact optimisers where the post used SLSQP, and 938 of the 944 are rebuilt. The post's PBO of C1 and C2 (0.58 and 0.83) is for a different selection than the PBO of the 938 rules (0.869) read here.
 
-| Track | Post CAGR / Sharpe / max DD / CAGR after tax | Rebuilt CAGR / Sharpe (no risk-free) / max DD / CAGR after tax |
+| Track | Post CAGR / Sharpe / max DD / CAGR after tax | Rebuilt CAGR / Sharpe (monthly, excess) / max DD / CAGR after tax |
 |---|---|---|
-| C1 | 9.1% / 0.46 / -39% / 7.4% | 13.0% / 0.68 / -37% / 10.9% |
-| NOB | 15.2% / 0.80 / -47% / 14.4% | 14.5% / 0.74 / -47% / 13.7% |
-| C2 | 10.0% / 0.64 / -25% / 8.5% | 9.2% / 0.72 / -26% / 7.9% |
-| ZMIX | 13.6% / 0.83 / -32% / 12.6% | 13.3% / 0.84 / -32% / 12.2% |
-| SPY | 11.2% / 0.67 / -55% / 11.2% | 10.8% / 0.63 / -55% / 10.8% |
+| C1 | 9.1% / 0.46 / -39% / 7.4% | 13.0% / 0.65 / -37% / 10.9% |
+| NOB | 15.2% / 0.80 / -47% / 14.4% | 14.5% / 0.77 / -47% / 13.7% |
+| C2 | 10.0% / 0.64 / -25% / 8.5% | 9.2% / 0.58 / -26% / 7.9% |
+| ZMIX | 13.6% / 0.83 / -32% / 12.6% | 13.3% / 0.80 / -32% / 12.2% |
+| SPY | 11.2% / 0.67 / -55% / 11.2% | 10.8% / 0.65 / -55% / 10.8% |
 
 Step 8, the relative lens. Final wealth matches the post within 5%, the worst point within one point and the longest stretch exactly; the share of windows ahead does not (ZAV 77% against the post's 90%, up to 13 points off): its definition is not reproduced and the cause is not resolved.
 
@@ -704,7 +709,7 @@ Step 8, the relative lens. Final wealth matches the post within 5%, the worst po
 | REL | 2.01 / 99% / -15% / 40 | 1.93 / 97% / -15% / 40 | 1.92 / 97% / -15% / 40 | 1.46 / -20% | 1.42 / -20% | 1.45 / -19% |
 | R40G50U10 | 2.16 / 99% / -17% / 58 | 2.06 / 95% / -17% / 58 | 2.05 / 96% / -17% / 58 | 1.52 / -24% | 1.48 / -24% | 1.51 / -23% |
 
-Comments of the post:
+Comments of the post. None of the differences below is isolated. The likeliest sources are series: the 1972-1999 rows run on the store's pre-2000 simulations, and the post's UPRO is a 3x simulation of SPY with a financing cost modelled separately (its own note), where here UPRO pays 0.91% a year before launch:
 
 | Comment | Post | Rebuilt |
 |---|---|---|
@@ -715,6 +720,10 @@ Comments of the post:
 | 10.1: SPY, 1972-1999 (CAGR, max DD) | 14.0% / -43% | 14.0% / -45% |
 | 10.1: 40SPY/35GDE/25ZROZ, 1972-1999 (CAGR, max DD) | 13.9% / -34% | 13.7% / -40% |
 | 10.1: 50SPY/50GDE, 1972-1999 (CAGR, max DD) | 14.2% / -42% | 14.2% / -45% |
+
+Step 7, the static controls (re-picking a fixed mix every December among the 10,626). The post finds the C1 control (10.8%) above its dynamic C1 (9.1%) and the C2 control's Sharpe (0.58) below the dynamic one (0.64), and both processes beating their fixed mix in only 2 of 8 sub-blocks. Here the C1 control (10.1% before tax) is below the dynamic C1 (13.0%), reversing the post's order, the C2 control's Sharpe (0.54) is below the dynamic one (0.58), as in the post, and C1 beats NOB in 3 of 8 blocks, C2 beats ZMIX in 2 of 8. The cause of the reversal is not isolated (the rebuilt dynamic C1 is the one that differs most from the post).
+
+Step 8, the searches. The post's uncapped winner is 75 GDE / 25 UPRO (2.53 times SPY's wealth, a worst point of -37%); here it is 80 GDE / 20 UPRO (2.35 times, -29.4%). With a cap on the worst point the post finds R40G50U10 (-18%, 2.16 times) and REL (-15%, 2.01 times); here the winners are RSST 5 / GDE 60 / SPMO 25 / UPRO 10 (2.15 times) and RSST 5 / GDE 50 / SPMO 35 / UPRO 10 (2.08 times). The post's search with ZROZ ends at 2.17 times; here 2.09 (cap -18%) and 1.99 (cap -15%). The capped winners hold 25% to 35% of SPMO, which before 2015 is the proxy with a 3.08% a year intercept, and the post's winners sit near RSST 35 to 45; the search was not re-run with the intercept set to zero, so the proxy is the probable cause but it is not shown.
 
 Other differences:
 
@@ -728,35 +737,16 @@ Other differences:
 | Six gradient-boosting rules | in the 944 | not rebuilt, counted in the family's n | no scikit-learn in the workspace; the six are one ledger line |
 | Finalist bootstrap and the 1990-1999 holdout of step 7 | reported (the holdout inconclusive) | not rebuilt | outside the eight registered bars |
 | Optimisers of the dynamic rules | SLSQP | exact active-set solvers | exact and fast, but the rules are not the same numbers |
+| Optimisers of the registration | not stated | `meta.yaml` says "projected gradient on the capped simplex" | the code solves every long-only problem exactly by active-set enumeration (Newton for ERC), checked against brute force in the tests; a deviation from the registered description of the method, not of the rule grid |
 | Hypotheses | none | eight bars | registered before the first run, after reading the post |
 
 ## Conclusion / what I'd run
 
-The static result stands on this history: a mix of RSST, GDE and long bonds beats SPY on CAGR and on drawdown from a peak, in 97% of the 10,626 mixes, and keeps most of the drawdown protection with none of the premium. It stops there. The premium the post borrows from the past (gold above all) is worth about two points a year, the best of the 10,626 is picked by noise (PBO 0.88), the gates fail for every portfolio at the family's n, and no dynamic rule survives walk-forward. If I held one, it would be ZMIX or ZAV at their weights, with the bonds, and with the expectation of the half-premium column (9.8% to 10.0% a year, a drawdown near -32% to -36%), not of the headline. For the relative lens, ZUPRO (a 10% UPRO slice on ZAV) is the version that keeps the stretch behind SPY short without giving up the bonds; REL is the one that wins the lens by giving up the drawdown. I would not tune weights, add 2x ZROZ or TMF, add SSO, or rotate.
+The static result stands on this history: a mix of RSST, GDE and long bonds beats SPY on CAGR and on drawdown from a peak, in 97% of the 10,626 mixes, and keeps most of the drawdown protection with none of the premium. It stops there. The premium the post borrows from the past (gold above all) is worth 2.2 to 2.6 points a year at half and 4.4 to 5.1 at full, the best of the 10,626 is picked by noise (PBO 0.88), the gates fail for every portfolio at the family's n, and no dynamic rule survives walk-forward. If I held one, it would be ZMIX or ZAV at their weights, with the bonds, and with the expectation of the half-premium column (9.8% to 10.0% a year, a drawdown near -32% to -36%), not of the headline. For the relative lens, ZUPRO (a 10% UPRO slice on ZAV) is the version that keeps the stretch behind SPY short without giving up the bonds; REL is the one that wins the lens by giving up the drawdown. I would not tune weights, add 2x ZROZ or TMF, add SSO, or rotate.
 
 Not financial advice.
 
-## Caveats
-
-- **The deflated Sharpe and the PBO are floors.** The named mixes were chosen by the post after seeing the data and are not in the ledger; the six gradient-boosting rules are counted but not rebuilt; the eight bars were set knowing the post's numbers, so a pass confirms the rebuild, not the claim.
-- **SPMO before 2015 is a proxy**: R2 0.24 daily, correlation 0.916 monthly, a 3.08% a year intercept that flatters it, and a tracking error of 7.2% a year against the real fund. The 0.97 share with no intercept is the lower bound on that choice.
-- **Most of the history is simulated**: RSST launched in 2023 and GDE in 2022; before that they are RSSTSIM and GDESIM. The AVUV simulation is 3 points a year below the real fund over the overlap.
-- **The window is one path**: 26.9 years with about 2.6 independent 10-year windows. The 2000s (SPY at -0.9% a year) carry the full-window result, and gold made 9.85% a year over the window against inflation's 2.62%, a decade of gold that may not repeat.
-- **Taxes are Brazilian** (a flat 15% on realised gains, in step 7 only); steps 1 to 6 carry none. UPRO, TMF, SSO and 2x ZROZ are in the study as sleeves in historical or synthetic series only, and none of them is a fund this study recommends holding: TMF and SSO are leveraged ETFs with daily resets whose multi-year paths differ from three and two times the index; the 2x ZROZ sleeve has no real fund behind it.
-- **A gold-heavy history sets the premium haircut**: the baseline of each leg (CPI, cash, SPY) is a choice, and the drag is constant, so the haircut does not model a regime.
-
-## Reproduce
-
-```
-systemd-run --user --scope -p MemoryMax=10G uv run python studies/007-return-stacking-10626-mixes/src/run.py
-uv run pytest studies/007-return-stacking-10626-mixes/tests
-```
-
-The run takes about two minutes and stays under 10 GB; `results/summary.json`, `results/tables.md` and the figures in `assets/` are byte-identical across runs (checked twice). The tables of this report are the ones of `results/tables.md`.
-
-## Due diligence on the funds
-
-Each fund the study keeps in a portfolio, read on 2026-12-08. Yahoo Finance prints no as-of label next to its expense ratio and net assets; its price on those pages is the 2026-12-07 close and they are read on the day of this report.
+**Fund due diligence (Rule 6).** Each fund the study keeps in a portfolio, read on 2026-12-08. Yahoo Finance prints no as-of label next to its expense ratio and net assets; its price on those pages is the 2026-12-07 close and they are read on the day of this report.
 
 | Fund | Role | Expense ratio | Net assets | Inception | Source | What to watch |
 |---|---|---:|---:|---|---|---|
@@ -768,6 +758,27 @@ Each fund the study keeps in a portfolio, read on 2026-12-08. Yahoo Finance prin
 | UPRO | the 10% leveraged slice (ZUPRO, REL) | 0.88% (gross and net; contractual waiver through 2027-09-30) | $4.57B, Snapshot of 2026-12-07 | 2009-06-25 | [ProShares UPRO page](https://www.proshares.com/our-etfs/leveraged-and-inverse/upro), 2026-12-07 | 3x of the daily S&P 500 return: returns over other holding periods differ materially; a 30-day median spread of 0.04%; the study deducts 0.91% before launch |
 
 The issuer pages of RSST, AVUV and ZROZ returned 404 on 2026-12-08, so their figures are the aggregator's. The ZROZ index is the ICE BofA Long U.S. Treasury Principal STRIPS Index at 80% or more of assets, and the 2009 launch date is that of Yahoo's page.
+
+TMF, SSO and the synthetic 2x ZROZ appear only as historical or simulated series (sleeves tested and rejected, or variants of the post); none is recommended or held here, so none has a fund due diligence.
+
+## Caveats
+
+- **The deflated Sharpe and the PBO are floors.** The named mixes were chosen by the post after seeing the data and are not in the ledger; the six gradient-boosting rules are counted but not rebuilt; the eight bars were set knowing the post's numbers, so a pass confirms the rebuild, not the claim.
+- **SPMO before 2015 is a proxy**: R2 0.24 daily, correlation 0.916 monthly, a 3.08% a year intercept that flatters it, and a tracking error of 7.2% a year against the real fund. The 96.8% share with no intercept is a sensitivity, not a bound. The intercept is the fund's 2015-2026 outperformance projected back over 2000-2015, which looks ahead of the data it is applied to; it feeds the 10,626 grid, the dynamic rules and the 53,130 search alike.
+- **Most of the history is simulated**: RSST launched in 2023 and GDE in 2022; before that they are RSSTSIM and GDESIM. The AVUV simulation is 3 points a year below the real fund over the overlap.
+- **The window is one path**: 26.9 years with about 2.6 independent 10-year windows. The 2000s (SPY at -0.9% a year) carry the full-window result, and gold made 9.85% a year over the window against inflation's 2.62%, a decade of gold that may not repeat.
+- **Taxes are Brazilian** (a flat 15% on realised gains, in step 7 only); steps 1 to 6 carry none. UPRO, TMF, SSO and 2x ZROZ are in the study as sleeves in historical or synthetic series only, and none of them is a fund this study recommends holding: TMF and SSO are leveraged ETFs with daily resets whose multi-year paths differ from three and two times the index; the 2x ZROZ sleeve has no real fund behind it.
+- **The ledger omits 28 evaluations**: the 26 per-family walk-forwards behind the families table (13 families, two goals) and the two mixes of the 1972 comment are looked at but not counted in the 70,246. They are 0.04% of n and move no verdict.
+- **A gold-heavy history sets the premium haircut**: the baseline of each leg (CPI, cash, SPY) is a choice, and the drag is constant, so the haircut does not model a regime.
+
+## Reproduce
+
+```
+systemd-run --user --scope -p MemoryMax=10G uv run python studies/007-return-stacking-10626-mixes/src/run.py
+uv run pytest studies/007-return-stacking-10626-mixes/tests
+```
+
+The run takes about two minutes and stays under 10 GB; `results/summary.json`, `results/tables.md` and the figures in `assets/` are byte-identical across runs (checked twice). The tables of this report are the ones of `results/tables.md`.
 
 ## References
 
