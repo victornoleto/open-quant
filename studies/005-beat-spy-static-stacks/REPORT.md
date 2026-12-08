@@ -2,7 +2,7 @@
 title: "Do B2, T1, B4 and L1 beat SPY on CAGR and max drawdown at once? Four static stacks, 1987-2026"
 slug: 005-beat-spy-static-stacks
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1t29odo/deep_dive_a_38year_static_stack_that_beat_spy_on/
