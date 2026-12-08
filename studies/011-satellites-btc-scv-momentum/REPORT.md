@@ -2,7 +2,7 @@
 title: "Bitcoin, small-cap value and momentum satellites on a return-stacked stack: the drift, the tail rule and what the factors add, 2000-2026"
 slug: 011-satellites-btc-scv-momentum
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/ETFs/comments/1t343kn/i_tested_a_capitalefficient_etf_portfolio_with/
