@@ -165,7 +165,7 @@
 | U10 | 0.978 / 0.751 | 0.963 / 0.767 | 0.412 / 0.401 | 0.999 / 1.000 | EMA125 +5/-5 k3 Daily |
 
 <!-- t_region -->
-Region R (top quartile): 356 cells; centre SMA250 +2/-7.5 k2 Monthly; the three rules inside R: {'SMA200 0/0': False, 'SMA200 +-2%': False, '+4/-3': False}
+Region R (top quartile): 356 cells; centre SMA250 +2/-7.5 k2 Monthly; rules inside R: none of the three.
 
 | universe | CAGR | max DD | Sharpe | switches/yr | CAGR, era 1 / era 2 |
 |---|---|---|---|---|---|

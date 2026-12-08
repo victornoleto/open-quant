@@ -32,6 +32,12 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [008 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](008-ex-us-rolling-windows/REPORT.md) — published
 
+## lrs
+
+### moving-average
+
+- [014 · The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising](014-sma200-band-overfit/REPORT.md) — draft
+
 ## rotation
 
 ### relative-equity

@@ -105,3 +105,39 @@ def test_the_tables_file_has_every_table_of_the_run():
 
 def test_the_gates_use_the_whole_matrix_pbo():
     assert SUMMARY["gates"]["+4/-3"]["detail"]["pbo"]["pbo"] == pytest.approx(SUMMARY["universes"]["U1"]["pbo10"]["S"]["pbo"], abs=1e-12)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_every_figure_is_in_the_report():
+    report = (STUDY / "REPORT.md").read_text()
+    assert [f for f in FIGURES if f"assets/{f}.png" not in report] == []
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    h, a, u = SUMMARY["hypotheses"], SUMMARY["universes"]["U1"]["anchors"], SUMMARY["universes"]
+    quoted = [f"{SUMMARY['plateau']['min'] * 100:.1f}–{SUMMARY['plateau']['max']:.1%}", f"{a['SMA200 0/0']['CAGR_full']:.1%}", f"{a['SMA200 +-2%']['CAGR_full']:.1%}",
+              f"{a['+4/-3']['CAGR_full']:.1%}", f"{h['H1']['anchor_gaps']['SMA200 +-2%'] * 100:.2f}", f"{h['H1']['anchor_gaps']['+4/-3'] * 100:.2f}",
+              f"{h['H4']['p_min']:.3f}", f"{h['H3']['by_rule']['+4/-3']['p_search_beats_edge']:.0%}", f"{h['H3']['by_rule']['+-2%']['p_search_beats_edge']:.0%}",
+              f"{h['H6']['pbo10']['U1']['G']:.2f}", f"{h['H6']['pbo10']['U1']['S']:.2f}", f"{h['H6']['pbo10']['U3']['G']:.2f}", f"{h['H6']['pbo10']['U3']['S']:.2f}",
+              f"{h['H7']['spearman']['U1']:.2f}", f"{h['H7']['spearman']['U9']:.2f}".replace("-", "−"), f"{SUMMARY['region']['size']} cells",
+              f"{SUMMARY['parity']['within']} of the {SUMMARY['parity']['n']}", f"{SUMMARY['trials']['registered']:,}", f"{SUMMARY['trials']['family_total']:,}",
+              f"{u['U1']['pbo10']['G']['kept']:.0%}", f"{u['U3']['pbo10']['S']['kept']:.0%}"]
+    assert [q for q in quoted if q not in report] == [], [q for q in quoted if q not in report]

@@ -725,7 +725,8 @@ def t_region(s: dict) -> str:
     r = s["region"]
     rows = [{"universe": u, "CAGR": pc(m["CAGR_full"]), "max DD": pc(m["MDD_full"], 0), "Sharpe": f"{m['S_full']:.2f}", "switches/yr": f"{m['TPY_full']:.1f}",
              "CAGR, era 1 / era 2": f"{pc(m['CAGR_e1'])} / {pc(m['CAGR_e2'])}"} for u, m in r.get("centre_metrics", {}).items()]
-    head = f"Region R ({r['rule']}): {r['size']} cells; centre {r.get('centre', 'none')}; the three rules inside R: {r['in_R']}\n\n"
+    inside = [k for k, v in r["in_R"].items() if v]
+    head = f"Region R ({r['rule']}): {r['size']} cells; centre {r.get('centre', 'none')}; rules inside R: {', '.join(inside) or 'none of the three'}.\n\n"
     return head + (tb(rows) if rows else "")
 
 
