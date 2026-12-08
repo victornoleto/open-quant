@@ -14,3 +14,10 @@ static-leverage-blends:
     and on the rolling-window floor from 1986, and a 25% managed-futures sleeve (KMLM) improves the blend further.
   differs_from: relative-equity-lens (static allocations, no signal, no rotation)
   power: 0.369 (five required gates, 40 years, Sharpe 0.5, n 20)
+leveraged-index-hold:
+  opened: 2026-12-08
+  hypothesis: >
+    Daily-reset leverage on one world index (VT 1.5x, 2x, 3x) loses Sharpe with every step and never beats SPY once the
+    financing is charged at the short rate plus a spread, and the NTSX+GDE stack uses a similar amount of leverage better.
+  differs_from: static-leverage-blends (leverage of a single index with no diversifier, not return-stacked funds)
+  power: 0.046 (five required gates, table cell 40 years, Sharpe 0.3, n 20)
