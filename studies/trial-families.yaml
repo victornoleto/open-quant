@@ -53,3 +53,10 @@ us-vs-ex-us-equity:
     mirror and to the stacked portfolio it would replace over 2000-2026.
   differs_from: leveraged-index-hold (unlevered geography and fixed VTI/VXUS mixes, not leverage on one world index; a separate family keeps the counts of studies 003 to 007 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
+rssx-gold-bitcoin-stack:
+  opened: 2026-12-08
+  hypothesis: >
+    A prospectus-faithful RSSX (S&P 500 plus a gold and bitcoin leg sized by risk parity) beats GDE and a 100/100 GDE
+    over 2016-2026, alone and in the 35% slot of the current portfolio, and the edge is bitcoin's drift, not the stacking.
+  differs_from: return-stacked-core-dial (a gold and bitcoin risk-parity leg swapped into one slot of a fixed portfolio, not the GDE/RSST dial; a separate family keeps the counts of studies 003 to 008 unchanged)
+  power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, n 1000)

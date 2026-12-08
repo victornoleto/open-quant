@@ -10,3 +10,4 @@ date,family,study,n_configs,source
 2026-12-08,return-stacking-mix-search,legacy diversification-return-stacking gbm rules,6,quantlab studies/etf/diversification-return-stacking (not rebuilt: no scikit-learn)
 2026-12-08,us-vs-ex-us-equity,008-ex-us-rolling-windows,14,meta.yaml
 2026-12-08,us-vs-ex-us-equity,legacy global-60-30-10 gde grid,8,quantlab studies/etf/global-60-30-10 (dead-end)
+2026-12-08,rssx-gold-bitcoin-stack,009-rssx-vs-gde,21,meta.yaml
