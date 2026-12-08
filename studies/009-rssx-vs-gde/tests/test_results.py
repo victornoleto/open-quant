@@ -123,3 +123,41 @@ def test_the_figures_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
     assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    h, b = SUMMARY["funds"]["main"]["headline"], SUMMARY["funds"]["main"]["bootstrap"]
+    st, pb = SUMMARY["portfolio"]["main"]["strategies"], SUMMARY["portfolio"]["main"]["bootstrap"]
+    px, ho = SUMMARY["proxy_check"], SUMMARY["holdings"]
+    quoted = [f"{h['RSSX']['cagr']:.2%}", f"{h['GDE']['cagr']:.2%}", f"{h['GDE100']['cagr']:.2%}", f"{h['SPY']['cagr']:.2%}", f"{h['RSSX_BTCN']['cagr']:.2%}",
+              f"{h['RSSX']['max_drawdown']:.1%}", f"{h['GDE']['max_drawdown']:.1%}", f"{h['GDE100']['max_drawdown']:.1%}",
+              f"{b['RSSX>GDE']['p_better']:.3f}", f"{b['GDE100>GDE']['p_better']:.3f}", f"{b['RSSX_BTCN>GDE100']['p_better']:.3f}",
+              f"{px['RSSX_60W']['corr']:.3f}", f"{px['RSSX80_COST']['corr']:.3f}", f"{px['GDE']['corr']:.3f}", f"{100 * px['RSSX_60W']['gap']:+.1f}".replace("-", "-"),
+              f"{100 * ho['mean_abs_error']['60']:.1f} points", f"{100 * ho['mean_abs_error']['504']:.1f} points", f"{ho['implied']['btc_share']:.1%}", f"{ho['implied']['r2']:.3f}",
+              f"{ho['model_mean_same_period']['60']:.1%}", f"{ho['model_mean_same_period']['504']:.1%}", f"{SUMMARY['weights']['w60_main']['latest']:.1%}",
+              f"{st['CUR_RSSX']['cagr_liquidation']:.1%}", f"{st['CUR_GDE']['cagr_liquidation']:.1%}", f"{pb['CUR_RSSX>CUR_GDE']['p_better']:.3f}", f"{pb['CUR_BTCN>CUR_GDE']['p_better']:.3f}",
+              f"{pb['SPLIT_20_15>CUR_GDE']['p_better']:.3f}", f"{st['CUR_RSSX']['net_curve']['max_drawdown']:.1%}", f"{st['CUR_GDE']['net_curve']['max_drawdown']:.1%}",
+              f"{SUMMARY['gates']['RSSX']['detail']['dsr']['p_value_family']:.3f}", f"{SUMMARY['gates']['RSSX']['detail']['dsr']['p_value_program']:.3f}",
+              f"{SUMMARY['parity']['n_within']} of {SUMMARY['parity']['n']}", f"{SUMMARY['spread']['spread'] * 100:.2f}%"]
+    assert [q for q in quoted if q not in report] == []
+    assert "origin_post" in report and "id: 1xnypgf" in report
+    assert "status: draft" in report or "status: published" in report
