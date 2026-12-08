@@ -25,6 +25,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### return-stacking
 
 - [005 · Do B2, T1, B4 and L1 beat SPY on CAGR and max drawdown at once? Four static stacks, 1987-2026](005-beat-spy-static-stacks/REPORT.md) — published
+- [006 · The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026](006-return-stacked-core/REPORT.md) — draft
 
 ## rotation
 

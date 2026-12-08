@@ -127,3 +127,66 @@ def test_gates_ran_all_seven_for_the_gated_portfolios_only():
 def test_figures_exist():
     for name in FIGURES:
         assert (STUDY / "assets" / f"{name}.png").stat().st_size > 10_000
+
+
+REPORT = (STUDY / "REPORT.md").read_text()
+
+
+@pytest.mark.parametrize("table", run.TABLES, ids=lambda t: t.__name__)
+def test_report_tables_match_results(table):
+    assert table(SUMMARY) in REPORT
+
+
+def test_report_frame_and_figures():
+    for heading in ("## Why", "## Data & method", "## Robustness", "## What changed vs the original post", "## Conclusion / what I'd run",
+                    "## Caveats", "## Reproduce", "## References"):
+        assert heading in REPORT
+    for name in FIGURES:
+        assert f"assets/{name}.png" in REPORT
+    for fund in ("GDE", "RSST", "ZROZ"):
+        assert f"**{fund}**" in REPORT
+
+
+def test_prose_quotes_the_verdicts():
+    tldr = REPORT.split("**TL;DR**", 1)[1].split("\n## ", 1)[0]
+    s = SUMMARY["strategies"]
+    h = {n: s[n]["headline"] for n in s}
+    for n in ("CORE", "SPY"):
+        assert f"{h[n]['cagr']:.2%}" in tldr
+    assert f"{s['CORE']['dual_vs_spy']['cagr_gap'] * 100:.2f}" in tldr and f"{s['CORE']['dual_vs_spy']['drawdown_gap'] * 100:.1f}" in tldr
+    t = SUMMARY["h3_test"]
+    assert f"{t['p_jkm']:.4f}" in tldr and f"{1 - t['p_diff_pos']:.4f}" in tldr and f"{t['diff']:.3f}" in tldr
+    assert f"{t['ci95'][0]:.3f}" in tldr and f"{t['ci95'][1]:.3f}" in tldr
+    for n in ("GH", "BAL", "MF"):
+        assert f"{h[n]['cagr']:.2%}" in tldr and f"{h[n]['calmar']:.3f}" in tldr
+    assert f"{SUMMARY['dial']['calmar_range']:.3f}" in tldr
+    for n in ("NTSX4", "MF"):
+        assert f"{h[n]['sharpe']:.3f}" in tldr and f"{h[n]['cagr']:.2%}" in tldr
+    by = SUMMARY["simplex"]["by_start"]
+    assert f"{by['2012-01-03']['core_ratio']:.3f}" in tldr and f"{by['2014-01-02']['core_ratio']:.3f}" in tldr
+    assert f"{SUMMARY['simplex']['base']['plateau_n']} nodes" in tldr
+    acc = SUMMARY["margin"]["base"]["accounts"]["GH"]
+    assert f"{acc['1.0']['sharpe']:.3f} to {acc['2.0']['sharpe']:.3f}" in tldr and f"{acc['2.0']['cagr']:.1%}" in tldr
+    assert f"{-SUMMARY['margin']['base']['worst_month_drop']['GH'] * 100:.1f}%" in tldr
+    g = [s[n]["gates"]["detail"]["dsr"]["p_value_family"] for n in ("GH", "BAL", "MF", "CORE", "ARGMAX", "NTSX4")]
+    assert f"{min(g):.3f} to {max(g):.3f}" in tldr and f"{s['SPY']['gates']['detail']['dsr']['p_value_family']:.3f}" in tldr
+    assert f"{s['CORE']['gates']['detail']['pbo']['pbo']:.3f}" in tldr
+    assert not any(v["gates"]["overall_pass"] for v in s.values() if "gates" in v)
+
+
+def test_prose_quotes_the_parity_counts():
+    assert "13 of the 15" in REPORT and "22 of 24" in REPORT and "14 of 15" in REPORT
+    assert f"{SUMMARY['parity']['post_44']['50/25/25']['headline']['cagr']:.2%}" in REPORT
+
+
+def test_prose_quotes_the_rsst_construction_and_the_long_window():
+    c = SUMMARY["rsst_proxy"]["construction"]
+    assert f"{c['r2']:.3f}" in REPORT and f"{c['corr_with_raw_formula']:.3f}" in REPORT
+    assert f"{SUMMARY['rsst_proxy']['tracking']['rsstsim']['tracking_error_monthly']:.2%}" in REPORT
+    lw = SUMMARY["long_window"]["portfolios"]
+    assert f"{lw['CORE']['headline']['cagr']:.2%}" in REPORT and f"{lw['CORE']['rolling_dual']['10']['share']:.1%}" in REPORT
+
+
+def test_the_legacy_rejections_are_named_as_trials():
+    for name in META["legacy_trials"]:
+        assert name in REPORT
