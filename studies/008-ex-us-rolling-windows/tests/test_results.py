@@ -112,3 +112,38 @@ def test_the_figures_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
     assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    r, a = SUMMARY["rolling"], SUMMARY["applied"]
+    st, p = a["strategies"], r["premium"]["VTI-VXUS 1970-2026"]
+    quoted = [f"{r['headline']['VTI']['cagr']:.2%}", f"{r['headline']['VXUS']['cagr']:.2%}", f"{r['headline']['SPY']['cagr']:.2%}", f"{p['premium'] * 100:+.2f}",
+              f"{p['p']:.3f}", f"{p['years_needed']:.0f}", f"{r['correlation']['last']:.2f}", f"{r['cape']['spearman']:+.2f}", f"{r['vxus_over_vti']['peak']:.2f}",
+              f"{r['mix_deltas']['M80_20']['10']['cagr_p10_level'] * 100:+.2f}", f"{r['mix_deltas']['M80_20']['10']['cagr_p10'] * 100:+.2f}",
+              f"{st['G60']['headline']['cagr']:.2%}", f"{st['CURRENT']['headline']['cagr']:.2%}", f"{st['US_MIRROR']['headline']['cagr']:.2%}",
+              f"{st['MIRROR_GDE30']['headline']['cagr']:.2%}", f"{st['G60_GDE30']['headline']['cagr']:.2%}", f"{st['CURRENT']['headline']['max_drawdown']:.1%}",
+              f"{st['G60']['headline']['max_drawdown']:.1%}", f"{st['MIRROR_GDE30']['gates']['detail']['dsr']['p_value_family']:.3f}",
+              f"{st['G60']['gates']['detail']['dsr']['p_value_family']:.3f}", f"{st['CURRENT']['gates']['detail']['dsr']['p_value_family']:.3f}",
+              *(f"{v['diff']:+.3f}" for v in a["h7_sharpe_diff"].values()), *(f"{v['p_jkm']:.3f}" for v in a["h7_sharpe_diff"].values()),
+              f"{SUMMARY['parity']['draft']['n_within']} of {SUMMARY['parity']['draft']['n']}", f"{SUMMARY['parity']['legacy_global']['decisions']['CURRENT_to_G60'] * 100:.2f}"]
+    assert [q for q in quoted if q not in report] == []
+    assert "status: draft" in report and "origin_post" not in report
