@@ -501,7 +501,7 @@ def figures(s: dict, extra: dict) -> None:
     ladder.index.name = "leverage"
     charts.save(charts.line(ladder, title="Sharpe by leverage, VT 1969-2026", benchmark=BENCH_NAME,
                             y_title="Sharpe in excess of CASHX", x_title="leverage (x)",
-                            subtitle="Same VT series; the lines differ in what the borrowing and the fund cost"),
+                            subtitle="Same VT series; the lines differ in the cost of borrowing and the cost of the fund"),
                 ASSETS / "fig03-sharpe-by-leverage.png")
     roll = pd.DataFrame({n: P3.rolling_cagr(curves[n]["base"], 10) for n in NAMES})
     charts.save(charts.line(roll, title="Rolling 10-year CAGR by entry date", percent=True, benchmark=BENCH_NAME,

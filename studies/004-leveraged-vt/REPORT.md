@@ -25,8 +25,8 @@ related: [003-ntsx-gde-shootout, 002-relative-equity-vs-benchmark]
 - The post's shape does not: with the financing rebuilt (CASHX plus a 0.50% spread, 0.95% a year of fund cost) the Sharpe
   falls from 0.399 at 1x to 0.350 at 1.5x and then edges up to 0.354 and 0.359, so the ladder is not strictly
   decreasing (H1 fails). The break comes from the registered fund cost, a flat 0.95% a year for every L, which weighs most
-  on 1.5x relative to its exposure: with the same financing and a fund cost that grows with leverage the ladder falls at
-  every step (0.379, 0.368, 0.358 under the site's `0.5 x (L - 1)%`). It is a property of the cost model, not a finding
+  on 1.5x relative to its exposure: with the same financing and a fund cost that grows with the borrowing, (L - 1), the ladder falls at
+  every step (0.379, 0.368, 0.358 under the site's `0.5 x (L - 1)%`; a diagnostic added after the first validation round). It is a property of the cost model, not a finding
   about markets.
 - The NTSX+GDE stack of study 003 uses a similar amount of leverage far better: Sharpe 0.54 against 0.35 for VT 1.5x
   (+0.19, p = 0.0094) and a maximum drawdown 31.0 points shallower (H3 passes). It does not win often enough by entry
@@ -42,8 +42,8 @@ related: [003-ntsx-gde-shootout, 002-relative-equity-vs-benchmark]
 ## Why
 
 The post backtested VT at 1.5x, 2x and 3x from 1969 on the reference site's `VTSIM`, found that every leveraged
-version lost Sharpe to plain VT and to SPY, and asked whether anyone holds one. The replies split between "this is
-what leverage does" and "the case for leverage needs a strong underlying". The post leaves two things open that this
+version lost Sharpe to plain VT and to SPY, and asked whether anyone holds one. The replies ranged from "this is
+what leverage does" to the case for diversifiers (return stacking) instead of one index. The post leaves two things open that this
 study measures: what the borrowed part really costs, since the site's formula is a default and not a fund's, and
 what the same leverage buys when it is spent on diversifiers instead of one equity index (the stack of study 003).
 
@@ -63,8 +63,8 @@ stack over VT 1.5x by entry date.
   1969-12-31, spliced by returns onto the real VT from 2008-06-26. The US weight `w` is the one in the grid 0.30 to
   0.80 (step 0.01) that minimises the tracking error of monthly returns against the real VT over 2008-06-27 to
   2026-11-27: 0.52, written into `meta.yaml` before the first run. The fit is against the fund, never against the post.
-  Weights 0.50 and 0.65 are robustness. The weight is fixed, not drifting: a buy-and-hold mix of the two series would
-  drift toward the US share, which the real VT, rebalanced to its index, does not.
+  Weights 0.50 and 0.65 are robustness. The weight is fixed by design, a simplification: the real VT is cap-weighted and its US
+  share drifts with relative performance, which a fixed weight does not follow (see the Caveats).
 
 | US weight | From | Sessions | Correlation | CAGR VT | CAGR proxy | Tracking error (daily) | Tracking error (monthly) |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -113,8 +113,8 @@ stack over VT 1.5x by entry date.
 | VT 3x | 10.4% | 48.7% | 0.36 | -96.6% | 285 |
 | NTSX+GDE | 12.9% | 17.1% | 0.54 | -44.9% | 1017 |
 
-The ladder is not monotone. Moving from 1x to 1.5x costs 0.05 of Sharpe; the next two steps give 0.004 and 0.005
-back. All three leveraged funds sit below VT and SPY, and each one's maximum drawdown is the post's story: -75.9%,
+The ladder is not monotone. Moving from 1x to 1.5x costs 0.05 of Sharpe; the next two steps give 0.005 back
+each. All three leveraged funds sit below VT and SPY, and each one's maximum drawdown is the post's story: -75.9%,
 -86.7% and -96.6%. The CAGR is nearly flat in leverage (10.5%, 11.2%, 10.4% against 10.1% for VT): the volatility goes from 16.2% for VT to 48.7% at 3x
 for almost no return.
 
@@ -353,8 +353,8 @@ passes on all three funds and both windows. H3 passes with room (+0.19 against 0
 - **The cost model decides the shape, not the sign.** Under the reference site's formula the Sharpe is 0.36, 0.34 and
   0.32 (to 2026-11-27); the CAGR 10.8%, 10.8% and 8.5%. The rebuilt model is dearer at 1.5x (a flat 0.95% fund cost
   against the site's 0.25%) and cheaper at 2x and 3x (the site charges `1.1 · (EFFRX + 0.4%)` on the borrowed part). The
-  fund cost table above shows the flat 0.95% is what stops the ladder from falling at every step; no model ranks a
-  leveraged VT above VT 1x or SPY.
+  fund cost table above shows the flat 0.95% is what stops the ladder from falling at every step; no costed model
+  ranks a leveraged VT above VT 1x or SPY.
 - **Free borrowing** (reset only) is an upper bound, not a variant anyone can buy: Sharpe 0.49, 0.54 and 0.58, still
   above SPY's 0.43 only because borrowing costs nothing.
 - **The VT proxy.** A US weight of 0.50 changes nothing (Sharpe 0.35, 0.35, 0.36). A weight of 0.65 moves the 20-year
@@ -377,7 +377,7 @@ passes on all three funds and both windows. H3 passes with room (+0.19 against 0
   not noise, not that it is better than SPY: SPY and VT 1x pass too, and the cost-stress gate passes trivially for a
   buy-and-hold fund with no trade cost.
 - **Power.** The registered chance that a strategy with a true Sharpe of 0.4 clears the five required gates, from the
-  table's cell at or below the request (40 years, Sharpe 0.3, n 20), is 0.046, a floor: the true chance is higher. The gates are weak at this Sharpe and this n; read the
+  table's cell at or below the request (40 years, Sharpe 0.3, n 20), is 0.046, a floor: the true chance is at least as high. The gates are weak at this Sharpe and this n; read the
   verdicts on the bars, not the gates.
 
 ## What changed vs the original post
@@ -438,9 +438,9 @@ above the post's and 0.19 points of volatility below it (10.18% against 10.00%, 
 | Difference | Post | Here | Why |
 |---|---|---|---|
 | VT before 2008 | the site's `VTSIM` | 52/48 mix of VTISIM and VXUSSIM, fitted to the real VT | `VTSIM` is not in the store; the site's API spends credits |
-| Financing and fund cost | `1.1 x (EFFRX + 0.4%)` on the borrowed part, fund cost `0.5 x (L - 1)` % | CASHX + 0.50% on the borrowed part, 0.95% fund cost | a real fund's swap and fee, not a default |
+| Financing and fund cost | `1.1 x (EFFRX + 0.4%)` on the borrowed part, fund cost `0.5 x (L - 1)` % | CASHX + 0.50% on the borrowed part, 0.95% fund cost | a fund-like spread and fee (order of magnitude, no fund read), not a default |
 | Window | to 2026-04-24 | to 2026-11-27 | seven more months of data |
-| Sharpe ladder | strictly falling | 0.399, 0.350, 0.354, 0.359 | the flat fund cost, see Robustness |
+| Sharpe ladder | strictly falling | 0.399, 0.350, 0.354, 0.359 | the flat fund cost, see the fund cost table |
 | The stack | none (the thread names return stacking as the alternative) | NTSX 66 / GDE 34 of study 003 | the post's own alternative |
 
 The post's headline rows reproduce on SPY and VT 1x; its ladder (Sharpe 0.35, 0.33, 0.32) is the reference formula's

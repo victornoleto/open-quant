@@ -72,8 +72,8 @@ def build_vt(px: pd.DataFrame, w: float) -> pd.Series:
 
 def letf(r: pd.Series, lev: float, fr: pd.Series, spread: float = SPREAD, er: float = ER, sw: float = 1.0) -> pd.Series:
     """Daily returns of a fund with leverage `lev` and daily reset: `lev·r − sw·(lev−1)·(fr + spread/252) − er/252`.
-    `fr` is the daily cost of cash (CASHX returns), `spread` and `er` are % a year; `sw` is the share of the borrowed
-    part that pays the spread (1: all of it). A day below -100% cannot happen in a fund: it floors at -1."""
+    `fr` is the daily cost of cash (CASHX returns), `spread` and `er` are % a year; `sw` scales the whole financing of
+    the borrowed part, the cash rate and the spread (1: all of it; the reference site uses 1.1). A day below -100% cannot happen in a fund: it floors at -1."""
     return (levered(r, lev, sw, spread, fr) - er / 100 / TRADING_DAYS).clip(lower=-1)
 
 
