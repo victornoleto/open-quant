@@ -46,4 +46,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### factor-investing
 
-- [010 · Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg](010-factor-etfs-momentum-and-quality/REPORT.md) — draft
+- [010 · Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg](010-factor-etfs-momentum-and-quality/REPORT.md) — published

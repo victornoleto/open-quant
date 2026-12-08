@@ -2,7 +2,7 @@
 title: "Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg"
 slug: 010-factor-etfs-momentum-and-quality
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/ETFs/comments/1xvjacz/momentum_etfs_compared_8_funds_8_different/
