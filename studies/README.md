@@ -18,6 +18,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [003 · NTSX+GDE against SPY, NTSX, GDE and SSO/ZROZ/GLD, and the managed-futures edit](003-ntsx-gde-shootout/REPORT.md) — published
 
+### leverage
+
+- [004 · Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack](004-leveraged-vt/REPORT.md) — draft
+
 ## rotation
 
 ### relative-equity
