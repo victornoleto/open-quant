@@ -2,7 +2,7 @@
 title: "NTSX+GDE against SPY, NTSX, GDE and SSO/ZROZ/GLD, and the managed-futures edit"
 slug: 003-ntsx-gde-shootout
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1swopeg/is_there_anything_actually_better_than_ntsxgde/

@@ -16,7 +16,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### static-allocation
 
-- [003 · NTSX+GDE against SPY, NTSX, GDE and SSO/ZROZ/GLD, and the managed-futures edit](003-ntsx-gde-shootout/REPORT.md) — draft
+- [003 · NTSX+GDE against SPY, NTSX, GDE and SSO/ZROZ/GLD, and the managed-futures edit](003-ntsx-gde-shootout/REPORT.md) — published
 
 ## rotation
 
