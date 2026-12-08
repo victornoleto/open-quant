@@ -687,8 +687,10 @@ def figures(s: dict, x: dict) -> None:
     _save(f, "fig03-rolling-corr.png")
     eps = s["live"]["episodes"]
     ed = pd.DataFrame({"Trend leg": {k: 100 * v["trend_leg"] for k, v in eps.items()}, "Carry leg": {k: 100 * v["carry_leg"] for k, v in eps.items()}})
-    _save(charts.bar(ed, title="What each overlay added in the episodes, percent", value_format="{:+.1f}", y_title="leg return (%)",
-                     subtitle="E1 yen carry unwind, E2 tariff fall, E2r recovery, E3 2025, E4 Q1 2026, E5 the issuer's 12 months, E6 the year before; later labels are S&P 500 drawdowns of 8% or more found by rule"), "fig04-episodes.png")
+    f = charts.bar(ed, title="What each overlay added in the episodes, percent", value_format="{:+.1f}", y_title="leg return (%)",
+                   subtitle="E1 yen unwind, E2 tariff fall, E2r recovery, E3 2025, E4 Q1 2026, E5 issuer's 12 months, E6 year before; E7+ S&P 500 drawdowns of 8%+")
+    f.update_traces(marker_pattern_shape="/", selector=dict(name="Carry leg"))  # a second channel besides colour
+    _save(f, "fig04-episodes.png")
     dd = g / g.cummax() - 1
     _save(charts.line(dd, title="Drawdown from the previous peak, daily, live window", percent=True, benchmark="S&P 500 (SPYSIM)", dashes=True, y_title="drawdown", x_title="date",
                       subtitle="Same portfolios as the growth chart"), "fig05-drawdowns.png")
@@ -703,6 +705,7 @@ def figures(s: dict, x: dict) -> None:
                     y_title="gain in CAGR", x_title="average carry premium a year, before the 0.99% fee",
                     subtitle="Above zero the 50/50 wins; the break-even is where the median line crosses zero. Isolated portfolios, monthly rebalancing, 5 bps a side, no tax")
     f.add_hline(y=0, line_dash="dot")
+    f.update_traces(mode="lines+markers", marker=dict(symbol="circle", size=5), selector=lambda tr: "as simulated" in tr.name)  # markers separate the two haircuts besides the dash
     _save(f, "fig06-break-even.png")
     cumul = pd.DataFrame({"Real carry leg": (1 + x["prox"]["real"]).cumprod()})
     for n in C.PROXIES:

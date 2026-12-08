@@ -22,7 +22,7 @@ related: [005-beat-spy-static-stacks, 006-return-stacked-core, 009-rssx-vs-gde, 
 - **Break-even carry premium.** On 2000-2026 with a synthetic carry leg, the 50/50 beats 100% RSST only if carry earns about **1.43% a year before the 0.99% fee** (RSST 2 points below its simulation, the planning case) or **3.43%** (RSST as simulated). Inside the 35% slot of the F5 portfolio, after 15% tax, 1.71% and 3.73%. AQR's carry premium since 2000 is +3.22%, since 2016-11 it is -0.68%, and RSSY's own leg earned -5.0% a year.
 - **The decision rule says keep 100% RSST, for the post's reason.** Splitting the slot wins in every path at AQR's 2000+ premium (P = 1.00, +0.28 points a year) but loses at a zero premium (-0.32 points); the correlation condition holds (upper end +0.07). The real window is too short to say more: no portfolio passes the required gates (power 0.0 on 2.5 years).
 - **There is no long proxy of the carry leg.** AQR's All Macro Carry (C0) and its four classes in risk parity (C1) correlate 0.14 and 0.11 monthly with the real leg over 21 months (bar 0.70).
-- **What did not carry over.** The post's "A3" claim flips to not confirmed because a new 11% S&P 500 drawdown (2026-10-06 to 2026-11-20) came after the post's data and the carry leg lost in it (-1.4%); the 2010+ break-even is 0.26%, not 0.6%.
+- **What did not carry over.** The post's "A3" claim flips to not confirmed because a new S&P 500 drawdown (2026-10-06 to 2026-11-20, -11.4%) crossed the registered 8% threshold only after the post's last session (2026-11-17) and the carry leg lost in it (-1.4%); the 2010+ break-even is 0.26%, not 0.6%.
 
 ## Why
 
@@ -63,7 +63,7 @@ Series come from `oq_data.store` through `load_prices` (total return) on the ses
 
 ![Growth of $10,000 since RSSY's launch](assets/fig01-growth-live.png)
 
-Both funds trail the S&P 500 over the window. Mixing lowers volatility and the drawdown a little and the CAGR more; the Sharpe does not move.
+Both funds trail the S&P 500 over the window. Mixing lowers volatility (25.1% to 19.6% for the 50/50) and the drawdown slightly (-30.8% to -29.8%), costs 1.3 points of CAGR, and leaves the Sharpe unchanged.
 
 | Pair | CAGR gap (pp) | 90% interval (pp) | P(gap > 0) | Sharpe gap | Sharpe 90% interval |
 |---|---|---|---|---|---|
@@ -117,12 +117,12 @@ H2 holds (50/50 CAGR below RSST's, Sharpe interval holds zero), but the interval
 | E9 | 2026-01-27 to 2026-03-30 | -8.9% | -10.8% | 10.9% | -0.3% | -2.0% | 21.4% | carry | no |
 | E10 | 2026-10-06 to 2026-11-20 | -11.4% | -16.6% | -12.5% | -14.6% | -5.7% | -1.4% | carry | no |
 
-E7 to E10 are the drawdowns of the S&P 500 of 8% or more found by rule. E10 did not exist when the post was written.
+E7 to E10 are the drawdowns of the S&P 500 of 8% or more found by rule. E10 started inside the post's window (peak 2026-10-06) but crossed the 8% threshold only after its last session (2026-11-17).
 
 ![Episodes](assets/fig04-episodes.png)
 
 - **H4 holds: trend lost in every one of the four S&P 500 drawdowns** (-9.7%, -12.1%, -2.0%, -5.7%), and RSST fell more than the S&P 500 each time.
-- **Carry's only big saves are E4 and E9** (+20.8% and +21.4%); it lost 18.3% in 2025 and 5.4% in the tariff fall (E2), where the two overlays lost together.
+- **Carry's only big save is the first quarter of 2026** (E4, +20.8%; E9 is inside it, +21.4%); it lost 18.3% in 2025 and 5.4% in the tariff fall (E2), where the two overlays lost together.
 - **The 50/50 had the shallower drawdown than both funds only in E5**, the issuer's own showcase year (the 12 months of claim A1); in the year before (E6) it lost 11.1% while the S&P 500 made 13.7%.
 
 ![Drawdowns](assets/fig05-drawdowns.png)
@@ -169,13 +169,13 @@ The claims and their rules were written into `meta.yaml` before the run:
 | A1 | RSST +57.06% and RSSY +48.48% in the 12 months to 2026-05-29, each more than 18 points above the S&P 500 (about +29.8%) | RSST 56.4%, RSSY 48.6%, S&P 500 29.8% | confirmed |
 | A2 | the trend and carry overlays have low correlation, and turned negative during the Iran war | weekly -0.08 (-0.22 to +0.07); rolling March-April 2026 mean -0.01 | confirmed |
 | A3 | carry has low correlation to stocks and positive returns in prolonged equity drawdowns | correlation with the S&P 500 -0.25; carry leg positive in 3 of 6 episodes | not confirmed |
-| A4 | in the 12 months to May 2026 the 50/50 (rebalanced yearly) had less volatility and a smaller maximum drawdown than each fund | max drawdown 50/50 -6.9%, RSST -11.7%, RSSY -7.4%; vol 15.8%, 22.2%, 13.3% | confirmed |
+| A4 | in the 12 months to May 2026 the 50/50 (rebalanced yearly) had less volatility and a smaller maximum drawdown than each fund | max drawdown 50/50 -6.9%, RSST -11.7%, RSSY -7.4%; vol 15.8%, 22.2%, 13.3% (the 50/50 is less volatile than RSST but not than RSSY alone) | confirmed (registered rule: volatility below the mean of the two) |
 | A5 | in the 12 months to May 2025 both overlays did badly at the same time, with zero correlation | E6 legs: trend -19.0%, carry -24.1%; 50/50 -11.1% against the S&P 500 13.7%; weekly correlation -0.00 | confirmed |
 | A6 | carry was net short equities from July 2025 to March 2026 while trend was long | weekly beta: carry -0.47, trend +0.89 | confirmed |
 | A7 | the carry leg was 'frustrating, arguably disappointing' from launch to the end of 2025 | carry leg to 2025-12-31 -26.8% | confirmed |
 | A8 | combined, trend and carry are 'more robust' than either alone | Sharpe gap of the 50/50 against RSST +0.00 (90% -0.31 to +0.40) | not confirmed |
 
-Every number the issuer quotes is accurate (A1, A4, A5, A7). The one the marketing leaves out is A8: the 50/50 has the same Sharpe as RSST, and the showcase window (E5) is the best year of both funds, with the year before it (E6) among the worst. A3 reads "not confirmed" here and "confirmed" in the post: the rule asks for a positive carry leg in most of the episodes E1, E2 and E7 onwards; the leg is positive in E1, E7 and E9 and negative in E2, E8 and E10, so with E10 added it is 3 of 6, not a majority (3 of 5 without it). The substance did not change: the carry leg's correlation with the S&P 500 is -0.25 and its gains are concentrated in one episode (E9).
+The issuer's numbers in A1, A5 and A7 are accurate; A4 holds under the registered rule, but taken literally (less volatile than each fund) it fails against RSSY alone (15.8% against 13.3%). The one the marketing leaves out is A8: the 50/50 has the same Sharpe as RSST, and the showcase window (E5) is the best of the six registered windows for both funds, while the year before it (E6) is negative for both. A3 reads "not confirmed" here and "confirmed" in the post: the rule asks for a positive carry leg in most of the episodes E1, E2 and E7 onwards; the leg is positive in E1, E7 and E9 and negative in E2, E8 and E10, so with E10 added it is 3 of 6, not a majority (3 of 5 without it). The substance did not change: the carry leg's correlation with the S&P 500 is -0.25 and its gains are concentrated in one episode (E9).
 
 ## Part B: how good does carry need to be? (2000 to 2026, no RSSYSIM)
 
@@ -244,7 +244,8 @@ The sign of every slice is the same: it depends on the premium, never on the siz
 |---|---:|---|---|---|---|---|---|
 | C0 | 21 | 0.14 | +12.0 | 14.8% | -9.6% / -18.3% | 5.2% / 7.9% | no |
 | C1 | 21 | 0.11 | +9.2 | 18.6% | -15.5% / -18.3% | 4.7% / 7.9% | no |
-| AQR premium (scaled to 10% vol) 1926+ / 2000+ / 2016-11+ | — | — | — | — | 5.32% / 3.22% / -0.68% | — | — |
+
+AQR's carry premium, scaled to 10% volatility, is 5.32% a year over 1926+, 3.22% over 2000+ and -0.68% over 2016-11+.
 
 ![AQR against the real leg](assets/fig07-proxy.png)
 
@@ -278,7 +279,7 @@ The sign of every slice is the same: it depends on the premium, never on the siz
 | slice_pre_tax (RSST 2 points below) | 1.65% | — |
 
 - **Normal noise** instead of the bootstrapped residuals changes nothing (1.44%): the result is arithmetic of means and variances, not an artefact of the noise.
-- **Correlation stress.** The registered stress raises beta_T until the synthetic correlation reaches the upper end of the real interval (+0.07). The synthetic correlation (median weekly +0.074) already is there, so the stress is the base case (1.43%): at the live window's own interval, a higher correlation is not tested. A higher correlation than the live interval allows is not tested, which is a gap.
+- **Correlation stress.** The registered stress raises beta_T until the synthetic correlation reaches the upper end of the real interval (+0.07). The synthetic correlation (median weekly +0.074) already is there, so the stress is the base case (1.43%): a higher correlation than the live interval allows is not tested, which is a gap.
 - **Costs, D+1 and yearly rebalancing** move mu* by less than 0.2 points; yearly rebalancing and the pre-tax slice are the only ones above 1.6%.
 - **2010+:** the break-even falls to 0.26% (2.26% raw) because trend's premium falls in that window, so the carry bar is lower there; the post had about 0.6% (listed as outside in the next section).
 
@@ -302,16 +303,16 @@ The post's windows end on 2026-11-17 (live) and 2026-10-26 (long). The compariso
 
 | Item | Post | Rebuilt (post window) | Rebuilt (to 2026-11-27) | Why |
 |---|---|---|---|---|
-| CAGR RSST / 50/50 / RSSY / SPY | 13.4 / 11.5 / 9.2 / 15.7% | 13.41 / 11.52 / 9.19 / 15.80% | 12.70 / 11.39 / 9.63 / 15.35% | the sessions to 2026-11-27 include a -11.4% S&P 500 drawdown (E10) |
+| CAGR RSST / 50/50 / RSSY / SPY | 13.4 / 11.5 / 9.2 / 15.7% | 13.41 / 11.52 / 9.19 / 15.80% | 12.70 / 11.39 / 9.63 / 15.35% | the sessions after 2026-11-17: S&P 500 -0.6%, RSST -1.2%, RSSY +1.3%, which pulls the window CAGR down for RSST and up for RSSY |
 | Sharpe 50/50 / RSST | 0.45 / 0.47 | 0.450 / 0.468 | 0.44 / 0.44 | window |
-| $10,000 became (SPY / RSST / 50/50 / RSSY) | 14.3k / 13.6k / 13.1k / 12.4k | 14.37k / 13.64k / 13.08k / 12.42k | 14.29k / 13.47k / 13.09k / 12.58k | outside the registered tolerance (0.01 thousand dollars, tighter than the post's rounding to $100); the differences are at most $66 |
+| $10,000 became (SPY / RSST / 50/50 / RSSY) | 14.3k / 13.6k / 13.1k / 12.4k | 14.37k / 13.64k / 13.08k / 12.42k | 14.29k / 13.47k / 13.09k / 12.58k | outside the tolerance applied in `run.py` (0.01 thousand dollars, reusing the leg-return tolerance; tighter than the post's rounding to $100); the differences are at most $66 |
 | Weekly correlation (90% interval) | -0.06 (-0.21 to +0.09) | -0.07 (-0.22 to +0.08) | -0.08 (-0.22 to +0.07) | bootstrap draws, window |
 | Carry / trend leg a year | -5.6% / -0.2% | -5.7% / -0.3% | -5.0% / -0.6% | window |
 | Rolling 63-session min / max / share below zero | -0.54 / +0.48 / 70% | -0.54 / +0.48 / 71% | -0.54 / +0.48 / 70% | |
 | Least-squares betas RSST / RSSY; correlation with them | 1.36 / 0.81; +0.05 | 1.36 / 0.82; +0.04 | 1.33 / 0.81; +0.04 | |
 | A1 (RSST, RSSY, S&P 500) | 56.4 / 48.6 / 29.7% | 56.4 / 48.6 / 29.8% | the same (window ends in May) | price against NAV |
 | A6 weekly beta carry / trend | -0.53 / +0.80 | -0.47 / +0.89 | the same | **outside**: the post's regression is not documented (the legacy may have used SPY minus BIL or another week alignment); both signs hold |
-| Episodes E1 to E9, trend and carry legs | listed in the post | all 18 within 1 point | | |
+| Episodes E1 to E9, trend and carry legs | listed in the post | all 20 within 1 point | | |
 | F5 vol / drawdown / CAGR / Sharpe, then with RSSY17 | 21.8 to 19.9% / -22.5 to -21.5% / 20.7 to 20.0% / 0.78 to 0.81 | 21.8 to 19.9% / -22.5 to -21.5% / 20.7 to 20.0% / 0.78 to 0.81 | 22.3 to 20.4% / -22.5 to -21.5% / 19.3 to 18.8% / 0.72 to 0.75 | the later window |
 | Betas of the synthetic carry; volatility | -0.20, +0.05; 12% | -0.207, +0.047; 12.0% | | |
 | mu* isolated, planning case / raw | 1.6 / 3.6% | 1.55 / 3.55% | 1.43 / 3.43% | the extra months lower RSSTSIM's trend premium |
@@ -321,7 +322,8 @@ The post's windows end on 2026-11-17 (live) and 2026-10-26 (long). The compariso
 | Trend premium before the fee | 3.1 / 5.1% | 3.12 / 5.12% | 3.01 / 5.01% | |
 | mu* in 2010+ (planning case) | 0.6% | | 0.26% | **outside**: the post does not give its window start; here 2010-01-04 |
 | AQR premium 1926+ / 2000+ / 2016-11+ | 5.3 / 3.2 / -0.7% | 5.32 / 3.22 / -0.68% | | the convention reproduces exactly |
-| Rule: P, median gain, zero-premium gain, correlation upper end | 1.00, +0.25, -0.35 pp, +0.09 | 1.00, +0.28, -0.32 pp, +0.07 | 1.00, +0.28, -0.32 pp, +0.07 | |
+| Rule: P, median gain, zero-premium gain, correlation upper end | 1.00, +0.25, -0.35 pp, +0.09 | not recomputed | 1.00, +0.28, -0.32 pp, +0.07 | the rule is run on the study window only |
+| Break-even Sharpe, planning case / raw | 0.13 / 0.30 | not recomputed | 0.12 / 0.29 | window |
 | Best proxy correlation | the legacy's candidates (weekly) | | 0.14 (C0), 0.11 (C1), monthly | only C0 and C1 are rebuilt: the others need futures curves, foreign short rates and holdings that the database does not have |
 
 - **Not reproduced:** the holdings-based legacy candidates (C2 to C4) and RSBY; BIL as cash (CASHX here); the Brazilian tax in BRL (USD here).
@@ -345,9 +347,10 @@ Funds in the portfolio that this study keeps or tests: RSST and RSSY (the slot),
 
 ## Caveats
 
+- **History-only series without due diligence:** SPY, SPYSIM, SPYM, IVV, BIL, AQR's series (reference data) and RSBY (not in the database); see the Due diligence section.
 - **The live window is 2.5 years** and a single episode (E9) carries the carry leg's gains; every interval crosses zero. The real window cannot pass the gates (power 0.0).
 - **The synthetic leg is not RSSY.** It copies the real leg's volatility, its beta to the S&P 500 and to trend, and its residuals; the premium is a scenario. The question it answers is "what would carry need to earn?", not "what will it earn?". Its weekly correlation with trend (+0.074) is slightly above the real one (-0.08), and a higher correlation is not run.
-- **RSSTSIM is the reference site's trend series, not ReSolve's model**; the planning haircut of 2 points a year stands for the gap the real RSST has shown (about 4 points, about 1.9 of them structural). The two haircuts bracket it, they do not measure it.
+- **RSSTSIM is the reference site's trend series, not ReSolve's model**; the planning haircut of 2 points a year stands for the gap the real RSST has shown (about 4 points, about 1.9 of them structural: the figures come from the pre-registered legacy analysis, `meta.yaml`, not from this study's runs). The two haircuts bracket it, they do not measure it.
 - **Tax is USD, in `oq_tools.core.sim`'s rules**, not the post's Brazilian tax in BRL; the isolated portfolios and the live ones are pre-tax, as in the post.
 - **Price against NAV:** returns are total returns of the database's prices, the issuer quotes NAV; the claims table allows 1 point for it.
 - **The 2-year windows of the relative lens do not fit in the live window** (reported as such in the table).
