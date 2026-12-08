@@ -1,10 +1,10 @@
 """Trend signals: a moving average with an asymmetric tolerance band, an average crossover, ROC, a realized-volatility
-cap and Aroon.
+cap, Aroon, Wilder's RSI, the AR(1) of returns and the percentile of the volatility.
 
-Two layers. The indicators (`sma`, `ema`, `roc`, `realized_vol`, `aroon`) are floats that are NaN while the window
-fills. The signals (`band`, `ma_signal`, `cross_signal`, `roc_signal`, `vol_signal`, `aroon_signal`) are 0/1 ints on
-the input index, 0 through the warm-up, and causal: truncating the series, or rewriting its future, never changes an
-earlier value.
+Two layers. The indicators (`sma`, `ema`, `roc`, `realized_vol`, `aroon`, `rsi`, `ar1`, `percentile_rank`) are floats
+that are NaN while the window fills. The signals (`band`, `ma_signal`, `cross_signal`, `roc_signal`, `vol_signal`,
+`aroon_signal`, `rsi_signal`, `ar1_signal`, `vol_rank_signal`) are 0/1 ints on the input index, 0 through the warm-up,
+and causal: truncating the series, or rewriting its future, never changes an earlier value.
 
 Hysteresis (`band`): the state turns on when the value is strictly above `reference · (1 + enter)`, turns off when
 it is at or below `reference · (1 − exit)`, and holds in between; it starts off. With `enter = exit = 0` that is the
@@ -26,12 +26,16 @@ from oq_tools.core.relative import TRADING_DAYS
 
 # ---------- validation (the trust boundary: callers pass market series) ----------
 
-def _check_prices(prices: pd.Series, name: str = "prices") -> None:
-    if not isinstance(prices, pd.Series):
-        raise TypeError(f"{name} must be a pandas Series of daily prices, got {type(prices).__name__}")
-    if not (prices.index.is_monotonic_increasing and prices.index.is_unique):
+def _check_series(series: pd.Series, name: str, what: str = "") -> None:
+    if not isinstance(series, pd.Series):
+        raise TypeError(f"{name} must be a pandas Series{what}, got {type(series).__name__}")
+    if not (series.index.is_monotonic_increasing and series.index.is_unique):
         raise ValueError(f"{name} index must be strictly increasing, with no repeated dates: sort it and drop "
                          "duplicates before calling")
+
+
+def _check_prices(prices: pd.Series, name: str = "prices") -> None:
+    _check_series(prices, name, " of daily prices")
     values = prices.to_numpy(float)
     bad = ~np.isfinite(values) | (values <= 0)
     if bad.any():
@@ -189,3 +193,76 @@ def aroon_signal(prices: pd.Series, n: int, threshold: float) -> pd.Series:
     osc = out["up"] - out["down"]
     # NaN (the warm-up) is neither on nor off: the state is still the initial 0
     return _hold((osc > threshold).to_numpy(), (osc < -threshold).to_numpy(), prices.index)
+
+
+# ---------- RSI ----------
+
+def _rsi_of(gain: float, loss: float) -> float:
+    return 100.0 if loss == 0 else 100 - 100 / (1 + gain / loss)
+
+
+def rsi(prices: pd.Series, n: int) -> pd.Series:
+    """Wilder's RSI, 0 to 100, as a float: the average gain and loss are seeded with the simple mean of the first `n`
+    changes, then updated as `(average · (n − 1) + change) / n`. NaN until day `n`. A zero average loss gives 100
+    (the legacy code gave 99.01 there; no threshold under 99 is affected). The legacy Octa rule seeds an
+    `ewm(alpha=1/n)` on the first change instead: it differs only near the start and the gap decays as `(1 − 1/n)^t`."""
+    _check_prices(prices)
+    _int("n", n, 1)
+    x = prices.to_numpy(float)
+    out = np.full(len(x), np.nan)
+    if len(x) > n:
+        change = np.diff(x)
+        gain, loss = np.maximum(change, 0.0), np.maximum(-change, 0.0)
+        g, lo = gain[:n].mean(), loss[:n].mean()
+        out[n] = _rsi_of(g, lo)
+        for t in range(n + 1, len(x)):
+            g = (g * (n - 1) + gain[t - 1]) / n
+            lo = (lo * (n - 1) + loss[t - 1]) / n
+            out[t] = _rsi_of(g, lo)
+    return pd.Series(out, prices.index)
+
+
+def rsi_signal(prices: pd.Series, n: int, *, threshold: float = 50.0) -> pd.Series:
+    """1 while the `n`-day RSI is strictly above `threshold` (0 to 100); 0 during the warm-up."""
+    if not (np.isfinite(threshold) and 0 <= threshold <= 100):
+        raise ValueError(f"threshold must be in [0, 100], got {threshold}")
+    return (rsi(prices, n) > threshold).astype(int)
+
+
+# ---------- AR(1) of returns ----------
+
+def ar1(prices: pd.Series, n: int) -> pd.Series:
+    """First-order autocorrelation of the daily returns over the last `n` pairs `(r[t], r[t − 1])`, as the relative
+    study 002 computes it: `r.rolling(n).corr(r.shift(1))`. NaN until day `n + 1`, and where the window has no
+    variation. The legacy AR(1) of study 034 uses `n − 1` pairs in a window of `n` returns: pass `n + 1` to match."""
+    _check_prices(prices)
+    _int("n", n, 2)
+    r = prices.pct_change()
+    return r.rolling(n).corr(r.shift(1))
+
+
+def ar1_signal(prices: pd.Series, n: int) -> pd.Series:
+    """1 while the `n`-pair AR(1) of the returns is strictly positive; 0 during the warm-up."""
+    return (ar1(prices, n) > 0).astype(int)
+
+
+# ---------- percentile of the volatility ----------
+
+def percentile_rank(values: pd.Series, window: int) -> pd.Series:
+    """In each window of `window` values, the fraction strictly below the last one, over `window − 1` (0 to 1). NaN
+    where the window holds a NaN, so a volatility still warming up passes straight through."""
+    _check_series(values, "values")
+    _int("window", window, 2)
+
+    def rank_of_last(a: np.ndarray) -> float:
+        return float((a < a[-1]).sum()) / (len(a) - 1)
+
+    return values.rolling(window, min_periods=window).apply(rank_of_last, raw=True)
+
+
+def vol_rank_signal(prices: pd.Series, n: int = 60, window: int = 1260, *, threshold: float = 0.70) -> pd.Series:
+    """1 while the `n`-day realized volatility sits above the `threshold` percentile of its last `window` values: 1
+    means HIGH volatility (the "hot" gate of the rearm rule), the opposite of `vol_signal`. 0 during the warm-up."""
+    if not (np.isfinite(threshold) and 0 <= threshold < 1):
+        raise ValueError(f"threshold must be in [0, 1), got {threshold}")
+    return (percentile_rank(realized_vol(prices, n), window) > threshold).astype(int)

@@ -7,8 +7,9 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from oq_tools.signals.trend import (aroon, aroon_signal, band, cross_signal, ema, ma_signal, realized_vol, roc,
-                                    roc_signal, sma, vol_signal)
+from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, cross_signal, ema, ma_signal,
+                                    percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, vol_rank_signal,
+                                    vol_signal)
 
 
 def series(values, start="2000-01-03") -> pd.Series:
@@ -222,6 +223,70 @@ def test_aroon_signal_with_a_flat_window_sits_at_zero():
     assert aroon_signal(series([2, 2, 2, 2, 2]), 2, 0).tolist() == [0] * 5  # and with nothing to hold, it stays off
 
 
+# ---------- RSI ----------
+
+def test_rsi_by_hand():
+    # n=2: t=2 seeds on the mean of the first two changes (+1, -1): gain 0.5, loss 0.5, RS 1, RSI 50.
+    # t=3 change +2: gain (0.5*1 + 2)/2 = 1.25, loss (0.5*1 + 0)/2 = 0.25, RS 5, RSI 100 - 100/6
+    out = rsi(series([10, 11, 10, 12]), 2)
+    np.testing.assert_allclose(out.to_numpy(), [np.nan, np.nan, 50, 100 - 100 / 6])
+    assert rsi(series([1, 2, 3, 4]), 2).iloc[2:].tolist() == [100, 100]  # no loss at all: 100, not 99.01
+    assert rsi(series([4, 3, 2, 1]), 2).iloc[2:].tolist() == [0, 0]
+    assert rsi(series([1, 2]), 2).isna().all()  # shorter than the window
+    one = rsi(series([5, 4, 6]), 1)  # n=1: only the last change counts
+    np.testing.assert_allclose(one.to_numpy(), [np.nan, 0, 100])
+
+
+def test_rsi_signal_by_hand():
+    assert rsi_signal(series([10, 11, 10, 12]), 2).tolist() == [0, 0, 0, 1]  # RSI 50 exactly does not turn on
+    assert rsi_signal(series([10, 11, 10, 12]), 2, threshold=90).tolist() == [0, 0, 0, 0]
+    assert rsi_signal(series([10, 11, 10, 12]), 2, threshold=0).tolist() == [0, 0, 1, 1]
+
+
+# ---------- AR(1) ----------
+
+def test_ar1_by_hand():
+    px = series([100, 102, 101, 104, 103, 106])
+    r = px.pct_change().to_numpy()
+    out = ar1(px, 3)
+    assert out.iloc[:4].isna().all()  # r needs a day, then 3 pairs of returns: first value on day n + 1
+    for t in (4, 5):
+        assert out.iloc[t] == pytest.approx(np.corrcoef(r[t - 2:t + 1], r[t - 3:t])[0, 1])
+
+
+def test_ar1_signal_by_hand():
+    growing = series(100 * np.cumprod(1 + np.arange(1, 8) / 100))  # r[t] = r[t-1] + 1%: correlation exactly 1
+    assert ar1_signal(growing, 3).tolist() == [0, 0, 0, 0, 1, 1, 1]
+    zigzag = series(100 * np.cumprod([1, 1.05, 0.95] * 3))  # returns alternate: correlation -1
+    assert ar1_signal(zigzag, 3).tolist() == [0] * 9
+    assert ar1_signal(series([1, 1, 1, 1, 1]), 3).tolist() == [0] * 5  # no variation: NaN, off
+
+
+# ---------- percentile of the volatility ----------
+
+def test_percentile_rank_by_hand():
+    out = percentile_rank(series([1, 3, 2, 5, 4, np.nan, 6, 7, 8, 9]), 4)
+    # t=3 [1,3,2,5]: 3 below 5 -> 3/3; t=4 [3,2,5,4]: 2 below 4 -> 2/3; every window holding the NaN is NaN
+    np.testing.assert_allclose(out.to_numpy(), [np.nan, np.nan, np.nan, 1, 2 / 3, np.nan, np.nan, np.nan, np.nan, 1])
+    np.testing.assert_allclose(percentile_rank(series([1, 2, 2, 1]), 2).to_numpy(), [np.nan, 1, 0, 0])  # a tie is 0
+
+
+def test_vol_rank_signal_by_hand():
+    # the 2-day vol is proportional to |r[t] - r[t-1]|: 0, .1, .28, .24, .06, 0; with window 2 the rank is 1 when the
+    # volatility rose from the day before and 0 otherwise
+    px = series([100, 100, 100, 110, 90, 95, 95, 95])
+    assert vol_rank_signal(px, 2, 2).tolist() == [0, 0, 0, 1, 1, 0, 0, 0]
+    assert vol_rank_signal(px, 2, 2, threshold=0.99).tolist() == [0, 0, 0, 1, 1, 0, 0, 0]
+    assert vol_rank_signal(px, 2, 2, threshold=0).tolist() == [0, 0, 0, 1, 1, 0, 0, 0]  # strictly above 0
+
+
+def test_vol_rank_signal_is_the_percentile_of_the_volatility():
+    px = random_prices(300, seed=3)
+    expected = (percentile_rank(realized_vol(px, 10), 60) > 0.7).astype(int)
+    pd.testing.assert_series_equal(vol_rank_signal(px, 10, 60), expected)
+    assert 0 < expected.sum() < len(expected)
+
+
 # ---------- input validation ----------
 
 def test_prices_must_be_a_clean_series():
@@ -279,6 +344,22 @@ def test_windows_and_options_are_checked():
         aroon_signal(px, 2, 100)
     with pytest.raises(ValueError, match="threshold must be in"):
         aroon_signal(px, 2, -1)
+    with pytest.raises(ValueError, match="n must be at least 1"):
+        rsi(px, 0)
+    for bad in (-1, 101, np.nan):
+        with pytest.raises(ValueError, match=r"threshold must be in \[0, 100\]"):
+            rsi_signal(px, 2, threshold=bad)
+    with pytest.raises(ValueError, match="n must be at least 2"):
+        ar1(px, 1)
+    with pytest.raises(ValueError, match="window must be at least 2"):
+        percentile_rank(px, 1)
+    with pytest.raises(TypeError, match="values must be a pandas Series"):
+        percentile_rank([1, 2, 3], 2)
+    with pytest.raises(ValueError, match="strictly increasing"):
+        percentile_rank(px.iloc[::-1], 2)
+    for bad in (-0.1, 1.0, np.nan):
+        with pytest.raises(ValueError, match=r"threshold must be in \[0, 1\)"):
+            vol_rank_signal(px, 2, 2, threshold=bad)
 
 
 # ---------- the contract on every signal: 0/1, aligned, causal ----------
@@ -293,6 +374,9 @@ SIGNALS = {
     "vol": lambda p: vol_signal(p, 21, 0.20),
     "vol_log": lambda p: vol_signal(p, 21, 0.20, log=True),
     "aroon": lambda p: aroon_signal(p, 25, 50),
+    "rsi": lambda p: rsi_signal(p, 14),
+    "ar1": lambda p: ar1_signal(p, 30),
+    "vol_rank": lambda p: vol_rank_signal(p, 10, 60),
 }
 
 
