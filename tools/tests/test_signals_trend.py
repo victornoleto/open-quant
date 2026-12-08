@@ -195,20 +195,31 @@ def test_aroon_signal_holds_the_state_between_the_thresholds():
     px = series([1, 2, 3, 1.5, 2, 2.5])
     assert osc_of(px, 2) == [100, -50, -50, 100]
     assert aroon_signal(px, 2, 60).tolist() == [0, 0, 1, 1, 1, 1]  # -50 is inside (-60, 60): the "on" state holds
-    assert aroon_signal(px, 2, 50).tolist() == [0, 0, 1, 0, 0, 1]  # -50 is the lower edge: off
+    assert aroon_signal(px, 2, 50).tolist() == [0, 0, 1, 1, 1, 1]  # -50 is the lower edge: off only strictly below
+    assert aroon_signal(px, 2, 49).tolist() == [0, 0, 1, 0, 0, 1]
     assert aroon_signal(px, 2, 0).tolist() == [0, 0, 1, 0, 0, 1]
     # oscillator from t=2: -100, 50, 50: positive but inside the band, so the "off" state holds
     down = series([3, 2, 1, 2.5, 2.2])
     assert osc_of(down, 2) == [-100, 50, 50]
     assert aroon_signal(down, 2, 60).tolist() == [0, 0, 0, 0, 0]
+    assert aroon_signal(down, 2, 50).tolist() == [0, 0, 0, 0, 0]  # 50 is the upper edge: on only strictly above
     assert aroon_signal(down, 2, 0).tolist() == [0, 0, 0, 1, 1]
+
+
+def test_aroon_signal_on_the_lower_edge_keeps_the_state():
+    # n=4: the oscillator moves in steps of 25. From t=4: 100, 75, -50, -75, -100, -75
+    px = series([1, 2, 3, 4, 5, 4, 3, 2, 1, 2])
+    assert osc_of(px, 4) == [100, 75, -50, -75, -100, -75]
+    assert aroon_signal(px, 4, 50).tolist() == [0, 0, 0, 0, 1, 1, 1, 0, 0, 0]  # -50 holds, -75 turns off
+    assert aroon_signal(px, 4, 49).tolist() == [0, 0, 0, 0, 1, 1, 0, 0, 0, 0]  # -50 is now below the edge
 
 
 def test_aroon_signal_with_a_flat_window_sits_at_zero():
     px = series([1, 2, 2, 2, 2])  # a flat window: both extremes are today, up = down = 100
     assert osc_of(px, 2) == [100, 0, 0]
-    assert aroon_signal(px, 2, 0).tolist() == [0, 0, 1, 0, 0]  # 0 is not above 0
-    assert aroon_signal(px, 2, 50).tolist() == [0, 0, 1, 1, 1]  # 0 holds the state
+    assert aroon_signal(px, 2, 0).tolist() == [0, 0, 1, 1, 1]  # 0 is neither above 0 nor below -0: the state holds
+    assert aroon_signal(px, 2, 50).tolist() == [0, 0, 1, 1, 1]
+    assert aroon_signal(series([2, 2, 2, 2, 2]), 2, 0).tolist() == [0] * 5  # and with nothing to hold, it stays off
 
 
 # ---------- input validation ----------

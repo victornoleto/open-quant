@@ -179,11 +179,13 @@ def aroon(prices: pd.Series, n: int) -> pd.DataFrame:
 
 
 def aroon_signal(prices: pd.Series, n: int, threshold: float) -> pd.Series:
-    """1 once the oscillator `up − down` is above `threshold`, 0 once it is at or below `−threshold`, held in
-    between; 0 through the warm-up. `0 <= threshold < 100`. The oscillator moves in steps of 100 / n, so it can sit
-    exactly on `−threshold` (the legacy rule turned off only below it)."""
+    """1 once the oscillator `up − down` is strictly above `threshold`, 0 once it is strictly below `−threshold`
+    (the legacy rule), held in between, edges included; 0 through the warm-up. `0 <= threshold < 100`. The oscillator
+    moves in steps of 100 / n, so it often sits exactly on an edge, and there the state holds. With `threshold = 0`
+    that means an oscillator of exactly 0 keeps the previous state."""
     if not (np.isfinite(threshold) and 0 <= threshold < 100):
         raise ValueError(f"threshold must be in [0, 100), got {threshold}")
     out = aroon(prices, n)
     osc = out["up"] - out["down"]
-    return _hold((osc > threshold).to_numpy(), ~(osc > -threshold).to_numpy(), prices.index)
+    # NaN (the warm-up) is neither on nor off: the state is still the initial 0
+    return _hold((osc > threshold).to_numpy(), (osc < -threshold).to_numpy(), prices.index)
