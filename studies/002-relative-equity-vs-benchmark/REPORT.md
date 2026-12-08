@@ -2,7 +2,7 @@
 title: "Relative equity against the benchmark, and why the start date decides it"
 slug: 002-relative-equity-vs-benchmark
 date: 2026-12-07
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1t5mstd/are_drawdowns_even_the_right_metric_for_letf/
