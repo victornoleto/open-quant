@@ -24,8 +24,10 @@ related: [003-ntsx-gde-shootout, 002-relative-equity-vs-benchmark]
   (H2 passes).
 - The post's shape does not: with the financing rebuilt (CASHX plus a 0.50% spread, 0.95% a year of fund cost) the Sharpe
   falls from 0.399 at 1x to 0.350 at 1.5x and then edges up to 0.354 and 0.359, so the ladder is not strictly
-  decreasing (H1 fails). The post's falling ladder (0.36, 0.34, 0.32 under the reference site's own formula) is partly
-  the site's cost schedule, which charges the 3x fund more than the rebuilt model does.
+  decreasing (H1 fails). The break comes from the registered fund cost, a flat 0.95% a year for every L, which weighs most
+  on 1.5x relative to its exposure: with the same financing and a fund cost that grows with leverage the ladder falls at
+  every step (0.379, 0.368, 0.358 under the site's `0.5 x (L - 1)%`). It is a property of the cost model, not a finding
+  about markets.
 - The NTSX+GDE stack of study 003 uses a similar amount of leverage far better: Sharpe 0.54 against 0.35 for VT 1.5x
   (+0.19, p = 0.0094) and a maximum drawdown 31.0 points shallower (H3 passes). It does not win often enough by entry
   date to clear the registered bar: it ends ahead of VT 1.5x in 72% of 10-year windows and 67% of 20-year ones, not
@@ -39,7 +41,7 @@ related: [003-ntsx-gde-shootout, 002-relative-equity-vs-benchmark]
 
 ## Why
 
-Post #59 backtested VT at 1.5x, 2x and 3x from 1969 on the reference site's `VTSIM`, found that every leveraged
+The post backtested VT at 1.5x, 2x and 3x from 1969 on the reference site's `VTSIM`, found that every leveraged
 version lost Sharpe to plain VT and to SPY, and asked whether anyone holds one. The replies split between "this is
 what leverage does" and "the case for leverage needs a strong underlying". The post leaves two things open that this
 study measures: what the borrowed part really costs, since the site's formula is a default and not a fund's, and
@@ -61,8 +63,8 @@ stack over VT 1.5x by entry date.
   1969-12-31, spliced by returns onto the real VT from 2008-06-26. The US weight `w` is the one in the grid 0.30 to
   0.80 (step 0.01) that minimises the tracking error of monthly returns against the real VT over 2008-06-27 to
   2026-11-27: 0.52, written into `meta.yaml` before the first run. The fit is against the fund, never against the post.
-  Weights 0.50 and 0.65 are robustness. The weight is fixed, not drifting: a buy-and-hold mix would end near 80% US in
-  2026, the real VT holds about 62%.
+  Weights 0.50 and 0.65 are robustness. The weight is fixed, not drifting: a buy-and-hold mix of the two series would
+  drift toward the US share, which the real VT, rebalanced to its index, does not.
 
 | US weight | From | Sessions | Correlation | CAGR VT | CAGR proxy | Tracking error (daily) | Tracking error (monthly) |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -70,8 +72,9 @@ stack over VT 1.5x by entry date.
 | 0.50 | 2008-06-27 | 4634 | 0.9782 | 8.44% | 8.51% | 4.24% | 1.24% |
 | 0.65 | 2008-06-27 | 4634 | 0.9774 | 8.44% | 9.51% | 4.32% | 1.66% |
 
-  Correlation 0.978 and a daily tracking error of 4.2% a year are mostly time zones: VXUSSIM's closes are earlier than
-  the US ones. At the monthly scale, where the fit is done, the error is 1.23%.
+  The daily tracking error of 4.2% a year is day-to-day noise between two simulated series and the fund that mostly
+  washes out within a month: at the monthly scale, where the fit is done, the error is 1.23%, and the CAGR of the
+  proxy is 8.64% against 8.44% for VT.
 - **The leveraged fund (rebuilt, the base).** Daily reset: `L · r(VT) - (L - 1) · (r(CASHX) + 0.50% / 252) -
   0.95% / 252`. The borrowed part pays the T-bill rate plus 0.50% a year of spread; 0.95% a year is the expense ratio
   of the 2x/3x leveraged funds (ProShares and Direxion, order of magnitude; no fund was read for this study). 1.5x has
@@ -87,7 +90,7 @@ stack over VT 1.5x by entry date.
 | 1986-01-02 | 0.599283 | 0.599283 | 0.00e+00 | 12.80% | 12.80% |
 
 - **Parity version.** The reference site's default `?L=` formula (`sw = 1.1`, `sp = 0.4`, financing at EFFRX, fund cost
-  `0.5 · (L - 1)` % a year) on the same spliced VT series, and SPYSIM through the parity engine
+  `0.5 · (L - 1)` % a year; the formula charges `1.1 · (EFFRX + 0.4%)` on the borrowed part) on the same spliced VT series, and SPYSIM through the parity engine
   (`oq_tools.core.backtest.run`), over the post's two windows. The parity of VT 1x isolates the proxy; parity against
   rebuilt isolates the financing model.
 - **Sharpe** is in excess of CASHX, which is the post's convention here too (its SPY figure of 0.44 matches). The
@@ -126,7 +129,7 @@ what the financing and the fund cost then take, and what the rebuilt fund return
 
 "Decay" is the arithmetic of compounding a daily-reset multiple; it is small at 1.5x and 2x and large at 3x. The larger
 bill is the financing: 12.6 points of CAGR at 3x. A reset with free borrowing would have beaten SPY's 11.0% on CAGR
-at every step (14.3%, 18.0% and 23.1%), which is why the post's "CAGR scales up" reads as a leverage story; the cost is what removes it.
+at every step (14.3%, 18.0% and 23.1%), so the cost is what removes the CAGR that leverage adds.
 
 ![Growth of 1](assets/fig01-equity.png)
 
@@ -134,8 +137,20 @@ at every step (14.3%, 18.0% and 23.1%), which is why the post's "CAGR scales up"
 
 ![Sharpe by leverage](assets/fig03-sharpe-by-leverage.png)
 
-The figure shows the three cost models side by side. Only the free-borrowing line rises with leverage. The reference
-formula falls at every step (0.36, 0.34, 0.32); the rebuilt model falls once and then edges up.
+The figure shows three cost models side by side. Only the free-borrowing line rises throughout. The reference formula
+falls at every step (0.36, 0.34, 0.32 to 2026-11-27); the rebuilt model falls once and then edges up. The lines differ
+in the cost of the borrowing and in the cost of the fund, and the next table separates the second.
+
+| Fund cost rule | VT 1x | VT 1.5x | VT 2x | VT 3x |
+|---|---:|---:|---:|---:|
+| flat 0.95% (registered) | 0.399 | 0.350 | 0.354 | 0.359 |
+| 0.5 x (L - 1)% (the site's) | 0.399 | 0.379 | 0.368 | 0.358 |
+| 0.95 x (L - 1)% | 0.399 | 0.369 | 0.354 | 0.340 |
+
+With the rebuilt financing held fixed, the ladder is strictly decreasing under both fund cost rules that grow with
+leverage, and not under the registered flat 0.95%. The registered rule was the one fixed before the run and is the one
+reported as the base; this table was added after the first validation round to locate the break, and is robustness, not
+a trial.
 
 ## Results: against SPY
 
@@ -259,7 +274,7 @@ The telltale against SPY, by holding period (entering on every session after a o
 | VT 3x | 41.2% | 0.21 | 2009-03-09 | 0.76 | -0.5% | 0.23 | 0.27 |
 | NTSX+GDE | 100.0% | 1.04 | 1971-06-15 | 2.71 | 1.8% | 2.13 | 1.51 |
 
-Only VT 2x ends ahead of SPY (ratio 1.14, 67.7% of days above it), and that depends on the entry date: from the 2000
+Among the leveraged VT funds only VT 2x ends ahead of SPY (ratio 1.14, 67.7% of days above it), and that depends on the entry date: from the 2000
 and 2007 peaks it ends at 0.59 and 0.54 of SPY. It is not a case for 2x: its Sharpe is 0.35.
 
 ## Results: the stack against VT 1.5x
@@ -335,10 +350,11 @@ passes on all three funds and both windows. H3 passes with room (+0.19 against 0
 - **Costs.** Doubling and tripling the spread and the fund cost lowers the Sharpe of the leveraged funds to 0.30 and
   0.25 (1.5x), 0.31 and 0.27 (2x), 0.32 and 0.28 (3x). The stack's trade cost is immaterial: the Sharpe is 0.54 at 0,
   5, 10 and 15 bps a side.
-- **The financing model matters most.** Under the reference site's formula the Sharpe is 0.36, 0.34 and 0.32; the
-  CAGR 10.8%, 10.8% and 8.5%. The rebuilt model is dearer at 1.5x (a flat 0.95% against the site's 0.25%) and cheaper at
-  2x and 3x (the site charges 1.1 times the Fed funds rate plus 0.4% on the borrowed part). That is what makes the post's ladder
-  monotone and this one not; neither ranks a leveraged VT above VT 1x.
+- **The cost model decides the shape, not the sign.** Under the reference site's formula the Sharpe is 0.36, 0.34 and
+  0.32 (to 2026-11-27); the CAGR 10.8%, 10.8% and 8.5%. The rebuilt model is dearer at 1.5x (a flat 0.95% fund cost
+  against the site's 0.25%) and cheaper at 2x and 3x (the site charges `1.1 · (EFFRX + 0.4%)` on the borrowed part). The
+  fund cost table above shows the flat 0.95% is what stops the ladder from falling at every step; no model ranks a
+  leveraged VT above VT 1x or SPY.
 - **Free borrowing** (reset only) is an upper bound, not a variant anyone can buy: Sharpe 0.49, 0.54 and 0.58, still
   above SPY's 0.43 only because borrowing costs nothing.
 - **The VT proxy.** A US weight of 0.50 changes nothing (Sharpe 0.35, 0.35, 0.36). A weight of 0.65 moves the 20-year
@@ -358,9 +374,10 @@ passes on all three funds and both windows. H3 passes with room (+0.19 against 0
 
   Five required gates pass for every portfolio but VT 3x, which fails walk-forward (5 of 8 windows positive). The
   forward-stress gate is outside the five required and fails for all six. A pass here says the Sharpe is
-  not noise, not that it is better than SPY: SPY itself passes.
+  not noise, not that it is better than SPY: SPY and VT 1x pass too, and the cost-stress gate passes trivially for a
+  buy-and-hold fund with no trade cost.
 - **Power.** The registered chance that a strategy with a true Sharpe of 0.4 clears the five required gates, from the
-  table's nearest cell (40 years, Sharpe 0.3, n 20), is 0.046. The gates are weak at this Sharpe and this n; read the
+  table's cell at or below the request (40 years, Sharpe 0.3, n 20), is 0.046, a floor: the true chance is higher. The gates are weak at this Sharpe and this n; read the
   verdicts on the bars, not the gates.
 
 ## What changed vs the original post
@@ -413,20 +430,21 @@ site's formula on the proxy, and the rebuilt version changes what the borrowing 
 
 Parity matches 17 of 20 cells over 1969-12-31 to 2026-04-24 and all 20 of the window since 2009-12-31. SPY and VT 1x,
 which carry no financing, match in every cell, so the VT proxy reproduces `VTSIM` within tolerance. The misses are
-two at 2x and 3x, where leverage amplifies small differences in the underlying and in the financing series: CAGR 10.9%
-against 10.5% at 2x, and 8.7% against 8.0% with a volatility of 48.7% against 49.2% at 3x. These misses are not
-explained here; the registered tolerance is the study's own.
+three cells at 2x and 3x: CAGR 10.9% against 10.5% at 2x, and 8.7% against 8.0% with a volatility of 48.7% against
+49.2% at 3x. They are what leverage does to a small gap in the underlying: the proxy's VT 1x is 0.18 points of CAGR
+above the post's and 0.19 points of volatility below it (10.18% against 10.00%, 16.23% against 16.42%), and the gap at
+2x and 3x is 0.42 and 0.72 points of CAGR.
 
 | Difference | Post | Here | Why |
 |---|---|---|---|
 | VT before 2008 | the site's `VTSIM` | 52/48 mix of VTISIM and VXUSSIM, fitted to the real VT | `VTSIM` is not in the store; the site's API spends credits |
-| Financing and fund cost | `1.1 x` EFFRX + 0.4% on the borrowed part, fund cost `0.5 x (L - 1)` % | CASHX + 0.50% on the borrowed part, 0.95% fund cost | a real fund's swap and fee, not a default |
+| Financing and fund cost | `1.1 x (EFFRX + 0.4%)` on the borrowed part, fund cost `0.5 x (L - 1)` % | CASHX + 0.50% on the borrowed part, 0.95% fund cost | a real fund's swap and fee, not a default |
 | Window | to 2026-04-24 | to 2026-11-27 | seven more months of data |
-| Sharpe ladder | strictly falling | 0.399, 0.350, 0.354, 0.359 | the cost schedule, see Robustness |
+| Sharpe ladder | strictly falling | 0.399, 0.350, 0.354, 0.359 | the flat fund cost, see Robustness |
 | The stack | none (the thread names return stacking as the alternative) | NTSX 66 / GDE 34 of study 003 | the post's own alternative |
 
 The post's headline rows reproduce on SPY and VT 1x; its ladder (Sharpe 0.35, 0.33, 0.32) is the reference formula's
-(0.36, 0.34, 0.32), and its three-way ordering is lost with the rebuilt financing. The post's thesis, that leveraging
+over the same window (0.37, 0.35, 0.33, parity table), and its strict ordering is lost with the rebuilt cost model. The post's thesis, that leveraging
 a world index buys nothing at the Sharpe level, is confirmed by both.
 
 ## Conclusion / what I'd run
@@ -452,12 +470,12 @@ issuer's page on 2026-12-07 (less than a month before this report); none of the 
 
 ## Caveats
 
-- VT before 2008-06-26 is a proxy with a fixed 52% US weight; the US share of a world index has varied roughly from 30% to
-  65% over the decades (the real VT holds about 62% today), and VXUSSIM includes emerging markets with their own
+- VT before 2008-06-26 is a proxy with a fixed 52% US weight; the US share of a world index varies over the decades and a
+  fixed weight cannot follow it, and VXUSSIM includes emerging markets with their own
   simulation. The proxy fits the 18 years it can be checked on; the 1970s and 1980s are the least checked part, since
   VT does not exist there.
-- The reset happens on one daily return series; the ex-US part closes before the US one, so a real fund's reset would
-  not see the same day-to-day returns (the 4.2% daily tracking error).
+- The proxy and the real VT differ day to day (4.2% a year of tracking error, 1.23% by month), and the date alignment
+  of VXUSSIM against the US series before 2008, when no fund exists to check it on, is untested.
 - The cost is a flat 0.50% spread and 0.95% fund cost for every L. 1.5x has no US fund. WLDU, the 2x world fund the
   post's comments mention, was not read; the legacy study on it asked another question (1994 onwards, 2x against a stack
   with managed futures) and is not reproduced.
@@ -465,6 +483,10 @@ issuer's page on 2026-12-07 (less than a month before this report); none of the 
   and images, and the parity version is the site's formula as the program implements it.
 - Sharpe and the gates treat volatility as the risk; the 3x drawdown of -96.6% is a ruin measure the Sharpe does not
   show. No taxes and no cash interest. The telltale at 15 years and more holds fewer than four independent periods.
+- The stack was the best portfolio of study 003 on 1986-2026, about 70% of this window, so H3's p-value does not
+  account for that selection; and its early years rest on GDESIM, the simulated gold-plus-equity series, in a decade of
+  gold repricing. Its equity leg is U.S. only, so "stacking beats leverage" is confounded here with "U.S. beats
+  world".
 - The post's second window (2009-12-31 to 2026-04-24) was a choice of the post's author; it is a sub-period here, not
   a trial.
 - No fund due diligence for VT, SPY and the leveraged VT funds (WLDU and any other): they appear only as
@@ -480,7 +502,7 @@ uv run pytest -p no:cacheprovider studies/004-leveraged-vt/tests
 
 ## References
 
-- Post #59, "I backtested leveraged VT (1.5x / 2x / 3x) over 56 years and the Sharpe ratios are genuinely awful",
+- The post, "I backtested leveraged VT (1.5x / 2x / 3x) over 56 years and the Sharpe ratios are genuinely awful",
   r/LETFs, 2026-04-27.
 - Study 003 (`studies/003-ntsx-gde-shootout`, the stack and its fund due diligence), study 002
   (`oq_tools.core.relative`) and `oq_tools.validation` (this repository).

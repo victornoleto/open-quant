@@ -43,6 +43,9 @@ HORIZONS = (1, 3, 5, 10, 15, 20, 30)
 INITIAL = 10_000.0
 TICKERS = ["SPYSIM", "VTISIM", "VXUSSIM", "VT", "CASHX", "EFFRX", "IEFSIM", "GLDSIM", "GDESIM", "ZROZSIM", "SSOSIM",
            "KMLMSIM", "NTSX", "GDE", "KMLM", "SSO", "ZROZ", "GLD"]
+# Diagnostic after the first validation: the same rebuilt financing under three rules for the fund's cost, a year, in %.
+FUND_COST_RULES = {"flat 0.95% (registered)": lambda lev: L.ER, "0.5 x (L - 1)% (the site's)": lambda lev: 0.5 * (lev - 1),
+                   "0.95 x (L - 1)%": lambda lev: L.ER * (lev - 1)}
 GROSS_STACK = 0.66 * 1.5 + 0.34 * 1.8                  # NTSX is 90/60 (1.5x), GDE 90/90 (1.8x)
 
 # What the post printed (its two images): CAGR, volatility, max drawdown, Sharpe in excess of T-bills.
@@ -297,6 +300,8 @@ def run() -> tuple[dict, dict]:
         item["gates"] = {"passes": g["passes"], "overall_pass": g["overall_pass"], "detail": g["gates"]}
         out["strategies"][name] = item
     out["drag"] = drag(out["strategies"], out["strategies"][VT1]["headline"])
+    out["fund_cost_rules"] = {rule: {n: headline(equity(L.letf(vt.pct_change(), lev, fr, L.SPREAD, er(lev))), cash)["sharpe"]
+                                     for n, lev in LEVERED.items()} for rule, er in FUND_COST_RULES.items()}
     ex = lambda n: P3.excess_returns(curves[n]["base"], cash)  # noqa: E731
     out["h1_test"] = sharpe_diff(ex(VT1), ex("VT 2x"), seed=META["seed"])
     out["h3_test"] = sharpe_diff(ex(STACK), ex(VT15), seed=META["seed"])
@@ -339,6 +344,12 @@ def drag_table(s: dict) -> str:
     rows = [{"Fund": n, "CAGR 1x": d["cagr_1x"], "L × CAGR 1x": d["naive"], "Reset only": d["zero_cost"],
              "Decay": d["decay"], "Financing + ER": d["cost"], "Rebuilt": d["base"]} for n, d in s["drag"].items()]
     return markdown_table(rows, list(rows[0]), {c: PCT2 for c in list(rows[0])[1:]})
+
+
+def fund_cost_table(s: dict) -> str:
+    rows = [{"Fund cost rule": rule, "VT 1x": s["strategies"][VT1]["headline"]["sharpe"], **sharpes}
+            for rule, sharpes in s["fund_cost_rules"].items()]
+    return markdown_table(rows, list(rows[0]), {c: "{:.3f}" for c in list(rows[0])[1:]})
 
 
 def rolling_table(s: dict) -> str:
@@ -465,7 +476,7 @@ def stack_check_table(s: dict) -> str:
                                                 "CAGR here": PCT2, "CAGR in study 003": PCT2})
 
 
-TABLES = (headline_table, drag_table, rolling_table, stress_table, periods_table, telltale_table, relative_table,
+TABLES = (headline_table, drag_table, fund_cost_table, rolling_table, stress_table, periods_table, telltale_table, relative_table,
           stack_table, robustness_table, gates_table, verdict_table, parity_table, proxy_table, stack_check_table)
 
 
@@ -490,7 +501,7 @@ def figures(s: dict, extra: dict) -> None:
     ladder.index.name = "leverage"
     charts.save(charts.line(ladder, title="Sharpe by leverage, VT 1969-2026", benchmark=BENCH_NAME,
                             y_title="Sharpe in excess of CASHX", x_title="leverage (x)",
-                            subtitle="Same VT series; the three lines differ only in what the borrowed part costs"),
+                            subtitle="Same VT series; the lines differ in what the borrowing and the fund cost"),
                 ASSETS / "fig03-sharpe-by-leverage.png")
     roll = pd.DataFrame({n: P3.rolling_cagr(curves[n]["base"], 10) for n in NAMES})
     charts.save(charts.line(roll, title="Rolling 10-year CAGR by entry date", percent=True, benchmark=BENCH_NAME,
