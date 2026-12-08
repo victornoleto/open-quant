@@ -34,7 +34,7 @@ Step 10 of the post (ex-US variants) is study 008. The bootstrap and the 1972-19
 
 ## Data & method
 
-- **Data**: the total-return series of the market store, read through `oq_data.store` and `oq_tools.core.backtest.load_prices`. Funds are their real series from launch, spliced by returns onto the simulation that stands for them before (RSST: RSSTSIM, study 006; GDE: GDESIM; UPRO: UPROSIM less 0.91% a year before 2009-06-26, since the simulation carries no fee; IEF: the fund from its launch on 2002-07-22, IEFSIM less 0.15% a year before). The base day is 1999-12-31 and the last session is 2026-11-27 (6,768 sessions); the post ends on 2026-09-30, so a parity run on the post's own window is kept next to the base run.
+- **Data**: the total-return series of the market store, read through `oq_data.store` and `oq_tools.core.backtest.load_prices`. Funds are their real series from launch, spliced by returns onto the simulation that stands for them before (RSST: RSSTSIM, study 006; GDE: GDESIM; UPRO: UPROSIM less 0.91% a year before 2009-06-26, since the simulation carries no fee; IEF: the fund from the start of its series in July 2002, IEFSIM less 0.15% a year before). The base day is 1999-12-31 and the last session is 2026-11-27 (6,768 sessions); the post ends on 2026-09-30, so a parity run on the post's own window is kept next to the base run.
 - **The slice alone** (steps 15 and 16) runs over 1928-2026 on SPYSIM and UPRO built from it, vectorised, with a 5 bps cost on each leg; T-bills is the off asset there, as in the post. The IEF variant starts in 1962, when the series does.
 - **Execution of the sleeve**: the signal is read at the close of t, the switch is made at the close of t+1, and the new asset earns from t+2. Every trade costs 5 bps a side. The portfolio goes back to target at the last close of each month and on switch days.
 - **Taxes**: the Brazilian rule of a flat 15% on the net gain realised in each calendar year, paid on the first trading day of the next year, with the final sale deferred. `oq_tools.core.sim.simulate` runs it with average cost per asset; the "after tax" curve is the `net` one, and SPY is buy-and-hold with no tax.
@@ -54,7 +54,7 @@ Step 10 of the post (ex-US variants) is study 008. The bootstrap and the 1972-19
 | TECL | 2008-12-31 | 0.99937 | 0.00712 | False | 0.94 |
 | IEF | 2002-07-29 | 1.00000 | -0.00000 | True | 0.15 |
 
-The parity run compares 358 cells against the numbers printed in the post: 326 are inside the tolerance and 32 are outside. They are listed under "What changed vs the original post". The tolerance is the registered one (`meta.yaml`: CAGR 0.3 points, Sharpe 0.03, volatility 0.5 points, drawdown 2 points, shares 5 points, switches 0.5 a year) for the headline cells; the average CAGRs of the slice alone (105 cells) use 1 point, the wealth ratios 0.05, the PBO 0.2 and the correlation 0.1, which are set in the code and were not registered. With the registered 0.3 points, 25 of the slice cells would be outside: the rebuilt slice runs 0.3 to 0.6 points below the post's on the post's own window.
+The parity run compares 358 cells against the numbers printed in the post: 326 are inside the tolerance and 32 are outside. They are listed under "What changed vs the original post". The tolerance is the registered one (`meta.yaml`: CAGR 0.3 points, Sharpe 0.03, volatility 0.5 points, drawdown 2 points, shares 5 points, switches 0.5 a year) for the headline cells; the average CAGRs of the slice alone and the Covid drops of step 12 (105 cells) use 1 point, the wealth ratios 0.05, the PBO 0.2, the correlation 0.1, and a few others (the SCV phases, the drawdowns by era, the odds, the $10,000 end value, the worst shortfall) have their own, all set in the code and not registered (the column `tolerance` of `results/parity.csv` has each one). With the registered 0.3 points, 25 of the slice cells would be outside: the rebuilt slice runs 0.3 to 0.6 points below the post's on the post's own window.
 
 | step | cells | within the tolerance | outside |
 |---|---:|---:|---:|
@@ -83,7 +83,7 @@ The parity run compares 358 cells against the numbers printed in the post: 326 a
 
 ## Step 9: quick checks from the comments
 
-The post's first answers are rebuilt as a check on the data before the new steps. The numbers agree with the post's (27 of 27 cells inside the tolerance):
+The post's first answers are rebuilt as a check on the data before the new steps. The 27 parity cells are inside the tolerance (the 2010-2019 range of the mixes is not a cell: the post gives 14.4% to 16.8%, here the five named mixes of study 007 give 14.4% to 14.9%; the post's set probably included a UPRO mix, which this rebuild does not run, and the cause was not isolated):
 
 | phase | SCV | QQQ | SPY |
 |---|---|---|---|
@@ -143,7 +143,7 @@ Fixed TQQQ and TECL at 20% take the whole portfolio to -77% and -75%, and the SM
 | 40 RSST / 35 GDE / 25 ZROZ | 12.1% / -32% | 84% | 73% | 39% | 38% | 94% |
 | 50 RSST / 30 GDE / 20 AVUV | 13.0% / -47% | 75% | 74% | 4% | 1% | 86% |
 
-The share depends on how much margin the drawdown must beat SPY's by. From 2010 on, by the margin required:
+This table is before tax (the after-tax shares are in steps 14 to 16). The share depends on how much margin the drawdown must beat SPY's by. From 2010 on, by the margin required:
 
 | mix | 0 pp | 0.5 pp | 1 pp | 1.5 pp | 2 pp | 3 pp | 5 pp |
 |---|---|---|---|---|---|---|---|
@@ -197,7 +197,7 @@ MATE's trend leg has a weekly correlation of 0.79 with RSST's over 50 weeks (the
 | 40 RSST / 40 GDE / 20 UPRO, SMA200 -> T-bills | 13.6% -> 12.5% | 1.03 | -43% | 1.77 | 1.38 | -19% | 90% | 92% / 84% |
 | SPY | 8.1% (no tax) | — | -55% | 1.00 | — | — | — | — |
 
-The tax costs 0.77 to 1.03 points a year in every mix, of which the monthly rebalance explains about a quarter in the final portfolio (a yearly rebalance costs 0.85 points against 1.11 for the monthly one; the rest was not isolated), and the rotation costs 0.22 points more than the median fixed mix (0.80). Tax does reorder the top: before tax UPRO with SMA200 is first (13.6%) and SPMO 20 second (13.4%); after tax SPMO 20 (12.6%) edges ahead of it (12.5%). The PBO of the six is 0.31 on excess over cash and 0.72 on excess over SPY (the post: 0.73): the ordering of the six is not stable. H3 passes.
+The tax costs 0.77 to 1.03 points a year in every mix, of which the monthly rebalance explains about a quarter in the final portfolio (a yearly rebalance costs 0.85 points against 1.11 for the monthly one; the rest was not isolated), and the rotation costs 0.22 points more than the median fixed mix (0.80). Tax does reorder the top: before tax UPRO with SMA200 is first (13.6%) and SPMO 20 second (13.4%); after tax SPMO 20 (12.6%) edges ahead of it (12.5%). The PBO of the six is 0.31 on excess over cash (on that reading the ranking is not pure noise) and 0.72 on excess over SPY (the post: 0.73), where the ordering of the six is unstable. H3 passes.
 
 ## Step 15: SMA or EMA, with and without a band
 
@@ -230,7 +230,7 @@ By era (CAGR / maximum drawdown of the slice alone):
 | 1928-1999 | 18.3% / -90% | 19.5% / -86% | 14.5% / -95% | 14.3% / -94% | 9.2% / -100% | 10.9% / -84% |
 | 2000-2026 | 10.8% / -58% | 9.8% / -78% | 13.9% / -54% | 16.9% / -53% | 5.4% / -98% | 8.1% / -55% |
 
-The EMA125 ±5% band wins in 2000-2026 (16.9% against 10.8% for the plain SMA200) and loses in 1928-1999 (14.3% against 18.3%). The bar of H4 (the EMA125 ±5% below the SMA200 in 1928-1999) passes. Sliding a 10-year window one month at a time:
+The EMA125 ±5% band wins in 2000-2026 (16.9% against 10.8% for the plain SMA200) and loses in 1928-1999 (14.3% against 18.3%). The bar of H4 (the EMA125 ±5% below the SMA200 in 1928-1999) passes, but the loss comes from 1928-1962: in 1962-1999 the band wins too (14.8% against 13.1%). Sliding a 10-year window one month at a time, the band wins 4.2% of the 10-year windows that start before 1972 (529 windows) and 96.5% of those that start from 1972 (539): the pattern of a regime, not of noise, and the 1928-2026 average that chooses the rule gives about half of its weight to the windows before 1972:
 
 ![The 10-year CAGR of EMA125 ±5% minus SMA200 by window start](assets/fig07-band-gap-by-start.png)
 
@@ -245,9 +245,9 @@ The EMA125 ±5% band wins in 2000-2026 (16.9% against 10.8% for the plain SMA200
 | 25 | 888 | 55% | 30% | 50% |
 | 30 | 828 | 52% | 25% | 52% |
 
-The band has the shallower maximum drawdown in fewer than half of the windows at every horizon, and is a coin flip on CAGR.
+The band has the shallower maximum drawdown in fewer than half of the windows at every horizon, and wins the CAGR in 49% to 56% of the windows, a share that hides the regime split above.
 
-When the sleeve goes into the rest of the portfolio instead of T-bills, the maximum drawdown is deeper by 6.3 to 6.9 points for every signal (H5, bar 3 points; the after-tax CAGR moves by -0.3 to +0.2 points, so nothing is gained for the extra drawdown):
+When the sleeve goes into the rest of the portfolio instead of T-bills, the maximum drawdown is deeper by 6.3 to 6.9 points for every signal (H5, bar 3 points; the after-tax CAGR moves by -0.3 to +0.2 points, so at most 0.2 points are gained for the extra drawdown):
 
 ![Drawdown with risk off into T-bills and into RSST / GDE](assets/fig05-risk-off-drawdown.png)
 
@@ -286,7 +286,7 @@ By band width, on SMA200:
 
 ![The SMA200 band curve](assets/fig10-band-curve.png)
 
-A band of ±1% to ±3% cuts the switches from 5.5 to 1.1 to 2.3 a year at no cost on the 1928-2026 average; from ±5% up it starts to cost, and the 2000-2026 column alone peaks at ±4%, which is how ±5% looked good in step 15. Two other ways of cutting whipsaws, tested on the slice alone:
+A band of ±1% to ±3% cuts the switches from 5.5 to 1.1 to 2.3 a year at no cost on the 1928-2026 average; from ±5% up it starts to cost, and the 2000-2026 column alone peaks at ±4% (16.5%), so a band chosen on 2000-2026 alone would sit near ±4%, not at ±2%. Two other ways of cutting whipsaws, tested on the slice alone:
 
 | filter (slice alone) | average 10y CAGR | 1928-1999 | 2000-2026 | switches/yr |
 |---|---|---|---|---|
@@ -410,7 +410,7 @@ On the slice alone, switching at the same close as the signal adds 1.0 point a y
 | sleeve tbills 1928 | 162 | 70855 | 0.000 | 0.043 |
 | sleeve ief 1962 | 162 | 70855 | 0.021 | 0.318 |
 
-The deflated Sharpe at the family's n of 162 has p = 0.138 for the portfolio (and 0.696 at the program's n of 70,855); the slice alone, over 1928-2026 on T-bills, passes it at 0.000 (0.043 at the program's n). The last 12 months return -0.09% and the last 3 months -16.0% : the rule has a bad recent quarter, and the forward stress is the bar that exists to catch exactly this. The required five fail for all three series.
+The deflated Sharpe at the family's n of 162 has p = 0.138 for the portfolio (and 0.696 at the program's n of 70,855); the slice alone, over 1928-2026 on T-bills, passes it at 0.000 (0.043 at the program's n). The last 12 months return -0.09% and the last 3 months -16.0% (SPY: -5.3% over the same 3 months): the rule has a bad recent quarter, and the forward stress is the bar that exists to catch exactly this. The required five fail for all three series.
 
 ## Hypotheses
 
@@ -445,9 +445,9 @@ The deflated Sharpe at the family's n of 162 has p = 0.138 for the portfolio (an
 | Signal | counted from 1999-12-31 on the panel only, so the slice sat in T-bills until about Oct 2000 (the rebuilt panel-only line first turns on at 2002-03-11) | computed on SPYSIM's full history | the post's own correction note; the line on the post's window loses 0.3 points |
 | Off asset of the final rule | T-bills | IEF (T-bills kept as a variant) | the final-portfolio post chose IEF; H7 |
 | Rebalancing on a switch day | the sleeve alone moves | the whole portfolio goes back to target | a documented rule of the engine here |
-| UPRO before 2009 | the reference site's 3x simulation | UPROSIM less 0.91% a year | the simulation carries no fee; the parity variant keeps UPROSIM as is |
-| CAGR of the final portfolio, after tax | 14.4% (14.07% corrected) | 13.71% | the 2 months after the post, UPRO's fee before launch and the engine's rebalance |
-| × SPY of the final portfolio | 2.08 (corrected) | 2.06 (1.99 on the post's window) | same causes |
+| UPRO before 2009 | the reference site's 3x simulation | UPROSIM less 0.91% a year | the simulation carries no fee; the parity variant of the slice alone keeps UPROSIM as is, the parity variant of the portfolio deducts the fee |
+| CAGR of the final portfolio, after tax | 14.4% (14.07% corrected) | 13.71% (14.10% on the post's window, T-bills) | the two extra months (13.39% with T-bills over the base window) and IEF as the off asset (+0.3 points); on the post's window the rebuild agrees with the corrected post |
+| × SPY of the final portfolio | 2.08 (corrected) | 2.06 (1.99 on the post's window, T-bills) | not isolated: the extra two months cannot explain it on the same window, and the portfolio's parity variant deducts UPRO's fee and rebalances the whole portfolio on switch days |
 
 Of the 358 cells, 32 are outside the tolerance, and each belongs to one of four groups:
 
@@ -499,7 +499,7 @@ The two bars that fail, H1 and H2, are the post's claims put to the registered t
 
 ## Conclusion / what I'd run
 
-The rule stays: **SMA200 ±2% → UPRO / IEF**, in RSST 40 / GDE 40 / sleeve 20. It is the best neighbourhood of 128 settings on 98 years, most of which never chose anything, it makes 13.71% after tax against 8.11% for SPY with a drawdown 14.5 points shallower, and it trades 1.5 times a year. The drawdown advantage comes from the 2000s: in the 2010s the portfolio's maximum drawdown is -27% against SPY's -19%, and entering in 2010 it is -33.9% against -33.7%. What it does not do is beat SPY by falling less in every crash: the claim holds in 4% of the windows after 2010 with no margin (about 1% with 2 points; the Covid near-tie), and plain SMA200 or the month-end check do better on that measure. If a timing rule is not wanted, the part-1 pick (50 RSST / 30 GDE / 20 AVUV, 12.2% after tax) is the fixed alternative; 40 RSST / 40 GDE / 20 SPMO does slightly better here (12.6%, -46%) but leans on a proxy for SPMO before 2015.
+The rule stays: **SMA200 ±2% → UPRO / IEF**, in RSST 40 / GDE 40 / sleeve 20. It has the best neighbourhood score of 128 settings (tied with SMA250 ±2%), scored on 1928-2026, it makes 13.71% after tax against 8.11% for SPY with a drawdown 14.5 points shallower, and it trades 1.5 times a year. The drawdown advantage comes from the 2000s: in the 2010s the portfolio's maximum drawdown is -27% against SPY's -19%, and entering in 2010 it is -33.9% against -33.7%. What it does not do is beat SPY by falling less in every crash: the claim holds in 4% of the windows after 2010 with no margin for the final rule after tax (the margin table has 1.3% at 2 points for the same rule with T-bills before tax; the Covid near-tie), and plain SMA200 or the month-end check do better on that measure. If a timing rule is not wanted, the part-1 pick (50 RSST / 30 GDE / 20 AVUV, 12.2% after tax) is the fixed alternative; 40 RSST / 40 GDE / 20 SPMO does slightly better here (12.6%, -46%) but leans on a proxy for SPMO before 2015. The fund due diligence of AVUV and SPMO is in study 007's report (read 2026-12-08).
 
 Run it with monthly contributions as a state, not as an event: send the 20% to UPRO while the signal is on and to IEF while it is off; when it flips, the whole sleeve moves; inside the band, nothing changes. The study backtests a rebalance every month and sells to do it; the tax drag with contributions in place of sales was not tested.
 
@@ -516,7 +516,7 @@ I would not run: a fixed UPRO, TQQQ or TECL at 20% (-64% to -77% in the portfoli
 
 ## Caveats
 
-- **The required gates fail and the result is in-sample.** The deflated Sharpe (p = 0.138 at n = 162) and the last 3 months (-16.0%) fail; every number from 2000 to 2026 was seen before the mixes were chosen. The 1928-1999 data was not used by the portfolio tests, but it scores the grid of step 16, so the choice of the rule is not out of sample either.
+- **The required gates fail and the result is in-sample.** The deflated Sharpe (p = 0.138 at n = 162), the last 12 months (-0.09%) and the last 3 months (-16.0%) fail; every number from 2000 to 2026 was seen before the mixes were chosen. The 1928-1999 data was not used by the portfolio tests, but it scores the grid of step 16, so the choice of the rule is not out of sample either.
 - **Most of the history is simulated.** RSST launched in 2023 and GDE in 2022; UPRO before 2009 is a simulation, and 3x leverage before 1950 is a stress test of the signal, not a tradable history: even with the SMA, the slice alone has a maximum drawdown of -87% from 1927 (T-bills as the off asset).
 - **"Fall less than SPY" is decided by a few crashes**; treat any odds on drawdown after 2010 as a tie with SPY in Covid.
 - **The band was chosen after seeing the data**: the best of 128 neighbourhoods is still a maximum. The portfolio gain over the plain SMA200 (+0.8 points after tax with T-bills, 13.4% against 12.5%; +1.2 with IEF, 13.7%) is mostly a 2000-2026 number, and the advantage in drawdown is the 2000s' (2010s: -27% against SPY's -19%).
