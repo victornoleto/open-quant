@@ -36,7 +36,7 @@ def test_the_bars_are_the_registered_ones():
 
 def test_the_two_failed_bars_are_reported_as_failed():
     h = SUMMARY["hypotheses"]
-    assert h["H1"]["pbo"] < META["bars"]["h1"]["pbo_min"] and h["H1"]["pass"] is False      # the PBO is fine at 0.34; the bar fails on the depth against the reference
+    assert h["H1"]["pbo"] < META["bars"]["h1"]["pbo_min"] and h["H1"]["pass"] is False      # the registered bar wants a PBO of at least 0.5 over the ten portfolios; it is 0.34
     assert h["H2"]["share_by_mix"]["ZMIX"] > META["bars"]["h2"]["share_max"] and h["H2"]["pass"] is False
 
 
@@ -81,3 +81,41 @@ def test_the_figures_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
     assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_the_sleeve_rule_table_of_the_report_is_the_registered_rule():
+    report = (STUDY / "REPORT.md").read_text()
+    rule = META["sleeve_rule"]
+    # YAML 1.1 reads the keys on and off as booleans
+    assert "### The sleeve rule" in report and f"| Name | {rule['name'].replace('+-', '±').replace('->', '→')} |" in report
+    for row in ("| Asset when on | UPRO |", "| Asset when off | IEF", "| Weight | 20% of the portfolio RSST 40 / GDE 40 / sleeve 20 |"):
+        assert row in report
+    assert rule[True] == "UPRO" and rule[False] == "IEF" and rule["weight"] == 0.2 and rule["band"] == {"enter": 0.02, "exit": 0.02}
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    f, h, g = SUMMARY["final_rule"], SUMMARY["hypotheses"], SUMMARY["gates"]["portfolio"]["detail"]
+    quoted = [f"{f['FINAL']['net']['cagr']:.2%}", f"{f['FINAL']['pre']['cagr']:.2%}", f"{f['FINAL']['net']['max_drawdown']:.1%}", f"{f['SPY']['headline']['cagr']:.2%}",
+              f"{f['SPY']['headline']['max_drawdown']:.1%}", f"{h['H8']['wealth']:.2f}", f"{h['H1']['pbo']:.3f}", f"{SUMMARY['step11']['pbo']['spy']['pbo']:.3f}",
+              f"{h['H2']['share_by_mix']['ZMIX']:.1%}", f"{g['dsr']['p_value_family']:.3f}", f"{g['pbo']['pbo']:.3f}", f"{SUMMARY['trials']['total']}",
+              f"{h['H6']['best']['nb']:.1%}", f"{f['FINAL']['switches']}", f"{f['FINAL']['end_value_10k']:,.0f}", f"{SUMMARY['sleeve']['ief']['cagr']:.1%}"]
+    assert [q for q in quoted if q not in report] == []

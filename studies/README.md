@@ -45,6 +45,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 - [006 · The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026](006-return-stacked-core/REPORT.md) — published
 - [009 · RSSX rebuilt the way its prospectus says, against GDE and a 100/100 GDE: the short real period, the bitcoin stress and the 35% slot](009-rssx-vs-gde/REPORT.md) — published
 - [012 · RSST vs RSSY: trend, carry or both? The live record since 2024, the carry premium that would justify the 50/50, and why there is no RSSYSIM](012-rsst-vs-rssy/REPORT.md) — published
+- [013 · Return stacking, part 2: leveraged sleeves, the 15% tax, and how the SMA200 ±2% rule was picked without overfitting it, 2000-2026](013-return-stacking-part2/REPORT.md) — draft
 
 ### factor-investing
 
