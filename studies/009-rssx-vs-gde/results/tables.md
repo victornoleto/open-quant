@@ -100,6 +100,16 @@
 | GDE | real GDE | 2022-03-17 | 2026-11-27 | 245 | 0.983 | 4.6% | -0.0 | 140.8% | 140.9% |
 | GDE100 | real GDE | 2022-03-17 | 2026-11-27 | 245 | 0.983 | 5.2% | +1.4 | 154.2% | 140.9% |
 
+<!-- proxy_post_end_table -->
+| rebuilt | against | from | to | weeks | weekly correlation | tracking error | CAGR gap (points a year) | return, rebuilt | return, real |
+|---|---|---|---|---:|---|---|---|---|---|
+| RSSX_60W | real RSSX | 2025-05-30 | 2026-10-26 | 74 | 0.993 | 3.7% | -0.1 | 32.8% | 32.9% |
+| RSSX_504W | real RSSX | 2025-05-30 | 2026-10-26 | 74 | 0.996 | 2.3% | +3.5 | 38.3% | 32.9% |
+| RSSX80_COST | real RSSX | 2025-05-30 | 2026-10-26 | 74 | 0.982 | 5.3% | +3.1 | 37.7% | 32.9% |
+| RSSX80 | real RSSX | 2025-05-30 | 2026-10-26 | 74 | 0.982 | 5.3% | +4.8 | 40.4% | 32.9% |
+| GDE | real GDE | 2022-03-17 | 2026-10-26 | 241 | 0.981 | 4.7% | +0.3 | 176.2% | 173.5% |
+| GDE100 | real GDE | 2022-03-17 | 2026-10-26 | 241 | 0.981 | 5.2% | +2.2 | 196.6% | 173.5% |
+
 <!-- holdings_table -->
 | date | real bitcoin share | 20 sessions | 60 sessions | 120 sessions | 252 sessions | 504 sessions | leg, % of NAV | net assets |
 |---|---|---|---|---|---|---|---|---|
@@ -171,6 +181,20 @@
 | SPLIT_25_10 | 26.1% | 12.6% | -39.8% | -23.7% |
 | SPLIT_20_15 | 27.2% | 12.6% | -40.2% | -24.6% |
 
+<!-- periods_post_end_table -->
+| series | 2016-11 to 2021-10 CAGR | 2021-11 to 2026-11 CAGR |
+|---|---|---|
+| RSSX | 46.6% | 25.1% |
+| GDE | 22.3% | 23.5% |
+| GDE100 | 24.5% | 25.4% |
+| SPY | 19.4% | 12.4% |
+| CUR_GDE | 23.8% | 16.3% |
+| CUR_GDE100 | 24.6% | 16.9% |
+| CUR_RSSX | 31.8% | 16.7% |
+| CUR_BTCN | 29.4% | 13.3% |
+| SPLIT_25_10 | 26.1% | 16.4% |
+| SPLIT_20_15 | 27.2% | 16.5% |
+
 <!-- gates_table -->
 | series | PBO | DSR p (family n) | walk-forward | bootstrap low | cost stress | all five |
 |---|---|---|---|---|---|---|
@@ -217,12 +241,12 @@
 | RSSX_BTCN volatility | 0.293 | 0.294 | yes |
 | RSSX_BTCN Sharpe (monthly) | 0.87 | 0.856 | yes |
 | RSSX_BTCN max drawdown | -0.479 | -0.475 | yes |
-| RSSX weekly correlation with the real fund | 0.994 | 0.994 | yes |
-| RSSX gap to the real fund (a year) | 0.016 | -0.011 | no |
-| RSSX80_COST weekly correlation with the real fund | 0.984 | 0.987 | yes |
-| RSSX80_COST gap to the real fund (a year) | 0.036 | 0.0395 | yes |
-| GDE rebuilt weekly correlation with the real GDE | 0.981 | 0.983 | yes |
-| GDE rebuilt gap to the real GDE (a year) | 0.001 | -7.34e-05 | yes |
+| RSSX weekly correlation with the real fund | 0.994 | 0.993 | yes |
+| RSSX gap to the real fund (a year) | 0.016 | -0.00107 | no |
+| RSSX80_COST weekly correlation with the real fund | 0.984 | 0.982 | yes |
+| RSSX80_COST gap to the real fund (a year) | 0.036 | 0.031 | yes |
+| GDE rebuilt weekly correlation with the real GDE | 0.981 | 0.981 | yes |
+| GDE rebuilt gap to the real GDE (a year) | 0.001 | 0.00272 | yes |
 | holdings mean error, 60-session window (points) | 5.9 | 6.75 | no tolerance registered |
 | holdings mean error, 504-session window (points) | 1.9 | 1.57 | no tolerance registered |
 | P(RSSX>GDE) | 0.95 | 0.964 | yes |

@@ -174,8 +174,10 @@ def stress_returns(eq: pd.Series) -> dict:
     return out
 
 
-def sub_periods(eq: pd.Series, cash: pd.Series) -> dict:
+def sub_periods(eq: pd.Series, cash: pd.Series, end: str | None = None) -> dict:
+    """CAGR and drawdown of the registered halves; `end` (not registered: a sensitivity) cuts the curve at that date first, the last half then ending there."""
     out = {}
+    eq = eq if end is None else eq.loc[:end]
     for name, (a, b) in BARS["sub_periods"].items():
         e = eq.loc[str(a):None if b is None else str(b)]
         h = R5.headline(e, cash.reindex(e.index).ffill())
@@ -232,12 +234,13 @@ def real_block(px: pd.DataFrame, a: str, b: str) -> dict:
     return {"window": [str(real.index[0].date()), str(real.index[-1].date())], "n_sessions": int(len(real)), "years": round(yrs, 2), "describe": desc, "weekly_corr": wk.corr().round(3).to_dict()}
 
 
-def proxy_block(px: pd.DataFrame, full: pd.DataFrame, a: str, gde_a: str) -> dict:
+def proxy_block(px: pd.DataFrame, full: pd.DataFrame, a: str, gde_a: str, end: str | None = None) -> dict:
+    """The weekly fit of the rebuilt funds against the real ones, to the last common session or, when `end` is given, to that date."""
     out = {}
     for name, col in (("RSSX_60W", "RSSX"), ("RSSX_504W", "RSSX_504W"), ("RSSX80_COST", "RSSX80_COST"), ("RSSX80", "RSSX80")):
-        out[name] = C.weekly_fit(full[col], px["RSSX"].dropna(), start=a)
+        out[name] = C.weekly_fit(full[col].loc[:end], px["RSSX"].dropna().loc[:end], start=a)
     for name in ("GDE", "GDE100"):
-        out[name] = C.weekly_fit(full[name], px["GDE"].dropna(), start=gde_a)
+        out[name] = C.weekly_fit(full[name].loc[:end], px["GDE"].dropna().loc[:end], start=gde_a)
     return out
 
 
@@ -315,6 +318,7 @@ def portfolio_block(pf: pd.DataFrame, full: bool = True) -> tuple[dict, dict]:
         for n, r in runs.items():
             out["strategies"][n]["stress"] = stress_returns(r.net.equity)
             out["strategies"][n]["sub_periods"] = sub_periods(r.net.equity, cash)
+            out["strategies"][n]["sub_periods_post_end"] = sub_periods(r.net.equity, cash, WIN["post"][1])
             out["strategies"][n]["calendar"] = calendar(r.net.equity)
         out["telltale"] = {f"{a} vs {b}": {str(h): telltale(windows(net[a], net[b], h, warmup=BARS["warmup"]), h) for h in BARS["rolling_windows_years"]}
                            for a, b in (("CUR_RSSX", "CUR_GDE"), ("CUR_BTCN", "CUR_GDE"), ("CUR_GDE100", "CUR_GDE"))}
@@ -476,6 +480,7 @@ def run() -> tuple[dict, dict]:
     wblock, w = weights_block(r, main[0])
     hold = holdings_block(w, px, real[0])
     prox = proxy_block(px, full, real[0], gde_real[0])
+    prox_post = proxy_block(px, full, real[0], gde_real[0], end=post[1])      # not registered: the same fit cut at the end of the post's window
     t = tick("proxy", t0)
 
     sleeves = sleeve_funds(px, mom)
@@ -497,6 +502,7 @@ def run() -> tuple[dict, dict]:
     robust["funds"] = fr
     robust["amended"] = amended(px, full, cash_lv, *main)
     robust["sub_periods"] = {n: sub_periods(INITIAL * fw["main"][n], cash_lv) for n in ("RSSX", "GDE", "GDE100", "SPY")}
+    robust["sub_periods_post_end"] = {n: sub_periods(INITIAL * fw["main"][n], cash_lv, post[1]) for n in ("RSSX", "GDE", "GDE100", "SPY")}
     robust["stress"] = {n: stress_returns(INITIAL * fw["main"][n]) for n in ("RSSX", "GDE", "GDE100", "RSSX_BTCN", "SPY")}
     robust["telltale"] = {f"{a} vs {b}": {str(h): telltale(windows(INITIAL * fw["main"][a], INITIAL * fw["main"][b], h, warmup=BARS["warmup"]), h) for h in BARS["rolling_windows_years"]}
                           for a, b in (("RSSX", "GDE"), ("RSSX", "GDE100"), ("RSSX_BTCN", "GDE100"))}
@@ -508,10 +514,10 @@ def run() -> tuple[dict, dict]:
     out = {"data": {"first_252_btc_returns": str(META["datasets"]["first_252_btc_returns"]), "btc_first_price": str(lv.index[0].date()), "last_session": str(lv.index[-1].date()),
                     "n_sessions_main": int(len(fw["main"]))},
            "spread": {"spread": spread, "gap": cal["gap"], "grid": cal["grid"], "gap_at_zero": cal["grid"][0]["gap"]},
-           "funds": funds, "weights": wblock, "real_period": real_block(px, *real), "proxy_check": prox, "holdings": hold,
+           "funds": funds, "weights": wblock, "real_period": real_block(px, *real), "proxy_check": prox, "proxy_check_post_end": prox_post, "holdings": hold,
            "lookback": {v: {"main": funds["main"]["headline"]["RSSX" if v == "60W" else f"RSSX_{v}"]["cagr"]} for v in ("60W", *C.VARIANTS)},
            "portfolio": {"post": port_post, "main": port_main}, "robustness": robust, "gates": gates,
-           "parity": parity_block(funds["post"], port_post, prox, hold, split_post), "n_trials": n_trials(), "n_trials_family": trials.family_n(META["family"]), "seed": SEED}
+           "parity": parity_block(funds["post"], port_post, prox_post, hold, split_post), "n_trials": n_trials(), "n_trials_family": trials.family_n(META["family"]), "seed": SEED}
     out["verdicts"] = verdicts(out)
     return _plain(out), {"fw": fw, "full": full, "w": w, "pf": pfs["main"], "extra": extra, "px": px, "lv": lv, "r": r, "ratio": (r["BTC"].rolling(60).std() / r["GOLD"].rolling(60).std()).dropna()}
 
@@ -652,10 +658,14 @@ def real_period_table(s: dict) -> str:
     return markdown_table(rows, list(rows[0]))
 
 
-def proxy_table(s: dict) -> str:
+def proxy_table(s: dict, key: str = "proxy_check") -> str:
     rows = [{"rebuilt": n, "against": "real GDE" if n.startswith("GDE") else "real RSSX", "from": f["start"], "to": f["end"], "weeks": f["n_weeks"], "weekly correlation": f"{f['corr']:.3f}",
-             "tracking error": _p(f["te"]), "CAGR gap (points a year)": f"{100 * f['gap']:+.1f}", "return, rebuilt": _p(f["ret_sim"]), "return, real": _p(f["ret_real"])} for n, f in s["proxy_check"].items()]
+             "tracking error": _p(f["te"]), "CAGR gap (points a year)": f"{100 * f['gap']:+.1f}", "return, rebuilt": _p(f["ret_sim"]), "return, real": _p(f["ret_real"])} for n, f in s[key].items()]
     return markdown_table(rows, list(rows[0]))
+
+
+def proxy_post_end_table(s: dict) -> str:
+    return proxy_table(s, "proxy_check_post_end")
 
 
 def holdings_table(s: dict) -> str:
@@ -718,12 +728,21 @@ def periods_table(s: dict) -> str:
 
 
 def portfolio_periods_table(s: dict) -> str:
-    """The two halves of the post window for the portfolios, on the net curve (the tax already paid, no liquidation)."""
+    """The two halves of the window main for the portfolios, on the net curve (the tax already paid, no liquidation)."""
     rows = []
     for n, h in s["portfolio"]["main"]["strategies"].items():
         if "sub_periods" in h:
             p = h["sub_periods"]
             rows.append({"portfolio": n, **{f"{k} CAGR": _p(v["cagr"]) for k, v in p.items()}, **{f"{k} max drawdown": _p(v["max_drawdown"]) for k, v in p.items()}})
+    return markdown_table(rows, list(rows[0]))
+
+
+def periods_post_end_table(s: dict) -> str:
+    """The same halves with the last one cut at the end of the post's window: funds on the daily curve, portfolios on the net curve."""
+    rows = []
+    items = list(s["robustness"]["sub_periods_post_end"].items()) + [(n, h["sub_periods_post_end"]) for n, h in s["portfolio"]["main"]["strategies"].items() if "sub_periods_post_end" in h]
+    for n, p in items:
+        rows.append({"series": n, **{f"{k} CAGR": _p(v["cagr"]) for k, v in p.items()}})
     return markdown_table(rows, list(rows[0]))
 
 
@@ -749,8 +768,8 @@ def telltale_table(s: dict) -> str:
     return markdown_table(rows, list(rows[0]))
 
 
-TABLES = (funds_table, funds_post_table, funds_long_table, bootstrap_table, lookback_table, calendar_table, real_period_table, proxy_table, holdings_table, implied_table, weights_table,
-          portfolio_table, robustness_table, funds_robustness_table, periods_table, portfolio_periods_table, gates_table, parity_table, telltale_table)
+TABLES = (funds_table, funds_post_table, funds_long_table, bootstrap_table, lookback_table, calendar_table, real_period_table, proxy_table, proxy_post_end_table, holdings_table, implied_table, weights_table,
+          portfolio_table, robustness_table, funds_robustness_table, periods_table, portfolio_periods_table, periods_post_end_table, gates_table, parity_table, telltale_table)
 
 
 def main() -> None:

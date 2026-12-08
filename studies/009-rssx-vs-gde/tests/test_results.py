@@ -168,3 +168,17 @@ def test_the_portfolio_edge_is_in_the_first_half_only():
     first, second = "2016-11 to 2021-10", "2021-11 to 2026-11"
     assert st["CUR_RSSX"]["sub_periods"][first]["cagr"] > st["CUR_GDE"]["sub_periods"][first]["cagr"] + 0.07
     assert st["CUR_RSSX"]["sub_periods"][second]["cagr"] < st["CUR_GDE"]["sub_periods"][second]["cagr"]
+
+
+def test_the_second_half_sign_depends_on_the_end_date():
+    main, cut = SUMMARY["robustness"]["sub_periods"], SUMMARY["robustness"]["sub_periods_post_end"]
+    second = "2021-11 to 2026-11"
+    assert main["RSSX"][second]["cagr"] < main["GDE"][second]["cagr"]
+    assert cut["RSSX"][second]["cagr"] > cut["GDE"][second]["cagr"]
+    st = SUMMARY["portfolio"]["main"]["strategies"]
+    assert st["CUR_RSSX"]["sub_periods_post_end"][second]["cagr"] > st["CUR_GDE"]["sub_periods_post_end"][second]["cagr"]
+
+
+def test_the_proxy_gap_on_the_post_window_is_near_zero():
+    p = SUMMARY["proxy_check_post_end"]
+    assert p["RSSX_60W"]["end"] == "2026-10-26" and abs(p["RSSX_60W"]["gap"]) < 0.005
