@@ -22,6 +22,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [004 · Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack](004-leveraged-vt/REPORT.md) — published
 
+### return-stacking
+
+- [005 · Do B2, T1, B4 and L1 beat SPY on CAGR and max drawdown at once? Four static stacks, 1987-2026](005-beat-spy-static-stacks/REPORT.md) — draft
+
 ## rotation
 
 ### relative-equity

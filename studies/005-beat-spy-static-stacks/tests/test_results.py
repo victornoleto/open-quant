@@ -86,3 +86,66 @@ def test_gates_ran_all_seven_for_each_portfolio():
 def test_figures_exist():
     for name in FIGURES:
         assert (STUDY / "assets" / f"{name}.png").stat().st_size > 10_000
+
+
+REPORT = (STUDY / "REPORT.md").read_text()
+
+
+@pytest.mark.parametrize("table", run.TABLES, ids=lambda t: t.__name__)
+def test_report_tables_match_results(table):
+    assert table(SUMMARY) in REPORT
+
+
+def test_prose_quotes_the_verdicts():
+    tldr = REPORT.split("**TL;DR**", 1)[1].split("\n## ", 1)[0]
+    s = SUMMARY["strategies"]
+    h = {n: s[n]["headline"] for n in s}
+    assert f"{h['B4']['cagr']:.2%}" in tldr and f"{h['SPY']['cagr']:.2%}" in tldr and f"{h['L1']['cagr']:.2%}" in tldr
+    assert f"{s['B4']['dual_vs_spy']['cagr_gap'] * 100:.2f}" in tldr and f"{s['B4']['dual_vs_spy']['drawdown_gap'] * 100:.1f}" in tldr
+    assert f"{s['L1']['dual_vs_spy']['cagr_gap'] * -100:.2f}" in tldr
+    assert f"{h['L1']['sharpe']:.3f}" in tldr and f"{h['B4']['sharpe']:.3f}" in tldr
+    t = SUMMARY["h3_test"]
+    assert f"{t['p_jkm']:.4f}" in tldr and f"{1 - t['p_diff_pos']:.4f}" in tldr and f"{t['diff']:.3f}" in tldr
+    d = s["B4"]["rolling_dual"]
+    assert f"{d['10']['share']:.1%}" in tldr and f"{d['20']['share']:.1%}" in tldr and f"{d['10']['drawdown_only']:.1%}" in tldr
+    assert f"{s['B4']['periods']['since_2010']['dual_vs_spy']['cagr_gap'] * -100:.2f}" in tldr
+    for u in ("B4", "B2", "T1"):
+        w = SUMMARY["walk_forward"][u]
+        assert f"{w['static']['sharpe']:.3f}" in tldr and f"{w['walk_forward']['sharpe']:.3f}" in tldr
+
+
+def test_prose_quotes_the_parity_counts():
+    assert "16 of 16" in REPORT and "18 of 18" in REPORT
+    assert f"{SUMMARY['parity']['rebalance_delta']['50/25/25']['delta'] * -100:.1f} points" in REPORT
+
+
+def test_prose_quotes_the_rsst_stand_in_and_the_gates():
+    p = SUMMARY["rsst_proxy"]
+    assert f"{p['kmlm']['cagr_sim']:.2%}" in REPORT and f"{p['kmlm']['cagr_real']:.2%}" in REPORT
+    assert f"{p['kmlm']['tracking_error_monthly']:.1%}" in REPORT and f"{p['dbmf70_kmlm30']['tracking_error_monthly']:.1%}" in REPORT
+    g = {n: v["gates"] for n, v in SUMMARY["strategies"].items()}
+    assert all(x["overall_pass"] for x in g.values())
+    assert [n for n, x in g.items() if not x["passes"]["oos_block"]] == ["T1", "50/25/25"]
+    assert not any(x["passes"]["forward_stress"] for x in g.values())
+    assert SUMMARY["strategies"]["B4"]["gates"]["detail"]["oos_block"]["return"] == pytest.approx(0.0052, abs=5e-5)
+
+
+def test_what_changed_lists_the_posts_numbers():
+    section = REPORT.split("## What changed vs the original post", 1)[1].split("\n## ", 1)[0]
+    for post in (run.POST57, run.POST58):
+        for row in post.values():
+            for k, v in zip(run.KEYS, row):
+                if v is not None:
+                    assert run._cell(k, v) in section, (k, v)
+    for number in ("0.940", "0.879", "11.00%", "-29.60%"):
+        assert number in section, number
+
+
+def test_report_frame_and_figures():
+    for heading in ("## Why", "## Data & method", "## Robustness", "## What changed vs the original post", "## Conclusion / what I'd run",
+                    "## Caveats", "## Reproduce", "## References"):
+        assert heading in REPORT
+    for name in FIGURES:
+        assert f"assets/{name}.png" in REPORT
+    for fund in ("NTSX", "GDE", "RSST", "ZROZ"):
+        assert f"**{fund}**" in REPORT
