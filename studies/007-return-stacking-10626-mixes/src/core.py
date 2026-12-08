@@ -106,7 +106,7 @@ def build_funds(px: pd.DataFrame, mom: pd.Series, er_pre: dict, spmo_fit: dict |
     spmo = px["SPMO"].dropna()
     fit = spmo_fit or fit_spmo(spy, spmo, mom, str((spmo.index[0] + pd.Timedelta(days=1)).date()), "2026-09-30")
     funds = {"SPY": spy / spy.iloc[0],
-             "RSST": p3.splice(px["RSST"].dropna(), load_006().rsst_before(px, "rsstsim")),
+             "RSST": p3.splice(px["RSST"].dropna(), px["RSSTSIM"].dropna().pct_change()),     # study 006's base: RSSTSIM, no extra expense ratio
              "SPMO": p3.splice(spmo, spmo_before(spy, mom, fit["alpha_day"] if spmo_alpha else 0.0, fit["beta"]))}
     for fund, sim in PAIRS.items():
         funds[fund] = p3.splice(px[fund].dropna(), p3.less_er(px[sim].dropna().pct_change(), er_pre.get(fund, 0.0) / 100))
