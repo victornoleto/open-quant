@@ -56,6 +56,24 @@ def test_ken_french(db, tmp_path):
     assert store.read("factor", "MOM").tolist() == [1.5, -0.2]
 
 
+def test_ken_french_five_factor_file_adds_only_rmw_and_cma(db, tmp_path):
+    """The 5-factor file carries its own SMB; only RMW and CMA are written from it, SMB stays the 3-factor one."""
+    def zipped(csv_bytes):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("F.csv", csv_bytes)
+        return buf.getvalue()
+
+    gz(tmp_path / "portfolio/storage/raw/kenfrench/v3/F-F_Research_Data_Factors_daily.zip.gz",
+       zipped(ken_french_csv("Mkt-RF,SMB,HML,RF", [("20200102", "0.86,-0.97,-0.35,0.006")])))
+    gz(tmp_path / "portfolio/storage/raw/kenfrench/v3/F-F_Research_Data_5_Factors_2x3_daily.zip.gz",
+       zipped(ken_french_csv("Mkt-RF,SMB,HML,RMW,CMA,RF", [("20200102", "0.86,-5.5,-0.35,0.12,-0.04,0.006")])))
+    assert run("ken_french", tmp_path) == {"series/factor": 6}
+    assert store.read("factor", "SMB").tolist() == [-0.97]
+    assert store.read("factor", "RMW").tolist() == [0.12]
+    assert store.read("factor", "CMA").tolist() == [-0.04]
+
+
 def test_bcb(db, tmp_path):
     chunk = json.dumps([{"data": "02/01/2020", "valor": "4.0213"}, {"data": "03/01/2020", "valor": "4.0507"}])
     gz(tmp_path / "portfolio/storage/raw/bcb/v5/1-0.json.gz", chunk.encode())

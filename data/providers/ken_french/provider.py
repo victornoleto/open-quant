@@ -1,6 +1,9 @@
-"""Kenneth French Data Library: daily Fama-French 3 factors and momentum, in % a day. Keyless.
+"""Kenneth French Data Library: daily Fama-French 3 factors, momentum and the profitability (RMW) and
+investment (CMA) factors of the 5-factor file, in % a day. Keyless.
 
-Names follow the backtester's contract: `MKT-RF`, `SMB`, `HML`, `RF`, `MOM` (kind `factor`).
+Names follow the backtester's contract: `MKT-RF`, `SMB`, `HML`, `RF`, `MOM`, `RMW`, `CMA` (kind `factor`).
+The 5-factor file also carries Mkt-RF, SMB, HML and RF built on a different size sort; those columns are not
+written, so the first four names keep coming from the 3-factor file alone.
 """
 
 from __future__ import annotations
@@ -18,8 +21,12 @@ from oq_data.provider import gunzip, http_get, raw_versions, write_merged
 
 name = "ken_french"
 BASE = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
-FILES = ["F-F_Research_Data_Factors_daily", "F-F_Momentum_Factor_daily"]
-NAMES = {"Mkt-RF": "MKT-RF", "SMB": "SMB", "HML": "HML", "RF": "RF", "Mom": "MOM"}
+FILE_COLUMNS = {
+    "F-F_Research_Data_Factors_daily": {"Mkt-RF": "MKT-RF", "SMB": "SMB", "HML": "HML", "RF": "RF"},
+    "F-F_Momentum_Factor_daily": {"Mom": "MOM"},
+    "F-F_Research_Data_5_Factors_2x3_daily": {"RMW": "RMW", "CMA": "CMA"},
+}
+FILES = list(FILE_COLUMNS)
 
 
 def datasets() -> list[str]:
@@ -45,21 +52,22 @@ def parse_daily(data: bytes) -> pd.DataFrame:
     return pd.DataFrame(rows, index=pd.DatetimeIndex(index), columns=columns)
 
 
-def _write(con, frames: list[pd.DataFrame], log: list[str]) -> int:
+def _write(con, frames: dict[str, list[pd.DataFrame]], log: list[str]) -> int:
     n = 0
-    for col, key in NAMES.items():
-        n += write_merged(con, name, "factor", key, [f[col] for f in frames if col in f], log)
+    for f, columns in FILE_COLUMNS.items():
+        for col, key in columns.items():
+            n += write_merged(con, name, "factor", key, [fr[col] for fr in frames[f] if col in fr], log)
     return n
 
 
 def import_local(root: Path, con) -> dict[str, int]:
-    frames = []
+    frames: dict[str, list[pd.DataFrame]] = {f: [] for f in FILES}
     raw = root / "portfolio/storage/raw/kenfrench"
     for f in FILES:
-        frames += [parse_daily(gunzip(p)) for p in raw_versions(raw, f"{f}.zip.gz")]
+        frames[f] += [parse_daily(gunzip(p)) for p in raw_versions(raw, f"{f}.zip.gz")]
         local = root / f"quantlab/data/factors/ken_french/{f}.csv"
         if local.exists():
-            frames.append(parse_daily(local.read_bytes()))
+            frames[f].append(parse_daily(local.read_bytes()))
     log: list[str] = []
     n = _write(con, frames, log)
     print("\n".join(log))
@@ -67,11 +75,13 @@ def import_local(root: Path, con) -> dict[str, int]:
 
 
 def sync(con, since=None, symbols=None) -> dict[str, int]:
-    """Downloads both files whole; `symbols` limits which factor names are written."""
-    frames = [parse_daily(http_get(f"{BASE}{f}_CSV.zip")) for f in FILES]
+    """Downloads the three files whole; `symbols` limits which factor names are written."""
     n = 0
-    for col, key in NAMES.items():
-        if symbols and key not in symbols:
+    for f, columns in FILE_COLUMNS.items():
+        if symbols and not set(columns.values()) & set(symbols):
             continue
-        n += store.put_series(con, name, "factor", key, next(f[col] for f in frames if col in f))
+        frame = parse_daily(http_get(f"{BASE}{f}_CSV.zip"))
+        for col, key in columns.items():
+            if not symbols or key in symbols:
+                n += store.put_series(con, name, "factor", key, frame[col])
     return {"series/factor": n}

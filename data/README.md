@@ -70,7 +70,7 @@ Kinds: `total` (total-return index), `price`, `indicator`, `rate` (percent), `fa
 | provider | datasets | kinds / tables | source and terms |
 |---|---|---|---|
 | fred | DGS*, DTB3, DFF, CPI, UNRATE, VIX family… | rate, indicator | St. Louis Fed; public, cite FRED |
-| ken_french | MKT-RF, SMB, HML, RF, MOM daily | factor | Kenneth French data library; free with citation |
+| ken_french | MKT-RF, SMB, HML, RF, MOM, RMW, CMA daily | factor | Kenneth French data library; free with citation |
 | aqr | `AQR_<col>` century of factor premia | factor (×100) | AQR data sets; personal research use |
 | shiller | SHILLER_SPX, _DIV, _CAPE | price, indicator | Robert Shiller data; free with citation |
 | worldbank | WB_GOLD | price | World Bank Pink Sheet; CC BY 4.0 |
