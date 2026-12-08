@@ -2,7 +2,7 @@
 title: "RSSX rebuilt the way its prospectus says, against GDE and a 100/100 GDE: the short real period, the bitcoin stress and the 35% slot"
 slug: 009-rssx-vs-gde
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1xnypgf/i_rebuilt_rssx_sp_500_goldbitcoin_return_stacked/
