@@ -60,3 +60,11 @@ rssx-gold-bitcoin-stack:
     over 2016-2026, alone and in the 35% slot of the current portfolio, and the edge is bitcoin's drift, not the stacking.
   differs_from: return-stacked-core-dial (a gold and bitcoin risk-parity leg swapped into one slot of a fixed portfolio, not the GDE/RSST dial; a separate family keeps the counts of studies 003 to 008 unchanged)
   power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, n 1000)
+factor-etf-selection:
+  opened: 2026-12-08
+  hypothesis: >
+    Single-factor US ETFs (momentum: SPMO, MTUM and six peers; quality: QUAL, SPHQ, JQUA, QGRO) beat SPY over the long run through
+    their factor tilt, the recent leader says little about the next five years, peers of one factor split into families, and a
+    two-fund blend is the robust pick.
+  differs_from: us-vs-ex-us-equity (a choice among single-factor funds of one market, not geography; a separate family keeps the counts of studies 003 to 009 unchanged)
+  power: 0.179 (five required gates, table cell 10 years, Sharpe 0.8, 20 trials, n 1000)
