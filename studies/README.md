@@ -12,6 +12,12 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [001 · Can the backtest engine be trusted? Parity with a reference site and a cross-check against bt and vectorbt](001-engine-parity/REPORT.md) — published
 
+## static-leverage
+
+### static-allocation
+
+- [003 · NTSX+GDE against SPY, NTSX, GDE and SSO/ZROZ/GLD, and the managed-futures edit](003-ntsx-gde-shootout/REPORT.md) — draft
+
 ## rotation
 
 ### relative-equity
