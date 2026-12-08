@@ -421,7 +421,6 @@
 | BLEND_SM worst 5 years a year, long | -0.069 | -0.041 | -0.041 | proxy | no |
 | BLEND_SM share of 5-year windows behind SPY, long | 0.240 | 0.244 | 0.244 | proxy | yes |
 | BLEND_SM CAGR since 2015 | 0.161 | 0.161 | 0.151 | real | yes |
-| SPMO CAGR since 2015 | 0.177 | 0.177 | 0.168 | real | yes |
 | MTUM CAGR, etf8 (OP comment) | 0.122 | 0.125 | 0.113 | real | yes |
 | RSP CAGR, etf8 (OP comment) | 0.112 | 0.111 | 0.110 | real | yes |
 | SPMO beats RSP in 5-year windows (share) | 0.950 | 0.971 | 0.971 | real | yes |

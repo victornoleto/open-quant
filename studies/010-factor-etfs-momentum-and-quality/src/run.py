@@ -492,7 +492,6 @@ def parity_block(s: dict, long_key: str) -> dict:
         cell(f"{n} worst 5 years a year, long", w5, bl[n]["worst_5y"], t["cagr"], "proxy")
         cell(f"{n} share of 5-year windows behind SPY, long", sh, bl[n]["share_behind_spy_5y"], 0.05, "proxy")
     cell("BLEND_SM CAGR since 2015", p["blend_since_2015"]["BLEND_SM"], s["blends"]["live"]["series"]["BLEND_SM"]["cagr"], t["cagr"])
-    cell("SPMO CAGR since 2015", p["blend_since_2015"]["SPMO"], s["blends"]["live"]["series"]["SPMO"]["cagr"], t["cagr"])
     oc = p["op_comments"]
     for n, v in oc["etf8_cagr"].items():
         cell(f"{n} CAGR, etf8 (OP comment)", v, e8[n]["cagr"], t["cagr"])

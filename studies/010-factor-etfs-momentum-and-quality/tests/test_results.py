@@ -99,7 +99,7 @@ def test_the_gates_are_the_five_required_ones_and_the_overall_is_recomputed():
 
 def test_the_parity_with_the_post_is_recorded():
     p = SUMMARY["parity"]
-    assert (p["n_real"], p["n_real_within"], p["n_proxy"], p["n_proxy_within"]) == (104, 92, 26, 11)
+    assert (p["n_real"], p["n_real_within"], p["n_proxy"], p["n_proxy_within"]) == (103, 91, 26, 11)
     assert all(c["kind"] in ("real", "proxy") for c in p["cells"]) and all("rebuilt" in c for c in p["cells"])
     out = {c["cell"] for c in p["cells"] if c["within"] is False and c["kind"] == "proxy"}
     assert {"SPMO max drawdown, long", "prior record of the 5-year gap before 2021 (points)"} <= out
