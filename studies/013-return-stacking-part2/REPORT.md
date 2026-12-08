@@ -2,7 +2,7 @@
 title: "Return stacking, part 2: leveraged sleeves, the 15% tax, and how the SMA200 ±2% rule was picked without overfitting it, 2000-2026"
 slug: 013-return-stacking-part2
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1xh5d0i/return_stacking_backtest_part_2_exus_leveraged/
