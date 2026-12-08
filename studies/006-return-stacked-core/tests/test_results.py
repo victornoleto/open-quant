@@ -161,10 +161,12 @@ def test_prose_quotes_the_verdicts():
         assert f"{h[n]['cagr']:.2%}" in tldr and f"{h[n]['calmar']:.3f}" in tldr
     assert f"{SUMMARY['dial']['calmar_range']:.3f}" in tldr
     for n in ("NTSX4", "MF"):
-        assert f"{h[n]['sharpe']:.3f}" in tldr and f"{h[n]['cagr']:.2%}" in tldr
+        assert f"{h[n]['sharpe']:.3f}" in tldr
+    assert f"{(h['MF']['cagr'] - h['NTSX4']['cagr']) * 100:.2f}" in tldr
     by = SUMMARY["simplex"]["by_start"]
     assert f"{by['2012-01-03']['core_ratio']:.3f}" in tldr and f"{by['2014-01-02']['core_ratio']:.3f}" in tldr
-    assert f"{SUMMARY['simplex']['base']['plateau_n']} nodes" in tldr
+    best = SUMMARY["simplex"]["base"]["argmax"]
+    assert f"GDE {best['GDE'] * 100:.0f} / RSST {best['RSST'] * 100:.0f} / ZROZ {best['ZROZ'] * 100:.0f}" in tldr
     acc = SUMMARY["margin"]["base"]["accounts"]["GH"]
     assert f"{acc['1.0']['sharpe']:.3f} to {acc['2.0']['sharpe']:.3f}" in tldr and f"{acc['2.0']['cagr']:.1%}" in tldr
     assert f"{-SUMMARY['margin']['base']['worst_month_drop']['GH'] * 100:.1f}%" in tldr
@@ -190,3 +192,31 @@ def test_prose_quotes_the_rsst_construction_and_the_long_window():
 def test_the_legacy_rejections_are_named_as_trials():
     for name in META["legacy_trials"]:
         assert name in REPORT
+
+
+def test_the_plateau_failure_depends_on_the_sharpe_convention_and_the_report_says_so():
+    by = SUMMARY["simplex"]["by_start"]
+    assert all(v["rf0"]["core_in"] for v in by.values())                                         # the post's convention: 8 of 8
+    assert all(v["rf0"]["core_in"] for v in SUMMARY["parity"]["post_43"]["simplex"]["by_start"].values())
+    assert [d for d, v in SUMMARY["parity"]["post_43"]["simplex"]["by_start"].items() if not v["excess"]["core_in"]] == ["2012-01-03", "2014-01-02"]
+    tldr = REPORT.split("**TL;DR**", 1)[1].split("\n## ", 1)[0]
+    assert f"{by['2012-01-03']['rf0']['core_ratio']:.3f}" in tldr and f"{by['2014-01-02']['rf0']['core_ratio']:.3f}" in tldr
+    assert f"{2 * SUMMARY['h3_test']['p_jkm']:.3f}" in tldr                                      # the two-sided p, which would not reject
+
+
+def test_the_long_window_inverts_the_dial_and_the_report_says_so():
+    lw = SUMMARY["long_window"]["portfolios"]
+    assert lw["GH"]["headline"]["cagr"] < lw["BAL"]["headline"]["cagr"] < lw["MF"]["headline"]["cagr"]
+    assert f"{lw['MF']['headline']['cagr']:.2%}" in REPORT and f"{lw['GH']['headline']['cagr']:.2%}" in REPORT
+    assert f"{lw['CORE']['to_post_44']['cagr']:.2%}" in REPORT
+
+
+def test_the_parity_ranking_of_ntsx_against_mf_is_reported():
+    p = SUMMARY["parity"]["post_43"]["portfolios"]
+    assert p["NTSX4"]["headline"]["sharpe"] > p["MF"]["headline"]["sharpe"]
+    assert f"{p['NTSX4']['headline']['sharpe']:.3f} against {p['MF']['headline']['sharpe']:.3f}" in REPORT
+
+
+def test_the_held_loan_table_lists_every_maintenance_requirement_that_calls():
+    gh = SUMMARY["margin"]["base"]["calls"]["GH"]["2.0"]["0.3"]["held"]
+    assert gh["call_date"] == "2002-07-23" and "| GH | 2.00x | 30% | 2002-07-23 |" in REPORT

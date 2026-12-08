@@ -291,7 +291,11 @@ def parity_post_43(px: pd.DataFrame, cash: pd.Series) -> dict:
         out["portfolios"][n] = item
     table, _ = simplex_table(funds, cash_p, None, cost)
     s_rf0 = plateau_summary(table, "sharpe_rf0")
-    out["simplex"] = {**s_rf0, "post": {**POST44_SIMPLEX}, "excess": plateau_summary(table)}
+    by_start = {}
+    for d in C.START_DATES:                       # diagnostic added after the first validation round: the post's plateau claim by entry date
+        t, _ = simplex_table(funds, cash_p, d, cost)
+        by_start[d] = {"rf0": plateau_summary(t, "sharpe_rf0"), "excess": plateau_summary(t)}
+    out["simplex"] = {**s_rf0, "post": {**POST44_SIMPLEX}, "excess": plateau_summary(table), "by_start": by_start}
     # the post's margin table: leverage on the three mixes, monthly reset, financing at CASHX plus 2%, no cost, no call
     fin = financing(px, "base").loc[POST43_START:POST43_END]
     out["margin"] = {}
@@ -379,7 +383,7 @@ def run() -> tuple[dict, dict]:
     by_start, entry = {}, {}
     for d in C.START_DATES:
         t, _ = simplex_table(funds, cash, d, base_cost)
-        by_start[d] = {**plateau_summary(t), "n_nodes": int(len(t))}
+        by_start[d] = {**plateau_summary(t), "n_nodes": int(len(t)), "rf0": plateau_summary(t, "sharpe_rf0")}
         f = funds.loc[d:]
         entry[d] = {"portfolio_sharpe": R5.headline(curve("NTSX4", f, base_cost), cash)["sharpe"],
                     "against_sharpe": R5.headline(curve("MF", f, base_cost), cash)["sharpe"]}
@@ -517,7 +521,6 @@ def robustness_table(s: dict) -> str:
 
 
 def gates_table(s: dict) -> str:
-    names = list(next(iter(s["strategies"]["CORE"]["gates"]["passes"])) for _ in [0])
     names = list(s["strategies"]["CORE"]["gates"]["passes"])
     rows = [{"Portfolio": n, **{g: "pass" if v["gates"]["passes"][g] else "fail" for g in names},
              "Required 5": "pass" if v["gates"]["overall_pass"] else "fail"} for n, v in s["strategies"].items() if "gates" in v]
@@ -567,6 +570,20 @@ def simplex_table_md(s: dict) -> str:
     return markdown_table(rows, list(rows[0]), {"Best Sharpe": "{:.3f}", "CORE Sharpe": "{:.3f}", "CORE / best": "{:.3f}"})
 
 
+def simplex_convention_table(s: dict) -> str:
+    """Diagnostic added after the first validation round: the plateau by entry date under both Sharpe conventions, on the rebuilt
+    series and on the post's proxies (parity). Not a trial: the same simplex, another way of reading its Sharpe."""
+    par = s["parity"]["post_43"]["simplex"]["by_start"]
+    yn = lambda x: "yes" if x else "no"  # noqa: E731
+    rows = []
+    for d, v in s["simplex"]["by_start"].items():
+        rows.append({"Entry date": d, "Rebuilt, excess (registered): CORE / best": v["core_ratio"], "in plateau": yn(v["core_in"]),
+                     "Rebuilt, no risk-free: CORE / best": v["rf0"]["core_ratio"], "in plateau (rf0)": yn(v["rf0"]["core_in"]),
+                     "Parity, no risk-free: CORE / best": par[d]["rf0"]["core_ratio"], "in plateau (parity rf0)": yn(par[d]["rf0"]["core_in"]),
+                     "Parity, excess: CORE / best": par[d]["excess"]["core_ratio"], "in plateau (parity excess)": yn(par[d]["excess"]["core_in"])})
+    return markdown_table(rows, list(rows[0]), {c: "{:.3f}" for c in list(rows[0]) if "CORE / best" in c})
+
+
 def margin_table(s: dict) -> str:
     rows = []
     for kind, label in (("base", "CASHX + 2%"), ("variant", "EFFRX + 1.5%")):
@@ -608,7 +625,7 @@ def held_outcome_table(s: dict) -> str:
     rows = []
     for mix in MIXES:
         for L in LEVERAGE:
-            for mm in (MAINT[0], MAINT[-1]):
+            for mm in MAINT:
                 c = s["margin"]["base"]["calls"][mix][str(L)][str(mm)]["held"]
                 r = c["realized"]
                 if r is not None:
@@ -744,7 +761,7 @@ def rsst_alt_table(s: dict) -> str:
 
 
 TABLES = (headline_table, dial_table, ntsx_table, ntsx_start_table, dual_table, by_entry_table, telltale_table, stress_table, periods_table, robustness_table,
-          gates_table, dsr_table, verdict_table, simplex_table_md, margin_table, calls_path_table, calls_heuristic_table, held_outcome_table,
+          gates_table, dsr_table, verdict_table, simplex_table_md, simplex_convention_table, margin_table, calls_path_table, calls_heuristic_table, held_outcome_table,
           rsst_construction_table, proxy_table, er_table, long_window_table, parity_dial_table, parity_comments_table, parity_simplex_table,
           parity_margin_table, parity_margin_sharpe_table, parity_44_table, parity_44_rebuilt_table, rsst_alt_table)
 
@@ -786,9 +803,11 @@ def figures(s: dict, extra: dict) -> None:
     mark[core] = "★"
     txt = grid.assign(t=mark.to_numpy()).pivot(index="g", columns="r", values="t").sort_index()
     txt.index, txt.columns = z.index, z.columns
-    charts.save(charts.heatmap(z, text=txt.fillna(""), title="Sharpe over the 5% simplex, full window",
-                               subtitle="Rows GDE weight, columns RSST weight, ZROZ the rest. ● plateau (>= 95% of the best), ◆ best node, ★ the 35/40/25 core; darker is higher"),
-                ASSETS / "fig03-simplex-sharpe.png")
+    fig = charts.heatmap(z, text=txt.fillna(""), title="Sharpe over the 5% simplex, full window",
+                         subtitle="Rows GDE weight, columns RSST weight, ZROZ the rest. ● plateau (>= 95% of the best), ◆ best node, ★ the 35/40/25 core; darker is higher")
+    fig.update_xaxes(title_text="RSST weight")
+    fig.update_yaxes(title_text="GDE weight")
+    charts.save(fig, ASSETS / "fig03-simplex-sharpe.png")
     bs = s["simplex"]["by_start"]
     ratio = pd.DataFrame({"CORE Sharpe / best simplex Sharpe": [bs[d]["core_ratio"] for d in bs]}, index=list(bs))
     fig = charts.bar(ratio, title="The core against the best node, by entry date", value_format="{:.3f}", y_title="ratio",

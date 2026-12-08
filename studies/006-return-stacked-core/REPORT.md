@@ -9,7 +9,7 @@ origin_post:
   id: 1u8ipif
   date: 2026-06-17
   also: {url: "https://www.reddit.com/r/LETFs/comments/1u2pxh5/the_best_static_leveraged_portfolio_for_the_long/", id: 1u2pxh5, date: 2026-06-11}
-series: static-leverage
+series: return-stacking
 asset_class: [us-equity, treasuries, gold, managed-futures]
 topics: [return-stacking, static-allocation, margin, drawdown, simplex]
 related: [005-beat-spy-static-stacks, 003-ntsx-gde-shootout, 004-leveraged-vt]
@@ -19,13 +19,11 @@ related: [005-beat-spy-static-stacks, 003-ntsx-gde-shootout, 004-leveraged-vt]
 
 **TL;DR**
 
-- The core holds against SPY, the dial holds as a dial, margin lowers Sharpe at every step; the other three claims fail. Over 2000-01-03 to 2026-11-27 the 35/40/25 core (GDE 35 / RSST 40 / ZROZ 25) has a CAGR of 12.19% against SPY's 8.15% (+4.04 points) and a maximum drawdown of -31.5% against -55.1% (23.6 points shallower); the paired Sharpe difference is +0.269 with a one-sided p of 0.0260 (Jobson-Korkie-Memmel) and 0.0243 (bootstrap), but the 95% interval of the difference runs from 0.002 to 0.536, so a two-sided test would barely reject (H3 passes).
-- The dial is a smooth trade (H1 passes): moving 25 points of the book from GDE to RSST, from GH (GDE 50 / RSST 25 / ZROZ 25) to BAL to MF (GDE 25 / RSST 50 / ZROZ 25), lowers the CAGR from 12.63% to 12.27% to 11.86% and the maximum drawdown from -33.7% to -31.9% to -30.2%. The Calmar ratio is not constant, it rises a little toward the managed-futures end (0.375, 0.385, 0.392; range 0.017, inside the 0.05 bar).
-- NTSX does not leave on Sharpe (H2 fails): NTSX4 (RSST 25 / NTSX 25 / GDE 25 / ZROZ 25) has a Sharpe of 0.659 against 0.653 for MF, and MF is higher in only 2 of the 8 entry dates (the bar was 6). It leaves on the other two columns: a CAGR of 11.14% against 11.86% for the same drawdown (-30.2% in both) and a Calmar of 0.369 against 0.392.
-- The plateau is not stable by entry date (H4 fails): the core is within 95% of the best Sharpe of the 231 nodes of the 5% simplex at 6 of 8 entry dates; from 2012-01-03 and 2014-01-02 it is out (0.933 and 0.943 of the best), when the best node has no ZROZ at all (GDE 45 / RSST 55 / ZROZ 0 and 60 / 40 / 0). Over the whole window the best node is GDE 45 / RSST 25 / ZROZ 30, the post's argmax, with 59 nodes on the plateau (the post counted 60).
-- Account margin on top of the embedded 1.65x to 1.70x lowers the Sharpe at every step from 1x to 2x for the three mixes (H5 passes: GH 0.682 to 0.630) while the CAGR rises to 19.2% and the maximum drawdown deepens to -59.0% at 2x (3.30x of gross exposure). The margin call that the post draws from its formula does not happen on the monthly-reset path (H6 fails): the worst fall of the mixes inside a month is 21.6% (GH) and the 1.5x account with a 50% maintenance requirement is called after a 33.3% fall; only 1.75x with 50% is called (2008-10 for GH and BAL), and 2x with 50% on the first day.
-- The gates do not separate these portfolios: every one of them, SPY included, fails the required PBO (0.540 over the 231 nodes) and the deflated Sharpe (p 0.090 to 0.124 at n = 254, which counts the 248 configurations of this study and six rejected configurations of the legacy work; SPY 0.592). The 35/40/25 itself came out of a legacy optimiser with a genetic search that the ledger does not count, so the deflated Sharpe is a floor. RSST before its launch is RSSTSIM, which tracks the real fund at a monthly tracking error of 0.06% after launch; its construction (equity plus managed futures at about 70/30 DBMF/KMLM, already about 1% a year below the post's formula) is measured below.
-- Fund due diligence for GDE, RSST and ZROZ is at the end of the conclusion; nothing in it mentions a closure.
+- The core beats SPY, the dial holds as a dial and margin lowers Sharpe at every step; the plateau, the NTSX ranking and the margin call do not hold as the posts say. Over 2000-01-03 to 2026-11-27 the 35/40/25 core (GDE 35 / RSST 40 / ZROZ 25) has a CAGR of 12.19% against SPY's 8.15% (+4.04 points) and a maximum drawdown of -31.5% against -55.1% (23.6 points shallower); the paired Sharpe difference is +0.269 with a one-sided p of 0.0260 (Jobson-Korkie-Memmel) and 0.0243 (bootstrap). H3 passes only on that one-sided reading, the tool's: the two-sided Jobson-Korkie-Memmel p is 0.052, and only the bootstrap interval of the difference (0.002 to 0.536) excludes zero.
+- The dial is a smooth trade in the base window (H1 passes): from GH (GDE 50 / RSST 25 / ZROZ 25) to BAL to MF (GDE 25 / RSST 50 / ZROZ 25) the CAGR falls from 12.63% to 12.27% to 11.86% and the maximum drawdown from -33.7% to -31.9% to -30.2%; the Calmar ratio rises a little toward MF (0.375, 0.385, 0.392; range 0.017, inside the 0.05 bar), and from 1987 the CAGR order inverts (MF 14.30%, GH 13.30%). NTSX does not leave on Sharpe (H2 fails): NTSX4 (RSST 25 / NTSX 25 / GDE 25 / ZROZ 25) has 0.659 against MF's 0.653, and MF is higher in only 2 of the 8 entry dates (the bar was 6; the post said MF's was higher); NTSX4 gives up 0.72 points of CAGR for the same drawdown.
+- The plateau by entry date fails the registered bar (H4 fails) and the failure is a matter of the Sharpe convention: with Sharpe in excess of CASHX the core is within 95% of the best of the 231 nodes of the 5% simplex at 6 of 8 entry dates (0.933 and 0.943 of the best at 2012-01-03 and 2014-01-02, when the best node has no ZROZ), but with the post's convention, no risk-free rate, it is inside at all 8 (0.965 and 0.976), on the rebuilt series and on the post's own proxies. Over the whole window the best node is GDE 45 / RSST 25 / ZROZ 30, the post's argmax.
+- Account margin on top of the embedded 1.65x to 1.70x lowers the Sharpe at every step from 1x to 2x for the three mixes (H5 passes: GH 0.682 to 0.630) while the CAGR rises to 19.2% and the maximum drawdown deepens to -59.0% at 2x (3.30x of gross exposure). The margin call does not happen where the post's formula puts it (H6 fails): with a monthly reset the worst fall of a mix inside a month is 21.6% (GH) and a 1.5x account with a 50% requirement is called after 33.3%; only 1.75x with 50% is called (2008-10, all three mixes), and 2x with 50% on the first day.
+- The gates do not separate these portfolios: every one, SPY included, fails the required PBO (0.540 over the 231 nodes) and the deflated Sharpe (p 0.090 to 0.124 at n = 254, which counts this study's 248 configurations and six rejected ones of the legacy work; SPY 0.592), a floor, since the legacy optimiser that chose 35/40/25 is not in the ledger. RSST before its launch is RSSTSIM, an equity plus managed-futures series (R2 0.874 on SPY, DBMF and KMLM) about 1% a year below the post's formula; its construction is measured below. Fund due diligence for GDE, RSST and ZROZ is at the end of the conclusion; nothing in it mentions a closure.
 
 ## Why
 
@@ -44,7 +42,7 @@ Six claims are registered with bars before the first run (`meta.yaml`, family `r
 | ZROZ | 0.15 | 2009-11-05 | 0.9998 | 0.01% | no | 0.00 |
 
   GDE and ZROZ pay nothing before launch (their simulations already run at the cost of the fund); NTSX's proxy pays its 0.20%; RSSTSIM pays nothing extra.
-- **What RSSTSIM is** (the task asked to check its construction): a regression of its daily return plus cash on SPYSIM, DBMFSIM and KMLMSIM in excess of cash, from 2000-01-04 to the day before the launch, with no intercept and no lag (a lag of one day in either direction gives a correlation of -0.05 to -0.08):
+- **What RSSTSIM is** (its construction is checked here): a regression of its daily return plus cash on SPYSIM, DBMFSIM and KMLMSIM in excess of cash, from 2000-01-04 to the day before the launch, with no intercept and no lag (a lag of one day in either direction gives a correlation of -0.05 to -0.08):
 
 | Measure | Value |
 |---|---|
@@ -84,7 +82,7 @@ Six claims are registered with bars before the first run (`meta.yaml`, family `r
 | H5 Sharpe falls at every step of account leverage 1 → 2 | GH 0.682 → 0.660 → 0.646 → 0.636 → 0.630; BAL 0.675 → 0.652 → 0.638 → 0.628 → 0.622; MF 0.653 → 0.631 → 0.617 → 0.608 → 0.602 | pass |
 | H6 monthly-reset account called at 1.5x / 50% and 1.75x / 25% in all three mixes, not at 1.25x | called at 1.5x/50%: 0 of 3; 1.75x/25%: 0 of 3; 1.25x: 0 of 3 at 25%, 0 of 3 at 30%, 0 of 3 at 50% | fail |
 
-The three that fail are claims about stability (the plateau by entry date, a call that needs a deep fall inside a month) or about a ranking that the post's own table already showed as a tie (NTSX4 against MF). They are reported as measured; no bar was moved.
+The three that fail are claims about stability (the plateau by entry date, which holds in the post's Sharpe convention but not in the registered one; a call that needs a deep fall inside a month) or about a ranking that the post's own table showed as a near tie (NTSX4 against MF). They are reported as measured; no bar was moved.
 
 ## Results: the dial
 
@@ -98,7 +96,7 @@ The three that fail are claims about stability (the plateau by entry date, a cal
 
 ![Drawdowns](assets/fig07-underwater.png)
 
-Each step from GH to BAL to MF takes 0.36 to 0.41 points of CAGR and buys 1.6 to 1.8 points of drawdown; the Calmar ratio improves slightly (0.375, 0.385, 0.392), so the dial is closer to a free trade of CAGR for drawdown than to a pure risk dial, but the Sharpe falls (0.682, 0.675, 0.653): in this window the gold end of the dial has the higher Sharpe. The embedded gross exposure moves the other way, from 1.65x to 1.70x (RSST carries 2.0x, GDE 1.8x). All nine portfolios:
+Each step from GH to BAL to MF takes 0.36 to 0.41 points of CAGR and buys 1.6 to 1.8 points of drawdown; the Calmar ratio improves slightly (0.375, 0.385, 0.392), so the dial is closer to a free trade of CAGR for drawdown than to a pure risk dial, but the Sharpe falls (0.682, 0.675, 0.653): in this window the gold end of the dial has the higher Sharpe. The embedded gross exposure moves the other way, from 1.65x to 1.70x (RSST carries 2.0x, GDE 1.8x). The direction is a property of the window: from 1987-12-31 (the long window in Robustness) the CAGR order inverts, with MF at 14.30%, BAL 13.83% and GH 13.30% for the same drawdown ordering. All nine portfolios:
 
 | Portfolio | Gross | CAGR | Vol | Sharpe (excess of CASHX) | Sharpe (no risk-free) | Max DD | Calmar | End × start |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -134,7 +132,7 @@ NTSX4 replaces a quarter of GDE and RSST by NTSX (equity plus intermediate Treas
 | 2012-01-03 | 0.765 | 0.755 | yes |
 | 2014-01-02 | 0.761 | 0.743 | yes |
 
-MF has the higher Sharpe only from the 2012 and 2014 entries. So the case for leaving NTSX out is a case about CAGR per unit of drawdown and about concentration (a fund that duplicates the equity leg that GDE and RSST already carry), not about Sharpe, and the registered bar (MF ahead in 6 of 8) is not met. The post's own table has the same ordering of Sharpe (0.816 for NTSX4 against 0.819 for MF) and the same tie.
+MF has the higher Sharpe only from the 2012 and 2014 entries. So the case for leaving NTSX out is a case about CAGR per unit of drawdown and about concentration (a fund that duplicates the equity leg that GDE and RSST already carry), not about Sharpe, and the registered bar (MF ahead in 6 of 8) is not met. The post's own table has MF ahead by 0.003 (0.819 against 0.816, Sharpe with no risk-free rate); the parity run on its proxies has NTSX4 ahead (0.835 against 0.826), as the rebuilt series do, so the post's ranking by Sharpe does not reproduce, only the near tie.
 
 ## Results: the core against SPY
 
@@ -173,7 +171,7 @@ All eight portfolios beat SPY on both criteria over the full window. The core's 
 | NO_ZROZ | 3995 | 2.6 | 99.3% | 1.45 | 1.09 | 3.8% |
 | EW | 3995 | 2.6 | 60.8% | 1.15 | 0.81 | 1.4% |
 
-The core beats SPY on both criteria in 69.7% of the 4,247 ten-year entry dates, and on CAGR alone in 74.5%; it has the shallower drawdown in 93.6% of them. Since 2010-01-01:
+The core beats SPY on both criteria in 69.7% of the 4,247 ten-year entry dates, and has the better CAGR in 74.5% (the "CAGR alone" column is the share where only that criterion is won); it has the shallower drawdown in 93.6% of them. Since 2010-01-01:
 
 | Portfolio | Window | CAGR | Sharpe (excess) | Max DD | Both vs SPY |
 |---|---|---:|---:|---:|---|
@@ -225,7 +223,20 @@ The core still beats SPY on both criteria since 2010 (14.1% against 13.8%, -25.0
 
 ![The core against the best node by entry date](assets/fig04-plateau-by-start.png)
 
-The picture of the post is right for the whole window and for entries up to 2010: the plateau is a diagonal band of 54 to 85 nodes, the core is inside it (0.979 to 0.996 of the best) and the best node moves between GDE 40 and 50 with RSST 25 to 40 and ZROZ 20 to 30. For the two latest entries the best node moves to no ZROZ at all (GDE 45 / RSST 55 and 60 / 40) and the core falls to 0.933 and 0.943 of it: windows that start in 2012 or 2014 contain 2022, when long zero-coupon Treasuries lost the most (without ZROZ the core's 2022 loss is -8% instead of -17%). The optimum is a property of the decade it is measured in, which is the overfit objection the replies raised: a plateau that is a ridge of near-equal Sharpe ratios and not a peak is exactly what moves with the period.
+The picture of the post is right for the whole window and for entries up to 2010: the plateau is a diagonal band of 59 to 85 nodes, the core is inside it (0.979 to 0.996 of the best) and the best node moves between GDE 40 and 50 with RSST 25 to 40 and ZROZ 20 to 30. For the two latest entries the best node moves to no ZROZ at all (GDE 45 / RSST 55 and 60 / 40; 54 and 58 nodes on the plateau) and, with Sharpe in excess of CASHX, the core falls to 0.933 and 0.943 of it, under the 95% line. Those windows drop 2000-2011 and keep 2022, when long zero-coupon Treasuries lost the most (without ZROZ the core's 2022 loss is -8% instead of -17%). The failure depends on how the Sharpe is read, though: the post's convention (no risk-free rate) puts the core inside at every entry date, on the rebuilt series and on the post's own proxies:
+
+| Entry date | Rebuilt, excess (registered): CORE / best | in plateau | Rebuilt, no risk-free: CORE / best | in plateau (rf0) | Parity, no risk-free: CORE / best | in plateau (parity rf0) | Parity, excess: CORE / best | in plateau (parity excess) |
+|---|---:|---|---:|---|---:|---|---:|---|
+| 2000-01-04 | 0.981 | yes | 0.979 | yes | 0.978 | yes | 0.973 | yes |
+| 2002-01-02 | 0.985 | yes | 0.986 | yes | 0.981 | yes | 0.972 | yes |
+| 2004-01-02 | 0.983 | yes | 0.988 | yes | 0.986 | yes | 0.977 | yes |
+| 2006-01-03 | 0.990 | yes | 0.995 | yes | 0.991 | yes | 0.982 | yes |
+| 2008-01-02 | 0.996 | yes | 0.999 | yes | 0.998 | yes | 0.994 | yes |
+| 2010-01-04 | 0.994 | yes | 1.000 | yes | 0.997 | yes | 0.990 | yes |
+| 2012-01-03 | 0.933 | no | 0.965 | yes | 0.964 | yes | 0.935 | no |
+| 2014-01-02 | 0.943 | no | 0.976 | yes | 0.959 | yes | 0.925 | no |
+
+So the post's claim ("on the plateau at all 8 entry dates") reproduces in its own convention and does not in the registered one, where the cash rate enters the Sharpe and the best node drifts to the no-ZROZ edge for the latest entries. Either way the optimum moves with the period: the plateau is a ridge of near-equal Sharpe ratios, not a peak, and its best node is the overfit objection the replies raised.
 
 ## Results: account margin and calls
 
@@ -302,18 +313,19 @@ The post compares the fall that calls an account with the whole maximum drawdown
 
 ![Margin calls](assets/fig06-margin-calls.png)
 
-The post's rule (the whole leveraged drawdown against the fall that calls) marks 1.5x with a 50% requirement and everything from 1.75x up as called; on the monthly-reset path none of 1.25x, 1.5x with 50%, nor 1.75x with 25% or 30% is called, because no month loses more than 21.6% of the mix. 1.75x with 50% is called (2008-10 for GH and BAL, 2008-10-24 for MF) and 2x with 50% on the first day (the account opens exactly at the requirement, so any financing accrual puts it under). A loan taken once and held, without monthly reset, is a different animal: the fall accumulates in the equity and the 1.75x account with 50% is called in 2000-2001 in all three mixes, and GH at 2x with 30% in 2002:
+The post's rule (the whole leveraged drawdown against the fall that calls) marks 1.5x with a 50% requirement and everything from 1.75x up as called; on the monthly-reset path none of 1.25x, 1.5x with 50%, nor 1.75x with 25% or 30% is called, because no month loses more than 21.6% of the mix. 1.75x with 50% is called (2008-10-10 for GH and BAL, 2008-10-24 for MF) and 2x with 50% on the first day (the account opens exactly at the requirement, so any financing accrual puts it under). A loan taken once and held, without monthly reset, is a different animal: the fall accumulates in the equity and the 1.75x account with 50% is called in 2000-2001 in all three mixes, and GH at 2x with 30% in 2002 (the 1.25x and 1.5x accounts are never called):
 
 | Mix | Account leverage | Maintenance | Called | Lowest equity / assets | CAGR after the sale | Max DD | End × start |
 |---|---:|---:|---|---:|---:|---:|---:|
 | GH | 1.75x | 50% | 2001-03-16 | 0.495 | 12.0% | -34.9% | 21.2 |
+| GH | 2.00x | 30% | 2002-07-23 | 0.297 | 10.5% | -55.9% | 14.5 |
 | GH | 2.00x | 50% | 2000-01-04 | 0.478 | 12.4% | -33.7% | 23.4 |
 | BAL | 1.75x | 50% | 2000-11-10 | 0.499 | 11.7% | -33.1% | 19.6 |
 | BAL | 2.00x | 50% | 2000-01-04 | 0.478 | 12.1% | -31.9% | 21.5 |
 | MF | 1.75x | 50% | 2000-11-08 | 0.498 | 11.3% | -32.0% | 17.8 |
 | MF | 2.00x | 50% | 2000-01-04 | 0.477 | 11.7% | -30.2% | 19.4 |
 
-Those accounts sell during the first bear market and end with a CAGR close to the 1x mix (GH 12.0% at 1.75x), which is the post's "liquidated at the bottom" outcome. Two limits: the check is on the daily close (an intraday fall can call earlier), and the maintenance requirement a broker applies to leveraged funds can be higher than 25% to 50% (Caveats).
+Those accounts sell during the first bear market and end with a CAGR close to the 1x mix (GH 12.0% at 1.75x): a call turns a leveraged account into an unleveraged one after the loss. Two limits: the check is on the daily close (an intraday fall can call earlier), and the maintenance requirement a broker applies to leveraged funds can be higher than 25% to 50% (Caveats).
 
 ## Robustness
 
@@ -412,7 +424,7 @@ Those accounts sell during the first bear market and end with a CAGR close to th
 | EW | 13.31% | -26.70% | 0.710 | yes | 70.9% |
 | SPY | 11.35% | -55.14% | 0.522 | — | — |
 
-  The CAGR of the core is 13.93% (the post: 13.96%), and the share of 10-year entry dates won on both criteria rises to 76.4% (MF 80.7%).
+  The CAGR of the core is 13.93% to 2026-11-27 and 14.21% to the post's end date of 2026-06-10 (the post: 13.96%, see What changed); the share of 10-year entry dates won on both criteria rises to 76.4% (MF 80.7%), and the dial inverts: MF has the highest CAGR (14.30%) and Sharpe (0.733) of the three mixes with the shallowest drawdown, GH the lowest of each, so the trade of CAGR for drawdown on the dial is a feature of 2000-2026, not of the longer history.
 - **Stress**:
 
 | Period | GH | BAL | MF | CORE | ARGMAX | NTSX4 | NO_ZROZ | EW | SPY |
@@ -571,30 +583,32 @@ Post 44's table is the reference site's, with the RSST of the post's first comme
 | Window | 2000-01-04 to 2026-05-21 (post 43), 1987-12-31 to 2026-06-10 (post 44) | 2000-01-03 to 2026-11-27, and 1987-12-31 to 2026-11-27 as the long window | the same start, six months more of data |
 | Sharpe | no risk-free rate (the author's engine); excess of T-bills on the site | excess of CASHX, with the rf = 0 version beside it | the program's convention; both reported |
 | Margin call | the whole leveraged maximum drawdown against the formula's fall | the path: daily check, monthly reset, with the held loan beside it | with a monthly reset the account is exposed to the fall since the last reset, not to the cumulative one |
+| NTSX against MF | MF's Sharpe higher (0.819 against 0.816), so NTSX is skipped | NTSX4's Sharpe higher in the rebuilt series (0.659 against 0.653) and in the parity run (0.835 against 0.826); MF higher in 2 of 8 entry dates | the near tie does not reproduce as a ranking; the case for leaving NTSX out rests on CAGR for the same drawdown |
+| Plateau by entry date | the core on the plateau at all 8 entry dates (Sharpe with no risk-free rate) | reproduced with no risk-free rate (8 of 8, on the rebuilt series and on the post's proxies); 6 of 8 with Sharpe in excess of CASHX, the registered reading | the cash rate enters the Sharpe: the best node drifts to the no-ZROZ edge for the 2012 and 2014 entries |
 | Gates | a walk-forward and a PBO on four assets | the program's seven, the PBO on the 231 nodes | the program's own battery |
 | Ablations and the HFEA and 50/25/25 rows | equal weight, no-ZROZ renormalised, ZROZ to cash, NTSX swap, 100% of each fund, HFEA, SSO/UPRO | EW and NO_ZROZ rebuilt; the 50/25/25 mix and HFEA only in parity; the others not rebuilt | out of scope: the question is the dial, the core and the margin |
 
-The posts' numbers reproduce closely: post 43's dial table 13 of 15 cells (22 of 24 with the post-44 comments), post 44's table 14 of 15 (the 50/25/25 mix misses on CAGR: 12.52% against 12.85%, the site probably carries its own SSO series), the simplex within two nodes of the plateau and at the same best node (GDE 45 / RSST 25 / ZROZ 30). What differs between the post's numbers and the rebuilt ones is the funds (real series and a RSSTSIM that is lower than the formula), the cost and the six months from 2026-05-21 to the end of the data: the core goes from 12.9% to 12.2% (CAGR) over them, and GH's multiple of the start from 27.7x to 24.5x.
+The posts' numbers reproduce closely: post 43's dial table 13 of 15 cells (22 of 24 with the post-44 comments), post 44's table 14 of 15 (the 50/25/25 mix misses on CAGR: 12.52% against 12.85%, the site probably carries its own SSO series), the simplex within two nodes of the plateau (62 against 60, in the post's Sharpe convention) and at the same best node (GDE 45 / RSST 25 / ZROZ 30). What differs between the post's numbers and the rebuilt ones is the funds (real series and a RSSTSIM that is lower than the formula), the cost and the six months from 2026-05-21 to the end of the data: the core goes from 12.9% to 12.2% (CAGR) over them, and GH's multiple of the start from 27.7x to 24.5x.
 
 ## Conclusion / what I'd run
 
 - **The core is a good static answer to the question the post asked, not an optimum.** GDE 35 / RSST 40 / ZROZ 25 beats SPY on CAGR and maximum drawdown over 2000-2026, since 2010 and in every stress period (2022 by one point), and its Sharpe is above SPY's with a p of 0.026. It is not special inside its family: the seven other portfolios also beat SPY on both criteria over the whole window, the plateau around it is wide, and where it sits changes with the entry date.
-- **Choose the dial by the drawdown you can hold, not by Sharpe**: from 25% to 50% of RSST costs about 0.4 points of CAGR per step for 1.6 to 1.8 points of drawdown. Keep ZROZ: without it the drawdown goes from -31.5% to -46.0% in the whole window, but 2022 and the entries from 2012 show what it costs when long Treasuries lose.
+- **Choose the dial by the drawdown you can hold, not by Sharpe**: in 2000-2026 each step from 25% to 50% of RSST costs about 0.4 points of CAGR for 1.6 to 1.8 points of drawdown (from 1987 it costs nothing: the long window has MF ahead on CAGR and Sharpe). Keep ZROZ: without it the drawdown goes from -31.5% to -46.0% in the whole window, but 2022 and the entries from 2012 show what it costs when long Treasuries lose.
 - **NTSX is neither needed nor harmful here**: it matches the Sharpe and gives up 0.7 points of CAGR; it is a choice of simplicity (fewer funds), not of performance.
-- **Margin is a poor trade on a portfolio that already carries 1.7x**: each quarter of leverage buys 1.2 to 1.9 points of CAGR for 5.5 to 7.1 points of drawdown and a lower Sharpe, and 3.3x of gross exposure at 2x is where the real risk is: the margin call on the monthly path is not what stops 1.25x to 1.5x here (no call in 26 years with 50% at 1.5x), but a broker's maintenance requirement for leveraged and managed-futures funds is not the 25% to 50% of the post, and a loan held without reset is called in the first bear market.
-- The evidence is a history: three of the four funds are 3 to 17 years old, RSST's past is a series that is not the fund, the weights came out of an optimiser on this history and the gates do not separate anything.
+- **Margin is a poor trade on a portfolio that already carries 1.7x**: each quarter of leverage buys 1.2 to 1.9 points of CAGR for 5.5 to 7.1 points of drawdown and a lower Sharpe, and 3.3x of gross exposure at 2x is where the real risk is: the margin call on the monthly path is not what stops 1.25x to 1.5x here (no call in 26 years with 50% at 1.5x), but a broker's maintenance requirement for leveraged and managed-futures funds is not the 25% to 50% of the post, and a loan held without reset at 1.75x with a 50% requirement is called in the first bear market.
+- The evidence is a history: the three funds are 3 to 17 years old, RSST's past is a series that is not the fund, the weights came out of an optimiser on this history and the gates do not separate anything.
 
 Fund due diligence (Rule 6) for the three funds the conclusion keeps. All three figures below are within a month of this report; none of the pages mentions closure. The GDE and ZROZ figures are those read for study 005 on 2026-12-08 (their issuer pages returned "not found" on the direct links when read again; a search the same day found older snapshots, GDE total assets $494 million at 2026-06-26 and ZROZ about $1.6 billion in September 2026, which do not contradict them), RSST was read again on 2026-12-08:
 
 - **GDE**, WisdomTree Efficient Gold Plus Equity Strategy Fund: net expense ratio 0.20% (confirmed again by the issuer page snapshot as of 2026-07-01), total assets about $355 million, inception 2022-03-17; gold futures and U.S. large-cap equities. Source: wisdomtree.com fund page, as of 2026-12-07 (study 005). A distribution is a taxable event in a taxable account.
-- **RSST**, Return Stacked U.S. Stocks & Managed Futures ETF: net and gross expense ratio 0.99%, total net assets $536.30 million, inception 2023-09-05; designed to give $1 of large-cap U.S. equity and $1 of a managed futures strategy for each $1 invested, with ReSolve as the futures trading advisor. Source: returnstackedetfs.com home page, as of 2026-12-07 (read 2026-12-08; the fund page was not read).
+- **RSST**, Return Stacked U.S. Stocks & Managed Futures ETF: net and gross expense ratio 0.99%, total net assets $536.30 million, inception 2023-09-05; designed to give $1 of large-cap U.S. equity and $1 of a managed futures strategy for each $1 invested, with ReSolve as the futures trading advisor. Source: returnstackedetfs.com home page, which prints "as of 12/07/2026" for these figures (read 2026-12-08; study 005 dated the same $536.30 million 2026-12-04; the fund page was not read).
 - **ZROZ**, PIMCO 25+ Year Zero Coupon U.S. Treasury Index ETF: gross expense ratio 0.15% (aggregators list 0.15% net), total net assets about $1.92 billion, inception 2009-10-30, effective duration 27.1 years; tracks the ICE BofA Long U.S. Treasury Principal STRIPS Index. Source: pimco.com fund page, 2026-12-04 (study 005).
 
 ## Caveats
 
 - **Selection.** The 35/40/25 core came out of a static grid optimiser with seeds and a genetic search in the legacy work (the last phase of its evolution log recommends not resuming broad optimisation without a new pre-registered mechanism), and two other legacy configurations were rejected. The ledger counts the 248 configurations of this study and the six rejected ones; it does not count the legacy search, so the deflated Sharpe is a lower bound. The results are in-sample as to the weights, and the best node moves with the entry date.
 - **The decade.** Gold and long Treasuries had a good window up to 2020 and a bad one after 2021; the plateau by entry date is the test of that, and it fails for the two latest entries.
-- **RSST before 2023-09-06 is RSSTSIM**, a store series that is not the fund: R2 of 0.874 against its constituents, about 1% a year below the post's raw formula, with 2023-2026 the only period in which it is the real RSST. DBMF (2019) and KMLM (2020) are components of the proxy only, not recommended here, so they have no due diligence; the managed-futures sleeve of RSST is a trend-following strategy chosen by an adviser, and its record is short.
+- **RSST before 2023-09-06 is RSSTSIM**, a store series that is not the fund: R2 of 0.874 against its constituents, about 1% a year below the post's raw formula, with 2023-2026 the only period in which it is the real RSST. DBMF (2019) and KMLM (2020) are components of the proxy only, and SSO, UPRO, TMF, GLD and IEF appear only as simulated components of the parity runs; none is recommended here, so none has a due diligence; the managed-futures sleeve of RSST is a trend-following strategy chosen by an adviser, and its record is short.
 - **Margin**: the call is checked on the daily close (an intraday fall can call earlier); the financing is CASHX plus 2% (or EFFRX plus 1.5%), not a broker's rate card; the maintenance requirement that a broker applies to leveraged and managed-futures funds can be higher than 25% to 50%, so the margin results are optimistic; no tax, no forced-liquidation slippage, and after a call the account is assumed to stay at 1x. The account that opens at the requirement (2x with 50%) is called on the first accrual by construction.
 - **NTSX** is the study 003 proxy before 2018-08-02 and appears only in NTSX4; its due diligence is in study 003.
 - **SPY has no expense ratio** here (about 0.09% a year in favour of SPY); taxes are not modelled (distributions of the stacked funds are taxable in a taxable account).

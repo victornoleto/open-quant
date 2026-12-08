@@ -2760,7 +2760,19 @@
     "core_sharpe": 0.6824804299195277,
     "core_ratio": 0.9812389751110085,
     "core_in": true,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.8197949302238203,
+     "argmax": {
+      "GDE": 0.4,
+      "RSST": 0.25,
+      "ZROZ": 0.35
+     },
+     "plateau_n": 56,
+     "core_sharpe": 0.8028061560076017,
+     "core_ratio": 0.9792768000997758,
+     "core_in": true
+    }
    },
    "2002-01-02": {
     "max": 0.7724641540891788,
@@ -2773,7 +2785,19 @@
     "core_sharpe": 0.7605962888973271,
     "core_ratio": 0.9846363548016733,
     "core_in": true,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.8805364217315292,
+     "argmax": {
+      "GDE": 0.45,
+      "RSST": 0.25,
+      "ZROZ": 0.3
+     },
+     "plateau_n": 59,
+     "core_sharpe": 0.868594699151616,
+     "core_ratio": 0.9864381276172195,
+     "core_in": true
+    }
    },
    "2004-01-02": {
     "max": 0.7472225032131682,
@@ -2786,7 +2810,19 @@
     "core_sharpe": 0.7343943930485254,
     "core_ratio": 0.9828322753805192,
     "core_in": true,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.8542474791777449,
+     "argmax": {
+      "GDE": 0.45,
+      "RSST": 0.25,
+      "ZROZ": 0.3
+     },
+     "plateau_n": 66,
+     "core_sharpe": 0.8441423268388245,
+     "core_ratio": 0.9881706969171895,
+     "core_in": true
+    }
    },
    "2006-01-03": {
     "max": 0.7321823803918671,
@@ -2799,7 +2835,19 @@
     "core_sharpe": 0.7251476680312131,
     "core_ratio": 0.9903921310467906,
     "core_in": true,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.8342044304733053,
+     "argmax": {
+      "GDE": 0.45,
+      "RSST": 0.3,
+      "ZROZ": 0.25
+     },
+     "plateau_n": 72,
+     "core_sharpe": 0.8302483631734521,
+     "core_ratio": 0.9952576764695332,
+     "core_in": true
+    }
    },
    "2008-01-02": {
     "max": 0.7167117091867697,
@@ -2812,7 +2860,19 @@
     "core_sharpe": 0.7141378160059852,
     "core_ratio": 0.9964087468534524,
     "core_in": true,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.8013371940559192,
+     "argmax": {
+      "GDE": 0.4,
+      "RSST": 0.35,
+      "ZROZ": 0.25
+     },
+     "plateau_n": 69,
+     "core_sharpe": 0.8006322816117842,
+     "core_ratio": 0.9991203298070228,
+     "core_in": true
+    }
    },
    "2010-01-04": {
     "max": 0.8369328200638037,
@@ -2825,7 +2885,19 @@
     "core_sharpe": 0.8322329412484549,
     "core_ratio": 0.9943844013489751,
     "core_in": true,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.9307703501461781,
+     "argmax": {
+      "GDE": 0.35,
+      "RSST": 0.4,
+      "ZROZ": 0.25
+     },
+     "plateau_n": 70,
+     "core_sharpe": 0.9307703501461781,
+     "core_ratio": 1.0,
+     "core_in": true
+    }
    },
    "2012-01-03": {
     "max": 0.8160391719543826,
@@ -2838,7 +2910,19 @@
     "core_sharpe": 0.7617214085045447,
     "core_ratio": 0.9334373087510629,
     "core_in": false,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.9051995050015466,
+     "argmax": {
+      "GDE": 0.35,
+      "RSST": 0.55,
+      "ZROZ": 0.1
+     },
+     "plateau_n": 65,
+     "core_sharpe": 0.8733546639709168,
+     "core_ratio": 0.9648200856776039,
+     "core_in": true
+    }
    },
    "2014-01-02": {
     "max": 0.817427890504435,
@@ -2851,7 +2935,19 @@
     "core_sharpe": 0.7711439234352604,
     "core_ratio": 0.9433785320921546,
     "core_in": false,
-    "n_nodes": 231
+    "n_nodes": 231,
+    "rf0": {
+     "max": 0.9183741134301199,
+     "argmax": {
+      "GDE": 0.5,
+      "RSST": 0.4,
+      "ZROZ": 0.1
+     },
+     "plateau_n": 75,
+     "core_sharpe": 0.8958756651513421,
+     "core_ratio": 0.9755018701531707,
+     "core_in": true
+    }
    }
   },
   "base": {
@@ -6914,6 +7010,216 @@
      "core_sharpe": 0.7232376156322128,
      "core_ratio": 0.9732304032314364,
      "core_in": true
+    },
+    "by_start": {
+     "2000-01-04": {
+      "rf0": {
+       "max": 0.8651980200402938,
+       "argmax": {
+        "GDE": 0.45,
+        "RSST": 0.25,
+        "ZROZ": 0.3
+       },
+       "plateau_n": 62,
+       "core_sharpe": 0.8462275198109448,
+       "core_ratio": 0.9780738053139957,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.7431309310013666,
+       "argmax": {
+        "GDE": 0.55,
+        "RSST": 0.15,
+        "ZROZ": 0.3
+       },
+       "plateau_n": 58,
+       "core_sharpe": 0.7232376156322128,
+       "core_ratio": 0.9732304032314364,
+       "core_in": true
+      }
+     },
+     "2002-01-02": {
+      "rf0": {
+       "max": 0.9324612945109776,
+       "argmax": {
+        "GDE": 0.5,
+        "RSST": 0.2,
+        "ZROZ": 0.3
+       },
+       "plateau_n": 63,
+       "core_sharpe": 0.9144456895369074,
+       "core_ratio": 0.9806795144419176,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.8277942430734445,
+       "argmax": {
+        "GDE": 0.6,
+        "RSST": 0.15,
+        "ZROZ": 0.25
+       },
+       "plateau_n": 66,
+       "core_sharpe": 0.8049469622975577,
+       "core_ratio": 0.9723998071174557,
+       "core_in": true
+      }
+     },
+     "2004-01-02": {
+      "rf0": {
+       "max": 0.9186338546257853,
+       "argmax": {
+        "GDE": 0.5,
+        "RSST": 0.25,
+        "ZROZ": 0.25
+       },
+       "plateau_n": 67,
+       "core_sharpe": 0.90594514631548,
+       "core_ratio": 0.9861874148809003,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.8136878828751063,
+       "argmax": {
+        "GDE": 0.55,
+        "RSST": 0.2,
+        "ZROZ": 0.25
+       },
+       "plateau_n": 70,
+       "core_sharpe": 0.7947666706968782,
+       "core_ratio": 0.976746351301962,
+       "core_in": true
+      }
+     },
+     "2006-01-03": {
+      "rf0": {
+       "max": 0.8993880198247428,
+       "argmax": {
+        "GDE": 0.5,
+        "RSST": 0.25,
+        "ZROZ": 0.25
+       },
+       "plateau_n": 74,
+       "core_sharpe": 0.8915271272547693,
+       "core_ratio": 0.9912597317323559,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.7999361635941534,
+       "argmax": {
+        "GDE": 0.55,
+        "RSST": 0.25,
+        "ZROZ": 0.2
+       },
+       "plateau_n": 82,
+       "core_sharpe": 0.7855411802840286,
+       "core_ratio": 0.9820048349290181,
+       "core_in": true
+      }
+     },
+     "2008-01-02": {
+      "rf0": {
+       "max": 0.880645945854729,
+       "argmax": {
+        "GDE": 0.4,
+        "RSST": 0.35,
+        "ZROZ": 0.25
+       },
+       "plateau_n": 71,
+       "core_sharpe": 0.8792742195760658,
+       "core_ratio": 0.9984423634888459,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.7983150311592253,
+       "argmax": {
+        "GDE": 0.45,
+        "RSST": 0.35,
+        "ZROZ": 0.2
+       },
+       "plateau_n": 86,
+       "core_sharpe": 0.7936136417180242,
+       "core_ratio": 0.99411085942554,
+       "core_in": true
+      }
+     },
+     "2010-01-04": {
+      "rf0": {
+       "max": 1.0258682307024052,
+       "argmax": {
+        "GDE": 0.45,
+        "RSST": 0.35,
+        "ZROZ": 0.2
+       },
+       "plateau_n": 72,
+       "core_sharpe": 1.0227779644428447,
+       "core_ratio": 0.9969876577058591,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.9340616013510717,
+       "argmax": {
+        "GDE": 0.45,
+        "RSST": 0.35,
+        "ZROZ": 0.2
+       },
+       "plateau_n": 79,
+       "core_sharpe": 0.9250131608173929,
+       "core_ratio": 0.990312801082294,
+       "core_in": true
+      }
+     },
+     "2012-01-03": {
+      "rf0": {
+       "max": 0.9955623934100922,
+       "argmax": {
+        "GDE": 0.5,
+        "RSST": 0.45,
+        "ZROZ": 0.05
+       },
+       "plateau_n": 71,
+       "core_sharpe": 0.9596345201385456,
+       "core_ratio": 0.9639119823033058,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.9069205108957814,
+       "argmax": {
+        "GDE": 0.55,
+        "RSST": 0.45,
+        "ZROZ": 0.0
+       },
+       "plateau_n": 55,
+       "core_sharpe": 0.8481456062508979,
+       "core_ratio": 0.9351928819132885,
+       "core_in": false
+      }
+     },
+     "2014-01-02": {
+      "rf0": {
+       "max": 1.0395304386239987,
+       "argmax": {
+        "GDE": 0.7,
+        "RSST": 0.25,
+        "ZROZ": 0.05
+       },
+       "plateau_n": 69,
+       "core_sharpe": 0.9967800996120428,
+       "core_ratio": 0.9588753369564209,
+       "core_in": true
+      },
+      "excess": {
+       "max": 0.943343672692665,
+       "argmax": {
+        "GDE": 0.75,
+        "RSST": 0.25,
+        "ZROZ": 0.0
+       },
+       "plateau_n": 54,
+       "core_sharpe": 0.8722780481737574,
+       "core_ratio": 0.9246662413963525,
+       "core_in": false
+      }
+     }
     }
    },
    "margin": {
