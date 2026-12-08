@@ -2,7 +2,7 @@
 title: "US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test"
 slug: 008-ex-us-rolling-windows
 date: 2026-12-08
-status: draft
+status: published
 language: en
 series: static-leverage
 asset_class: [us-equity, intl-equity, emerging-equity, managed-futures, gold]

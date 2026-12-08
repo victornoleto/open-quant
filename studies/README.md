@@ -29,7 +29,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### international-diversification
 
-- [008 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](008-ex-us-rolling-windows/REPORT.md) — draft
+- [008 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](008-ex-us-rolling-windows/REPORT.md) — published
 
 ## rotation
 

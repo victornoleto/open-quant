@@ -154,4 +154,4 @@ def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
               *(f"{v['diff']:+.3f}" for v in a["h7_sharpe_diff"].values()), *(f"{v['p_jkm']:.3f}" for v in a["h7_sharpe_diff"].values()),
               f"{SUMMARY['parity']['draft']['n_within']} of {SUMMARY['parity']['draft']['n']}", f"{SUMMARY['parity']['legacy_global']['decisions']['CURRENT_to_G60'] * 100:.2f}"]
     assert [q for q in quoted if q not in report] == []
-    assert "status: draft" in report and "origin_post" not in report
+    assert "status: published" in report and "origin_post" not in report
