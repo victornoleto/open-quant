@@ -20,7 +20,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### leverage
 
-- [004 · Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack](004-leveraged-vt/REPORT.md) — draft
+- [004 · Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack](004-leveraged-vt/REPORT.md) — published
 
 ## rotation
 

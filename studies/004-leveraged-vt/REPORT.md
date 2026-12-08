@@ -2,7 +2,7 @@
 title: "Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack"
 slug: 004-leveraged-vt
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1sxc8sr/i_backtested_leveraged_vt_15x_2x_3x_over_56_years/
