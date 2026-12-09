@@ -29,3 +29,5 @@ date,family,study,n_configs,source
 2026-12-09,stack-final-portfolio,legacy overnight hunt (the 104 trials less the 13 cells rebuilt in study 015),91,quantlab studies/etf/ overnight clone hunt (not rebuilt: hunt cells H9 H10 H12 H16 H17 and the other cells of each grid)
 2026-12-09,stack-weight-search,016-f5-and-cart-upro,1790,meta.yaml
 2026-12-09,stack-weight-search,legacy F5 and CART-UPRO work not rebuilt (RSSX and JPFP portfolios P1 P2 P4 and the small-cap value sweep of no-upro-fixed-mix; the macro-slice grid of cart-upro-weights; the UPRO and SPY contrasts of f5-gates),24,quantlab studies/etf/no-upro-fixed-mix and f5-gates and studies/portfolio/cart-upro-weights (not rebuilt)
+2026-12-09,leveraged-sleeve-signal,017-sleeve-verification,30,meta.yaml
+2026-12-09,leveraged-sleeve-signal,legacy sleeve-final-verification part B (the 44 challengers) and tat-sma200-diversifier part C (the 25 portfolios of ruler P) (not rebuilt: see 017 meta.yaml not_rebuilt),69,quantlab studies/etf/sleeve-final-verification and tat-sma200-diversifier (not rebuilt)
