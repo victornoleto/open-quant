@@ -1,0 +1,75 @@
+step,cell,post,rebuilt,within,tolerance
+sfv A2-A3,band against the independent loop: days of difference,0.0,0.0,True,2.0
+sfv A2-A3,look-ahead cuts that pass (of 20),20.0,20.0,True,2.0
+sfv A4,SPY: correlation of daily returns,0.9999938813,0.9999999999992235,True,0.001
+sfv A4,SPY: annualised difference,0.0010628264,0.0010442796770546714,True,0.002
+sfv A4,UPRO: correlation of daily returns,0.999999628,0.9999996340309767,True,0.001
+sfv A4,UPRO: annualised difference,7.5026e-06,7.349241916365656e-06,True,0.002
+sfv A4,IEF: correlation of daily returns,0.9984940858,0.9999999999821376,False,0.001
+sfv A4,IEF: annualised difference,-0.0013153537,-8.245715221733008e-11,True,0.002
+sfv A5,share of days in the same state,0.9699782975,0.9700613201875676,True,0.05
+sfv A5,"switches, signal on the price",58.0,59.0,True,2.0
+sfv A5,"switches, signal on total return",48.0,49.0,True,2.0
+sfv A5,"FINAL CAGR after tax, signal on the price",0.1375251133,0.13791996453975774,True,0.005
+sfv A5,"FINAL CAGR after tax, signal on total return",0.1421169312,0.1424867017107465,True,0.005
+sfv A5,difference of the two,-0.004591818,-0.004566737170988766,True,0.002
+sfv M1,FINAL CAGR after tax,0.1421,0.1424867017107465,True,0.005
+sfv M1,FINAL max drawdown,-0.405,-0.40471187242532125,True,0.02
+tat-anatomy main,total_gross,0.1563638032,0.1541286609491185,True,0.01
+tat-anatomy main,on_trend,0.1792151742,0.1774906375320642,True,0.01
+tat-anatomy main,on_whipsaw,-0.0417630454,-0.041877289534775965,True,0.01
+tat-anatomy main,off,0.0189116744,0.01851531295183026,True,0.01
+tat-anatomy main,tax,-0.0184117017,-0.018982293105103687,True,0.01
+tat-anatomy main,n_on,21.0,21.0,True,2.0
+tat-anatomy main,n_off,20.0,21.0,True,2.0
+tat-anatomy main,n_whipsaw,7.0,7.0,True,2.0
+tat-anatomy main,giveback_median,-0.2498861121,-0.25043563022973747,True,0.05
+tat-anatomy main,missed_rebound_median_spy,0.121623089,0.12146472252088092,True,0.05
+tat-anatomy main,time_on,0.7474493568,0.7471910112359551,True,0.05
+tat-anatomy long,total_gross,0.1731206403,0.16927031834556852,True,0.01
+tat-anatomy long,on_trend,0.1916568247,0.18804037910695845,True,0.01
+tat-anatomy long,on_whipsaw,-0.0363172381,-0.03642293114964871,True,0.01
+tat-anatomy long,off,0.0177810558,0.017652870388258773,True,0.01
+tat-anatomy long,tax,-0.0192005325,-0.01821629973783126,True,0.01
+tat-anatomy long,n_on,28.0,28.0,True,2.0
+tat-anatomy long,n_off,28.0,28.0,True,2.0
+tat-anatomy long,n_whipsaw,9.0,9.0,True,2.0
+tat-anatomy long,giveback_median,-0.251915304,-0.252189840529941,True,0.05
+tat-anatomy long,missed_rebound_median_spy,0.1100835489,0.11008354549471067,True,0.05
+tat-anatomy long,time_on,0.782462229,0.782382361947535,True,0.05
+tat-anatomy long,drawdowns of 20% or more,26.0,26.0,True,2.0
+tat-anatomy long,of them with no change of state,15.0,15.0,True,2.0
+rotation-absolute-gates S2,SLICE_IEF: CAGR after tax,0.1600139268,0.15983879582649596,True,0.005
+rotation-absolute-gates S2,SLICE_IEF: max drawdown,-0.5848568098,-0.5846415100524571,True,0.02
+rotation-absolute-gates S2,SLICE_IEF: Sharpe,0.5664684581,0.5663891631319178,True,0.05
+rotation-absolute-gates S2,SLICE_GLD: CAGR after tax,0.1768861155,0.17733161383375928,True,0.005
+rotation-absolute-gates S2,SLICE_GLD: max drawdown,-0.5473768823,-0.5471525412187662,True,0.02
+rotation-absolute-gates S2,SLICE_GLD: Sharpe,0.6074836066,0.6092365695789547,True,0.05
+rotation-absolute-gates S2,SLICE_CASH: CAGR after tax,0.1448378389,0.13984591318650996,True,0.005
+rotation-absolute-gates S2,SLICE_CASH: max drawdown,-0.5459335403,-0.5564132182574326,True,0.02
+rotation-absolute-gates S2,SLICE_CASH: Sharpe,0.5254204318,0.5116132345552986,True,0.05
+rotation-absolute-gates S2,SPY: CAGR,0.0833969045,0.083417161062439,True,0.005
+rotation-absolute-gates S2,SPY: max drawdown,-0.5514127408,-0.55141274076624,True,0.02
+rotation-absolute-gates S2,"SLICE_IEF: gates passed, absolute (of 7)",6.0,6.0,True,1.0
+rotation-absolute-gates S2,"SLICE_IEF: gates passed, against SPY (of 7)",3.0,4.0,True,1.0
+rotation-absolute-gates S2,"SLICE_GLD: gates passed, absolute (of 7)",6.0,6.0,True,1.0
+rotation-absolute-gates S2,"SLICE_GLD: gates passed, against SPY (of 7)",3.0,4.0,True,1.0
+rotation-absolute-gates S2,"SLICE_CASH: gates passed, absolute (of 7)",6.0,6.0,True,1.0
+rotation-absolute-gates S2,"SLICE_CASH: gates passed, against SPY (of 7)",3.0,4.0,True,1.0
+tat-sma200-diversifier A,slice alone 1986 to 2026-09 CAGR after tax,0.1603283986,0.1564527321380187,True,0.005
+tat-sma200-diversifier A,"slice alone, gross: CAGR",0.1692515032,0.16664097825831958,True,0.005
+tat-sma200-diversifier A,"slice alone, gross: max drawdown",-0.5500174097,-0.5500164476620004,True,0.02
+tat-sma200-diversifier A,"slice alone, gross: Sharpe",0.6131089824,0.5841192762324298,True,0.05
+tat-sma200-diversifier A,"slice alone, old tax mode: CAGR",0.1459413521,0.1447043199934519,True,0.005
+tat-sma200-diversifier A,"slice alone, old tax mode: max drawdown",-0.5848568097,-0.5846415100524571,True,0.02
+tat-sma200-diversifier A,"slice alone, old tax mode: Sharpe",0.546662596,0.5223602754072372,True,0.05
+tat-sma200-diversifier A,"first session on the new asset, lag0 (legacy s+1)",1.0,1.0,True,2.0
+tat-sma200-diversifier A,"first session on the new asset, lag1 (legacy s+2)",2.0,2.0,True,2.0
+tat-sma200-diversifier A,"first session on the new asset, lag2 (legacy s+3)",3.0,3.0,True,2.0
+tat-sma200-diversifier B,"TAT alone: Sharpe (ruler S, main window)",0.552246981,0.5223602754072372,True,0.05
+tat-sma200-diversifier B,combinations: lowest Sharpe,0.6,0.5457240828406686,False,0.05
+tat-sma200-diversifier B,combinations: highest Sharpe,0.7,0.6553325085179902,True,0.05
+tat-sma200-diversifier B,"P over cash at the same weight, managed futures and gold, fixed weights: lowest",0.989,0.9996,True,0.1
+tat-sma200-diversifier B,"P over cash at the same weight, managed futures and gold, fixed weights: highest",0.995,1.0,True,0.1
+tat-sma200-diversifier B,"P over cash, inverse volatility, managed futures and gold",0.947,0.9466,True,0.1
+tat-sma200-diversifier B,"P over the slice alone, inverse volatility, managed futures and gold",0.906,0.6088,False,0.1
