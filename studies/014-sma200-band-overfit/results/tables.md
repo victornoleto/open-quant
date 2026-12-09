@@ -11,20 +11,20 @@
 | H8 | switches a year | SMA200 0/0 5.5; SMA200 +-2% 1.5; +4/-3 0.9 | yes |
 
 <!-- t_parity -->
-| group | numbers | within the tolerance | outside |
-|---|---:|---:|---:|
-| plateau | 7 | 7 | 0 |
-| period table | 30 | 30 | 0 |
-| author search | 4 | 4 | 0 |
-| reality check | 12 | 10 | 2 |
-| pbo | 20 | 18 | 2 |
-| eras | 2 | 2 | 0 |
-| walk-forward | 8 | 1 | 7 |
-| bootstrap | 9 | 8 | 1 |
-| sectors | 26 | 17 | 9 |
-| behaviour | 30 | 28 | 2 |
-| region | 1 | 0 | 1 |
-| all | 149 | 125 | 23 |
+| group | numbers | within the tolerance | outside | no post number |
+|---|---:|---:|---:|---:|
+| plateau | 7 | 7 | 0 | 0 |
+| period table | 30 | 30 | 0 | 0 |
+| author search | 4 | 4 | 0 | 0 |
+| reality check | 12 | 10 | 2 | 0 |
+| pbo | 20 | 18 | 2 | 0 |
+| eras | 2 | 2 | 0 | 0 |
+| walk-forward | 8 | 1 | 7 | 0 |
+| bootstrap | 9 | 8 | 1 | 0 |
+| sectors | 26 | 17 | 9 | 0 |
+| behaviour | 30 | 28 | 1 | 1 |
+| region | 1 | 0 | 1 | 0 |
+| all | 149 | 125 | 23 | 1 |
 
 <!-- t_parity_outside -->
 | group | number | post | rebuilt | tolerance |

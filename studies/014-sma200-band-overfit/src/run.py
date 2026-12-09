@@ -601,11 +601,13 @@ def tb(rows: list, cols: list | None = None) -> str:
 def t_parity(s: dict) -> str:
     by: dict = {}
     for c in s["parity"]["cells"]:
-        b = by.setdefault(c["group"], [0, 0])
+        b = by.setdefault(c["group"], [0, 0, 0, 0])
         b[0] += c["within"] is True
-        b[1] += 1
-    rows = [{"group": k, "numbers": v[1], "within the tolerance": v[0], "outside": v[1] - v[0]} for k, v in by.items()]
-    rows.append({"group": "all", "numbers": s["parity"]["n"], "within the tolerance": s["parity"]["within"], "outside": s["parity"]["outside"]})
+        b[1] += c["within"] is False
+        b[2] += c["within"] is None
+        b[3] += 1
+    rows = [{"group": k, "numbers": v[3], "within the tolerance": v[0], "outside": v[1], "no post number": v[2]} for k, v in by.items()]
+    rows.append({"group": "all", "numbers": s["parity"]["n"], "within the tolerance": s["parity"]["within"], "outside": s["parity"]["outside"], "no post number": s["parity"]["unmeasured"]})
     return tb(rows)
 
 
@@ -794,9 +796,13 @@ TABLES = [t_hypotheses, t_parity, t_parity_outside, t_anchors, t_plateau, t_eras
 SUB = "Entry and exit bands on the 200-day average; costs 5 bps a side; before tax"
 
 
-def _save(fig, name: str, every_tick: bool = False) -> None:
-    """Writes the figure; `every_tick` prints every category on both axes (the 17-band maps, where Plotly would skip every other label)."""
+def _save(fig, name: str, every_tick: bool = False, patterns: bool = False) -> None:
+    """Writes the figure; `every_tick` prints every category on both axes (the 17-band maps, where Plotly would skip every other label);
+    `patterns` gives each bar series its own fill pattern, a second channel besides the colour."""
     from oq_tools.report import charts
+    if patterns:
+        for trace, shape in zip(fig.data, ["", "/", "x", "."]):
+            trace.marker.pattern.shape = shape
     if every_tick:
         h = fig.data[0]
         fig.update_xaxes(tickmode="array", tickvals=list(h.x), ticktext=list(h.x)).update_yaxes(tickmode="array", tickvals=list(h.y), ticktext=list(h.y))
@@ -836,7 +842,7 @@ def figures(s: dict, frame: pd.DataFrame) -> None:
     for e, x, c in s["synthetic"]["U1"]["argmax_counts"]:
         n[int(round(e / 0.005)), int(round(x / 0.005))] = c
     share = pd.DataFrame(n / n.sum(), index=[f"{b * 100:g}%" for b in G.BANDS], columns=[f"{b * 100:g}%" for b in G.BANDS])
-    _save(charts.heatmap(share, title="Where the best of the 289 cells lands in 1,000 histories without the rule's edge",
+    _save(charts.heatmap(share, title="Where the best of the 289 cells lands in 1,000 bootstrapped histories",
                          text=share.map(lambda v: f"{v * 100:.1f}" if v >= 0.0005 else ""), subtitle="Share of histories whose argmax of G is each cell (%); rows entry, columns exit"), "fig04-argmax-cloud.png", every_tick=True)
 
     lh = s["universes"]["U1"]["pbo10"]
@@ -844,7 +850,7 @@ def figures(s: dict, frame: pd.DataFrame) -> None:
     hist = pd.DataFrame({m: np.array(lh[m]["logit_hist"]["counts"]) / sum(lh[m]["logit_hist"]["counts"]) for m in ("G", "S")},
                         index=[f"{a:.1f}" for a in (edges[:-1] + edges[1:]) / 2][: len(lh["S"]["logit_hist"]["counts"])])
     _save(charts.bar(hist, title="CSCV logits of the in-sample winner, U1 (10 blocks, 76,296 cells)", value_format="{:.0%}", y_title="share of the 252 splits",
-                     subtitle="A logit below zero means the in-sample winner ranks below the median out of sample; the bin edges differ between G and S, so the labels are G's"), "fig05-pbo-logits.png")
+                     subtitle="A logit below zero means the in-sample winner ranks below the median out of sample; the bin edges differ between G and S, so the labels are G's"), "fig05-pbo-logits.png", patterns=True)
 
     sc = O.scores(cells)
     pa, pb = O.pct_rank(sc["nbG_e1"]), O.pct_rank(sc["nbG_e2"])
@@ -857,7 +863,7 @@ def figures(s: dict, frame: pd.DataFrame) -> None:
     pr = s["sectors"]["pairs"]
     d = pd.DataFrame({"SMA200 0/0": [v["SMA200 0/0"]["cagr"] for v in pr.values()], "SMA200 ±2%": [v["SMA200 +-2%"]["cagr"] for v in pr.values()],
                       "+4/-3": [v["+4/-3"]["cagr"] for v in pr.values()], "3x held": [v["held"]["cagr"] for v in pr.values()]}, index=list(pr))
-    _save(charts.bar(d, title="CAGR of the rule on each index -> leveraged fund pair", value_format="{:.1%}", y_title="CAGR", subtitle="Each pair over its own full period; exit into T-bills"), "fig07-sector-pairs.png")
+    _save(charts.bar(d, title="CAGR of the rule on each index -> leveraged fund pair", value_format="{:.1%}", y_title="CAGR", subtitle="Each pair over its own full period; exit into T-bills"), "fig07-sector-pairs.png", patterns=True)
 
     df, txt = _grid(s["sectors"]["semis_map"], {"0/0": "● ", "2/2": "▲ ", "4/3": "◆ "})
     _save(charts.heatmap(df, title="CAGR of the band plane, SMH -> SOXL", text=txt, subtitle="Rows: entry band; columns: exit band; ● 0/0, ▲ ±2%, ◆ +4/-3; each cell is printed in %"), "fig08-heatmap-semis.png", every_tick=True)
