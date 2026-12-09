@@ -60,7 +60,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 - [trend-sleeve/001 · The 20% slice under verification: SMA200 ±2% on SPY into UPRO or IEF, 2000-2026. The signal is clean, the return comes from the long episodes, and the slice passes four of the five required gates alone against zero in 2000-2026](trend-sleeve/001-sleeve-verification/REPORT.md) — draft
 - [trend-sleeve/002 · The asset the 20% slice holds when it is off: IEF stays. RSBT is the best of the managed-futures exits, it does not pass, and with the real fund since 2023 it lost](trend-sleeve/002-sleeve-exit-asset/REPORT.md) — published
 - [trend-sleeve/003 · The vehicle of the 3x in the 20% slice: UPRO stays. The modelled future gives back in tax what it saves in carry, and LEAPS on the real chain lose 0.41 points a year in the portfolio](trend-sleeve/003-sleeve-vehicle/REPORT.md) — published
-- [trend-sleeve/004 · Three upgrades of the 20% slice, and none replaces the base: a window that follows the volatility loses to the fixed SMA200, MACRO adds 0.25 points in the portfolio but fails the gates, and Octa K6 only diversifies through what sits beside it](trend-sleeve/004-sleeve-signal-upgrades/REPORT.md) — draft
+- [trend-sleeve/004 · Three upgrades of the 20% slice, and none replaces the base: a window that follows the volatility loses to the fixed SMA200, MACRO adds 0.25 points in the portfolio but fails the gates, and Octa K6 only diversifies through what sits beside it](trend-sleeve/004-sleeve-signal-upgrades/REPORT.md) — published
 
 ### aroon
 
