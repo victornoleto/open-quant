@@ -126,15 +126,15 @@ Verdict by scenario: {'main': 'C', 'legacy': 'C', 'harsher': 'C'}
 | f5-gates slice | no slice (legacy 56.25/43.75, here 50/50): max drawdown | -0.4602 | -0.4670 | 0.0200 | yes |
 | f5-gates slice | P(slice CAGR higher) (legacy 45/35 against 56.25/43.75, here 40/40 against 50/50) | 0.9174 | 0.8830 | 0.1000 | yes |
 | f5-gates slice | P(drawdown at least 5 points shallower) (same pairs) | 0.2222 | 0.2335 | 0.1000 | yes |
-| no-upro-fixed-mix B | F5: CAGR | 0.1233 | 0.1227 | 0.0050 | yes |
-| no-upro-fixed-mix B | F5: max drawdown | -0.4740 | -0.4731 | 0.0200 | yes |
-| no-upro-fixed-mix B | F5: Sharpe | 0.6890 | 0.6795 | 0.0500 | yes |
-| no-upro-fixed-mix B | F1: CAGR | 0.1268 | 0.1253 | 0.0050 | yes |
-| no-upro-fixed-mix B | F1: max drawdown | -0.4623 | -0.4581 | 0.0200 | yes |
-| no-upro-fixed-mix B | F1: Sharpe | 0.6950 | 0.6801 | 0.0500 | yes |
-| no-upro-fixed-mix B | current (45/35/20 here): CAGR | 0.1358 | 0.1311 | 0.0050 | yes |
-| no-upro-fixed-mix B | current (45/35/20 here): max drawdown | -0.4138 | -0.4117 | 0.0200 | yes |
-| no-upro-fixed-mix B | current (45/35/20 here): Sharpe | 0.6830 | 0.6460 | 0.0500 | yes |
+| no-upro-fixed-mix B | F5: CAGR | 0.1233 | 0.1304 | 0.0050 | no |
+| no-upro-fixed-mix B | F5: max drawdown | -0.4740 | -0.4698 | 0.0200 | yes |
+| no-upro-fixed-mix B | F5: Sharpe | 0.6890 | 0.7219 | 0.0500 | yes |
+| no-upro-fixed-mix B | F1: CAGR | 0.1268 | 0.1342 | 0.0050 | no |
+| no-upro-fixed-mix B | F1: max drawdown | -0.4623 | -0.4547 | 0.0200 | yes |
+| no-upro-fixed-mix B | F1: Sharpe | 0.6950 | 0.7275 | 0.0500 | yes |
+| no-upro-fixed-mix B | current (45/35/20 here): CAGR | 0.1358 | 0.1411 | 0.0050 | no |
+| no-upro-fixed-mix B | current (45/35/20 here): max drawdown | -0.4138 | -0.4047 | 0.0200 | yes |
+| no-upro-fixed-mix B | current (45/35/20 here): Sharpe | 0.6830 | 0.6923 | 0.0500 | yes |
 | cart-upro-weights | R45G35 (45/35): CAGR | 0.1212 | 0.1311 | 0.0050 | no |
 | cart-upro-weights | R45G35 (45/35): Sharpe | 0.5980 | 0.6460 | 0.0500 | yes |
 | cart-upro-weights | R45G35 (45/35): max drawdown | -0.4070 | -0.4117 | 0.0200 | yes |

@@ -387,8 +387,11 @@ def parity_block(funds: pd.DataFrame, long_f: pd.DataFrame, px: pd.DataFrame, t0
     pcell(cells, "f5-gates slice", "P(slice CAGR higher) (legacy 45/35 against 56.25/43.75, here 40/40 against 50/50)", nos["p_better_cagr"], sl["p_cagr"], "p")
     pcell(cells, "f5-gates slice", "P(drawdown at least 5 points shallower) (same pairs)", nos["p_mdd_cut_5pp"], sl["p_mdd_cut"], "p")
     nm = LP["no_upro_fixed_mix_B"]
+    # `no-upro-fixed-mix` carries RSST as RSSTSIM with no discount (its own REPORT), so its cells are rebuilt at 0 points; the registered parity
+    # run used the f5-gates scenario (minus 2 points) for them too, which a validator caught: the registered numbers are in the REPORT.
+    P0 = FS("parity0", cut(with_rsst(funds, RSST_PP["main"]), PARITY_END), px)
     for tag, name, post in (("F5", "F5", nm["F5"]), ("F1", "F1", nm["F1"]), ("current (45/35/20 here)", "CART45", nm["current"])):
-        h = head(Pf.curve(name, tax=TAX), Pf.cash)
+        h = head(P0.curve(name, tax=TAX), P0.cash)
         pcell(cells, "no-upro-fixed-mix B", f"{tag}: CAGR", post["cagr"], h["cagr"], "cagr")
         pcell(cells, "no-upro-fixed-mix B", f"{tag}: max drawdown", post["max_drawdown"], h["max_drawdown"], "max_drawdown")
         pcell(cells, "no-upro-fixed-mix B", f"{tag}: Sharpe", post["sharpe"], h["sharpe_post"], "sharpe")

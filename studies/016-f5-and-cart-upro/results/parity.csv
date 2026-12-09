@@ -21,15 +21,15 @@ f5-gates slice,"no slice (legacy 56.25/43.75, here 50/50): CAGR",0.1135,0.121940
 f5-gates slice,"no slice (legacy 56.25/43.75, here 50/50): max drawdown",-0.4602,-0.467036866912817,True,0.02
 f5-gates slice,"P(slice CAGR higher) (legacy 45/35 against 56.25/43.75, here 40/40 against 50/50)",0.9174,0.883,True,0.1
 f5-gates slice,P(drawdown at least 5 points shallower) (same pairs),0.2222,0.2335,True,0.1
-no-upro-fixed-mix B,F5: CAGR,0.1233,0.12267711909406763,True,0.005
-no-upro-fixed-mix B,F5: max drawdown,-0.474,-0.47311402287996707,True,0.02
-no-upro-fixed-mix B,F5: Sharpe,0.689,0.6794600946716557,True,0.05
-no-upro-fixed-mix B,F1: CAGR,0.1268,0.12529830654523288,True,0.005
-no-upro-fixed-mix B,F1: max drawdown,-0.4623,-0.45814341919232665,True,0.02
-no-upro-fixed-mix B,F1: Sharpe,0.695,0.6801203188820163,True,0.05
-no-upro-fixed-mix B,current (45/35/20 here): CAGR,0.1358,0.13114835289181892,True,0.005
-no-upro-fixed-mix B,current (45/35/20 here): max drawdown,-0.4138,-0.41171414148970675,True,0.02
-no-upro-fixed-mix B,current (45/35/20 here): Sharpe,0.683,0.6459708475189089,True,0.05
+no-upro-fixed-mix B,F5: CAGR,0.1233,0.13043889426209865,False,0.005
+no-upro-fixed-mix B,F5: max drawdown,-0.474,-0.46983068636994135,True,0.02
+no-upro-fixed-mix B,F5: Sharpe,0.689,0.7219425642280957,True,0.05
+no-upro-fixed-mix B,F1: CAGR,0.1268,0.13419103581487057,False,0.005
+no-upro-fixed-mix B,F1: max drawdown,-0.4623,-0.45474032650018203,True,0.02
+no-upro-fixed-mix B,F1: Sharpe,0.695,0.7274570597032561,True,0.05
+no-upro-fixed-mix B,current (45/35/20 here): CAGR,0.1358,0.14109508620988764,False,0.005
+no-upro-fixed-mix B,current (45/35/20 here): max drawdown,-0.4138,-0.4047118724253211,True,0.02
+no-upro-fixed-mix B,current (45/35/20 here): Sharpe,0.683,0.6923312491739633,True,0.05
 cart-upro-weights,R45G35 (45/35): CAGR,0.1212,0.13114835289181892,False,0.005
 cart-upro-weights,R45G35 (45/35): Sharpe,0.598,0.6459708475189089,True,0.05
 cart-upro-weights,R45G35 (45/35): max drawdown,-0.407,-0.41171414148970675,True,0.02

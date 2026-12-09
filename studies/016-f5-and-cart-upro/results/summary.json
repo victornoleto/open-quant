@@ -1847,8 +1847,8 @@
  },
  "parity": {
   "n": 39,
-  "within": 28,
-  "outside": 11,
+  "within": 25,
+  "outside": 14,
   "cells": [
    {
     "step": "f5-gates 2000+",
@@ -2030,15 +2030,15 @@
     "step": "no-upro-fixed-mix B",
     "cell": "F5: CAGR",
     "post": 0.1233,
-    "rebuilt": 0.12267711909406763,
-    "within": true,
+    "rebuilt": 0.13043889426209865,
+    "within": false,
     "tolerance": 0.005
    },
    {
     "step": "no-upro-fixed-mix B",
     "cell": "F5: max drawdown",
     "post": -0.474,
-    "rebuilt": -0.47311402287996707,
+    "rebuilt": -0.46983068636994135,
     "within": true,
     "tolerance": 0.02
    },
@@ -2046,7 +2046,7 @@
     "step": "no-upro-fixed-mix B",
     "cell": "F5: Sharpe",
     "post": 0.689,
-    "rebuilt": 0.6794600946716557,
+    "rebuilt": 0.7219425642280957,
     "within": true,
     "tolerance": 0.05
    },
@@ -2054,15 +2054,15 @@
     "step": "no-upro-fixed-mix B",
     "cell": "F1: CAGR",
     "post": 0.1268,
-    "rebuilt": 0.12529830654523288,
-    "within": true,
+    "rebuilt": 0.13419103581487057,
+    "within": false,
     "tolerance": 0.005
    },
    {
     "step": "no-upro-fixed-mix B",
     "cell": "F1: max drawdown",
     "post": -0.4623,
-    "rebuilt": -0.45814341919232665,
+    "rebuilt": -0.45474032650018203,
     "within": true,
     "tolerance": 0.02
    },
@@ -2070,7 +2070,7 @@
     "step": "no-upro-fixed-mix B",
     "cell": "F1: Sharpe",
     "post": 0.695,
-    "rebuilt": 0.6801203188820163,
+    "rebuilt": 0.7274570597032561,
     "within": true,
     "tolerance": 0.05
    },
@@ -2078,15 +2078,15 @@
     "step": "no-upro-fixed-mix B",
     "cell": "current (45/35/20 here): CAGR",
     "post": 0.1358,
-    "rebuilt": 0.13114835289181892,
-    "within": true,
+    "rebuilt": 0.14109508620988764,
+    "within": false,
     "tolerance": 0.005
    },
    {
     "step": "no-upro-fixed-mix B",
     "cell": "current (45/35/20 here): max drawdown",
     "post": -0.4138,
-    "rebuilt": -0.41171414148970675,
+    "rebuilt": -0.4047118724253211,
     "within": true,
     "tolerance": 0.02
    },
@@ -2094,7 +2094,7 @@
     "step": "no-upro-fixed-mix B",
     "cell": "current (45/35/20 here): Sharpe",
     "post": 0.683,
-    "rebuilt": 0.6459708475189089,
+    "rebuilt": 0.6923312491739633,
     "within": true,
     "tolerance": 0.05
    },
