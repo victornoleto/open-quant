@@ -79,7 +79,7 @@ def test_registered_trials_match_the_ledger():
 
 def test_the_parity_with_the_post_is_recorded_and_the_misses_are_listed():
     p = SUMMARY["parity"]
-    assert (p["n"], p["within"], p["outside"]) == (103, 95, 8) and len(p["cells"]) == 103
+    assert (p["n"], p["within"], p["outside"]) == (103, 96, 7) and len(p["cells"]) == 103
     for c in p["cells"]:
         assert c["within"] == (abs(c["rebuilt"] - c["post"]) <= c["tolerance"] + 1e-9), c
 
@@ -148,4 +148,4 @@ def test_the_report_counts_the_failed_bars_as_failed():
     failed = sorted(k for k, v in SUMMARY["verdicts"].items() if not v)
     assert failed == ["H12", "H3", "H5b", "H6", "H8"]
     assert f"Five of the fifteen registered bars fail" in report and f"Ten of the fifteen pass" in report
-    assert "On 2026-11-06 the author replaced this portfolio" in report and "status: draft" in report
+    assert "The author's later portfolios (the F5 of 2026-11-06 among them)" in report and "status: draft" in report

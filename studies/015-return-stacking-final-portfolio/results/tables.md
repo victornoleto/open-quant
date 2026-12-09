@@ -12,7 +12,7 @@
 <!-- t_parity -->
 | group | cells | within the tolerance | outside |
 |---|---:|---:|---:|
-| table | 52 | 49 | 3 |
+| table | 52 | 50 | 2 |
 | slice | 12 | 12 | 0 |
 | years | 9 | 8 | 1 |
 | bug | 2 | 2 | 0 |
@@ -20,19 +20,27 @@
 | gates | 4 | 4 | 0 |
 | series | 3 | 2 | 1 |
 | trend legs | 6 | 6 | 0 |
-| all | 103 | 95 | 8 |
+| all | 103 | 96 | 7 |
 
 <!-- t_parity_outside -->
 | group | cell | post | rebuilt | tolerance |
 |---|---|---|---|---|
 | table | FINAL: wealth | 2.12 | 2.027 | 0.05 |
 | table | R40_IEF: wealth | 2.17 | 2.069 | 0.05 |
-| table | NOB: dd_2022 | -0.189 | -0.12 | 0.02 |
 | years | calendar years ahead of SPY (of 27) | 19 | 18 | 0 |
 | recheck | 1970-99 without trend: edge | 0.018 | 0.006106 | 0.01 |
 | recheck | 1988-99 half trend leg: edge | 0.02 | -0.008231 | 0.01 |
 | recheck | 1988-99 full trend leg: edge | 0.051 | 0.01555 | 0.01 |
 | series | largest n still significant (before tax, parity window) | 59 | 6 | 30 |
+
+<!-- t_parity_strict -->
+| group | cell | post | rebuilt | registered tolerance |
+|---|---|---|---|---|
+| recheck | edge start_2003 | 0.0665 | 0.058 | 0.0075 |
+| recheck | edge end_2019 | 0.0665 | 0.05506 | 0.0075 |
+| recheck | edge without_2008 | 0.0665 | 0.05292 | 0.0075 |
+| recheck | edge over VT | 0.082 | 0.0731 | 0.003 |
+| gates | bootstrap Sharpe interval, low | 0.26 | 0.2093 | 0.03 |
 
 <!-- t_parity_table -->
 | row | FINAL | R40_IEF | NOB | SPY |
@@ -46,19 +54,19 @@
 | Worst 10-year CAGR | 7.5% -> 7.4% | 7.8% -> 7.7% | 6.8% -> 6.8% | -1.8% -> -1.8% |
 | Median 10-year CAGR | 15.2% -> 15.2% | 15.3% -> 15.3% | 12.8% -> 12.8% | 9.8% -> 9.8% |
 | 2000-02 drawdown | -32.8% -> -33.0% | -33.4% -> -33.5% | -27.0% -> -26.8% | -47.4% -> -47.4% |
-| 2008 drawdown | -40.1% -> -38.2% | -40.6% -> -38.7% | -47.7% -> -45.8% | -55.1% -> -55.1% |
-| Covid drawdown | -33.9% -> -33.9% | -33.9% -> -33.9% | -37.1% -> -36.9% | -33.7% -> -33.7% |
-| 2022 drawdown | -22.0% -> -21.4% | -23.4% -> -22.9% | -18.9% -> -12.0% | -24.4% -> -24.4% |
+| 2008 drawdown | -40.1% -> -40.1% | -40.6% -> -40.6% | -47.7% -> -47.7% | -55.1% -> -55.1% |
+| Covid drawdown | -33.9% -> -33.9% | -33.9% -> -33.9% | -37.1% -> -37.0% | -33.7% -> -33.7% |
+| 2022 drawdown | -22.0% -> -22.0% | -23.4% -> -23.4% | -18.9% -> -18.9% | -24.4% -> -24.4% |
 | Switches per year | 1.5 -> 1.5 | 1.5 -> 1.5 | 0.0 -> 0.0 | 0.0 -> 0.0 |
 
 <!-- t_final -->
 | portfolio | CAGR before tax | CAGR after tax | Max DD | Sharpe | x SPY | $10k | worst / median 10y | Covid | 2022 | switches/yr |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 30 RSST + 15 JPFP / 35 GDE / 20 slice | 14.7% | 13.6% | -40.5% | 0.66 | 2.02 | 305,718 | 7.4% / 15.2% | -33.9% | -21.4% | 1.5 |
-| 40 RSST / 40 GDE / 20 slice, exit IEF | 14.8% | 13.7% | -40.6% | 0.67 | 2.06 | 317,426 | 7.7% / 15.3% | -33.9% | -22.9% | 1.5 |
-| 50 RSST / 30 GDE / 20 AVUV | 13.0% | 12.2% | -47.7% | 0.65 | 1.52 | 222,418 | 6.8% / 12.8% | -36.9% | -12.0% | 0.0 |
-| FINAL, exit T-bills | 14.3% | 13.2% | -41.8% | 0.65 | 1.94 | 283,294 | 6.8% / 14.9% | -34.2% | -19.6% | 1.5 |
-| JPFP as a proxy (SPY + DBMF - cash) | 14.9% | 13.8% | -40.1% | 0.68 | 2.09 | 320,158 | 7.5% / 15.5% | -34.5% | -21.7% | 1.5 |
+| 30 RSST + 15 JPFP / 35 GDE / 20 slice | 14.7% | 13.6% | -40.5% | 0.66 | 2.02 | 305,718 | 7.4% / 15.2% | -33.9% | -22.0% | 1.5 |
+| 40 RSST / 40 GDE / 20 slice, exit IEF | 14.8% | 13.7% | -40.6% | 0.67 | 2.06 | 317,426 | 7.7% / 15.3% | -33.9% | -23.4% | 1.5 |
+| 50 RSST / 30 GDE / 20 AVUV | 13.0% | 12.2% | -47.7% | 0.65 | 1.52 | 222,418 | 6.8% / 12.8% | -37.0% | -18.9% | 0.0 |
+| FINAL, exit T-bills | 14.3% | 13.2% | -41.8% | 0.65 | 1.94 | 283,294 | 6.8% / 14.9% | -34.2% | -20.1% | 1.5 |
+| JPFP as a proxy (SPY + DBMF - cash) | 14.9% | 13.8% | -40.1% | 0.68 | 2.09 | 320,158 | 7.5% / 15.5% | -34.5% | -22.1% | 1.5 |
 | SPY | 8.1% | 8.1% | -55.1% | 0.46 | 1.00 | 81,436 | -1.8% / 10.0% | -33.7% | -24.4% | 0.0 |
 
 <!-- t_decisions -->
@@ -136,23 +144,26 @@
 <!-- t_series -->
 | quantity | value |
 |---|---|
-| information ratio vs SPY, daily active return, before tax (the post's convention) | 0.54 |
-| information ratio vs SPY, monthly active return, before tax (the post's convention) | 0.58 |
-| t-statistic, before tax (the post's convention) | 2.8 |
-| largest n of independent trials still significant (p < 0.05), before tax (the post's convention) | 4 |
-| deflated p at the series' n, before tax (the post's convention) | 0.980 |
-| deflated p at this study's family n, before tax (the post's convention) | 0.407 |
-| deflated p at the post's n (59), before tax (the post's convention) | 0.316 |
+| information ratio vs SPY, daily active return, before tax, base window to 2026-11-27 | 0.54 |
+| information ratio vs SPY, monthly active return, before tax, base window to 2026-11-27 | 0.58 |
+| t-statistic, daily active return, before tax, base window to 2026-11-27 | 2.8 |
+| t-statistic, monthly active return, before tax, base window to 2026-11-27 | 3.0 |
+| largest n of independent trials still significant (p < 0.05), before tax, base window to 2026-11-27 | 4 |
+| deflated p at the series' n, before tax, base window to 2026-11-27 | 0.980 |
+| deflated p at this study's family n, before tax, base window to 2026-11-27 | 0.407 |
+| deflated p at the post's n (59), before tax, base window to 2026-11-27 | 0.316 |
 | information ratio vs SPY, daily active return, before tax, parity window to 2026-09-30 | 0.58 |
 | information ratio vs SPY, monthly active return, before tax, parity window to 2026-09-30 | 0.62 |
-| t-statistic, before tax, parity window to 2026-09-30 | 3.0 |
+| t-statistic, daily active return, before tax, parity window to 2026-09-30 | 3.0 |
+| t-statistic, monthly active return, before tax, parity window to 2026-09-30 | 3.2 |
 | largest n of independent trials still significant (p < 0.05), before tax, parity window to 2026-09-30 | 6 |
 | deflated p at the series' n, before tax, parity window to 2026-09-30 | 0.972 |
 | deflated p at this study's family n, before tax, parity window to 2026-09-30 | 0.347 |
 | deflated p at the post's n (59), before tax, parity window to 2026-09-30 | 0.263 |
 | information ratio vs SPY, daily active return, after tax | 0.46 |
 | information ratio vs SPY, monthly active return, after tax | 0.49 |
-| t-statistic, after tax | 2.4 |
+| t-statistic, daily active return, after tax | 2.4 |
+| t-statistic, monthly active return, after tax | 2.6 |
 | largest n of independent trials still significant (p < 0.05), after tax | 2 |
 | deflated p at the series' n, after tax | 0.994 |
 | deflated p at this study's family n, after tax | 0.573 |

@@ -208,8 +208,15 @@ def window_extremes(eq: pd.Series, years: int = 10) -> dict:
     return {"worst": float(w["cagr"].min()), "worst_end": str(w.loc[worst, "end"].date()), "median": float(w["cagr"].median()), "best": float(w["cagr"].max()), "windows": int(len(w))}
 
 
+def window_mdd(eq: pd.Series, a: str, b: str) -> float:
+    """The maximum drawdown inside the window [a, b]: the deepest fall from the running peak of the window (the post's measure; study 013's `peak_to_trough` is the fall from
+    the first day, which is shallower or equal when the curve rises first)."""
+    x = eq.loc[str(a):str(b)]
+    return float((x / x.cummax()).min() - 1)
+
+
 def window_dd(eq: pd.Series, name: str) -> float:
-    return R13.peak_to_trough(eq, *BARS["stress"][name])
+    return window_mdd(eq, *BARS["stress"][name])
 
 
 def column_block(S: FS, name: str) -> dict:
@@ -220,14 +227,14 @@ def column_block(S: FS, name: str) -> dict:
     w = window_extremes(net)
     return {"cagr_pre": head(pre, S.cash)["cagr"], "headline_net": head(net, S.cash), "lens": R13.lens(net, S.spy), "growth_10k": float(net.iloc[-1]), "window10": w,
             "dd_dotcom": window_dd(net, "dot-com"), "dd_gfc": window_dd(net, "GFC"), "dd_covid": window_dd(net, "COVID"),
-            "dd_2022": R13.peak_to_trough(net, "2022-01-01", "2022-12-31"),
+            "dd_2022": window_mdd(net, "2022-01-01", "2022-12-31"),
             "switches_per_year": C13.switches_per_year(st) if st is not None else 0.0}
 
 
 def spy_block(S: FS) -> dict:
     eq = S.curve("SPY")
     return {"cagr_pre": head(eq, S.cash)["cagr"], "headline_net": head(eq, S.cash), "lens": R13.lens(eq, S.spy), "growth_10k": float(eq.iloc[-1]), "window10": window_extremes(eq),
-            "dd_dotcom": window_dd(eq, "dot-com"), "dd_gfc": window_dd(eq, "GFC"), "dd_covid": window_dd(eq, "COVID"), "dd_2022": R13.peak_to_trough(eq, "2022-01-01", "2022-12-31"),
+            "dd_dotcom": window_dd(eq, "dot-com"), "dd_gfc": window_dd(eq, "GFC"), "dd_covid": window_dd(eq, "COVID"), "dd_2022": window_mdd(eq, "2022-01-01", "2022-12-31"),
             "switches_per_year": 0.0}
 
 
@@ -253,6 +260,27 @@ def range_cell(cells: list, step: str, name: str, lo: float, hi: float, got: flo
     """A parity cell for a number the post gives as a range: within when `got` lies in [lo - tol, hi + tol]."""
     ok = None if got is None else bool(lo - tol - 1e-9 <= got <= hi + tol + 1e-9)
     cells.append({"step": step, "cell": name, "post": (lo + hi) / 2, "rebuilt": None if got is None else float(got), "within": ok, "tolerance": (hi - lo) / 2 + tol})
+
+
+def strict_extra(cells: list) -> list:
+    """The re-check and gate cells that are inside their own tolerance (set in the code before the first run) but outside the registered one: 0.3 points for a CAGR or an edge (a range
+    keeps its half width), 0.03 for a Sharpe. The registered tolerances are in `meta.yaml` (`parity.tolerance`)."""
+    out = []
+    for c in cells:
+        if c["step"] not in ("recheck", "gates") or c["within"] is not True or c["rebuilt"] is None:
+            continue
+        name = c["cell"]
+        if name.startswith("edge ") and "VT" not in name:
+            tol = (0.071 - 0.062) / 2 + META["parity"]["tolerance"]["cagr"]
+        elif "CAGR" in name or "edge" in name:
+            tol = META["parity"]["tolerance"]["cagr"]
+        elif "Sharpe" in name:
+            tol = META["parity"]["tolerance"]["sharpe"]
+        else:
+            continue
+        if abs(c["rebuilt"] - c["post"]) > tol + 1e-9:
+            out.append({**c, "strict_tolerance": tol})
+    return out
 
 
 def parity_table(Pf: FS, cells: list) -> dict:
@@ -335,7 +363,7 @@ def hunt_block(S: FS, t0: float) -> dict:
     out = {}
     for n in HUNT:
         r = one_bar(S, "FINAL", n, "growth")
-        out[n] = {**r, "headline_net": head(S.curve(n, tax=TAX), S.cash), "covid": R13.peak_to_trough(S.curve(n, tax=TAX), *BARS["stress"]["COVID"])}
+        out[n] = {**r, "headline_net": head(S.curve(n, tax=TAX), S.cash), "covid": window_mdd(S.curve(n, tax=TAX), *BARS["stress"]["COVID"])}
     out["_counts"] = {v: sum(1 for n in HUNT if out[n]["verdict"] == v) for v in C.VERDICTS}
     tick("hunt", t0)
     return out
@@ -526,7 +554,7 @@ def ir_block(active: pd.Series, n_series: int, post_n: int, family_n: int) -> di
     """The information ratio of a daily active return, its t, the largest n of independent trials at which it is still significant and the deflated p at three n."""
     ir = C.ir_stats(active)
     m = (1 + active).groupby(active.index.to_period("M")).prod() - 1
-    return {"ir": ir["ir"], "t": ir["t"], "years": ir["years"], "ir_monthly": float(m.mean() / m.std(ddof=1) * np.sqrt(12)), "max_trials_significant": C.max_trials_significant(active),
+    return {"ir": ir["ir"], "t": ir["t"], "years": ir["years"], "ir_monthly": float(m.mean() / m.std(ddof=1) * np.sqrt(12)), "t_monthly": float(m.mean() / m.std(ddof=1) * np.sqrt(len(m))), "max_trials_significant": C.max_trials_significant(active),
             "dsr_p_series": dsr(active, n_series)["p_value"], "dsr_p_post_n": dsr(active, post_n)["p_value"], "dsr_p_family": dsr(active, family_n)["p_value"]}
 
 
@@ -679,16 +707,17 @@ def run() -> tuple[dict, dict]:
     R13.cell(cells, "gates", "3x costs, CAGR after tax", 0.141, rob_parity["cost_3x"]["net"]["cagr"], TOL["cagr"])
     ser = series_block(S, Pf)
     R13.cell(cells, "series", "information ratio against SPY (monthly, before tax, parity window)", 0.63, ser["parity_window"]["ir_monthly"], 0.10)
-    R13.cell(cells, "series", "t of the information ratio (monthly, before tax, parity window)", 3.3, ser["parity_window"]["ir_monthly"] * ser["parity_window"]["years"] ** 0.5, 0.5)
+    R13.cell(cells, "series", "t of the information ratio (monthly, before tax, parity window)", 3.3, ser["parity_window"]["t_monthly"], 0.5)
     R13.cell(cells, "series", "largest n still significant (before tax, parity window)", 59, ser["parity_window"]["max_trials_significant"], 30)
     rel = relative_block(S)
     trend = trend_block(px, cells)
     live = live_drawdowns(px)
     outside = [c for c in cells if c["within"] is False]
+    strict = strict_extra(cells)
     summary = {"window": info["window"], "data": {**{k: v for k, v in info.items() if k != "window"}, **extra_info, "jpfp_er_rule_dbmf": C7.load_005().er_rule(px["DBMF"].dropna(), px["DBMFSIM"].dropna(), META["costs"]["er"]["DBMF"])},
                "trials": {"registered": META["n_trials"], "counted": len(PORTFOLIO_TRIALS) + len(HUNT), "family": META["n_trials_family"],
                           "ledger_family": trials.family_n(VALIDATION["dsr"]["family"], rows=VALIDATION["dsr"]["ledger_rows"])},
-               "parity": {"n": len(cells), "within": sum(c["within"] is True for c in cells), "outside": len(outside), "cells": cells, "window": [str(Pf.idx[0].date()), str(Pf.idx[-1].date())]},
+               "parity": {"n": len(cells), "within": sum(c["within"] is True for c in cells), "outside": len(outside), "strict_extra_outside": strict, "cells": cells, "window": [str(Pf.idx[0].date()), str(Pf.idx[-1].date())]},
                "parity_table": parity, "slice": facts, "years": yrs, "portfolio": portfolio, "decisions": dec, "hunt": hunt, "bug": bug, "cited": cited, "robustness": rob, "robustness_parity": {"cost_3x": rob_parity["cost_3x"]}, "recheck": rec,
                "series": ser, "gates": gates, "relative": rel, "trend_legs": trend, "live": live}
     summary["hypotheses"] = hypotheses(summary)
@@ -735,6 +764,11 @@ def t_parity(s: dict) -> str:
 def t_parity_outside(s: dict) -> str:
     rows = [{"group": c["step"], "cell": c["cell"], "post": f"{c['post']:.4g}", "rebuilt": f"{c['rebuilt']:.4g}", "tolerance": f"{c['tolerance']:.3g}"} for c in s["parity"]["cells"] if c["within"] is False]
     return tb(rows, ["group", "cell", "post", "rebuilt", "tolerance"])
+
+
+def t_parity_strict(s: dict) -> str:
+    rows = [{"group": c["step"], "cell": c["cell"], "post": f"{c['post']:.4g}", "rebuilt": f"{c['rebuilt']:.4g}", "registered tolerance": f"{c['strict_tolerance']:.3g}"} for c in s["parity"]["strict_extra_outside"]]
+    return tb(rows, ["group", "cell", "post", "rebuilt", "registered tolerance"])
 
 
 def t_final(s: dict) -> str:
@@ -792,8 +826,8 @@ def t_recheck(s: dict) -> str:
 def t_series(s: dict) -> str:
     x = s["series"]
     rows = []
-    for tag, v in (("before tax (the post's convention)", x), ("before tax, parity window to 2026-09-30", x["parity_window"]), ("after tax", x["after_tax"])):
-        rows += [{"quantity": f"information ratio vs SPY, daily active return, {tag}", "value": f"{v['ir']:.2f}"}, {"quantity": f"information ratio vs SPY, monthly active return, {tag}", "value": f"{v['ir_monthly']:.2f}"}, {"quantity": f"t-statistic, {tag}", "value": f"{v['t']:.1f}"},
+    for tag, v in (("before tax, base window to 2026-11-27", x), ("before tax, parity window to 2026-09-30", x["parity_window"]), ("after tax", x["after_tax"])):
+        rows += [{"quantity": f"information ratio vs SPY, daily active return, {tag}", "value": f"{v['ir']:.2f}"}, {"quantity": f"information ratio vs SPY, monthly active return, {tag}", "value": f"{v['ir_monthly']:.2f}"}, {"quantity": f"t-statistic, daily active return, {tag}", "value": f"{v['t']:.1f}"}, {"quantity": f"t-statistic, monthly active return, {tag}", "value": f"{v['t_monthly']:.1f}"},
                  {"quantity": f"largest n of independent trials still significant (p < 0.05), {tag}", "value": f"{v['max_trials_significant']:,}"},
                  {"quantity": f"deflated p at the series' n, {tag}", "value": f"{v['dsr_p_series']:.3f}"}, {"quantity": f"deflated p at this study's family n, {tag}", "value": f"{v['dsr_p_family']:.3f}"},
                  {"quantity": f"deflated p at the post's n (59), {tag}", "value": f"{v['dsr_p_post_n']:.3f}"}]
@@ -854,7 +888,7 @@ def t_data(s: dict) -> str:
     return tb(rows, ["item", "value"])
 
 
-TABLES = (t_data, t_parity, t_parity_outside, t_parity_table, t_final, t_decisions, t_hunt, t_bug, t_cited, t_recheck, t_series, t_gates, t_robust, t_subperiods, t_trend, t_live, t_hyp)
+TABLES = (t_data, t_parity, t_parity_outside, t_parity_strict, t_parity_table, t_final, t_decisions, t_hunt, t_bug, t_cited, t_recheck, t_series, t_gates, t_robust, t_subperiods, t_trend, t_live, t_hyp)
 
 
 # ---- figures ---------------------------------------------------------------------------------------

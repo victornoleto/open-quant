@@ -137,8 +137,55 @@
  },
  "parity": {
   "n": 103,
-  "within": 95,
-  "outside": 8,
+  "within": 96,
+  "outside": 7,
+  "strict_extra_outside": [
+   {
+    "step": "recheck",
+    "cell": "edge start_2003",
+    "post": 0.0665,
+    "rebuilt": 0.05800138675392641,
+    "within": true,
+    "tolerance": 0.014499999999999997,
+    "strict_tolerance": 0.007499999999999997
+   },
+   {
+    "step": "recheck",
+    "cell": "edge end_2019",
+    "post": 0.0665,
+    "rebuilt": 0.05506239833341642,
+    "within": true,
+    "tolerance": 0.014499999999999997,
+    "strict_tolerance": 0.007499999999999997
+   },
+   {
+    "step": "recheck",
+    "cell": "edge without_2008",
+    "post": 0.0665,
+    "rebuilt": 0.05291613261521211,
+    "within": true,
+    "tolerance": 0.014499999999999997,
+    "strict_tolerance": 0.007499999999999997
+   },
+   {
+    "step": "recheck",
+    "cell": "edge over VT",
+    "post": 0.082,
+    "rebuilt": 0.07310007478721747,
+    "within": true,
+    "tolerance": 0.01,
+    "strict_tolerance": 0.003
+   },
+   {
+    "step": "gates",
+    "cell": "bootstrap Sharpe interval, low",
+    "post": 0.26,
+    "rebuilt": 0.20931956386194364,
+    "within": true,
+    "tolerance": 0.1,
+    "strict_tolerance": 0.03
+   }
+  ],
   "cells": [
    {
     "step": "table",
@@ -216,7 +263,7 @@
     "step": "table",
     "cell": "FINAL: dd_gfc",
     "post": -0.401,
-    "rebuilt": -0.3821445955345941,
+    "rebuilt": -0.40134379211334703,
     "within": true,
     "tolerance": 0.02
    },
@@ -232,7 +279,7 @@
     "step": "table",
     "cell": "FINAL: dd_2022",
     "post": -0.22,
-    "rebuilt": -0.21399550387369903,
+    "rebuilt": -0.2195637975607806,
     "within": true,
     "tolerance": 0.02
    },
@@ -320,7 +367,7 @@
     "step": "table",
     "cell": "R40_IEF: dd_gfc",
     "post": -0.406,
-    "rebuilt": -0.38680764143756285,
+    "rebuilt": -0.4059294857031913,
     "within": true,
     "tolerance": 0.02
    },
@@ -336,7 +383,7 @@
     "step": "table",
     "cell": "R40_IEF: dd_2022",
     "post": -0.234,
-    "rebuilt": -0.2287632058759761,
+    "rebuilt": -0.2340342234398778,
     "within": true,
     "tolerance": 0.02
    },
@@ -424,7 +471,7 @@
     "step": "table",
     "cell": "NOB: dd_gfc",
     "post": -0.477,
-    "rebuilt": -0.4579502046077042,
+    "rebuilt": -0.47736196970981515,
     "within": true,
     "tolerance": 0.02
    },
@@ -432,7 +479,7 @@
     "step": "table",
     "cell": "NOB: dd_covid",
     "post": -0.371,
-    "rebuilt": -0.3686353572497162,
+    "rebuilt": -0.3704347501320464,
     "within": true,
     "tolerance": 0.02
    },
@@ -440,8 +487,8 @@
     "step": "table",
     "cell": "NOB: dd_2022",
     "post": -0.189,
-    "rebuilt": -0.12000010690579799,
-    "within": false,
+    "rebuilt": -0.1890445558611884,
+    "within": true,
     "tolerance": 0.02
    },
    {
@@ -904,7 +951,7 @@
     "step": "series",
     "cell": "t of the information ratio (monthly, before tax, parity window)",
     "post": 3.3,
-    "rebuilt": 3.2016439264448686,
+    "rebuilt": 3.2052120139518445,
     "within": true,
     "tolerance": 0.5
    },
@@ -996,9 +1043,9 @@
     "windows": 202
    },
    "dd_dotcom": -0.32956808980609786,
-   "dd_gfc": -0.3821445955345941,
+   "dd_gfc": -0.40134379211334703,
    "dd_covid": -0.3385963705033961,
-   "dd_2022": -0.21399550387369903,
+   "dd_2022": -0.2195637975607806,
    "switches_per_year": 1.4953940634595702
   },
   "R40_IEF": {
@@ -1026,9 +1073,9 @@
     "windows": 202
    },
    "dd_dotcom": -0.33466337923730805,
-   "dd_gfc": -0.38680764143756285,
+   "dd_gfc": -0.4059294857031913,
    "dd_covid": -0.3385385691183912,
-   "dd_2022": -0.2287632058759761,
+   "dd_2022": -0.2340342234398778,
    "switches_per_year": 1.4953940634595702
   },
   "NOB": {
@@ -1056,9 +1103,9 @@
     "windows": 202
    },
    "dd_dotcom": -0.26780713780402154,
-   "dd_gfc": -0.4579502046077042,
-   "dd_covid": -0.3686353572497162,
-   "dd_2022": -0.12000010690579799,
+   "dd_gfc": -0.47736196970981515,
+   "dd_covid": -0.3704347501320464,
+   "dd_2022": -0.1890445558611884,
    "switches_per_year": 0.0
   },
   "SPY": {
@@ -1256,9 +1303,9 @@
     "windows": 204
    },
    "dd_dotcom": -0.32956808980609786,
-   "dd_gfc": -0.3821445955345941,
+   "dd_gfc": -0.40134379211334703,
    "dd_covid": -0.3385963705033961,
-   "dd_2022": -0.21399550387369903,
+   "dd_2022": -0.2195637975607806,
    "switches_per_year": 1.5237332112332114
   },
   "R40_IEF": {
@@ -1286,9 +1333,9 @@
     "windows": 204
    },
    "dd_dotcom": -0.33466337923730805,
-   "dd_gfc": -0.38680764143756285,
+   "dd_gfc": -0.4059294857031913,
    "dd_covid": -0.3385385691183912,
-   "dd_2022": -0.2287632058759761,
+   "dd_2022": -0.2340342234398778,
    "switches_per_year": 1.5237332112332114
   },
   "NOB": {
@@ -1316,9 +1363,9 @@
     "windows": 204
    },
    "dd_dotcom": -0.26780713780402154,
-   "dd_gfc": -0.4579502046077042,
-   "dd_covid": -0.3686353572497162,
-   "dd_2022": -0.12000010690579799,
+   "dd_gfc": -0.47736196970981515,
+   "dd_covid": -0.3704347501320464,
+   "dd_2022": -0.1890445558611884,
    "switches_per_year": 0.0
   },
   "FINAL_TBILL": {
@@ -1346,9 +1393,9 @@
     "windows": 204
    },
    "dd_dotcom": -0.34742860370419193,
-   "dd_gfc": -0.3951501102796633,
+   "dd_gfc": -0.41394517438276923,
    "dd_covid": -0.3415292902981558,
-   "dd_2022": -0.19553881180810195,
+   "dd_2022": -0.20123785828657315,
    "switches_per_year": 1.5237332112332114
   },
   "FINAL_PX": {
@@ -1376,9 +1423,9 @@
     "windows": 204
    },
    "dd_dotcom": -0.33845987029826563,
-   "dd_gfc": -0.3789071982649864,
+   "dd_gfc": -0.3968771875517356,
    "dd_covid": -0.34464889262488174,
-   "dd_2022": -0.2174205308609154,
+   "dd_2022": -0.22071025979791425,
    "switches_per_year": 1.5237332112332114
   },
   "SPY": {
@@ -2722,6 +2769,7 @@
   "t": 2.8200352639664668,
   "years": 26.853174603174605,
   "ir_monthly": 0.5828620514307301,
+  "t_monthly": 3.023962621467162,
   "max_trials_significant": 4,
   "dsr_p_series": 0.980456826620475,
   "dsr_p_post_n": 0.31646429667525133,
@@ -2731,6 +2779,7 @@
    "t": 2.3986803801099996,
    "years": 26.853174603174605,
    "ir_monthly": 0.4942401724512827,
+   "t_monthly": 2.564181016505556,
    "max_trials_significant": 2,
    "dsr_p_series": 0.9935017372494696,
    "dsr_p_post_n": 0.4765332563389343,
@@ -2741,6 +2790,7 @@
    "t": 2.9791204583548505,
    "years": 26.69047619047619,
    "ir_monthly": 0.6197190818029573,
+   "t_monthly": 3.2052120139518445,
    "max_trials_significant": 6,
    "dsr_p_series": 0.9715760953055966,
    "dsr_p_post_n": 0.2625654757024195,

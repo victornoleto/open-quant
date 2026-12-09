@@ -8,9 +8,9 @@ table,FINAL: growth_10k,350000.0,352559.136139631,True,35000.0
 table,FINAL: worst10,0.075,0.07388394984511759,True,0.005
 table,FINAL: median10,0.152,0.15179310632716847,True,0.005
 table,FINAL: dd_dotcom,-0.328,-0.32956808980609786,True,0.02
-table,FINAL: dd_gfc,-0.401,-0.3821445955345941,True,0.02
+table,FINAL: dd_gfc,-0.401,-0.40134379211334703,True,0.02
 table,FINAL: dd_covid,-0.339,-0.3385963705033961,True,0.02
-table,FINAL: dd_2022,-0.22,-0.21399550387369903,True,0.02
+table,FINAL: dd_2022,-0.22,-0.2195637975607806,True,0.02
 table,FINAL: switches,1.5,1.4953940634595702,True,0.5
 table,R40_IEF: cagr_pre,0.156,0.1555034769163417,True,0.003
 table,R40_IEF: cagr_net,0.144,0.14422417676612675,True,0.003
@@ -21,9 +21,9 @@ table,R40_IEF: growth_10k,364000.0,367185.2942443158,True,36400.0
 table,R40_IEF: worst10,0.078,0.0767973852870738,True,0.005
 table,R40_IEF: median10,0.153,0.15296258004749896,True,0.005
 table,R40_IEF: dd_dotcom,-0.334,-0.33466337923730805,True,0.02
-table,R40_IEF: dd_gfc,-0.406,-0.38680764143756285,True,0.02
+table,R40_IEF: dd_gfc,-0.406,-0.4059294857031913,True,0.02
 table,R40_IEF: dd_covid,-0.339,-0.3385385691183912,True,0.02
-table,R40_IEF: dd_2022,-0.234,-0.2287632058759761,True,0.02
+table,R40_IEF: dd_2022,-0.234,-0.2340342234398778,True,0.02
 table,R40_IEF: switches,1.5,1.4953940634595702,True,0.5
 table,NOB: cagr_pre,0.135,0.13479058160196344,True,0.003
 table,NOB: cagr_net,0.127,0.12695187496431592,True,0.003
@@ -34,9 +34,9 @@ table,NOB: growth_10k,242000.0,244449.635451881,True,24200.0
 table,NOB: worst10,0.068,0.0683153087561148,True,0.005
 table,NOB: median10,0.128,0.1280846518653822,True,0.005
 table,NOB: dd_dotcom,-0.27,-0.26780713780402154,True,0.02
-table,NOB: dd_gfc,-0.477,-0.4579502046077042,True,0.02
-table,NOB: dd_covid,-0.371,-0.3686353572497162,True,0.02
-table,NOB: dd_2022,-0.189,-0.12000010690579799,False,0.02
+table,NOB: dd_gfc,-0.477,-0.47736196970981515,True,0.02
+table,NOB: dd_covid,-0.371,-0.3704347501320464,True,0.02
+table,NOB: dd_2022,-0.189,-0.1890445558611884,True,0.02
 table,NOB: switches,0.0,0.0,True,0.5
 table,SPY: cagr_pre,0.083,0.083417161062439,True,0.003
 table,SPY: cagr_net,0.083,0.083417161062439,True,0.003
@@ -94,7 +94,7 @@ gates,walk-forward positive blocks,7.0,7.0,True,1.0
 gates,"bootstrap Sharpe interval, low",0.26,0.20931956386194364,True,0.1
 gates,"3x costs, CAGR after tax",0.141,0.1415018863133084,True,0.003
 series,"information ratio against SPY (monthly, before tax, parity window)",0.63,0.6197190818029573,True,0.1
-series,"t of the information ratio (monthly, before tax, parity window)",3.3,3.2016439264448686,True,0.5
+series,"t of the information ratio (monthly, before tax, parity window)",3.3,3.2052120139518445,True,0.5
 series,"largest n still significant (before tax, parity window)",59.0,6.0,False,30.0
 trend legs,JPFP weekly correlation with RSST,0.44,0.43763150349376323,True,0.1
 trend legs,JPFP daily correlation with RSST,0.57,0.5684708232832779,True,0.1
