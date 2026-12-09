@@ -61,7 +61,7 @@ Per calendar year, the mean daily gap of each fund to 3 x the index less 2 x the
 | 2006 | — | 3.79% | — | — |
 | 2007 | — | 4.67% | — | — |
 | 2008 | — | 3.74% | — | — |
-| 2009 | 1.77% | 1.97% | -0.05% | 1.74% |
+| 2009 | 1.77% | 1.97% | 1.47% | 3.27% |
 | 2010 | 2.01% | 2.01% | 1.47% | 3.27% |
 | 2011 | 2.64% | 2.63% | 1.47% | 3.27% |
 | 2012 | 1.63% | 1.63% | 1.47% | 3.27% |
@@ -81,7 +81,7 @@ Per calendar year, the mean daily gap of each fund to 3 x the index less 2 x the
 | 2026 | 3.41% | 3.41% | 1.45% | 3.25% |
 | median 2010-2026 | 2.64% | — | 1.47% | 3.27% |
 
-UPRO's real fund costs a median of 2.64% a year over 2010 to 2026 (mean 2.75%; the legacy: 2.43% and 2.46%), and the simulation UPROSIM 3.51% on average over 2000 to 2008 (the legacy: 2.91%). The modelled future costs 1.47% with a 0.40% spread and 3.27% with 1.00%: it is built from the registered parameters, so this is arithmetic and not a finding (H2 passes: UPRO at least 2.0%, the future at most 1.5%; the future is 0.03 points inside its bar). What the result says is that UPRO's carry sits between the 0.40% and 1.00% futures: the break-even spread is near 0.79% a year.
+UPRO's real fund costs a median of 2.64% a year over 2010 to 2026 (mean 2.75%; the legacy: 2.43% and 2.46%), and the simulation UPROSIM 3.51% on average over 2000 to 2008 (the legacy: 2.91%). The modelled future costs 1.47% with a 0.40% spread and 3.27% with 1.00%: it is built from the registered parameters, so this is arithmetic and not a finding (H2 passes: UPRO at least 2.0%, the future at most 1.5%; the future is 0.03 points inside its bar). What the result says is that UPRO's carry sits between the 0.40% and 1.00% futures: the break-even spread, derived here from the two medians as 0.40% plus a third of their gap, is near 0.79% a year.
 
 ## Futures in the slice and in the portfolio
 
@@ -195,7 +195,7 @@ REAL_O, P and S:
 
 2010-01-04 to 2023-12-29, 168 months, 1.64 switches a year. CAGR after tax with the final liquidation; the gap is the average yearly gain over UPRO.
 
-The primary (d0.70, 3x) is -0.41 pp a year against UPRO in the portfolio (P 0.143; the legacy: -0.61) and -2.91 pp on the slice alone (-1.96 pp before tax; the legacy: -3.6 and -2.6); its drawdown gap is +0.4 pp in the portfolio and -1.4 pp on the slice alone (positive: shallower). The rule asks for at least -0.30 points and -2 points of drawdown: the return clause fails (H6 passes as registered: the gap is below -0.30; H7 passes: negative after and before tax). The d0.80 2x variant, with the shallowest drawdown, is the worst on return (-1.34 pp in P). The mean delta leverage on the days on is 2.96 and the premium cap cut 6 of 26 sizings, so the position sits at the cap one time in four: a 3x call position is close to a position that spends its whole slice in premium.
+The primary (d0.70, 3x) is -0.41 pp a year against UPRO in the portfolio (P 0.143; the legacy: -0.61) and -2.91 pp on the slice alone (-1.96 pp before tax; the legacy: -3.6 and -2.6); its drawdown gap is +0.4 pp in the portfolio and -1.4 pp on the slice alone (positive: shallower). The rule asks for at least -0.30 points and -2 points of drawdown: the return clause fails (H6 passes as registered: the gap is below -0.30; H7 passes: negative after and before tax). The d0.80 2x variant, with the shallowest drawdown, is the worst on return (-1.34 pp in P). The mean delta leverage on the days on is 2.96 and the premium cap cut 6 of 26 sizings, so the premium cap bound a quarter of the sizings: a 3x call position is close to a position that spends its whole slice in premium.
 
 | ruler | configuration | delta leverage on the days on | sizings cut by the cap | entries | mean cost of an entry | buys / sells / adjusts | days on | state mismatch days | calls held while off |
 |---|---|---|---|---:|---|---|---:|---:|---:|
@@ -223,7 +223,7 @@ The primary (d0.70, 3x) is -0.41 pp a year against UPRO in the portfolio (P 0.14
 | LEAPS-d80-max | 0.731 / 0.755 | 17.1% | 35.2% | -14.4% | 15.2% | 19 |
 | LEAPS-d80-2x | 0.763 / 0.781 | 14.3% | 25.7% | -14.4% | 15.2% | 19 |
 
-On the same 2010-2023 window and the same rule, the primary is -2.91 pp against UPRO on the real chain and +14.00 pp on Black-Scholes with the VIX (H8 passes: the synthetic is the optimistic one). The daily returns of the two funds correlate at only 0.52; the pricer underprices the contracts the real chain bought by a median of 16.9%, because one flat 30-day VIX is a poor volatility for a two-year in-the-money call (the real chain carries the skew and the term structure), and a cheaper call has more delta per dollar of premium and a cap that binds less. On 2000-2026 the synthetic primary is +9.92 pp on the slice alone and +1.85 pp in the portfolio (the legacy's own synthetic chain: +6.0 and +1.1): it is a statement about the pricer, not about the vehicle.
+On the same 2010-2023 window and the same rule, the primary is -2.91 pp against UPRO on the real chain and +14.00 pp on Black-Scholes with the VIX (H8 passes: the synthetic is the optimistic one). The daily returns of the two funds correlate at only 0.52; the pricer underprices the contracts the real chain bought by a median of 16.9%, because one flat 30-day VIX is a poor volatility for a two-year call (the real chain carries the skew and the term structure). The clearest visible effect is in the crashes: the flat-VIX call, which is repriced at a VIX that jumps for every maturity, loses far less than the real contract in the Covid column of the slice-alone table (-4.3% against -40.4%), so the Black-Scholes fund keeps its gain. The cause was not isolated; it is a reading of the table, not a test. On 2000-2026 the synthetic primary is +9.92 pp on the slice alone and +1.85 pp in the portfolio (the legacy's own synthetic chain: +6.0 and +1.1): it is a statement about the pricer, not about the vehicle.
 
 ## Practical: capital and contracts
 
@@ -382,7 +382,7 @@ The future passes 4 of the 5 required gates on the curve of its daily difference
 | P|MAIN | 2015-01-02 | MES, 1.00% daily | 15.42% | -0.17 pp |
 | P|MAIN | 2015-01-02 | LEAPS d0.70 3x (Black-Scholes) | 19.11% | +3.02 pp |
 
-Costs of 2x and 3x, one session later, sub-windows and entry dates are in the table (every cell of the table is in `results/summary.json`). The future's gap in P on UPRO's real life is +0.06 and +0.04 points under 2x and 3x costs and +0.09 one session later, and on the slice alone -0.59, -0.68 and -0.32; the real-chain LEAPS are -3.85 and -4.79 points on the slice alone under 2x and 3x costs and -0.58 and -0.76 in the portfolio, and Black-Scholes stays positive (+14.00 and +2.54).
+Costs of 2x and 3x, one session later, sub-windows and entry dates are in the table (every cell of the table is in `results/summary.json`). The future's gap in P on UPRO's real life is +0.06 and +0.04 points under 2x and 3x costs and +0.09 one session later, and on the slice alone -0.59, -0.68 and -0.32; the real-chain LEAPS are -3.85 and -4.79 points on the slice alone under 2x and 3x costs and -0.58 and -0.76 in the portfolio, and Black-Scholes stays positive (+13.25 and +12.60 on the slice alone, +2.40 and +2.29 in the portfolio).
 
 ## Wealth against SPY
 
@@ -418,7 +418,7 @@ H9 is the one that failed: the registered bar said that each primary passes at m
 
 Futures recommended: no. LEAPS as a route with no leveraged-ETF permission: no. Vehicle: UPRO.
 
-**UPRO stays.** The future is not recommended: it is a tie in the portfolio (P 0.617 and 0.781, against a bar of 0.95) and it loses with a 1.00% spread, which the practical part (a US$500,000 portfolio, a futures permission, the tax reading) would not rescue even if the first part had passed. LEAPS are not recommended as a route with no leveraged-ETF permission: the return clause fails by 0.11 points a year in the portfolio, on a 2010-2023 sample, with a cap that binds one time in four.
+**UPRO stays.** The future is not recommended: it is a tie in the portfolio (P 0.617 and 0.781, against a bar of 0.95) and it loses with a 1.00% spread, which the practical part (a US$500,000 portfolio, a futures permission, the tax reading) would not rescue even if the first part had passed. LEAPS are not recommended as a route with no leveraged-ETF permission: the return clause fails by 0.11 points a year in the portfolio, on a 2010-2023 sample, with a premium cap that bound a quarter of the sizings.
 
 ## What changed vs the legacy
 
@@ -427,7 +427,7 @@ There is no post; the comparison is with the legacy studies `tat-futures-vehicle
 | group of cells | cells | outside | largest gap | note |
 |---|---|---|---|---|
 | futures: the slice alone, every configuration, 3 windows | 66 | 1 | 0.0022 | one cell of 66 (a CAGR gap of the legacy's real-window row) |
-| futures: the portfolio, every configuration, 3 windows | 66 | 12 | 0.3120 | the p cells (P of a higher CAGR) are 0.13 to 0.31 higher here (primary on UPRO's real life 0.617 against the legacy's 0.363) while the CAGR gaps sit within tolerance but for the stressed spread on that window; the legacy's own spread was measured from the E-mini basis and this one is fixed, so a probable cause, not tested, is a different carry; P is a steep function of a small gap |
+| futures: the portfolio, every configuration, 3 windows | 66 | 12 | 0.3120 | the p cells (P of a higher CAGR) are 0.12 to 0.31 higher here (primary on UPRO's real life 0.617 against the legacy's 0.363) while the CAGR gaps sit within tolerance but for the stressed spread on that window; the legacy's own spread was measured from the E-mini basis and this one is fixed, so a probable cause, not tested, is a different carry; P is a steep function of a small gap |
 | futures: tax decomposition of the legacy's FUT3-med-d (gross, old and new tax) | 12 | 2 | 0.0025 | the legacy's primary used the E-mini spread measured from the basis, which is not rebuilt (no index future in the store); this study's own primary is FUT3-040-d, so the cells compare a different fund |
 | futures: cost of carry (UPRO real, UPROSIM 2000-2008) | 3 | 1 | 0.0060 | the real-fund median and mean are within tolerance; the 2000-2008 simulated cost is 3.51% here against 2.91%, a probable cause, not tested, is that the index here is SPYSIM with the SPY expense ratio given back and the legacy's was a total-return index |
 | futures: capital grid | 10 | 0 | 0.0000 |  |
@@ -437,7 +437,7 @@ There is no post; the comparison is with the legacy studies `tat-futures-vehicle
 | LEAPS, synthetic chain: the slice alone | 26 | 22 | 0.4076 | flat-VIX Black-Scholes stands in for the legacy's certified pricer (term structure, skew); it prices the calls cheaper than the real chain, so every synthetic number is higher (primary +10.4 points on the slice alone against +6.0); declared before the run |
 | LEAPS, synthetic chain: the portfolio | 26 | 14 | 0.4552 | same cause (primary +1.95 points against +1.08) |
 | LEAPS: gates passed by the primary | 1 | 1 | 2.0000 | the difference curve over UPRO passes none of the five required gates here, the legacy's primary passed 2 of 7 |
-| LEAPS: integrity (share of sizings cut by the premium cap) | 4 | 1 | 0.1355 | 6 of 26 sizings cut here, 2 of 21 in the legacy |
+| LEAPS: integrity (share of sizings cut by the premium cap) | 4 | 1 | 0.1355 | 6 of 26 sizings (23%) cut here, 9.5% in the legacy |
 | LEAPS: practical grid | 15 | 0 | 0.0000 |  |
 
 What differs by design: the E-mini spread measured from the basis (not rebuilt: no index future in the store; fixed at 0.40% and 1.00%); the legacy's certified pricer for the LEAPS chain (VIX term structure, skew, SKEW) against flat-VIX Black-Scholes; the store's kaggle chain of SPY against the legacy's OptionsDX file (the same period; measuring the overlap is not possible); the tax in USD with the mark-to-market and the final liquidation against the legacy's BRL with the PTAX; the end 2026-11-27 against 2026-11-20 (the parity cells are cut at the legacy's end); the five required and two monitoring gates of `oq_tools.validation` against the legacy's seven; the family `leveraged-sleeve-signal` against `medio-rotacao` and `alto-opcoes`. The legacy's measured-spread configurations (FUT3-med-d and FUT3-med-m) enter the trial ledger as two not-rebuilt lines. What did not change: UPRO stays, the future does not meet the rule, LEAPS fail non-inferiority, the tax timing takes back the carry saved, the capital threshold is US$500,000.
@@ -469,7 +469,7 @@ What differs by design: the E-mini spread measured from the basis (not rebuilt: 
 
 ## Conclusion / what I'd run
 
-- **Keep UPRO as the slice's vehicle.** The future's carry saving (about +1.17 pp a year before tax at a 0.40% spread) is +0.17 pp in the portfolio before tax and +0.07 pp after, and it turns negative with a 1.00% spread; LEAPS lose on the real chain.
+- **Keep UPRO as the slice's vehicle.** The future's carry saving (the gap between the two median carry costs, 1.17 points a year, at a 0.40% spread) is +0.17 pp in the portfolio before tax and +0.07 pp after, and it turns negative with a 1.00% spread; LEAPS lose on the real chain.
 - **If UPRO is not available** (a broker that refuses the leveraged-ETF permission), the future is the closer substitute, not LEAPS: in the portfolio it is a tie with UPRO if its spread stays near 0.40%, at the price of a US$500,000 portfolio and a tax treatment to confirm. LEAPS cost -0.41 pp a year in the portfolio and -2.91 pp on the slice alone.
 - **Not shown**: the real E-mini basis (no future in the store), the real LEAPS chain before 2010 and after 2023, the Brazilian tax on the exchange gain, and the broker's margin treatment of the future.
 
@@ -484,9 +484,11 @@ What differs by design: the E-mini spread measured from the basis (not rebuilt: 
 
 ## Caveats
 
-- **The MES is a model.** The store has no index future: the fund is 3x SPYSIM plus 0.0945% a year, with a fixed funding spread (0.40% and 1.00% a year, not measured), a 0.15% collateral drag and a 1 bp roll cost. The result depends on the spread: UPRO's carry is between the two, near 0.79%.
+- **The MES is a model.** The store has no index future: the fund is 3x SPYSIM plus 0.0945% a year, with a fixed funding spread (0.40% and 1.00% a year, not measured), a 0.15% collateral drag and a 1 bp roll cost. The result depends on the spread: UPRO's carry is between the two, near 0.79% (derived from the medians, not measured).
 - **The Black-Scholes LEAPS are descriptive.** Flat VIX for every strike and maturity (no term structure, no skew), r the 3-month bill, q the trailing dividend yield, a European formula on American options; it underprices the real chain's calls by a median 16.9% (n = 19 contracts) and its fund returns are not those of the real one (correlation 0.52). The 2000-2026 synthetic numbers are the shape of the vehicle in 2000-02 and 2008, not its size.
-- **The real chain covers 2010 to 2023 only**, with 22 of the 3,522 sessions of the ruler without a quote (marked at the last mid), and the decisions rest on 12 entries; the contracts are fractional (no whole-contract rounding in the backtest), the simulator's initial equity is US$100,000 and the commission does not scale with the account, the fills and the strike choice use the quotes of the trading close, and the legacy's chain (OptionsDX) and this one (kaggle) are not compared line by line.
+- **The real chain covers 2010 to 2023 only**, with 3,522 sessions on the ruler and 3,500 with a chain in the store (a contract with no quote on a session is marked at its last mid; those days were not counted), and the decisions rest on 12 entries; the contracts are fractional (no whole-contract rounding in the backtest), the simulator's initial equity is US$100,000 and the commission does not scale with the account, the fills and the strike choice use the quotes of the trading close, and the legacy's chain (OptionsDX) and this one (kaggle) are not compared line by line.
+- **The LEAPS cost is counted twice, on purpose.** The fund already pays the spread and the commission on every option trade, and the engine charges 5 bps a side when the slice switches asset; the overlap is about 0.16 points a year on the slice alone and 0.03 in the portfolio (an estimate, not a result), which does not turn the verdict of H6 (the gap to the bar is 0.11 points).
+- **Losses are not carried forward.** A year's realised loss is not offset against later gains (`carry_loss` is off, as in studies 013 to 018); with the derivatives marked to market every year this matters more than for UPRO and favours UPRO slightly.
 - **The tax is a model**: 15% of each year's realised gain in USD, the derivatives marked to market at the year's last close, the final liquidation counted; Law 14,754 taxes the gain in BRL and the treatment of futures and options inside it is a reading to confirm with an accountant.
 - **In-sample.** Every number from 2000 to 2026 was seen before the rule was chosen; UPRO, SPY and IEF are simulated before 2009, 1993 and 2002; the family's n is 1,068,455 and the deflated Sharpe is a floor.
 - **The parity** has 69 cells outside the tolerance of 282; the groups are above. The legacy-end cut (2026-11-20) applies to the futures and the synthetic chain only; the real chain ends in 2023.

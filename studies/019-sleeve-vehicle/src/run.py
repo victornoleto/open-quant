@@ -291,7 +291,7 @@ def costs_block(px: pd.DataFrame, mk: Market) -> dict:
     for v in ("FUT3-040-d", "FUT3-100-d"):
         spread, mode = C.MES_CONFIGS[v]
         f = C.fut_fund(idx_r.fillna(0.0), cash_r.fillna(0.0), spread=spread, rebalance=mode, rolls=C.roll_dates(real.index))
-        yc = C.carry_cost(f, idx_r, cash_r)
+        yc = C.carry_cost(f.iloc[1:], idx_r.iloc[1:], cash_r.iloc[1:])  # the fund earns nothing on its first session, so that session is not compared
         out[v] = {"by_year": {str(y): float(x) for y, x in yc.items()}, "median": C.median_year(yc, lo, hi)}
     return out
 

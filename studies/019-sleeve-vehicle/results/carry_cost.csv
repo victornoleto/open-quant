@@ -17,7 +17,7 @@ carry_cost,UPRO,2023,0.031256462
 carry_cost,UPRO,2024,0.033355801
 carry_cost,UPRO,2025,0.043415773
 carry_cost,UPRO,2026,0.034132798
-carry_cost,FUT3-040-d,2009,-0.00047663978
+carry_cost,FUT3-040-d,2009,0.014663077
 carry_cost,FUT3-040-d,2010,0.0147
 carry_cost,FUT3-040-d,2011,0.0147
 carry_cost,FUT3-040-d,2012,0.0147096
@@ -35,7 +35,7 @@ carry_cost,FUT3-040-d,2023,0.0147096
 carry_cost,FUT3-040-d,2024,0.0147
 carry_cost,FUT3-040-d,2025,0.0147096
 carry_cost,FUT3-040-d,2026,0.014494737
-carry_cost,FUT3-100-d,2009,0.017385956
+carry_cost,FUT3-100-d,2009,0.032663077
 carry_cost,FUT3-100-d,2010,0.0327
 carry_cost,FUT3-100-d,2011,0.0327
 carry_cost,FUT3-100-d,2012,0.0327096
