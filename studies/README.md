@@ -52,7 +52,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 - [009 · RSSX rebuilt the way its prospectus says, against GDE and a 100/100 GDE: the short real period, the bitcoin stress and the 35% slot](009-rssx-vs-gde/REPORT.md) — published
 - [012 · RSST vs RSSY: trend, carry or both? The live record since 2024, the carry premium that would justify the 50/50, and why there is no RSSYSIM](012-rsst-vs-rssy/REPORT.md) — published
 - [013 · Return stacking, part 2: leveraged sleeves, the 15% tax, and how the SMA200 ±2% rule was picked without overfitting it, 2000-2026](013-return-stacking-part2/REPORT.md) — published
-- [015 · Return stacking, final part: the portfolio I'm actually running (30 RSST + 15 JPFP / 35 GDE / 20 UPRO on a 200-day SMA) and the 12 decisions that got me there, under one bar, 2000-2026](015-return-stacking-final-portfolio/REPORT.md) — draft
+- [015 · Return stacking, final part: the portfolio I'm actually running (30 RSST + 15 JPFP / 35 GDE / 20 UPRO on a 200-day SMA) and the 12 decisions that got me there, under one bar, 2000-2026](015-return-stacking-final-portfolio/REPORT.md) — published
 
 ### factor-investing
 

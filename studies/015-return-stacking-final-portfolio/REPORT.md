@@ -2,7 +2,7 @@
 title: "Return stacking, final part: the portfolio I'm actually running (30 RSST + 15 JPFP / 35 GDE / 20 UPRO on a 200-day SMA) and the 12 decisions that got me there, under one bar, 2000-2026"
 slug: 015-return-stacking-final-portfolio
 date: 2026-12-09
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1xipc99/return_stacking_final_part_the_portfolio_im/

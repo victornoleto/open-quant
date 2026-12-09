@@ -148,4 +148,4 @@ def test_the_report_counts_the_failed_bars_as_failed():
     failed = sorted(k for k, v in SUMMARY["verdicts"].items() if not v)
     assert failed == ["H12", "H3", "H5b", "H6", "H8"]
     assert f"Five of the fifteen registered bars fail" in report and f"Ten of the fifteen pass" in report
-    assert "The author's later portfolios (the F5 of 2026-11-06 among them)" in report and "status: draft" in report
+    assert "The author's later portfolios (the F5 of 2026-11-06 among them)" in report and "status: published" in report
