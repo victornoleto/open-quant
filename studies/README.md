@@ -36,7 +36,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### moving-average
 
-- [014 · The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising](014-sma200-band-overfit/REPORT.md) — draft
+- [014 · The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising](014-sma200-band-overfit/REPORT.md) — published
 
 ## rotation
 

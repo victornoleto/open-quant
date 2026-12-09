@@ -2,7 +2,7 @@
 title: "The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising"
 slug: 014-sma200-band-overfit
 date: 2026-12-08
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1xgux66/the_spy_200sma_43_tqqq_rule_isnt_special_i_tested/
