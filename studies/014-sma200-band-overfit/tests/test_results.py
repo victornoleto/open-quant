@@ -58,7 +58,7 @@ def test_registered_trials_match_the_ledger():
 
 def test_the_parity_with_the_post_is_recorded_and_the_misses_are_listed():
     p = SUMMARY["parity"]
-    assert (p["n"], p["within"], p["outside"], p["unmeasured"]) == (147, 125, 21, 1) and len(p["cells"]) == 147
+    assert (p["n"], p["within"], p["outside"], p["unmeasured"]) == (149, 125, 23, 1) and len(p["cells"]) == 149
     for c in p["cells"]:
         if c["within"] is None:
             assert c["rebuilt"] is None or c["post"] is None

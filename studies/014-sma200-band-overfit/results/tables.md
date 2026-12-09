@@ -21,10 +21,10 @@
 | eras | 2 | 2 | 0 |
 | walk-forward | 8 | 1 | 7 |
 | bootstrap | 9 | 8 | 1 |
-| sectors | 24 | 17 | 7 |
+| sectors | 26 | 17 | 9 |
 | behaviour | 30 | 28 | 2 |
 | region | 1 | 0 | 1 |
-| all | 147 | 125 | 21 |
+| all | 149 | 125 | 23 |
 
 <!-- t_parity_outside -->
 | group | number | post | rebuilt | tolerance |
@@ -49,6 +49,8 @@
 | sectors | SMH -> SOXL SMA200 +-2% CAGR | 0.104 | 0.1289 | 0.003 |
 | sectors | SMH -> SOXL +4/-3 CAGR | 0.167 | 0.1831 | 0.003 |
 | behaviour | SMH index CAGR | 0.148 | 0.1399 | 0.003 |
+| sectors | +-2% on TECL, signal VGT, 2015 on, CAGR | 0.425 | 0.4193 | 0.003 |
+| sectors | +-2% on TECL, signal FTEC, 2015 on, CAGR | 0.363 | 0.3578 | 0.003 |
 | region | cells in the robust region | 357 | 356 | 0 |
 
 <!-- t_anchors -->

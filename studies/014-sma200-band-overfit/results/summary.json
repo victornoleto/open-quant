@@ -10278,9 +10278,9 @@
   "H8": true
  },
  "parity": {
-  "n": 147,
+  "n": 149,
   "within": 125,
-  "outside": 21,
+  "outside": 23,
   "unmeasured": 1,
   "cells": [
    {
@@ -11596,6 +11596,24 @@
     "diff": 0.00014986322256636125,
     "tolerance": 0.003,
     "within": true
+   },
+   {
+    "group": "sectors",
+    "name": "+-2% on TECL, signal VGT, 2015 on, CAGR",
+    "post": 0.425,
+    "rebuilt": 0.4193304816689153,
+    "diff": -0.0056695183310847,
+    "tolerance": 0.003,
+    "within": false
+   },
+   {
+    "group": "sectors",
+    "name": "+-2% on TECL, signal FTEC, 2015 on, CAGR",
+    "post": 0.363,
+    "rebuilt": 0.3577592270841943,
+    "diff": -0.005240772915805714,
+    "tolerance": 0.003,
+    "within": false
    },
    {
     "group": "region",

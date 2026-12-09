@@ -18,15 +18,15 @@ related: [013-return-stacking-part2, 002-relative-equity-vs-benchmark]
 
 **TL;DR**
 
-- **Yes, +4/−3 is a point on a flat plateau, and the data cannot tell it from its neighbours.** On SPY → UPRO / T-bills since 1928 every band pair with entry 0–5% and exit 0–4% makes 14.7–18.6% a year (99 cells); the plain SMA200 makes 17.1%, ±2% 17.9% and +4/−3 17.7%, so the bands are 0.6–0.7 points from the plain rule. In 1,000 bootstrapped histories the best of 289 band pairs beats +4/−3's real edge 92% of the time by luck, and +4/−3 is the winner in 0.5% of them.
-- **The rule was picked on the best window it could have had.** In the author's own 25-cell search (TQQQ / T-bills, 2010-02-11 to 2025-09-16) +4/−3 ranks 1st; before 2010 it ranks 6th, since the post (2025-09-17 to 2026-11-27) 23rd of 25. In 2010–2025 the rule as people run it (QQQ as the off asset) makes 42.1% a year with a −60% drawdown, the same CAGR as holding TQQQ (42.1%, −82%).
-- **The search as a whole is overfit.** Re-picking the best cell every January makes 11.9–14.2% on SPY → UPRO (1950 on) against 17.2% for the fixed SMA200, and −1.3% to 7.7% on QQQ → TQQQ (2000 on) against 13.1%. The probability of backtest overfitting is 0.59–0.65 on SPY → UPRO and 0.68–0.79 on QQQ → TQQQ; the rank correlation between 1928–1999 and 2000–2026 is 0.25 on SPY → UPRO and −0.31 on SPY → TQQQ / QQQ.
+- **Yes, +4/−3 is a point on a flat plateau, and the data cannot tell it from its neighbours.** On SPY → UPRO / T-bills since 1928 every band pair with entry 0–5% and exit 0–4% makes 14.7–18.6% a year (99 cells); the plain SMA200 makes 17.1%, ±2% 17.9% and +4/−3 17.7%, so the bands are 0.6–0.7 points from the plain rule. In 1,000 bootstrapped histories the best of 289 band pairs beats +4/−3's real edge in 92.5% of them, and +4/−3 is the winner in 0.5%.
+- **The rule was picked on the best window it could have had.** In the author's own 25-cell search (TQQQ / T-bills, 2010-02-11 to 2025-09-16) +4/−3 ranks 1st; before 2010 it ranks 6th, since the rule's post (2025-09-17 to 2026-11-27) 23rd of 25. In 2010–2025 the rule as people run it (QQQ as the off asset) makes 42.1% a year with a −60% drawdown, the same CAGR as holding TQQQ (42.1%, −82%).
+- **The search as a whole is overfit.** Re-picking the best cell every January makes 11.9–14.2% on SPY → UPRO (1950 on) against 17.2% for the fixed SMA200, and −1.3% to 7.7% on QQQ → TQQQ (2000 on) against 13.1%. The probability of backtest overfitting is 0.59–0.65 on SPY → UPRO and 0.68–0.79 on QQQ → TQQQ; the rank correlation between the two eras (before 2000 and from 2000) is 0.25 on SPY → UPRO and −0.31 on SPY → TQQQ / QQQ.
 - **One registered bar fails, and the post's sentence "none beats the plain SMA200" is too strong.** H4 expected White's Reality Check and Hansen's SPA to give p ≥ 0.05 in all ten universes by growth and by Sharpe. The Reality Check does (lowest p 0.235); the SPA does not: three of 40 tests fall below 0.05 (0.022 to 0.049, all in universes with a 2× fund), with no correction for running 40. That is about what chance gives, but it is not "p = 0.10–1.00".
-- **Bands still have one real use: fewer trades** (0.9 and 1.5 switches a year against 5.5), and with IEF as the off asset they are worth about 3 points a year (17.0% for +4/−3 against 13.5% for the plain SMA200 on SPY → UPRO / IEF, 1962 on). That is the whole benefit; the required gates are not met by any of the three rules, and the last 12 months cost −15% to −22% in each.
+- **Bands still have one real use: fewer trades** (0.9 and 1.5 switches a year against 5.5), and with IEF as the off asset they are worth about 3 points a year (17.0% for +4/−3 against 13.5% for the plain SMA200 on SPY → UPRO / IEF, 1962 on). That is the whole benefit outside the setup the rule was picked on (in U9 and U10, where +4/−3 was picked, it is 2.8–3.9 points ahead of the plain SMA200); the required gates are not met by any of the three rules, and the last 12 months cost −15% to −22% in each.
 
 ## Why
 
-Post #18 on r/LETFs (2026-10-27) is the third of a four-post series. It starts from a popular rule, "SPY above its 200-day average plus 4% → TQQQ; below it minus 3% → QQQ", whose author said he picked the best of a handful of band pairs, and asks which parameters of a leveraged rotation around a moving average are a plateau and which are a search peak. Study 013 had picked SMA200 ±2% for a UPRO sleeve by neighbourhood score among 128 settings without a formal overfitting test; this one runs the test, on the whole grid, with the new vectorised signal tools.
+Post #18 on r/LETFs (2026-10-27) is the third of a four-post series. It starts from a popular rule, "SPY above its 200-day average plus 4% → TQQQ; below it minus 3% → QQQ", whose author said he picked the best-performing of 25 band pairs, and asks which parameters of a leveraged rotation around a moving average are a plateau and which are a search peak. Study 013 had picked SMA200 ±2% for a UPRO sleeve by neighbourhood score among 128 settings without a formal overfitting test; this one runs the test, on the whole grid, with the new vectorised signal tools.
 
 The question is **"is +4/−3 a point of luck on a flat plateau?"**. Eight hypotheses (H1 to H8) with numeric bars were registered in `meta.yaml` before the first run, together with the trial family (762,970 configurations), the power of the required gates and the tolerances for comparing with the post. They are tests of the rebuild: the bars were written after reading the post, so a pass confirms the post's reading on the rebuilt engine and a fail is a finding. The ledger row is in `studies/TRIALS.csv`.
 
@@ -43,7 +43,7 @@ The question is **"is +4/−3 a point of luck on a flat plateau?"**. Eight hypot
 - **Synthetic histories**: 1,000 circular block bootstraps of 252-session blocks of SPY, QQQ, T-bills and the funding rate; the 3× fund is rebuilt on each history by the store's formula (financing 1.1 × (funding rate + 0.4%), 0.5% a year per unit of leverage above 1), and the same formula applied to the real rows gives the real-world counterpart. On each history the 289 SMA200 band pairs are run and the best is compared with +4/−3's and ±2%'s real edge over the plain SMA200.
 - **The author's search**: the 25 cells entry 0–5% × exit 2–5% plus no band, on TQQQ / T-bills with the SPY signal, ranked by final wealth; V-DCA exit (buy QQQ in twelfths) in the periods of the post; the five periods of the post's table.
 - **Tax**: the Brazilian rule of study 013, a flat 15% on the net gain realised in each calendar year, average cost, paid on the first session of the next year, through `oq_tools.core.sim.simulate`, on the positions of the rules.
-- **Gates**: the seven required gates of `oq_tools.validation.gates` on the three anchors of U1 before tax, with the PBO gate taken from the 10-block CSCV of the whole matrix and the deflated Sharpe at the family count of 1,068,316 (162 of study 013 and the sector grids of the legacy study, 305,184, and these 762,970).
+- **Gates**: the seven gates of `oq_tools.validation.gates` (five required: PBO, deflated Sharpe, walk-forward, bootstrap and cost stress; two monitoring: the last 12 months and the last 3 months) on the anchors of U1 and the centre of R before tax, with the PBO gate taken from the 10-block CSCV of the whole matrix and the deflated Sharpe at the family count of 1,068,316 (162 of study 013 and the sector grids of the legacy study, 305,184, and these 762,970).
 
 ## Registered hypotheses
 
@@ -113,7 +113,7 @@ The three rules on every universe, over each universe's full window:
 | U10: SPY -> TQQQ / T-bills | SMA200 +-2% | 22.2% | -87% | 0.59 | 1.4 | 6914 | 0.97 |
 | U10: SPY -> TQQQ / T-bills | +4/-3 | 25.0% | -85% | 0.63 | 0.8 | 304 | 1.00 |
 
-In U1, U2 the three anchors sit at the very top of the neighbourhood score (percentile 1.00) and in the top 0.1–0.6% of the 76,296 cells by growth; the rule is **a good place on the plateau, not a special cell**. In QQQ → TQQQ and QQQ → QLD (U3, U4, U7, U8) the three anchors are in the middle of the neighbourhood distribution (percentile 0.46–0.65); in U9, U10 and the IEF universes of SPY the bands are at 0.91–1.00 and the plain SMA200 at 0.64–0.95, so the bands help there. The switches a year, H8's bar, are 5.5 for the plain SMA200, 1.5 for ±2% and 0.9 for +4/−3.
+In U1, U2 the three anchors sit at the very top of the neighbourhood score (percentile 1.00) and in the top 0.1–0.6% of the 76,296 cells by growth; the rule is **a good place on the plateau, not a special cell**. In QQQ → TQQQ and QQQ → QLD (U3, U4, U7, U8) the three anchors are in the middle of the neighbourhood distribution (percentile 0.46–0.65); in U9, U10 and the IEF universes of SPY the bands are at 0.97–1.00 and the plain SMA200 at 0.64–0.95, so the bands help there (in-sample for U9 and U10, where +4/−3 was picked). The switches a year, H8's bar, are 5.5 for the plain SMA200, 1.5 for ±2% and 0.9 for +4/−3.
 
 ## The author's search and the post's table (H2)
 
@@ -126,7 +126,7 @@ In U1, U2 the three anchors sit at the very top of the neighbourhood score (perc
 | since_the_post_delay1 | 0/4 | 23 of 25 | 0/4: 1.01, 1/5: 1.01, 0/5: 1.01, 1/4: 1.01, 5/4: 1.01 |
 | since_the_post_delay0 | 0/0 | 23 of 25 | 0/0: 0.9, 1/5: 0.84, 0/5: 0.84, 1/4: 0.84, 4/5: 0.84 |
 
-+4/−3 is 1st of the 25 on 2010–2025, 6th before 2010 and 23rd since the post. With the decision and the trade at the same close it is 3rd on 2010–2025 (the post: 3rd), the author's "best band" depending on the execution convention.
++4/−3 is 1st of the 25 on 2010–2025, 6th before 2010 and 23rd since 2025-09-17 ("since the post" in the table is that date: the post that popularised the rule, not post #18). With the decision and the trade at the same close it is 3rd on 2010–2025 (the post: 3rd), the author's "best band" depending on the execution convention.
 
 | period | +4/-3, QQQ off | +4/-3, T-bills off | plain SMA200, QQQ off | same close (D+0) | V-DCA exit | TQQQ held |
 |---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ In U1, U2 the three anchors sit at the very top of the neighbourhood score (perc
 | since_the_post (2025-09-17 to 2026-11-27) | -18.8% / -53% | -27.1% / -53% | -12.7% / -53% | -23.1% | -26.6% | 0.2% / -53% |
 | whole (1986-01-03 to 2026-11-27) | 24.6% / -96% | 25.0% / -85% | 21.8% / -96% | 25.1% | 23.9% | 12.2% / -100% |
 
-On the author's window the rule ties TQQQ held in return (42.1% against 42.1%) and cuts the drawdown from −82% to −60%. Over 1986–2026 it makes 24.6% with a −96% drawdown (the dot-com years) against 12.2% for TQQQ held. Note the last row of "since the post": the data end 32 days after the post and that month was a sell-off in TQQQ, so +4/−3 is at −18.8% a year since 2025-09-17 with QQQ off, against 0.2% for TQQQ held; at the post's own end date the same run gives the post's 8.0% (see the parity section).
+On the author's window the rule ties TQQQ held in return (42.1% against 42.1%) and cuts the drawdown from −82% to −60%. Over 1986–2026 it makes 24.6% with a −96% drawdown (the dot-com years) against 12.2% for TQQQ held. Note the "since the post" row: the data end one month after the last session of post #18 and that month was a sell-off in TQQQ, so +4/−3 is at −18.8% a year since 2025-09-17 with QQQ off, against 0.2% for TQQQ held; at the post's own end date the same run gives the post's 8.0% (see the parity section).
 
 ![Growth of 1, SPY → TQQQ / QQQ from 1986](assets/fig02-growth-u9.png)
 
@@ -161,7 +161,7 @@ On the author's window the rule ties TQQQ held in return (42.1% against 42.1%) a
 | U10_author | S | +4/-3 | 14.43% | 24% | 4.0% | 12 | 2 |
 | U10_author | S | +-2% | 10.14% | 44% | 4.5% | 13 | 5 |
 
-On SPY → UPRO / T-bills, the best of the 289 SMA200 band pairs beats +4/−3's real edge in 92% of the histories (±2%: 89%), so the edge is what the search finds by luck; +4/−3 is the argmax in 0.5% of them and ±2% in 0.9%. On SPY → TQQQ / QQQ the same numbers are 77% and 0.5%. The third case, the author's 25 cells on 15.6 years, gives 36% for +4/−3's 6.7-point edge, as the post found. The argmax of G on the plane lands between entry 1% and 4% and exit 0.5% and 3% in half of the histories (interquartile ranges), so the data does not pin the band down.
+On SPY → UPRO / T-bills, the best of the 289 SMA200 band pairs beats +4/−3's real edge in 92% of the histories (±2%: 89%), so an edge of that size is what a search over the plane finds in almost every history; +4/−3 is the argmax in 0.5% of them and ±2% in 0.9%. The blocks of one year keep part of the trend, so this tests how unstable the optimum is, not a null of no edge (registered in `meta.yaml`). On SPY → TQQQ / QQQ the same numbers are 77% and 0.5%. The third case, the author's 25 cells on 15.6 years, gives 36% for +4/−3's 6.7-point edge, as the post found. The argmax of G on the plane has an interquartile range of 1–4% on the entry axis and 0.5–3% on the exit axis (each range holds half the histories on its own axis), so the data does not pin the band down.
 
 ## The whole search against the plain SMA200 (H4)
 
@@ -178,7 +178,7 @@ On SPY → UPRO / T-bills, the best of the 289 SMA200 band pairs beats +4/−3's
 | U9 | 0.967 / 0.670 | 0.477 / 0.608 | 0.279 / 0.175 | 0.989 / 1.000 | SMA100 +5.5/-4.5 k1 Daily |
 | U10 | 0.978 / 0.751 | 0.963 / 0.767 | 0.412 / 0.401 | 0.999 / 1.000 | EMA125 +5/-5 k3 Daily |
 
-This is the registered bar that fails. Against the plain SMA200 of the same universe, the Reality Check does not reject in any universe (lowest p 0.235, by Sharpe in U5), but the SPA by Sharpe on SPY → SSO (p 0.037) and SPY → SSO / IEF (0.049) and the SPA by growth on QQQ → QLD / IEF (0.022) are below 0.05. Forty tests were run without a correction; at 5% about two would be expected by chance, and none of the three survives a Bonferroni correction over 40. Against the unlevered index the best cell gets close (lowest SPA p 0.061 in U8, 0.115 in U1) without passing. So the reading "no band, lookback or confirmation beats the plain SMA200" holds for the Reality Check, and holds for the SPA only up to three nominal rejections that the multiple testing explains.
+This is the registered bar that fails. Against the plain SMA200 of the same universe, the Reality Check does not reject in any universe (lowest p 0.235, by Sharpe in U5), but the SPA by Sharpe on SPY → SSO (p 0.037) and SPY → SSO / IEF (0.049) and the SPA by growth on QQQ → QLD / IEF (0.022) are below 0.05. Forty tests were run without a correction; at 5% about two would be expected by chance, and none of the three survives a Bonferroni correction over 40 (a post hoc check, not a registered one). Against the unlevered index the best cell gets close (lowest SPA p 0.061 in U8, 0.115 in U1) without passing. So the reading "no band, lookback or confirmation beats the plain SMA200" holds for the Reality Check, and holds for the SPA only up to three nominal rejections that the multiple testing explains.
 
 | universe | effective N (returns) | effective N (timing against the SMA200) | best cell by S | Sharpe | DSR p, N 76,296 | DSR p, N 762,960 | DSR p, N effective |
 |---|---|---|---|---|---|---|---|
@@ -193,7 +193,7 @@ This is the registered bar that fails. Against the plain SMA200 of the same univ
 | U9 | 1.1 | 4.0 | SMA100 +5.5/-4.5 k1 Daily | 0.66 | 0.001 | 0.001 | 0.000 |
 | U10 | 1.4 | 4.1 | EMA125 +5/-5 k3 Daily | 0.67 | 0.017 | 0.031 | 0.000 |
 
-The cells are not independent: the effective number of independent return series is 1.1–1.4 in each universe (3.6–4.4 once the common SMA200 timing is taken out), so the deflated Sharpe at 76,296 or 762,960 trials stays at a p of 0.000–0.03: any 3× equity exposure over 98 years has a Sharpe above zero after deflation, which is a statement about the exposure and not about the timing rule. Timing skill is the Reality Check's question.
+The cells are not independent: the effective number of independent return series is 1.1–1.4 in each universe (3.6–4.4 once the common SMA200 timing is taken out), so the deflated Sharpe *of the best cell* at 76,296 or 762,960 trials (the table's last three columns) stays at a p of 0.000–0.03. That says the best cell's Sharpe is above zero after deflation, which any leveraged equity exposure over decades has; it is a statement about the exposure and not about the timing rule. (The gate's deflated Sharpe, at the family count of 1,068,316 and on the three rules, fails; see Robustness.) Timing skill is the Reality Check's question.
 
 ## Backtest overfitting (H6, H7)
 
@@ -222,7 +222,7 @@ The cells are not independent: the effective number of independent return series
 | U10 | G | 0.85 | 29% | 0.57 |
 | U10 | S | 0.85 | 19% | 0.64 |
 
-On the whole matrix with 10 blocks, the PBO is 0.65 by growth and 0.59 by Sharpe on SPY → UPRO, 0.68 and 0.79 on QQQ → TQQQ, and at least 0.5 in 18 of the 20 universe-statistic pairs (the exceptions are U5 and U9 by Sharpe, 0.34 and 0.33). The in-sample winner keeps 45% (growth) and 41% (Sharpe) of its excess return over T-bills out of sample on SPY → UPRO, and 35% and 26% on QQQ → TQQQ.
+On the whole matrix with 10 blocks, the PBO is 0.65 by growth and 0.59 by Sharpe on SPY → UPRO, 0.68 and 0.79 on QQQ → TQQQ, and at least 0.5 in 18 of the 20 universe-statistic pairs (the exceptions are U5 and U9 by Sharpe, 0.34 and 0.33). Out of sample, the in-sample winner keeps 45% of its growth over T-bills (by G) and 41% of its Sharpe (by S) on SPY → UPRO, and 35% and 26% on QQQ → TQQQ.
 
 ![Percentile of each cell's neighbourhood score, 1928-1999 against 2000-2026](assets/fig06-eras-percentiles.png)
 
@@ -300,7 +300,7 @@ Region R (top quartile): 356 cells; centre SMA250 +2/-7.5 k2 Monthly; rules insi
 | U9 | 20.3% | -98% | 0.57 | 0.6 | 46.0% / 8.8% |
 | U10 | 20.2% | -93% | 0.56 | 0.6 | 42.6% / 10.1% |
 
-R, the top quartile of the neighbourhood score in both eras by G and S in U1 and U3, has 356 cells (the post found 357; one cell is a tie). It is not an upgrade on the plateau: its centre, SMA250 +2/−7.5 with a 2-close confirmation and a monthly check, makes 15.1% on SPY → UPRO with a −97% drawdown, below the 17.1% of the plain SMA200, none of the three rules is in it, and the in-region PBO on 16 blocks is 0.82–0.90, so which cell leads inside R does not persist.
+R, the top quartile of the neighbourhood score in both eras by G and S in U1 and U3, has 356 cells (the post found 357; the extra month of data, the `<=` tie rule or a tied score can each move one cell, and I did not isolate which). Its centre, SMA250 +2/−7.5 with a 2-close confirmation and a monthly check, makes 15.1% on SPY → UPRO with a −97% drawdown, below the 17.1% of the plain SMA200 there; none of the three rules is in R; and the in-region PBO on 16 blocks is 0.82–0.90, so which cell leads inside R does not persist. On QQQ → TQQQ the centre makes 23.7% against the plain SMA200's 17.8% and it is above the plain rule in U4 to U8 as well, but R was selected on U1 and U3, so those are in-sample numbers and the in-region PBO says the lead within R is not stable.
 
 ## Other pairs, and why the same rule behaves differently (sections 6 and 7 of the post)
 
@@ -315,7 +315,7 @@ R, the top quartile of the neighbourhood score in both eras by G and S in U1 and
 | VGT -> TECL | 2005-04-11 to 2026-11-06 | 24.5% | 24.9% | 22.9% | 24.6% | 87 of 289 |
 | XLK -> TECL | 1928-01-03 to 2026-11-27 | 14.2% | 12.5% | 9.8% | 2.8% | 185 of 289 |
 
-On SSO and QLD the three rules are within 0.6 points of one another, and on VGT → TECL +4/−3 is 2.0 points below the other two. On SMH → SOXL +4/−3 is the best of the three (14.6%, against 13.1% and 11.9%) but only 157th of the 289 band pairs, and on XLK → TECL since 1928 it is the worst (9.8% against 14.2% for the plain SMA200; rank 185 of 289). Only the three rules and the held funds are rebuilt here, not the grids of those pairs (see What changed). By the signal used on TECL from 2015, VGT gives 37.0% and FTEC 31.0%, a 5.9-point gap between two signals that the post reports correlate at 0.999 a day (post: 42.5% and 36.3%).
+On SSO and QLD the three rules are within 0.6 points of one another, and on VGT → TECL +4/−3 is 1.6 points below the plain SMA200 and 2.0 below ±2%. On SMH → SOXL +4/−3 is the best of the three (14.6%, against 13.1% and 11.9%) but only 157th of the 289 band pairs, and on XLK → TECL since 1928 it is the worst (9.8% against 14.2% for the plain SMA200; rank 185 of 289). Only the three rules and the held funds are rebuilt here, not the grids of those pairs (see What changed). By the signal used on TECL from 2015, VGT gives 37.0% and FTEC 31.0%, a 5.9-point gap between two signals that the post reports correlate at 0.999 a day (post: 42.5% and 36.3%).
 
 ![CAGR of the band plane, SMH → SOXL](assets/fig08-heatmap-semis.png)
 
@@ -329,7 +329,7 @@ The semiconductor pairs are two stories: 2001–2013 every rule lost money (−5
 | VGT | 2005-04-11 to 2026-11-06 | 23.1% | 15.9% | 2.8 | 6.2 | 0.91 | 15.9% | n/a |
 | SMH | 2001-08-13 to 2026-11-27 | 33.0% | 32.8% | 1.9 | 7.8 | 0.98 | 13.0% | -5.7% |
 
-Volatility decides what the rule can do: the 3× volatility drag (about 3σ²) is 10.8% a year on SPY and 32.8% on SMH, which is how SMH made 13.0% while SOXL held made −5.7%; and a 4% band is 3.3 days of a typical SPY move but 1.9 on SMH. The 12-month variance ratio is 0.90–1.12 for all five, so trend strength does not explain the difference.
+Volatility is the measured candidate for the difference between the pairs: the 3× volatility drag (about 3σ²) is 10.8% a year on SPY and 32.8% on SMH, which is consistent with SMH making 13.0% while SOXL held made −5.7%; and a 4% band is 3.3 days of a typical SPY move but 1.9 on SMH. The 12-month variance ratio is 0.90–1.12 for all five, so trend strength does not separate them, but five indexes cannot establish a cause.
 
 ## Tax
 
@@ -356,31 +356,7 @@ Volatility decides what the rule can do: the 3× volatility drag (about 3σ²) i
 | U9 1987+ +4/-3 | 25.2% | 22.4% | 2.73 | -96% | 22.4% |
 | U9 1987+ centre of R | 20.8% | 18.5% | 2.29 | -98% | 18.3% |
 
-The 15% rule costs 1.6–2.8 points a year for every rule, banded or not, and does not reorder them within a universe. Fewer switches did not buy a smaller tax: most of it comes from the large winning runs, which are realised at the exit whatever the rule.
-
-## Robustness
-
-| rule (U1) | base | D+0 | D+2 | costs 2x | costs 3x | real UPRO spliced | UPRO / IEF from 1962 | real funds spliced, UPRO / IEF |
-|---|---|---|---|---|---|---|---|---|
-| SMA200 0/0 | 17.1% / -90% | 19.0% | 16.6% | 16.8% | 16.5% | 16.5% | 13.5% | 12.9% |
-| SMA200 +-2% | 17.9% / -87% | 18.4% | 16.7% | 17.8% | 17.7% | 17.3% | 16.3% | 15.7% |
-| +4/-3 | 17.7% / -87% | 18.7% | 17.3% | 17.6% | 17.6% | 17.1% | 17.0% | 16.4% |
-| centre of R | 15.1% / -97% | 15.6% | 14.4% | 15.0% | 15.0% | 14.4% | 14.9% | 14.3% |
-
-- **Execution**: deciding and trading at the same close (D+0) makes +4/−3 18.7% against 17.7% at D+1, and trading one session later (D+2) 17.3%; the plain SMA200 is the one that moves most (19.0%, 17.1%, 16.6%).
-- **Costs**: doubling or tripling the 5 bps changes no rule by more than 0.6 points.
-- **Real funds**: splicing the real UPRO from its launch onto the simulation less its expense ratio gives 17.1% for +4/−3 (the plain SMA200 16.5%), and the real UPRO and IEF from 1962 give 16.4% against 12.9%.
-- **Eras on SPY → UPRO** (+4/−3 against the plain SMA200): 21.8% against 26.4% in 1928–1961, 14.8% against 13.3% in 1962–1999 and 16.7% against 11.4% from 2000, so the plain rule was ahead before 1962, and +4/−3 is ahead by 1.5 points in 1962–1999 and 5.3 points from 2000.
-- **Against SPY** (the metric of study 002): +4/−3 on SPY → UPRO ends 700 times SPY's wealth since 1928 (the minimum, 1.18, is in 1933), and ends ahead of SPY in 71%, 75% and 79% of the 3-, 5- and 10-year windows, with a worst 3-year window at 0.18 of SPY's wealth; its maximum drawdown relative to SPY is −87%.
-
-| rule (U1) | dsr | walk_forward | bootstrap | cost_stress | oos_block | forward_stress | pbo | all required |
-|---|---|---|---|---|---|---|---|---|
-| SMA200 0/0 | fail | pass | pass | pass | fail | fail | fail | fail |
-| SMA200 +-2% | fail | pass | pass | pass | fail | fail | fail | fail |
-| +4/-3 | fail | pass | pass | pass | fail | fail | fail | fail |
-| centre of R | fail | pass | pass | pass | pass | fail | fail | fail |
-
-No anchor passes the required gates. Walk-forward (8 of 8 windows positive), bootstrap and cost stress pass; the deflated Sharpe at the family's 1,068,316 trials has p = 0.098 for +4/−3 and 0.119 for the plain SMA200, the PBO of the whole U1 matrix by Sharpe is 0.59 (the gate needs it under 0.5), the last 12 months (−22.0% for +4/−3, −15.2% for ±2%, −16.4% for the plain rule) fail the out-of-sample block, and the last 3 months (−21.6%, −21.6%, −30.9%) fail the forward stress. The registered power of the required gates is 0.0 at 762,970 trials and 98 years (the power table's largest cell is 100,000 trials, where it is 0.005), so a strategy that did have the edge would almost never pass either.
+The 15% rule costs 1.6–2.8 points a year for every rule, banded or not, and does not reorder them within a universe. Fewer switches did not buy a smaller tax; I did not measure why. The pre-tax column here comes from the share simulator's own execution, so it is 0.1–0.3 points below the grid's CAGR for the same rule and window (16.8%, 17.8% and 17.6% against 17.1%, 17.9% and 17.7% on SPY → UPRO).
 
 ## Parity with the post
 
@@ -396,12 +372,12 @@ The engine reproduces the post at the post's own end date. Re-run to 2026-10-26,
 | eras | 2 | 2 | 0 |
 | walk-forward | 8 | 1 | 7 |
 | bootstrap | 9 | 8 | 1 |
-| sectors | 24 | 17 | 7 |
+| sectors | 26 | 17 | 9 |
 | behaviour | 30 | 28 | 2 |
 | region | 1 | 0 | 1 |
-| all | 147 | 125 | 21 |
+| all | 149 | 125 | 23 |
 
-125 of the 147 comparisons with the post are within the tolerance of `meta.yaml`, 21 are outside and one (VGT's held 3× fund, for which the post printed a dash) has no post number. The misses:
+125 of the 149 comparisons with the post are within the tolerance of `meta.yaml`, 23 are outside and one (VGT's held 3× fund, for which the post printed a dash) has no post number. The misses:
 
 | group | number | post | rebuilt | tolerance |
 |---|---|---|---|---|
@@ -425,12 +401,39 @@ The engine reproduces the post at the post's own end date. Re-run to 2026-10-26,
 | sectors | SMH -> SOXL SMA200 +-2% CAGR | 0.104 | 0.1289 | 0.003 |
 | sectors | SMH -> SOXL +4/-3 CAGR | 0.167 | 0.1831 | 0.003 |
 | behaviour | SMH index CAGR | 0.148 | 0.1399 | 0.003 |
+| sectors | +-2% on TECL, signal VGT, 2015 on, CAGR | 0.425 | 0.4193 | 0.003 |
+| sectors | +-2% on TECL, signal FTEC, 2015 on, CAGR | 0.363 | 0.3578 | 0.003 |
 | region | cells in the robust region | 357 | 356 | 0 |
 
-- **Walk-forward** (7 of 8 outside): the whole-grid statistics run once on the base to 2026-11-27, and the month after the post's end was a sell-off in the leveraged funds (the three anchors drop 0.2–0.4 points of CAGR on SPY → UPRO, the fixed rules of its walk-forward 0.3–0.5, and QQQ → TQQQ's fixed SMA200 1.6); the tolerance of 0.3 points does not allow for that. The conclusions do not move: the re-picking rules lose by 3 to 5 points on SPY → UPRO.
+- **Walk-forward** (7 of 8 outside): the whole-grid statistics run once on the base to 2026-11-27, and the month after the post's end was a sell-off in the leveraged funds (the three anchors drop 0.3–0.4 points of CAGR on SPY → UPRO, the fixed rules of its walk-forward 0.3–0.5, and QQQ → TQQQ's fixed SMA200 1.6); the tolerance of 0.3 points does not allow for that. The conclusions do not move: the re-picking rules lose by 3 to 5 points on SPY → UPRO.
 - **Reality Check and PBO**: the SPA of U1 by Sharpe is 0.361 here against the post's 0.096 and U3's by growth 0.232 against 0.37, and the share of the winner's growth kept out of sample is 45% and 35% against 58% and 48%. Both depend on the random stream (the bootstrap), on 10 blocks against 16, and on one more month; SPA's p-value is sensitive to them (the registered tolerance is 0.10).
-- **SMH pairs** (USD, SOXL): SMH's own CAGR differs (14.0% here, the post 14.8%), which carries into the pairs built on it; the three rules differ from the post's by 0.5–2.5 points on USD and SOXL, and the held USD by 1.5.
-- **Region** (356 against 357) is one tied cell; **bootstrap** U9's real edge 2.4 points against 2.1.
+- **VGT and FTEC on TECL** (2 outside): at the post's end date the rule makes 41.9% with VGT and 35.8% with FTEC against the post's 42.5% and 36.3%; the 0.5-point difference is inside the series' noise but outside the 0.3-point tolerance, and the 5.5-point gap in the sector table above is the extra month (to 2026-11-27).
+- **SMH pairs** (USD, SOXL): SMH's own CAGR differs (14.0% here, the post 14.8%) and the three rules differ from the post's by 0.5–2.5 points on USD and SOXL, and the held USD by 1.5; I did not trace the difference to a cause (the series of SMH, USD and SOXL are not the post's).
+- **Region** (356 against 357) is one cell; **bootstrap** U9's real edge 2.4 points against 2.1.
+
+## Robustness
+
+| rule (U1) | base | D+0 | D+2 | costs 2x | costs 3x | real UPRO spliced | UPRO / IEF from 1962 | real funds spliced, UPRO / IEF |
+|---|---|---|---|---|---|---|---|---|
+| SMA200 0/0 | 17.1% / -90% | 19.0% | 16.6% | 16.8% | 16.5% | 16.5% | 13.5% | 12.9% |
+| SMA200 +-2% | 17.9% / -87% | 18.4% | 16.7% | 17.8% | 17.7% | 17.3% | 16.3% | 15.7% |
+| +4/-3 | 17.7% / -87% | 18.7% | 17.3% | 17.6% | 17.6% | 17.1% | 17.0% | 16.4% |
+| centre of R | 15.1% / -97% | 15.6% | 14.4% | 15.0% | 15.0% | 14.4% | 14.9% | 14.3% |
+
+- **Execution**: deciding and trading at the same close (D+0) makes +4/−3 18.7% against 17.7% at D+1, and trading one session later (D+2) 17.3%; the plain SMA200 is the one that moves most (19.0%, 17.1%, 16.6%).
+- **Costs**: doubling or tripling the 5 bps changes no rule by more than 0.6 points.
+- **Real funds**: splicing the real UPRO from its launch onto the simulation less its expense ratio gives 17.1% for +4/−3 (the plain SMA200 16.5%), and the real UPRO and IEF from 1962 give 16.4% against 12.9%.
+- **Eras on SPY → UPRO** (+4/−3 against the plain SMA200): 21.8% against 26.4% in 1928–1961, 14.8% against 13.3% in 1962–1999 and 16.7% against 11.4% from 2000, so the plain rule was ahead before 1962, and +4/−3 is ahead by 1.5 points in 1962–1999 and 5.3 points from 2000.
+- **Against SPY** (the metric of study 002): +4/−3 on SPY → UPRO ends 700 times SPY's wealth since 1928 (the minimum, 1.18, is in 1933), and ends ahead of SPY in 71%, 75% and 79% of the 3-, 5- and 10-year windows, with a worst 3-year window at 0.18 of SPY's wealth; its maximum drawdown relative to SPY is −87%.
+
+| rule (U1) | dsr | walk_forward | bootstrap | cost_stress | oos_block | forward_stress | pbo | all required |
+|---|---|---|---|---|---|---|---|---|
+| SMA200 0/0 | fail | pass | pass | pass | fail | fail | fail | fail |
+| SMA200 +-2% | fail | pass | pass | pass | fail | fail | fail | fail |
+| +4/-3 | fail | pass | pass | pass | fail | fail | fail | fail |
+| centre of R | fail | pass | pass | pass | pass | fail | fail | fail |
+
+No anchor passes the five required gates: walk-forward (8 of 8 windows positive), bootstrap and cost stress pass, and the deflated Sharpe and the PBO fail. the deflated Sharpe at the family's 1,068,316 trials has p = 0.098 for +4/−3 and 0.119 for the plain SMA200, the PBO of the whole U1 matrix by Sharpe is 0.59 (the gate needs it under 0.5). The two monitoring gates also fail for the three rules: the last 12 months (−22.0% for +4/−3, −15.2% for ±2%, −16.4% for the plain rule) fail the out-of-sample block, and the last 3 months (−21.6%, −21.6%, −30.9%) fail the forward stress. The registered power of the required gates is 0.0 at 762,970 trials and 98 years (the power table's largest cell is 100,000 trials, where it is 0.005), so a strategy that did have the edge would almost never pass either.
 
 ## What changed vs the original post
 
@@ -452,17 +455,26 @@ The engine reproduces the post at the post's own end date. Re-run to 2026-10-26,
 
 ## Conclusion / what I'd run
 
-- **Is +4/−3 a lucky point on a flat plateau? Yes.** It is on the plateau (H1), the data cannot choose it over ±2% or the plain SMA200 (H3: 92% by luck), the author's own window is the one in which it ranks first (H2), the winner of the search does not keep its edge (H5, H6, H7), and the registered bar that fails (H4) is a nuance in the Reality Check's favour, not against the conclusion: three SPA rejections in 40 tests.
+- **Is +4/−3 a lucky point on a flat plateau? On this evidence, yes.** It is on the plateau (H1), the data cannot choose it over ±2% or the plain SMA200 (H3: the best of the plane beats its edge in 92.5% of the histories), the author's own window is the one in which it ranks first (H2), the winner of the search does not keep its edge (H5, H6, H7), and the one registered bar that fails (H4) qualifies the post's sentence rather than overturning the reading: three SPA rejections in 40 tests, which a correction for multiple testing (post hoc, not registered) would remove.
 - **What the bands do** is trade less: 0.9 to 1.5 switches a year, with about the same return as the plain SMA200 on SPY → UPRO / T-bills, and about three points a year more with IEF as the off asset, where each switch costs two sides.
-- **What I'd run**: the same as the post's author, what the post's author runs, ±2% on SPY → UPRO, for the same reason (fewer trades) and not because it is better, and without re-tuning it. No registered gate is met, the last year was −16% to −22% for every rule, and everything before 2010 is simulated.
+- **What I'd run**: what the post's author runs, ±2% on SPY → UPRO, for the same reason (fewer trades) and not because it is better, and without re-tuning it. No registered gate is met, the last 12 months were −15% to −22% for each of the three rules, and everything before 2010 is simulated.
+
+## Fund due diligence (Rule 6)
+
+The funds this study recommends or holds are UPRO (the "on" asset of the ±2% rule) and IEF (the "off" asset). They were read for study 013 on 2026-12-07 and 2026-12-08, within a month of this report, and were not read again for this one.
+
+| Fund | Role | Expense ratio | Net assets | Inception | Source | What to watch |
+|---|---|---:|---:|---|---|---|
+| UPRO | the "on" asset of the sleeve | 0.88% (gross and net; contractual waiver through 2027-09-30) | $4.57B, snapshot of 2026-12-07 | 2009-06-25 | [ProShares UPRO page](https://www.proshares.com/our-etfs/leveraged-and-inverse/upro), 2026-12-07 | 3× the daily S&P 500 return: other holding periods differ materially |
+| IEF | the "off" asset of the sleeve | 0.15% (net, as stated in the prospectus) | $45.37B, as of 2026-12-07 | 2002-07-22 | [iShares IEF page](https://www.ishares.com/us/products/239456/ishares-7-10-year-treasury-bond-etf), 2026-12-07 | tracks the ICE U.S. Treasury 7-10 Year Bond Index (effective duration 6.92 years as of 2026-12-07): a rate shock hits the off position |
 
 ## Caveats
 
-- **Simulated data.** UPRO, TQQQ and the other funds exist from 2009–2010 on; before that the store's formula applies leverage to the simulated SPY, QQQ and SMH, so 3× in 1929–1932 and TQQQ in 2000–2002 are stress tests, not tradable histories. TQQQ, SOXL, TECL, UPRO (3×) and SSO, QLD, USD (2×) are daily-reset leveraged funds: this study models them by formula, with their expense ratios taken from the store, and did not read their current prospectuses or news.
-- **The sample is one history**, 98 years for SPY and 40 for QQQ; the 1987–1999 stretch of QQQ is short and decides the robust region. "Since the post" is 14 months and one sell-off month; it is one more point against the pick, not a verdict.
+- **Simulated data.** UPRO, TQQQ and the other funds exist from 2009–2010 on; before that the store's formula applies leverage to the simulated SPY, QQQ and SMH, so 3× in 1929–1932 and TQQQ in 2000–2002 are stress tests, not tradable histories. TQQQ, SOXL, TECL, UPRO (3×) and SSO, QLD, USD (2×) are daily-reset leveraged funds: this study models them by formula. No due diligence was done for TQQQ, SSO, QLD, SOXL, TECL, USD, QQQ, SPY, SMH, VGT, FTEC and XLK, which appear only as tested or historical series; UPRO and IEF are in the section above.
+- **The sample is one history**, 98 years for SPY and 40 for QQQ; the 1987–1999 stretch of QQQ is short and decides the robust region. "Since the post" (2025-09-17 on) is 14 months including one sell-off month; it is one more point against the pick, not a verdict.
 - **No correction across the forty Reality Check and SPA tests, nor Holm or BHY haircuts**; the PBO runs on 10 blocks (the post's 16 do not fit the memory ceiling), so the PBO is coarser. The whole-grid statistics use the base to 2026-11-27, the post's tables the post's end.
 - **Costs** are a flat 5 bps a side; spreads in 2008 and 2020 were wider. Taxes are only in the tax table.
-- **The deflated Sharpe "passes"** because any 3× equity exposure over 98 years has a Sharpe above zero after deflation; it says nothing about the timing rule, whose test is the Reality Check and SPA.
+- **The deflated Sharpe of the best cell** is far below 0.05 in the universes table because a leveraged equity exposure over decades has a Sharpe above zero after deflation; it says nothing about the timing rule, whose test is the Reality Check and SPA. The deflated Sharpe gate at the family count fails for the rules.
 - **Post-hoc sections**: the sector pairs and behaviour of the post (sections 6 and 7) were not pre-registered there either. The SOXL, USD and VGT / FTEC results depend on series with short histories.
 
 ## Reproduce

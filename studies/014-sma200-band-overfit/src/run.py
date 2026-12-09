@@ -487,38 +487,10 @@ def parity(s: dict, par: dict) -> list:
                                       ("SMA200 crossings a year", v[3], b["crossings_per_year"], "tpy"), ("index CAGR", v[4], b["cagr_index"], "cagr"),
                                       ("3x fund held CAGR", v[5], b.get("cagr_held"), "cagr")):
             cell(c, "behaviour", f"{idx} {name}", post, got, kind)
+    for sig, post in (("VGT", 0.425), ("FTEC", 0.363)):
+        cell(c, "sectors", f"+-2% on TECL, signal {sig}, 2015 on, CAGR", post, par["sectors"]["vgt_vs_ftec"][sig], "cagr")
     cell(c, "region", "cells in the robust region", POST["region"]["size"], s["region"]["size"], "rank")
     return c
-
-
-# ---- the run ----------------------------------------------------------------------------------------
-
-def plateau_block(cells: pd.DataFrame) -> dict:
-    """H1: the SMA200 entry x exit plane of U1 (k = 1, daily): the CAGR of the 0-5% x 0-4% block, of the three anchors, the best cell."""
-    m = (cells.kind == "sma") & (cells.n == 200) & (cells.k == 1) & (cells.check == "Daily")
-    plane = cells[m]
-    block = plane[(plane.enter <= 0.05 + 1e-9) & (plane.exit <= 0.04 + 1e-9)]
-    best = plane.loc[plane.CAGR_full.idxmax()]
-    return {"min": float(block.CAGR_full.min()), "max": float(block.CAGR_full.max()), "cells": int(len(block)), "plane_cells": int(len(plane)),
-            "anchors_cagr": {k: float(cells.loc[G.cell_index(*c), "CAGR_full"]) for k, c in ANCHORS.items()},
-            "best_cell": {"label": O.label(best), "cagr": float(best.CAGR_full), "enter": float(best.enter), "exit": float(best.exit)},
-            "plane": {f"{e:g}/{x:g}": float(v) for e, x, v in zip(plane.enter * 100, plane.exit * 100, plane.CAGR_full)}}
-
-
-def parity_block(frame: pd.DataFrame, t0: float) -> dict:
-    """The post's own tables re-run to its end date (2026-10-26) by the same engine."""
-    s = setup_of(frame, "U1", PARITY_END)
-    a = {}
-    for k, cell_ in ANCHORS.items():
-        pos, r = G.cell_run(s, *cell_)
-        a[k] = stats_of(s, pos, r)
-    _, r = G.plane_run(s, G.BANDS, G.BANDS)
-    years = (s.window[-1] - s.window[0]).days / 365.25
-    cagr = np.expm1(np.log1p(r).sum(axis=0) / years).reshape(len(G.BANDS), len(G.BANDS))
-    block = cagr[:int(round(0.05 / 0.005)) + 1, :int(round(0.04 / 0.005)) + 1]
-    out = {"end": PARITY_END, "u1_anchors": a, "u1_block": {"min": float(block.min()), "max": float(block.max())},
-           "reddit": reddit_block(frame, PARITY_END, t0), "sectors": sector_block(frame, PARITY_END, t0)}
-    return out
 
 
 # ---- the run ----------------------------------------------------------------------------------------
@@ -853,7 +825,7 @@ def figures(s: dict, frame: pd.DataFrame) -> None:
         for name, col in extra_cols.items():
             x = frame[col].loc[st.window]
             d[name] = x / x.iloc[0]
-        title = "Growth of 1: SPY -> UPRO / T-bills, from 1928" if u == "U1" else "Growth of 1: SPY -> TQQQ / QQQ, from 1987"
+        title = "Growth of 1: SPY -> UPRO / T-bills, from 1928" if u == "U1" else "Growth of 1: SPY -> TQQQ / QQQ, from 1986"
         _save(charts.line(pd.DataFrame(d), title=title, log=True, benchmark=list(extra_cols)[0] if u == "U1" else "TQQQ held", dashes=True, y_title="growth of 1 (log)", x_title="date", subtitle=SUB), fig)
 
     df, txt = _grid(s["plateau"]["plane"], {"0/0": "● ", "2/2": "▲ ", "4/3": "◆ "})
