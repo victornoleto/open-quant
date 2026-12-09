@@ -932,7 +932,7 @@ def figures(s: dict, extra: dict) -> None:
     # fig03: share of the sessions out of the market, by era
     sess = pd.DataFrame({"Aroon (Nasdaq)": w.state("TQQQ", "Aroon"), "SMA200 (Nasdaq)": w.state("TQQQ", "SMA200")}).loc["1986-11-03":]
     out = pd.DataFrame({era_label(e): (1 - sess.loc[str(a) if a else None: str(b) if b else None].mean()) for e, (a, b) in WIN["eras"].items() if e not in ("all", "1986-89")}).T
-    _save(charts.bar(out, title="Share of the sessions out of the market, by era (Nasdaq)", subtitle="The SMA200 leaves far more often; Aroon sat out the 2000-02 fall and most of 2022 but stayed in the 2003-09 chop", y_title="share of sessions out", value_format="{:.0%}"), "fig03-out-of-market.png")
+    _save(charts.bar(out, title="Share of the sessions out of the market, by era (Nasdaq)", subtitle="Sessions from 1986-11-03 to 2026-11-27 in which each rule holds T-bills; the Nasdaq states are shared by QQQ, QLD and TQQQ", y_title="share of sessions out", value_format="{:.0%}"), "fig03-out-of-market.png")
     # fig04: drawdowns of TQQQ with each rule
     dd = pd.DataFrame({lab: c_end[("TQQQ", k)] / c_end[("TQQQ", k)].cummax() - 1 for lab, k in (("Aroon(180) +-60", "Aroon"), ("SMA200 +-2%", "SMA200"), ("TQQQ held", "BH"))})
     _save(charts.line(dd, title="TQQQ: drawdown with each rule, 1986 to 2026", benchmark="TQQQ held", dashes=True, y_title="drawdown", x_title="date", percent=True, subtitle=SUB), "fig04-drawdown.png")
@@ -942,7 +942,7 @@ def figures(s: dict, extra: dict) -> None:
     _save(charts.bar(bh, title="Aroon and the SMA200 less the fund held, points a year, by era", subtitle="TQQQ and UPRO; the edge is the 2000-02 fall, and from 2003 holding the fund was ahead on TQQQ", y_title="points a year", value_format="{:+.1f}"), "fig05-vs-held.png")
     # fig06: the S&P gap by window
     sp = pd.DataFrame({lab: {f: cg(h[win]["funds"][f]) * 100 for f in C.SP_FUNDS} for lab, win in (("1963-1987", "P1"), ("1968-2026", "M3"), ("1986-2026", "NC"))})
-    _save(charts.bar(sp, title="Aroon less SMA200 on the S&P funds, points a year, by window", subtitle="Before 1987 the sign is the opposite of the post's window; the author's window is the only one where Aroon wins", y_title="points a year", value_format="{:+.1f}"), "fig06-sp-before-1987.png")
+    _save(charts.bar(sp, title="Aroon less SMA200 on the S&P funds, points a year, by window", subtitle="Before 1987 the sign is the opposite of the post's window; one bar group per window, one bar per fund", y_title="points a year", value_format="{:+.1f}"), "fig06-sp-before-1987.png")
     # fig07 and fig08: the grids
     for fig, fund in (("fig07-grid-tqqq.png", "TQQQ"), ("fig08-grid-upro.png", "UPRO")):
         g = s["grid"][fund]
