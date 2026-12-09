@@ -1,0 +1,492 @@
+step,cell,post,rebuilt,within,tolerance
+replication,R_POST CAGR,0.4052,0.40520725894332,True,0.01
+replication,R_POST max drawdown,-0.8565,-0.8565062633334074,True,0.03
+replication,R_POST switches a year,0.8,0.8023197763429408,True,0.2
+replication,R_POST end value ratio,1.0,0.9999847419723188,True,0.5
+replication,R_POST drawdown 1987,-0.754,-0.754203944809848,True,0.03
+replication,R_POST drawdown 2000-02,-0.819,-0.8189924146140625,True,0.03
+replication,R_POST drawdown 2007-09,-0.761,-0.7607010017317923,True,0.03
+replication,R_POST drawdown 2020,-0.529,-0.5287595622367495,True,0.03
+replication,R_POST drawdown 2022,-0.76,-0.7599370150197481,True,0.03
+replication,R_POST CAGR 1985-99,0.711,0.7108952818116241,True,0.01
+replication,R_POST CAGR 2000-09,0.035,0.034789962418156684,True,0.01
+replication,R_POST CAGR 2010-26,0.427,0.4270202607628253,True,0.01
+replication,R_POST CAGR 2003-26,0.366,0.3660289503564418,True,0.01
+replication,R_SITE CAGR,0.3805,0.3805352117551619,True,0.01
+replication,R_SITE max drawdown,-0.8043,-0.8043063958727439,True,0.03
+replication,R_SITE switches a year,0.95,0.9481960993143846,True,0.2375
+replication,R_SITE end value ratio,1.0,0.9999633790641129,True,0.5
+replication,R_SITE drawdown 1987,-0.804,-0.8043063958727439,True,0.03
+replication,R_SITE drawdown 2000-02,-0.754,-0.7541804452928181,True,0.03
+replication,R_SITE drawdown 2007-09,-0.783,-0.7825407684147656,True,0.03
+replication,R_SITE drawdown 2020,-0.555,-0.5551751213725752,True,0.03
+replication,R_SITE drawdown 2022,-0.674,-0.6743109446633915,True,0.03
+replication,R_SITE CAGR 1985-99,0.591,0.5907847685679419,True,0.01
+replication,R_SITE CAGR 2000-09,0.077,0.07718372393622785,True,0.01
+replication,R_SITE CAGR 2010-26,0.419,0.4191985038662427,True,0.01
+replication,R_SITE CAGR 2003-26,0.351,0.3511716384863326,True,0.01
+replication,R_POST_delay1 CAGR,0.3862,0.38616541857153486,True,0.01
+replication,R_POST_delay1 max drawdown,-0.8818,-0.8817972951292349,True,0.03
+replication,R_POST_delay1 switches a year,0.8,0.8023197763429408,True,0.2
+replication,R_POST_delay1 end value ratio,1.0,1.0000035267233751,True,0.5
+replication,R_SITE_delay1 CAGR,0.353,0.3530401832984944,True,0.01
+replication,R_SITE_delay1 max drawdown,-0.9017,-0.901681756842641,True,0.03
+replication,R_SITE_delay1 switches a year,0.95,0.9481960993143846,True,0.2375
+replication,R_SITE_delay1 end value ratio,1.0,1.0000502573363916,True,0.5
+replication,R_POST_fin CAGR,0.3197,0.3197132775094367,True,0.01
+replication,R_POST_fin max drawdown,-0.8589,-0.8588771521549589,True,0.03
+replication,R_POST_fin switches a year,0.8,0.8023197763429408,True,0.2
+replication,R_POST_fin end value ratio,1.0,1.0004769228095254,True,0.5
+replication,R_POST_trimTMF CAGR,0.4453,0.44526582570165907,True,0.01
+replication,R_POST_trimTMF max drawdown,-0.7859,-0.7858573233686932,True,0.03
+replication,R_POST_trimTMF switches a year,0.8,0.8023197763429408,True,0.2
+replication,R_POST_trimTMF end value ratio,1.0,1.000005030945452,True,0.5
+replication,R_POST_er088_nofin_site CAGR,0.4771,0.47707597401372714,True,0.01
+replication,R_POST_er088_nofin_site max drawdown,-0.7998,-0.7998408017535369,True,0.03
+replication,R_POST_er088_nofin_site switches a year,0.95,0.9481960993143846,True,0.2375
+replication,R_POST_er088_nofin_site end value ratio,1.0,0.9999946374115889,True,0.5
+replication,R_POST Black Monday weight,0.872,0.8715871039946134,True,0.005
+replication,R_POST buy and hold CAGR,0.2069,0.20688202701492076,True,0.01
+head_to_head NC,SPY aroon CAGR,0.1155,0.11525142994851878,True,0.005
+head_to_head NC,SPY aroon max drawdown,-0.3369,-0.33694112077274757,True,0.03
+head_to_head NC,SPY aroon time in,0.849,0.8487018800358102,True,0.02
+head_to_head NC,SPY aroon switches a year,0.3,0.3006997804610318,True,0.075
+head_to_head NC,SPY sma CAGR,0.0996,0.09874347874811873,True,0.005
+head_to_head NC,SPY sma max drawdown,-0.3331,-0.3337475033232419,True,0.03
+head_to_head NC,SPY sma time in,0.783,0.7829503630756988,True,0.02
+head_to_head NC,SPY sma switches a year,1.4,1.4032656421514818,True,0.35
+head_to_head NC,SPY bh CAGR,0.1129,0.11290950197766737,True,0.005
+head_to_head NC,SPY bh max drawdown,-0.5514,-0.5514127407662367,True,0.03
+head_to_head NC,SPY Aroon - SMA200,0.01446,0.01502069197775362,True,0.005
+head_to_head NC,SPY P(Aroon ahead),0.9374,0.9448,True,0.05
+head_to_head NC,SSO aroon CAGR,0.1594,0.1549297954580402,True,0.005
+head_to_head NC,SSO aroon max drawdown,-0.6051,-0.606104578516918,True,0.03
+head_to_head NC,SSO aroon time in,0.849,0.8487018800358102,True,0.02
+head_to_head NC,SSO aroon switches a year,0.3,0.3006997804610318,True,0.075
+head_to_head NC,SSO sma CAGR,0.1373,0.13262597654794028,True,0.005
+head_to_head NC,SSO sma max drawdown,-0.6176,-0.619213971784108,True,0.03
+head_to_head NC,SSO sma time in,0.783,0.7829503630756988,True,0.02
+head_to_head NC,SSO sma switches a year,1.4,1.4032656421514818,True,0.35
+head_to_head NC,SSO bh CAGR,0.1385,0.1335589230511418,True,0.005
+head_to_head NC,SSO bh max drawdown,-0.8873,-0.8932596168210942,True,0.03
+head_to_head NC,SSO Aroon - SMA200,0.01938,0.019687272020938937,True,0.005
+head_to_head NC,SSO P(Aroon ahead),0.8512,0.861,True,0.05
+head_to_head NC,UPRO aroon CAGR,0.1793,0.17400336685648465,False,0.005
+head_to_head NC,UPRO aroon max drawdown,-0.8039,-0.804375199197194,True,0.03
+head_to_head NC,UPRO aroon time in,0.849,0.8487018800358102,True,0.02
+head_to_head NC,UPRO aroon switches a year,0.3,0.3006997804610318,True,0.075
+head_to_head NC,UPRO sma CAGR,0.1598,0.1544310294488489,False,0.005
+head_to_head NC,UPRO sma max drawdown,-0.8096,-0.8104399036663508,True,0.03
+head_to_head NC,UPRO sma time in,0.783,0.7829503630756988,True,0.02
+head_to_head NC,UPRO sma switches a year,1.4,1.4032656421514818,True,0.35
+head_to_head NC,UPRO bh CAGR,0.129,0.12314787403366445,False,0.005
+head_to_head NC,UPRO bh max drawdown,-0.9832,-0.9845390515453932,True,0.03
+head_to_head NC,UPRO Aroon - SMA200,0.01683,0.016949920891963764,True,0.005
+head_to_head NC,UPRO P(Aroon ahead),0.7316,0.7348,True,0.05
+head_to_head NC,QQQ aroon CAGR,0.1729,0.1724774483528717,True,0.005
+head_to_head NC,QQQ aroon max drawdown,-0.3993,-0.39932650660641833,True,0.03
+head_to_head NC,QQQ aroon time in,0.846,0.8460161145926589,True,0.02
+head_to_head NC,QQQ aroon switches a year,0.25,0.25058315038419315,True,0.0625
+head_to_head NC,QQQ sma CAGR,0.1307,0.12934569691046205,True,0.005
+head_to_head NC,QQQ sma max drawdown,-0.3649,-0.3652021362497795,True,0.03
+head_to_head NC,QQQ sma time in,0.758,0.7576842733512384,True,0.02
+head_to_head NC,QQQ sma switches a year,2.43,2.4306565587266737,True,0.6075
+head_to_head NC,QQQ bh CAGR,0.1482,0.14824310802777307,True,0.005
+head_to_head NC,QQQ bh max drawdown,-0.8297,-0.8297113741378204,True,0.03
+head_to_head NC,QQQ Aroon - SMA200,0.03727,0.038182297654750265,True,0.005
+head_to_head NC,QQQ P(Aroon ahead),0.9948,0.994,True,0.05
+head_to_head NC,QLD aroon CAGR,0.2589,0.2533694388947272,False,0.005
+head_to_head NC,QLD aroon max drawdown,-0.718,-0.7247259988702026,True,0.03
+head_to_head NC,QLD aroon time in,0.846,0.8460161145926589,True,0.02
+head_to_head NC,QLD aroon switches a year,0.25,0.25058315038419315,True,0.0625
+head_to_head NC,QLD sma CAGR,0.1853,0.1798376215669657,False,0.005
+head_to_head NC,QLD sma max drawdown,-0.6804,-0.6839732446395943,True,0.03
+head_to_head NC,QLD sma time in,0.758,0.7576842733512384,True,0.02
+head_to_head NC,QLD sma switches a year,2.43,2.4306565587266737,True,0.6075
+head_to_head NC,QLD bh CAGR,0.1763,0.17085255617405903,False,0.005
+head_to_head NC,QLD bh max drawdown,-0.9889,-0.9895019911380571,True,0.03
+head_to_head NC,QLD Aroon - SMA200,0.06209,0.06230798212123314,True,0.005
+head_to_head NC,QLD P(Aroon ahead),0.9844,0.986,True,0.05
+head_to_head NC,TQQQ aroon CAGR,0.2971,0.2912250807968195,False,0.005
+head_to_head NC,TQQQ aroon max drawdown,-0.9194,-0.9224470431818308,True,0.03
+head_to_head NC,TQQQ aroon time in,0.846,0.8460161145926589,True,0.02
+head_to_head NC,TQQQ aroon switches a year,0.25,0.25058315038419315,True,0.0625
+head_to_head NC,TQQQ sma CAGR,0.2055,0.19989419602135627,False,0.005
+head_to_head NC,TQQQ sma max drawdown,-0.8615,-0.8630040410949982,True,0.03
+head_to_head NC,TQQQ sma time in,0.758,0.7576842733512384,True,0.02
+head_to_head NC,TQQQ sma switches a year,2.43,2.4306565587266737,True,0.6075
+head_to_head NC,TQQQ bh CAGR,0.1356,0.1300818593592188,False,0.005
+head_to_head NC,TQQQ bh max drawdown,-0.9998,-0.9998035782718608,True,0.03
+head_to_head NC,TQQQ Aroon - SMA200,0.07598,0.07609649261288211,True,0.005
+head_to_head NC,TQQQ P(Aroon ahead),0.9616,0.9634,True,0.05
+head_to_head E1,SPY aroon CAGR,0.1152,0.11375081896191697,True,0.005
+head_to_head E1,SPY aroon max drawdown,-0.3369,-0.3369411207727223,True,0.03
+head_to_head E1,SPY aroon time in,0.89,0.8895749228211827,True,0.02
+head_to_head E1,SPY aroon switches a year,0.36,0.3584982823490921,True,0.09
+head_to_head E1,SPY sma CAGR,0.105,0.1029005120484352,True,0.005
+head_to_head E1,SPY sma max drawdown,-0.1841,-0.1857001938335746,True,0.03
+head_to_head E1,SPY sma time in,0.841,0.8408928995488008,True,0.02
+head_to_head E1,SPY sma switches a year,1.55,1.5534925568460658,True,0.3875
+head_to_head E1,SPY bh CAGR,0.1427,0.14171814186472265,True,0.005
+head_to_head E1,SPY bh max drawdown,-0.3369,-0.33694112077274163,True,0.03
+head_to_head E1,SPY Aroon - SMA200,0.00923,0.00982999565494978,True,0.005
+head_to_head E1,SPY P(Aroon ahead),0.7702,0.7842,True,0.05
+head_to_head E1,SSO aroon CAGR,0.1776,0.17478086261831027,True,0.005
+head_to_head E1,SSO aroon max drawdown,-0.5934,-0.593410572808466,True,0.03
+head_to_head E1,SSO aroon time in,0.89,0.8895749228211827,True,0.02
+head_to_head E1,SSO aroon switches a year,0.36,0.3584982823490921,True,0.09
+head_to_head E1,SSO sma CAGR,0.1701,0.16645659109028776,True,0.005
+head_to_head E1,SSO sma max drawdown,-0.3635,-0.36479549402636624,True,0.03
+head_to_head E1,SSO sma time in,0.841,0.8408928995488008,True,0.02
+head_to_head E1,SSO sma switches a year,1.55,1.5534925568460658,True,0.3875
+head_to_head E1,SSO bh CAGR,0.2294,0.22711157825038364,True,0.005
+head_to_head E1,SSO bh max drawdown,-0.5934,-0.5934105728084927,True,0.03
+head_to_head E1,SSO Aroon - SMA200,0.00639,0.007130594972513506,True,0.005
+head_to_head E1,SSO P(Aroon ahead),0.603,0.6208,True,0.05
+head_to_head E1,UPRO aroon CAGR,0.2203,0.21605316889350631,True,0.005
+head_to_head E1,UPRO aroon max drawdown,-0.7682,-0.7681683368592189,True,0.03
+head_to_head E1,UPRO aroon time in,0.89,0.8895749228211827,True,0.02
+head_to_head E1,UPRO aroon switches a year,0.36,0.3584982823490921,True,0.09
+head_to_head E1,UPRO sma CAGR,0.2297,0.2246757780430675,False,0.005
+head_to_head E1,UPRO sma max drawdown,-0.5092,-0.5102285643683048,True,0.03
+head_to_head E1,UPRO sma time in,0.841,0.8408928995488008,True,0.02
+head_to_head E1,UPRO sma switches a year,1.55,1.5534925568460658,True,0.3875
+head_to_head E1,UPRO bh CAGR,0.294,0.2904928480038431,True,0.005
+head_to_head E1,UPRO bh max drawdown,-0.7682,-0.7681683368592452,True,0.03
+head_to_head E1,UPRO Aroon - SMA200,-0.00765,-0.007035065881911072,True,0.005
+head_to_head E1,UPRO P(Aroon ahead),0.4218,0.4286,True,0.05
+head_to_head E1,QQQ aroon CAGR,0.1866,0.1855673940201037,True,0.005
+head_to_head E1,QQQ aroon max drawdown,-0.2856,-0.2855937206746698,True,0.03
+head_to_head E1,QQQ aroon time in,0.934,0.9344573735454761,True,0.02
+head_to_head E1,QQQ aroon switches a year,0.12,0.11949942744969735,True,0.03
+head_to_head E1,QQQ sma CAGR,0.1319,0.12971804232615836,True,0.005
+head_to_head E1,QQQ sma max drawdown,-0.2527,-0.2556902217936927,True,0.03
+head_to_head E1,QQQ sma time in,0.834,0.8342436475896462,True,0.02
+head_to_head E1,QQQ sma switches a year,2.15,2.1509896940945525,True,0.5375
+head_to_head E1,QQQ bh CAGR,0.1908,0.18997488489047698,True,0.005
+head_to_head E1,QQQ bh max drawdown,-0.3512,-0.35122525634444474,True,0.03
+head_to_head E1,QQQ Aroon - SMA200,0.04833,0.04939567298773166,True,0.005
+head_to_head E1,QQQ P(Aroon ahead),0.9746,0.9834,True,0.05
+head_to_head E1,QLD aroon CAGR,0.3198,0.3177111254063629,True,0.005
+head_to_head E1,QLD aroon max drawdown,-0.5172,-0.5171541790178531,True,0.03
+head_to_head E1,QLD aroon time in,0.934,0.9344573735454761,True,0.02
+head_to_head E1,QLD aroon switches a year,0.12,0.11949942744969735,True,0.03
+head_to_head E1,QLD sma CAGR,0.2195,0.21630988051645025,True,0.005
+head_to_head E1,QLD sma max drawdown,-0.4504,-0.45259418256982964,True,0.03
+head_to_head E1,QLD sma time in,0.834,0.8342436475896462,True,0.02
+head_to_head E1,QLD sma switches a year,2.15,2.1509896940945525,True,0.5375
+head_to_head E1,QLD bh CAGR,0.3207,0.31877003491847944,True,0.005
+head_to_head E1,QLD bh max drawdown,-0.6368,-0.6368447156137486,True,0.03
+head_to_head E1,QLD Aroon - SMA200,0.08227,0.08329792666972531,True,0.005
+head_to_head E1,QLD P(Aroon ahead),0.9578,0.9628,True,0.05
+head_to_head E1,TQQQ aroon CAGR,0.4224,0.4189148968510117,True,0.005
+head_to_head E1,TQQQ aroon max drawdown,-0.6992,-0.6992207356007143,True,0.03
+head_to_head E1,TQQQ aroon time in,0.934,0.9344573735454761,True,0.02
+head_to_head E1,TQQQ aroon switches a year,0.12,0.11949942744969735,True,0.03
+head_to_head E1,TQQQ sma CAGR,0.2864,0.28180538534885646,True,0.005
+head_to_head E1,TQQQ sma max drawdown,-0.6009,-0.6024735468958438,True,0.03
+head_to_head E1,TQQQ sma time in,0.834,0.8342436475896462,True,0.02
+head_to_head E1,TQQQ sma switches a year,2.15,2.1509896940945525,True,0.5375
+head_to_head E1,TQQQ bh CAGR,0.4126,0.4092521047002198,True,0.005
+head_to_head E1,TQQQ bh max drawdown,-0.8165,-0.8165267393758061,True,0.03
+head_to_head E1,TQQQ Aroon - SMA200,0.10575,0.10687515082878513,True,0.005
+head_to_head E1,TQQQ P(Aroon ahead),0.9316,0.9358,True,0.05
+head_to_head M3,SPY aroon CAGR,0.1093,0.10903456442383043,True,0.005
+head_to_head M3,SPY aroon max drawdown,-0.3369,-0.33694112077274757,True,0.03
+head_to_head M3,SPY aroon time in,0.765,0.7649616194552,True,0.02
+head_to_head M3,SPY aroon switches a year,0.43,0.42739293236601916,True,0.1075
+head_to_head M3,SPY sma CAGR,0.1083,0.10753757481273653,True,0.005
+head_to_head M3,SPY sma max drawdown,-0.3331,-0.3337475033232556,True,0.03
+head_to_head M3,SPY sma time in,0.751,0.7514435160654847,True,0.02
+head_to_head M3,SPY sma switches a year,1.38,1.3847531008659022,True,0.345
+head_to_head M3,SPY bh CAGR,0.1084,0.10840837494572408,True,0.005
+head_to_head M3,SPY bh max drawdown,-0.5514,-0.5514127407662395,True,0.03
+head_to_head M3,SPY Aroon - SMA200,0.00087,0.0013515032502702596,True,0.005
+head_to_head M3,SPY P(Aroon ahead),0.53,0.56,True,0.05
+head_to_head M3,SSO aroon CAGR,0.1361,0.1312694839815367,True,0.005
+head_to_head M3,SSO aroon max drawdown,-0.6051,-0.6061045785169383,True,0.03
+head_to_head M3,SSO aroon time in,0.765,0.7649616194552,True,0.02
+head_to_head M3,SSO aroon switches a year,0.43,0.42739293236601916,True,0.1075
+head_to_head M3,SSO sma CAGR,0.1403,0.13480442721992847,False,0.005
+head_to_head M3,SSO sma max drawdown,-0.6176,-0.6192139717841321,True,0.03
+head_to_head M3,SSO sma time in,0.751,0.7514435160654847,True,0.02
+head_to_head M3,SSO sma switches a year,1.38,1.3847531008659022,True,0.345
+head_to_head M3,SSO bh CAGR,0.1158,0.1094416017302995,False,0.005
+head_to_head M3,SSO bh max drawdown,-0.8873,-0.8932596168210964,True,0.03
+head_to_head M3,SSO Aroon - SMA200,-0.0037,-0.0031147148751377793,True,0.005
+head_to_head M3,SSO P(Aroon ahead),0.4034,0.4132,True,0.05
+head_to_head M3,UPRO aroon CAGR,0.1433,0.1378161586129827,False,0.005
+head_to_head M3,UPRO aroon max drawdown,-0.8039,-0.8043751991972198,True,0.03
+head_to_head M3,UPRO aroon time in,0.765,0.7649616194552,True,0.02
+head_to_head M3,UPRO aroon switches a year,0.43,0.42739293236601916,True,0.1075
+head_to_head M3,UPRO sma CAGR,0.1581,0.15202971201970206,False,0.005
+head_to_head M3,UPRO sma max drawdown,-0.8096,-0.8104399036663734,True,0.03
+head_to_head M3,UPRO sma time in,0.751,0.7514435160654847,True,0.02
+head_to_head M3,UPRO sma switches a year,1.38,1.3847531008659022,True,0.345
+head_to_head M3,UPRO bh CAGR,0.0929,0.08596905811325328,False,0.005
+head_to_head M3,UPRO bh max drawdown,-0.9832,-0.9845390515453939,True,0.03
+head_to_head M3,UPRO Aroon - SMA200,-0.0128,-0.012336616364758947,True,0.005
+head_to_head M3,UPRO P(Aroon ahead),0.2754,0.2876,True,0.05
+head_to_head P1,SPY aroon CAGR,0.0881,0.08776266538069667,True,0.005
+head_to_head P1,SPY aroon max drawdown,-0.3289,-0.3288567416754177,True,0.03
+head_to_head P1,SPY aroon time in,0.66,0.6604073838319542,True,0.02
+head_to_head P1,SPY aroon switches a year,0.68,0.6801675977653632,True,0.17
+head_to_head P1,SPY sma CAGR,0.1128,0.11131417745554817,True,0.005
+head_to_head P1,SPY sma max drawdown,-0.3292,-0.32952754936213213,True,0.03
+head_to_head P1,SPY sma time in,0.718,0.7180140038192234,True,0.02
+head_to_head P1,SPY sma switches a year,1.24,1.2403056194544857,True,0.31
+head_to_head P1,SPY bh CAGR,0.0984,0.09845059978693606,True,0.005
+head_to_head P1,SPY bh max drawdown,-0.4486,-0.4485993619508514,True,0.03
+head_to_head P1,SPY Aroon - SMA200,-0.02212,-0.02118732148091689,True,0.005
+head_to_head P1,SPY P(Aroon ahead),0.0194,0.0318,True,0.05
+head_to_head P1,SSO aroon CAGR,0.0765,0.06993898166770851,False,0.005
+head_to_head P1,SSO aroon max drawdown,-0.6051,-0.6061045785169383,True,0.03
+head_to_head P1,SSO aroon time in,0.66,0.6604073838319542,True,0.02
+head_to_head P1,SSO aroon switches a year,0.68,0.6801675977653632,True,0.17
+head_to_head P1,SSO sma CAGR,0.1252,0.11606827221978232,False,0.005
+head_to_head P1,SSO sma max drawdown,-0.589,-0.589745461828896,True,0.03
+head_to_head P1,SSO sma time in,0.718,0.7180140038192234,True,0.02
+head_to_head P1,SSO sma switches a year,1.24,1.2403056194544857,True,0.31
+head_to_head P1,SSO bh CAGR,0.0773,0.06798267265147939,False,0.005
+head_to_head P1,SSO bh max drawdown,-0.7651,-0.7686308042475227,True,0.03
+head_to_head P1,SSO Aroon - SMA200,-0.04333,-0.04132199013971128,True,0.005
+head_to_head P1,SSO P(Aroon ahead),0.0144,0.0238,True,0.05
+head_to_head P1,UPRO aroon CAGR,0.0491,0.04248282588765928,False,0.005
+head_to_head P1,UPRO aroon max drawdown,-0.8039,-0.8043751991972198,True,0.03
+head_to_head P1,UPRO aroon time in,0.66,0.6604073838319542,True,0.02
+head_to_head P1,UPRO aroon switches a year,0.68,0.6801675977653632,True,0.17
+head_to_head P1,UPRO sma CAGR,0.1217,0.11152992569126496,False,0.005
+head_to_head P1,UPRO sma max drawdown,-0.7803,-0.7807693310501943,True,0.03
+head_to_head P1,UPRO sma time in,0.718,0.7180140038192234,True,0.02
+head_to_head P1,UPRO sma switches a year,1.24,1.2403056194544857,True,0.31
+head_to_head P1,UPRO bh CAGR,0.0327,0.023432269443679488,False,0.005
+head_to_head P1,UPRO bh max drawdown,-0.9132,-0.917650022180348,True,0.03
+head_to_head P1,UPRO Aroon - SMA200,-0.06468,-0.06210415405773078,True,0.005
+head_to_head P1,UPRO P(Aroon ahead),0.011,0.0186,True,0.05
+eras_gap,SPY 1986-89,0.05508,,,0.005
+eras_gap,SPY 1990s,0.04275,0.04894989265729088,False,0.005
+eras_gap,SPY 2000-02,0.01053,0.010875013849745652,True,0.005
+eras_gap,SPY 2003-09,-0.02825,-0.03035844747167671,True,0.005
+eras_gap,SPY 2010s,0.0052,0.006134482019150456,True,0.005
+eras_gap,SPY 2020-26,0.01522,0.018102857476579803,True,0.005
+eras_gap,SSO 1986-89,0.08704,,,0.005
+eras_gap,SSO 1990s,0.07899,0.09130045346668081,False,0.005
+eras_gap,SSO 2000-02,0.02105,0.02027100976907581,True,0.005
+eras_gap,SSO 2003-09,-0.05926,-0.06606653469896528,False,0.005
+eras_gap,SSO 2010s,0.00356,0.0048706334707144805,True,0.005
+eras_gap,SSO 2020-26,0.01059,0.013598380804778154,True,0.005
+eras_gap,UPRO 1986-89,0.09975,,,0.005
+eras_gap,UPRO 1990s,0.112,0.13258178485769467,False,0.005
+eras_gap,UPRO 2000-02,0.03144,0.02784606037539772,True,0.005
+eras_gap,UPRO 2003-09,-0.09007,-0.10480504207053576,False,0.005
+eras_gap,UPRO 2010s,-0.00467,-0.0051852578715303466,True,0.005
+eras_gap,UPRO 2020-26,-0.01206,-0.013768745235941626,True,0.005
+eras_gap,QQQ 1986-89,0.09294,,,0.005
+eras_gap,QQQ 1990s,0.06102,0.07746280275288586,False,0.005
+eras_gap,QQQ 2000-02,0.01584,0.016499624833869242,True,0.005
+eras_gap,QQQ 2003-09,-0.03522,-0.03736154339082076,True,0.005
+eras_gap,QQQ 2010s,0.08118,0.08993194710255481,False,0.005
+eras_gap,QQQ 2020-26,0.0015,0.002508316756256068,True,0.005
+eras_gap,QLD 1986-89,0.15354,,,0.005
+eras_gap,QLD 1990s,0.11149,0.15247401021192442,False,0.005
+eras_gap,QLD 2000-02,0.0185,0.016101581092891615,True,0.005
+eras_gap,QLD 2003-09,-0.06679,-0.07189443550546848,False,0.005
+eras_gap,QLD 2010s,0.15444,0.17846220053184791,False,0.005
+eras_gap,QLD 2020-26,-0.01644,-0.021162426426477365,True,0.005
+eras_gap,TQQQ 1986-89,0.18451,,,0.005
+eras_gap,TQQQ 1990s,0.15623,0.22840900886263804,False,0.005
+eras_gap,TQQQ 2000-02,0.0103,0.0075165241688399664,True,0.005
+eras_gap,TQQQ 2003-09,-0.10536,-0.11508473386486584,False,0.005
+eras_gap,TQQQ 2010s,0.22213,0.2657330886182818,False,0.005
+eras_gap,TQQQ 2020-26,-0.0466,-0.0661781282062206,False,0.005
+eras_vs_bh,SPY_Aroon 1986-89,0.0,,,0.005
+eras_vs_bh,SPY_Aroon 1990s,0.0,-4.218847493575595e-15,True,0.005
+eras_vs_bh,SPY_Aroon 2000-02,0.1465,0.14701318795255203,True,0.005
+eras_vs_bh,SPY_Aroon 2003-09,0.0044,0.008744105868761176,True,0.005
+eras_vs_bh,SPY_Aroon 2010s,-0.035,-0.03515039617200855,True,0.005
+eras_vs_bh,SPY_Aroon 2020-26,-0.0164,-0.016536774431600287,True,0.005
+eras_vs_bh,SPY_Aroon 2003-26,-0.0177,-0.016503927115231187,True,0.005
+eras_vs_bh,SPY_Aroon Nov 1986-2026,0.0026,0.002343100567318901,True,0.005
+eras_vs_bh,SPY_SMA200 1986-89,-0.0605,,,0.005
+eras_vs_bh,SPY_SMA200 1990s,-0.0482,-0.0489498926572951,True,0.005
+eras_vs_bh,SPY_SMA200 2000-02,0.136,0.13613817410280638,True,0.005
+eras_vs_bh,SPY_SMA200 2003-09,0.0352,0.039102553340437884,True,0.005
+eras_vs_bh,SPY_SMA200 2010s,-0.0407,-0.041284878191159,True,0.005
+eras_vs_bh,SPY_SMA200 2020-26,-0.0335,-0.03463963190818009,True,0.005
+eras_vs_bh,SPY_SMA200 2003-26,-0.0156,-0.014939322890272111,True,0.005
+eras_vs_bh,SPY_SMA200 Nov 1986-2026,-0.0133,-0.014173068448936954,True,0.005
+eras_vs_bh,SSO_Aroon 1986-89,0.0,,,0.005
+eras_vs_bh,SSO_Aroon 1990s,0.0,-4.218847493575595e-15,True,0.005
+eras_vs_bh,SSO_Aroon 2000-02,0.2959,0.3015959444133539,False,0.005
+eras_vs_bh,SSO_Aroon 2003-09,0.0493,0.05894657375864165,False,0.005
+eras_vs_bh,SSO_Aroon 2010s,-0.0704,-0.0701320820279665,True,0.005
+eras_vs_bh,SSO_Aroon 2020-26,-0.0245,-0.024597642272199405,True,0.005
+eras_vs_bh,SSO_Aroon 2003-26,-0.019,-0.015706716681362032,True,0.005
+eras_vs_bh,SSO_Aroon Nov 1986-2026,0.0209,0.021381830710228922,True,0.005
+eras_vs_bh,SSO_SMA200 1986-89,-0.0923,,,0.005
+eras_vs_bh,SSO_SMA200 1990s,-0.0928,-0.09130045346668503,True,0.005
+eras_vs_bh,SSO_SMA200 2000-02,0.2763,0.2813249346442781,False,0.005
+eras_vs_bh,SSO_SMA200 2003-09,0.1167,0.12501310845760694,False,0.005
+eras_vs_bh,SSO_SMA200 2010s,-0.0745,-0.07500271549868098,True,0.005
+eras_vs_bh,SSO_SMA200 2020-26,-0.0371,-0.03819602307697756,True,0.005
+eras_vs_bh,SSO_SMA200 2003-26,-0.0034,-0.0010447607148245108,True,0.005
+eras_vs_bh,SSO_SMA200 Nov 1986-2026,-0.0011,-0.0009334207637650138,True,0.005
+eras_vs_bh,UPRO_Aroon 1986-89,0.0,,,0.005
+eras_vs_bh,UPRO_Aroon 1990s,0.0,-7.105427357601002e-15,True,0.005
+eras_vs_bh,UPRO_Aroon 2000-02,0.4143,0.4209031122292768,False,0.005
+eras_vs_bh,UPRO_Aroon 2003-09,0.1208,0.13431018727270638,False,0.005
+eras_vs_bh,UPRO_Aroon 2010s,-0.107,-0.106773197199173,True,0.005
+eras_vs_bh,UPRO_Aroon 2020-26,-0.0264,-0.026434549882646374,True,0.005
+eras_vs_bh,UPRO_Aroon 2003-26,-0.007,-0.0018756752015056666,False,0.005
+eras_vs_bh,UPRO_Aroon Nov 1986-2026,0.0504,0.050881655221737265,True,0.005
+eras_vs_bh,UPRO_SMA200 1986-89,-0.0964,,,0.005
+eras_vs_bh,UPRO_SMA200 1990s,-0.1349,-0.13258178485770178,True,0.005
+eras_vs_bh,UPRO_SMA200 2000-02,0.3872,0.39305705185387907,False,0.005
+eras_vs_bh,UPRO_SMA200 2003-09,0.2265,0.23911522934324214,False,0.005
+eras_vs_bh,UPRO_SMA200 2010s,-0.1013,-0.10158793932764265,True,0.005
+eras_vs_bh,UPRO_SMA200 2020-26,-0.0115,-0.012665804646704748,True,0.005
+eras_vs_bh,UPRO_SMA200 2003-26,0.0327,0.03716149205639163,True,0.005
+eras_vs_bh,UPRO_SMA200 Nov 1986-2026,0.0308,0.03129912859902961,True,0.005
+eras_vs_bh,QQQ_Aroon 1986-89,0.0,,,0.005
+eras_vs_bh,QQQ_Aroon 1990s,0.0,-5.773159728050814e-15,True,0.005
+eras_vs_bh,QQQ_Aroon 2000-02,0.3392,0.33535664373291263,True,0.005
+eras_vs_bh,QQQ_Aroon 2003-09,-0.0549,-0.04894254029758427,False,0.005
+eras_vs_bh,QQQ_Aroon 2010s,-0.0,8.881784197001252e-16,True,0.005
+eras_vs_bh,QQQ_Aroon 2020-26,-0.0108,-0.01093207392578499,True,0.005
+eras_vs_bh,QQQ_Aroon 2003-26,-0.0204,-0.018547703685338535,True,0.005
+eras_vs_bh,QQQ_Aroon Nov 1986-2026,0.0247,0.02424692011760432,True,0.005
+eras_vs_bh,QQQ_SMA200 1986-89,-0.0976,,,0.005
+eras_vs_bh,QQQ_SMA200 1990s,-0.0759,-0.07746280275289164,True,0.005
+eras_vs_bh,QQQ_SMA200 2000-02,0.3239,0.3188570188990434,False,0.005
+eras_vs_bh,QQQ_SMA200 2003-09,-0.0167,-0.011580996906763508,False,0.005
+eras_vs_bh,QQQ_SMA200 2010s,-0.0886,-0.08993194710255392,True,0.005
+eras_vs_bh,QQQ_SMA200 2020-26,-0.0126,-0.013440390682041059,True,0.005
+eras_vs_bh,QQQ_SMA200 2003-26,-0.0461,-0.04530259939322834,True,0.005
+eras_vs_bh,QQQ_SMA200 Nov 1986-2026,-0.0175,-0.01890706034594203,True,0.005
+eras_vs_bh,QLD_Aroon 1986-89,0.0,,,0.005
+eras_vs_bh,QLD_Aroon 1990s,0.0,-5.773159728050814e-15,True,0.005
+eras_vs_bh,QLD_Aroon 2000-02,0.5538,0.5417053037880436,False,0.005
+eras_vs_bh,QLD_Aroon 2003-09,-0.0618,-0.04788865023679989,False,0.005
+eras_vs_bh,QLD_Aroon 2010s,0.0,8.881784197001252e-16,True,0.005
+eras_vs_bh,QLD_Aroon 2020-26,-0.0021,-0.0022967663902688784,True,0.005
+eras_vs_bh,QLD_Aroon 2003-26,-0.0218,-0.017194329676725628,True,0.005
+eras_vs_bh,QLD_Aroon Nov 1986-2026,0.0826,0.0825613376060712,True,0.005
+eras_vs_bh,QLD_SMA200 1986-89,-0.1511,,,0.005
+eras_vs_bh,QLD_SMA200 1990s,-0.1549,-0.1524740102119302,True,0.005
+eras_vs_bh,QLD_SMA200 2000-02,0.5382,0.525603722695152,False,0.005
+eras_vs_bh,QLD_SMA200 2003-09,0.0122,0.02400578526866859,False,0.005
+eras_vs_bh,QLD_SMA200 2010s,-0.1775,-0.17846220053184703,True,0.005
+eras_vs_bh,QLD_SMA200 2020-26,0.0199,0.018865660036208487,True,0.005
+eras_vs_bh,QLD_SMA200 2003-26,-0.0646,-0.061300161251779395,True,0.005
+eras_vs_bh,QLD_SMA200 Nov 1986-2026,0.0089,0.008989781632211313,True,0.005
+eras_vs_bh,TQQQ_Aroon 1986-89,0.0,,,0.005
+eras_vs_bh,TQQQ_Aroon 1990s,0.0,-9.547918011776346e-15,True,0.005
+eras_vs_bh,TQQQ_Aroon 2000-02,0.5778,0.5572634248810832,False,0.005
+eras_vs_bh,TQQQ_Aroon 2003-09,-0.0499,-0.02904351614829148,False,0.005
+eras_vs_bh,TQQQ_Aroon 2010s,-0.0,2.0650148258027912e-14,True,0.005
+eras_vs_bh,TQQQ_Aroon 2020-26,0.0236,0.02321294723787215,True,0.005
+eras_vs_bh,TQQQ_Aroon 2003-26,-0.0122,-0.004682662781047897,False,0.005
+eras_vs_bh,TQQQ_Aroon Nov 1986-2026,0.1616,0.16122990781156687,True,0.005
+eras_vs_bh,TQQQ_SMA200 1986-89,-0.1656,,,0.005
+eras_vs_bh,TQQQ_SMA200 1990s,-0.2316,-0.2284090088626476,True,0.005
+eras_vs_bh,TQQQ_SMA200 2000-02,0.5708,0.5497469007122432,False,0.005
+eras_vs_bh,TQQQ_SMA200 2003-09,0.0676,0.08604121771657436,False,0.005
+eras_vs_bh,TQQQ_SMA200 2010s,-0.2652,-0.26573308861826117,True,0.005
+eras_vs_bh,TQQQ_SMA200 2020-26,0.091,0.08939107544409275,True,0.005
+eras_vs_bh,TQQQ_SMA200 2003-26,-0.0602,-0.05406982998061838,False,0.005
+eras_vs_bh,TQQQ_SMA200 Nov 1986-2026,0.0699,0.0698486969918235,True,0.005
+grid,TQQQ SMA200 to cash CAGR,0.2055,0.19989419602135627,False,0.005
+grid,"TQQQ (180, 60) CAGR",0.2971,0.2912250807968195,False,0.005
+grid,TQQQ share beating the SMA200,0.4333,0.43333333333333335,True,0.1
+grid,"TQQQ rank of (180, 60)",1.0,1.0,True,2.0
+grid,TQQQ median gap,-0.0092,-0.008998032456854377,True,0.005
+grid,UPRO SMA200 to cash CAGR,0.1581,0.15202971201970206,False,0.005
+grid,"UPRO (180, 60) CAGR",0.1433,0.1378161586129827,False,0.005
+grid,UPRO share beating the SMA200,0.1333,0.16666666666666666,True,0.1
+grid,"UPRO rank of (180, 60)",10.0,10.0,True,2.0
+grid,UPRO median gap,-0.0189,-0.01852594771576377,True,0.005
+rules NA,A_FULL_SITE CAGR after tax,0.311,0.30345112269489793,False,0.005
+rules NA,A_FULL_SITE max drawdown,-0.895,-0.8943961679780956,True,0.03
+rules NA,A_CASH CAGR after tax,0.268,0.25912470640705276,False,0.005
+rules NA,A_CASH max drawdown,-0.934,-0.9365271361025854,True,0.03
+rules NA,A_SQQQ CAGR after tax,0.183,0.17393397176204406,False,0.005
+rules NA,A_SQQQ max drawdown,-0.992,-0.9926726109543698,True,0.03
+rules NA,A_SQQQ_VOL CAGR after tax,0.217,0.21061029222972327,False,0.005
+rules NA,A_SQQQ_RSI CAGR after tax,0.254,0.24376517704130674,False,0.005
+rules NA,TQQQ_BH CAGR after tax,0.122,0.11192717899243852,False,0.005
+rules NA,TQQQ_BH max drawdown,-1.0,-0.9998035782718607,True,0.03
+rules NA,NDX_SMA CAGR after tax,0.195,0.18892346348397424,False,0.005
+rules NA,NDX_SMA max drawdown,-0.849,-0.8501852907587248,True,0.03
+rules NA,OURS CAGR after tax,0.149,0.14352058309715243,False,0.005
+rules NA,OURS max drawdown,-0.793,-0.7934330970860615,True,0.03
+rules NA,A_QQQ CAGR after tax,0.158,0.1553778564423678,True,0.005
+rules NA,A_QQQ max drawdown,-0.4,-0.4003987810632089,True,0.03
+rules NA,A_QLD CAGR after tax,0.237,0.22804245769337772,False,0.005
+rules NA,A_QLD max drawdown,-0.77,-0.7742410141158375,True,0.03
+rules NA,QQQ_BH CAGR after tax,0.144,0.13887246238538342,False,0.005
+rules NA,QQQ_BH max drawdown,-0.83,-0.8297113741378201,True,0.03
+rules S1,A_FULL_SITE CAGR after tax,0.259,0.24290985414205157,False,0.005
+rules S1,A_FULL_SITE max drawdown,-0.895,-0.8943961679780956,True,0.03
+rules S1,A_CASH CAGR after tax,0.185,0.1730286620258319,False,0.005
+rules S1,A_CASH max drawdown,-0.923,-0.9257315491749594,True,0.03
+rules S1,A_SQQQ CAGR after tax,0.064,0.048876295453273544,False,0.005
+rules S1,A_SQQQ max drawdown,-0.992,-0.9919886697430639,True,0.03
+rules S1,A_SQQQ_VOL CAGR after tax,0.127,0.11359666050538753,False,0.005
+rules S1,A_SQQQ_RSI CAGR after tax,0.166,0.1477793056829897,False,0.005
+rules S1,TQQQ_BH CAGR after tax,-0.021,-0.023600300608182634,True,0.005
+rules S1,TQQQ_BH max drawdown,-1.0,-0.9998035782718236,True,0.03
+rules S1,NDX_SMA CAGR after tax,0.144,0.13457387540416454,False,0.005
+rules S1,NDX_SMA max drawdown,-0.829,-0.8298874448801028,True,0.03
+rules S1,OURS CAGR after tax,0.16,0.15743140880323447,True,0.005
+rules S1,OURS max drawdown,-0.585,-0.5846415100524571,True,0.03
+rules S1,A_QQQ CAGR after tax,0.116,0.11031360073046347,False,0.005
+rules S1,QQQ_BH CAGR after tax,0.088,0.08237109894183758,False,0.005
+rules E1,A_FULL_SITE CAGR after tax,0.444,0.4350096159594983,False,0.005
+rules E1,A_FULL_SITE max drawdown,-0.673,-0.6728087409229474,True,0.03
+rules E1,A_CASH CAGR after tax,0.409,0.394775672143868,False,0.005
+rules E1,A_CASH max drawdown,-0.699,-0.6992207356007143,True,0.03
+rules E1,A_SQQQ CAGR after tax,0.351,0.3375245753113332,False,0.005
+rules E1,A_SQQQ max drawdown,-0.832,-0.8319352074254469,True,0.03
+rules E1,A_SQQQ_VOL CAGR after tax,0.324,0.3160873138771896,False,0.005
+rules E1,A_SQQQ_RSI CAGR after tax,0.469,0.4534155407301923,False,0.005
+rules E1,TQQQ_BH CAGR after tax,0.413,0.3956394067080491,False,0.005
+rules E1,TQQQ_BH max drawdown,-0.817,-0.8165267393758061,True,0.03
+rules E1,NDX_SMA CAGR after tax,0.247,0.2402525594985527,False,0.005
+rules E1,NDX_SMA max drawdown,-0.633,-0.6328471457381146,True,0.03
+rules E1,OURS CAGR after tax,0.211,0.20513921784435987,False,0.005
+rules E1,OURS max drawdown,-0.585,-0.584641510052457,True,0.03
+rules E1,A_QQQ CAGR after tax,0.177,0.16959725677891613,False,0.005
+rules E1,QQQ_BH CAGR after tax,0.191,0.17911423091837153,False,0.005
+vs_ours S1,S_IEF_UPRO - base CAGR gap,-0.02,-0.023278983350988512,True,0.005
+vs_ours M3,S_IEF_UPRO - base CAGR gap,-0.007,-0.008510792647307986,True,0.005
+vs_ours P1,S_IEF_UPRO - base CAGR gap,-0.055,-0.053756157861455524,True,0.005
+vs_ours P1,S_IEF_UPRO P(better),0.02,0.0212,True,0.05
+portfolio_M1,A_FULL_SITE cost 2x gap,0.031,0.03382077675040951,True,0.005
+portfolio_M1,A_FULL_SITE cost 3x gap,0.0306,0.03336039107637623,True,0.005
+portfolio_M1,A_FULL_SITE last 12 months,0.0777,0.0904177817710627,False,0.005
+portfolio_M1,A_FULL_SITE last 3 months,-0.0208,-0.009195629796252791,False,0.005
+portfolio_M1,A_FULL_SITE PBO,0.315,0.2648018648018648,False,0.05
+portfolio_M1,A_FULL_SITE gates passed,4.0,4.0,True,1.0
+portfolio_M1,A_FULL_SITE CAGR gap,0.0315,0.030113017212000787,True,0.005
+portfolio_M1,A_FULL_SITE P(better),0.99,0.9902,True,0.05
+portfolio_M1,S_IEF_UPRO cost 2x gap,-0.0027,-0.0035144560566007232,True,0.005
+portfolio_M1,S_IEF_UPRO cost 3x gap,-0.0025,-0.003309259490501759,True,0.005
+portfolio_M1,S_IEF_UPRO last 12 months,0.0497,0.03971788107869571,False,0.005
+portfolio_M1,S_IEF_UPRO last 3 months,0.0009,-0.008561992006206795,False,0.005
+portfolio_M1,S_IEF_UPRO PBO,0.315,0.2648018648018648,False,0.05
+portfolio_M1,S_IEF_UPRO gates passed,3.0,2.0,True,1.0
+portfolio_M1,A_FULL_SITE CAGR after tax,0.178,0.17267861734394566,False,0.005
+portfolio_M1,A_FULL_SITE max drawdown,-0.429,-0.42991582771629266,True,0.03
+portfolio_M1,OURS CAGR after tax,0.1421,0.1383965058040748,True,0.005
+portfolio_M1,OURS max drawdown,-0.405,-0.4047118724253211,True,0.03
+post,page claim CAGR,0.405,0.40520725894332,True,0.01
+post,page claim max drawdown,-0.855,-0.8565062633334074,True,0.03
+post,page buy-and-hold CAGR,0.201,0.20688202701492076,True,0.01
+post,sensitivity none,0.405,0.40520725894332,True,0.01
+post,sensitivity next_close,0.386,0.38616541857153486,True,0.01
+post,sensitivity financing_on,0.32,0.3197132775094367,True,0.01
+post,sensitivity site_defaults,0.381,0.3805352117551619,True,0.01
+post,sensitivity site_next_close,0.353,0.3530401832984944,True,0.01
+post,full strategy before tax CAGR (from 1986-07),0.345,0.3385589387451997,False,0.005
+post,full strategy before tax max drawdown,-0.89,-0.8904802755748016,True,0.03
+post,short leg cost (points a year),0.09,0.0851907346450087,True,0.02
