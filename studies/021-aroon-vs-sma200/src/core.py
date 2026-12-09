@@ -341,7 +341,8 @@ def era_log_gap(a: pd.Series, b: pd.Series, start, end) -> float | None:
     if era_cagr(a, start, end) is None or era_cagr(b, start, end) is None:
         return None
     lo, hi = (None if start is None else pd.Timestamp(str(start))), (None if end is None else pd.Timestamp(str(end)))
-    return float(load_018().delta_annual(monthly_gap(a.loc[lo:hi], b.loc[lo:hi])))
+    first = 0 if lo is None else max(int(a.index.searchsorted(lo)) - 1, 0)           # from the close before the era: the first session's return is the era's
+    return float(load_018().delta_annual(monthly_gap(a.iloc[first:].loc[:hi], b.iloc[first:].loc[:hi])))
 
 
 def monthly_gap(a: pd.Series, b: pd.Series) -> np.ndarray:

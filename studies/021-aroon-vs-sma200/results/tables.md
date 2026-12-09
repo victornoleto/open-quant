@@ -42,14 +42,14 @@
 | TQQQ | 29.1% | 20.0% | 13.0% | -92% | -86% | -100% | 85% / 76% | 0.25 / 2.43 |
 
 <!-- t_h2h_gap -->
-| fund | gap CAGR (pts) | gap, monthly (pts) | P(Aroon ahead) | gap after tax (pts) | P after tax | to the end of data (pts) | P to the end |
-|---|---|---|---|---|---|---|---|
-| SPY | +1.7 | +1.5 | 0.94 | +1.7 | 0.93 | +1.7 | 0.95 |
-| SSO | +2.2 | +2.0 | 0.86 | +2.3 | 0.88 | +2.3 | 0.87 |
-| UPRO | +2.0 | +1.7 | 0.73 | +2.1 | 0.78 | +2.0 | 0.75 |
-| QQQ | +4.3 | +3.8 | 0.99 | +4.3 | 0.99 | +4.3 | 0.99 |
-| QLD | +7.4 | +6.2 | 0.99 | +7.1 | 0.99 | +7.2 | 0.99 |
-| TQQQ | +9.1 | +7.6 | 0.96 | +8.6 | 0.97 | +8.8 | 0.96 |
+| fund | gap CAGR (pts) | gap, monthly (pts) | P(Aroon ahead) | gap after tax, CAGR (pts) | gap after tax, monthly (pts) | P after tax | to the end of data (pts) | P to the end |
+|---|---|---|---|---|---|---|---|---|
+| SPY | +1.7 | +1.5 | 0.94 | +1.8 | +1.7 | 0.93 | +1.7 | 0.95 |
+| SSO | +2.2 | +2.0 | 0.86 | +2.5 | +2.3 | 0.88 | +2.3 | 0.87 |
+| UPRO | +2.0 | +1.7 | 0.73 | +2.4 | +2.1 | 0.78 | +2.0 | 0.75 |
+| QQQ | +4.3 | +3.8 | 0.99 | +4.8 | +4.3 | 0.99 | +4.3 | 0.99 |
+| QLD | +7.4 | +6.2 | 0.99 | +8.2 | +7.1 | 0.99 | +7.2 | 0.99 |
+| TQQQ | +9.1 | +7.6 | 0.96 | +10.1 | +8.6 | 0.97 | +8.8 | 0.96 |
 
 <!-- t_eras -->
 | fund | 1990s | 2000-02 | 2003-09 | 2010s | 2020-26 | 2003-26 | all |
@@ -355,6 +355,9 @@
 | vs_ours M3 | 1 | 1 | 0 |
 | vs_ours P1 | 2 | 2 | 0 |
 | portfolio_M1 | 18 | 11 | 7 |
+| rules NA deferred sale | 11 | 7 | 4 |
+| rules S1 deferred sale | 10 | 4 | 6 |
+| rules E1 deferred sale | 10 | 10 | 0 |
 | raw head_to_head NC | 18 | 18 | 0 |
 | raw head_to_head E1 | 18 | 17 | 1 |
 | raw head_to_head M3 | 9 | 9 | 0 |
@@ -427,6 +430,16 @@
 | portfolio_M1 | S_IEF_UPRO last 3 months | 0.0009 | -0.0086 | -0.0095 |
 | portfolio_M1 | S_IEF_UPRO PBO | 0.3150 | 0.2648 | -0.0502 |
 | portfolio_M1 | A_FULL_SITE CAGR after tax | 0.1780 | 0.1727 | -0.0053 |
+| rules NA deferred sale | A_SQQQ CAGR, sale deferred | 0.1830 | 0.1776 | -0.0054 |
+| rules NA deferred sale | A_SQQQ_RSI CAGR, sale deferred | 0.2540 | 0.2482 | -0.0058 |
+| rules NA deferred sale | TQQQ_BH CAGR, sale deferred | 0.1220 | 0.1164 | -0.0056 |
+| rules NA deferred sale | A_QLD CAGR, sale deferred | 0.2370 | 0.2315 | -0.0055 |
+| rules S1 deferred sale | A_FULL_SITE CAGR, sale deferred | 0.2590 | 0.2482 | -0.0108 |
+| rules S1 deferred sale | A_CASH CAGR, sale deferred | 0.1850 | 0.1786 | -0.0064 |
+| rules S1 deferred sale | A_SQQQ CAGR, sale deferred | 0.0640 | 0.0538 | -0.0102 |
+| rules S1 deferred sale | A_SQQQ_VOL CAGR, sale deferred | 0.1270 | 0.1181 | -0.0089 |
+| rules S1 deferred sale | A_SQQQ_RSI CAGR, sale deferred | 0.1660 | 0.1540 | -0.0120 |
+| rules S1 deferred sale | NDX_SMA CAGR, sale deferred | 0.1440 | 0.1377 | -0.0063 |
 | raw head_to_head E1 | UPRO sma CAGR | 0.2297 | 0.2247 | -0.0050 |
 | raw rules NA | QQQ_BH CAGR after tax | 0.1440 | 0.1389 | -0.0051 |
 | raw rules S1 | A_FULL_SITE CAGR after tax | 0.2590 | 0.2455 | -0.0135 |

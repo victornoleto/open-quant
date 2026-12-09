@@ -97,7 +97,7 @@ def test_the_ledger_counts_the_registered_family():
 
 def test_the_parity_cells_are_recomputed_from_their_own_tolerance():
     p = SUMMARY["parity"]
-    assert p["n"] == len(p["cells"]) == 576
+    assert p["n"] == len(p["cells"]) == 607
     for c in p["cells"]:
         if c["rebuilt"] is None:
             assert c["within"] is None
@@ -113,7 +113,9 @@ def test_the_parity_cells_are_recomputed_from_their_own_tolerance():
     assert not any(v is False for k in ("eras_gap", "eras_vs_bh") for v in by[k])
     assert sum(bool(v) for k in by if k.startswith("raw head_to_head") for v in by[k]) == 53 and sum(v is False for k in by if k.startswith("raw head_to_head") for v in by[k]) == 1
     assert sum(v is False for k in ("head_to_head NC", "head_to_head E1", "head_to_head M3", "head_to_head P1") for v in by[k]) == 21
-    assert sum(v is False for k in by if not k.startswith("raw") for v in by[k]) == 61 and sum(v is False for k in by if k.startswith("raw") for v in by[k]) == 20
+    assert sum(v is False for k in by if not k.startswith("raw") and "deferred" not in k for v in by[k]) == 61 and sum(v is False for k in by if k.startswith("raw") for v in by[k]) == 20
+    # the final liquidation, not the ratio, is what separates E1's after-tax cells from the legacy's: with the sale deferred none is outside; NA keeps 4 and S1 6
+    assert not any(v is False for v in by["rules E1 deferred sale"]) and sum(v is False for v in by["rules NA deferred sale"]) == 4 and sum(v is False for v in by["rules S1 deferred sale"]) == 6
 
 
 def test_the_tables_are_rebuilt_from_the_summary():

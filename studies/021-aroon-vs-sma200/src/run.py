@@ -275,7 +275,7 @@ def rules_block(w: World, tag: str, cols, start: str, end: str | None, rules, co
     base = cs["BASE"].after_tax
     for n in names:
         c = cs[n]
-        row = {"after_tax": head(c.after_tax, R.cash), "pre_tax": head(c.gross, R.cash), "growth_10k": float(c.after_tax.iloc[-1])}
+        row = {"after_tax": head(c.after_tax, R.cash), "deferred": head(c.net, R.cash), "pre_tax": head(c.gross, R.cash), "growth_10k": float(c.after_tax.iloc[-1])}
         if n != "BASE":
             row["vs_base"] = gap_stats(c.after_tax, base)
             row["vs_base_pre_tax"] = gap_stats(c.gross, cs["BASE"].gross)
@@ -632,6 +632,11 @@ def parity(s: dict) -> dict:
         post = m1[c]
         pcell(cells, "portfolio_M1", f"{c} CAGR after tax", post["cagr"], got["rows"][k]["cagr"], "cagr")
         pcell(cells, "portfolio_M1", f"{c} max drawdown", post["max_drawdown"], got["rows"][k]["max_drawdown"], "max_drawdown")
+    # the after-tax cells with the final sale deferred (the convention of studies 013 to 018): isolates the final liquidation from the rest of the difference to the legacy's tax mode
+    for win, rows in P["rules"].items():
+        for name, post in rows.items():
+            got = s["rules"][win]["rows"][{"OURS": "BASE"}.get(name, name)]["deferred"]
+            pcell(cells, f"rules {win} deferred sale", f"{name} CAGR, sale deferred", post["cagr"], got["cagr"], "cagr")
     # the same cells on the raw simulation series (no expense ratio before launch, as the legacy took them)
     raw = s["raw"]
     for win, rows in P["head_to_head"].items():
@@ -708,9 +713,9 @@ def t_h2h_gap(s: dict) -> str:
     for f, r in s["head_to_head"]["NC"]["funds"].items():
         e = s["head_to_head"]["NC_end"]["funds"][f]
         rows.append({"fund": f, "gap CAGR (pts)": pp(r["Aroon"]["cagr"] - r["SMA200"]["cagr"]), "gap, monthly (pts)": pp(r["aroon_sma"]["gap"]), "P(Aroon ahead)": f"{r['aroon_sma']['p']:.2f}",
-                     "gap after tax (pts)": pp(r["aroon_sma_after_tax"]["gap"]), "P after tax": f"{r['aroon_sma_after_tax']['p']:.2f}", "to the end of data (pts)": pp(e["Aroon"]["cagr"] - e["SMA200"]["cagr"]),
+                     "gap after tax, CAGR (pts)": pp(r["Aroon"]["cagr_after_tax"] - r["SMA200"]["cagr_after_tax"]), "gap after tax, monthly (pts)": pp(r["aroon_sma_after_tax"]["gap"]), "P after tax": f"{r['aroon_sma_after_tax']['p']:.2f}", "to the end of data (pts)": pp(e["Aroon"]["cagr"] - e["SMA200"]["cagr"]),
                      "P to the end": f"{e['aroon_sma']['p']:.2f}"})
-    return tb(rows, ["fund", "gap CAGR (pts)", "gap, monthly (pts)", "P(Aroon ahead)", "gap after tax (pts)", "P after tax", "to the end of data (pts)", "P to the end"])
+    return tb(rows, ["fund", "gap CAGR (pts)", "gap, monthly (pts)", "P(Aroon ahead)", "gap after tax, CAGR (pts)", "gap after tax, monthly (pts)", "P after tax", "to the end of data (pts)", "P to the end"])
 
 
 def t_eras(s: dict) -> str:
@@ -984,7 +989,7 @@ def figures(s: dict, extra: dict) -> None:
     cand = s["portfolio"]["MAIN"]["candidates"]
     z = pd.DataFrame({c: [1.0 if v["gates"]["passes"][k] else 0.0 for k in cols] for c, v in cand.items()}, index=cols).T
     txt = pd.DataFrame({c: ["✓ pass" if v["gates"]["passes"][k] else "✗ fail" for k in cols] for c, v in cand.items()}, index=cols).T
-    _save(charts.heatmap(z, title="The seven gates on the difference against the base slice, in the portfolio", subtitle="Dark with ✓: pass; light with ✗: fail. The last two columns monitor only", text=txt), "fig11-gates.png")
+    _save(charts.heatmap(z, title="The seven gates of each candidate against the base slice, in the portfolio", subtitle="Dark with ✓: pass; light with ✗: fail. The PBO reads the 16 columns of the 15 rules and the base, the others the difference curve; the last two monitor only", text=txt), "fig11-gates.png")
 
 
 def csvs(s: dict) -> None:
