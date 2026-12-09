@@ -59,7 +59,7 @@ def test_the_numbers_the_report_quotes():
     tt = SUMMARY["telltale"]["NDX"]["strategies"]
     assert tt["X3_BH"]["telltale"]["20"]["p_gt1"] == pytest.approx(0.275, abs=2e-3) and tt["AROON_X3"]["end_since_warmup"] > tt["R08"]["end_since_warmup"] > tt["TAT-NDX200"]["end_since_warmup"] > 1 > tt["X3_BH"]["end_since_warmup"]
     r = SUMMARY["rules"]["STAND"]["rows"]
-    assert r["BASE"]["after_tax"]["cagr"] == pytest.approx(0.1492, abs=5e-4) and r["REARM_T20D120"]["after_tax"]["cagr"] == pytest.approx(0.2475, abs=5e-4) and r["QUAD_K2"]["after_tax"]["max_drawdown"] == pytest.approx(-0.592, abs=2e-3)
+    assert r["BASE"]["after_tax"]["cagr"] == pytest.approx(0.1492, abs=5e-4) and r["REARM_T20D120"]["after_tax"]["cagr"] == pytest.approx(0.2405, abs=5e-4) and r["QUAD_K2"]["after_tax"]["max_drawdown"] == pytest.approx(-0.592, abs=2e-3)
     o = SUMMARY["octa_lags"]["OCTA_K6_TQQQ"]
     assert o["0"]["pre_tax"] == pytest.approx(0.3379, abs=5e-4) and o["1"]["pre_tax"] == pytest.approx(0.1991, abs=5e-4)
     assert SUMMARY["calibration"]["rules"]["OCTA_K6_TQQQ"]["cagr"] == pytest.approx(0.3774, abs=5e-4)

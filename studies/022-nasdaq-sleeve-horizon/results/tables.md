@@ -249,8 +249,8 @@
 | BASE | 14.9% | -79% | 0.50 | 17.1% | 1.4 | 2,949,210 | — | — |
 | LRS_UPRO | 11.3% | -80% | 0.41 | 13.1% | 5.8 | 804,842 | -3.1 | 0.04 |
 | QUAD_K2 | 21.4% | -59% | 0.63 | 24.5% | 9.1 | 27,953,429 | +5.7 | 0.87 |
-| REARM_T35D60 | 23.4% | -63% | 0.62 | 27.0% | 13.2 | 55,029,846 | +7.4 | 0.93 |
-| REARM_T20D120 | 24.8% | -64% | 0.63 | 28.4% | 13.4 | 84,675,726 | +8.6 | 0.95 |
+| REARM_T35D60 | 22.7% | -63% | 0.62 | 26.0% | 13.2 | 42,320,966 | +6.7 | 0.91 |
+| REARM_T20D120 | 24.1% | -64% | 0.63 | 27.6% | 13.4 | 67,347,452 | +7.9 | 0.94 |
 | OCTA_K6_QLD | 15.1% | -67% | 0.49 | 17.9% | 21.4 | 3,175,480 | +0.2 | 0.50 |
 | OCTA_K6_TQQQ | 16.8% | -75% | 0.49 | 19.9% | 21.4 | 5,771,076 | +1.7 | 0.59 |
 | TAT-NDX200 | 17.9% | -85% | 0.52 | 20.4% | 2.4 | 8,445,959 | +2.6 | 0.67 |
@@ -266,8 +266,8 @@
 | BASE | 15.0% | +0.0 | 15.5% | +0.0 | 16.9% / 17.1% |
 | LRS_UPRO | 15.5% | +0.5 | 9.8% | -5.7 | 17.5% / 10.8% |
 | QUAD_K2 | 39.5% | +24.5 | 13.3% | -2.2 | 44.6% / 15.2% |
-| REARM_T35D60 | 42.7% | +27.7 | 14.8% | -0.6 | 48.2% / 17.1% |
-| REARM_T20D120 | 42.9% | +27.9 | 16.6% | +1.1 | 48.4% / 19.0% |
+| REARM_T35D60 | 40.1% | +25.1 | 14.8% | -0.6 | 45.1% / 17.1% |
+| REARM_T20D120 | 40.5% | +25.5 | 16.6% | +1.1 | 45.7% / 19.0% |
 | OCTA_K6_QLD | 28.8% | +13.8 | 8.9% | -6.5 | 33.1% / 10.6% |
 | OCTA_K6_TQQQ | 32.4% | +17.4 | 9.9% | -5.5 | 37.0% / 11.9% |
 | TAT-NDX200 | 29.2% | +14.2 | 12.9% | -2.6 | 32.1% / 14.7% |
@@ -283,8 +283,8 @@
 | BASE | 14.9% | 13.8% | 14.8% | 14.6% |
 | LRS_UPRO | 11.3% | 10.8% | 10.7% | 10.1% |
 | QUAD_K2 | 21.4% | 20.0% | 20.4% | 19.4% |
-| REARM_T35D60 | 23.4% | 23.5% | 22.3% | 21.1% |
-| REARM_T20D120 | 24.8% | 24.8% | 23.5% | 22.3% |
+| REARM_T35D60 | 22.7% | 22.7% | 21.5% | 20.3% |
+| REARM_T20D120 | 24.1% | 24.1% | 22.8% | 21.6% |
 | OCTA_K6_QLD | 15.1% | 14.6% | 12.9% | 10.7% |
 | OCTA_K6_TQQQ | 16.8% | 16.1% | 14.5% | 12.2% |
 | TAT-NDX200 | 17.9% | 16.0% | 17.6% | 17.4% |
@@ -306,8 +306,8 @@
 |---|---|---|---|---|
 | LRS_UPRO | 16.6% | 16.4% | -71.6% | -71.2% |
 | QUAD_K2 | 29.8% | 31.1% | -63.4% | -64.5% |
-| REARM_T35D60 | 33.7% | 36.7% | -55.7% | -55.5% |
-| REARM_T20D120 | 36.7% | 39.0% | -55.7% | -55.5% |
+| REARM_T35D60 | 32.7% | 36.7% | -55.7% | -55.5% |
+| REARM_T20D120 | 35.8% | 39.0% | -55.7% | -55.5% |
 | OCTA_K6_QLD | 30.2% | 32.0% | -58.6% | -57.8% |
 | OCTA_K6_TQQQ | 37.7% | 40.3% | -65.0% | -64.2% |
 
@@ -461,8 +461,8 @@
 | aroon extension mc E1 20y | 3 | 3 | 0 |
 | aroon extension mc C4a 20y | 3 | 3 | 0 |
 | aroon extension mc C7 20y | 3 | 3 | 0 |
-| calibration (the post's convention) | 24 | 17 | 7 |
-| rules alone, to the parity cut | 35 | 26 | 9 |
+| calibration (the post's convention) | 24 | 19 | 5 |
+| rules alone, to the parity cut | 35 | 31 | 4 |
 | rules alone, era_1986_1999 | 7 | 0 | 7 |
 | rules alone, era_2000_2026 | 7 | 2 | 5 |
 | rules alone, same close | 2 | 0 | 2 |
@@ -478,64 +478,57 @@
 | mc C3 20y | X2_BH P(above the 1x index) | 0.6056 | 0.5438 | -0.0618 |
 | mc C3 20y | MIX-50 P(above the 1x index) | 0.6116 | 0.5402 | -0.0714 |
 | mc C6 20y | X2_BH P(above the 1x index) | 0.0801 | 0.1521 | +0.0720 |
-| mc C6 20y | X2_BH median ratio | 1.0000 | 1.6595 | +0.6595 |
+| mc C6 20y | X2_BH median ratio | - | x1.66 the legacy | - |
 | mc C6 20y | X2_BH P(below the capital) | 0.6598 | 0.5147 | -0.1451 |
-| mc C6 20y | X3_BH median ratio | 1.0000 | 3.0111 | +2.0111 |
+| mc C6 20y | X3_BH median ratio | - | x3.01 the legacy | - |
 | mc C6 20y | X3_BH P(below the capital) | 0.8769 | 0.7697 | -0.1072 |
 | mc C6 20y | TAT-NDX200 P(above the 1x index) | 0.1109 | 0.1636 | +0.0527 |
-| mc C6 20y | TAT-NDX200 median ratio | 1.0000 | 1.5895 | +0.5895 |
+| mc C6 20y | TAT-NDX200 median ratio | - | x1.59 the legacy | - |
 | mc C6 20y | TAT-NDX200 P(below the capital) | 0.7605 | 0.6285 | -0.1320 |
-| mc C6 20y | R08 median ratio | 1.0000 | 1.5001 | +0.5001 |
+| mc C6 20y | R08 median ratio | - | x1.50 the legacy | - |
 | mc C6 20y | R08 P(below the capital) | 0.7175 | 0.5847 | -0.1328 |
 | mc C6 20y | MIX-50 P(above the 1x index) | 0.2830 | 0.4165 | +0.1335 |
-| mc C6 20y | MIX-50 median ratio | 1.0000 | 1.3040 | +0.3040 |
+| mc C6 20y | MIX-50 median ratio | - | x1.30 the legacy | - |
 | mc C6 20y | MIX-50 P(below the capital) | 0.4364 | 0.2771 | -0.1593 |
 | mc C6 20y | MIX-50 median max drawdown | -0.8639 | -0.8281 | +0.0358 |
-| mc C6 20y | TAT-SMA200 median ratio | 1.0000 | 1.2314 | +0.2314 |
+| mc C6 20y | TAT-SMA200 median ratio | - | x1.23 the legacy | - |
 | mc C6 20y | TAT-SMA200 P(below the capital) | 0.6594 | 0.5099 | -0.1495 |
 | mc C6 20y | P(R08 above TAT-NDX200) | 0.7378 | 0.6814 | -0.0564 |
-| mc E1 20y | X3_BH median ratio | 1.0000 | 0.8325 | -0.1675 |
+| mc E1 20y | X3_BH median ratio | - | x0.83 the legacy | - |
 | mc monthly C3 20y | X2_BH P(above the 1x index) | 0.6537 | 0.5963 | -0.0574 |
 | mc monthly C3 20y | MIX-50 P(above the 1x index) | 0.6433 | 0.5782 | -0.0651 |
 | hmm | stationary share of the crash state | 0.1837 | 0.0810 | -0.1027 |
 | hmm | stationary share of the crash state, doubled | 0.3094 | 0.1512 | -0.1582 |
 | windows SPX 30y | X2_BH share of windows above the 1x index | 0.7136 | 0.5716 | -0.1420 |
-| windows SPX 20y | X3_BH median ratio | 1.0000 | 0.8360 | -0.1640 |
-| telltale NDX | X2_BH final ratio to the 1x index (log ratio) | 0.0000 | -0.3446 | -0.3446 |
-| telltale NDX | X3_BH final ratio to the 1x index (log ratio) | 0.0000 | -0.5351 | -0.5351 |
-| telltale NDX | TAT-NDX200 final ratio to the 1x index (log ratio) | 0.0000 | 0.3407 | +0.3407 |
-| telltale NDX | R08 final ratio to the 1x index (log ratio) | 0.0000 | 0.7881 | +0.7881 |
-| telltale NDX | TAT-SMA200 final ratio to the 1x index (log ratio) | 0.0000 | 0.4971 | +0.4971 |
-| telltale SPX | X2_BH final ratio to the 1x index (log ratio) | 0.0000 | -0.7374 | -0.7374 |
-| telltale SPX | X3_BH final ratio to the 1x index (log ratio) | 0.0000 | -0.8658 | -0.8658 |
-| telltale SPX | TAT-NDX200 final ratio to the 1x index (log ratio) | 0.0000 | 1.2066 | +1.2066 |
-| telltale SPX | R08 final ratio to the 1x index (log ratio) | 0.0000 | 1.7406 | +1.7406 |
-| telltale SPX | TAT-SMA200 final ratio to the 1x index (log ratio) | 0.0000 | 1.2066 | +1.2066 |
+| windows SPX 20y | X3_BH median ratio | - | x0.84 the legacy | - |
+| telltale NDX | X2_BH final ratio to the 1x index | - | x0.71 the legacy | - |
+| telltale NDX | X3_BH final ratio to the 1x index | - | x0.59 the legacy | - |
+| telltale NDX | TAT-NDX200 final ratio to the 1x index | - | x1.41 the legacy | - |
+| telltale NDX | R08 final ratio to the 1x index | - | x2.20 the legacy | - |
+| telltale NDX | TAT-SMA200 final ratio to the 1x index | - | x1.64 the legacy | - |
+| telltale SPX | X2_BH final ratio to the 1x index | - | x0.48 the legacy | - |
+| telltale SPX | X3_BH final ratio to the 1x index | - | x0.42 the legacy | - |
+| telltale SPX | TAT-NDX200 final ratio to the 1x index | - | x3.34 the legacy | - |
+| telltale SPX | R08 final ratio to the 1x index | - | x5.70 the legacy | - |
+| telltale SPX | TAT-SMA200 final ratio to the 1x index | - | x3.34 the legacy | - |
 | calibration (the post's convention) | QUAD_K2 CAGR against the post's number | 0.3106 | 0.2984 | -0.0122 |
-| calibration (the post's convention) | REARM_T35D60 CAGR, legacy rebuild | 0.3271 | 0.3370 | +0.0099 |
-| calibration (the post's convention) | REARM_T35D60 CAGR against the post's number | 0.3666 | 0.3370 | -0.0296 |
-| calibration (the post's convention) | REARM_T20D120 CAGR, legacy rebuild | 0.3582 | 0.3671 | +0.0089 |
-| calibration (the post's convention) | REARM_T20D120 CAGR against the post's number | 0.3901 | 0.3671 | -0.0230 |
+| calibration (the post's convention) | REARM_T35D60 CAGR against the post's number | 0.3666 | 0.3272 | -0.0394 |
+| calibration (the post's convention) | REARM_T20D120 CAGR against the post's number | 0.3901 | 0.3583 | -0.0318 |
 | calibration (the post's convention) | OCTA_K6_QLD CAGR against the post's number | 0.3205 | 0.3017 | -0.0188 |
 | calibration (the post's convention) | OCTA_K6_TQQQ CAGR against the post's number | 0.4026 | 0.3774 | -0.0252 |
 | rules alone, to the parity cut | OURS CAGR after tax | 0.1603 | 0.1550 | -0.0053 |
 | rules alone, to the parity cut | LRS_UPRO CAGR after tax | 0.1299 | 0.1219 | -0.0080 |
 | rules alone, to the parity cut | LRS_UPRO CAGR after tax, sale deferred | 0.1299 | 0.1237 | -0.0062 |
 | rules alone, to the parity cut | LRS_UPRO CAGR before tax | 0.1484 | 0.1407 | -0.0077 |
-| rules alone, to the parity cut | REARM_T35D60 CAGR after tax | 0.2393 | 0.2452 | +0.0059 |
-| rules alone, to the parity cut | REARM_T35D60 CAGR after tax, sale deferred | 0.2393 | 0.2457 | +0.0064 |
-| rules alone, to the parity cut | REARM_T35D60 CAGR before tax | 0.2749 | 0.2813 | +0.0064 |
-| rules alone, to the parity cut | REARM_T20D120 CAGR after tax, sale deferred | 0.2535 | 0.2589 | +0.0054 |
-| rules alone, to the parity cut | REARM_T20D120 CAGR before tax | 0.2904 | 0.2957 | +0.0053 |
 | rules alone, era_1986_1999 | OURS CAGR after tax | 0.1609 | 0.1500 | -0.0109 |
 | rules alone, era_2000_2026 | OURS CAGR after tax | 0.1600 | 0.1546 | -0.0054 |
 | rules alone, era_1986_1999 | LRS_UPRO CAGR after tax | 0.1675 | 0.1548 | -0.0127 |
 | rules alone, era_2000_2026 | LRS_UPRO CAGR after tax | 0.1108 | 0.0976 | -0.0132 |
 | rules alone, era_1986_1999 | QUAD_K2 CAGR after tax | 0.4116 | 0.3946 | -0.0170 |
 | rules alone, era_2000_2026 | QUAD_K2 CAGR after tax | 0.1418 | 0.1329 | -0.0089 |
-| rules alone, era_1986_1999 | REARM_T35D60 CAGR after tax | 0.4106 | 0.4271 | +0.0165 |
+| rules alone, era_1986_1999 | REARM_T35D60 CAGR after tax | 0.4106 | 0.4006 | -0.0100 |
 | rules alone, era_2000_2026 | REARM_T35D60 CAGR after tax | 0.1604 | 0.1482 | -0.0122 |
-| rules alone, era_1986_1999 | REARM_T20D120 CAGR after tax | 0.4157 | 0.4286 | +0.0129 |
+| rules alone, era_1986_1999 | REARM_T20D120 CAGR after tax | 0.4157 | 0.4054 | -0.0103 |
 | rules alone, era_2000_2026 | REARM_T20D120 CAGR after tax | 0.1785 | 0.1661 | -0.0124 |
 | rules alone, era_1986_1999 | OCTA_K6_QLD CAGR after tax | 0.3004 | 0.2882 | -0.0122 |
 | rules alone, era_1986_1999 | OCTA_K6_TQQQ CAGR after tax | 0.3385 | 0.3244 | -0.0141 |
@@ -572,7 +565,7 @@
 | H6 | TAT-NDX200, 20y: P(C2a) < P(C1) < P(C2b) | C2a 0.37, C1 0.50, C2b 0.63 | holds |
 | H7 | C4a, TQQQ held, 20y: P <= 0.35 | P 0.21 | holds |
 | H8 | 20y telltale: P(TQQQ held) <= 0.40 and P(TAT-NDX200) >= 0.90 | TQQQ held 0.27, TAT-NDX200 1.00 | holds |
-| H9 | 1986-99: each of 5 Nasdaq rules >= +10 pts over the base; 2000 on: none above +2.5 pts | 1986-99: QUAD_K2 +24.5, REARM_T35D60 +27.7, REARM_T20D120 +27.9, OCTA_K6_QLD +13.8, OCTA_K6_TQQQ +17.4; 2000 on: QUAD_K2 -2.2, REARM_T35D60 -0.6, REARM_T20D120 +1.1, OCTA_K6_QLD -6.5, OCTA_K6_TQQQ -5.5 | holds |
+| H9 | 1986-99: each of 5 Nasdaq rules >= +10 pts over the base; 2000 on: none above +2.5 pts | 1986-99: QUAD_K2 +24.5, REARM_T35D60 +25.1, REARM_T20D120 +25.5, OCTA_K6_QLD +13.8, OCTA_K6_TQQQ +17.4; 2000 on: QUAD_K2 -2.2, REARM_T35D60 -0.6, REARM_T20D120 +1.1, OCTA_K6_QLD -6.5, OCTA_K6_TQQQ -5.5 | holds |
 | H10 | OCTA_K6_TQQQ before tax: delay 0 less delay 1 >= 5 pts | delay 0 33.8%, delay 1 19.9%: +13.9 pts | holds |
 | H11 | no candidate passes the frozen swap rule in P | QUAD_K2 P 0.34, REARM_T35D60 P 0.49, REARM_T20D120 P 0.67, OCTA_K6_QLD P 0.14, OCTA_K6_TQQQ P 0.32, TAT-NDX200 P 0.57, R08 P 0.79, AROON_X3 P 0.65 | holds |
 | H12 | C1, 20y: P(AROON_X3 above TAT-NDX200) < 0.90 | P 0.43 | holds |

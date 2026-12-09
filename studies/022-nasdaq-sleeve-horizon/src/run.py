@@ -916,7 +916,14 @@ def t_parity(s: dict) -> str:
 
 
 def t_parity_outside(s: dict) -> str:
-    rows = [{"step": c["step"], "cell": c["cell"], "legacy": f"{c['post']:.4f}", "rebuilt": f"{c['rebuilt']:.4f}", "diff": f"{c['rebuilt'] - c['post']:+.4f}"} for c in s["parity"]["outside"]]
+    """A cell on a ratio basis is stored against the legacy's value (the median ratio as 1 and the rebuilt ratio to it, the final ratio of the telltale as 0 and the log of that ratio): it prints as "x the legacy"."""
+    rows = []
+    for c in s["parity"]["outside"]:
+        if "ratio" in c["cell"] and c["post"] in (0.0, 1.0):
+            factor = float(np.exp(c["rebuilt"])) if c["post"] == 0.0 else c["rebuilt"]        # the telltale cells hold the log of the ratio to the legacy's value
+            rows.append({"step": c["step"], "cell": c["cell"].replace(" (log ratio)", ""), "legacy": "-", "rebuilt": f"x{factor:.2f} the legacy", "diff": "-"})
+        else:
+            rows.append({"step": c["step"], "cell": c["cell"], "legacy": f"{c['post']:.4f}", "rebuilt": f"{c['rebuilt']:.4f}", "diff": f"{c['rebuilt'] - c['post']:+.4f}"})
     return tb(rows, ["step", "cell", "legacy", "rebuilt", "diff"])
 
 
