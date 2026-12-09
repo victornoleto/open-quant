@@ -1,5 +1,5 @@
 ---
-title: "A leveraged Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice"
+title: "A 3x Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice"
 slug: 022-nasdaq-sleeve-horizon
 date: 2026-12-09
 status: draft
@@ -10,7 +10,7 @@ topics: [leveraged-nasdaq, horizon, kelly, monte-carlo, telltale, rotation, qld,
 related: [002-relative-equity-vs-benchmark, 013-return-stacking-part2, 015-return-stacking-final-portfolio, 017-sleeve-verification, 020-sleeve-signal-upgrades, 021-aroon-vs-sma200]
 ---
 
-# A leveraged Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice
+# A 3x Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice
 
 **TL;DR**
 
@@ -44,7 +44,7 @@ This study rebuilds both parts on the market store and on `oq_tools.signals`, co
 - **Strategies.** Eight counted: X2_BH and X3_BH (the 2x and 3x fund held), SMA_X2, TAT-NDX200 (QQQ SMA200 ±2%: the 3x fund while on, IEF while off), R08 (TAT-NDX200 that drops to the 1x fund while the index is stretched: the distance of the price from its SMA200 in units of realised volatility goes above 1.0, and back to the 3x fund at 0.5 or below), MIX-50 (half the 3x fund, half IEF, rebalanced yearly), AROON_X2 and AROON_X3 (Aroon(180) ±60 on the 1x total return). TAT-SMA200 (the S&P fund) is the control. Every signal comes from `oq_tools.signals`; the studies 013 to 021 are loaded from their files, never copied.
 - **Part C, Kelly.** g(k) = cash + k mu - k² sigma²/2 - cost(k), k* = mu / sigma²: mu is the mean excess return of the 1x index over cash and sigma its volatility; the cost of k is the mean daily gap of the leg to k r - (k - 1) cash.
 - **Part R, the rotation rules.** QUAD_K2, REARM_T35D60, REARM_T20D120, OCTA_K6_QLD and OCTA_K6_TQQQ run on the slice alone (100% in the rule) and inside study 015's final portfolio (30% RSST, 15% JPFP, 35% GDE, 20% slice) against the base slice (SMA200 ±2% on SPYSIM into UPRO or IEF), together with the three horizon candidates TAT-NDX200, R08 and AROON_X3. LRS_UPRO, the post-style baseline, is reported and not a candidate. The swap rule is study 020's, frozen: P(CAGR above the base's) of at least 0.95 by a paired stationary bootstrap, the gates pbo, walk_forward, bootstrap and cost_stress passed on the difference curve, and a maximum drawdown no more than 2 points deeper.
-- **Counting.** 8 strategies × 2 flows (lump sum and monthly) + 6 rotation rules = 22 trials; the family `leveraged-sleeve-signal` stands at 1,069,058 with the legacy loop's 275, and the power of the gates, registered in `meta.yaml` for a Sharpe of 0.5 over 26.9 years and 1,069,058 trials, is 0.0. The deflated Sharpe is reported at the family's n, at n = 22 and at n = 16.
+- **Counting.** 8 strategies × 2 flows (lump sum and monthly) + 6 rotation rules = 22 trials; the family `leveraged-sleeve-signal` stands at 1,069,058 with the legacy loop's 275, and the power of the gates, registered in `meta.yaml` for a Sharpe of 0.5 over 26.9 years and 1,069,058 trials, is 0.0. The deflated Sharpe is reported at the family's n, at n = 22 and at n = 16. In Parts A and B the QQQ held sits on the same account as the strategies (5 bps of entry and the 15% on the final liquidation, as in the legacy); the telltale's benchmark is QQQSIM before tax.
 
 | block | configs |
 |---|---:|
@@ -387,7 +387,7 @@ The five Nasdaq rules (QUAD_K2, the two REARM, the two OCTA) are +13.8 to +25.5 
 | OCTA_K6_TQQQ | 1 | 19.9% | 16.8% | -75% |
 | OCTA_K6_TQQQ | 2 | 19.1% | 16.1% | -73% |
 
-OCTA_K6_TQQQ gives 33.8% before tax at delay 0 and 19.9% at delay 1, a loss of 13.9 points a year (H10 holds; the bar was 5). Most of the rule's published edge is the same-close execution; a market-on-close order gets close to it, so delay 0 is an upper bound and delay 1 a lower one.
+OCTA_K6_TQQQ gives 33.8% before tax at delay 0 and 19.9% at delay 1, a loss of 13.9 points a year (H10 holds; the bar was 5). Most of the rule's published edge is the same-close execution; delay 0 is an upper bound that a real account does not get, delay 1 is the base execution of this repository's studies, and delay 2 gives 19.1% before tax.
 
 **Calibration.** On the convention of the r/LETFs post the legacy compared with (no cost, no tax, delay 0, 1986-01-03 to 2026-04-17), the rules rebuilt here against the numbers the post published:
 
@@ -458,7 +458,7 @@ The decision of the frozen rule, in MAIN and in three variants:
 
 ![The decision](assets/fig07-decision.png)
 
-No candidate swaps in any window. The clauses that fail: every candidate fails P at 0.95 and the four gates; the horizon candidates and the two REARM also fail the drawdown clause (2.8 to 6.8 points deeper). The gates in MAIN, with the deflated Sharpe at the three counts:
+No candidate swaps in any window. The clauses that fail: in MAIN every candidate fails P at 0.95 and the four gates (from 2010 AROON_X3 reaches P = 0.985 and fails the gates and the drawdown clause); the horizon candidates and the two REARM also fail the drawdown clause (2.8 to 6.8 points deeper). The gates in MAIN, with the deflated Sharpe at the three counts:
 
 | candidate | pbo | dsr | walk_forward | bootstrap | cost_stress | oos_block | forward_stress | PBO | walk-forward | DSR p at n=22 | DSR p at n=16 | DSR p at the family n |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -471,7 +471,7 @@ No candidate swaps in any window. The clauses that fail: every candidate fails P
 | R08 | fail | fail | fail | fail | pass | pass | fail | 0.85 | 5 of 8 | 0.834 | 0.796 | 1.000 |
 | AROON_X3 | fail | fail | fail | fail | pass | pass | fail | 0.85 | 5 of 8 | 0.916 | 0.892 | 1.000 |
 
-R08 is the best candidate, at P = 0.79 and +0.81 points a year, and its drawdown is 2.8 points deeper. The PBO is 0.85 over the nine columns (the base and the eight candidates). The deflated Sharpe at the family's n is 1.000 for all, so no candidate survives the family's n; at n = 22 it is 0.83 (R08) to 0.99. H11 holds: the base stays.
+R08 is the best candidate, at P = 0.79 and +0.81 points a year, and its drawdown is 2.8 points deeper. The PBO is 0.85 over the nine columns (the base and the eight candidates). The p-value of the deflated Sharpe at the family's n is 1.000 for all, so no candidate survives the family's n; at n = 22 it is 0.83 (R08) to 0.99. H11 holds: the base stays.
 
 ## Robustness
 
@@ -547,7 +547,7 @@ All twelve hold: none of the registered bars was missed.
 
 ## Decision
 
-**Keep the base slice.** No candidate passes the frozen swap rule in the portfolio on MAIN, on the cut at the legacy's end, one session later or from 2010. Shadows to monitor, not recommended: R08 (the closest, P = 0.79 and a drawdown 2.8 points deeper) and REARM_T20D120 (+0.47 points a year, a drawdown 4.7 deeper). The 3x fund is not a buy-and-hold asset in this study's evidence: it ends behind QQQ in the simulations and in every 30-year window, and the Kelly arithmetic puts the best leverage at 2.
+**Keep the base slice.** No candidate passes the frozen swap rule in the portfolio on MAIN, on the cut at the legacy's end, one session later or from 2010. Shadows to monitor, not recommended: R08 (the closest, P = 0.79 and a drawdown 2.8 points deeper) and REARM_T20D120 (+0.47 points a year, a drawdown 4.7 deeper). The 3x fund is not a buy-and-hold asset in this study's evidence: it has a median ratio to QQQ of 0.84 after 20 years in C1 and ends ahead in none of the lump-sum windows of 30 years, and the Kelly arithmetic puts the best leverage at 2.
 
 ## The legacy search loop (reference only)
 
@@ -614,10 +614,10 @@ The legacy's numbers are compared cell by cell with the ones rebuilt here (toler
 The 63 cells outside, by cause (a cause marked probable was not isolated):
 
 - **The HMM** (19 cells: 17 in C6, 2 in the model's own rows). The stationary share of the crash state is 0.081 here and 0.184 in the legacy (0.151 and 0.309 with the crash entry doubled); the HMM is this study's own Baum-Welch with 8 starts, not hmmlearn, and the likelihood probably has more than one optimum (not checked). C5b stays inside the tolerance on every cell; C6 does not, and its numbers are less certain (the 3x fund: P = 0.06 here, 0.02 in the legacy).
-- **The expense ratio before launch** (probable; 17 cells: the Kelly of the S&P 4, the S&P windows 2, the 2x and the mix on C3 and its monthly version 4, the 3x median of E1 1, the slice alone to the cut for the base and LRS_UPRO 4, the same-close OCTA cells 2). The stated ratio is taken off the simulated legs before each fund's launch, 0.84% to 0.95% a year; the legacy took the simulations as built. The S&P 2x growth is 10.2% here and 10.9% in the legacy; LRS_UPRO before tax is 14.1% against 14.8% to the cut. The REARM rules, which hold the 1.2x legs, are inside the tolerance on every cell of the slice alone.
-- **The eras run on their own** (12 cells). Each era is a separate run with its own final liquidation (study 019's tax), and the legacy's `same_year_usd` tax differs; the base slice is 15.5% in 2000 to 2026 against the legacy's 16.0%. The run of an era starts in the rule's off asset (the convention of studies 019 to 021, which read the decision on the window's own sessions), so the first session of 2000, a day of -12% for UPRO and -23% for TQQQ, is spent in IEF: the base is 17.8% before tax in the separate run against 17.1% in the same period of the whole curve. That convention is declared here and was not changed; the tax and the first session are probable causes, neither isolated.
-- **The calibration** (5 cells). Every rebuilt rule is 1.2 to 3.9 points below the post's CAGR; the cells against the legacy's own rebuild are all inside the tolerance (see the calibration table above).
-- **The telltale's final ratios** (10 cells). The ordering is the legacy's (R08 above TAT-NDX200 above the 2x fund above QQQ above the 3x fund) but the magnitudes are not: here R08 ends 32.2 times QQQ against 14.6, TAT-NDX200 7.4 against 5.3 and the 3x fund 0.40 against 0.68. The cause was not isolated: the curve convention (the continuous curve before tax) and the expense ratio before launch are the candidates.
+- **The expense ratio before launch** (probable; 17 cells: the Kelly of the S&P 4, the S&P windows 2, the 2x and the mix on C3 and its monthly version 4, the 3x median of E1 1, the slice alone to the cut for the base and LRS_UPRO 4, the same-close OCTA cells 2). The stated ratio is taken off the simulated legs before each fund's launch, 0.84% to 0.95% a year; the legacy took the simulations as built. The S&P 2x growth is 10.2% here and 10.9% in the legacy; LRS_UPRO before tax is 14.1% against 14.8% to the cut. The REARM rules, which hold the 1.2x legs, are inside the tolerance on every cell of the slice alone to the parity cut (four REARM cells of the separate eras are not).
+- **The eras run on their own** (12 cells). Each era is a separate run with its own final liquidation (study 019's tax), and the legacy's `same_year_usd` tax differs; the base slice is 15.5% in 2000 to 2026 against the legacy's 16.0%. The run of an era starts in the rule's off asset (the convention of studies 019 to 021, which read the decision on the window's own sessions), so the first sessions of 2000, a day of -12% for UPRO and -21% for TQQQ (2000-01-04, the second session of 2000), is spent in IEF: the base is 17.8% before tax in the separate run against 17.1% in the same period of the whole curve. That convention is declared here and was not changed; that explains the 2000 cells only. For the 1986 to 1999 cells the probable causes are the final liquidation of each era and the expense ratio before launch (UPROSIM less 0.91% a year). None was isolated.
+- **The calibration** (5 cells). Each of the five rotation rules is 1.2 to 3.9 points below the post's CAGR (LRS_UPRO is 0.2 above); the cells against the legacy's own rebuild are all inside the tolerance (see the calibration table above).
+- **The telltale's final ratios** (10 cells). The ordering is the legacy's (R08 above TAT-NDX200 above the 2x fund above QQQ above the 3x fund) but the magnitudes are not: here R08 ends 32.2 times QQQ against 14.6, TAT-NDX200 7.4 against 5.3 and the 3x fund 0.40 against 0.68. The cause was not isolated. The expense ratio before launch explains only the 3x cell; R08 and TAT-NDX200 are above the legacy (x2.20 and x1.41), so the curve convention (the continuous curve before tax) is the only candidate for them.
 
 | step | cell | legacy | rebuilt | diff |
 |---|---|---|---|---|
@@ -688,7 +688,7 @@ The 63 cells outside, by cause (a cause marked probable was not isolated):
 Differences of method, none of which changes a verdict:
 
 - **The AR(1) filter of QUAD_K2 uses 29 pairs, not 31.** `meta.yaml` (frozen before the first run) registers `ar1_signal(QLD, 31)`; the legacy's formula reads a window of 30 returns, which is 29 pairs, and the code reproduces the legacy's states with 29 (31 diverges; the test compares the two on a synthetic path). The docstring of `oq_tools.signals.trend.ar1` says "pass n+1" and is wrong (29 pairs is `ar1_signal(px, 29)`); `tools/` is not touched here.
-- **The rearm gate reads the state from the first session with every vote ready.** The first rebuild fed it the 249 warm-up sessions of Quad K2 as off, which opened a false window of the 1.2x TQQQ in early 1987 that the legacy's gate, which ignored its undefined days, does not have; the independent validation found it. After the fix (a test, and `rearm_state` as documented in `oq_tools.signals.rearm`) the REARM calibration cells equal the legacy's (32.7% and 35.8%) and every REARM cell of the slice alone is inside the tolerance. The era of 1986 to 1999 falls from +27.7 and +27.9 points to +25.1 and +25.5 for the two REARM; MAIN, the portfolio and H11 do not change, because the false window is in 1987.
+- **The rearm gate reads the state from the first session with every vote ready.** The first rebuild fed it the 249 warm-up sessions of Quad K2 as off, which opened a false window of the 1.2x TQQQ in early 1987 that the legacy's gate, which ignored its undefined days, does not have; the independent validation found it. After the fix (a test, and `rearm_state` as documented in `oq_tools.signals.rearm`) the REARM calibration cells equal the legacy's (32.7% and 35.8%) and every REARM cell of the slice alone to the parity cut is inside the tolerance (four REARM cells of the separate eras are not). The era of 1986 to 1999 falls from +27.7 and +27.9 points to +25.1 and +25.5 for the two REARM; MAIN, the portfolio and H11 do not change, because the false window is in 1987.
 - **The engine caps the tax due at the wealth and floors the account at zero.** The first full run found a few paths of AROON_X3 in which a year's realised gain left more tax due than the wealth left after a crash (a negative account: 2, 4 and 5 of the 10,000 paths of C1 at 10, 20 and 30 years); the pro rata sale now cannot sell more than the position and the liquidated wealth is floored at 0. The fix (`4c2468e`, with its test) came before the committed results; it affects the extreme tail of the 3x strategies only, where the account is below the capital and below the benchmark either way.
 - **Four workers.** Eight processes at 1,000 paths a chunk exceed the 10 GB the run is limited to in the parametric scenarios; the numbers do not depend on the number of workers (checked).
 - **The Aroon reads the total return of the 1x fund**, as in study 021; the legacy read its own series.
@@ -716,15 +716,15 @@ Differences of method, none of which changes a verdict:
 
 ## Conclusion / what I'd run
 
-The base slice (SMA200 ±2% on SPYSIM into UPRO, IEF while off) stays. The evidence for a leveraged Nasdaq sleeve is a history with two crashes that the trend rules cut but did not avoid; the simulations that take the same rules into other histories give a probability near one half, a deeper drawdown and a result that depends on whether trends last a year. If a Nasdaq rule is monitored, it is R08 (QQQ SMA200 ±2% with the 1x fund while stretched), in a shadow account, with the rule that it replaces the base only at P of 0.95, the four gates and a drawdown within 2 points. Holding TQQQ or QLD for decades is what the Kelly arithmetic argues against (k* = 2.1, 3x below 1x), and the 2x leg is the one with the best growth.
+The base slice (SMA200 ±2% on SPYSIM into UPRO, IEF while off) stays. The evidence for a leveraged Nasdaq sleeve is a history with two crashes that the trend rules cut but did not avoid; the simulations that take the same rules into other histories give a probability near one half, a deeper drawdown and a result that depends on whether trends last a year. If a Nasdaq rule is monitored, it is R08 (QQQ SMA200 ±2% with the 1x fund while stretched), in a shadow account, with the rule that it replaces the base only at P of 0.95, the four gates and a drawdown within 2 points. Holding the 3x fund for decades is what the Kelly arithmetic argues against (k* = 2.1, so the 3x fund grows less than the 1x), and the 2x leg is the one with the best growth; QLD is that leg, and its edge over QQQ is real in the simulations (P = 0.63 after 20 years in C1) but not in the 20-year windows (28%).
 
 ## Caveats
 
 - **In-sample on one history.** The Nasdaq sample has 40 years, two crashes and 2.0 independent 20-year windows, so every historical P is close to a statement about two periods; the Monte Carlo resamples the same 40 years.
 - **The simulations are not independent of the sample.** C1 to C4 resample the same days (C4 shifts the mean), C5a and C5b fit a model to them, and C6 doubles an entry probability of a fitted chain; the scenarios do not test a regime absent from the sample, except through C4 and C6.
 - **The HMM is this study's own.** C6 is outside the legacy's tolerance on 17 of 25 cells; its numbers are an order of magnitude, not a result.
-- **The deflated Sharpe at the family's n is 1.000 for every candidate and the power of the gates is 0.0**: the gates reject a candidate; they cannot confirm one. The PBO of 0.85 reads 9 columns, not the 22 trials.
-- **The rotation rules at delay 1.** The rules were published at delay 0; at the base execution they lose most of their edge, and OCTA more than the others (H10). The same close is not available in a real account.
+- **The p-value of the deflated Sharpe at the family's n is 1.000 for every candidate and the power of the gates is 0.0**: the gates reject a candidate; they cannot confirm one. The PBO of 0.85 reads 9 columns, not the 22 trials.
+- **The rotation rules at delay 1.** The rules were published at delay 0; at the base execution they lose most of their edge, and OCTA more than the others (H10). The same-close fill that the published numbers assume is not what a real account gets.
 - **Simulated before launch.** QLD before 2006, UPRO before 2009 and TQQQ before 2010 are simulations less a stated expense ratio; the swap financing is not published. The 3x fund held shows a -100% drawdown in the simulation, which the real fund has not had.
 - **The tax is a model**: 15% of each year's realised gain in USD with the final liquidation; Law 14,754 taxes the gain in BRL and the PTAX is not in the database. Losses are not carried forward.
 - **Fund due diligence (Rule 6).** The funds the study keeps are the base slice's (UPRO, IEF) and the rest of study 015's final portfolio (RSST, JPFP, GDE), read on 2026-12-09 for studies 015 and 017 (the same day) and cited here with the date of each figure; figures older than a month are marked. Study 015's search of 2026-12-09 found no net-assets figure younger than a month for RSST and GDE; for UPRO the ProShares page shows US$4.63B with no as-of date (study 017).
@@ -755,4 +755,7 @@ The Monte Carlo needs up to 10 GB: run it inside `systemd-run --user --wait --co
 
 - Kelly, J. L. (1956), "A new interpretation of information rate"; Thorp, E. O., on the Kelly criterion and leverage.
 - Politis, D. and Romano, J. (1994), the stationary bootstrap; Bailey, D. and Lopez de Prado, M., the probability of backtest overfitting and the deflated Sharpe ratio.
+- The r/LETFs post whose published numbers the calibration compares with, as cited by the legacy study `etf/sleeve-vs-letf-rotation` (its author is not named here).
 - Studies 002, 013, 015, 017, 018, 019, 020 and 021 of this repository; the legacy studies `etf/ndx-letf-horizon`, `etf/sleeve-vs-letf-rotation` and `etf/ndx-letf-loop`.
+
+<!-- validation: 2 rounds, both keep-draft. Round 1: the REARM gate read the Quad K2 warm-up as off (false 1.2x TQQQ window in 1987), fixed in 2b4484f. Round 2: sentences of Decision and Conclusion and some labels overstated the evidence (QLD and Kelly, "every 30-year window", the parity tolerance, the DSR wording, the figure 6 subtitle, the account of the benchmark), fixed after the round with no third round. -->

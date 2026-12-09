@@ -57,7 +57,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### leveraged-nasdaq
 
-- [022 · A leveraged Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice](022-nasdaq-sleeve-horizon/REPORT.md) — draft
+- [022 · A 3x Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice](022-nasdaq-sleeve-horizon/REPORT.md) — draft
 
 ## return-stacking
 

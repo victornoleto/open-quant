@@ -977,6 +977,15 @@ def _save(fig, name: str) -> None:
     charts.save(fig, ASSETS / name)
 
 
+def fig06(s: dict) -> None:
+    """The rotation rules against the base by era, read from summary.json."""
+    from oq_tools.report import charts
+
+    r90, r00, rs = s["rules"]["ERA_90s"]["rows"], s["rules"]["ERA_00"]["rows"], s["rules"]["STAND"]["rows"]
+    er = pd.DataFrame({lab: {n: rr[n]["after_tax"]["cagr"] for n in (*C.ROTATION, "BASE")} for lab, rr in (("1986 to 1999", r90), ("2000 to the end", r00), ("whole period", rs))}) * 100
+    _save(charts.bar(er, title="The slice alone, after tax: CAGR by era", subtitle="BASE is the SMA200 +-2% on SPYSIM into UPRO or IEF; the five Nasdaq rules are far ahead in the 1990s and from 2000 between 6.5 points behind and 1.1 ahead", y_title="CAGR (% a year)", value_format="{:.1f}"), "fig06-rules-by-era.png")
+
+
 def figures(s: dict, extra: dict) -> None:
     from oq_tools.report import charts
 
@@ -1008,9 +1017,7 @@ def figures(s: dict, extra: dict) -> None:
     rel["QQQ held"] = 1.0
     _save(charts.line(rel, title="Leveraged Nasdaq strategies relative to QQQ held, 1987 to 2026", benchmark="QQQ held", dashes=True, log=True, y_title="ratio to QQQ (log, 1 = QQQ)", x_title="date", subtitle="Before tax, " + SUB.split(",")[0] + "; above 1 is ahead of the Nasdaq"), "fig05-relative-qqq.png")
     # fig06: the rotation rules against the base by era
-    r90, r00, rs = s["rules"]["ERA_90s"]["rows"], s["rules"]["ERA_00"]["rows"], s["rules"]["STAND"]["rows"]
-    er = pd.DataFrame({lab: {n: rr[n]["after_tax"]["cagr"] for n in (*C.ROTATION, "BASE")} for lab, rr in (("1986 to 1999", r90), ("2000 to the end", r00), ("whole period", rs))}) * 100
-    _save(charts.bar(er, title="The slice alone, after tax: CAGR by era", subtitle="BASE is the SMA200 +-2% on SPYSIM into UPRO or IEF; five Nasdaq rules are far ahead in the 1990s and about level from 2000", y_title="CAGR (% a year)", value_format="{:.1f}"), "fig06-rules-by-era.png")
+    fig06(s)
     # fig07: the decision in P
     cand = s["portfolio"]["MAIN"]["candidates"]
     dd = pd.DataFrame({"candidate": list(cand), "gap": [v["gap"] * 100 for v in cand.values()], "mdd": [v["mdd_gap"] * 100 for v in cand.values()], "P": [f"{c} P={v['p_cagr']:.2f}" for c, v in cand.items()],
