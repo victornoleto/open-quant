@@ -887,7 +887,8 @@ def parity(s: dict) -> dict:
 # ---- tables (read from the summary alone, so `--tables` rebuilds them with no run) -----------------------------------
 
 def tb(rows: list[dict], cols: list[str]) -> str:
-    return markdown_table(rows, cols)
+    """A markdown table; the cells of the grid are named `band|rsi|vol|stop|roc`, so a pipe inside a value is escaped."""
+    return markdown_table([{k: v.replace("|", "\\|") if isinstance(v, str) else v for k, v in r.items()} for r in rows], cols)
 
 
 def pc(x, d: int = 1) -> str | None:

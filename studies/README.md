@@ -59,6 +59,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [022 · A 3x Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice](022-nasdaq-sleeve-horizon/REPORT.md) — draft
 
+### dip-buy
+
+- [023 · The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule](023-tqqq-dipbuy-shield/REPORT.md) — draft
+
 ## return-stacking
 
 ### return-stacking
