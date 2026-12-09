@@ -153,7 +153,11 @@ def bar(df: pd.DataFrame, *, title: str, subtitle: str | None = None, y_title: s
                       hovermode="closest")
     if orientation == "h":
         fig.update_xaxes(showgrid=True, gridcolor=INK["light"]["grid"], showline=False, ticks="")
-        fig.update_yaxes(showgrid=False, autorange="reversed")
+        fig.update_yaxes(showgrid=False, autorange="reversed", ticklabelstandoff=14)
+        if value_format:  # room for the printed value past the longest bar, so it never runs over the labels
+            lo, hi = min(0.0, float(df.min().min())), max(0.0, float(df.max().max()))
+            pad = 0.14 * (hi - lo or 1.0)
+            fig.update_xaxes(range=[lo - pad if lo < 0 else 0, hi + pad if hi > 0 else 0])
     return _layout(fig, title, subtitle, y_title, height=max(360, 90 + 44 * len(df) * (1 if orientation == "h" else 0)))
 
 

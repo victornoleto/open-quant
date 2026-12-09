@@ -136,3 +136,15 @@ def test_benchmark_is_black_and_the_strategy_keeps_the_primary_blue():
     assert bench.legendrank > max(t.legendrank for t in fig.data[1:])  # but listed last in the legend
     with pytest.raises(ValueError, match="benchmark 'x' is not a column"):
         charts.line(df, title="T", benchmark="x")
+
+
+def test_horizontal_bars_keep_labels_apart_and_room_for_values():
+    neg = pd.DataFrame({"dd": [-0.396, -0.323]}, index=["a long portfolio name", "b"])
+    fig = charts.bar(neg, title="B", orientation="h", value_format="{:.1%}")
+    assert fig.layout.yaxis.ticklabelstandoff >= 12
+    lo, hi = fig.layout.xaxis.range
+    assert lo < -0.396 - 0.03 and hi == 0  # the printed value sits inside the plot, never over the labels
+    pos = charts.bar(-neg, title="B", orientation="h", value_format="{:.1%}")
+    assert pos.layout.xaxis.range[0] == 0 and pos.layout.xaxis.range[1] > 0.396 + 0.03
+    plain = charts.bar(neg, title="B", orientation="h")
+    assert plain.layout.xaxis.range is None
