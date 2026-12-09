@@ -107,3 +107,43 @@ def test_the_figures_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
     assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)
+
+
+def _blocks():
+    text, out, name = (STUDY / "results/tables.md").read_text(), {}, None
+    for line in text.split("\n"):
+        if line.startswith("<!-- "):
+            name = line[5:-4]
+            out[name] = []
+        elif name:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def test_every_table_of_the_report_is_the_one_of_the_run():
+    report = (STUDY / "REPORT.md").read_text()
+    blocks = _blocks()
+    assert len(blocks) == len(run.TABLES) and all(t.__name__ in blocks for t in run.TABLES)
+    assert [k for k, v in blocks.items() if v not in report] == []
+
+
+def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
+    report = (STUDY / "REPORT.md").read_text()
+    f, d, s, g = SUMMARY["portfolio"], SUMMARY["decisions"], SUMMARY["series"], SUMMARY["gates"]["detail"]
+    fin = f["FINAL"]
+    quoted = [f"{fin['headline_net']['cagr']:.2%}", f"{fin['cagr_pre']:.2%}", f"{fin['headline_net']['max_drawdown']:.1%}", f"{f['SPY']['headline_net']['cagr']:.2%}",
+              f"{f['SPY']['headline_net']['max_drawdown']:.1%}", f"{fin['lens']['wealth']:.2f}", f"{fin['growth_10k']:,.0f}", f"{SUMMARY['parity_table']['FINAL']['headline_net']['cagr']:.2%}",
+              f"{SUMMARY['parity']['within']} of the {SUMMARY['parity']['n']}", f"{d['3']['cagr_gap'] * 100:.2f} points", f"{d['3']['p']:.3f}", f"{d['3']['mdd_c']:.1%}", f"{d['3']['mdd_a']:.1%}",
+              f"{d['5a']['cagr_a']:.2%}", f"{d['5a']['mdd_a']:.1%}", f"{d['12']['cagr_c']:.2%}", f"{s['ir']:.2f}", f"{s['ir_monthly']:.2f}", f"{s['parity_window']['ir_monthly']:.2f}",
+              f"{s['t']:.1f}", f"{s['n_series']:,}", f"{s['dsr_p_series']:.2f}", f"{s['dsr_p_post_n']:.2f}", f"{g['dsr']['p_value_family']:.3f}", f"{g['pbo']['pbo']:.3f}",
+              f"{g['forward_stress']['return']:.1%}", f"{g['bootstrap']['ci_low']:.2f}", f"{SUMMARY['hypotheses']['H10']['spa_p_min']:.3f}", f"{g['dsr']['p_value_program']:.3f}",
+              f"{g['dsr']['n_trials_program']:,}"]
+    assert [q for q in quoted if q not in report] == []
+
+
+def test_the_report_counts_the_failed_bars_as_failed():
+    report = (STUDY / "REPORT.md").read_text()
+    failed = sorted(k for k, v in SUMMARY["verdicts"].items() if not v)
+    assert failed == ["H12", "H3", "H5b", "H6", "H8"]
+    assert f"Five of the fifteen registered bars fail" in report and f"Ten of the fifteen pass" in report
+    assert "On 2026-11-06 the author replaced this portfolio" in report and "status: draft" in report
