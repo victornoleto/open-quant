@@ -2,7 +2,7 @@
 title: "The vehicle of the 3x in the 20% slice: UPRO stays. The modelled future gives back in tax what it saves in carry, and LEAPS on the real chain lose 0.41 points a year in the portfolio"
 slug: 019-sleeve-vehicle
 date: 2026-12-09
-status: draft
+status: published
 language: en
 series: lrs
 asset_class: [us-equity, letf, futures, options, treasuries]
