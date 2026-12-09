@@ -1,0 +1,280 @@
+slug: static-leverage/003-return-stacking-10626-mixes
+kind: study
+registered: 2026-12-08          # written and committed before the first run of any portfolio or grid on market data
+question: >
+  Do static mixes of return-stacked funds (RSST, GDE) with long Treasuries (ZROZ), small-cap value (AVUV) and momentum
+  (SPMO) beat SPY on CAGR and maximum drawdown across the whole 5% weight grid (10,626 mixes), and does the edge survive
+  half and none of each diversifier's premium; does 2x ZROZ or TMF in place of ZROZ help; how likely is a drawdown worse
+  than SPY's in bootstrap paths at half the premium; how overfit is picking the best of the 10,626 (probability of
+  backtest overfitting); do 944 pre-registered dynamic rules, re-chosen every December (walk-forward), lose to the fixed
+  mixes out of sample once costs, a one-session delay and the Brazilian 15% tax are charged; and how do the mixes, and the
+  searches of 53,130 and 10,626 weights with UPRO and SSO, look through the lens relative to SPY (final wealth, share of
+  windows ahead, worst point below SPY, longest stretch behind it)?
+hypotheses:
+  H1: >
+    ZMIX (RSST 40 / GDE 35 / ZROZ 25) has a higher CAGR and a shallower maximum drawdown than SPY over the full window, the
+    paired Sharpe difference against SPY on excess returns (oq_tools.validation.bootstrap.sharpe_diff, seed of this file)
+    has p < 0.05 (both the Jobson-Korkie-Memmel p and one minus the share of bootstrap resamples above zero), and ZMIX's
+    Sharpe is higher than NOB's (RSST 50 / GDE 30 / AVUV 20, the mix with no bonds).
+  H2: >
+    At least 90% of the 10,626 mixes of RSST, GDE, ZROZ, AVUV and SPMO in steps of 5% have a higher CAGR and a shallower
+    maximum drawdown than SPY.
+  H3: >
+    With half of each diversifier's premium, ZMIX, ZAV, NOB, EVEN and HALF still have a higher CAGR than SPY; with none of
+    it, all five still have a shallower maximum drawdown than SPY.
+  H4: >
+    A sleeve of 2x ZROZ or of TMF in place of the 25% ZROZ does not help: ZMIX has a higher Sharpe than ZMIX_2XZROZ and
+    ZMIX_TMF and a smaller fall than both in calendar 2022.
+  H5: >
+    In block-bootstrap paths of the daily returns at half the premium, the chance that the maximum drawdown is worse than
+    SPY's in the same path is at most 5% for ZMIX and ZAV and at least 40% for NOB_SSO, R30G60S10 and R10G90.
+  H6: >
+    Picking the best of the 10,626 mixes is overfit: the probability of backtest overfitting (CSCV, 10 blocks, monthly
+    returns in excess of CASHX, ranked by Sharpe) of the 10,626 is at least 0.5.
+  H7: >
+    Out of sample (2006-01-01 to the end), with 5 bps, a one-session delay and 15% tax, the walk-forward track C1 (best
+    CAGR among the rules whose drawdown is not worse than SPY's, in-sample) has a lower CAGR after tax than NOB, the
+    track C2 (best Sharpe) has a lower Sharpe after tax than ZMIX, and the PBO of the 938 rebuilt dynamic rules (CSCV, 10
+    blocks, monthly) is at least 0.5.
+  H8: >
+    In the SPY-relative lens (month-end entries, horizons of 3, 5, 10, 15 and 20 years), ZUPRO's longest stretch behind
+    SPY in windows of 10 years is at most half of ZAV's, and in the search of 53,130 mixes with a worst point no deeper than
+    -15% the best final wealth holds between 5% and 15% of UPRO.
+family: return-stacking-mix-search
+n_trials: 70246
+legacy_trials: {ml-gbm: 6}
+n_trials_family: 70252          # this study's 70,246 plus the six legacy gbm rules that are not rebuilt (no scikit-learn in the workspace)
+n_trials_note: >
+  Every configuration looked at, counted as the union of the weight vectors over the funds RSST, GDE, ZROZ, AVUV, SPMO,
+  UPRO and SSO in steps of 5%: the grid of the post (RSST/GDE/ZROZ/AVUV/SPMO, 10,626), the search with UPRO and SSO
+  (RSST/GDE/AVUV/SPMO/UPRO/SSO, 53,130) and the search with ZROZ and UPRO (RSST/GDE/AVUV/UPRO/ZROZ, 10,626) overlap, and
+  the union is 10,626 + 53,130 + 10,626 - 3 x 1,771 + 231 = 69,300 (every named mix of the post that sits on a 5% step,
+  the 100% corners, the 1,771 without ZROZ and the 231 of RSST/GDE/ZROZ are inside it). Four configurations are off the
+  grid (ZMIX_2XZROZ, ZMIX_TMF, TMF13 and SPY), the 938 dynamic rules rebuilt in numpy join, and so do the four
+  walk-forward processes (C1 and C2, dynamic and static): 69,300 + 4 + 938 + 4 = 70,246. The six legacy rules of the family
+  `ml` with gradient boosting are not rebuilt and enter the family as their own ledger line, so the deflated Sharpe counts
+  all 944 rules. Premium haircuts, costs, D+1, rebalancing cadence, windows, bootstrap paths and the named mixes that
+  already sit on a grid are robustness or the same configurations, not trials. The named mixes were chosen by the post
+  after seeing 2000-2026, and the legacy work also ran 18,876 factor portfolios and other grids that belong to other
+  studies and are not counted here, so the deflated Sharpe is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=26, sharpe=0.6, trials=70252), table 6dda3df
+  p_pass_required_gates: 0.0    # the table's cell at or below the request: 20 years, Sharpe 0.5, n 100000 (0 of 1000 simulations)
+  expected_sharpe: 0.6          # in excess of T-bills
+funds:                          # columns of the fund frame; each real fund from its launch, spliced onto its simulated series
+  SPY: SPYSIM buy-and-hold (the benchmark and the SPY leg, no expense ratio)
+  RSST: real RSST from 2023-09-06 on RSSTSIM (study return-stacking/000); pays nothing extra before
+  GDE: real GDE from 2022-03-17 on GDESIM
+  ZROZ: real ZROZ from 2009-11-04 on ZROZSIM
+  AVUV: real AVUV from 2019-09-26 on VBRSIM (the post's choice)
+  SPMO: real SPMO from 2015-10-12 on a proxy, SPY + alpha + beta x (Ken French MOM / 100), no SPMOSIM exists
+  UPRO: real UPRO from 2009-06-25 on UPROSIM less 0.91% a year
+  SSO: real SSO from 2006-06-21 on SSOSIM
+  TMF: real TMF from 2009-04-16 on TMFSIM
+  ZROZ2X: ZROZSIM?L=2 (no real fund; the modifier already charges the financing and a spread)
+  TBILL: CASHX (the cash of the dynamic rules; named apart because the simulator's own CASH column earns nothing)
+strategies:                     # target weights restored at the close of the last session of each month, 5 bps a side
+  ZMIX: RSST 40% / GDE 35% / ZROZ 25%
+  ZAV: RSST 40% / GDE 30% / ZROZ 20% / AVUV 10%
+  NOB: RSST 50% / GDE 30% / AVUV 20%
+  EVEN: RSST 40% / GDE 40% / AVUV 10% / SPMO 10%
+  HALF: RSST 50% / GDE 50%
+  R40G60: RSST 40% / GDE 60%
+  NOB_SSO: RSST 40% / GDE 30% / AVUV 20% / SSO 10%
+  R30G60S10: RSST 30% / GDE 60% / SSO 10%
+  R10G90: RSST 10% / GDE 90%
+  ZMIX_2XZROZ: RSST 40% / GDE 35% / ZROZ2X 25%
+  ZMIX_TMF: RSST 40% / GDE 35% / TMF 25%
+  TMF13: RSST 47% / GDE 40% / TMF 13%
+  ZUPRO: RSST 40% / GDE 30% / ZROZ 20% / UPRO 10%
+  REL: RSST 40% / GDE 40% / AVUV 10% / UPRO 10%
+  R40G50U10: RSST 40% / GDE 50% / UPRO 10%
+  C32: RSST 50% / UPRO 25% / ZROZ 25%    # comment 3.2 of the post
+  RSST100: RSST 100%
+  GDE100: GDE 100%
+  AVUV100: AVUV 100%
+  SPMO100: SPMO 100%
+  ZROZ100: ZROZ 100%
+  SPY: SPYSIM buy-and-hold (the benchmark)
+grids:                          # every weight vector in steps of 5% that sums to 100%
+  mixes_10626: [RSST, GDE, ZROZ, AVUV, SPMO]
+  mixes_1771_no_zroz: [RSST, GDE, AVUV, SPMO]
+  mixes_231_bonds: [RSST, GDE, ZROZ]
+  search_53130: [RSST, GDE, AVUV, SPMO, UPRO, SSO]
+  search_10626_zroz: [RSST, GDE, AVUV, UPRO, ZROZ]
+  step: 0.05
+  union_over: [RSST, GDE, ZROZ, AVUV, SPMO, UPRO, SSO]
+  counts: {mixes_10626: 10626, mixes_1771_no_zroz: 1771, mixes_231_bonds: 231, search_53130: 53130, search_10626_zroz: 10626, union: 69300}
+dynamic:                        # step 7; rules rebuilt in numpy from the registered grid of the legacy work (nothing imported)
+  assets: [RSST, GDE, ZROZ, AVUV, SPMO, TBILL]
+  decision: close of the last session of each month with the data up to it; the target is traded one session later (D+1) at 5 bps a side
+  families:                     # name: parameter lists in the order of the rule id, `family|k=v|...`; 944 rules, 938 rebuilt
+    mom_rel: {score: [ret, skip, retvol], L: [1, 2, 3, 4, 6, 9, 12], k: [1, 2, 3], weight: [ew, iv]}   # skip needs L >= 2
+    mom_abs: {signal: [excess, sma], L: [1, 2, 3, 4, 6, 9, 10, 12], cut: [cash, prorata], base: [NOB, ZMIX, ZAV, EVEN, EW]}
+    dual_mom: {L: [3, 4, 6, 9, 12], k: [1, 2, 3], weight: [ew, iv]}
+    risk: {method: [iv, erc, minvar, maxdiv, hrp], window: [3, 6, 12, 24, 36], est: [sample, ewma], cap: [1.0, 0.4]}
+    mv: {L: [12, 24, 36, 60], shrink: [0, 0.5, 0.8], cov: [12, 36], obj: [maxsharpe, u2, u5, u10], cap: [0.5, 1.0]}
+    vol_target: {target: [0.10, 0.12, 0.14, 0.16, 0.18, 0.20], est: [r21, r63, r126, ewma21], base: [NOB, ZMIX, ZAV, EVEN, EW]}
+    regime: {signal: [sma6, sma8, sma10, sma12, dd10, dd15, dd20, vol70, vol80, vol90], on: [NOB, HALF, R40G60, EVEN], off: [ZMIX, CASH, ZMIX50]}
+    corr_gate: {L: [12, 36], to: [cash, GDE, prorata], base: [ZMIX, ZAV]}
+    dd_control: {Y: [0.5, 0.0], X: [0.10, 0.15, 0.20], base: [NOB, ZMIX, ZAV, EVEN, EW]}
+    regime_vt: {on: [NOB, HALF], off: [ZMIX, CASH], target: [0.12, 0.15, 0.18], est: [r63, ewma21]}
+    mom_vt: {L: [6, 12], k: [2, 3], target: [0.12, 0.15, 0.18]}
+    risk_vt: {method: [erc, hrp], window: [12, 36], target: [0.12, 0.15, 0.18]}
+    ml: {model: [ridge, gbm], train: [exp, roll120], map: [top2, prop, mv5]}
+  counts: {ids: 944, rebuilt: 938, not_rebuilt_gbm: 6}
+  base_mixes:                   # the fallback of a rule while it lacks history is its base mix (ZMIX when it has none)
+    NOB: {RSST: 0.5, GDE: 0.3, AVUV: 0.2}
+    ZMIX: {RSST: 0.4, GDE: 0.35, ZROZ: 0.25}
+    ZAV: {RSST: 0.4, GDE: 0.3, ZROZ: 0.2, AVUV: 0.1}
+    EVEN: {RSST: 0.4, GDE: 0.4, AVUV: 0.1, SPMO: 0.1}
+    EW: {RSST: 0.2, GDE: 0.2, ZROZ: 0.2, AVUV: 0.2, SPMO: 0.2}
+    HALF: {RSST: 0.5, GDE: 0.5}
+    R40G60: {RSST: 0.4, GDE: 0.6}
+    ZMIX50: {RSST: 0.2, GDE: 0.175, ZROZ: 0.125, TBILL: 0.5}
+    CASH: {TBILL: 1.0}
+  optimisers: >
+    Equal-risk-contribution, minimum-variance, maximum-diversification and mean-variance weights are solved in numpy by
+    projected gradient on the capped simplex (scipy and scikit-learn are not dependencies of the workspace), the
+    hierarchical risk parity linkage is single linkage in numpy, the ridge of the family `ml` is the closed form. The legacy
+    solutions came from SLSQP and L-BFGS-B, so a rebuilt rule agrees with its legacy twin in intent, not to the digit.
+  walk_forward:
+    first_decision: 2005-12-31  # the last session of each December from 2005 to 2025 picks the rule for the following year
+    c1: {metric: cagr, filter: max drawdown in-sample not worse than SPY's over the same stretch, fallback: NOB, reference: NOB}
+    c2: {metric: sharpe, reference: ZMIX}
+    in_sample: from the start of the data to the decision
+    sub_blocks: 8               # the out-of-sample months in 8 equal blocks; a win is a higher CAGR (c1) or Sharpe (c2) than the reference
+    static_control: the same two processes over the 10,626 fixed mixes (in-sample metrics at each December by the vectorised sweep)
+  tax_rate: 0.15
+  not_rebuilt: >
+    The six `ml|model=gbm|...` rules (gradient boosting from scikit-learn, not in the workspace); the bootstrap that re-runs
+    each finalist rule in 2,000 paths (about 11 CPU-hours in the legacy work; replaced by the gates of oq_tools on both
+    tracks and on the best rule in hindsight); the 1990-1999 holdout (its RSST proxy had a monthly correlation of 0.59); the
+    legacy's own score for the PBO of C1 (CAGR under a drawdown cap; oq_tools ranks by Sharpe).
+  mcpt: {rule: "regime|signal=sma8|on=R40G60|off=ZMIX", block: 1, n_perm: 1000}   # descriptive
+sweep:                          # the vectorised engine of the grids
+  engine: >
+    Daily returns of N fixed-weight mixes with the target restored at the close of the last session of each month are
+    computed together, in blocks of `chunk` mixes: inside a month a mix is worth V0 x sum_i w_i G_i(t)/G_i(m0), and at the
+    month end the cost is `cost` x sum_i |w_i V - h_i|, as the simulator charges it. The study proves it equal to
+    oq_tools.core.sim.simulate on random mixes. The daily matrix of a grid is never held; the monthly returns are.
+  chunk: 2000
+haircut:                        # step 3, the premium of each diversifier cut to half and to none
+  levels: [1.0, 0.5, 0.0]
+  method: >
+    A constant daily drag d on the leg, solved by bisection in numpy, so that its growth over the window equals the
+    geometric mean of the real growth and the baseline's (0.5) or the baseline's (0).
+  legs:
+    gold: {series: GLDSIM, baseline: CPIAUCSL compounded at its own CAGR over 1999-12 to 2026-05, rebuilt: GDE less 0.9 d_gold}
+    trend: {series: r(RSST) - r(SPY) + r(CASHX), baseline: CASHX, rebuilt: RSST less d_trend}
+    bonds: {series: ZROZSIM and TLTSIM, baseline: CASHX, rebuilt: ZROZ less d_zroz, ZROZ2X less 2 d_zroz, TMF less 3 d_tlt}
+    value_momentum: {series: AVUV and SPMO, baseline: SPY, rebuilt: each less its own d}
+  unchanged: [SPY, UPRO, SSO, TBILL]
+bootstrap:                      # step 5
+  paths: 2000
+  mean_block: 252
+  kind: stationary bootstrap of daily returns (oq_tools.validation.bootstrap.stationary_indices), the same indices for every curve and SPY
+  premium: 0.5
+pbo:                            # step 6, oq_tools.validation.pbo.pbo on monthly returns in excess of CASHX
+  spaces: {mixes_10626: 10626, mixes_1771_no_zroz: 1771, mixes_231_bonds: 231}
+  n_blocks: 10                  # the post's setting; 16 blocks of the 10,626 would not fit the memory ceiling (about 1.1 GB a matrix)
+  robustness_16_blocks: [mixes_1771_no_zroz, mixes_231_bonds, dynamic_938]
+relative:                       # step 8, R = mix / SPY
+  entries: every month end from the base day
+  horizons_years: [3, 5, 10, 15, 20]
+  weights: [3, 5, 10, 15, 20]
+  caps: [-0.18, -0.15]
+  searches: {search_53130: [RSST, GDE, AVUV, SPMO, UPRO, SSO], search_10626_zroz: [RSST, GDE, AVUV, UPRO, ZROZ]}
+  statistics: [weighted geometric mean of final wealth against SPY, share of windows ahead, worst point below SPY, longest stretch behind SPY in windows of 10 years]
+parity:                         # the post's own numbers (the reference site's series), monthly, no cost, no tax
+  window: [1999-12-31, 2026-09-30]
+  series: "SPYSIM, RSSTSIM, GDESIM, ZROZSIM, AVUV from 2019-09-26 on VBRSIM, TMF = TLTSIM?L=3 spliced on the real fund from 2010, SSO = SPYSIM?L=2, UPRO 3x SPY at 0.91%, CASHX"
+  sharpe: monthly returns over T-bills, annualised by the square root of 12 (the post's); the program's Sharpe is daily in excess of CASHX
+  differences: [SPMO from a proxy, ER per fund, 5 bps, the window to 2026-11-27 in the base]
+benchmark: SPY buy-and-hold (SPYSIM total return, no expense ratio)
+bars:
+  warmup: 252
+  h1: {portfolio: ZMIX, against: SPY, bootstrap_p_max: 0.05, sharpe_above: NOB}
+  h2: {grid: [RSST, GDE, ZROZ, AVUV, SPMO], step: 0.05, min_share_dual: 0.90}
+  h3: {mixes: [ZMIX, ZAV, NOB, EVEN, HALF], half: cagr_above_spy, zero: drawdown_shallower_than_spy}
+  h4: {base: ZMIX, against: [ZMIX_2XZROZ, ZMIX_TMF], stress: calendar 2022}
+  h5: {paths: 2000, mean_block: 252, premium: 0.5, low: [ZMIX, ZAV], low_max: 0.05, high: [NOB_SSO, R30G60S10, R10G90], high_min: 0.40}
+  h6: {space: 10626, n_blocks: 10, pbo_min: 0.5}
+  h7: {oos_start: 2006-01-01, tax_rate: 0.15, c1: {against: NOB, metric: cagr_after_tax}, c2: {against: ZMIX, metric: sharpe_after_tax}, pbo_min: 0.5}
+  h8: {stretch: {mix: ZUPRO, against: ZAV, max_ratio: 0.5}, search: {space: 53130, worst_min: -0.15, upro_range: [0.05, 0.15]}}
+  rolling_windows_years: [10]
+  relative_horizons: [3, 5, 10, 15, 20]
+  relative_weights: [3, 5, 10, 15, 20]
+  relative_caps: [-0.18, -0.15]
+  parity_tolerance: {cagr: 0.003, sharpe: 0.03, vol: 0.005, max_drawdown: 0.02}   # labels the What changed tables
+  stress:
+    dot-com: [2000-03-24, 2002-10-09]
+    GFC: [2007-10-09, 2009-03-09]
+    COVID: [2020-02-19, 2020-03-23]
+    calendar 2008: [2008-01-01, 2008-12-31]
+    calendar 2022: [2022-01-01, 2022-12-31]
+  sub_periods: {2000s: [2000-01-01, 2009-12-31], 2010s: [2010-01-01, 2019-12-31], 2020s: [2020-01-01, null], to_2019: [2000-01-01, 2019-12-31], since_2022: [2022-01-01, null]}
+  chunk: 2000
+validation:                     # oq_tools.validation.gates; the PBO gate is computed outside run_gates (see pbo) because it
+  dsr: {family: return-stacking-mix-search, ledger_rows: 9}   # fixes 16 blocks and would need about 10 matrices of 1.1 GB for the 10,626 columns
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  pbo: {n_blocks: 10, matrix: monthly returns in excess of CASHX, fixed_mixes: the 10,626, tracks: the 938 dynamic rules, note: "overall_pass is recomputed with gates.REQUIRED and the PBO below 0.5"}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value (the parity version has none)
+  stress: [2, 3]
+  tax_rate: 0.15                # Brazilian Law 14,754: average cost, paid on the first session of the following year (the dynamic tracks and the post's step 7)
+  er:                           # % a year; the real fund series already carries its own
+    GDE: 0.20
+    ZROZ: 0.15
+    AVUV: 0.25
+    SPMO: 0.13
+    UPRO: 0.91
+    SSO: 0.89
+    TMF: 1.05
+    RSST: 0.99
+  er_rule: >
+    As in studies static-leverage/002 and return-stacking/000: the part of a fund before its launch pays the expense ratio when its simulated series is the
+    index itself (identical to the real fund on the overlap) or when over the overlap its CAGR exceeds the fund's by at
+    least half the ratio; otherwise the simulation already carries the cost. RSSTSIM pays nothing extra (study return-stacking/000). The
+    SPMO proxy is fitted on the net returns of the real fund, so its intercept already carries the fund's cost and it pays
+    nothing extra.
+  er_result:                    # measured on the overlap, before the first run of any portfolio (the data check)
+    UPRO: {overlap_from: 2009-06-26, corr: 1.0, cagr_gap: 0.00001, identical: true, deducted: 0.91}
+    SSO: {overlap_from: 2006-06-22, corr: 0.99973, cagr_gap: 0.00014, deducted: 0}
+    TMF: {overlap_from: 2009-04-17, corr: 0.99984, cagr_gap: -0.00094, deducted: 0}
+    ZROZ: {overlap_from: 2009-11-05, corr: 0.99976, cagr_gap: 0.00011, deducted: 0}
+    GDE: {overlap_from: 2022-03-18, corr: 0.99362, cagr_gap: -0.00076, deducted: 0}
+    AVUV: {overlap_from: 2019-09-27, corr: 0.97207, cagr_gap: -0.03043, deducted: 0}   # VBRSIM, a broader small-cap value index, runs 3 points a year under the fund
+    SPMO: {proxy: SPY + alpha + beta x MOM, deducted: 0}
+execution:
+  base: monthly rebalancing at the close of the last session of each month
+  dynamic: decision at the close of the last session of the month, trade one session later (D+1)
+  robustness: [one session later (D+1), yearly rebalancing, daily rebalancing, no cost, 2x and 3x cost]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception), plus the Ken French MOM factor and the FRED CPIAUCSL
+  tickers: [SPYSIM, CASHX, RSSTSIM, GDESIM, GLDSIM, ZROZSIM, TLTSIM, TMFSIM, VBRSIM, UPROSIM, SSOSIM, "ZROZSIM?L=2", RSST, GDE, ZROZ, AVUV, SPMO, UPRO, SSO, TMF]
+  factors: [{kind: factor, name: MOM}, {kind: indicator, name: CPIAUCSL}]
+  start: 1999-12-31             # the first session every fund series exists (RSSTSIM's base day); the end is the last session they share, 2026-11-27
+  proxies:                      # measured by the data check, before the first run
+    spmo: {fit_window: [2015-10-13, 2026-09-30], n: 2757, alpha_per_year: 0.0308, beta: 0.313, r2: 0.243, corr_daily: 0.868, corr_monthly: 0.916, tracking_error_monthly: 0.0717, cagr_actual: 0.1922, cagr_proxy: 0.1966}
+    spmo_note: >
+      The proxy is weak (R2 0.24 daily) and its intercept of 3.1% a year is what the real fund earned over SPY in 2015-2026,
+      carried back to 1999. A sensitivity with the intercept at zero is reported next to it.
+  cpi_cagr: 0.02617             # CPIAUCSL, 1999-12 to 2026-05
+  splices:
+    RSST: RSSTSIM (the real RSST from 2023-09-06)
+    GDE: GDESIM
+    ZROZ: ZROZSIM
+    AVUV: VBRSIM
+    SPMO: proxy above
+    UPRO: UPROSIM less 0.91% a year
+    SSO: SSOSIM
+    TMF: TMFSIM
+origin_post:
+  - {id: 1xejrbz, date: 2026-10-24, url: "https://www.reddit.com/r/LETFs/comments/1xejrbz/return_stacking_backtest_10626_mixes_of_rsst_gde/", note: "Post 19: 10,626 mixes of RSST, GDE, ZROZ, AVUV and SPMO, 2000-2026, stress-tested with half the premiums"}
+legacy_paths:
+  - quantlab etf/diversification-return-stacking (README, REPORT, RELATORIO; src/etf4.py, implement.py, relative.py, dynamic_rules.py, dynamic_engine.py, dynamic_search.py, dynamic_validate.py; results/dynamic_verdict.json, dynamic_registry.json)

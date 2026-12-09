@@ -26,7 +26,7 @@ static-stack-dual-criterion:
   hypothesis: >
     Monthly-rebalanced four-fund stacks of NTSX, GDE and RSST plus a duration sleeve (B2, T1, B4, L1) beat SPY on CAGR
     and on maximum drawdown at once, across entry dates and against walk-forward weights.
-  differs_from: static-leverage-blends (monthly rebalancing, four funds with managed futures and a duration sleeve, judged on the dual criterion; a separate family keeps the count of study 003 unchanged)
+  differs_from: static-leverage-blends (monthly rebalancing, four funds with managed futures and a duration sleeve, judged on the dual criterion; a separate family keeps the count of study static-leverage/000 unchanged)
   power: 0.115 (five required gates, table cell 20 years, Sharpe 0.5, n 20)
 return-stacked-core-dial:
   opened: 2026-12-08
@@ -35,7 +35,7 @@ return-stacked-core-dial:
     as a fourth sleeve is dominated, the 35/40/25 core sits on a Sharpe plateau of the 5% simplex at every entry date
     and beats SPY on CAGR and drawdown, and account margin on top of the embedded 1.7x lowers Sharpe at every step and
     gets called at 1.5x (50% maintenance) and 1.75x (25%).
-  differs_from: static-stack-dual-criterion (three funds with the managed-futures sleeve inside RSST, a weight simplex instead of four fixed stacks, and external margin; a separate family keeps the counts of studies 003 and 005 unchanged)
+  differs_from: static-stack-dual-criterion (three funds with the managed-futures sleeve inside RSST, a weight simplex instead of four fixed stacks, and external margin; a separate family keeps the counts of studies static-leverage/000 and static-leverage/002 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
 return-stacking-mix-search:
   opened: 2026-12-08
@@ -43,7 +43,7 @@ return-stacking-mix-search:
     Static mixes of stacked funds (RSST, GDE) with ZROZ, AVUV and SPMO beat SPY on return and drawdown over 2000-2026
     across the whole 5% weight grid, the edge shrinks but survives half the diversifier premium, fine-tuning the weights
     is overfit, and walk-forward re-selection over 944 pre-registered dynamic rules loses to the fixed mixes out of sample.
-  differs_from: return-stacked-core-dial (five funds and the SPY-relative lens instead of three funds and account margin, a 10,626-mix grid instead of the 231-node simplex, and the dynamic rules; a separate family keeps the counts of studies 003 to 006 unchanged)
+  differs_from: return-stacked-core-dial (five funds and the SPY-relative lens instead of three funds and account margin, a 10,626-mix grid instead of the 231-node simplex, and the dynamic rules; a separate family keeps the counts of studies static-leverage/000 to return-stacking/000 unchanged)
   power: 0.0 (five required gates, table cell 20 years, Sharpe 0.5, n 100000)
 us-vs-ex-us-equity:
   opened: 2026-12-08
@@ -51,14 +51,14 @@ us-vs-ex-us-equity:
     US stocks did not beat ex-US stocks reliably over 1970-2026 in rolling windows, the US premium is indistinguishable
     from zero, ex-US stocks did not cut the drawdown in USD, and a global 60/30/10 factor portfolio loses to the US-only
     mirror and to the stacked portfolio it would replace over 2000-2026.
-  differs_from: leveraged-index-hold (unlevered geography and fixed VTI/VXUS mixes, not leverage on one world index; a separate family keeps the counts of studies 003 to 007 unchanged)
+  differs_from: leveraged-index-hold (unlevered geography and fixed VTI/VXUS mixes, not leverage on one world index; a separate family keeps the counts of studies static-leverage/000 to static-leverage/003 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
 rssx-gold-bitcoin-stack:
   opened: 2026-12-08
   hypothesis: >
     A prospectus-faithful RSSX (S&P 500 plus a gold and bitcoin leg sized by risk parity) beats GDE and a 100/100 GDE
     over 2016-2026, alone and in the 35% slot of the current portfolio, and the edge is bitcoin's drift, not the stacking.
-  differs_from: return-stacked-core-dial (a gold and bitcoin risk-parity leg swapped into one slot of a fixed portfolio, not the GDE/RSST dial; a separate family keeps the counts of studies 003 to 008 unchanged)
+  differs_from: return-stacked-core-dial (a gold and bitcoin risk-parity leg swapped into one slot of a fixed portfolio, not the GDE/RSST dial; a separate family keeps the counts of studies static-leverage/000 to static-leverage/004 unchanged)
   power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, n 1000)
 factor-etf-selection:
   opened: 2026-12-08
@@ -66,14 +66,14 @@ factor-etf-selection:
     Single-factor US ETFs (momentum: SPMO, MTUM and six peers; quality: QUAL, SPHQ, JQUA, QGRO) beat SPY over the long run through
     their factor tilt, the recent leader says little about the next five years, peers of one factor split into families, and a
     two-fund blend is the robust pick.
-  differs_from: us-vs-ex-us-equity (a choice among single-factor funds of one market, not geography; a separate family keeps the counts of studies 003 to 009 unchanged)
+  differs_from: us-vs-ex-us-equity (a choice among single-factor funds of one market, not geography; a separate family keeps the counts of studies static-leverage/000 to return-stacking/001 unchanged)
   power: 0.179 (five required gates, table cell 10 years, Sharpe 0.8, 20 trials, n 1000)
 stack-satellites:
   opened: 2026-12-08
   hypothesis: >
     Small satellites on a static return-stacked core (bitcoin, small-cap value, momentum) raise its return without paying for it in
     risk-adjusted terms or tail risk, and bitcoin's historical edge is its drift.
-  differs_from: rssx-gold-bitcoin-stack (explicit satellites on a fixed four-fund stack, not a gold and bitcoin leg inside one slot; a separate family keeps the counts of studies 003 to 010 unchanged)
+  differs_from: rssx-gold-bitcoin-stack (explicit satellites on a fixed four-fund stack, not a gold and bitcoin leg inside one slot; a separate family keeps the counts of studies static-leverage/000 to return-stacking/002 unchanged)
   power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, 1000 trials, n 1000)
 trend-carry-overlay:
   opened: 2026-12-08
@@ -81,7 +81,7 @@ trend-carry-overlay:
     Splitting the stacked slot between a trend overlay (RSST) and a carry overlay (RSSY) does not pay: the two overlays are uncorrelated, but over the
     real window the carry leg lost money and the 50/50 does not beat 100% RSST, the carry premium the 50/50 needs (about 1.6% a year) depends on the decade,
     and there is no long public proxy of RSSY's carry leg.
-  differs_from: stack-satellites and return-stacked-core-dial (the choice between two overlay funds in one slot and a break-even premium on a synthetic carry leg, not satellites on a fixed stack or the GDE/RSST dial; a separate family keeps the counts of studies 003 to 011 unchanged)
+  differs_from: stack-satellites and return-stacked-core-dial (the choice between two overlay funds in one slot and a break-even premium on a synthetic carry leg, not satellites on a fixed stack or the GDE/RSST dial; a separate family keeps the counts of studies static-leverage/000 to static-leverage/005 unchanged)
   power: 0.0 on the live window (2.5 years, below the table's first row) and 0.001 on 2000 to 2026 (five required gates, table cell 20 years, Sharpe 0.3, n 1000)
 leveraged-sleeve-signal:
   opened: 2026-12-08
@@ -90,7 +90,7 @@ leveraged-sleeve-signal:
     without falling further behind SPY, the band of the average is overfit when it is tested outside 2000-2026, a neighbourhood rule over a
     grid of 128 settings picks SMA200 +-2% (same long-run return, a quarter of the switches), the exit into the rest of the portfolio is worse
     than T-bills, and the exit into IEF is at least as good as T-bills.
-  differs_from: return-stacking-mix-search (a leveraged sleeve and a moving-average signal, not static weights over the same five funds; a separate family keeps the counts of studies 003 to 012 unchanged)
+  differs_from: return-stacking-mix-search (a leveraged sleeve and a moving-average signal, not static weights over the same five funds; a separate family keeps the counts of studies static-leverage/000 to return-stacking/003 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
 stack-final-portfolio:
   opened: 2026-12-09
@@ -98,7 +98,7 @@ stack-final-portfolio:
     The portfolio the post runs (30 RSST + 15 JPFP / 35 GDE / a 20% SMA200 +-2% slice, UPRO / IEF) beats SPY after the 15% tax, each of the twelve decisions that led
     to it holds or ties under one bar for all of them (none is undone by an alternative), and with every trial of the four-post series counted the edge over SPY is
     not statistically established.
-  differs_from: leveraged-sleeve-signal (it chooses the weights, the vehicles and the hunt cells of the assembled portfolio and judges every decision under one bar, not the signal of the slice; a separate family keeps the counts of studies 003 to 014 unchanged)
+  differs_from: leveraged-sleeve-signal (it chooses the weights, the vehicles and the hunt cells of the assembled portfolio and judges every decision under one bar, not the signal of the slice; a separate family keeps the counts of studies static-leverage/000 to trend-sleeve/000 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
 stack-weight-search:
   opened: 2026-12-09
@@ -106,5 +106,5 @@ stack-weight-search:
     The portfolio without the leveraged slice (F5: 35 RSST / 30 GDE / 20 SPMO / 15 AVUV) is behind the one with it (CART-UPRO: 40 RSST / 40 GDE / a 20% SMA200 +-2% slice) and
     fails the gates against SPY, a search over the weights of either (the four-leg simplex in steps of 5%, the RSST / GDE split of the slice portfolio) picks nothing that the
     fixed weights do not already give once every weight looked at is counted, and the slice is insurance, not a source of return.
-  differs_from: stack-final-portfolio (it searches the weights of two fixed portfolios over a grid and runs the legacy's A / B / C verdict, not the twelve decisions of the post's final portfolio; a separate family keeps the counts of studies 003 to 015 unchanged)
+  differs_from: stack-final-portfolio (it searches the weights of two fixed portfolios over a grid and runs the legacy's A / B / C verdict, not the twelve decisions of the post's final portfolio; a separate family keeps the counts of studies static-leverage/000 to portfolio/000 unchanged)
   power: 0.0 (five required gates, table cell 20 years, Sharpe 0.5, n 100000)

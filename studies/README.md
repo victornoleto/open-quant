@@ -6,74 +6,77 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### infrastructure
 
-- [000 · Where should market data live? Parquet vs DuckDB vs Postgres vs TimescaleDB vs SQLite on 57M real rows](000-market-storage-benchmark/REPORT.md) — published
+- [foundation/000 · Where should market data live? Parquet vs DuckDB vs Postgres vs TimescaleDB vs SQLite on 57M real rows](foundation/000-market-storage-benchmark/REPORT.md) — published
 
 ### validation
 
-- [001 · Can the backtest engine be trusted? Parity with a reference site and a cross-check against bt and vectorbt](001-engine-parity/REPORT.md) — published
+- [foundation/001 · Can the backtest engine be trusted? Parity with a reference site and a cross-check against bt and vectorbt](foundation/001-engine-parity/REPORT.md) — published
+
+### relative-equity
+
+- [foundation/002 · Relative equity against the benchmark, and why the start date decides it](foundation/002-relative-equity-vs-benchmark/REPORT.md) — published
 
 ## static-leverage
 
 ### static-allocation
 
-- [003 · NTSX+GDE against SPY, NTSX, GDE and SSO/ZROZ/GLD, and the managed-futures edit](003-ntsx-gde-shootout/REPORT.md) — published
+- [static-leverage/000 · NTSX+GDE against SPY, NTSX, GDE and SSO/ZROZ/GLD, and the managed-futures edit](static-leverage/000-ntsx-gde-shootout/REPORT.md) — published
 
 ### leverage
 
-- [004 · Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack](004-leveraged-vt/REPORT.md) — published
+- [static-leverage/001 · Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack](static-leverage/001-leveraged-vt/REPORT.md) — published
 
 ### return-stacking
 
-- [005 · Do B2, T1, B4 and L1 beat SPY on CAGR and max drawdown at once? Four static stacks, 1987-2026](005-beat-spy-static-stacks/REPORT.md) — published
-- [007 · 10,626 static return-stacked mixes, the premium they borrow from the past, how overfit the best one is and 938 dynamic rules that lose, 2000-2026](007-return-stacking-10626-mixes/REPORT.md) — published
-- [011 · Bitcoin, small-cap value and momentum satellites on a return-stacked stack: the drift, the tail rule and what the factors add, 2000-2026](011-satellites-btc-scv-momentum/REPORT.md) — published
+- [static-leverage/002 · Do B2, T1, B4 and L1 beat SPY on CAGR and max drawdown at once? Four static stacks, 1987-2026](static-leverage/002-beat-spy-static-stacks/REPORT.md) — published
+- [static-leverage/003 · 10,626 static return-stacked mixes, the premium they borrow from the past, how overfit the best one is and 938 dynamic rules that lose, 2000-2026](static-leverage/003-return-stacking-10626-mixes/REPORT.md) — published
+- [static-leverage/005 · Bitcoin, small-cap value and momentum satellites on a return-stacked stack: the drift, the tail rule and what the factors add, 2000-2026](static-leverage/005-satellites-btc-scv-momentum/REPORT.md) — published
 
 ### international-diversification
 
-- [008 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](008-ex-us-rolling-windows/REPORT.md) — published
-
-## lrs
-
-### moving-average
-
-- [014 · The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising](014-sma200-band-overfit/REPORT.md) — published
-
-### sleeve
-
-- [017 · The 20% slice under verification: SMA200 ±2% on SPY into UPRO or IEF, 2000-2026. The signal is clean, the return comes from the long episodes, and the slice passes four of the five required gates alone against zero in 2000-2026](017-sleeve-verification/REPORT.md) — draft
-- [018 · The asset the 20% slice holds when it is off: IEF stays. RSBT is the best of the managed-futures exits, it does not pass, and with the real fund since 2023 it lost](018-sleeve-exit-asset/REPORT.md) — draft
-- [019 · The vehicle of the 3x in the 20% slice: UPRO stays. The modelled future gives back in tax what it saves in carry, and LEAPS on the real chain lose 0.41 points a year in the portfolio](019-sleeve-vehicle/REPORT.md) — published
-- [020 · Three upgrades of the 20% slice, and none replaces the base: a window that follows the volatility loses to the fixed SMA200, MACRO adds 0.25 points in the portfolio but fails the gates, and Octa K6 only diversifies through what sits beside it](020-sleeve-signal-upgrades/REPORT.md) — draft
-
-## rotation
-
-### relative-equity
-
-- [002 · Relative equity against the benchmark, and why the start date decides it](002-relative-equity-vs-benchmark/REPORT.md) — published
-
-### aroon
-
-- [021 · Aroon(180) beats the SMA200 on the Nasdaq since 1986 and loses on the S&P before it: the page's 40.5% is reproduced, (180, 60) is the top cell of its grid on TQQQ only, and no Aroon rule replaces the base slice](021-aroon-vs-sma200/REPORT.md) — draft
-
-### leveraged-nasdaq
-
-- [022 · A 3x Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice](022-nasdaq-sleeve-horizon/REPORT.md) — draft
-
-### dip-buy
-
-- [023 · The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every overlapping 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule](023-tqqq-dipbuy-shield/REPORT.md) — published
+- [static-leverage/004 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](static-leverage/004-ex-us-rolling-windows/REPORT.md) — published
 
 ## return-stacking
 
 ### return-stacking
 
-- [006 · The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026](006-return-stacked-core/REPORT.md) — published
-- [009 · RSSX rebuilt the way its prospectus says, against GDE and a 100/100 GDE: the short real period, the bitcoin stress and the 35% slot](009-rssx-vs-gde/REPORT.md) — published
-- [012 · RSST vs RSSY: trend, carry or both? The live record since 2024, the carry premium that would justify the 50/50, and why there is no RSSYSIM](012-rsst-vs-rssy/REPORT.md) — published
-- [013 · Return stacking, part 2: leveraged sleeves, the 15% tax, and how the SMA200 ±2% rule was picked without overfitting it, 2000-2026](013-return-stacking-part2/REPORT.md) — published
-- [015 · Return stacking, final part: the portfolio I'm actually running (30 RSST + 15 JPFP / 35 GDE / 20 UPRO on a 200-day SMA) and the 12 decisions that got me there, under one bar, 2000-2026](015-return-stacking-final-portfolio/REPORT.md) — published
-- [016 · F5 against CART-UPRO: the portfolio without the leveraged slice, the one with it, and a weight search that finds nothing a fixed mix does not already give, 2000-2026](016-f5-and-cart-upro/REPORT.md) — draft
+- [return-stacking/000 · The GDE/RSST dial, why NTSX drops, the 35/40/25 core and what account margin does to a 1.7x portfolio, 2000-2026](return-stacking/000-return-stacked-core/REPORT.md) — published
+- [return-stacking/001 · RSSX rebuilt the way its prospectus says, against GDE and a 100/100 GDE: the short real period, the bitcoin stress and the 35% slot](return-stacking/001-rssx-vs-gde/REPORT.md) — published
+- [return-stacking/003 · RSST vs RSSY: trend, carry or both? The live record since 2024, the carry premium that would justify the 50/50, and why there is no RSSYSIM](return-stacking/003-rsst-vs-rssy/REPORT.md) — published
+- [return-stacking/004 · Return stacking, part 2: leveraged sleeves, the 15% tax, and how the SMA200 ±2% rule was picked without overfitting it, 2000-2026](return-stacking/004-return-stacking-part2/REPORT.md) — published
 
 ### factor-investing
 
-- [010 · Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg](010-factor-etfs-momentum-and-quality/REPORT.md) — published
+- [return-stacking/002 · Momentum ETFs over 32 years and eight recipes, the 2026 crash, the 50/50 blend and quality as a new leg](return-stacking/002-factor-etfs-momentum-and-quality/REPORT.md) — published
+
+## trend-sleeve
+
+### moving-average
+
+- [trend-sleeve/000 · The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising](trend-sleeve/000-sma200-band-overfit/REPORT.md) — published
+
+### sleeve
+
+- [trend-sleeve/001 · The 20% slice under verification: SMA200 ±2% on SPY into UPRO or IEF, 2000-2026. The signal is clean, the return comes from the long episodes, and the slice passes four of the five required gates alone against zero in 2000-2026](trend-sleeve/001-sleeve-verification/REPORT.md) — draft
+- [trend-sleeve/002 · The asset the 20% slice holds when it is off: IEF stays. RSBT is the best of the managed-futures exits, it does not pass, and with the real fund since 2023 it lost](trend-sleeve/002-sleeve-exit-asset/REPORT.md) — draft
+- [trend-sleeve/003 · The vehicle of the 3x in the 20% slice: UPRO stays. The modelled future gives back in tax what it saves in carry, and LEAPS on the real chain lose 0.41 points a year in the portfolio](trend-sleeve/003-sleeve-vehicle/REPORT.md) — published
+- [trend-sleeve/004 · Three upgrades of the 20% slice, and none replaces the base: a window that follows the volatility loses to the fixed SMA200, MACRO adds 0.25 points in the portfolio but fails the gates, and Octa K6 only diversifies through what sits beside it](trend-sleeve/004-sleeve-signal-upgrades/REPORT.md) — draft
+
+### aroon
+
+- [trend-sleeve/005 · Aroon(180) beats the SMA200 on the Nasdaq since 1986 and loses on the S&P before it: the page's 40.5% is reproduced, (180, 60) is the top cell of its grid on TQQQ only, and no Aroon rule replaces the base slice](trend-sleeve/005-aroon-vs-sma200/REPORT.md) — draft
+
+### leveraged-nasdaq
+
+- [trend-sleeve/006 · A 3x Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice](trend-sleeve/006-nasdaq-sleeve-horizon/REPORT.md) — draft
+
+### dip-buy
+
+- [trend-sleeve/007 · The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every overlapping 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule](trend-sleeve/007-tqqq-dipbuy-shield/REPORT.md) — published
+
+## portfolio
+
+### return-stacking
+
+- [portfolio/000 · Return stacking, final part: the portfolio I'm actually running (30 RSST + 15 JPFP / 35 GDE / 20 UPRO on a 200-day SMA) and the 12 decisions that got me there, under one bar, 2000-2026](portfolio/000-return-stacking-final-portfolio/REPORT.md) — published
+- [portfolio/001 · F5 against CART-UPRO: the portfolio without the leveraged slice, the one with it, and a weight search that finds nothing a fixed mix does not already give, 2000-2026](portfolio/001-f5-and-cart-upro/REPORT.md) — draft

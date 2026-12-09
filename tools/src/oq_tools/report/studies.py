@@ -12,7 +12,10 @@ from pathlib import Path
 
 import yaml
 
-SERIES = ("foundation", "static-leverage", "lrs", "rotation", "return-stacking", "tactical", "brazil")
+# The study groups, in research order: each is a folder `studies/<group>/NNN-slug/`, numbered from 000 per group, and
+# the REPORT's `series` names its group. `portfolio` joins studies of the other groups.
+SERIES = ("foundation", "static-leverage", "return-stacking", "trend-sleeve", "composer", "portfolio", "brazil",
+          "systematic", "intraday", "replications")
 STATUS = ("draft", "published")
 REQUIRED = ("title", "slug", "date", "status", "language", "series")
 COMMAND = "uv run python -m oq_tools.report.studies"
@@ -27,10 +30,14 @@ def frontmatter(report: Path) -> dict:
     for field in REQUIRED:
         if not front.get(field):
             raise ValueError(f"{report}: frontmatter field '{field}' is missing")
-    if front["slug"] != Path(report).parent.name:
-        raise ValueError(f"{report}: slug '{front['slug']}' differs from the folder name")
+    folder = Path(report).parent
+    if front["slug"] != f"{folder.parent.name}/{folder.name}":
+        raise ValueError(f"{report}: slug '{front['slug']}' differs from <group>/<folder>, "
+                         f"'{folder.parent.name}/{folder.name}'")
     if front["series"] not in SERIES:
         raise ValueError(f"{report}: series '{front['series']}' is not one of {', '.join(SERIES)}")
+    if front["series"] != folder.parent.name:
+        raise ValueError(f"{report}: series '{front['series']}' differs from its group folder '{folder.parent.name}'")
     if front["status"] not in STATUS:
         raise ValueError(f"{report}: status '{front['status']}' is not one of {', '.join(STATUS)}")
     return front
@@ -38,7 +45,7 @@ def frontmatter(report: Path) -> dict:
 
 def index(studies: Path) -> str:
     """studies/README.md: one section per series (fixed order), one subsection per first topic."""
-    fronts = [frontmatter(p) for p in sorted(Path(studies).glob("*/REPORT.md"))]
+    fronts = [frontmatter(p) for p in sorted(Path(studies).glob("*/*/REPORT.md"))]
     lines = ["# Studies", "", f"Generated from each REPORT.md frontmatter by `{COMMAND}`; do not edit by hand."]
     for series in SERIES:
         group = [f for f in fronts if f["series"] == series]
@@ -50,7 +57,7 @@ def index(studies: Path) -> str:
             topics.setdefault((f.get("topics") or ["other"])[0], []).append(f)
         for topic, items in topics.items():
             lines += ["", f"### {topic}", ""]
-            lines += [f"- [{f['slug'][:3]} · {f['title']}]({f['slug']}/REPORT.md) — {f['status']}" for f in items]
+            lines += [f"- [{f['slug'][:f['slug'].index('/') + 4]} · {f['title']}]({f['slug']}/REPORT.md) — {f['status']}" for f in items]
     return "\n".join(lines) + "\n"
 
 

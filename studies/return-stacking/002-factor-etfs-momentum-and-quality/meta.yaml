@@ -1,0 +1,196 @@
+slug: return-stacking/002-factor-etfs-momentum-and-quality
+kind: study
+registered: 2026-12-08          # written and committed before the first run of any fund or blend on market data
+question: >
+  Momentum part (replicates post #6, 2026-11-13): do the US momentum ETFs (SPMO, MTUM, FDMO, JMOM, PDP, VFMO, QMOM, FMTM) beat the
+  S&P 500 over 32 years, is SPMO's lead over MTUM real or does the lead rotate, do the eight funds form two families, do they all
+  fall together in the 2026 crash, and is a 50/50 SPMO/MTUM blend the robust choice? Quality part (new, with no post to compare:
+  post #141 of 2024-06-02 only asked the question): the same recipe applied to the quality ETFs QUAL, SPHQ, JQUA and QGRO - is there
+  a long quality factor, do the funds split into families, how does quality behave in the 2026 crash, is it a partner for momentum,
+  and did the thesis of post #141 (the S&P 500 filtered funds SPHQ and SPMO are better) hold after it was written?
+  Long history before each ETF's launch comes from Ken French's factors (MOM for momentum, RMW for quality) through an explicit
+  proxy, because the reference site's simulated fund series are not in the database.
+hypotheses:
+  # H1 to H6 come from post #6 and test its reconstruction (the bars were fixed after reading the post and the legacy note).
+  # H7 to H9 are new: written by the author before any run on a quality ETF, with no post behind them.
+  H1: >
+    Momentum beats the market in the long run with no clear winner (window long, 1994-06-01 to 2026-11-27, proxy with no alpha before
+    launch): the CAGR of SPMO and of MTUM each exceeds SPY's by at least 1.0 point a year, and the two are within 1.0 point of
+    each other.
+  H2: >
+    SPMO's current lead is real (window live, 2015-10-12 to 2026-11-27, both funds real): its CAGR exceeds MTUM's by at least 2.0
+    points a year, and it is ahead of MTUM in every calendar year from 2021 to 2026 (2026 to 2026-11-27).
+  H3: >
+    MTUM's lag is not the new rules: SPMO's CAGR exceeds MTUM's by at least 3.0 points a year in both periods 2020-12-01 to
+    2024-02-29 and 2024-03-01 to 2026-11-27.
+  H4: >
+    Two families (window etf8, weekly active return against SPY): SPMO-MTUM is the highest correlation among SPMO's pairs, and the
+    mean correlation within a family (large and equal-weight: SPMO, MTUM, FDMO, JMOM; small: VFMO, PDP, QMOM) is higher than the mean between families.
+  H5: >
+    In the 2026 crash all eight momentum funds fall at least 10% from the June 2026 peak at both measured points (end of July and
+    early November) while SPY falls at most 5% at both.
+  H6: >
+    The 50/50 blend is a middle path (window long, proxy with no alpha): BLEND_SM's maximum drawdown is no deeper than the less
+    deep of SPMO and MTUM, and its CAGR is at least the mean of the two minus 0.5 points. (Nearly mechanical; the report says so.)
+  H7: >
+    The long factors are real (new): the monthly mean of Ken French's MOM (1926-11 to 2026-09) and of RMW (1963-07 to 2026-09) is
+    positive with a t-statistic of at least 2.0.
+  H8: >
+    Quality is a partner for momentum (new; window quality, 2018-09-12 to 2026-11-27): the mean weekly active-return correlation
+    between the four quality funds and the four large momentum funds is lower than the mean within the large momentum family, and
+    at the early-November point of the crash the largest fall among the four quality funds is smaller than the smallest fall among
+    the eight momentum funds.
+  H9: >
+    The thesis of post #141 out of sample (new; window oos141, base day 2024-05-31, a session before the post): SPHQ's CAGR is above
+    QUAL's, JQUA's and QGRO's, and SPMO's is above MTUM's, JMOM's, VFMO's and QMOM's. (Two and a half years: low power, the report says so.)
+family: factor-etf-selection
+n_trials: 18                    # eight momentum funds, GARP, four quality funds, SPY and four blends; the list is in `strategies`
+n_trials_family: 20             # plus two legacy trials (SEIM and ULVM, looked at by the legacy note and not rebuilt)
+n_trials_note: >
+  The configurations looked at: the eight momentum funds of post #6 (SPMO, MTUM, FDMO, JMOM, PDP, VFMO, QMOM, FMTM), GARP (the
+  crash table of the post), the four quality funds of post #141 (QUAL, SPHQ, JQUA, QGRO), SPY and the four blends (BLEND_SM,
+  BLEND_QQ, BLEND_MQ, BLEND_MV). RSP, IWM, VTI, AVUV and AVLV are comparators or legs, not chosen configurations. The proxies,
+  the windows, the costs and D+1 are robustness of the same configurations, not trials. The legacy note also looked at SEIM and
+  ULVM, funds that are not in the posts and are not rebuilt: two trials in the family and none in this study. H1 to H6 were fixed after reading
+  post #6 and the legacy note, so they test the reconstruction; H7 to H9 are new and were fixed before any run on a
+  quality ETF; the deflated Sharpe is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=11, sharpe=0.8, trials=18), table 6dda3df
+  p_pass_required_gates: 0.179  # the table's cell: 10 years, Sharpe 0.8, 20 trials, 1000 simulations (179 of 1000 pass); the live window is 11.1 years
+  expected_sharpe: 0.8          # in excess of T-bills
+funds:                          # the daily series; a fund is the real ETF from its first session (total return), or the proxy before it
+  SPY: "SPY, the real fund (total return, 1993-01-29 on); no extra expense ratio; the benchmark and the base of every proxy"
+  SPMO: real from 2015-10-12 (Invesco, ER 0.13%); proxy before launch = SPY + beta x MOM - ER/252, alpha 0, beta fitted on the real fund
+  MTUM: real from 2013-04-18 (iShares, ER 0.15%); proxy before launch = SPY + beta x MOM - ER/252, alpha 0, beta fitted on the real fund
+  QUAL: real from 2013-07-18 (iShares, ER 0.15%); proxy before launch = SPY + beta x RMW - ER/252, alpha 0, beta fitted on the real fund
+  SPHQ: real from 2005-12-06 (Invesco, ER 0.15% net); proxy before launch = SPY + beta x RMW - ER/252, alpha 0, beta fitted on the real fund
+  real_only: [FDMO, JMOM, PDP, VFMO, QMOM, FMTM, GARP, JQUA, QGRO]      # no proxy and no long history: used only from their first session
+  comparators: [RSP, IWM, VTI, AVUV, AVLV]
+  proxy_rule: >
+    For a proxied fund the active return r_fund - r_SPY is regressed on F (a fraction, daily) with an intercept, between the day
+    after the real fund's first session and 2026-09-30 (the end of Ken French's file). The base proxy sets alpha to zero and
+    charges the fund's expense ratio: r = r_SPY + beta F - ER/252, because the fitted alpha is the 2013-2026 regime that the study
+    questions. The robustness variant keeps the fitted alpha. The real fund is spliced on the proxy at its first session.
+  proxy_limit: >
+    Before 2013 SPMO minus MTUM is (beta_SPMO - beta_MTUM) x MOM: the proxy reconstructs the factor slope, not the index recipes,
+    so the 1994-2013 part of the SPMO against MTUM comparison tests the slope and not the recipes. The same holds for QUAL and SPHQ with RMW.
+strategies:
+  momentum: [SPMO, MTUM, FDMO, JMOM, PDP, VFMO, QMOM, FMTM]
+  crash_only: [GARP]
+  quality: [QUAL, SPHQ, JQUA, QGRO]
+  benchmark: [SPY]
+  blends:                       # target weights restored at the last session of each year, 5 bps a side, no tax, close execution
+    BLEND_SM: SPMO 50 / MTUM 50       # the post's blend
+    BLEND_QQ: SPHQ 50 / QUAL 50       # the same recipe on quality
+    BLEND_MQ: SPMO 50 / QUAL 50       # quality as the partner of momentum (a comment of post #6)
+    BLEND_MV: SPMO 50 / AVUV 50       # value as the partner, from 2019-09-26 (the post's suggestion)
+benchmark: SPY buy-and-hold (the real fund, total return)
+windows:
+  long: [1994-06-01, 2026-11-27]       # the base: proxies before launch
+  long_post: [1994-06-01, 2026-11-12]  # parity with post #6 (published 2026-11-13)
+  live: [2015-10-12, 2026-11-27]       # SPMO and MTUM both real
+  etf8: [2018-02-15, 2026-11-27]       # the seven momentum funds with history; VFMO is the last to launch (FMTM alone in its own window)
+  fmtm: [2025-03-20, 2026-11-27]       # FMTM's life
+  quality: [2018-09-12, 2026-11-27]    # the four quality funds real; QGRO is the last
+  rules: [[2020-12-01, 2024-02-29], [2024-03-01, 2026-11-27]]
+  sub: [[1994-06-01, 2004-12-31], [2005-01-01, 2014-12-31], [2025-11-28, 2026-11-27]]    # the last one is the last twelve months
+  oos141: [2024-05-31, 2026-11-27]     # base day = the last session before the post of 2024-06-02
+  pbo: [2019-09-26, 2026-11-27]        # the first session of AVUV; the 16 configurations with the whole history here
+  active: [2021-10-01, 2026-11-27]     # active return against AVUV and AVLV, as the legacy note
+  value: [2019-09-26, 2026-11-27]      # BLEND_MV
+  crash:
+    peak_month: [2026-06-01, 2026-06-30]       # the peak = the highest close in this range, per fund
+    late_jul: [2026-07-20, 2026-07-31]         # the fall = the lowest close in the range, over the peak
+    early_nov: [2026-11-02, 2026-11-13]
+  factors:
+    MOM: [1926-11-03, 2026-09-30]
+    RMW: [1963-07-01, 2026-09-30]
+    AQR_momentum: [1927-01, 2026-02]
+  note: every window's first session is its base day (level 1); a window that starts before a fund's first session is cut to the fund's own
+parity:
+  post:
+    note: post #6 (2026-11-13, r/ETFs); the reference site's SPMOSIM, MTUMSIM and SPYSIM, less 0.13%, 0.15% (before 2013-04-18) and 0.0945% a year; here SPY real and Ken French proxies stand in, so the long cells are marked `proxy` and sit outside the tolerance by construction
+    long_window: [1994-06-01, 2026-11-12]
+    long: {SPMO: [0.12845, 0.20852, 0.68405, -0.62090], MTUM: [0.13116, 0.20512, 0.70377, -0.56095], SPY: [0.10969, 0.18806, 0.64764, -0.55201]}   # CAGR, volatility, Sharpe with rf = 0 from daily returns, maximum drawdown
+    sub_periods_cagr: {"1994-2004": {SPMO: 0.134, MTUM: 0.163, SPY: 0.114}, "2005-2014": {SPMO: 0.081, MTUM: 0.089, SPY: 0.076}, "2015-10 to now (both real)": {SPMO: 0.177, MTUM: 0.145, SPY: 0.146}, "last 12 months": {SPMO: 0.125, MTUM: 0.109, SPY: 0.120}}
+    rotation: {mtum_ahead_5y_share: 0.64, calendar_years_spmo_ahead: 15, calendar_years_mtum_ahead: 17, spmo_gap_pp_2021_to_2026: [9, 8, 8, 13, 4, 2], prior_record_gap_pp_2000: 5.7}
+    rules: {"2020-12 to 2024-02": {SPMO: 0.145, MTUM: 0.062, SPY: 0.123}, "2024-03 to 2026-11": {SPMO: 0.228, MTUM: 0.168, SPY: 0.169}}
+    etf8_cagr_te: {SPY: [0.140, null], SPMO: [0.173, 0.098], MTUM: [0.124, 0.110], FDMO: [0.133, 0.065], JMOM: [0.145, 0.063], PDP: [0.109, 0.106], VFMO: [0.133, 0.112], QMOM: [0.106, 0.180]}   # CAGR, tracking error against SPY, 2018-02 to 2026-11
+    etf8_risk: {SPMO: [0.208, 1.03, 0.88, -0.283], JMOM: [0.197, 1.04, 0.95, -0.321], FDMO: [0.200, 1.06, 0.95, -0.320], VFMO: [0.230, 1.13, 0.88, -0.357], MTUM: [0.223, 1.08, 0.87, -0.319], PDP: [0.220, 1.08, 0.88, -0.332], QMOM: [0.274, 1.16, 0.76, -0.387], SPY: [0.179, 1.00, 1.0, -0.318]}    # volatility, beta, correlation with SPY, maximum drawdown (the legacy note's table)
+    active_corr_weekly: {SPMO_MTUM_etf8: 0.77, VFMO_QMOM_etf8: 0.82, SPMO_QMOM_etf8: 0.44, SPMO_MTUM_fmtm_life: 0.91, FMTM_SPMO_fmtm_life: 0.15, FMTM_PDP_fmtm_life: 0.63}
+    drawdown: {SPMO_max: -0.62, SPMO_recovery_years: 13, MTUM_recovery_years: 5.4, SPY_recovery_years: 6.6, calendar_2022: {SPMO: -0.105, SPY: -0.182}, calendar_2023: {SPMO: 0.176, SPY: 0.262}}
+    crash_fall: {late_jul: {MTUM: 0.18, SPMO: 0.16, VFMO: 0.14, FMTM: 0.15, GARP: 0.08, SPY: 0.04}, early_nov: {MTUM: 0.27, SPMO: 0.24, VFMO: 0.20, FMTM: 0.16, GARP: 0.13, SPY: 0.03}}
+    blend: {SPMO: [0.128, -0.62, -0.108, 0.33], MTUM: [0.131, -0.56, -0.052, 0.25], BLEND_SM: [0.130, -0.54, -0.069, 0.24]}      # CAGR, maximum drawdown, worst 5-year a year, share of 5-year windows behind SPY
+    blend_since_2015: {BLEND_SM: 0.161, SPMO: 0.177}
+    op_comments: {etf8_cagr: {SPMO: 0.172, JMOM: 0.145, SPY: 0.140, FDMO: 0.133, VFMO: 0.132, MTUM: 0.122, RSP: 0.112, PDP: 0.108, QMOM: 0.105}, spmo_beats_rsp_5y_share: 0.95, mtum_beats_rsp_5y_share: 0.47, corr_active_rsp_less_spy: {SPMO: -0.38, MTUM: -0.33}, vs_spy_pp: {SPMO: 3.2, MTUM: -1.8}}
+    not_reproducible: [Morningstar style box, sectors, P/E, growth, stars, turnover and top ten, and the index methodologies; cited from the post and covered by the due diligence in the report]
+  post_141:
+    note: post #141 (2024-06-02) is a question with performance tables in images up to 2024-05 and no numbers of its own; nothing to compare, only the thesis (SPHQ and SPMO, the S&P 500 filtered funds, are better; JQUA is Gold rated) tested in H9
+bars:
+  h1: {window: long, funds: [SPMO, MTUM], excess_cagr_min: 0.010, pair_gap_abs_max: 0.010, proxy_alpha: false}
+  h2: {window: live, gap_min: 0.020, years_all_spmo: [2021, 2022, 2023, 2024, 2025, 2026]}
+  h3: {periods: [[2020-12-01, 2024-02-29], [2024-03-01, 2026-11-27]], gap_min: 0.030}
+  h4: {window: etf8, large: [SPMO, MTUM, FDMO, JMOM], small: [VFMO, PDP, QMOM], spmo_mtum_top: true, within_gt_cross: true}
+  h5: {funds: [SPMO, MTUM, FDMO, JMOM, PDP, VFMO, QMOM, FMTM], fall_min: 0.10, spy_fall_max: 0.05}
+  h6: {window: long, blend: BLEND_SM, maxdd_no_deeper_than_best: true, cagr_tolerance_vs_mean: 0.005}
+  h7: {factors: [MOM, RMW], t_min: 2.0}
+  h8: {window: quality, quality: [QUAL, SPHQ, JQUA, QGRO], momentum: [SPMO, MTUM, FDMO, JMOM], crash_point: early_nov}
+  h9: {window: oos141, quality_winner: SPHQ, quality_rest: [QUAL, JQUA, QGRO], momentum_winner: SPMO, momentum_rest: [MTUM, JMOM, VFMO, QMOM]}
+  parity_tolerance: {cagr: 0.005, vol: 0.01, sharpe: 0.05, max_drawdown: 0.02, corr: 0.05, te: 0.01}    # labels the What changed tables; the long cells of SPMO and MTUM use the proxy and are marked `proxy`
+  sub_periods: {"1994-2004": [1994-06-01, 2004-12-31], "2005-2014": [2005-01-01, 2014-12-31], "last 12 months": [2025-11-28, 2026-11-27]}
+  rolling_windows_years: [3, 5]
+  worst_window_years: 5
+  bootstrap: {block_mean: 63, draws: 5000, ci: 0.90, kind: stationary, seed: 0}
+  warmup: 252
+validation:                     # oq_tools.validation.gates, on SPMO, MTUM, QUAL, SPHQ, BLEND_SM, BLEND_MQ and SPY (window live, all real)
+  pbo: {}                       # on the daily returns of the 16 configurations with the whole history in window pbo (all 18 but FMTM and GARP)
+  dsr: {family: factor-etf-selection, ledger_rows: 14}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per side on traded value in the blends; the funds charge their expense ratio inside their price
+  stress: [2, 3]
+  tax_rate: 0.0                 # the posts are those of an American investor: no tax; the report says so
+  expense_ratios_proxy: {SPMO: 0.0013, MTUM: 0.0015, QUAL: 0.0015, SPHQ: 0.0015}    # a year; the issuers' and aggregators' pages of 2026-12-08 (SPHQ net of the waiver; some sites list 0.20% or 0.21% gross)
+  robustness: [proxy with the fitted alpha, no cost, 2x and 3x cost, D+1, the sub-periods and the rule periods]
+execution:
+  base: annual rebalancing at the close of the last session of each year (blends), 5 bps a side, no tax
+  robustness: [D+1, no cost, 2x and 3x cost]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return), plus the Ken French daily factors (MOM, RMW, CMA, SMB, HML) and the AQR monthly US momentum factor
+  tickers: [SPY, SPMO, MTUM, QUAL, SPHQ, QGRO, VFMO, FDMO, JMOM, PDP, QMOM, FMTM, GARP, JQUA, RSP, IWM, VTI, AVUV, AVLV, CASHX]
+  first_dates:                  # measured by the data check before the first run
+    SPY: 1993-01-29
+    SPHQ: 2005-12-06
+    MTUM: 2013-04-18
+    QUAL: 2013-07-18
+    SPMO: 2015-10-12
+    QMOM: 2016-01-04
+    FDMO: 2016-09-15
+    JMOM: 2017-11-09
+    JQUA: 2017-11-09
+    VFMO: 2018-02-15
+    QGRO: 2018-09-12
+    AVUV: 2019-09-26
+    GARP: 2020-01-16
+    AVLV: 2021-09-23
+    FMTM: 2025-03-20
+    PDP: 2007-03-01
+    RSP: 2003-05-01
+    IWM: 2000-05-26
+    VTI: 2001-05-31
+  last_session: 2026-11-27     # the last session common to SPY and the ETFs (the Tiingo series run to 2026-12-07; IWM ends on 2026-11-20 in the database)
+  factors:
+    MOM: {provider: ken_french, first: 1926-11-03, last: 2026-09-30}
+    RMW: {provider: ken_french, first: 1963-07-01, last: 2026-09-30, note: "added to the provider for this study (the 5-factor daily file; only RMW and CMA are written from it)"}
+    CMA: {provider: ken_french, first: 1963-07-01, last: 2026-09-30}
+    AQR_US_Stock_Selection_Momentum: {provider: aqr, first: 1927-01, last: 2026-02, note: "monthly cross-check of Ken French's MOM"}
+  not_in_the_database: [SPMOSIM, MTUMSIM, QUALSIM, SPHQSIM]      # the reference site's simulated series; its sync spends credits and is not used: the proxies above stand in
+  not_used: "AQR_US_Stock_Selection_Defensive is a low-beta factor, not quality"
+origin_post: {url: "https://www.reddit.com/r/ETFs/comments/1xvjacz/momentum_etfs_compared_8_funds_8_different/", id: 1xvjacz, date: 2026-11-13}
+second_post: {url: "https://www.reddit.com/r/ETFs/comments/1d6db80/qualitymomentum_etfs_seeking_opinions/", id: 1d6db80, date: 2024-06-02}
+legacy_paths:
+  - quantlab portfolio/notes/momentum-etfs-comparison.md and portfolio/notes/reddit-momentum/ (post.md, stats.csv, verification thread, Morningstar export: read as context only)

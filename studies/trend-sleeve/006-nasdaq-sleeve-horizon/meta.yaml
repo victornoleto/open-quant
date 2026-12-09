@@ -1,0 +1,468 @@
+slug: trend-sleeve/006-nasdaq-sleeve-horizon
+kind: study
+registered: 2026-12-09          # written and committed before the first run of any rule, ruler, scenario, test or gate on market data (only the dates and counts of the series were read)
+question: >
+  There is no post. The legacy studies `ndx-letf-horizon` (SPEC of 2026-11-21 and its Aroon extension) and `sleeve-vs-letf-rotation` ask two questions about a leveraged Nasdaq-100 fund in the 20% slice of study portfolio/000's final
+  portfolio, and the legacy search loop `ndx-letf-loop` (25 rules, none passed) is context only. Rebuilt on the market store and on `oq_tools`, with every configuration looked at counted: (1) the horizon: does holding a leveraged Nasdaq fund (QLD or TQQQ,
+  or the SMA200, the extension rule 08 and the Aroon rule on them) for 10, 20 and 30 years end with more wealth than holding QQQ, read three ways: the historical path (rolling windows with the wealth liquidated after tax and, new here, the telltale of
+  `oq_tools.core.relative` on the continuous curves at 10, 20 and 30 years), a Monte Carlo of 10,000 paths per scenario (stationary bootstrap, a Student-t and a three-state HMM) and the Kelly arithmetic g(k) = k mu - k^2 sigma^2 / 2; and (2) the
+  rotation rules of the QLD / TQQQ hunts (Quad Risk K2, Rearm T35D60 and T20D120, Octa K6 on QLD and on TQQQ, and the SMA200 on SPY into UPRO without a band), alone and in study portfolio/000's final portfolio, against the base slice (SMA200 +-2% on SPY, UPRO while
+  on, IEF while off), judged by the swap rule frozen in study trend-sleeve/004 together with TAT-NDX200, rule 08 and Aroon into TQQQ.
+hypotheses:
+  H1: >
+    Holding TQQQ is a coin: in the central Monte Carlo scenario (C1, the Nasdaq 1986-2026 resampled in blocks of 63 sessions), after 20 years P(TQQQ held ends above QQQ) is between 0.40 and 0.60, P(it ends below the capital invested) is at least 0.15 and
+    P(its maximum drawdown is worse than -80%) is at least 0.90 (the legacy: 0.49, 0.245, 0.97).
+  H2: >
+    The horizon does not help: in C1 the P(TQQQ held ends above QQQ) at 10 years and at 30 years differ by at most 0.05 (the legacy: 0.50 and 0.48).
+  H3: >
+    No strategy passes the legacy's persistence criterion: of the 8 counted strategies of the horizon part (lump sum: QLD held, TQQQ held, SMA_X2, TAT-NDX200, R08, MIX-50, AROON_X2, AROON_X3), none has at 20 years P(ends above QQQ) of at least 0.90 in
+    C1 and at least 0.75 in C3 and in C4a, and P(ends below the capital) of at most 0.05 in C1, and a median ratio above 1 in every scenario from C1 to C7.
+  H4: >
+    Rule 08 does not replace the base: at 20 years in C1 P(R08 ends above TAT-NDX200) is below 0.90 (the legacy: 0.43).
+  H5: >
+    The Kelly arithmetic puts the optimum near 2x: k* = mu / sigma^2 of the Nasdaq-100 excess return from 1986-01-03 to 2026-09-30 is between 1.5 and 3.0, and the realised growth of the 3x fund is below that of the 1x (the legacy: 2.12; 12.7% against 13.8%).
+  H6: >
+    The rules live on persistence: P(TAT-NDX200 ends above QQQ) at 20 years rises with the block length, C2a (21 sessions) below C1 (63) below C2b (252) (the legacy: 0.38, 0.51, 0.64).
+  H7: >
+    Everything rests on the Nasdaq premium: in C4a (the daily mean of the index set to the S&P's, the leveraged funds shifted two and three times) P(TQQQ held ends above QQQ) at 20 years is at most 0.35 (the legacy: 0.23).
+  H8: >
+    The history is one path (the telltale): on the continuous curves before tax against QQQSIM from 1986-01-03, the share of 20-year holding periods in which TQQQ held ends above QQQ is at most 0.40 and that of TAT-NDX200 is at least 0.90 (the legacy,
+    liquidated after tax: 27% and 100%). The telltale at 10 and 30 years is reported with no bar.
+  H9: >
+    The edge of the rotation rules is the Nasdaq of the 1990s: on the slice alone after tax, from 1986-01-03 to 1999-12-31 each of the 5 Nasdaq rules (Quad K2, Rearm T35D60, Rearm T20D120, Octa K6 QLD, Octa K6 TQQQ) beats the base by at least 10 points a
+    year, and from 2000-01-03 to the end none beats it by more than 2.5 points a year (the legacy: 41% against 16%; 14.2% to 17.9% against 16.0%).
+  H10: >
+    Octa depends on trading the same close: the CAGR of Octa K6 on TQQQ on the slice alone before tax with the signal executed at the same close (delay 0) less the same with the usual next-close execution (delay 1) is at least 5 points a year (the legacy: 13.7).
+  H11: >
+    Decision: none of the 8 candidates (Quad K2, Rearm T35D60, Rearm T20D120, Octa K6 QLD, Octa K6 TQQQ, TAT-NDX200, R08, Aroon into TQQQ) passes the swap rule frozen in study trend-sleeve/004 in P on MAIN (the legacy: the best P was 0.73, Rearm T20D120; TAT-NDX200 0.67).
+  H12: >
+    The Aroon rule does not replace the SMA200 in the Monte Carlo: at 20 years in C1 P(AROON_X3 ends above TAT-NDX200) is below 0.90 (the legacy: 0.43).
+family: leveraged-sleeve-signal
+n_trials: 22
+n_trials_family: 1069058
+n_trials_note: >
+  Every configuration that gets its own row in a decision or comparison table, counted once, on the base execution. The horizon part: 8 strategies x 2 flows (a lump sum and a monthly contribution) = 16 (QLD held, TQQQ held, SMA_X2, TAT-NDX200 = SMA_X3, R08,
+  MIX-50, AROON_X2, AROON_X3). The rotation part: 6 (LRS_UPRO, QUAD_K2, REARM_T35D60, REARM_T20D120, OCTA_K6_QLD, OCTA_K6_TQQQ). Not trials (study trend-sleeve/001's and trend-sleeve/005's convention): the controls (QQQ held, which is the benchmark, SPY held, the base slice
+  TAT-SMA200 and the S&P column of the horizon part), the universes (Nasdaq and S&P), the scenarios of the Monte Carlo, the horizons, the windows and eras, tax and no tax, the costs at 2x and 3x, one session later, the entry dates, the same-close
+  calibration, and the parity cut; the same configuration read on another ruler (the slice alone, the portfolio, a Monte Carlo path) counts once. The legacy `ndx-letf-loop` is not rebuilt (a search loop that tried 25 rules and one audit and counted 275 in its own
+  family): its 275 go to the ledger as a second row, so the family's cumulative n (1,069,058 = 1,068,761 already in the ledger + 22 + 275) is the one the deflated Sharpe uses; the DSR is reported at n = 22 and n = 16 (the legacy horizon program's) as well. The
+  rotation rules come from searches of 418 to 137 million tries in the hunts they were chosen in, so every deflated number here is a floor of the honest n.
+power:                          # oq_tools.validation.power.p_pass(years=26.9, sharpe=0.5, trials=1069058)
+  p_pass_required_gates: 0.0    # n 1,069,058 is above the table's largest n column (100,000), so the lookup returns 0.0 with no simulations
+  expected_sharpe: 0.5          # of a leveraged rotation rule over 26.9 years (1999-12-31 to 2026-11-27)
+strategies:                     # decided at the close of t, traded at the close of t+1, earning from t+2; 5 bps a side
+  horizon:                      # A, 8, one asset at a time (the vectorised engine; the telltale on the common simulator)
+    X2_BH: "QLD held (the S&P column: SSO)"
+    X3_BH: "TQQQ held (the S&P column: UPRO)"
+    SMA_X2: "the 1x index above its SMA200 +-2% -> the 2x fund, below -> IEF"
+    TAT-NDX200: "the same signal -> the 3x fund / IEF (the legacy's `TAT-NDX200`; `SMA_X3` of the Aroon extension)"
+    R08: "TAT-NDX200, but a stretched index (Dz = (price / SMA200 - 1) / realised vol of 252 sessions, above 1.0 until below 0.5) drops the 3x to the 1x fund; off -> IEF"
+    MIX-50: "50% 3x fund / 50% IEF, rebalanced every 252 sessions (the monthly rebalance in the telltale curves)"
+    AROON_X2: "Aroon(180) +-60 on the total return of the 1x index -> the 2x fund / IEF"
+    AROON_X3: "Aroon(180) +-60 on the total return of the 1x index -> the 3x fund / IEF"
+  rotation:                     # B, 6, target weights on the slice (study trend-sleeve/005's simulator)
+    LRS_UPRO: "SPY above its SMA200 (no band) -> UPRO, else cash (the post of r/LETFs' baseline)"
+    QUAD_K2: "2 of 4 on QLD itself (price above SMA250, price above SMA100, 21-session vol below 40%, AR(1) of 30 returns above 0) -> QLD, else ZROZ"
+    REARM_T35D60: "Quad K2 with QLD at 1.2x; after at least 35 sessions off, the return to on opens 60 sessions of TQQQ at 1.2x; when the 60-session vol of ZROZ is above its 70th percentile of 1,260 sessions off goes to cash and on holds 25% cash"
+    REARM_T20D120: "the same with 20 sessions off and 120 sessions of TQQQ at 1.2x"
+    OCTA_K6_QLD: "6 of 8 on QQQ (price above SMA10, EMA200, SMA250, EMA250; ROC of 20, 60 and 120 above 0; RSI14 above 50) -> QLD, else ZROZ"
+    OCTA_K6_TQQQ: "the same state -> TQQQ, else ZROZ"
+  controls: "not counted: QQQ held (the benchmark) and SPY held, TAT-SMA200 (the base slice: SPY SMA200 +-2% -> UPRO / IEF), the S&P column of the horizon part"
+  portfolio: "30 RSST / 15 JPFP / 35 GDE / 20 slice (study portfolio/000's FINAL, JPFP = RSST in the backtest), the slice holding the rule under test"
+  slice_alone: "100% in the rule"
+  benchmarks: "QQQSIM buy-and-hold on the Nasdaq (SPYSIM on the S&P), total return, no expense ratio, no tax"
+signals:                        # every signal comes from oq_tools.signals; no signal is written in this study
+  sma200: "oq_tools.signals.trend.ma_signal(px, 200, enter=0.02, exit=0.02) on the total return of the 1x index (QQQSIM; SPYSIM for the base slice and TAT-SMA200)"
+  aroon: "oq_tools.signals.trend.aroon_signal(px, 180, 60) on the total return of the 1x index (QQQSIM, and on a Monte Carlo path its level), as the legacy extension does; study trend-sleeve/005 used the price index, a resampled path has none"
+  r08: "Dz = (px / sma(px, 200) - 1) / realized_vol(px, 252, log=True); the stretched state = oq_tools.signals.trend.band(Dz, 1.0, enter=0, exit=0.5): on above 1.0, off at or below 0.5, held in between (the legacy's `stretched` with its thresholds 1.0 and 0.5)"
+  quad_k2: "oq_tools.signals.composite.vote(DataFrame[ma_signal(QLD, 250), ma_signal(QLD, 100), vol_signal(QLD, 21, 0.40), ar1_signal(QLD, 31)], 2); ar1_signal(n) uses n - 1 return pairs, so 31 is the legacy's 30 (the note of `_migration/ferramentas.md`); QLD is QLDSIM"
+  rearm: "oq_tools.signals.composite.rearm(quad_k2_state, T, D) opens the D sessions after a return to on that comes after at least T sessions off; the ZROZ rate-vol gate is vol_rank_signal(ZROZ, 60, 1260, threshold=0.70)"
+  octa: "study trend-sleeve/004's `octa_state(QQQSIM, 6)` (loaded from its file, never copied): the 8 votes of oq_tools.signals.trend and vote(.., 6)"
+  lrs: "ma_signal(SPYSIM, 200) with no band"
+  nothing_new: "no commit in tools/ is planned; if a signal of the legacy turns out not to reproduce and the fix needs a new one, it goes to oq_tools.signals with its tests first (procedure step 0.6)"
+legs:                           # the funds the rules hold
+  rule: "Study return-stacking/004's and trend-sleeve/004's expense-ratio rule: the real fund from its launch on its simulation less the stated ratio before it (UPRO 0.91, TQQQ 0.84, QLD 0.95, SSO 0.87, IEF 0.15, ZROZ 0.15, % a year); QQQ and SPY are the index total return (QQQSIM, SPYSIM), the benchmark's own; cash is CASHX; the 1.2x legs are the store's modifiers `QLDSIM?L=1.2` and `TQQQSIM?L=1.2` (they charge the financing, as the legacy; no ratio taken off); in the S&P universe IEF is cash before IEFSIM starts (1962)"
+  raw_simulation_sensitivity: "the rules and the Monte Carlo are not repeated on the raw simulation series, but the parity cells that differ because of the ratio before the launch are grouped by that cause in What changed"
+  monte_carlo: "the stationary bootstrap resamples jointly the daily returns of the legs X1 (QQQSIM), X2 (QLD), X3 (TQQQ), SPY, UPRO and IEF as the ruler sees them (with the ratio before the launch), never re-derived; the parametric scenarios derive the leveraged funds as k r - (k - 1) cash - c_k with c_k the mean implied cost of the leg"
+rulers:
+  S: {kind: slice_alone, note: "100% in the rule (study trend-sleeve/005's simulator with the 15% tax and the final liquidation)"}
+  P: {kind: portfolio, note: "study portfolio/000's FINAL: 30 RSST / 15 JPFP / 35 GDE / 20 rule"}
+  H: {kind: path_engine, note: "one asset at a time on many paths (the vectorised engine of this study): wealth liquidated after tax at 10, 20 and 30 years, from the historical windows and the Monte Carlo paths"}
+  T: {kind: telltale, note: "the continuous curves before tax on the common simulator, relative to QQQSIM (SPYSIM on the S&P)"}
+windows:
+  STAND: {from: 1986-01-03, to: end, note: "the second session of QQQSIM, QLDSIM and TQQQSIM: the first with a return of the ?L=1.2 legs; the slice alone"}
+  ERA_90s: {from: 1986-01-03, to: 1999-12-31, note: "after tax, the slice alone"}
+  ERA_00: {from: 2000-01-03, to: end, note: "after tax, the slice alone"}
+  CALIB: {from: 1986-01-03, to: 2026-04-17, note: "no cost, no tax, signal at the close of t-1 earning t (delay 0): the convention of the r/LETFs post the legacy compared with (its numbers are `posted` below; the author is not named)"}
+  MAIN: {from: 1999-12-31, to: end, decides: true, note: "first return 2000-01-03; ruler P decides the swap, as studies trend-sleeve/003 to trend-sleeve/005"}
+  NASDAQ_HIST: {from: 1986-01-03, to: 2026-09-30, note: "the horizon part's Nasdaq sample (the legacy's); the windows of 3, 5, 10, 15, 20 and 30 years entering every 21 sessions after a 252-session warm-up of the signals"}
+  SP_HIST: {from: 1928-01-03, to: 2026-09-30, note: "the horizon part's S&P sample"}
+  end: "the last session the series share (2026-11-27 for the simulated series)"
+  parity_cut: {to: 2026-09-30}  # the legacy's end for the rulers; the Monte Carlo and the windows use the frozen samples above, so a later sync does not change them
+  eras: {"1986-99": [1986-01-01, 1999-12-31], "2000-26": [2000-01-01, null]}
+  entry_dates: [2003-01-02, 2010-01-04, 2015-01-02]
+  peak_2000: 2000-03-10
+monte_carlo:
+  paths: 10000
+  years: 30                     # 7,560 sessions after a 252-session warm-up of the signals; read at 10, 20 and 30 years
+  warmup: 252
+  seed: 20261121                # the legacy's; chunks of 1,000 paths by np.random.SeedSequence(seed).spawn, so the result does not depend on the number of processes
+  chunk: 1000
+  contrib: {every: 21, amount: 0.01, scenarios: [C1, C3, C4a], note: "a monthly contribution: 1 at the start and 0.01 every 21 sessions, invested in the asset held; read on the 20-year mark and reported for the 8 strategies"}
+  samples: {nasdaq: [1986-01-03, 2026-09-30], sp: [1928-01-03, 2026-09-30]}
+  stationary_bootstrap: "oq_tools.validation.bootstrap.stationary_indices"
+  scenarios:
+    C1: "Nasdaq sample, mean block 63 sessions (the central one)"
+    C2a: "C1 with block 21"
+    C2b: "C1 with block 252"
+    C3: "the S&P sample in place of the Nasdaq (SPY / SSO / UPRO), block 63; the benchmark is SPY held"
+    C4a: "C1 with the daily mean of the 1x index moved to the S&P's on the same sample (the 2x and 3x funds get two and three times the shift)"
+    C4b: "C4a with a further -2 points a year on the index"
+    C5a: "parametric: multivariate Student-t, 4 degrees of freedom, on the log returns of QQQ, SPY and IEF; constant cash; the leveraged funds derived as k r - (k - 1) cash - c_k"
+    C5b: "parametric: a 3-state Gaussian HMM on the same log returns (fitted in numpy: Baum-Welch with 8 starts, 300 iterations, tolerance 1e-4, states ordered by the mean of the index); the leveraged funds derived"
+    C6: "C5b with the probability of entering the crash state doubled (the other probabilities rescaled)"
+    C7: "C1 with a further 1 point a year of cost per unit of leverage above 1x (2x: -1, 3x: -2)"
+    E1: "exploratory, outside every criterion: C1 with block 756"
+  hmm: "hmmlearn is not installed and no dependency is added: a minimal Baum-Welch (scaled forward-backward, full covariance) in the study's code, tested on a synthetic chain; C5b and C6 are expected outside the parity tolerance because the optimum can differ from hmmlearn's"
+  summary: "per scenario x horizon x strategy: P(ends above the benchmark), median / mean / p05 / p01 of the ratio, P(ends below the capital invested), the median and p05 of the wealth, median maximum drawdown, P(drawdown worse than -80, -90, -99%), P(above the benchmark | drawdown worse than -80%), the years below the benchmark (median, p95); P(R08 above TAT-NDX200) and P(AROON_X3 above TAT-NDX200)"
+kelly:
+  formula: "g(k) = cash + k mu - k^2 sigma^2 / 2 - cost(k), k* = mu / sigma^2, with mu the mean excess return of the 1x index over cash and sigma its daily volatility x sqrt(252); the cost of k is the mean daily gap of the leg to k r - (k - 1) cash"
+  against: "the realised log growth of the legs and the median of C5a"
+  samples: [nasdaq, sp]
+tax:
+  rate: 0.15                    # Brazilian Law 14,754 as studies return-stacking/004 to trend-sleeve/005 model it, in USD (the PTAX is not in the database)
+  engine: "the path engine's tax: 15% of the gain realised in each year of 252 sessions (a loss offsets only within the year), paid on the first session of the next year by a pro rata sale; the wealth read is the liquidated one (15% also on the unrealised gain); a historical window uses calendar years"
+  slice_and_portfolio: "after the 15% tax with the final liquidation (`liquidation_after_tax` of study trend-sleeve/003's `curve`), and before the tax beside it"
+  not_modelled: "the tax in BRL with the PTAX (the exchange gain): the database has no PTAX, as in studies portfolio/001 to trend-sleeve/005"
+decision_rule:                  # frozen: study trend-sleeve/004's swap rule, the one of study trend-sleeve/005, one rule for the eight candidates
+  swap_only_if: >
+    A candidate replaces the base slice only if, in P on MAIN, after tax with the final liquidation, (i) P(CAGR above the base's) is at least 0.95 (paired stationary bootstrap of the monthly log-return difference), (ii) the gates pbo,
+    walk_forward, bootstrap and cost_stress pass on the curve of the daily log-return difference against the base before tax (the DSR is reported at the family's n, at n = 22 and at n = 16, and is not required), and (iii) its maximum
+    drawdown in P is not more than 2 points deeper than the base's. Otherwise the base stays and the candidate can be a shadow to monitor.
+  thresholds: {p_cagr_min: 0.95, mdd_worse_max: 0.02, gates: [pbo, walk_forward, bootstrap, cost_stress]}
+  candidates: [QUAD_K2, REARM_T35D60, REARM_T20D120, OCTA_K6_QLD, OCTA_K6_TQQQ, TAT-NDX200, R08, AROON_X3]
+  recommended_if_none: base
+  gates: "the seven gates of `oq_tools.validation.gates.run_gates`, the five required and the two monitoring ones, on the daily log-return difference against the base in P (study trend-sleeve/001's `diff_equity`, before tax, 5 bps); the PBO over the 8 candidates and the base (CSCV, 16 blocks, daily returns before tax)"
+  candidate_weights: "TAT-NDX200, R08 and AROON_X3 on the slice: the 3x fund (TQQQ) while on, IEF while off, R08 the 1x fund (QQQ) while stretched; the Aroon on the total return of QQQSIM"
+tests:
+  difference: "monthly log-return of the rule's curve less the comparison's (month ends of study return-stacking/004); the gap in CAGR is exp(12 x the mean) - 1"
+  bootstrap: {paths: 5000, mean_block_months: 12, kind: paired stationary bootstrap of the monthly difference, probability that the rule ends ahead}
+  telltale: {horizons: [10, 20, 30], warmup: 252, kind: "oq_tools.core.relative: the final ratio to the benchmark of every holding period entering on each session after the warm-up", benchmark: "QQQSIM (SPYSIM on the S&P)", also: "relative equity from 1987 and from the 2000-03-10 peak"}
+  pbo: {blocks: 16, kind: CSCV over the daily returns before tax}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]                # multiplies the engine's cost (the rules and the portfolio)
+  er:                           # % a year, the stated expense ratio, taken off the simulation before each fund's launch; the real fund series already carries its own
+    IEF: 0.15
+    UPRO: 0.91
+    SSO: 0.87
+    QLD: 0.95
+    TQQQ: 0.84
+    ZROZ: 0.15
+    RSST: 0.99
+    GDE: 0.20
+execution:
+  base: "signal at the close of t, the whole position switches at the close of t+1, the new asset earns from t+2 (the legacy's delay 1)"
+  same_close: "the legacy's delay 0 (switch at the close of t, earn from t+1): the CALIB cells and H10"
+  robustness: [one session later than the base (D+1), 2x and 3x cost, three entry dates, the cut at the legacy's end against the refreshed end, the tax, the Octa at delay 0, 1 and 2, C7 and E1 in the Monte Carlo]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception); nothing is synced and nothing is written to the database
+  tickers: [SPYSIM, SPY, CASHX, QQQSIM, QLDSIM, TQQQSIM, SSOSIM, UPROSIM, IEFSIM, ZROZSIM, TLTSIM, RSSTSIM, GDESIM, KMLMSIM, DBMFSIM, UPRO, TQQQ, QLD, SSO, IEF, ZROZ, RSST, GDE, JPFP, RSBT, "QLDSIM?L=1.2", "TQQQSIM?L=1.2"]
+  factors: [{kind: factor, name: MOM}]
+  start: 1999-12-31
+  series_dates:                 # read before the first run (dates only)
+    SPYSIM: {first: 1885-03-20, last: 2026-11-27}
+    QQQSIM: {first: 1986-01-02, last: 2026-11-27}
+    QLDSIM: {first: 1986-01-02, last: 2026-11-27}
+    TQQQSIM: {first: 1986-01-02, last: 2026-11-27}
+    SSOSIM: {first: 1885-03-20, last: 2026-11-27}
+    UPROSIM: {first: 1885-03-20, last: 2026-11-27}
+    IEFSIM: {first: 1962-01-02, last: 2026-11-27}
+    ZROZSIM: {first: 1962-01-02, last: 2026-11-27}
+    CASHX: {first: 1885-03-20, last: 2026-11-27}
+    "QLDSIM?L=1.2": {first: 1986-01-02, last: 2026-11-27}
+    "TQQQSIM?L=1.2": {first: 1986-01-02, last: 2026-11-27}
+    RSSTSIM: {first: 1999-12-31, last: 2026-11-27}
+    GDESIM: {first: 1968-04-01, last: 2026-11-27}
+  end: 2026-11-27
+  slice_comes_from: "study return-stacking/004's code (`core_013`, `run_013`), study portfolio/000's (`core_015`, `run_015`), study trend-sleeve/001's (`core_017`), study trend-sleeve/002's (`core_018`), study trend-sleeve/003's (`curve` with the final liquidation) and study trend-sleeve/004's (`octa_state`, `decide`, `compose`) and trend-sleeve/005's (`leg_levels`, `held_weights`, `two_asset`, `era_cagr`), loaded from their files, never copied and never edited; the signals come from oq_tools.signals"
+bars:
+  warmup: 252
+  h1: {scenario: C1, years: 20, strategy: X3_BH, p_min: 0.40, p_max: 0.60, p_below_min: 0.15, p_mdd80_min: 0.90}
+  h2: {scenario: C1, strategy: X3_BH, years: [10, 30], gap_max: 0.05}
+  h3: {strategies: 8, years: 20, p_c1_min: 0.90, p_stress_min: 0.75, stress: [C3, C4a], p_below_max: 0.05, median_scenarios: [C1, C2a, C2b, C3, C4a, C4b, C5a, C5b, C6, C7]}
+  h4: {scenario: C1, years: 20, p_max: 0.90}
+  h5: {k_star_min: 1.5, k_star_max: 3.0, sample: NASDAQ_HIST}
+  h6: {strategy: TAT-NDX200, years: 20}
+  h7: {scenario: C4a, strategy: X3_BH, years: 20, p_max: 0.35}
+  h8: {years: 20, x3_max: 0.40, tat_min: 0.90}
+  h9: {ruler: S, nasdaq_rules: 5, era_90s_min: 0.10, era_00_max: 0.025}
+  h10: {rule: OCTA_K6_TQQQ, window: STAND, gap_min: 0.05, before_tax: true}
+  h11: {ruler: P, window: MAIN, candidates: 8}
+  h12: {scenario: C1, years: 20, p_max: 0.90}
+  tolerance_identity: 1.0e-6
+validation:                     # oq_tools.validation.gates; the PBO over the columns of the 8 candidates and the base, the gates on the paired difference before tax
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 40}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  rulers: [P]
+  dsr_also_at_n: [22, 16]
+  series: "the curve before tax with 5 bps, as studies return-stacking/004 to trend-sleeve/005"
+benchmark: QQQ buy-and-hold (QQQSIM total return, no expense ratio, no tax) on the Nasdaq; SPYSIM on the S&P; SPY and QQQ in the portfolio part
+integrity:                      # identities with the studies already migrated (read by `cited`) and inside this study
+  S_base_is_017: {study: trend-sleeve/001-sleeve-verification, cagr_key: "slice.SLICE_IEF.net.cagr", tolerance: 1.0e-6, note: "the S ruler on MAIN with UPRO / IEF and the deferred-sale convention is study trend-sleeve/001's slice"}
+  FINAL_base_is_015: {study: portfolio/000-return-stacking-final-portfolio, cagr_key: "portfolio.FINAL.headline_net.cagr", mdd_key: "portfolio.FINAL.headline_net.max_drawdown", tolerance: 1.0e-6, note: "the P ruler with the base slice and the deferred-sale convention"}
+  engine_is_simulator: "on a historical path of the Nasdaq legs the path engine's before-tax NAV of TAT-NDX200 and of TQQQ held equals `oq_tools.core.sim.simulate`'s (the test uses a synthetic path); the study checks the CAGR of the liquidated TAT-NDX200 on STAND against study trend-sleeve/003's `curve` after-tax CAGR within 0.2 points a year (the legacy's tolerance)"
+  no_look_ahead: "the code of every strategy at t does not change when the path is cut at t (20 random cuts on the historical path)"
+  weights_sum: "every target weight row sums to 1 (the slice) and the portfolio's to 1, to 1e-12"
+  mc_reproducible: "the same seed gives the same paths whatever the number of processes (checked on one chunk with 1 and 2 workers)"
+cited:                          # numbers read from the summaries of studies already migrated and copied into this summary with their source key
+  d015: {study: portfolio/000-return-stacking-final-portfolio, keys: {final_cagr: "portfolio.FINAL.headline_net.cagr", final_mdd: "portfolio.FINAL.headline_net.max_drawdown", spy_cagr: "portfolio.SPY.headline_net.cagr", spy_mdd: "portfolio.SPY.headline_net.max_drawdown"}}
+origin_post: null
+legacy_paths:
+  - quantlab etf/ndx-letf-horizon (SPEC.md, SPEC-aroon.md, REPORT.md, results/summary.json)
+  - quantlab etf/sleeve-vs-letf-rotation (REPORT.md, RELATORIO.md, results/summary.json, results/tables.json)
+  - quantlab etf/ndx-letf-loop (REPORT.md and results/summary.json: the results are context only, the loop is not rebuilt)
+  - quantlab portfolio/journal/2026-11-21-nasdaq-sleeve-no-evidence.md
+not_rebuilt:
+  - "The legacy search loop `ndx-letf-loop` (25 rules and one audit, 0 of 25 passed; rule 08 the best with 4 of 7 gates; in the portfolio TAT-NDX200 gave +0.39 points a year with P 0.67): a search, not a study; its result is quoted as context and its 275 tries are in the ledger"
+  - "The monthly contribution outside C1, C3 and C4a (the legacy's too) and the S&P extension of the Aroon rule on the telltale of SSO and UPRO beyond what the S column carries"
+  - "The legacy's portfolio on the long frame (`LONG`: the trend sleeve as SPY plus managed futures): not rebuilt; the portfolio is study portfolio/000's FINAL on MAIN"
+  - "The forward tracking of the rules with the real ETFs and the CLP permission of the broker for TQQQ and QLD: not a study"
+  - "The tax in BRL with the PTAX (Law 14,754): the database has no PTAX; the 15% USD model with the final liquidation is used"
+legacy_parity:                  # the legacy's own numbers (`ndx-letf-horizon` summary.json and REPORT, `sleeve-vs-letf-rotation` tables.json, rulers ended 2026-09-30); each cell outside the tolerance becomes a row of What changed
+  tolerance: {part_c_mu: 0.01, part_c_sigma: 0.005, k_star: 0.15, growth: 0.005, mc_p: 0.05, mc_ratio_rel: 0.15, mc_p_below: 0.05, mc_mdd: 0.03, windows_p: 0.10, telltale_rel: 0.25, cagr: 0.005, mdd: 0.03, rot_p: 0.05, hmm: 0.05}
+  expected_outside: "the cells that depend on the simulated series before launch (here the stated expense ratio is taken off QLD, TQQQ, UPRO, SSO and IEF before their launch; the legacy took them as built), the cells that depend on the random generator (numpy's here, joblib workers with a different stream in the legacy: probabilities within 0.01 to 0.05), C5b and C6 (the HMM is fitted by this study's own Baum-Welch), the Aroon on the total return in place of the legacy's, the tax mode (the legacy `same_year_usd`, here the 15% with the final liquidation in the slice and portfolio cells), and every cell that depends on the data after 2026-09-30 for the rulers"
+  part_c:
+    NDX:
+      mu_excess: 0.1396
+      sigma: 0.2564
+      k_star: 2.1236
+      g_formula: {'1': 0.1379, '2': 0.1618, '3': 0.1277}
+      g_realized: {'1': 0.1379, '2': 0.1617, '3': 0.1271}
+    SPX:
+      mu_excess: 0.0821
+      sigma: 0.1862
+      k_star: 2.3672
+      g_formula: {'1': 0.0978, '2': 0.1086, '3': 0.0903}
+      g_realized: {'1': 0.0977, '2': 0.1086, '3': 0.088}
+  monte_carlo_lump:
+    C1:
+      '10':
+        X2_BH: {p: 0.6277, ratio_median: 1.3215, p_below: 0.1635, mdd_median: -0.7644}
+        X3_BH: {p: 0.504, ratio_median: 1.0197, p_below: 0.2997, mdd_median: -0.9152}
+        TAT-NDX200: {p: 0.5133, ratio_median: 1.0477, p_below: 0.2292, mdd_median: -0.796}
+        R08: {p: 0.4956, ratio_median: 0.9872, p_below: 0.2128, mdd_median: -0.751}
+        MIX-50: {p: 0.7089, ratio_median: 1.265, p_below: 0.0791, mdd_median: -0.5875}
+        TAT-SMA200: {p: 0.435, ratio_median: 0.8639, p_below: 0.1803, mdd_median: -0.6384}
+        p_r08_beats_tat: 0.4853
+      '20':
+        X2_BH: {p: 0.6636, ratio_median: 1.7007, p_below: 0.0899, mdd_median: -0.8517}
+        X3_BH: {p: 0.4883, ratio_median: 0.9287, p_below: 0.2455, mdd_median: -0.9675}
+        TAT-NDX200: {p: 0.5139, ratio_median: 1.0667, p_below: 0.1479, mdd_median: -0.8718}
+        R08: {p: 0.4645, ratio_median: 0.8731, p_below: 0.1363, mdd_median: -0.8374}
+        MIX-50: {p: 0.7655, ratio_median: 1.5491, p_below: 0.0233, mdd_median: -0.6712}
+        TAT-SMA200: {p: 0.3837, ratio_median: 0.6691, p_below: 0.097, mdd_median: -0.7495}
+        p_r08_beats_tat: 0.4277
+      '30':
+        X2_BH: {p: 0.6836, ratio_median: 2.1639, p_below: 0.0499, mdd_median: -0.8903}
+        X3_BH: {p: 0.4752, ratio_median: 0.8045, p_below: 0.2047, mdd_median: -0.9826}
+        TAT-NDX200: {p: 0.5096, ratio_median: 1.052, p_below: 0.0955, mdd_median: -0.9051}
+        R08: {p: 0.4512, ratio_median: 0.7861, p_below: 0.0861, mdd_median: -0.8766}
+        MIX-50: {p: 0.8013, ratio_median: 1.8659, p_below: 0.007, mdd_median: -0.7128}
+        TAT-SMA200: {p: 0.3418, ratio_median: 0.5213, p_below: 0.0578, mdd_median: -0.7931}
+        p_r08_beats_tat: 0.392
+    C2a:
+      '20':
+        X2_BH: {p: 0.6602, ratio_median: 1.6088, p_below: 0.0787, mdd_median: -0.8271}
+        X3_BH: {p: 0.4649, ratio_median: 0.8184, p_below: 0.2334, mdd_median: -0.9587}
+        TAT-NDX200: {p: 0.3836, ratio_median: 0.5747, p_below: 0.2228, mdd_median: -0.8967}
+        R08: {p: 0.3109, ratio_median: 0.4656, p_below: 0.217, mdd_median: -0.8693}
+        MIX-50: {p: 0.6979, ratio_median: 1.3788, p_below: 0.0276, mdd_median: -0.662}
+        TAT-SMA200: {p: 0.3035, ratio_median: 0.5119, p_below: 0.1449, mdd_median: -0.7768}
+        p_r08_beats_tat: 0.4051
+    C2b:
+      '20':
+        X2_BH: {p: 0.6621, ratio_median: 1.7861, p_below: 0.1087, mdd_median: -0.8658}
+        X3_BH: {p: 0.5121, ratio_median: 1.0857, p_below: 0.2512, mdd_median: -0.9716}
+        TAT-NDX200: {p: 0.6439, ratio_median: 1.7411, p_below: 0.0642, mdd_median: -0.8309}
+        R08: {p: 0.7034, ratio_median: 2.1427, p_below: 0.0484, mdd_median: -0.7806}
+        MIX-50: {p: 0.869, ratio_median: 1.7837, p_below: 0.0198, mdd_median: -0.6791}
+        TAT-SMA200: {p: 0.5151, ratio_median: 1.0459, p_below: 0.0403, mdd_median: -0.7032}
+        p_r08_beats_tat: 0.6731
+    C3:
+      '20':
+        X2_BH: {p: 0.6056, ratio_median: 1.2758, p_below: 0.11, mdd_median: -0.77}
+        X3_BH: {p: 0.4746, ratio_median: 0.8837, p_below: 0.2525, mdd_median: -0.9253}
+        TAT-NDX200: {p: 0.5426, ratio_median: 1.1413, p_below: 0.1435, mdd_median: -0.7857}
+        R08: {p: 0.449, ratio_median: 0.8702, p_below: 0.1457, mdd_median: -0.736}
+        MIX-50: {p: 0.6116, ratio_median: 1.1306, p_below: 0.0513, mdd_median: -0.6115}
+        TAT-SMA200: {p: 0.5426, ratio_median: 1.1413, p_below: 0.1435, mdd_median: -0.7857}
+        p_r08_beats_tat: 0.3382
+    C4a:
+      '20':
+        X2_BH: {p: 0.3849, ratio_median: 0.7118, p_below: 0.2634, mdd_median: -0.8904}
+        X3_BH: {p: 0.2261, ratio_median: 0.1769, p_below: 0.4942, mdd_median: -0.9837}
+        TAT-NDX200: {p: 0.3007, ratio_median: 0.4264, p_below: 0.3548, mdd_median: -0.8996}
+        R08: {p: 0.2996, ratio_median: 0.4521, p_below: 0.3275, mdd_median: -0.8706}
+        MIX-50: {p: 0.5205, ratio_median: 1.0275, p_below: 0.1115, mdd_median: -0.7097}
+        TAT-SMA200: {p: 0.6397, ratio_median: 1.58, p_below: 0.097, mdd_median: -0.7495}
+        p_r08_beats_tat: 0.5802
+    C4b:
+      '20':
+        X2_BH: {p: 0.2602, ratio_median: 0.4923, p_below: 0.3738, mdd_median: -0.9095}
+        X3_BH: {p: 0.142, ratio_median: 0.08, p_below: 0.6256, mdd_median: -0.9895}
+        TAT-NDX200: {p: 0.2215, ratio_median: 0.3003, p_below: 0.4778, mdd_median: -0.9145}
+        R08: {p: 0.2359, ratio_median: 0.344, p_below: 0.4469, mdd_median: -0.8894}
+        MIX-50: {p: 0.3957, ratio_median: 0.8697, p_below: 0.1984, mdd_median: -0.7323}
+        TAT-SMA200: {p: 0.7389, ratio_median: 2.3228, p_below: 0.097, mdd_median: -0.7495}
+        p_r08_beats_tat: 0.6319
+    C5a:
+      '20':
+        X2_BH: {p: 0.6544, ratio_median: 1.5878, p_below: 0.0804, mdd_median: -0.8226}
+        X3_BH: {p: 0.4541, ratio_median: 0.7736, p_below: 0.2413, mdd_median: -0.9556}
+        TAT-NDX200: {p: 0.288, ratio_median: 0.3266, p_below: 0.3067, mdd_median: -0.922}
+        R08: {p: 0.2436, ratio_median: 0.3076, p_below: 0.2893, mdd_median: -0.8947}
+        MIX-50: {p: 0.6844, ratio_median: 1.3652, p_below: 0.035, mdd_median: -0.6772}
+        TAT-SMA200: {p: 0.2623, ratio_median: 0.3977, p_below: 0.2069, mdd_median: -0.8181}
+        p_r08_beats_tat: 0.4926
+    C5b:
+      '20':
+        X2_BH: {p: 0.657, ratio_median: 1.6666, p_below: 0.0908, mdd_median: -0.8531}
+        X3_BH: {p: 0.4765, ratio_median: 0.8547, p_below: 0.242, mdd_median: -0.9668}
+        TAT-NDX200: {p: 0.4289, ratio_median: 0.6872, p_below: 0.2189, mdd_median: -0.9131}
+        R08: {p: 0.3659, ratio_median: 0.5421, p_below: 0.2035, mdd_median: -0.8794}
+        MIX-50: {p: 0.7727, ratio_median: 1.6774, p_below: 0.0332, mdd_median: -0.6968}
+        TAT-SMA200: {p: 0.373, ratio_median: 0.6212, p_below: 0.149, mdd_median: -0.809}
+        p_r08_beats_tat: 0.4314
+    C6:
+      '20':
+        X2_BH: {p: 0.0801, ratio_median: 0.1541, p_below: 0.6598, mdd_median: -0.9762}
+        X3_BH: {p: 0.0232, ratio_median: 0.0039, p_below: 0.8769, mdd_median: -0.9994}
+        TAT-NDX200: {p: 0.1109, ratio_median: 0.0756, p_below: 0.7605, mdd_median: -0.9834}
+        R08: {p: 0.1453, ratio_median: 0.1166, p_below: 0.7175, mdd_median: -0.9725}
+        MIX-50: {p: 0.283, ratio_median: 0.6544, p_below: 0.4364, mdd_median: -0.8639}
+        TAT-SMA200: {p: 0.1901, ratio_median: 0.2329, p_below: 0.6594, mdd_median: -0.931}
+        p_r08_beats_tat: 0.7378
+    C7:
+      '20':
+        X2_BH: {p: 0.6071, ratio_median: 1.3948, p_below: 0.1041, mdd_median: -0.8554}
+        X3_BH: {p: 0.4266, ratio_median: 0.6258, p_below: 0.2778, mdd_median: -0.9701}
+        TAT-NDX200: {p: 0.4528, ratio_median: 0.8131, p_below: 0.1727, mdd_median: -0.8782}
+        R08: {p: 0.4115, ratio_median: 0.7064, p_below: 0.1575, mdd_median: -0.8438}
+        MIX-50: {p: 0.6601, ratio_median: 1.2706, p_below: 0.0314, mdd_median: -0.6755}
+        TAT-SMA200: {p: 0.3047, ratio_median: 0.505, p_below: 0.1278, mdd_median: -0.7594}
+        p_r08_beats_tat: 0.4591
+    E1:
+      '20':
+        X2_BH: {p: 0.6724, ratio_median: 1.9359, p_below: 0.0967, mdd_median: -0.8522}
+        X3_BH: {p: 0.5361, ratio_median: 1.3332, p_below: 0.2463, mdd_median: -0.9666}
+        TAT-NDX200: {p: 0.7003, ratio_median: 2.1103, p_below: 0.0343, mdd_median: -0.8163}
+        R08: {p: 0.7909, ratio_median: 3.1833, p_below: 0.0197, mdd_median: -0.7401}
+        MIX-50: {p: 0.9136, ratio_median: 1.8646, p_below: 0.0079, mdd_median: -0.6615}
+        TAT-SMA200: {p: 0.601, ratio_median: 1.3245, p_below: 0.0103, mdd_median: -0.6542}
+        p_r08_beats_tat: 0.8413
+  monte_carlo_monthly_20:
+    C1:
+      X2_BH: {p: 0.7171, p_below: 0.0732}
+      X3_BH: {p: 0.5742, p_below: 0.1744}
+      TAT-NDX200: {p: 0.5571, p_below: 0.123}
+      R08: {p: 0.5043, p_below: 0.1132}
+      MIX-50: {p: 0.7925, p_below: 0.0219}
+    C3:
+      X2_BH: {p: 0.6537, p_below: 0.095}
+      X3_BH: {p: 0.5483, p_below: 0.1991}
+      TAT-NDX200: {p: 0.5863, p_below: 0.1271}
+      R08: {p: 0.4885, p_below: 0.1315}
+      MIX-50: {p: 0.6433, p_below: 0.0495}
+    C4a:
+      X2_BH: {p: 0.4564, p_below: 0.2152}
+      X3_BH: {p: 0.3153, p_below: 0.385}
+      TAT-NDX200: {p: 0.3492, p_below: 0.3065}
+      R08: {p: 0.3418, p_below: 0.2805}
+      MIX-50: {p: 0.563, p_below: 0.1022}
+  windows:
+    NDX:
+      '3': {windows: 441, X2_BH: 0.6803, X3_BH: 0.6327, TAT-NDX200: 0.6485, R08: 0.6916, MIX-50: 0.7279, TAT-SMA200: 0.6417}
+      '5': {windows: 417, X2_BH: 0.6715, X3_BH: 0.6211, TAT-NDX200: 0.693, R08: 0.7458, MIX-50: 0.8058, TAT-SMA200: 0.6811}
+      '10': {windows: 357, X2_BH: 0.6387, X3_BH: 0.5854, TAT-NDX200: 0.8347, R08: 0.9216, MIX-50: 0.9608, TAT-SMA200: 0.8123}
+      '15': {windows: 297, X2_BH: 0.404, X3_BH: 0.3805, TAT-NDX200: 0.9495, R08: 0.9764, MIX-50: 1.0, TAT-SMA200: 0.9663}
+      '20': {windows: 237, X2_BH: 0.2827, X3_BH: 0.2658, TAT-NDX200: 1.0, R08: 1.0, MIX-50: 1.0, TAT-SMA200: 0.9578}
+      '30': {windows: 117, X2_BH: 0.9231, X3_BH: 0.0, TAT-NDX200: 1.0, R08: 1.0, MIX-50: 1.0, TAT-SMA200: 1.0}
+    SPX:
+      '3': {windows: 1134, X2_BH: 0.6376, X3_BH: 0.5882, TAT-NDX200: 0.6878, R08: 0.6808, MIX-50: 0.6023, TAT-SMA200: 0.6878}
+      '5': {windows: 1110, X2_BH: 0.6171, X3_BH: 0.5541, TAT-NDX200: 0.7468, R08: 0.7261, MIX-50: 0.6144, TAT-SMA200: 0.7468}
+      '10': {windows: 1050, X2_BH: 0.6381, X3_BH: 0.5238, TAT-NDX200: 0.8295, R08: 0.7362, MIX-50: 0.6752, TAT-SMA200: 0.8295}
+      '15': {windows: 990, X2_BH: 0.6414, X3_BH: 0.5495, TAT-NDX200: 0.8697, R08: 0.7788, MIX-50: 0.702, TAT-SMA200: 0.8697}
+      '20': {windows: 930, X2_BH: 0.5882, X3_BH: 0.4688, TAT-NDX200: 0.9, R08: 0.828, MIX-50: 0.7161, TAT-SMA200: 0.9}
+      '30': {windows: 810, X2_BH: 0.7136, X3_BH: 0.4704, TAT-NDX200: 0.979, R08: 0.9543, MIX-50: 0.6543, TAT-SMA200: 0.979}
+  windows_20_detail:
+    NDX:
+      X2_BH: {ratio_median: 0.6617, p_below: 0.0169}
+      X3_BH: {ratio_median: 0.1093, p_below: 0.5654}
+      TAT-NDX200: {ratio_median: 3.6529, p_below: 0.0}
+      R08: {ratio_median: 6.612, p_below: 0.0}
+      MIX-50: {ratio_median: 2.2125, p_below: 0.0}
+      TAT-SMA200: {ratio_median: 2.5221, p_below: 0.0}
+    SPX:
+      X2_BH: {ratio_median: 1.2348, p_below: 0.0129}
+      X3_BH: {ratio_median: 0.8774, p_below: 0.0978}
+      TAT-NDX200: {ratio_median: 3.4918, p_below: 0.0}
+      R08: {ratio_median: 2.0829, p_below: 0.0}
+      MIX-50: {ratio_median: 1.3019, p_below: 0.0022}
+      TAT-SMA200: {ratio_median: 3.4918, p_below: 0.0}
+  telltale_final:
+    NDX: {X1_BH: 1.0, X2_BH: 2.7017, X3_BH: 0.6835, SPY_BH: 0.2812, TAT-NDX200: 5.2713, R08: 14.6246, TAT-SMA200: 1.2442}
+    SPX: {X1_BH: 1.0, X2_BH: 2.1263, X3_BH: 0.207, SPY_BH: 1.0, TAT-NDX200: 149.6382, R08: 23.2673, TAT-SMA200: 149.6382}
+  hmm:
+    trans_diag: [0.9037, 0.957, 0.9753]
+    pi: [0.1837, 0.451, 0.3654]
+    pi_crash2: [0.3094, 0.3784, 0.3122]
+    premium_gap_pp: 4.4278
+    letf_cost: {'2': 0.0171, '3': 0.0264, u: 0.0322}
+  rotation:
+    calibration:
+      LRS_UPRO:
+        legacy: [0.1702, -0.7126]
+        posted: [0.164, -0.712]
+      QUAD_K2:
+        legacy: [0.3026, -0.6342]
+        posted: [0.3106, -0.645]
+      REARM_T35D60:
+        legacy: [0.3271, -0.5564]
+        posted: [0.3666, -0.5548]
+      REARM_T20D120:
+        legacy: [0.3582, -0.5564]
+        posted: [0.3901, -0.5548]
+      OCTA_K6_QLD:
+        legacy: [0.3056, -0.586]
+        posted: [0.3205, -0.5781]
+      OCTA_K6_TQQQ:
+        legacy: [0.3816, -0.6497]
+        posted: [0.4026, -0.6424]
+    standalone:
+      OURS: {gross_delay0: 0.2028, gross_delay1: 0.1819, after_tax: 0.1603, after_tax_mdd: -0.7926, era_1986_1999: 0.1609, era_2000_2026: 0.16, trades_yr: 1.4}
+      LRS_UPRO: {gross_delay0: 0.1695, gross_delay1: 0.1484, after_tax: 0.1299, after_tax_mdd: -0.8, era_1986_1999: 0.1675, era_2000_2026: 0.1108, trades_yr: 5.8}
+      QUAD_K2: {gross_delay0: 0.2922, gross_delay1: 0.2593, after_tax: 0.2261, after_tax_mdd: -0.5922, era_1986_1999: 0.4116, era_2000_2026: 0.1418, trades_yr: 9.1}
+      REARM_T35D60: {gross_delay0: 0.3184, gross_delay1: 0.2749, after_tax: 0.2393, after_tax_mdd: -0.6263, era_1986_1999: 0.4106, era_2000_2026: 0.1604, trades_yr: 13.2}
+      REARM_T20D120: {gross_delay0: 0.3487, gross_delay1: 0.2904, after_tax: 0.2535, after_tax_mdd: -0.6314, era_1986_1999: 0.4157, era_2000_2026: 0.1785, trades_yr: 13.4}
+      OCTA_K6_QLD: {gross_delay0: 0.2749, gross_delay1: 0.1869, after_tax: 0.1564, after_tax_mdd: -0.6716, era_1986_1999: 0.3004, era_2000_2026: 0.0905, trades_yr: 21.4}
+      OCTA_K6_TQQQ: {gross_delay0: 0.3475, gross_delay1: 0.2101, after_tax: 0.1759, after_tax_mdd: -0.7533, era_1986_1999: 0.3385, era_2000_2026: 0.1022, trades_yr: 21.4}
+    portfolio:
+      OURS: {cagr: 0.1421, mdd: -0.4045}
+      LRS_UPRO: {cagr: 0.1318, mdd: -0.4307}
+      QUAD_K2: {cagr: 0.1398, mdd: -0.4121}
+      REARM_T35D60: {cagr: 0.1439, mdd: -0.4499}
+      REARM_T20D120: {cagr: 0.1488, mdd: -0.4512}
+      OCTA_K6_QLD: {cagr: 0.1283, mdd: -0.3936}
+      OCTA_K6_TQQQ: {cagr: 0.1356, mdd: -0.4188}
+    p_beats_ours: {LRS_UPRO: 0.0106, QUAD_K2: 0.3832, REARM_T35D60: 0.569, REARM_T20D120: 0.7292, OCTA_K6_QLD: 0.1274, OCTA_K6_TQQQ: 0.3188}
+  aroon_extension:              # the legacy REPORT's tables (SPEC-aroon.md; the Nasdaq universe), P of ending above the 1x index; mapping of its scenarios: b63 = C1, b21 = C2a, b252 = C2b, b756 = E1, premium cut = C4a, financing +1 point = C7
+    windows_ndx: {5: {ARO_X2: 0.83, ARO_X3: 0.77, SMA_X3: 0.69}, 10: {ARO_X2: 0.95, ARO_X3: 0.86, SMA_X3: 0.83}, 15: {ARO_X2: 1.0, ARO_X3: 1.0, SMA_X3: 0.95}, 20: {ARO_X2: 1.0, ARO_X3: 1.0, SMA_X3: 1.0}, 30: {ARO_X2: 1.0, ARO_X3: 1.0, SMA_X3: 1.0}}
+    telltale_final_ndx: {ARO_X3: 53.0, ARO_X2: 22.0, SMA_X3: 5.3}
+    mc_20_ndx: {C1: {ARO_X2: 0.54, ARO_X3: 0.44, p_aroon_beats_sma: 0.43}, C2a: {ARO_X2: 0.47, ARO_X3: 0.39, p_aroon_beats_sma: 0.50}, C2b: {ARO_X2: 0.75, ARO_X3: 0.64, p_aroon_beats_sma: 0.55}, E1: {ARO_X2: 0.88, ARO_X3: 0.80, p_aroon_beats_sma: 0.69}, C4a: {ARO_X2: 0.34, ARO_X3: 0.23, p_aroon_beats_sma: 0.38}, C7: {ARO_X2: 0.48, ARO_X3: 0.39, p_aroon_beats_sma: 0.43}}

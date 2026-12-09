@@ -3,7 +3,7 @@
 # one shared process would mix their modules up (same names in sys.modules); one process per study keeps them apart.
 set -e
 cd "$(git rev-parse --show-toplevel)"
-for tests in studies/*/tests; do
+for tests in studies/*/*/tests; do
   [ -d "$tests" ] || continue
   echo "== $tests"
   uv run pytest -q -p no:cacheprovider "$tests"

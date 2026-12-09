@@ -1,44 +1,44 @@
 date,family,study,n_configs,source
-2026-12-07,relative-equity-lens,002-relative-equity-vs-benchmark,3,meta.yaml
-2026-12-08,static-leverage-blends,003-ntsx-gde-shootout,6,meta.yaml
-2026-12-08,leveraged-index-hold,004-leveraged-vt,6,meta.yaml
-2026-12-08,static-stack-dual-criterion,005-beat-spy-static-stacks,6,meta.yaml
-2026-12-08,return-stacked-core-dial,006-return-stacked-core,248,meta.yaml
+2026-12-07,relative-equity-lens,foundation/002-relative-equity-vs-benchmark,3,meta.yaml
+2026-12-08,static-leverage-blends,static-leverage/000-ntsx-gde-shootout,6,meta.yaml
+2026-12-08,leveraged-index-hold,static-leverage/001-leveraged-vt,6,meta.yaml
+2026-12-08,static-stack-dual-criterion,static-leverage/002-beat-spy-static-stacks,6,meta.yaml
+2026-12-08,return-stacked-core-dial,return-stacking/000-return-stacked-core,248,meta.yaml
 2026-12-08,return-stacked-core-dial,legacy rsc-us-35-40-25,1,quantlab strategies/etf/rsc-us-35-40-25 (dead-end)
 2026-12-08,return-stacked-core-dial,legacy orthogonal-sleeve-spike,5,quantlab studies/_archive/orthogonal-sleeve-spike (kill)
-2026-12-08,return-stacking-mix-search,007-return-stacking-10626-mixes,70246,meta.yaml
+2026-12-08,return-stacking-mix-search,static-leverage/003-return-stacking-10626-mixes,70246,meta.yaml
 2026-12-08,return-stacking-mix-search,legacy diversification-return-stacking gbm rules,6,quantlab studies/etf/diversification-return-stacking (not rebuilt: no scikit-learn)
-2026-12-08,us-vs-ex-us-equity,008-ex-us-rolling-windows,14,meta.yaml
+2026-12-08,us-vs-ex-us-equity,static-leverage/004-ex-us-rolling-windows,14,meta.yaml
 2026-12-08,us-vs-ex-us-equity,legacy global-60-30-10 gde grid,8,quantlab studies/etf/global-60-30-10 (dead-end)
-2026-12-08,rssx-gold-bitcoin-stack,009-rssx-vs-gde,21,meta.yaml
-2026-12-08,factor-etf-selection,010-factor-etfs-momentum-and-quality,18,meta.yaml
+2026-12-08,rssx-gold-bitcoin-stack,return-stacking/001-rssx-vs-gde,21,meta.yaml
+2026-12-08,factor-etf-selection,return-stacking/002-factor-etfs-momentum-and-quality,18,meta.yaml
 2026-12-08,factor-etf-selection,legacy momentum-etfs-comparison SEIM ULVM,2,quantlab portfolio/notes/momentum-etfs-comparison.md (not rebuilt: not in the posts)
-2026-12-08,stack-satellites,011-satellites-btc-scv-momentum,22,meta.yaml
+2026-12-08,stack-satellites,static-leverage/005-satellites-btc-scv-momentum,22,meta.yaml
 2026-12-08,stack-satellites,legacy bitcoin-allocation P3 vehicles and sensitivities,28,quantlab studies/portfolio/bitcoin-allocation (not rebuilt: vehicles and Brazilian tax)
 2026-12-08,stack-satellites,legacy stack-factor-mix variants,7,quantlab studies/etf/stack-factor-mix (not rebuilt: RSSY/NTSD/Avantis replicas)
-2026-12-08,trend-carry-overlay,012-rsst-vs-rssy,35,meta.yaml
+2026-12-08,trend-carry-overlay,return-stacking/003-rsst-vs-rssy,35,meta.yaml
 2026-12-08,trend-carry-overlay,legacy rssy-proxy C2 and C2m (own carry from FX bonds and equities; daily and monthly),2,quantlab studies/portfolio/rssy-proxy (not rebuilt: no foreign short rates or futures curves in the database)
 2026-12-08,trend-carry-overlay,legacy rssy-proxy C3 (replication from EDGAR holdings; diagnostic),1,quantlab studies/portfolio/rssy-proxy (not rebuilt: no holdings history in the database)
 2026-12-08,trend-carry-overlay,legacy rssy-proxy C4 (C2 plus commodities; amendment after the result),1,quantlab studies/portfolio/rssy-proxy (not rebuilt: no futures curves in the database)
 2026-12-08,trend-carry-overlay,legacy rssy-proxy leg sensitivities (beta by regression RSSY/SPY and RSBY/AGG and RSBY/IEF),3,quantlab studies/portfolio/rssy-proxy (not rebuilt: RSBY is not in the database)
 2026-12-08,trend-carry-overlay,legacy rsst-vs-rssy sensitivities (normal eta; correlation stress; 2010+; beta by OLS),4,quantlab studies/portfolio/rsst-vs-rssy (rebuilt here as robustness and counted anyway)
-2026-12-08,leveraged-sleeve-signal,013-return-stacking-part2,162,meta.yaml
-2026-12-08,leveraged-sleeve-signal,014-sma200-band-overfit,762970,meta.yaml
+2026-12-08,leveraged-sleeve-signal,return-stacking/004-return-stacking-part2,162,meta.yaml
+2026-12-08,leveraged-sleeve-signal,trend-sleeve/000-sma200-band-overfit,762970,meta.yaml
 2026-12-08,leveraged-sleeve-signal,legacy rotation-band-overfit sector grids X1-X4 (post-hoc; only the three rules and the held fund per pair rebuilt),305184,quantlab studies/etf/rotation-band-overfit (not rebuilt: the 76296-cell grids of SMH-USD SMH-SOXL XLK-TECL VGT-TECL)
-2026-12-09,stack-final-portfolio,015-return-stacking-final-portfolio,25,meta.yaml
-2026-12-09,stack-final-portfolio,legacy overnight hunt (the 104 trials less the 13 cells rebuilt in study 015),91,quantlab studies/etf/ overnight clone hunt (not rebuilt: hunt cells H9 H10 H12 H16 H17 and the other cells of each grid)
-2026-12-09,stack-weight-search,016-f5-and-cart-upro,1790,meta.yaml
+2026-12-09,stack-final-portfolio,portfolio/000-return-stacking-final-portfolio,25,meta.yaml
+2026-12-09,stack-final-portfolio,legacy overnight hunt (the 104 trials less the 13 cells rebuilt in study portfolio/000),91,quantlab studies/etf/ overnight clone hunt (not rebuilt: hunt cells H9 H10 H12 H16 H17 and the other cells of each grid)
+2026-12-09,stack-weight-search,portfolio/001-f5-and-cart-upro,1790,meta.yaml
 2026-12-09,stack-weight-search,legacy F5 and CART-UPRO work not rebuilt (RSSX and JPFP portfolios P1 P2 P4 and the small-cap value sweep of no-upro-fixed-mix; the macro-slice grid of cart-upro-weights; the UPRO and SPY contrasts of f5-gates),24,quantlab studies/etf/no-upro-fixed-mix and f5-gates and studies/portfolio/cart-upro-weights (not rebuilt)
-2026-12-09,leveraged-sleeve-signal,017-sleeve-verification,30,meta.yaml
-2026-12-09,leveraged-sleeve-signal,legacy sleeve-final-verification part B (the 44 challengers) and tat-sma200-diversifier part C (the 25 portfolios of ruler P) (not rebuilt: see 017 meta.yaml not_rebuilt),69,quantlab studies/etf/sleeve-final-verification and tat-sma200-diversifier (not rebuilt)
-2026-12-09,leveraged-sleeve-signal,018-sleeve-exit-asset,14,meta.yaml
-2026-12-09,leveraged-sleeve-signal,019-sleeve-vehicle,24,meta.yaml
+2026-12-09,leveraged-sleeve-signal,trend-sleeve/001-sleeve-verification,30,meta.yaml
+2026-12-09,leveraged-sleeve-signal,legacy sleeve-final-verification part B (the 44 challengers) and tat-sma200-diversifier part C (the 25 portfolios of ruler P) (not rebuilt: see trend-sleeve/001 meta.yaml not_rebuilt),69,quantlab studies/etf/sleeve-final-verification and tat-sma200-diversifier (not rebuilt)
+2026-12-09,leveraged-sleeve-signal,trend-sleeve/002-sleeve-exit-asset,14,meta.yaml
+2026-12-09,leveraged-sleeve-signal,trend-sleeve/003-sleeve-vehicle,24,meta.yaml
 2026-12-09,leveraged-sleeve-signal,legacy tat-futures-vehicle FUT3-med-d and FUT3-med-m (spread measured from the E-mini basis),2,quantlab studies/etf/tat-futures-vehicle (not rebuilt: no index futures in the database)
-2026-12-09,leveraged-sleeve-signal,020-sleeve-signal-upgrades,223,meta.yaml
+2026-12-09,leveraged-sleeve-signal,trend-sleeve/004-sleeve-signal-upgrades,223,meta.yaml
 2026-12-09,leveraged-sleeve-signal,legacy strategy-loop 21 curve-unrate-exit (origin of the macro alarm; MACRO chosen after the result in tat-sleeve-upgrade),4,quantlab studies/etf/strategy-loop/iterations/21-curve-unrate-exit (not rebuilt)
-2026-12-09,leveraged-sleeve-signal,021-aroon-vs-sma200,79,meta.yaml
-2026-12-09,leveraged-sleeve-signal,022-nasdaq-sleeve-horizon,22,meta.yaml
+2026-12-09,leveraged-sleeve-signal,trend-sleeve/005-aroon-vs-sma200,79,meta.yaml
+2026-12-09,leveraged-sleeve-signal,trend-sleeve/006-nasdaq-sleeve-horizon,22,meta.yaml
 2026-12-09,leveraged-sleeve-signal,legacy ndx-letf-loop (25 rules and one audit; its own family counted 275),275,quantlab studies/etf/ndx-letf-loop (not rebuilt: a search loop)
-2026-12-09,leveraged-sleeve-signal,023-tqqq-dipbuy-shield,544,meta.yaml
+2026-12-09,leveraged-sleeve-signal,trend-sleeve/007-tqqq-dipbuy-shield,544,meta.yaml
 2026-12-09,leveraged-sleeve-signal,legacy dipshield-selection DCA addendum (7 configurations; a monthly contribution through 20 years),7,quantlab studies/etf/dipshield-selection (not rebuilt)
 2026-12-09,leveraged-sleeve-signal,legacy octa-vs-ndxdip 50/50 mix (1 configuration),1,quantlab studies/etf/octa-vs-ndxdip (not rebuilt)

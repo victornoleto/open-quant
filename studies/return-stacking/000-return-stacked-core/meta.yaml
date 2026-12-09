@@ -1,0 +1,180 @@
+slug: return-stacking/000-return-stacked-core
+kind: study
+registered: 2026-12-08          # written and committed before the first run of the portfolios on market data
+question: >
+  With long Treasuries (ZROZ) fixed at 25%, is sliding the other 75% from gold stacked on equity (GDE) to managed
+  futures stacked on equity (RSST) a smooth trade of CAGR for drawdown at a near-constant Calmar; is the fourth fund
+  (NTSX) dominated by the three-fund mix; does the GDE 35 / RSST 40 / ZROZ 25 core beat SPY on CAGR and drawdown and
+  sit on a Sharpe plateau of the 5% weight simplex at every entry date; and what does account margin (1.25x to 2x)
+  do to a portfolio that already embeds about 1.7x of leverage, and when is the account called?
+hypotheses:
+  H1: >
+    The dial of the second post: from GH (GDE 50 / RSST 25 / ZROZ 25) to BAL (37.5 / 37.5 / 25) to MF (25 / 50 / 25)
+    the CAGR falls at every step and the maximum drawdown gets shallower at every step, and the Calmar ratio
+    (CAGR over the absolute maximum drawdown) of the three differs by at most 0.05.
+  H2: >
+    The fourth fund goes out: NTSX4 (RSST 25 / NTSX 25 / GDE 25 / ZROZ 25) has a lower CAGR and a lower Sharpe than MF,
+    its maximum drawdown is not shallower than MF's by more than 1 percentage point, and MF has the higher Sharpe in
+    at least 6 of the 8 entry dates.
+  H3: >
+    The core beats SPY: CORE (GDE 35 / RSST 40 / ZROZ 25) has a higher CAGR and a shallower maximum drawdown than SPY
+    over the full window, and the paired Sharpe difference against SPY on excess returns
+    (oq_tools.validation.bootstrap.sharpe_diff, seed of this file) has p < 0.05, both the Jobson-Korkie-Memmel p and
+    one minus the share of bootstrap resamples above zero.
+  H4: >
+    The core sits on a plateau: with the Sharpe in excess of CASHX of the 231 nodes of the 5% simplex (GDE, RSST, ZROZ)
+    simulated from each of 8 entry dates, CORE has at least 95% of the maximum Sharpe at all 8 dates.
+  H5: >
+    Account margin lowers the Sharpe at every step: for GH, BAL and MF, the Sharpe in excess of CASHX falls strictly at
+    each step of L = 1, 1.25, 1.5, 1.75, 2 (financing at CASHX plus 2% a year, monthly reset, no liquidation).
+  H6: >
+    The margin call, measured on the path: with monthly reset and a daily check of equity over assets, the account is
+    called at L = 1.5 with a 50% maintenance requirement and at L = 1.75 with 25%, for all three mixes, and is not
+    called at L = 1.25 with any of 25%, 30% and 50%. The post's heuristic (the whole leveraged maximum drawdown against
+    the drop that triggers the call) and a loan held without reset are reported next to it, with no bar.
+family: return-stacked-core-dial
+n_trials: 248                   # 231 simplex nodes + BAL + NTSX4 + NO_ZROZ + EW + SPY + 12 margin accounts (3 mixes x 4 levels above 1x)
+legacy_trials: {rsc-us-35-40-25: 1, orthogonal-sleeve-spike: 5}
+n_trials_family: 254            # this study's 248 plus the six rejected legacy configurations, so the deflated Sharpe sees them all
+n_trials_note: >
+  The 231 nodes contain GH, MF, CORE and ARGMAX (and the three corners), so those are not counted twice; BAL, NTSX4,
+  the two ablations, SPY and the 12 margin accounts (L = 1.25, 1.5, 1.75, 2 for each of GH, BAL, MF) complete the 248.
+  Two rejected legacy configurations enter the family as their own ledger lines: strategies/etf/rsc-us-35-40-25 (the
+  same 35/40/25 core, dead-end by walk-forward 5 of 9 and by the lower bound of the excess-return interval) and
+  studies/_archive/orthogonal-sleeve-spike (five candidates of a fifth factor sleeve, killed at the gate, all null out
+  of sample). The 35/40/25 itself came out of a static grid optimiser with seeds and a genetic search in the legacy
+  work, which the ledger does not count, so the deflated Sharpe is a floor. Cost variants (2x, 3x), D+1, yearly and
+  daily rebalancing, the alternative RSST series, the long window, the entry dates, the financing rate, the maintenance
+  requirement, the reset and the liquidation are robustness of the same configurations, not trials.
+power:                          # oq_tools.validation.power.p_pass(years=26, sharpe=0.6, trials=254), table 6dda3df
+  p_pass_required_gates: 0.005  # the table's cell at or below the request: 20 years, Sharpe 0.5, n 1000
+  expected_sharpe: 0.6          # in excess of T-bills; the posts' 0.74 to 0.85 are measured by other conventions
+strategies:                     # rebuilt version: fund series, target weights restored on the last session of each month
+  GH: GDE 50% / RSST 25% / ZROZ 25%
+  BAL: GDE 37.5% / RSST 37.5% / ZROZ 25%
+  MF: GDE 25% / RSST 50% / ZROZ 25%
+  CORE: GDE 35% / RSST 40% / ZROZ 25%
+  ARGMAX: GDE 45% / RSST 25% / ZROZ 30%
+  NTSX4: RSST 25% / NTSX 25% / GDE 25% / ZROZ 25%
+  NO_ZROZ: GDE 46.67% / RSST 53.33%     # the core without ZROZ, renormalised (35/75 and 40/75)
+  EW: GDE 33.33% / RSST 33.33% / ZROZ 33.33%
+  SPY: SPYSIM buy-and-hold (the benchmark, no expense ratio)
+  SIMPLEX: every GDE / RSST / ZROZ weight in steps of 5% that sums to 100% (231 nodes; contains GH, MF, CORE and ARGMAX, not BAL, NO_ZROZ or EW)
+gross:                          # embedded leverage of each fund (a fund's exposure over its assets)
+  GDE: 1.8
+  RSST: 2.0
+  NTSX: 1.5
+  ZROZ: 1.0
+parity:
+  post_43:                      # the post's proxies as daily fund series, monthly rebalancing, no trade cost, no inflation
+    window: [2000-01-04, 2026-05-21]
+    funds:
+      GDE: 0.9 r(SPYSIM) + 0.9 r(GLDSIM) - 0.8 r(CASHX) - 0.45%/252 per day
+      RSST: r(SPYSIM) + 0.7 r(DBMFSIM) + 0.3 r(KMLMSIM) - r(CASHX) - 2%/252 per day
+      NTSX: 0.9 r(SPYSIM) + 0.6 r(IEFSIM) - 0.5 r(CASHX) - 0.20%/252 per day
+      ZROZ: r(ZROZSIM)
+    covers: [the dial table (GH, BAL, MF, NTSX4, SPY), CORE and 100% GDE of the comments of post 44, the simplex (plateau, argmax, CORE's Sharpe), the margin table]
+    sharpe: [rf = 0 (the post's convention), in excess of CASHX]
+  post_44:                      # the reference site's table, through oq_tools.core.backtest.run, monthly rebalancing, no drag
+    window: [1987-12-31, 2026-06-10]
+    components:
+      RSST: 100 SPYSIM + 70 DBMFSIM?FB=KMLMSIM + 30 KMLMSIM - 100 CASHX?E=-2
+      GDE: GDESIM
+      ZROZ: ZROZSIM
+      NTSX: 90 SPYSIM + 60 IEFSIM - 50 CASHX
+      mix_50_25_25: SSOSIM 50 / GLDSIM 25 / ZROZSIM 25
+      HFEA: 55 UPROSIM + 45 TMFSIM, quarterly rebalancing
+    rows: [RSST40/GDE35/ZROZ25, RSST25/GDE45/ZROZ30, RSST25/NTSX25/GDE25/ZROZ25, 50/25/25, HFEA]   # the 50/25/25 and HFEA only in parity
+benchmark: SPY buy-and-hold (SPYSIM total return, no expense ratio, which favours SPY by about 0.09% a year)
+bars:
+  warmup: 252
+  h1: {path: [GH, BAL, MF], cagr: decreasing, max_drawdown: shallower, calmar_range_max: 0.05}
+  h2: {portfolio: NTSX4, against: MF, max_drawdown_tolerance: 0.01, start_dates_min: 6}
+  h3: {portfolio: CORE, min_cagr_gap: 0.0, min_drawdown_gap: 0.0, bootstrap_p_max: 0.05}
+  h4: {portfolio: CORE, grid_step: 0.05, plateau_frac: 0.95, start_dates: [2000-01-04, 2002-01-02, 2004-01-02, 2006-01-03, 2008-01-02, 2010-01-04, 2012-01-03, 2014-01-02], min_count: 8}
+  h5: {mixes: [GH, BAL, MF], leverage: [1.0, 1.25, 1.5, 1.75, 2.0], sharpe: decreasing}
+  h6: {mixes: [GH, BAL, MF], reset: monthly, called: [[1.5, 0.50], [1.75, 0.25]], not_called: [[1.25, 0.25], [1.25, 0.30], [1.25, 0.50]]}
+  rolling_windows_years: [10]
+  parity_tolerance: {cagr: 0.003, sharpe: 0.03, vol: 0.005, max_drawdown: 0.02}   # labels the What changed tables
+  stress:
+    dot-com: [2000-03-24, 2002-10-09]
+    GFC: [2007-10-09, 2009-03-09]
+    COVID: [2020-02-19, 2020-03-23]
+    calendar 2008: [2008-01-01, 2008-12-31]
+    calendar 2022: [2022-01-01, 2022-12-31]
+  sub_periods: {since_2010: [2010-01-01, null], to_post_43: [2000-01-03, 2026-05-21]}
+  margin:
+    leverage: [1.25, 1.5, 1.75, 2.0]
+    maintenance: [0.25, 0.30, 0.50]
+    financing: {base: CASHX + 2% a year, variant: EFFRX + 1.5% a year}
+    reset: monthly              # the post's model; a loan taken once and held is the descriptive variant
+    check: daily close          # intraday is not modelled
+    liquidation: the account sells everything at the close of the call and stays at 1x to the end
+validation:                     # oq_tools.validation.gates; defaults unless overridden
+  pbo: {}
+  dsr: {family: return-stacked-core-dial, ledger_rows: 7}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value (the parity versions have none)
+  stress: [2, 3]
+  er:                           # % a year; the real fund series already carries its own
+    NTSX: 0.20
+    GDE: 0.20
+    RSST: 0.99
+    ZROZ: 0.15
+  er_rule: >
+    As in study static-leverage/002: the part of a fund before its launch pays the expense ratio when its simulated series is the index
+    itself (identical to the real fund on the overlap) or when over the overlap its CAGR exceeds the fund's by at least
+    half the ratio; otherwise the simulation already carries the cost. RSSTSIM is not a series to charge: it is the fund
+    itself from 2023-09-06 and, before it, a series of the market store that already runs about 1% a year below the
+    post's raw formula (see datasets.rsst_construction), so it pays nothing extra. NTSX is a proxy and pays 0.20%.
+  er_result:                    # measured on the overlap, before the first run of any portfolio (the data check)
+    NTSX: {before_launch: proxy, deducted: 0.20}
+    GDE: {overlap_from: 2022-03-18, corr: 0.9936, cagr_gap: -0.0008, deducted: 0}
+    ZROZ: {overlap_from: 2009-11-05, corr: 0.9998, cagr_gap: 0.0001, deducted: 0}
+    RSST: {before_launch: RSSTSIM, deducted: 0}
+execution:
+  base: monthly rebalancing at the close of the last session of each month
+  robustness: [one session later (D+1), yearly rebalancing, daily rebalancing]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, IEFSIM, GLDSIM, GDESIM, ZROZSIM, TMFSIM, SSOSIM, UPROSIM, KMLMSIM, DBMFSIM, RSSTSIM, CASHX, EFFRX, NTSX, GDE, RSST, ZROZ]
+  splices:                      # real fund returns from the launch date, the series on the right before it (study static-leverage/000's splice)
+    NTSX: proxy 0.9 r(SPYSIM) + 0.6 r(IEFSIM) - 0.5 r(CASHX) - 0.20%/252 per day (study static-leverage/000; there is no NTSXSIM)
+    GDE: GDESIM
+    ZROZ: ZROZSIM
+    RSST: RSSTSIM (the real RSST from 2023-09-06)
+  start: 2000-01-03             # the first session with RSSTSIM and DBMFSIM; the end is the last session every series shares
+  long_window: {start: 1987-12-31, rsst: RSSTSIM from 2000 spliced onto the study static-leverage/002 proxy SPYSIM + KMLMSIM - CASHX - 0.99% before}
+  rsst_construction:            # measured by the data check, before the first run, on 2000-01-04 to 2023-09-05 (5955 sessions)
+    regression: "r(RSSTSIM) + r(CASHX) on r(SPYSIM), r(DBMFSIM) - r(CASHX), r(KMLMSIM) - r(CASHX), no intercept"
+    betas: {SPYSIM: 1.004, DBMFSIM: 0.732, KMLMSIM: 0.251}
+    r2: 0.874
+    r2_mf_part_only: 0.62
+    lag_corr: {lag_minus_1: -0.076, lag_plus_1: -0.048}     # against the raw formula; no shift
+    corr_with_raw_formula: 0.9346
+    residual_vs_raw_formula: {mean_per_year: -0.0098, daily_sd: 0.00515}   # RSSTSIM minus (SPY + 0.7 DBMF + 0.3 KMLM - CASH)
+    residual_vs_post_formula_minus_2pct: {mean_per_year: 0.0102}
+    cagr: {RSSTSIM: 0.1106, SPYSIM: 0.0691}
+    reading: >
+      RSSTSIM is equity plus managed futures at about 70/30 DBMF/KMLM on cash, already about 1% a year below the raw
+      formula (about the fund's expense ratio of 0.99%), with daily noise the formula does not explain. From launch it
+      is the real RSST (study static-leverage/002: correlation 1.0000, monthly tracking error 0.06%). The post's 2% spread on the cash
+      leg is not in it.
+  rsst_alternatives:            # robustness, from 2000-01-03, with their tracking against the real RSST (2023-09-07 on)
+    post_formula: r(SPYSIM) + 0.7 r(DBMFSIM) + 0.3 r(KMLMSIM) - r(CASHX) - 2%/252 per day
+    kmlm: study static-leverage/002 proxy, r(SPYSIM) + r(KMLMSIM) - r(CASHX) - 0.99%/252 per day
+    rsstsim_er: RSSTSIM less 0.99%/252 per day (a stress)
+origin_post:
+  - {id: 1u8ipif, date: 2026-06-17, url: "https://www.reddit.com/r/LETFs/comments/1u8ipif/returnstacked_core_the_trendgold_dial_rsst_vs_gde/", note: "Post 43: the trend-gold dial, why NTSX is skipped, account margin"}
+  - {id: 1u2pxh5, date: 2026-06-11, url: "https://www.reddit.com/r/LETFs/comments/1u2pxh5/the_best_static_leveraged_portfolio_for_the_long/", note: "Post 44: the best static leveraged portfolio, the 35/40/25 core, the simplex"}
+legacy_paths:
+  - quantlab etf/return_stacked_core (README, REPORT, EVOLUTION; discussion/POST.md, POST_MARGIN.md, s04_simplex.py, s09_margin_sweep.py)
+  - quantlab etf/rsc_fixed_weight_robustness (REPORT, "Decision: Watch")
+  - quantlab strategies/etf/rsc-us-35-40-25 (rejected, dead-end; one trial of the family)
+  - quantlab studies/_archive/orthogonal-sleeve-spike (killed at the gate; five trials of the family)

@@ -1,0 +1,158 @@
+slug: static-leverage/002-beat-spy-static-stacks
+kind: study
+registered: 2026-12-08          # written and committed before the first run of the portfolios on market data
+question: >
+  Do the four static stacks B2, T1, B4 and L1 (NTSX, GDE and RSST plus a duration sleeve, rebalanced every month, with
+  explicit expense ratios) beat SPY on CAGR and on maximum drawdown at the same time from 1987 to 2026, and does that
+  hold by entry date, in the program's seven gates and against walk-forward weights?
+hypotheses:
+  H1: >
+    The headline of the second post holds on the rebuilt series: B4 has a higher CAGR than SPY and a shallower maximum
+    drawdown over the full window (both at once).
+  H2: >
+    The quadrant of the first post holds: all four portfolios (B2, T1, B4, L1) beat SPY on CAGR and on maximum
+    drawdown at once over the full window.
+  H3: >
+    The choice of B4 holds: B4 has the highest Sharpe in excess of CASHX of the four, and the paired Sharpe difference
+    against SPY (oq_tools.validation.bootstrap.sharpe_diff, excess returns) has p < 0.05.
+  H4: >
+    By entry date the win is not a lucky decade (the criticism that all of it comes from 2000-2010): over windows of 10
+    and of 20 years, B4 beats SPY on CAGR and on the maximum drawdown of the window at once in at least 75% of the
+    entry dates, at each horizon.
+  H5: >
+    The static weights are not beaten by optimising them: in each of the three universes (B4, B2, T1), the Sharpe in
+    excess of CASHX of the static portfolio is at least that of a walk-forward Maximize Sharpe (5-year rolling window,
+    reoptimised every month) over the same out-of-sample dates.
+family: static-stack-dual-criterion
+n_trials: 6                     # SPY, B2, T1, B4, L1 and the 50/25/25 mix (the single configuration each)
+n_trials_note: >
+  The four stacks were picked by the post's author out of a sweep of 14 configurations, with 5 more variants of the
+  international test seen before; the ledger counts only what this study looks at (as study static-leverage/000 does), and the
+  selection is declared as a caveat and read through a parallel deflated Sharpe, dsr_p_n21 (14 + 5 + SPY + 50/25/25),
+  for each of the four. Cost variants (2x, 3x), D+1, yearly and daily rebalancing, the alternative RSST proxies, the
+  sub-periods, the entries at the peaks and the walk-forward comparison are robustness of the same six
+  configurations, not trials.
+power:                          # oq_tools.validation.power.p_pass(years=38, sharpe=0.6, trials=6), table 6dda3df
+  p_pass_required_gates: 0.115  # the table's cell below the request: 20 years, Sharpe 0.5, n 20
+  expected_sharpe: 0.6          # in excess of T-bills; the 0.745 of the second post is measured by the reference site
+strategies:                     # rebuilt version: fund series, target weights restored on the last session of each month
+  SPY: SPYSIM buy-and-hold (the benchmark, no expense ratio)
+  B2: NTSX 30% / GDE 30% / RSST 30% / TMF 10%
+  T1: NTSX 20% / GDE 35% / RSST 25% / TMF 20%
+  B4: NTSX 25% / GDE 25% / RSST 25% / ZROZ 25%
+  L1: NTSX 40% / GDE 25% / KMLM 17.5% / TLT 17.5%
+  50/25/25: SSO 50% / GLD 25% / ZROZ 25%
+universes:                      # walk-forward (H5); B2 and T1 share one (they differ only in their static weights)
+  B4: [NTSX, GDE, RSST, ZROZ]
+  B2: [NTSX, GDE, RSST, TMF]
+  T1: [NTSX, GDE, RSST, TMF]
+parity:                         # the posts' own components, through oq_tools.core.backtest.run, no trade cost
+  post_57:                      # the second post: monthly rebalancing, a drag per portfolio, no tax
+    rebalance: Monthly
+    window: [1987-12-30, 2026-04-29]
+    RSST_proxy: 100 SPYSIM + 100 KMLMSIM - 100 CASHX
+    B4: {SPYSIM: 47.5, GDESIM: 25, KMLMSIM: 25, ZROZSIM: 25, IEFSIM: 15, CASHX: -37.5, drag: 0.385}
+    B2: {SPYSIM: 57, GDESIM: 30, KMLMSIM: 30, IEFSIM: 18, "TLTSIM?L=3&E=1.05": 10, CASHX: -45, drag: 0.417}
+    T1: {SPYSIM: 43, GDESIM: 35, KMLMSIM: 25, "TLTSIM?L=3&E=1.05": 20, IEFSIM: 12, CASHX: -35, drag: 0.358}
+    L1: {SPYSIM: 36, IEFSIM: 24, CASHX: -20, GDESIM: 25, KMLMSIM: 17.5, TLTSIM: 17.5, drag: 0.317}   # NTSX = 90 SPY + 60 IEF - 50 cash
+    50/25/25: {"SPYSIM?L=2&E=0.89": 50, GLDSIM: 25, ZROZSIM: 25, drag: 0.138}
+    SPY: {SPYSIM: 100, drag: 0.0945}
+  post_58:                      # the first post: the same components, yearly rebalancing, no drag
+    rebalance: Yearly
+    window: [1987-12-31, 2026-04-30]
+    tmf: TLTSIM?L=3             # the site's default; the post does not say the expense ratio
+    mix_50_25_25: {SSOSIM: 50, GLDSIM: 25, ZROZSIM: 25}
+  rebalance_delta: [yearly, monthly]    # the second post's table of the change in maximum drawdown, read for each portfolio
+benchmark: SPY buy-and-hold (SPYSIM total return, no expense ratio, which favours SPY by about 0.09% a year)
+bars:
+  warmup: 252                   # sessions left out of the relative level statistics and before the first telltale entry
+  h1: {portfolio: B4, min_cagr_gap: 0.0, min_drawdown_gap: 0.0}
+  h2: {portfolios: [B2, T1, B4, L1], min_count: 4}
+  h3: {rank_among: [B2, T1, B4, L1], bootstrap_p_max: 0.05}
+  h4: {portfolio: B4, horizons: [10, 20], min_share: 0.75}
+  h5: {universes: [B4, B2, T1], lookback_years: 5, objective: Maximize Sharpe, reopt_frequency: monthly}
+  rolling_windows_years: [10, 20]     # sessions: years x 252, entering on every session
+  parity_tolerance: {cagr: 0.003, sharpe: 0.03, vol: 0.005, max_drawdown: 0.02}   # labels the What changed table
+  stress:
+    dot-com: [2000-03-24, 2002-10-09]
+    GFC: [2007-10-09, 2009-03-09]
+    COVID: [2020-02-19, 2020-03-23]
+    calendar 2008: [2008-01-01, 2008-12-31]
+    calendar 2022: [2022-01-01, 2022-12-31]
+  sub_periods: {since_2000: [2000-01-03, null], since_2010: [2010-01-01, null], to_post: [1987-12-31, 2026-04-29]}
+  peak_entry: [2000-03-24, 2007-10-09]
+validation:                     # oq_tools.validation.gates; defaults unless overridden
+  pbo: {}
+  dsr: {family: static-stack-dual-criterion, ledger_rows: 4}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value (the parity version has none)
+  stress: [2, 3]
+  er:                           # % a year, as the second post lists them; the real fund series already carries its own
+    NTSX: 0.20
+    GDE: 0.20
+    RSST: 0.99
+    KMLM: 0.92
+    ZROZ: 0.15
+    TLT: 0.15
+    TMF: 1.05
+    SSO: 0.89
+    GLD: 0.40
+  er_rule: >
+    The part of a fund before its launch pays the expense ratio when its simulated series is the index itself: it is
+    identical to the real fund where they overlap (correlation above 0.9999 and CAGR gap below 0.01 points: the market
+    store already splices the fund), or, if it is not, when over the overlap the simulated CAGR exceeds the fund's by at
+    least half the expense ratio. Otherwise the simulation already carries the cost. The RSST proxy always pays 0.99%
+    (it is built from a futures index and a cash leg, not from the fund). Where NTSX is a proxy, it pays 0.20%.
+  er_result:                    # measured on the overlap, before the first run of any portfolio (the data check)
+    NTSX: {before_launch: proxy, deducted: 0.20}
+    GDE: {overlap_from: 2022-03-18, corr: 0.9936, cagr_gap: -0.0008, deducted: 0}
+    KMLM: {overlap_from: 2020-12-03, corr: 0.9420, cagr_gap: 0.0003, deducted: 0}
+    ZROZ: {overlap_from: 2009-11-05, corr: 0.9998, cagr_gap: 0.0001, deducted: 0}
+    TLT: {overlap_from: 2002-07-29, corr: 1.0000, cagr_gap: 0.0000, identical: true, deducted: 0.15}
+    TMF: {overlap_from: 2009-04-17, corr: 0.9998, cagr_gap: -0.0009, deducted: 0}
+    SSO: {overlap_from: 2006-06-22, corr: 0.9997, cagr_gap: 0.0001, deducted: 0}
+    GLD: {overlap_from: 2004-11-19, corr: 1.0000, cagr_gap: 0.0044, deducted: 0.40}
+    RSST: {before_launch: proxy, deducted: 0.99}
+execution:
+  base: monthly rebalancing at the close of the last session of each month
+  robustness: [one session later (D+1), yearly rebalancing (the first post's), daily rebalancing]
+walk_forward:                   # the "G8" of the second post, through oq_tools.optimization.walk_forward
+  objective: Maximize Sharpe
+  window_mode: rolling
+  lookback_years: 5
+  reopt_frequency: monthly      # chosen after the time test of the data step: about 6 minutes for the three universes
+  transaction_cost_bps: 5
+  benchmark_weights: the static weights of each portfolio
+  compared_on: the same out-of-sample dates, Sharpe in excess of CASHX
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, IEFSIM, GLDSIM, GDESIM, ZROZSIM, TLTSIM, TMFSIM, SSOSIM, KMLMSIM, DBMFSIM, RSSTSIM, CASHX, EFFRX,
+            NTSX, GDE, RSST, KMLM, ZROZ, TLT, TMF, SSO, GLD]
+  splices:                      # real fund returns from the launch date, the series on the right before it (study static-leverage/000's splice)
+    NTSX: proxy 0.9 r(SPYSIM) + 0.6 r(IEFSIM) - 0.5 r(CASHX) - 0.20%/252 per day (study static-leverage/000)
+    GDE: GDESIM
+    KMLM: KMLMSIM
+    ZROZ: ZROZSIM
+    TLT: TLTSIM - 0.15%/252 per day
+    TMF: TMFSIM
+    SSO: SSOSIM
+    GLD: GLDSIM - 0.40%/252 per day
+    RSST: proxy r(SPYSIM) + r(KMLMSIM) - r(CASHX) - 0.99%/252 per day (the second post's)
+  rsst_alternatives:            # from 2000-01-03, read as robustness with their tracking against the real RSST (2023-09-06 on)
+    kmlm: the base proxy
+    dbmf70_kmlm30: r(SPYSIM) + 0.7 r(DBMFSIM) + 0.3 r(KMLMSIM) - r(CASHX) - 0.99%/252 per day
+    rsstsim: RSSTSIM of the market store
+  start: 1987-12-31             # the first day of KMLMSIM; the end is the last session every series shares
+origin_post:
+  - {id: 1t0i3qm, date: 2026-05-01, url: "https://www.reddit.com/r/LETFs/comments/1t0i3qm/anyone_got_a_portfolio_that_beats_spy_on_both/", note: "Post 1: the four portfolios, yearly, no expense ratio"}
+  - {id: 1t29odo, date: 2026-05-03, url: "https://www.reddit.com/r/LETFs/comments/1t29odo/deep_dive_a_38year_static_stack_that_beat_spy_on/", note: "Post 2: monthly, expense ratios, 7 gates and the walk-forward check"}
+legacy_paths:
+  - quantlab etf/return_stacked_core/history/source_reports/spy_beater_hunt_WINNER_AND_RANKING.md (ranking of the loop; the same numbers as the second post)
+  - quantlab etf/return_stacked_core/REPORT.md (the sweep of 14 configurations, "PBO inflated (N=14 grid)"; context for the trial count)
+  - the reference site links inside the posts (not queried: its API spends credits)

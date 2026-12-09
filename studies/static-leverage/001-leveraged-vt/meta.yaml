@@ -1,0 +1,96 @@
+slug: static-leverage/001-leveraged-vt
+kind: study
+registered: 2026-12-08          # written and committed before the first run of the portfolios on market data
+question: >
+  Does leveraged VT (1.5x, 2x, 3x, daily reset) lose on Sharpe to plain VT and to SPY once the financing is charged at
+  the short rate plus a spread, and is the NTSX+GDE stack of study static-leverage/000 the better use of the same leverage?
+hypotheses:
+  H1: >
+    The post's headline holds on the rebuilt series: over the full window the Sharpe in excess of CASHX falls strictly
+    with leverage (VT 1x > VT 1.5x > VT 2x > VT 3x), and the paired Sharpe difference of VT 1x over VT 2x
+    (oq_tools.validation.bootstrap.sharpe_diff, excess returns) is positive with p < 0.05.
+  H2: >
+    No leveraged VT beats SPY: for each of 1.5x, 2x and 3x the Sharpe is below SPY's over the full window and since
+    2009-12-31, and the maximum drawdown over the full window is at least 15 percentage points deeper than SPY's.
+  H3: >
+    The stack uses the same leverage better: NTSX 66% / GDE 34% (study static-leverage/000; gross exposure about 1.6x) has a Sharpe at
+    least 0.10 above VT 1.5x, the paired Sharpe difference is positive with p < 0.05, and its maximum drawdown is at
+    least 10 percentage points shallower.
+  H4: >
+    By entry date the stack is not a lucky window: against VT 1.5x on the telltale (oq_tools.core.relative), at 10 and
+    20 years, P(ratio > 1) is at least 0.75 and the median annual excess at least 1.0%.
+family: leveraged-index-hold
+n_trials: 6                     # SPY, VT 1x, VT 1.5x, VT 2x, VT 3x and the stack (the single configuration each)
+n_trials_note: >
+  Parity against the post, the alternative US weights of the VT proxy (0.50 and 0.65), the cost stress, the reference
+  formula and zero-cost variants, D+1 and daily rebalancing of the stack and the sub-windows are robustness of the same
+  six configurations, not trials. The leverage ladder (1.5, 2, 3) is the post's own; no other leverage is read.
+power:                          # oq_tools.validation.power.p_pass(years=56, sharpe=0.4, trials=6), table 6dda3df
+  p_pass_required_gates: 0.046  # the table's cell below the request: 40 years, Sharpe 0.3, n 20 (its largest years and a low Sharpe row)
+  expected_sharpe: 0.4          # in excess of T-bills; the post's SPY figure is 0.44 over 1969-2026
+strategies:                     # rebuilt version: daily returns of the VT series, leveraged with daily reset
+  SPY: SPYSIM buy-and-hold
+  VT 1x: the VT series, buy-and-hold, no extra cost
+  VT 1.5x: 1.5 x r(VT) - 0.5 x (r(CASHX) + 0.50%/252) - 0.95%/252, daily reset
+  VT 2x: 2 x r(VT) - 1 x (r(CASHX) + 0.50%/252) - 0.95%/252, daily reset
+  VT 3x: 3 x r(VT) - 2 x (r(CASHX) + 0.50%/252) - 0.95%/252, daily reset
+  NTSX+GDE: NTSX 66% / GDE 34%, yearly (the rules of study static-leverage/000, imported, not copied)
+vt_series:                      # VT does not exist before 2008-06-26: an explicit proxy of the two simulated series
+  proxy: w x r(VTISIM) + (1 - w) x r(VXUSSIM), rebalanced every session, from 1969-12-31 (VXUSSIM starts there)
+  real: VT from 2008-06-26, spliced by returns
+  us_weight: 0.52               # w: minimises the tracking error of the monthly returns against the real VT, 2008-06-27 to 2026-11-27, grid 0.30-0.80 step 0.01
+  us_weight_fit: {tracking_error_monthly: 0.0123, correlation_daily: 0.9784, tracking_error_daily: 0.0423, cagr_vt: 0.0844, cagr_proxy: 0.0864}
+  us_weight_robustness: [0.50, 0.65]    # fixed before the run; not trials
+parity:                         # the reference site's own formula (?L=), the post's tables, no trade cost
+  formula: levered(r, L, sw=1.1, sp=0.4, fr=r(EFFRX)) - 0.5 x (L - 1)%/252
+  windows:
+    full: [1969-12-31, 2026-04-24]        # the last session before the post
+    post_2010: [2009-12-31, 2026-04-24]
+  rows: [SPY, VT 1x, VT 1.5x, VT 2x, VT 3x]
+benchmark: SPY buy-and-hold (SPYSIM total return)
+bars:
+  warmup: 252                   # sessions left out of the relative level statistics and before the first telltale entry
+  h1: {monotone: true, pair: [VT 1x, VT 2x], bootstrap_p_max: 0.05}
+  h2: {max_drawdown_gap_min: 0.15, sub_period: [2009-12-31, null]}
+  h3: {pair: VT 1.5x, min_sharpe_gain: 0.10, bootstrap_p_max: 0.05, min_drawdown_gain: 0.10}
+  h4: {benchmark: VT 1.5x, horizons: [10, 20], min_p: 0.75, min_excess: 0.01}
+  rolling_windows_years: [10, 20]     # sessions: years x 252, entering on every session
+  parity_tolerance: {cagr: 0.003, sharpe: 0.03, vol: 0.005, max_drawdown: 0.02}   # labels the What changed table
+  stress:
+    1973-74 bear: [1973-01-11, 1974-10-03]
+    1987 crash: [1987-08-25, 1987-12-04]
+    dot-com: [2000-03-24, 2002-10-09]
+    GFC: [2007-10-09, 2009-03-09]
+    COVID: [2020-02-19, 2020-03-23]
+    calendar 2008: [2008-01-01, 2008-12-31]
+    calendar 2022: [2022-01-01, 2022-12-31]
+  sub_periods: {post_2010: [2009-12-31, null], to_post: [1969-12-31, 2026-04-24]}
+  peak_entry: [2000-03-24, 2007-10-09]
+validation:                     # oq_tools.validation.gates; defaults unless overridden
+  pbo: {}
+  dsr: {family: leveraged-index-hold, ledger_rows: 3}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value (the stack only: SPY and VT 1x are buy-and-hold, the LETFs rebalance inside the fund)
+  stress: [2, 3]
+  letf: {spread: 0.50, er: 0.95}   # a year: spread on the borrowed part, over CASHX; expense ratio of a 2x/3x fund (the same for 1.5x, which has no US fund)
+execution:
+  base: LETFs reset daily inside the fund; the stack rebalances at the close of the schedule day
+  robustness: [one session later (D+1) and daily rebalancing, for the stack only; D+1 does not apply to a buy-and-hold fund]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, VTISIM, VXUSSIM, VT, CASHX, EFFRX, IEFSIM, GLDSIM, GDESIM, NTSX, GDE]
+  splices:
+    VT: proxy w x r(VTISIM) + (1 - w) x r(VXUSSIM) with w = 0.52 up to 2008-06-26, the real VT after it
+    NTSX: study static-leverage/000 (proxy 0.9 SPYSIM + 0.6 IEFSIM - 0.5 CASHX - 0.20%/252 per day before 2018-08-02)
+    GDE: GDESIM before 2022-03-17
+  start: 1969-12-31
+origin_post: {id: 1sxc8sr, date: 2026-04-27, url: "https://www.reddit.com/r/LETFs/comments/1sxc8sr/i_backtested_leveraged_vt_15x_2x_3x_over_56_years/"}
+legacy_paths:
+  - quantlab etf/leveraged_vt (another question: 1994+, a 2x world fund against a stack with managed futures, a sweep of 159 variants; read as context only)
+  - the reference site links inside the post (not queried: its API spends credits)

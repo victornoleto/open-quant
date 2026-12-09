@@ -6,7 +6,7 @@ Quantitative research in plain Python: one market database, one set of portfolio
 | --- | --- |
 | `data/` | DuckDB market store and the providers that import and sync it (`oq_data`, CLI `oq-data`): [data/README.md](data/README.md) |
 | `tools/` | portfolio backtests, Monte Carlo, optimization and retirement calculators (`oq_tools`) |
-| `studies/` | one folder per study, `NNN-slug/`, each with a publishable `REPORT.md` |
+| `studies/` | one folder per study, `<group>/NNN-slug/`, each with a publishable `REPORT.md` |
 | `brain/` | cited summaries of books, sites and videos (`oq_brain`, CLI `oq-brain`): [brain/README.md](brain/README.md) |
 
 ## Tools

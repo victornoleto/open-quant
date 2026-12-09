@@ -1,0 +1,200 @@
+slug: static-leverage/005-satellites-btc-scv-momentum
+kind: study
+registered: 2026-12-08          # written and committed before the first run of any portfolio on market data
+question: >
+  Post #56 (2026-05-04, r/ETFs) and an unpublished draft of the author's earlier bitcoin-allocation study put satellites on the static
+  return-stacked stack B4 (25% NTSX, 25% GDE, 25% RSST, 25% ZROZ, the portfolio of study static-leverage/002): bitcoin (5%), small-cap value (AVUV) and
+  momentum (SPMO). Three questions. (a) Does a bitcoin satellite improve the stack over the bitcoin era, and how much of the gain is the
+  drift of bitcoin and how much the rebalancing bonus? (b) How much bitcoin: the legacy tail rule (a paired Monte Carlo that asks, in
+  pessimistic scenarios, how much the fifth percentile of the CAGR and the chance of a 40% drawdown worsen) gave 0%; does it give 0% here?
+  (c) Do the factor satellites (small-cap value, momentum) earn their place on the stack, with and without bitcoin, and where should the money
+  come from (pro rata, NTSX and ZROZ, or ZROZ only)? The legacy answer, "bitcoin 0%, SPMO and AVUV justified", is a hypothesis under
+  test here, not a premise.
+hypotheses:
+  # H1, H4, H5 and H7 were fixed after reading post #56; H2, H3, H6 and H8 after reading the legacy study (they test the reconstruction of its answer).
+  # Rebuilt version: monthly rebalancing, 5 bps a side, no tax; the Sharpe is in excess of CASHX, from month-end returns, times sqrt(12).
+  H1: >
+    Bitcoin helps in the bitcoin era (window btc, 2014-09-17 to 2026-11-27; post and legacy): B4_BTC5 (95% B4 pro rata and 5% bitcoin) beats B4 by at
+    least 1.0 point of CAGR a year, has a higher Sharpe, and its maximum drawdown is at most 2.0 points deeper than B4's.
+  H2: >
+    The gain is bitcoin's drift (window btc; legacy and study return-stacking/001): the CAGR gain of B4_BTC5N (the same portfolio with bitcoin's log returns shifted
+    so that their mean equals gold's: same path and volatility, no drift) over B4 is less than half of the gain of B4_BTC5 over B4.
+  H3: >
+    The legacy answer, bitcoin 0%, reproduces (paired Monte Carlo, 10 years, 5,000 paths a scenario, scenarios S2 to S5): the largest bitcoin weight of
+    the grid whose fifth-percentile CAGR is not more than 0.5 points worse than 0% and whose probability of a drawdown deeper than 40% is not more than
+    5 points higher, in every pessimistic scenario, over B4 is 0. (Robustness: the same rule on the legacy base F5 and at 16 years.)
+  H4: >
+    The satellites buy CAGR, not risk-adjusted return (post; window btc): SAT (15 NTSX, 25 GDE, 25 RSST, 10 ZROZ, 10 SCV, 10 MOM, 5 BTC) has a higher
+    CAGR than B4_BTC5, a lower Sharpe, and a deeper maximum drawdown.
+  H5: >
+    Without bitcoin the factor satellite does not improve B4 (post; window no_btc, 2000-01-03 to 2026-11-27): FAC (15 NTSX, 25 GDE, 25 RSST, 15 ZROZ,
+    10 SCV, 10 MOM) has a lower Sharpe than B4 and a deeper maximum drawdown.
+  H6: >
+    Small-cap value and momentum are each justified on the stack (legacy; window no_btc): B4_SCV10 and B4_MOM10 each have a Sharpe at least equal to
+    B4's and a bootstrap probability of at least 0.80 that their CAGR exceeds B4's.
+  H7: >
+    Funding everything from ZROZ costs risk (post; window btc): SAT_ZROZ has a higher CAGR than SAT and a maximum drawdown at least 2.0 points deeper.
+  H8: >
+    Bitcoin is not a hedge or a safe haven (legacy; window btc): its beta to the S&P 500 on the worst 1% of days is positive (b + c at the 1% quantile of
+    the Baur and Lucey regression is above 0), and the daily correlation of bitcoin with SPY from 2020-01-02 is at least 0.20.
+family: stack-satellites
+n_trials: 22                    # sixteen historical portfolios and six legacy-base (F5) bitcoin weights in the Monte Carlo; the list is in `strategies`
+n_trials_family: 57             # plus 35 legacy trials (28 of the legacy bitcoin-allocation vehicles and sensitivities, 7 of stack-factor-mix), not rebuilt
+n_trials_note: >
+  The configurations looked at: the sixteen historical portfolios (B4; B4 with 2.5, 5, 7.5, 10, 15 and 20% bitcoin; SAT, SAT_ZROZ, FAC, FAC_PRO, FAC_ZROZ;
+  B4_SCV10, B4_MOM10; the legacy base F5; SPY) and the six weights of bitcoin on F5 (F5_BTC2.5 to F5_BTC20), which exist only in the Monte Carlo of
+  the legacy rule: 22 in all. B4_BTC5N (bitcoin without drift), the data windows, the costs, D+1, yearly rebalancing, the proxies with an alpha, the RSST
+  stand-in of study static-leverage/002, bitcoin without the fund fee, the 16-year horizon and the sub-periods are robustness of the same configurations, not trials.
+  The legacy study also looked at 28 vehicle and sensitivity variants (not rebuilt: vehicles and Brazilian tax) and stack-factor-mix at 7 variants (not
+  rebuilt: RSSY, NTSD and Avantis replicas); they count in the family and not in this study. H1, H4, H5 and H7 were fixed after reading post #56; H2,
+  H3, H6 and H8 after reading the legacy study, so they test the reconstruction of its answers. The author of the posts chose the weights among variants
+  that are not counted, so the deflated Sharpe is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=12, sharpe=0.8, trials=22), table 6dda3df
+  p_pass_required_gates: 0.012  # the table's cell: 10 years, Sharpe 0.8, 1000 trials (22 rounds up to the 1000 column), 1000 simulations (12 of 1000 pass); the window is 12.2 years
+  expected_sharpe: 0.8          # in excess of T-bills
+funds:                          # the daily series on the sessions of SPYSIM; a fund is the real ETF from its first session (total return), or its stand-in before it
+  NTSX: "real from 2018-08-02 (WisdomTree, ER 0.20%); before it study static-leverage/000's proxy: 0.9 SPYSIM + 0.6 IEFSIM - 0.5 CASHX - ER/252"
+  GDE: "real from 2022-03-17 (WisdomTree, ER 0.20%); before it GDESIM less the ER where study static-leverage/002's rule says the simulation is an index"
+  RSST: "real from 2023-09-06 (Return Stacked, ER 0.99%); before it RSSTSIM (studies return-stacking/000 and static-leverage/003's base, no extra fee). Robustness: study static-leverage/002's stand-in SPY + KMLM - cash - 0.99%"
+  ZROZ: "real from 2009-11-04 (PIMCO, ER 0.15%); before it ZROZSIM less the ER where study static-leverage/002's rule says so"
+  SCV: "AVUV, real from 2019-09-26 (Avantis, ER 0.25%); before it VBRSIM less the ER where study static-leverage/002's rule says so (the legacy and the post used VBR as the long proxy)"
+  MOM: "SPMO, real from 2015-10-12 (Invesco, ER 0.13%); before it study return-stacking/002's proxy: SPY + beta x MOM - ER/252, alpha 0, beta fitted on the real fund to 2026-09-30. Robustness: with the fitted alpha"
+  BTC: "IBIT (BlackRock, ER 0.25%) from 2024-01-11, spliced on BTC-USD (yfinance, seven days a week, on the SPYSIM sessions with the last price carried) less 0.25% a year. Robustness: BTC-USD alone with no fee"
+  SPY: "SPYSIM, no expense ratio (study static-leverage/002's convention): the benchmark"
+  CASH: CASHX
+  not_in_the_database: [BTCSIM, MTUMSIM, SPMOSIM, FBTC]
+  bitcoin_before_2014_09_17: >
+    Bitcoin before 2014-09-17 is not in the database (the one-minute Kaggle table of study return-stacking/001's dataset check is another source and not a total close:
+    study return-stacking/001 did not use it and neither does this study). The post's bitcoin rows start in 2010-07-20 with the reference site's BTCSIM; this study's bitcoin window is
+    four years shorter, so the rows with bitcoin do not reproduce the post by construction and are marked `window_differs`.
+strategies:                     # target weights in %, restored at the last session of each month, 5 bps a side, no tax, close execution
+  B4: {NTSX: 25, GDE: 25, RSST: 25, ZROZ: 25}
+  btc_grid: [0.025, 0.05, 0.075, 0.10, 0.15, 0.20]          # B4_BTC2.5, _5, _7.5, _10, _15, _20: B4 x (1 - b) and b bitcoin
+  SAT: {NTSX: 15, GDE: 25, RSST: 25, ZROZ: 10, SCV: 10, MOM: 10, BTC: 5}          # the post's preferred version (NTSX and ZROZ fund the satellites)
+  SAT_ZROZ: {NTSX: 25, GDE: 25, RSST: 25, ZROZ: 0, SCV: 10, MOM: 10, BTC: 5}      # the post's "ZROZ-only funding"
+  FAC: {NTSX: 15, GDE: 25, RSST: 25, ZROZ: 15, SCV: 10, MOM: 10}                  # no bitcoin: the preferred version with the 5% of bitcoin back in ZROZ
+  FAC_PRO: {NTSX: 20, GDE: 20, RSST: 20, ZROZ: 20, SCV: 10, MOM: 10}              # the post's "pro-rata funded"
+  FAC_ZROZ: {NTSX: 25, GDE: 25, RSST: 25, ZROZ: 5, SCV: 10, MOM: 10}              # the post's "ZROZ funded"
+  B4_SCV10: {NTSX: 22.5, GDE: 22.5, RSST: 22.5, ZROZ: 22.5, SCV: 10}
+  B4_MOM10: {NTSX: 22.5, GDE: 22.5, RSST: 22.5, ZROZ: 22.5, MOM: 10}
+  F5: {GDE: 30, RSST: 35, SCV: 15, MOM: 20}                                        # the legacy base (35 RSST, 30 GDE, 20 SPMO, 15 AVUV)
+  SPY: {SPY: 100}
+  montecarlo_only: [F5_BTC2.5, F5_BTC5, F5_BTC7.5, F5_BTC10, F5_BTC15, F5_BTC20]  # the legacy base with bitcoin pro rata, in the Monte Carlo of the tail rule only
+  readings_of_the_post: >
+    The post's rows are read as follows (the post lists no weights for them): "B4 + 5% BTC" is 95% B4 pro rata and 5% bitcoin; "NTSX+ZROZ funded" without
+    bitcoin is 15 NTSX / 25 GDE / 25 RSST / 15 ZROZ / 10 SCV / 10 MOM (the preferred version with the 5% of bitcoin back in ZROZ); "pro-rata funded" is
+    20 / 20 / 20 / 20 / 10 / 10; "ZROZ funded" is 25 / 25 / 25 / 5 / 10 / 10. The post's live idea has 5% SPMO and 5% FMTM; it tested a 10% MTUMSIM sleeve for
+    both, and this study holds 10% SPMO (a comment of the post suggests that) because FMTM has 20 months of history.
+benchmark: SPYSIM buy-and-hold, no expense ratio
+windows:                        # every window's first session is its base day (level 1)
+  btc: [2014-09-17, 2026-11-27]       # the base of H1 to H4, H7 and H8, of the gates and PBO; bitcoin's first price is 2014-09-17, so the first return is 2014-09-18
+  no_btc: [2000-01-03, 2026-11-27]    # the base of H5 and H6 (RSSTSIM starts 1999-12-31)
+  post_2010: [2010-07-20, 2026-05-01]   # parity of SPY and B4 with the post (the post's bitcoin rows start here; the last session before the post of 2026-05-04)
+  post_btc: [2014-09-17, 2026-05-01]    # the post's rows with bitcoin on this study's data: shorter, `window_differs`
+  post_2000: [2000-01-03, 2026-05-01]   # parity of the table without bitcoin
+  sub_periods: {"2014-09 to 2017": [2014-09-17, 2017-12-29], "2018 to 2019": [2018-01-02, 2019-12-31], "2020 to 2023": [2020-01-02, 2023-12-29], "2024-01-11 to the end": [2024-01-11, 2026-11-27]}
+  note: a window that starts before a leg's first session is cut to it
+parity:
+  post:
+    note: post #56 (2026-05-04, r/ETFs); monthly rebalancing, dividends reinvested, an explicit estimated expense drag; the reference site's simulated series (BTCSIM, VBRSIM, MTUMSIM, SPYSIM); here the engine runs the post's own components with this study's series
+    window_2010: [2010-07-20, 2026-05-01]
+    rows_2010: {SPY: [0.1471, -0.3370, 0.893], B4: [0.1464, -0.2584, 1.091], B4_BTC5: [0.2318, -0.2726, 1.472], SAT: [0.2440, -0.2990, 1.412], SAT_ZROZ: [0.2549, -0.3357, 1.351]}      # CAGR, maximum drawdown, Sharpe; the first two are comparable, the other three hold bitcoin
+    rows_2000: {B4: [0.1227, -0.2902, 0.881], FAC: [0.1268, -0.3774, 0.836], FAC_PRO: [0.1198, -0.3479, 0.844], FAC_ZROZ: [0.1278, -0.4334, 0.774], SPY: [0.0828, -0.5520, 0.509]}
+    window_differs: [B4_BTC5, SAT, SAT_ZROZ]
+    components:                 # percent of each series, by the portfolio's weights in the post's own terms
+      NTSX: {SPYSIM: 0.9, IEFSIM: 0.6, CASHX: -0.5}
+      RSST: {SPYSIM: 1.0, KMLMSIM: 1.0, CASHX: -1.0}
+      GDE: {GDESIM: 1.0}
+      ZROZ: {ZROZSIM: 1.0}
+      SCV: {VBRSIM: 1.0}
+      MOM: "MOMP: study return-stacking/002's proxy of MTUM (real from 2013-04-18, before it SPY + beta x MOM - 0.15%, alpha 0); the post used MTUMSIM"
+      BTC: "BTC-USD on the SPYSIM sessions, no fee (the drag covers it)"
+    drag: the weighted sum of the expense ratios of `costs.er` (B4 gives 0.385)
+    not_reproducible: [bitcoin before 2014-09-17 (no BTCSIM), MTUMSIM (a proxy stands in), the live idea with 5% FMTM, the four images (context only)]
+    legacy_draft: >
+      The unpublished draft of the legacy study (base F5, Brazilian tax, 2014 to 2026-10): CAGR without bitcoin 16.5%, with 2.5% 17.8, 5% 19.0, 10% 21.4, 20% 25.8; Sharpe
+      0.92, 0.97, 1.01, 1.05, 1.05; drawdown -36% in all; bitcoin at gold's drift 16.5, 16.9, 17.4, 18.1, 19.1; correlation of bitcoin with the S&P 500 from 2014 0.20, beta 0.61,
+      beta on the 1% worst days +0.87 (t 2.5); Monte Carlo (5,000 paths, 10 years): 5% against 0 +2.50 points (97% ahead), at gold's drift +0.86 (74%), at zero drift
+      +0.31 (59%), bitcoin -95% -0.39 (40%); tail rule: cap 0%. Context for What changed; the base, the tax and the vehicles differ, so no tolerance applies.
+montecarlo:
+  source: the daily returns of the legs on the sessions of window btc (NTSX, GDE, RSST, ZROZ, SCV, MOM, BTC, CASH, and GLDSIM for S2)
+  paths: 5000                   # a scenario, the same paths for every weight of the grid and both bases
+  horizon_years: 10             # 2520 sessions; robustness: 16 years
+  block_mean: 21                # stationary bootstrap, mean block of 21 sessions
+  rebalance_every: 21           # sessions; no cost
+  batch: 500                    # memory only
+  grid_bases: [B4, F5]
+  grid: [0.0, 0.025, 0.05, 0.075, 0.10, 0.15, 0.20]
+  scenarios:
+    S1: bootstrap of the historical returns
+    S2: bitcoin at gold's drift (study return-stacking/001's btc_neutral on the source)
+    S3: bitcoin with a mean log return of 0 on the source
+    S4: >
+      joint crash: in S1, a drawn start and 252 sessions in which log(0.20)/252 is added to bitcoin's daily log return and beta x log(0.65)/252 to the equity legs
+      (beta: NTSX 0.9, GDE 0.9, RSST 1.0, SCV 1.0, MOM 1.0; ZROZ and CASH 0)
+    S5: >
+      death: in S1, a drawn start; bitcoin's daily log return is log(0.05)/63 for 63 sessions and then Normal(0, 0.30/sqrt(252)) to the end of the path
+  pessimistic: [S2, S3, S4, S5]
+  not_rebuilt: the legacy parametric (Student t) and Markov-switching generators (no hmmlearn in the workspace)
+benchmark_role:                 # descriptive, with H8
+  regression: "r_BTC = a + b r_SPY + sum_q c_q r_SPY 1[r_SPY <= quantile q], q in 10%, 5%, 1% (Baur and Lucey 2010), White (HC0) standard errors"
+  sub_periods: [window sub_periods]
+  risk_share: "Euler share of each B4_BTCb: w_i (Sigma w)_i / w' Sigma w, the daily covariance of window btc"
+bars:
+  h1: {window: btc, portfolio: B4_BTC5, against: B4, cagr_gain_min: 0.010, sharpe_higher: true, mdd_worse_max: 0.02}
+  h2: {window: btc, neutral: B4_BTC5N, share_max: 0.5}
+  h3: {base: B4, horizon_years: 10, scenarios: [S2, S3, S4, S5], p5_cagr_worse_max: 0.005, p_mdd40_up_max: 0.05, expected_cap: 0.0}
+  h4: {window: btc, portfolio: SAT, against: B4_BTC5}
+  h5: {window: no_btc, portfolio: FAC, against: B4}
+  h6: {window: no_btc, portfolios: [B4_SCV10, B4_MOM10], against: B4, p_min: 0.80}
+  h7: {window: btc, portfolio: SAT_ZROZ, against: SAT, mdd_deeper_min: 0.02}
+  h8: {window: btc, quantile: 0.01, corr_from: 2020-01-02, corr_min: 0.20}
+  worth_it_rule: "the cap is above 0 and, in S1, the median of the paired CAGR difference is above 0 with the probability of being ahead at least 0.60 (the legacy's reading of 'worth it')"
+  parity_tolerance: {cagr: 0.005, max_drawdown: 0.02, sharpe: 0.05}    # labels the What changed table; wider than study static-leverage/002's because bitcoin and momentum are other series
+  rolling_windows_years: [3, 5]
+  worst_window_years: 5
+  bootstrap: {block_mean: 63, draws: 5000, ci: 0.90, kind: stationary, seed: 0}
+  warmup: 252
+validation:                     # oq_tools.validation.gates, on B4, B4_BTC5, SAT, FAC, F5 and SPY (window btc)
+  pbo: {}                       # on the daily returns of the sixteen historical portfolios in window btc
+  dsr: {family: stack-satellites, ledger_rows: 17}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per side on traded value at each monthly rebalance; the funds charge their expense ratio inside their price
+  stress: [2, 3]
+  tax_rate: 0.0                 # post #56 is that of an American investor: no tax; the legacy study's Brazilian tax goes in the caveats
+  er: {NTSX: 0.20, GDE: 0.20, RSST: 0.99, ZROZ: 0.15, AVUV: 0.25, SPMO: 0.13, IBIT: 0.25}    # % a year, as registered (the report's due diligence of 2026-12-08 names any difference)
+  robustness: [no cost, 2x and 3x cost, D+1, yearly rebalancing, RSST as study static-leverage/002's stand-in, SPMO proxy with the fitted alpha, bitcoin without the fund fee, 16-year Monte Carlo, the sub-periods]
+execution:
+  base: monthly rebalancing at the close of the last session of each month, 5 bps a side, no tax
+  robustness: [D+1, yearly, no cost, 2x and 3x cost]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return), plus Ken French's daily MOM factor (only for the proxy of SPMO and MTUM before launch)
+  tickers: [BTC-USD, IBIT, AVUV, VBRSIM, SPMO, MTUM, SPYSIM, SPY, GLDSIM, CASHX, NTSX, GDE, RSST, ZROZ, GDESIM, ZROZSIM, KMLMSIM, RSSTSIM, IEFSIM, DBMFSIM]
+  first_dates:                  # measured by the data check before the first run
+    BTC-USD: 2014-09-17
+    IBIT: 2024-01-11
+    AVUV: 2019-09-26
+    SPMO: 2015-10-12
+    MTUM: 2013-04-18
+    VBRSIM: 1926-07-01
+    SPYSIM: 1885-03-20
+    NTSX: 2018-08-02
+    GDE: 2022-03-17
+    RSST: 2023-09-06
+    ZROZ: 2009-11-04
+    KMLMSIM: 1987-12-31
+    RSSTSIM: 1999-12-31
+    DBMFSIM: 2000-01-03
+  last_session: 2026-11-27      # the last session common to SPYSIM and every ETF (BTC-USD runs to 2026-11-29: weekends fold into the Monday return)
+  factors: {MOM: {provider: ken_french, first: 1926-11-03, last: 2026-09-30}}
+origin_post: {url: "https://www.reddit.com/r/ETFs/comments/1t343kn/i_tested_a_capitalefficient_etf_portfolio_with/", id: 1t343kn, date: 2026-05-04}
+second_post: {title: "unpublished draft of the legacy bitcoin-allocation study (no url)", date: null}
+legacy_paths:
+  - quantlab studies/portfolio/bitcoin-allocation/ (SPEC.md, REPORT.md, results/summary.json, post/reddit.md; read as context only)
+  - quantlab studies/etf/stack-factor-mix/ (REPORT.md, meta.yaml; read as context only)

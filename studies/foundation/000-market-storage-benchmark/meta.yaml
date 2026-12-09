@@ -1,0 +1,24 @@
+slug: foundation/000-market-storage-benchmark
+kind: engineering-benchmark   # not a trading hypothesis: no trial ledger, no power, no gates
+question: >
+  Which storage engine should hold open-quant's market data (daily series, 1m bars, a stock panel, option chains)
+  so that research queries from Python/pandas are as fast as possible on one workstation?
+hypothesis: >
+  PostgreSQL 18 with TimescaleDB (compressed hypertables) beats parquet files and SQLite on the queries the
+  studies run. Proposed in the original plan; this study tests it against DuckDB as well.
+outcome: rejected   # DuckDB fastest overall (geomean); Postgres 6.4x and TimescaleDB 7.8x slower, winning no query
+decision: market data lives in one DuckDB file; parquet stays as the exchange and backup format
+candidates: [parquet, parquet+duckdb, duckdb, postgres, timescale, sqlite]
+datasets:
+  daily: {source: archived legacy backtester repo data/market.sqlite, rows: 1357719, series: 87}
+  bars: {source: quantlab data/fx/histdata_fx (EURUSD, GBPUSD, USDJPY, AUDUSD 1m), rows: 35325247}
+  panel: {source: quantlab data/us/alpaca/daily.parquet, rows: 1794078, symbols: 751}
+  options: {source: quantlab data/us/optionsdx/spy 2010-2023, rows: 18773993}
+measurement:
+  queries: 13
+  runs_per_query: 5   # median reported, after one warm-up run (kept as first_ms)
+  cache: warm OS page cache (no drop_caches)
+  correctness: every backend returns the same row count and the same float checksum per query
+legacy_paths:
+  - legacy backtester repo, docs/plans/bench-storage/
+  - legacy backtester repo, docs/plans/benchmark-armazenamento-2026-12-01.md

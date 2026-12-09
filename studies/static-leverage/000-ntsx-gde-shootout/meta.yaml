@@ -1,0 +1,91 @@
+slug: static-leverage/000-ntsx-gde-shootout
+kind: study
+registered: 2026-12-08          # written and committed before the first run of the portfolios on market data
+question: >
+  Does NTSX+GDE beat SPY, NTSX, GDE and SSO/ZROZ/GLD on Sharpe and on the rolling-window floor from 1986, and does a
+  25% KMLM sleeve improve it?
+hypotheses:
+  H1: >
+    The post's headline holds on the rebuilt fund portfolios: NTSX+GDE blend (66% NTSX / 34% GDE) has the highest
+    Sharpe in excess of CASHX of the five portfolios, and the paired Sharpe difference against SPY
+    (oq_tools.validation.bootstrap.sharpe_diff, excess returns) is positive with p < 0.05.
+  H2: >
+    The post's floor claim holds: the NTSX+GDE blend has the highest 5th percentile of the rolling 10-year CAGR of the
+    five portfolios, and that percentile is at least 5.0%.
+  H3: >
+    The KMLM edit holds: from 1987-12-31 (KMLMSIM starts there), NTSX 40% / GDE 35% / KMLM 25% has a Sharpe (excess of
+    CASHX) at least 0.10 above the NTSX+GDE blend and a maximum drawdown at least 8 percentage points shallower.
+  H4: >
+    The blend is not just a leveraged SPY: against SPY on the telltale (oq_tools.core.relative), at 10 and 20 years,
+    P(ratio > 1) is at least 0.75 and the median annual excess at least 1.0%.
+family: static-leverage-blends
+n_trials: 6                     # P1-P5 of the post plus the edit 40/35/25 (the single configuration this study tests)
+n_trials_note: >
+  The edit was chosen by the post's author among about ten configurations (50/35/15 and 40/35/25 of KMLM, RSSB and
+  RSST variants); only 40/35/25 is read here, so the family counts six, and the selection of the edit before this
+  study is declared in the report as a caveat. Parity against the post, cost, D+1, rebalancing and window variants
+  are robustness of the same configurations, not trials.
+power:                          # oq_tools.validation.power.p_pass(years=40, sharpe=0.6, trials=6), table 6dda3df
+  p_pass_required_gates: 0.369  # conservative cell of the table: 40 years, Sharpe 0.5, n 20
+  expected_sharpe: 0.6          # in excess of T-bills; the post's 0.82 uses a zero risk-free rate
+strategies:                     # target weights of the rebuilt version (fund series spliced onto their simulations)
+  P1 SPY: SPY 100%, rebalanced on the last session of each year
+  P2 NTSX: NTSX 100% (the fund spliced onto the proxy 0.9 SPYSIM + 0.6 IEFSIM - 0.5 CASHX - 0.20% a year)
+  P3 NTSX+GDE: NTSX 66% / GDE 34%, yearly
+  P4 GDE: GDE 100% (the fund spliced onto GDESIM)
+  P5 SSO/ZROZ/GLD: SSO 50% / ZROZ 25% / GLD 25%, rebalanced on the last session of each month
+  P6 NTSX+GDE+KMLM: NTSX 40% / GDE 35% / KMLM 25%, yearly, from 1987-12-31 (the edit)
+parity:                         # the post's own components, through oq_tools.core.backtest.run, no cost
+  P1: {SPYSIM: 100}
+  P2: {SPYSIM: 90, IEFSIM: 60, CASHX: -50}
+  P3: {SPYSIM: 59.4, IEFSIM: 39.6, CASHX: -33, GDESIM: 34}
+  P4: {GDESIM: 100}
+  P5: {SSOSIM: 50, ZROZSIM: 25, GLDSIM: 25}      # monthly, drag 0.89% a year
+  P6: {SPYSIM: 36, IEFSIM: 24, CASHX: -20, GDESIM: 35, KMLMSIM: 25}   # from 1987-12-31
+  rebalance: yearly, P5 monthly with drag 0.89
+  window: [1986-01-02, 2026-04-24]    # the last session before the post
+  comment_window: [1968-04-01, 2024-12-31]   # the OP's reply to "what if you stop at the end of 2024" (parity table only)
+benchmark: SPY buy-and-hold (SPYSIM total return)
+bars:
+  warmup: 252                   # sessions left out of the relative level statistics and before the first telltale entry
+  h1: {excess_sharpe_rank: 1, bootstrap_p_max: 0.05}
+  h2: {rolling_10y_p5_rank: 1, rolling_10y_p5_min: 0.05}
+  h3: {from: 1987-12-31, min_sharpe_gain: 0.10, min_drawdown_gain: 0.08}
+  h4: {horizons: [10, 20], min_p: 0.75, min_excess: 0.01}
+  rolling_windows_years: [10, 20]     # sessions: years x 252, entering on every session
+  parity_tolerance: {cagr: 0.003, sharpe: 0.03, vol: 0.005, max_drawdown: 0.02}   # labels the What changed table
+  stress:                       # the post's stress rows
+    1987 crash: [1987-08-25, 1987-12-04]
+    dot-com: [2000-03-24, 2002-10-09]
+    GFC: [2007-10-09, 2009-03-09]
+    COVID: [2020-02-19, 2020-03-23]
+    calendar 2008: [2008-01-01, 2008-12-31]
+    calendar 2022: [2022-01-01, 2022-12-31]
+  sub_periods: {to_2024: [1986-01-02, 2024-12-31], since_2010: [2010-01-01, null]}
+  peak_entry: 2000-03-24
+validation:                     # oq_tools.validation.gates; defaults unless overridden
+  pbo: {}
+  dsr: {family: static-leverage-blends, ledger_rows: 2}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs: {base_bps: 5, stress: [2, 3]}   # per side, on traded value (the parity version has none)
+execution: {base: rebalance at the close of the schedule day, robustness: [one session later (D+1), daily rebalancing]}
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, IEFSIM, GLDSIM, GDESIM, ZROZSIM, SSOSIM, KMLMSIM, CASHX, NTSX, GDE, KMLM, SSO, ZROZ, GLD]
+  splices:                      # real fund returns from the launch date, the series on the right before it
+    NTSX: proxy 0.9 r(SPYSIM) + 0.6 r(IEFSIM) - 0.5 r(CASHX) - 0.20%/252 per day (financing at the 3-month T-bill, expense ratio 0.20%)
+    GDE: GDESIM
+    KMLM: KMLMSIM
+    SSO: SSOSIM
+    ZROZ: ZROZSIM
+    GLD: GLDSIM - 0.40%/252 per day (GLDSIM does not carry the expense ratio; overlap check 2004-2026)
+  start: 1986-01-02
+origin_post: {id: 1swopeg, date: 2026-04-27, url: "https://www.reddit.com/r/LETFs/comments/1swopeg/is_there_anything_actually_better_than_ntsxgde/"}
+legacy_paths:
+  - quantlab etf/return_stacked_core/history/source_reports/long_term_WINNER_AND_RANKING.md (context of the loop that used NTSX+GDE+KMLM as incumbent; no post numbers)
+  - the reference site links inside the post (not queried again: its API spends credits)

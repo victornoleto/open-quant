@@ -1,0 +1,251 @@
+slug: trend-sleeve/001-sleeve-verification
+kind: study
+registered: 2026-12-09          # written and committed before the first run of any slice, anatomy, gate or diversifier on market data (only the dates of the series were read)
+question: >
+  The 20% slice of the final portfolio (SMA200 +-2% on SPY -> UPRO, IEF when off; the rule of studies return-stacking/004 and portfolio/000) was chosen on 2000-2026 and carried into the portfolio by the legacy
+  verification work. Four legacy studies asked, one piece each, whether the slice is right: whether it is implemented without error and without looking at the future (sleeve-final-verification
+  part A), where its return comes from (tat-anatomy), whether it passes the seven gates alone and against SPY (rotation-absolute-gates) and whether a gold or managed-futures slice beside it
+  adds anything (tat-sma200-diversifier part B). Rebuilt on the market store after the 15% tax and 5 bps a side, with the trial family counted: is the signal causal and the execution
+  dates, costs and tax what the model says, do the simulated series match the real ETFs, does the signal on the price without dividends differ from the one on total return, where does the
+  return of the slice come from (long episodes, whipsaws, time on, the IEF leg, the tax), which drawdowns and crises the slice avoids and which it does not, does it pass the seven gates alone
+  (against zero and against SPY, with IEF, gold and cash as the exit) and as the 20% of study portfolio/000's final portfolio (what the slice adds to the portfolio without it), does a gold or
+  managed-futures slice in parallel lift its Sharpe beyond de-leveraging, and does the final portfolio beat the slice variants study portfolio/000 already built once the best of them is corrected for?
+hypotheses:
+  H1: >
+    The signal is the band and has no look-ahead: an independent loop of the SMA200 +-2% band equals `ma_signal` on every session of SPYSIM since 1885 (0 days of difference), and the
+    state computed on the panel cut at each of 20 random dates (seed 0) equals the full-panel state up to that date (20 of 20; the legacy: 0 of 35,468 and 20 of 20).
+  H2: >
+    The dates, the cost and the tax are what the model says: on the first signal change after 1999-12-31 the NAV of the slice alone carries the old asset in s+1 and the new one from s+2
+    at lag 1 (from s+1 at lag 0, from s+3 at lag 2; the residual of the return against that asset below 1e-12, no cost, no tax); the NAV loss on a full-switch day at cost c equals c x
+    (value sold + value bought), that is 2c - 2c^2 of the NAV (tolerance 1e-9); and the annual tax of a two-year synthetic case with a known realised gain equals 15% of that gain (tolerance 1e-9).
+  H3: >
+    The simulated series stand for the real ETFs: SPYSIM against SPY from 1993-02 and UPROSIM against UPRO from 2009-06 have a daily correlation of at least 0.999 and an annualised difference
+    of at most 0.3 points; IEFSIM against IEF from 2002-08 fails the correlation test over the whole period (below 0.999) and passes both from 2004-01-02 (the legacy: 0.99999 / +0.11 points,
+    0.9999996 / 0.001 points, 0.9985 / -0.13 points and 0.9996 / 0.001 points from 2004).
+  H4: >
+    The signal on the price without dividends is not the signal on total return: from 1993-11 it switches more often than the total-return one (the legacy: 58 against 48 switches, 97.0% of the
+    days in the same state) and, in the final portfolio after the tax, costs at least 0.3 points of CAGR a year (the legacy: -0.46), so the slice should be read on the adjusted chart.
+  H5: >
+    The return comes from the long episodes, on 2000-2026 (gross of tax, 5 bps, log-return a year): the long on episodes add at least 15 points a year, the whipsaws (an on episode of fewer
+    than 63 sessions that loses) subtract at least 2 points, the time in IEF adds more than zero, the tax is negative and the share of days on UPRO is between 70% and 80% (the legacy: +17.9, -4.2, +1.9,
+    -1.8 and 74.7%).
+  H6: >
+    The slice has deep drawdowns without an exit: of its drawdowns of 20% or more since 1988-01-04 (gross), at least half see no change of state between the peak and the trough (the legacy: 15 of 26).
+  H7: >
+    The slice protects in the slow falls and not in the fast ones: in 2000-03-24 to 2002-10-09 and 2007-10-09 to 2009-03-09 the slice returns at least 30 points more than UPRO held; in 1987-08-25 to
+    1987-12-04 and 2020-02-19 to 2020-03-23 the difference is below 30 points (the legacy: -28% against -93% and -23% against -96% in the slow falls).
+  H8: >
+    The slice alone passes the four required gates other than the deflated Sharpe against zero, on 2000-2026 with IEF as the exit (before tax, 5 bps; the deflated Sharpe at the family's n): exactly
+    4 of the 5 required gates of `oq_tools.validation` pass and the one that fails is the DSR (the legacy: 6 of 7, only the DSR failing).
+  H9: >
+    Against SPY the slice does not pass the gates: on the daily log-return difference from SPY (the same exit, window and conventions), at most 3 of the 5 required gates pass for each of the three exits (the
+    legacy: 3 of 7 for each).
+  H10: >
+    The slice adds growth to the portfolio but not beyond doubt: in study portfolio/000's final portfolio (30 RSST + 15 JPFP / 35 GDE / 20 slice) against the same legs without the slice (rescaled to 100%),
+    at most 3 of the 5 required gates pass on the difference of the two, and the paired bootstrap of the monthly returns after tax gives P(CAGR with the slice above without) below 0.95
+    (the legacy f5-gates: 0.917; study portfolio/001 measured 0.812 for the 40 / 40 / 20 version).
+  H11: >
+    A gold and managed-futures slice in parallel lifts the Sharpe of the slice alone beyond de-leveraging, on 2000-2026 after tax: for at least one of the four fixed weights of the 50 / 50 managed-futures
+    and gold slice (TAT at 80, 70, 60 or 50%), P(Sharpe of the combination above the Sharpe of the TAT with cash at the same weight) is at least 0.95 (paired stationary bootstrap of the monthly
+    excess returns, 5,000 resamples, mean block 12 months, seed 0; the legacy: 0.989 to 0.995).
+  H12: >
+    The final portfolio is not beaten by the slice variants study portfolio/000 already built once the best is corrected for the search: the SPA of Hansen over the monthly returns after tax of 14 variants relative
+    to the final portfolio (5,000 resamples, mean block 12 months, seed 0) has p of at least 0.05 (the legacy's SPA over 44 challengers: p 0.83).
+family: leveraged-sleeve-signal
+n_trials: 30
+n_trials_family: 1068415
+n_trials_note: >
+  Every configuration looked at, counted once. Five named: SLICE_IEF, SLICE_GLD, SLICE_CASH (the slice alone at 100% with the three exits, the legacy's `rotation-absolute-gates`), SLICE_PRICE (the signal on the price
+  without dividends, in the final portfolio) and FINAL_NOSLICE (the final portfolio's legs rescaled to 100%, the contribution of the slice): 5. Part B of the diversifier, on the slice alone (the legacy's ruler S): 4 slices
+  (managed futures, gold, gold with trend, managed futures and gold 50 / 50) x 5 schemes (TAT at 80, 70, 60, 50% and the inverse-volatility weight over 756 sessions) = 20, plus 4 fixed cash controls and the TAT alone = 25.
+  5 + 25 = 30. The 14 variants of H12 (13 of study portfolio/000's slice cells and FINAL_NOSLICE) are already in the ledger (studies return-stacking/004 and portfolio/000) or counted above and are not counted again. The family's cumulative n
+  (1,068,415 = 1,068,316 already in the ledger + 30 + 69) adds 69 trials the legacy looked at and this study does not rebuild: the 44 challengers of `sleeve-final-verification` part B (signal, entry asset, exit
+  asset, no-timing, Gayed and the archived QLD / TQQQ rules) and the 25 portfolios of ruler P of `tat-sma200-diversifier` part C. Not trials: the lags 0, 1 and 2, the costs at 2x and 3x, the windows, the tax modes,
+  the sub-periods, the entry dates, the anatomy (descriptive: no rule is created or compared) and the legacy-parity versions. The bars were fixed after reading the legacy studies, so they test the rebuild, not a fresh claim,
+  and the path was chosen on 2000-2026, so every deflated number is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=26, sharpe=0.55, trials=1068415), table 6dda3df
+  p_pass_required_gates: 0.0    # n 1,068,415 is above the table's largest n column (100,000), so the lookup returns 0.0 with no simulations
+  expected_sharpe: 0.55         # of the slice alone after tax (the legacy's 0.55 to 0.57)
+strategies:                     # target weights restored at the close of the last session of each month and on switch days; 5 bps a side on traded value
+  SLICE_IEF: SLICE 100% (SMA200 +-2% on SPY -> UPRO, IEF when off); the slice alone of `rotation-absolute-gates` (ROT_IEF)
+  SLICE_GLD: the same signal, GLDSIM when off (ROT_GLD)
+  SLICE_CASH: the same signal, CASHX (T-bills) when off (ROT_CASH)
+  SLICE_PRICE: the final portfolio with the signal computed on the SPY price without dividends (SPY.price, from 1993-01-29) instead of SPYSIM total return
+  FINAL: 30 RSST + 15 JPFP / 35 GDE / 20 slice (study portfolio/000's FINAL, rebalanced monthly; JPFP = RSST in the backtest)
+  FINAL_NOSLICE: 37.5 RSST + 18.75 JPFP / 43.75 GDE (FINAL's legs rescaled by 100 / 80), rebalanced monthly (the legacy's 56.25 / 43.75)
+  SPY: SPYSIM buy-and-hold, no tax (the benchmark)
+  diversifier:
+    D0: "CASHX (the de-leveraging control)"
+    D1: "managed futures: KMLMSIM until 2000-01-03, DBMFSIM after"
+    D2: "gold: GLDSIM"
+    D3: "gold with trend: GLDSIM while GLDSIM is on (above its SMA200 x 1.02, off at or below x 0.98, held between), IEFSIM while off"
+    D4: "50% D1 + 50% D2"
+    weights: {fixed: [0.80, 0.70, 0.60, 0.50], inverse_vol: {window: 756, fixed_at: "the last session of each month, from the gross NAVs of the TAT and of the slice, 50 / 50 until 756 sessions of history"}}
+    rebalance: monthly and on every switch of the TAT
+    configs: {D0: fixed, D1: fixed + IV36, D2: fixed + IV36, D3: fixed + IV36, D4: fixed + IV36, TAT_alone: 1}
+sleeve_rule:                    # the rule of study return-stacking/004, the one study portfolio/000 runs
+  name: SMA200 +-2% -> UPRO / IEF
+  signal: SPY total-return close (SPYSIM) against its simple average of the last 200 closes, today included, computed on the full history
+  band: {enter: 0.02, exit: 0.02}   # on when close > 1.02 x SMA200, off when close <= 0.98 x SMA200, held in between; off during warm-up (oq_tools.signals.ma_signal(px, 200, enter=0.02, exit=0.02))
+  on: UPRO
+  off: IEF
+  execution: signal at the close of t, the whole slice switches at the close of t+1, 5 bps a side on each leg; the new asset earns from t+2
+  weight: 0.20
+windows:
+  base: {from: 1999-12-31, to: "the last session the funds share (2026-11-27)"}      # ruler S2 of the legacy and the registered main window
+  long: {from: 1987-12-31, to: "the last session the series share (2026-11-27)"}     # ruler S1 (the first KMLMSIM session)
+  L: {from: 1968-04-01, to: "the last session the series share (2026-11-27)"}        # the first GLDSIM session
+  anatomy: {main: [1999-12-31, null], long: [1987-12-31, null], oos: [1962-01-02, 1999-12-31]}   # oos: from IEFSIM's first session, a period never used to choose the rule
+  sub_windows: {"2000-2009": [2000-01-03, 2009-12-31], "2010-2019": [2010-01-04, 2019-12-31], "2020-2026": [2020-01-02, null]}
+  entry_dates: [2003-01-02, 2010-01-04, 2015-01-02]
+  parity_legacy:
+    sfv_m1: {from: 1999-12-31, to: 2026-09-30}              # sleeve-final-verification ruler M1
+    anatomy: {from: 1999-12-31, to: 2026-11-20}             # tat-anatomy (its end)
+    absgates: {from: 1999-12-31, to: 2026-09-30}            # rotation-absolute-gates ruler S2
+    diversifier: {from: 1999-12-31, to: 2026-11-20}         # tat-sma200-diversifier (main window)
+cuts: {n: 20, seed: 0}                                      # H1's look-ahead cuts
+alignment: {signal_after: 1999-12-31, lags: [0, 1, 2]}      # H2: the first signal change after this date
+anatomy:
+  whipsaw_sessions: 63          # an on episode shorter than this with a loss is a whipsaw (the legacy's descriptive definition)
+  drawdown_min: 0.20            # drawdowns of the slice with a fall of 20% or more
+  crises:                       # the legacy's eleven windows
+    1987 crash: [1987-08-25, 1987-12-04]
+    1990: [1990-07-16, 1990-10-11]
+    LTCM 1998: [1998-07-17, 1998-10-08]
+    2000-02: [2000-03-24, 2002-10-09]
+    2008: [2007-10-09, 2009-03-09]
+    2011: [2011-04-29, 2011-10-03]
+    2015-16: [2015-05-21, 2016-02-11]
+    Q4 2018: [2018-09-20, 2018-12-24]
+    Covid: [2020-02-19, 2020-03-23]
+    2022: [2022-01-03, 2022-10-12]
+    2025 tariffs: [2025-02-19, 2025-04-08]
+funds:                          # columns of the fund frame: study return-stacking/004's (each real fund from its launch spliced onto its simulated series) extended by study portfolio/000
+  RSST: "RSSTSIM before 2023-09-06, the real fund after, no discount (study portfolio/000's convention); JPFP = RSST in the backtest (it launched on 2026-05-28)"
+  GDE: "GDESIM before 2022-03-17, the real fund after"
+  UPRO: "the real fund on UPROSIM less 0.91% a year before 2009-06-25"
+  IEF: "the real fund on IEFSIM less 0.15% a year before 2002-07-26"
+  GLD: "GLDSIM as it is (the legacy's exit; no expense-ratio rule)"
+  MF: "KMLMSIM until 2000-01-03, DBMFSIM after (the legacy's MFX)"
+  TBILL: CASHX
+  slice_alone_frames: "long frames from `long_frame` of study return-stacking/004 (SPYSIM, CASHX, UPRO, IEF) plus GLDSIM, KMLMSIM and DBMFSIM, from 1962 (IEF), 1968-04-01 (GLD) or 1987-12-31 (MF)"
+benchmark: SPY buy-and-hold (SPYSIM total return, no expense ratio)
+bars:
+  warmup: 252
+  h1: {mismatch_days_max: 0, cuts_pass_min: 20}
+  h2: {residual_max: 1.0e-12, cost_identity_tol: 1.0e-9, tax_identity_tol: 1.0e-9, first_new_asset_day: {0: 1, 1: 2, 2: 3}}
+  h3: {corr_min: 0.999, cagr_diff_max: 0.003, ief_from: 2004-01-02, ief_full_fails: true}
+  h4: {more_switches: true, cagr_cost_min: 0.003}
+  h5: {on_trend_min: 0.15, whipsaw_max: -0.02, off_min: 0.0, tax_max: 0.0, time_on_range: [0.70, 0.80]}
+  h6: {share_no_exit_min: 0.5, since: 1988-01-04}
+  h7: {slow: ["2000-02", "2008"], fast: ["1987 crash", "Covid"], diff_min_slow: 0.30, diff_max_fast: 0.30}
+  h8: {required_passed: 4, failing: dsr}
+  h9: {required_passed_max: 3}
+  h10: {required_passed_max: 3, p_max: 0.95}
+  h11: {p_min: 0.95, weights: [0.80, 0.70, 0.60, 0.50], slice: D4}
+  h12: {spa_p_min: 0.05}
+  tolerance_identity: 1.0e-6
+validation:                     # oq_tools.validation.gates; the PBO is computed on the configurations looked at together, the gates on the curve before tax
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 32}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  alone: {pbo_configs: [SLICE_IEF, SLICE_GLD, SLICE_CASH], rulers: [S2, S1, L], bases: [absolute, against_spy], dsr_also_at_n: 3}
+  portfolio: {pbo_configs: [FINAL, FINAL_NOSLICE, FINAL_SMA_PLAIN, FINAL_TBILL, UPRO_FIXED, HUNT_H1, HUNT_H2_ZROZ, HUNT_H2_TLT, HUNT_H5, HUNT_H6, HUNT_H7, HUNT_H11, HUNT_H13, HUNT_H14, HUNT_H15], series: "FINAL, and the difference FINAL - FINAL_NOSLICE (the slice's contribution)"}
+  series: "the curve before tax with 5 bps, as studies return-stacking/004 to portfolio/001; the parity runs of the slice alone also read the curve after tax, as the legacy"
+spa_light:
+  variants: [FINAL_SMA_PLAIN, FINAL_TBILL, UPRO_FIXED, HUNT_H1, HUNT_H2_ZROZ, HUNT_H2_TLT, HUNT_H5, HUNT_H6, HUNT_H7, HUNT_H11, HUNT_H13, HUNT_H14, HUNT_H15, FINAL_NOSLICE]
+  statistic: "D = monthly return after tax of each variant minus the final portfolio's; `oq_tools.validation.spa.reality_check`"
+  resamples: 5000
+  mean_block_months: 12
+seed: 0
+bootstrap:
+  cagr: {paths: 2000, mean_block_months: 12, kind: paired stationary bootstrap of monthly returns, probability that the first curve's CAGR is above the second's}
+  sharpe: {paths: 5000, mean_block_months: 12, kind: paired stationary bootstrap of monthly excess returns over T-bills}
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]
+  tax_rate: 0.15                # Brazilian Law 14,754 as study portfolio/000 models it: average cost, 15% of the net realised result of each calendar year, paid on the first session of the next year, final sale deferred; USD (the PTAX is not in the database)
+  er:                           # % a year; the real fund series already carries its own
+    RSST: 0.99
+    GDE: 0.20
+    UPRO: 0.91
+    IEF: 0.15
+  er_rule: "As in studies static-leverage/002, return-stacking/000, static-leverage/003 and return-stacking/004: the rules of study return-stacking/004's `build` are reused (`er_pre`); nothing here is measured again"
+execution:
+  base: signal at the close of t, switch at the close of t+1, the new asset earns from t+2; the portfolio back to target at the close of the last session of each month and on switch days
+  robustness: [one session later (lag 2), 2x and 3x cost, the windows 1987 and 1968, three sub-windows, three entry dates, the exit into IEF, gold and cash]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception), plus the Ken French MOM factor
+  tickers: [SPYSIM, SPY, SPY.price, CASHX, RSSTSIM, GDESIM, GLDSIM, ZROZSIM, TLTSIM, TMFSIM, VBRSIM, UPROSIM, SSOSIM, TQQQSIM, TECLSIM, QQQSIM, XLKSIM, IEFSIM, VXUSSIM, DBMFSIM, KMLMSIM, "ZROZSIM?L=2", RSST, GDE, ZROZ, AVUV, SPMO, UPRO, SSO, TMF, TQQQ, TECL, IEF, GLD, TLT, MATE, JPFP, DBMF, KMLM, VXUS, VTISIM, VT]
+  factors: [{kind: factor, name: MOM}]
+  start: 1999-12-31
+  fund_history:                 # measured before the first run (load_prices: first and last session only)
+    SPYSIM: {first: 1885-03-20}
+    SPY: {first: 1993-01-29}
+    SPY.price: {first: 1993-01-29, note: "the S&P 500 ETF's price without dividends"}
+    UPROSIM: {first: 1885-03-20}
+    UPRO: {first: 2009-06-25}
+    IEFSIM: {first: 1962-01-02}
+    IEF: {first: 2002-07-26}
+    GLDSIM: {first: 1968-04-01}
+    GLD: {first: 2004-11-18}
+    KMLMSIM: {first: 1987-12-31}
+    DBMFSIM: {first: 2000-01-03}
+    RSSTSIM: {first: 1999-12-31}
+    GDESIM: {first: 1968-04-01}
+    end: 2026-11-27
+    source: nothing needed a sync; every series was already in the store
+  slice_comes_from: "study return-stacking/004's code (`core_013`, `run_013`) and study portfolio/000's (`core_015`, `run_015`), loaded from their files, never copied and never edited; the signal comes from oq_tools.signals"
+legacy_parity:                  # the legacy's own numbers; each cell outside the tolerance becomes a row of What changed
+  tolerance: {cagr: 0.005, max_drawdown: 0.02, sharpe: 0.05, p: 0.10, corr: 0.001, diff: 0.002, count: 2, gates_passed: 1, log_return: 0.01, share: 0.05}
+  sfv_a:                        # sleeve-final-verification part A (results/integrity.json) and ruler M1 (WRITEUP.md)
+    A2: {mismatch_days: 0}
+    A3: {cuts_pass: 20}
+    A4_SPY: {corr: 0.9999938813, diff: 0.0010628264}
+    A4_UPRO: {corr: 0.9999996280, diff: 0.0000075026}
+    A4_IEF: {corr: 0.9984940858, diff: -0.0013153537}
+    A5: {same_state_share: 0.9699782975, switches_price: 58, switches_tr: 48, portfolio_cagr_price: 0.1375251133, portfolio_cagr_tr: 0.1421169312, delta: -0.0045918180}
+    M1: {cagr: 0.1421, max_drawdown: -0.405}
+  anatomy:                      # tat-anatomy results/summary.json (gross of tax; its `tax` is the BRL law with the final liquidation)
+    main: {total_gross: 0.1563638032, on_trend: 0.1792151742, on_whipsaw: -0.0417630454, off: 0.0189116744, tax: -0.0184117017, n_on: 21, n_off: 20, n_whipsaw: 7, giveback_median: -0.2498861121, missed_rebound_median_spy: 0.1216230890, time_on: 0.7474493568}
+    long: {total_gross: 0.1731206403, on_trend: 0.1916568247, on_whipsaw: -0.0363172381, off: 0.0177810558, tax: -0.0192005325, n_on: 28, n_off: 28, n_whipsaw: 9, giveback_median: -0.2519153040, missed_rebound_median_spy: 0.1100835489, time_on: 0.7824622290}
+    drawdowns_ge20_long: {n: 26, n_no_exit: 15}
+    slow_falls: {"2000-02": {slice: -0.28, upro: -0.93}, "2008": {slice: -0.23, upro: -0.96}}
+  absgates:                     # rotation-absolute-gates results/summary.json, ruler S2 after tax
+    ROT_IEF: {cagr: 0.1600139268, max_drawdown: -0.5848568098, sharpe: 0.5664684581}
+    ROT_GLD: {cagr: 0.1768861155, max_drawdown: -0.5473768823, sharpe: 0.6074836066}
+    ROT_CASH: {cagr: 0.1448378389, max_drawdown: -0.5459335403, sharpe: 0.5254204318}
+    SPY: {cagr: 0.0833969045, max_drawdown: -0.5514127408}
+    gates_A: {ROT_IEF: 6, ROT_GLD: 6, ROT_CASH: 6}
+    gates_B: {ROT_IEF: 3, ROT_GLD: 3, ROT_CASH: 3}
+  diversifier:                  # tat-sma200-diversifier results/verify.json and tables.json
+    sleeve_1986_2026_09_cagr: 0.1603283986
+    portfolio_2000_2026_09_cagr: 0.1421169312
+    modes_sleeve_2000_2026_11: {gross: {cagr: 0.1692515032, sharpe: 0.6131089824, max_drawdown: -0.5500174097}, old: {cagr: 0.1459413521, sharpe: 0.5466625960, max_drawdown: -0.5848568097}}
+    first_new_asset_day: {lag0: s+1, lag1: s+2, lag2: s+3}
+    part_b: {tat_sharpe: 0.5522469810, combined_sharpe_range: [0.60, 0.70], p_fixed_md_gold: [0.989, 0.995], p_iv36: 0.947, p_vs_md_gold_alone: 0.906}
+  differences: [tax in BRL with the PTAX and the final liquidation against 15% in USD with the final sale deferred, the legacy's engine (the reference site's account simulator) against study return-stacking/004's simulator, the legacy's `law_liq` NAV in the anatomy against the 15% USD NAV here, RSSTSIM and GDESIM of the legacy's file against the store's, the window ends (2026-09-30 and 2026-11-20 against 2026-11-27 in the base), IEF's ER rule and the long frames, the gates of `oq_tools.validation` (5 required and 2 monitoring) against the legacy's seven]
+integrity:                      # identities with the studies already migrated, read by `cited` (not copied)
+  FINAL_is_015: {study: portfolio/000-return-stacking-final-portfolio, cagr_key: "portfolio.FINAL.headline_net.cagr", mdd_key: "portfolio.FINAL.headline_net.max_drawdown", tolerance: 1.0e-6}
+  SPY_is_015: {study: portfolio/000-return-stacking-final-portfolio, cagr_key: "portfolio.SPY.headline_net.cagr", tolerance: 1.0e-6}
+  SLICE_IEF_is_013: {study: return-stacking/004-return-stacking-part2, cagr_key: "sleeve.ief.cagr", tolerance: 1.0e-6, note: "the slice alone from 1962-01-02 with IEF, before tax, lag 2, 5 bps: study return-stacking/004's `alone` against this study's weights through the simulator, within 1e-6"}
+cited:                          # numbers read from the summaries of studies already migrated and copied into this summary with their source key
+  d013: {study: return-stacking/004-return-stacking-part2, keys: {ief_cagr: "sleeve.ief.cagr", ief_mdd: "sleeve.ief.max_drawdown", tbills_cagr: "sleeve.tbills.cagr", switches_per_year: "sleeve.ief.switches_per_year"}}
+  d014: {study: trend-sleeve/000-sma200-band-overfit, keys: {}}
+  d015: {study: portfolio/000-return-stacking-final-portfolio, keys: {final_cagr: "portfolio.FINAL.headline_net.cagr", final_mdd: "portfolio.FINAL.headline_net.max_drawdown", spy_cagr: "portfolio.SPY.headline_net.cagr", spy_mdd: "portfolio.SPY.headline_net.max_drawdown"}}
+origin_post: none               # there is no post for this study: the comparison is with the legacy studies (What changed vs the legacy)
+legacy_paths:
+  - quantlab etf/sleeve-final-verification (SPEC.md part A, WRITEUP.md, results/integrity.json)
+  - quantlab etf/tat-anatomy (REPORT.md, src/ta.py, results/summary.json)
+  - quantlab etf/rotation-absolute-gates (SPEC.md, results/summary.json)
+  - quantlab etf/tat-sma200-diversifier (SPEC.md parts A and B, REPORT.md, results/verify.json and tables.json)
+not_rebuilt:
+  - "The 44 challengers of `sleeve-final-verification` part B (the battery with SPA, MCS, walk-forward of the choice and PBO over 45): the families belong to other studies of the series (the band grid: trend-sleeve/000; the exit asset: trend-sleeve/002; the vehicle: trend-sleeve/003; the signal: trend-sleeve/004 and trend-sleeve/005; the public rules: 029) or are already in return-stacking/004 and portfolio/000 (T-bills, no band, ZROZ, TLT, KMLM, SSO, month-end check). What enters here is a lighter SPA over the variants study portfolio/000 already built (H12)"
+  - "The Model Confidence Set: `oq_tools.validation` has no implementation and this study does not add one"
+  - "Part C of `tat-sma200-diversifier` (the combined slice in the portfolio, ruler P): study portfolio/001 already holds the slice against no slice; part C is counted in the family (25 of the 69 legacy trials) and not rebuilt"
+  - "The tax in BRL with the PTAX (Law 14,754) and the final liquidation (the legacy's `law` and `law_liq` modes): the database has no PTAX; the 15% USD model of studies return-stacking/004 to portfolio/001 is used, as study portfolio/001 does"
+  - "The monthly check in 1928-1961 of `sleeve-final-verification` (post-hoc in the legacy) and the walk-forward of the choice of rule"

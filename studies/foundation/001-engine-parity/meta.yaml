@@ -1,0 +1,18 @@
+slug: foundation/001-engine-parity
+kind: engineering-validation   # not a trading hypothesis: no trial ledger, no power, no gates
+question: >
+  Can the numbers oq_tools produces be trusted by every later study?
+hypothesis: >
+  oq_tools reproduces the reference site's results within the tolerances of its private parity suite, and an
+  independent run of the same portfolios in bt and vectorbt gives the same daily curve.
+limits:
+  crosslib_max_rel_gap: 1.0e-9    # observed ~6e-12: oq_tools rounds chart values to cents (1e9 base)
+  crosslib_min_ret_corr: 0.999999999
+  stats_max_abs_diff: {cagr: 1.0e-9, max_drawdown: 1.0e-9, sharpe: 2.0e-4}   # Sharpe: ddof 0 vs 1, ~1/(2n)
+datasets:
+  crosslib: {source: oq_data.store total-return series, tickers: [SPY, IEF, GLD], start: 2004-11-18}
+  parity: {source: private parity suite against stored reference-site responses (not redistributed)}
+libraries: [bt, vectorbt, quantstats]   # study-only, through uv run --with
+legacy_paths:
+  - archived reference-site client repository (parity suite, now tools/private)
+  - quantlab-public studies/_archive/cross-lib-validation (2026-04, custom engine refuted by every library)
