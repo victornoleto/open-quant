@@ -22,6 +22,10 @@ Tax (Law 14,754/2023, as the investor applies it):
   next year, when the orders execute. Without enough cash, holdings are sold pro rata (that sale counts in the new
   year);
 - a loss does not carry forward, unless `carry_loss`;
+- `mtm` (tickers): derivatives realise their gain every year. At the last close of each calendar year, before the
+  tax is computed, each held `mtm` ticker adds shares × (close − average cost) to that year's result and its
+  average cost becomes that close. No order and no fee: only the tax changes, not the position. Without `mtm`
+  a gain is realised only on a sale;
 - `liquidation_after_tax`: the value if everything were sold at the last close, net of the sale fee, of the tax still
   due for the last year and of the tax on the unrealized gain. Compare strategies by it: the `net` curve only deducts
   the tax already paid.
@@ -33,6 +37,7 @@ cash and per-ticker costs.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -61,7 +66,7 @@ class SimResult:
 
 def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, tickers: list[str], *, exec_mode: str,
          cost: float, rebalance: str, threshold: float, tax_rate: float, initial: float, min_change: float,
-         carry_loss: bool, schedule: np.ndarray | None) -> SimRun:
+         carry_loss: bool, schedule: np.ndarray | None, mtm_idx: list[int]) -> SimRun:
     n, k = W.shape
     years = dates.year.to_numpy()
     Cv0 = np.nan_to_num(pd.DataFrame(C).ffill().to_numpy()) if np.isnan(C).any() else C  # last valid close
@@ -158,8 +163,14 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
     pending = None               # target decided at the previous close (next_open)
     for i in range(n):
         cur = i
-        if i > 0 and years[i] != years[i - 1] and tax_rate > 0:
-            pay_tax(int(years[i - 1]), EX0[i])
+        if i > 0 and years[i] != years[i - 1]:
+            y = int(years[i - 1])
+            for j in mtm_idx:    # marked to market: the year's gain is realised at its last close, no order and no fee
+                if sh[j] > 0:
+                    realized[y] = realized.get(y, 0.0) + sh[j] * (Cv0[i - 1, j] - avg[j])
+                    avg[j] = Cv0[i - 1, j]
+            if tax_rate > 0:
+                pay_tax(y, EX0[i])
         if exec_mode == "next_open":
             tgt, do = pending if pending is not None else (None, False)
         else:
@@ -205,9 +216,10 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
 def simulate(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, *, start=None, end=None,
              exec: str = "next_open", cost: float = 0.0, rebalance: str = "on_change", threshold: float = 0.01,
              min_change: float = 0.05, tax_rate: float = 0.0, carry_loss: bool = False, schedule=None,
-             initial: float = 10_000.0) -> SimResult:
+             initial: float = 10_000.0, mtm: Sequence[str] = ()) -> SimResult:
     """Simulates the target `weights` (dates × tickers, rows adding up to at most 1) over `opens`/`closes` (same
-    tickers, adjusted prices) between `start` and `end`. `cost` and `tax_rate` are fractions (0.0005 = 5 bps)."""
+    tickers, adjusted prices) between `start` and `end`. `cost` and `tax_rate` are fractions (0.0005 = 5 bps). `mtm` names the tickers taxed marked to market
+    (futures, options): see the module docstring."""
     if exec not in EXECUTIONS or rebalance not in REBALANCES:
         raise ValueError(f"exec must be one of {EXECUTIONS} and rebalance one of {REBALANCES}: got {exec!r} and "
                          f"{rebalance!r}")
@@ -225,7 +237,8 @@ def simulate(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, *
                              "normalize the weights)")
     kw = dict(exec_mode=exec, cost=cost, rebalance=rebalance, threshold=threshold, initial=initial,
               min_change=min_change, carry_loss=carry_loss,
-              schedule=None if schedule is None else idx.isin(pd.DatetimeIndex(schedule)))
+              schedule=None if schedule is None else idx.isin(pd.DatetimeIndex(schedule)),
+              mtm_idx=[tickers.index(t) for t in mtm if t in tickers])
     args = (Wn, O.to_numpy(float), C.to_numpy(float), idx, tickers)
     gross = _run(*args, tax_rate=0.0, **kw)
     return SimResult(gross, _run(*args, tax_rate=tax_rate, **kw) if tax_rate else gross)

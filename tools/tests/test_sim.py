@@ -165,3 +165,66 @@ def test_carry_loss_offsets_a_loss_against_later_gains():
     carried = simulate(w, c, c, exec="close", tax_rate=0.15, carry_loss=True).net.taxes.set_index("year")
     assert plain.loc[2021, "tax"] == pytest.approx(750)
     assert carried.loc[2021, "tax"] == pytest.approx(0)
+
+
+def yearly(prices):
+    """One close in the middle of each year and one on its last session, so every year turn has both."""
+    d = ["2020-06-01", "2020-12-31", "2021-01-04", "2021-12-31", "2022-01-03", "2022-12-30", "2023-01-03"]
+    return dated(d, A=prices)
+
+
+def test_mtm_realises_the_gain_every_year_and_without_it_nothing_is_paid_until_the_sale():
+    c = yearly([100, 110, 110, 121, 121, 133.1, 133.1])
+    w = dated(c.index, A=[1.0] * 7)
+    mt = simulate(w, c, c, exec="close", tax_rate=0.15, mtm=("A",)).net.taxes.set_index("year")
+    assert mt.loc[2020, "realized"] == pytest.approx(1_000) and mt.loc[2020, "tax"] == pytest.approx(150)
+    assert mt.loc[2021, "tax"] > 0 and mt.loc[2022, "tax"] > 0
+    plain = simulate(w, c, c, exec="close", tax_rate=0.15).net
+    assert (plain.taxes["realized"] == 0).all() and (plain.taxes["tax"] == 0).all() and len(plain.ledger) == 1
+
+
+def test_mtm_resets_the_average_cost_so_the_gain_is_not_taxed_twice():
+    c = yearly([100, 110, 110, 110, 110, 110, 110])
+    w = dated(c.index, A=[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0])
+    r = simulate(w, c, c, exec="close", tax_rate=0.15, mtm=("A",)).net
+    sale = r.ledger[r.ledger.side == "SELL"].iloc[-1]
+    assert sale["pnl"] == pytest.approx(0, abs=1e-9)  # the 2020 gain was realised by the mark; nothing is left to sell
+
+
+def test_mtm_of_a_ticker_out_of_the_portfolio_changes_nothing():
+    c = frame([[100, 100]] * 3, cols=("A", "B"))
+    c = c.set_axis(pd.to_datetime(["2020-12-30", "2021-01-04", "2022-01-03"]))
+    c["A"] = [100.0, 150.0, 150.0]
+    w = c.copy()
+    w["A"], w["B"] = 1.0, 0.0
+    base = simulate(w, c, c, exec="close", tax_rate=0.15)
+    for tickers in (("B",), ("Z",)):  # in the data but never held, and not in the data at all
+        r = simulate(w, c, c, exec="close", tax_rate=0.15, mtm=tickers)
+        assert r.net.equity.equals(base.net.equity) and r.net.taxes.equals(base.net.taxes)
+
+
+def test_mtm_marks_only_what_is_held_at_the_turn_of_the_year():
+    # bought in 2021, so the 2020 turn finds no shares: nothing realised in 2020
+    c = yearly([100, 110, 110, 121, 121, 121, 121])
+    w = dated(c.index, A=[0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+    tx = simulate(w, c, c, exec="close", tax_rate=0.15, mtm=("A",)).net.taxes.set_index("year")
+    assert tx.loc[2020, "realized"] == 0 and tx.loc[2021, "realized"] == pytest.approx(10_000 / 110 * 11)
+
+
+def test_a_loss_year_with_mtm_realises_a_negative_result_and_carry_loss_offsets_it_later():
+    c = yearly([100, 80, 80, 100, 100, 100, 100])
+    w = dated(c.index, A=[1.0] * 7)
+    plain = simulate(w, c, c, exec="close", tax_rate=0.15, mtm=("A",)).net.taxes.set_index("year")
+    carried = simulate(w, c, c, exec="close", tax_rate=0.15, mtm=("A",), carry_loss=True).net.taxes.set_index("year")
+    assert plain.loc[2020, "realized"] == pytest.approx(-2_000) and plain.loc[2020, "tax"] == 0
+    assert plain.loc[2021, "tax"] == pytest.approx(300)       # 2,000 of gain with the loss gone
+    assert carried.loc[2021, "realized"] == pytest.approx(2_000) and carried.loc[2021, "tax"] == 0
+
+
+def test_an_empty_mtm_is_the_simulator_as_it_was():
+    c = yearly([100, 110, 110, 121, 121, 133.1, 133.1])
+    w = dated(c.index, A=[1.0, 1.0, 0.5, 1.0, 1.0, 0.0, 0.0])
+    a = simulate(w, c, c, exec="close", tax_rate=0.15, cost=0.001)
+    b = simulate(w, c, c, exec="close", tax_rate=0.15, cost=0.001, mtm=())
+    assert a.net.equity.equals(b.net.equity) and a.net.taxes.equals(b.net.taxes)
+    assert a.net.liquidation_after_tax == b.net.liquidation_after_tax
