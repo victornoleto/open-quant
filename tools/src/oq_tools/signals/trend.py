@@ -1,7 +1,8 @@
 """Trend signals: a moving average with an asymmetric tolerance band, an average crossover, ROC, a realized-volatility
-cap, Aroon, Wilder's RSI, the AR(1) of returns and the percentile of the volatility.
+cap, Aroon, Wilder's RSI, the AR(1) of returns, the percentile of the volatility, an average whose length changes day by
+day (`variable_sma`) and Chande's VIDYA (`vidya`).
 
-Two layers. The indicators (`sma`, `ema`, `roc`, `realized_vol`, `aroon`, `rsi`, `ar1`, `percentile_rank`) are floats
+Two layers. The indicators (`sma`, `ema`, `variable_sma`, `vidya`, `roc`, `realized_vol`, `aroon`, `rsi`, `ar1`, `percentile_rank`) are floats
 that are NaN while the window fills. The signals (`band`, `ma_signal`, `cross_signal`, `roc_signal`, `vol_signal`,
 `aroon_signal`, `rsi_signal`, `ar1_signal`, `vol_rank_signal`) are 0/1 ints on the input index, 0 through the warm-up,
 and causal: truncating the series, or rewriting its future, never changes an earlier value. `band_grid` is `ma_signal`
@@ -303,3 +304,50 @@ def vol_rank_signal(prices: pd.Series, n: int = 60, window: int = 1260, *, thres
     if not (np.isfinite(threshold) and 0 <= threshold < 1):
         raise ValueError(f"threshold must be in [0, 1), got {threshold}")
     return (percentile_rank(realized_vol(prices, n), window) > threshold).astype(int)
+
+
+# ---------- variable-length average and VIDYA ----------
+
+def variable_sma(prices: pd.Series, n: pd.Series) -> pd.Series:
+    """Simple average of the last `n[t]` closes on each day t, the length changing day by day: `(S_t − S_{t−n_t}) / n_t`
+    with `S` the cumulative sum of the closes, so it reads only closes up to t. NaN while fewer than `n[t]` closes exist
+    and where `n[t]` is NaN. With a constant `n` it is `sma(prices, n)` up to the rounding of the cumulative sum.
+
+    `n` is a Series on the index of `prices` with whole numbers of at least 1 (as floats, NaN allowed)."""
+    _check_prices(prices)
+    _check_series(n, "n", " of window lengths")
+    if not n.index.equals(prices.index):
+        raise ValueError("n and prices must share the same index: align them before calling")
+    length = n.to_numpy(float)
+    known = ~np.isnan(length)
+    if not (np.isfinite(length[known]).all() and (length[known] >= 1).all() and (length[known] == np.round(length[known])).all()):
+        raise ValueError("n must hold whole, finite window lengths of at least 1 (NaN where there is no length)")
+    total = np.r_[0.0, np.cumsum(prices.to_numpy(float))]  # total[t + 1] is the sum of the closes up to t
+    t = np.arange(len(prices))
+    start = t + 1 - np.where(known, length, 0).astype(int)  # position in `total` where the window opens
+    ok = known & (start >= 0)
+    out = np.full(len(prices), np.nan)
+    out[ok] = (total[t[ok] + 1] - total[start[ok]]) / length[ok]
+    return pd.Series(out, prices.index)
+
+
+def vidya(prices: pd.Series, n_base: int = 200, short: int = 9, long: int = 30) -> pd.Series:
+    """Chande's variable index dynamic average: `V_t = a_t · C_t + (1 − a_t) · V_{t−1}` with `a_t = k_t · s`,
+    `s = 2 / (n_base + 1)` the constant of an `n_base`-day exponential average and `k_t = std(C, short) / std(C, long)`
+    the ratio of the deviations of the close (sample, ddof 1). A calm stretch (k < 1) slows the average and a volatile one
+    (k > 1) speeds it up. `a_t` is held in [0, 1]; where `k_t` is not defined after the start (a flat window) the average
+    carries on unchanged. It starts at `V = C` on the first day `k` exists (day `long`), NaN before."""
+    _check_prices(prices)
+    n_base, short, long = _int("n_base", n_base, 1), _int("short", short, 2), _int("long", long, 3)
+    if long <= short:
+        raise ValueError(f"long must be above short, got short {short} and long {long}")
+    close = prices.to_numpy(float)
+    k = (prices.rolling(short).std() / prices.rolling(long).std()).to_numpy()
+    alpha = np.where(np.isfinite(k), np.clip(k * 2.0 / (n_base + 1), 0.0, 1.0), 0.0)
+    out = np.full(len(close), np.nan)
+    first = long - 1  # the first close with a long-window deviation
+    if len(close) > first:
+        out[first] = close[first]
+        for t in range(first + 1, len(close)):
+            out[t] = alpha[t] * close[t] + (1.0 - alpha[t]) * out[t - 1]
+    return pd.Series(out, prices.index)

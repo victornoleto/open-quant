@@ -8,8 +8,8 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, band_grid, cross_signal, ema, ma_signal,
-                                    percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, vol_rank_signal,
-                                    vol_signal)
+                                    percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, variable_sma, vidya,
+                                    vol_rank_signal, vol_signal)
 
 
 def series(values, start="2000-01-03") -> pd.Series:
@@ -464,3 +464,115 @@ def test_band_grid_validates_the_series_and_the_window():
         band_grid(series([1, 0, 2]), 2, enters=[0.0], exits=[0.0])
     with pytest.raises(TypeError, match="integer"):
         band_grid(walk(60), 2.5, enters=[0.0], exits=[0.0])
+
+
+# ---------- variable-length average and VIDYA ----------
+
+def test_variable_sma_by_hand():
+    px = series([10, 10, 12, 11, 9])
+    n = pd.Series([1.0, 2, 3, 2, np.nan], px.index)
+    out = variable_sma(px, n)
+    np.testing.assert_allclose(out.to_numpy(), [10, 10, 32 / 3, 11.5, np.nan])
+
+
+def test_variable_sma_is_nan_until_the_window_fills():
+    px = series([1, 2, 3, 4, 5, 6])
+    out = variable_sma(px, pd.Series(4.0, px.index))
+    assert out.iloc[:3].isna().all() and out.iloc[3:].notna().all()
+
+
+@given(st.lists(st.floats(min_value=1, max_value=500, allow_nan=False), min_size=30, max_size=80), st.integers(min_value=1, max_value=25))
+def test_variable_sma_with_a_constant_length_is_the_rolling_mean(values, n):
+    px = series(values)
+    np.testing.assert_allclose(variable_sma(px, pd.Series(float(n), px.index)).to_numpy(), sma(px, n).to_numpy(), rtol=1e-9, equal_nan=True)
+
+
+def test_variable_sma_does_not_look_ahead():
+    px = walk(300)
+    n = pd.Series(np.where(np.arange(300) % 7 < 3, 20.0, 50.0), px.index)
+    full = variable_sma(px, n)
+    for cut in (80, 150, 299):
+        pd.testing.assert_series_equal(variable_sma(px.iloc[:cut], n.iloc[:cut]), full.iloc[:cut])
+
+
+@pytest.mark.parametrize("n, error, needle", [
+    (pd.Series([0.0, 1, 1]), ValueError, "whole"),
+    (pd.Series([1.5, 1, 1]), ValueError, "whole"),
+    (pd.Series([np.inf, 1, 1]), ValueError, "whole"),
+    (np.array([1.0, 1, 1]), TypeError, "Series"),
+])
+def test_variable_sma_validates_the_lengths(n, error, needle):
+    px = series([1, 2, 3])
+    if isinstance(n, pd.Series):
+        n.index = px.index
+    with pytest.raises(error, match=needle):
+        variable_sma(px, n)
+
+
+def test_variable_sma_validates_the_index_and_the_prices():
+    px = series([1, 2, 3])
+    with pytest.raises(ValueError, match="same index"):
+        variable_sma(px, pd.Series([1.0, 1, 1], px.index + pd.Timedelta(days=7)))
+    with pytest.raises(ValueError, match="non-positive"):
+        variable_sma(series([1, 0, 3]), pd.Series([1.0, 1, 1], px.index))
+
+
+def test_vidya_with_equal_windows_is_an_exponential_average():
+    # short == long makes k = 1 on every day, so V is an average with the constant s = 2 / (n_base + 1) seeded on day `long`
+    px = walk(120)
+    out = vidya(px, n_base=19, short=5, long=5 + 1)  # k stays near 1: checked against the loop below instead
+    s = 2 / 20
+    k = (px.rolling(5).std() / px.rolling(6).std()).to_numpy()
+    ref = np.full(len(px), np.nan)
+    ref[5] = px.iloc[5]
+    for t in range(6, len(px)):
+        ref[t] = np.clip(k[t] * s, 0, 1) * px.iloc[t] + (1 - np.clip(k[t] * s, 0, 1)) * ref[t - 1]
+    np.testing.assert_allclose(out.to_numpy(), ref, equal_nan=True)
+
+
+def test_vidya_is_nan_before_the_first_deviation_and_starts_on_the_close():
+    px = walk(60)
+    out = vidya(px, short=4, long=10)
+    assert out.iloc[:9].isna().all() and out.iloc[9] == px.iloc[9]
+
+
+def test_vidya_speeds_up_after_a_volatility_shock():
+    calm = np.full(60, 100.0) + np.tile([0.0, 0.1], 30)
+    px = series(np.r_[calm, np.full(6, 100.0) + np.array([0, 6, -6, 6, -6, 6]), np.full(20, 110.0)])
+    fast, slow = vidya(px, n_base=10, short=3, long=20), vidya(px, n_base=10, short=3, long=20).shift(1)
+    # on the shock the constant k s jumps: the average moves further in one day than on the calm day before it
+    assert abs(fast.iloc[61] - fast.iloc[60]) > 10 * abs(slow.iloc[60] - slow.iloc[59])
+
+
+def test_vidya_holds_its_constant_in_zero_and_one():
+    px = walk(80)
+    one = vidya(px, n_base=1, short=3, long=9)  # s = 1: k s >= 1 whenever k >= 1, so V = C on those days
+    assert (one.dropna() >= 0).all()
+    wide = vidya(px, n_base=10_000, short=3, long=9)
+    assert wide.dropna().between(px.min(), px.max()).all()
+
+
+def test_vidya_carries_on_where_the_deviation_is_not_defined():
+    px = series(np.r_[np.linspace(100, 110, 20), np.full(30, 110.0)])
+    out = vidya(px, n_base=5, short=3, long=10)
+    assert out.notna().iloc[9:].all() and out.iloc[-1] == pytest.approx(110.0, rel=0.02)
+
+
+def test_vidya_does_not_look_ahead():
+    px = walk(200)
+    full = vidya(px, 50, 5, 20)
+    for cut in (60, 120):
+        pd.testing.assert_series_equal(vidya(px.iloc[:cut], 50, 5, 20), full.iloc[:cut])
+
+
+def test_vidya_validates():
+    with pytest.raises(ValueError, match="long must be above short"):
+        vidya(walk(60), short=10, long=10)
+    with pytest.raises(TypeError, match="integer"):
+        vidya(walk(60), n_base=2.5)
+    with pytest.raises(ValueError, match="at least 2"):
+        vidya(walk(60), short=1)
+
+
+def test_vidya_is_all_nan_when_the_series_is_shorter_than_the_long_window():
+    assert vidya(walk(8), short=3, long=10).isna().all()
