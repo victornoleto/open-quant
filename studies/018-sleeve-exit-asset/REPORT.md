@@ -80,7 +80,7 @@ P2, the same legs on the long history (DBMF has no history there):
 
 1987-12-31 to 2026-11-27, 467 months, 1.44 switches a year. Reality Check p 0.452, SPA p 0.369, best RSBT (5 exits other than IEF, 5,000 resamples)
 
-In the portfolio the exit is 20% of the money and the slice is off 21.8% of the sessions, so the effect is diluted: no exit moves the CAGR by more than about 0.3 points a year in either ruler (T-bills, the largest, by 0.33 in P1). The one visible change is the maximum drawdown: KMLM takes it from -40.5% to -36.4% (4.1 points shallower) at the cost of 0.06 points a year, RSBT to -37.9% and DBMF to -38.7%. T-bills cost 0.28 points a year and make the drawdown deeper (-41.8%).
+In the portfolio the exit is 20% of the money and the slice is off 21.8% of the sessions, so the effect is diluted: no exit moves the CAGR by more than about 0.3 points a year in either ruler (T-bills, the largest, by 0.32 points of CAGR in P1). The one visible change is the maximum drawdown: KMLM takes it from -40.5% to -36.4% (4.1 points shallower) at the cost of 0.06 points a year, RSBT to -37.9% and DBMF to -38.7%. T-bills cost 0.28 points a year and make the drawdown deeper (-41.8%).
 
 ## The slice alone (S1 and S2)
 
@@ -107,7 +107,7 @@ In the portfolio the exit is 20% of the money and the slice is off 21.8% of the 
 
 1987-12-31 to 2026-11-27, 467 months, 1.44 switches a year. Reality Check p 0.480, SPA p 0.394, best RSBT (5 exits other than IEF, 5,000 resamples)
 
-Alone, the exit is the whole slice while it is off and the differences are larger and less stable: RSBT +0.71 points a year (P 0.741) and DBMF +0.65 (P 0.723) on S2, KMLM -0.90 (P 0.279), the mix -0.32 (P 0.336). On the long ruler S1 the maximum drawdown of RSBT is worse than IEF's (-64.7% against -60.2%) and KMLM's is -70.4%,.
+Alone, the exit is the whole slice while it is off and the differences are larger and less stable: RSBT +0.71 points a year (P 0.741) and DBMF +0.65 (P 0.723) on S2, KMLM -0.90 (P 0.279), the mix -0.32 (P 0.336). On the long ruler S1 the maximum drawdown of RSBT is worse than IEF's (-64.7% against -60.2%) and KMLM's is -70.4%.
 
 ![Gain over IEF](assets/fig02-gain.png)
 
@@ -177,7 +177,7 @@ The low correlation of trend with stocks is an average over all days; the exit i
 
 ![RSBT less IEF by calendar year](assets/fig05-years.png)
 
-On the slice alone the three best calendar years of the difference (2008, 2002, 2000: +16.4, +14.1, +13.9 points) add 44.4 points of log-return against 19.0 for the whole period, so outside them RSBT is behind IEF (H7 passes). In the years the real fund trades, the difference is -7.2 points in 2023 (the whole calendar year, January on the proxy), 0.0 in 2024 and -6.3 in 2025.
+On the slice alone the three best calendar years of the difference (2008, 2002, 2000: +16.4, +14.1, +13.9 points) add 44.4 points of log-return against 19.0 for the whole period, so outside them RSBT is behind IEF (H7 passes). In the years the real fund trades, the difference is -7.2 points in 2023 (the whole calendar year, the proxy until the first week of February), 0.0 in 2024 and -6.3 in 2025.
 
 ## The gates and the SPA
 
@@ -352,7 +352,7 @@ The identities registered with the studies already migrated: the final portfolio
 
 | Fund | Role | Expense ratio | Net assets | Inception | Source | Risks and notes |
 |---|---|---|---|---|---|---|
-| IEF | the recommended exit, held when the slice is off | 0.15% | about US$44.1B on 2026-11-11 (the iShares UK page); US$44.97B on 2026-12-08 (study 017's reading of the US page) | 2002-07-22 | [iShares IEF page](https://www.ishares.com/us/IEF), [iShares 7-10 Year page](https://www.ishares.com/uk/professionals/en/products/239456/ishares-710-year-treasury-bond-etf), read 2026-12-09 | tracks the ICE U.S. Treasury 7-10 Year Bond Index; the study deducts 0.15% a year before the real fund exists; a US page snippet showed a fee of 0% and is read as a display error against the 0.15% of the other pages; no closure risk at this size; interest-rate risk with a duration near 7 years: IEF was the worst exit on the slice alone in 2022 (-51.1% against -45.6% for T-bills) |
+| IEF | the recommended exit, held when the slice is off | 0.15% | about US$44.1B on 2026-11-11 (the iShares UK page); US$44.97B on 2026-12-08 (study 017's reading of the US page) | 2002-07-22 | [iShares IEF page](https://www.ishares.com/us/IEF), [iShares 7-10 Year page](https://www.ishares.com/uk/professionals/en/products/239456/ishares-710-year-treasury-bond-etf), read 2026-12-09 | tracks the ICE U.S. Treasury 7-10 Year Bond Index; the study deducts 0.15% a year before the real fund exists; a US page snippet showed a fee of 0% and is read as a display error against the 0.15% of the other pages; no closure risk at this size; interest-rate risk with a duration near 7 years (6.92 years on 2026-12-07 in study 017's due diligence): IEF was the worst exit on the slice alone in 2022 (-51.1% against -45.6% for T-bills) |
 | UPRO | the "on" asset of the slice | see study 017's due diligence of 2026-12-09 | see study 017 | 2009-06-23 | study 017's due diligence | not re-read here: the same day |
 | RSBT | the strongest challenger, not recommended | about 1.01% to 1.02% (1.06% in a listing of 2026-06-01) | about US$134M on 2026-07-31 and US$134.0M on 2026-07-17: **older than a month**, a more recent figure was not found | 2023-02-08 | [The Right Trader](https://therighttrader.com/etf/rsbt), [Pensions & Investments](https://etf.pionline.com/fund/RSBT), [mutualfunds.com](https://www.mutualfunds.com/etfs/rsbt-tidal-trust-ii-return-stacked-bonds-managed-futures-etf/), read 2026-12-09 | actively managed (Tidal / Return Stacked), bonds with managed futures on top, so its returns are not those of the bond or the trend index of KMLM; a fee near 1% on about US$134M can lead to a closure, with no notice found; the real fund has 3.8 years |
 
@@ -361,9 +361,9 @@ The portfolio's other legs are in earlier due diligence and were not re-read her
 ## Caveats
 
 - **RSBT before 2023 is a proxy**, with a monthly correlation of 0.811 to the real fund over 45 months and a d of +4.95% a year calibrated on a window of poor managed-futures returns and applied to every session since 1988; the legacy's calibration was -0.29% on its own series. A different d moves the RSBT rows, so they read the direction, not the size.
-- **The sign of the proxy's bias.** The d of +4.95% a year was calibrated on 45 months in which the real RSBT earned about 5 points a year less than IEF plus the managed futures of its model, and it is charged on every session before 2023. The legacy's own check points the other way: its simulated RSBT earned 6.85% a year against 9.14% for IEF + DBMFSIM - T-bills, an implied drag near 2.3% a year, so the proxy here probably understates RSBT before 2023 and "gains little" is probably understated. The decision does not move (the SPA and the gates fail by a wide margin) and no new test was run for it. The same fact explains part of the 20 RSBT cells outside the tolerance and of "+0.71 against +1.64".
+- **The sign of the proxy's bias.** The d of +4.95% a year was calibrated on 45 months in which the real RSBT earned about 5 points a year less than IEF plus the managed futures less T-bills of its model, and it is charged on every session before 2023. The legacy's own check points the other way: its simulated RSBT earned 6.85% a year against 9.14% for IEF + DBMFSIM - T-bills, an implied drag near 2.3% a year in CAGR (about 2.1% in log growth, the metric of d), so the proxy here probably understates RSBT before 2023 and "gains little" is probably understated. The decision does not move (the SPA and the gates fail by a wide margin) and no new test was run for it. The same fact explains part of the 20 RSBT cells outside the tolerance and of "+0.71 against +1.64".
 - **Not the same RSBT.** The real RSBT holds an aggregate-bond ETF (about 52% AGG in January 2026, per the legacy's due diligence) and ReSolve's own trend program, not IEF and the KMLM or DBMF index; the proxy is a model of it, not a copy.
-- **KMLM and DBMF** appear only as alternatives and are not recommended: their expense ratios are study 015's registered 0.90% and 0.85%, not a new reading.
+- **KMLM and DBMF** appear only as alternatives and are not recommended: their expense ratios are study 015's registered 0.90% and 0.85%, not a new reading; no new due diligence was done on either fund.
 - **In-sample.** Every number from 2000 to 2026 was seen before the rule was chosen; the exit was looked at in studies 013 and 015 (T-bills, KMLM) and counted again here. The DSR at the family's n is a floor.
 - **Simulated series.** SPY before 1993, UPRO before 2009, IEF before 2002, KMLM and DBMF before their funds exist, and the final portfolio's RSST, GDE and JPFP before theirs.
 - **USD and the 15% rule, not BRL**: the PTAX conversion and the broker's cycle are not modelled.
@@ -388,3 +388,5 @@ The run reads only the market store (`oq_data.store`) and the registered `meta.y
 - Hansen, a test for superior predictive ability; White, a reality check for data snooping.
 - Politis and Romano, the stationary bootstrap.
 - Studies 013, 015, 016 and 017 of this repository; the legacy study `etf/sleeve-off-mf`.
+
+<!-- validation: Opus validator, 2 rounds, both keep-draft. Round 1 found text errors (legacy tax mode, proxy-bias caveat, 45 vs 46 months, DD notes, section order), fixed in 9ee68d4; round 2 confirmed those fixes and left six one-line wording items, fixed in the commit that adds this note, with no re-validation and no change to any result. Results reproduced byte for byte. Kept as draft per the verdict; no 3rd round. -->
