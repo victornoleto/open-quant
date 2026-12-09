@@ -325,7 +325,7 @@ CAGR after tax (gain over IEF).
 | d015 | spy_mdd | -0.5514 | studies/portfolio/000-return-stacking-final-portfolio/results/summary.json#portfolio.SPY.headline_net.max_drawdown |
 | d017 | slice_ief_cagr | 0.1500 | studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_IEF.net.cagr |
 | d017 | slice_ief_mdd | -0.5846 | studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_IEF.net.max_drawdown |
-| d017 | slice_cash_cagr | 0.1303 | studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_CASH.net.cagr |
+| d017 | slice_cash_cagr | 0.1346 | studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_CASH.net.cagr |
 
 <!-- t_identities -->
 | identity | this study | cited | abs diff |
@@ -337,7 +337,7 @@ CAGR after tax (gain over IEF).
 | FINAL_KMLM_is_015 (P1, exit KMLM): cagr | 0.134845 | 0.134845 | 0.00e+00 |
 | FINAL_KMLM_is_015 (P1, exit KMLM): mdd | -0.364141 | -0.364141 | 0.00e+00 |
 | S2_IEF_is_017 (S2, exit IEF): cagr | 0.150000 | 0.150000 | 0.00e+00 |
-| S2_CASH_is_017 (S2, exit CASH): cagr | 0.134574 | 0.130304 | 4.27e-03 |
+| S2_CASH_is_017 (S2, exit CASH): cagr | 0.134574 | 0.134574 | 0.00e+00 |
 
 <!-- t_hyp -->
 | H | passes | measured |

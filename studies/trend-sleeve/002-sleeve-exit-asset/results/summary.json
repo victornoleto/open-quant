@@ -4675,9 +4675,9 @@
    "tolerance": 1e-06,
    "cagr": {
     "this": 0.1345743823008596,
-    "cited": 0.1303042809723436,
+    "cited": 0.1345743823008596,
     "source": "studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_CASH.net.cagr",
-    "abs_diff": 0.004270101328516018
+    "abs_diff": 0.0
    }
   }
  },
@@ -4711,7 +4711,7 @@
    },
    "slice_cash_cagr": {
     "source": "studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_CASH.net.cagr",
-    "value": 0.1303042809723436
+    "value": 0.1345743823008596
    }
   }
  },

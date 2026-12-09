@@ -1,4 +1,4 @@
-"""The committed results back the report: bars recomputed from meta.yaml, the verdicts, the ledger, the identities with studies portfolio/000 and trend-sleeve/001 (one of them fails and is kept as run), the decision
+"""The committed results back the report: bars recomputed from meta.yaml, the verdicts, the ledger, the identities with studies portfolio/000 and trend-sleeve/001 (all of them hold), the decision
 rule, the real-fund window, the parity and the figures."""
 
 import csv
@@ -82,8 +82,8 @@ def test_the_identities_with_studies_015_and_017():
             if m in v:
                 study, key = v[m]["source"].split("/results/summary.json#")
                 assert v[m]["cited"] == run.C15.cited(study.split("studies/")[1], key)["value"]
-    # a registered identity that fails, kept as the run found it: study trend-sleeve/001's cash exit is the simulator's uninvested CASH column (no interest); this study holds T-bills
-    assert tol["S2_CASH_is_017"]["tolerance"] == 1e-6 and 1e-6 < ig["S2_CASH_is_017"]["cagr"]["abs_diff"] < 1e-2
+    # the cash exit against study trend-sleeve/001's SLICE_CASH holds since that study holds T-bills as an asset (its first run held the simulator's idle CASH column and the identity failed by 4.3e-3)
+    assert ig["S2_CASH_is_017"]["cagr"]["abs_diff"] <= tol["S2_CASH_is_017"]["tolerance"] == 1e-6
 
 
 def test_the_parity_cells_are_the_legacys_and_within_is_the_registered_tolerance():

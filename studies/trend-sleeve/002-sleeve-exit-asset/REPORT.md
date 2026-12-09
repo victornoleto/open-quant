@@ -28,7 +28,7 @@ This study rebuilds that question on the market store, after the 15% tax and 5 b
 
 ## Data & method
 
-- **Data**: the market store (`oq_data.store`) through the frames of studies return-stacking/004, portfolio/000 and trend-sleeve/001, loaded from their files and never edited; nothing was synced, imported or written: every series was already in the store. Four rulers, as in the legacy: **P1** (study portfolio/000's final portfolio, 30 RSST + 15 JPFP / 35 GDE / 20 slice, 1999-12-31 to 2026-11-27), **P2** (the same legs on the long history, RSST = JPFP = SPY + managed futures - T-bills, from 1987-12-31), **S2** (the slice alone at 100%, from 1999-12-31) and **S1** (the slice alone from 1987-12-31).
+- **Data**: the market store (`oq_data.store`) through the frames of studies return-stacking/004, portfolio/000 and trend-sleeve/001, loaded from their files and never edited by this study; nothing was synced, imported or written: every series was already in the store. Four rulers, as in the legacy: **P1** (study portfolio/000's final portfolio, 30 RSST + 15 JPFP / 35 GDE / 20 slice, 1999-12-31 to 2026-11-27), **P2** (the same legs on the long history, RSST = JPFP = SPY + managed futures - T-bills, from 1987-12-31), **S2** (the slice alone at 100%, from 1999-12-31) and **S1** (the slice alone from 1987-12-31).
 - **The slice**: the signal at the close of t, the switch at the close of t+1, so the new asset earns from t+2; 5 bps a side; the Brazilian rule of 15% on the net gain realised each calendar year (USD, final sale deferred); SPY buy and hold with no tax. The signal is `oq_tools.signals.trend.ma_signal(SPYSIM, 200, enter=0.02, exit=0.02)` on the full history.
 - **The seven exits**: IEF (the base: the real fund on IEFSIM less 0.15% before 2002-07-26); KMLM (KMLMSIM as it is); DBMF (the real fund from 2019-05-08 on DBMFSIM less 0.85% a year before it); RSBT; RSBT less 2% a year over the whole period; 50% IEF / 50% KMLM rebalanced daily inside the exit; and T-bills (the control, never a candidate). An exit with no return in the first 5 sessions of a ruler is left out of it: DBMF has none before 2000-01-04, so it is out of P2 and S1.
 - **RSBT before its launch**: the daily return IEF + MF - CASHX - d / 252, with MF = KMLMSIM until 2000-01-03 and DBMFSIM as it is after; d is calibrated so that the proxy's log growth equals the real RSBT's from 2023-02-09 to 2026-11-27; the real fund is spliced on by returns from 2023-02-09. The legacy had a simulated RSBT of the reference site from 2000; the store does not have one and it was not fetched (the sync spends analysis credits and runs only on purpose).
@@ -328,7 +328,7 @@ The **10 outside cells that do not rest on RSBT**:
 
 **Errata to the pre-registration** (`meta.yaml` is frozen and was not edited): it described the legacy's tax as BRL with the PTAX, but the legacy ran its USD `same_year_usd` mode, and it gave the legacy's SPA / Reality Check p as 0.23 to 0.28 where the legacy reports 0.19 to 0.28. Neither enters a bar or a result.
 
-The identities registered with the studies already migrated: the final portfolio with each exit equals study portfolio/000's to the last digit (IEF: FINAL, T-bills: FINAL_TBILL, KMLM: HUNT_H15, CAGR and maximum drawdown), and the slice alone with IEF equals study trend-sleeve/001's SLICE_IEF. **One registered identity fails**: the slice alone with cash against study trend-sleeve/001's SLICE_CASH (13.46% against 13.03%, a gap of 4.3e-3; the registered tolerance is 1e-6, so the identity fails and is reported as such). Study trend-sleeve/001 held "cash" as a column named `CASH`, which the simulator treats as uninvested money with no interest; this study holds the T-bill fund series (the `TBILL` column, as study portfolio/000's FINAL_TBILL does), so trend-sleeve/001's cash exit earns nothing. This is reported and study trend-sleeve/001 was not edited.
+The identities registered with the studies already migrated: the final portfolio with each exit equals study portfolio/000's to the last digit (IEF: FINAL, T-bills: FINAL_TBILL, KMLM: HUNT_H15, CAGR and maximum drawdown), and the slice alone with IEF and with cash equals study trend-sleeve/001's SLICE_IEF and SLICE_CASH (13.46% against 13.46%, a gap of 0 against the registered tolerance of 1e-6). **All the registered identities hold.** Study trend-sleeve/001's first run held "cash" as a column named `CASH`, which the simulator treats as uninvested money with no interest, so its SLICE_CASH read 13.03% and this identity failed (a gap of 4.3e-3; this report as first published said so). Study trend-sleeve/001 was corrected to hold the T-bill series as an asset, as registered (the `TBILL` column, as this study and study portfolio/000's FINAL_TBILL do), and this study was rerun on its corrected summary: only the cited number and this identity moved, no other number or verdict of this study changed.
 
 | identity | this study | cited | abs diff |
 |---|---|---|---|
@@ -339,7 +339,7 @@ The identities registered with the studies already migrated: the final portfolio
 | FINAL_KMLM_is_015 (P1, exit KMLM): cagr | 0.134845 | 0.134845 | 0.00e+00 |
 | FINAL_KMLM_is_015 (P1, exit KMLM): mdd | -0.364141 | -0.364141 | 0.00e+00 |
 | S2_IEF_is_017 (S2, exit IEF): cagr | 0.150000 | 0.150000 | 0.00e+00 |
-| S2_CASH_is_017 (S2, exit CASH): cagr | 0.134574 | 0.130304 | 4.27e-03 |
+| S2_CASH_is_017 (S2, exit CASH): cagr | 0.134574 | 0.134574 | 0.00e+00 |
 
 ## Conclusion / what I'd run
 
@@ -368,9 +368,9 @@ The portfolio's other legs are in earlier due diligence and were not re-read her
 - **Simulated series.** SPY before 1993, UPRO before 2009, IEF before 2002, KMLM and DBMF before their funds exist, and the final portfolio's RSST, GDE and JPFP before theirs.
 - **USD and the 15% rule, not BRL**: the PTAX conversion and the broker's cycle are not modelled.
 - **The real-fund window is 46 months and 7 changes of state**: it cannot overturn or confirm the 26-year result; it only shows that the sign is not the proxy's.
-- **A registered identity failed** (the cash exit against study trend-sleeve/001) and the registered expectation that the RSBT cells would all be outside the tolerance was wrong for 19 of 41; both are reported above.
+- **A registered identity failed in the first run** (the cash exit against study trend-sleeve/001's first run, which held idle cash) and holds since study trend-sleeve/001 was corrected; the registered expectation that the RSBT cells would all be outside the tolerance was wrong for 19 of 41; both are reported above.
 - **The MCS** was not rebuilt; the SPA has little power on 323 months of differences of a few tenths of a point.
-- **Study trend-sleeve/001's cash exit** holds uninvested money, so its SLICE_CASH numbers (and the gates against cash) read a zero-interest exit; this study's T-bill control is not that.
+- **Study trend-sleeve/001's cash exit** held uninvested money in its first run, so its SLICE_CASH numbers read a zero-interest exit; the study was corrected and its numbers now match this study's T-bill control.
 
 ## Reproduce
 
@@ -379,7 +379,7 @@ uv run python studies/trend-sleeve/002-sleeve-exit-asset/src/run.py    # about h
 uv run pytest studies/trend-sleeve/002-sleeve-exit-asset/tests
 ```
 
-The run reads only the market store (`oq_data.store`) and the registered `meta.yaml`; it loads the code of studies return-stacking/004, portfolio/000 and trend-sleeve/001 from their files (never edited), reads the numbers it cites from their `summary.json`, and writes nothing to the database.
+The run reads only the market store (`oq_data.store`) and the registered `meta.yaml`; it loads the code of studies return-stacking/004, portfolio/000 and trend-sleeve/001 from their files (never edited by this study), reads the numbers it cites from their `summary.json`, and writes nothing to the database.
 
 ## References
 
