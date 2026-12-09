@@ -1,0 +1,389 @@
+slug: 020-sleeve-signal-upgrades
+kind: study
+registered: 2026-12-09          # written and committed before the first run of any rule, ruler, test or gate on market data (only the dates and counts of the series were read, and UNRATE was synced)
+question: >
+  The 20% slice of the final portfolio (SMA200 +-2% on SPY, switched one session after the signal; UPRO while on, IEF while off: the rule of studies 013, 015, 017, 018 and 019) is the base.
+  The legacy tried three upgrades of its signal and its legs, each in its own study: `tat-dynamic-window` (a window that follows the volatility, a map of five vehicles by five windows,
+  SMA and EMA), `tat-sleeve-upgrade` (adopting TAT-SMA200-MACRO: off without a recession alarm sits in SPY at 1x, off with the alarm sits in IEF) and `octa-k6-diversifier` (Octa Price K6 on
+  QLD or TQQQ in parallel with managed futures, gold or the slice itself). Rebuilt on the market store, after the 15% tax with the final liquidation and 5 bps a side, with every
+  configuration looked at counted: does any of the three upgrades replace the base slice, judged in the portfolio (study 015's FINAL, P) and on the slice alone (S), against one frozen swap rule?
+hypotheses:
+  H1: >
+    A shorter window when the volatility is high does not help: over the 25 variants of direction A (the four discrete and continuous maps on VIX or realised volatility, and VIDYA200, on the five
+    vehicles), in P on MAIN after tax, the median gap of the Sharpe to the fixed SMA200 on the same vehicle is at most zero and the SPA over the 25 gaps in mean monthly return has p of at least
+    0.05 (the legacy: median -0.018, SPA p 0.79).
+  H2: >
+    A longer window when the volatility is high does not help either: the same two clauses over the 20 variants of direction B (the legacy: median -0.029, none positive, SPA p 1.00).
+  H3: >
+    No dynamic window takes the base's seat: none of the 45 variants passes the swap rule against the base slice in P on MAIN, and the SPA of the 45 against the base has p of at least 0.05 (the
+    legacy: at most 3 of 7 gates, SPA p 0.86, PBO 0.66).
+  H4: >
+    The SMA200 already filters the volatility: at least 70% of the sessions with the VIX above its expanding 90th percentile (at least 504 observations) have the base state off (the legacy: 77%).
+  H5: >
+    The map of vehicles and windows is noise: the SPA over the 49 cells of the map other than the base (five vehicles, five windows, SMA and EMA) against the base cell, in P on MAIN, has p of at
+    least 0.05 (the legacy: 0.82).
+  H6: >
+    TAT-SMA200-MACRO beats the base on the slice alone, as in the legacy (a replication on the same data, not an out-of-sample test): in S, after tax, the CAGR gap of MACRO over the base is above
+    zero on MAIN with P(MACRO ends ahead) of at least 0.95, and above zero on LONG and on OOS (the legacy: +1.62 points with P 0.99, +1.94 and +1.59).
+  H7: >
+    The gain dilutes in the portfolio: in P on MAIN, P(MACRO ends ahead of the base) is below 0.95 (the legacy loop found +0.29 points in the portfolio, study 017's whole slice added +0.93 with P 0.822).
+  H8: >
+    MACRO does not pass the swap rule against the base in P on MAIN (the legacy: 5 of 7 gates, failing the bootstrap and the DSR).
+  H9: >
+    The legacy's two fronts do not promote anything: among the eight configurations of the legacy (S, MAIN, after tax), the one with the highest Sortino has P(Sortino above the base's) below
+    0.95 (the legacy: MACRO+MFGLD-IV, 0.90), and the one with the highest CAGR fails at least one of the four required gates other than the DSR on its difference curve against the base (the legacy:
+    MACRO-UPRO fails the walk-forward and the bootstrap).
+  H10: >
+    Octa K6 beside the parallel slice of managed futures and gold diversifies beyond deleveraging: in S on MAIN after tax, the Sharpe of D4_IV36 is above that of Octa plus T-bills at the same
+    weight with P of at least 0.95, in the four cases (QLD and TQQQ, trading the same close and one session later; the legacy: 0.98 to 0.995).
+  H11: >
+    On the base execution (one session later) the combination does not beat its own parallel slice: P(Sharpe of D4_IV36 above that of managed futures and gold alone) is below 0.95 for QLD and for
+    TQQQ (the legacy: 0.45 and 0.50).
+  H12: >
+    No Octa combination takes the base's seat: the combination recommended by the legacy's criterion (the highest Sharpe among the ones that diversify, by leg, one session later) does not pass the
+    swap rule in P on MAIN, and Octa alone on QLD one session later has a lower Sharpe than the base in S on MAIN (the legacy: 0.37 against 0.55).
+family: leveraged-sleeve-signal
+n_trials: 223
+n_trials_family: 1068682
+n_trials_note: >
+  Every configuration that gets its own row in a decision table, counted once, on the base execution unless said. A: 95 rules, the 50 cells of the map (5 vehicles x 5 windows x SMA and EMA)
+  plus the 45 dynamic windows. B: 8, the legacy's eight configurations (the base TAT is the base and already in the ledger, so it is not counted again). C: Octa K6 with 30 configurations (Octa
+  alone, 5 parallel slices at 4 fixed weights and at IV36 = 25, and 4 T-bill controls at the fixed weights) on 2 legs (QLD, TQQQ) and on 2 executions (the same close, which the legacy called delay 0
+  and reports side by side as a decision, and one session later, the base) = 120. 95 + 8 + 120 = 223. Not trials: the five matched T-bill controls of the IV36 combinations (a comparison column of
+  the test, never recommended), the windows (MAIN, LONG, OOS, the sub-windows, the three entry dates, the cut at the legacy's end), the costs at 2x and 3x, one session later in A and B (the legacy
+  counted the delay as a configuration, 190 and 120, so its counts are larger), the tax conventions and the legacy-parity versions. The legacy loop that wrote the macro alarm (strategy-loop 21,
+  the curve and the unemployment) adds 4 rows to the family that are not rebuilt. The family's cumulative n (1,068,682 = 1,068,455 already in the ledger + 223 + 4) is the one the deflated Sharpe
+  uses. MACRO is a replication and not an out-of-sample test: the legacy chose it after seeing the result and had already seen MAIN, LONG and 1968-1999 (the only new data is 2026-11-20 to
+  2026-11-27), so every deflated number is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=26.9, sharpe=0.5, trials=1068682)
+  p_pass_required_gates: 0.0    # n 1,068,682 is above the table's largest n column (100,000), so the lookup returns 0.0 with no simulations
+  expected_sharpe: 0.5          # of the slice after tax over 26.9 years (2000-01-03 to 2026-11-27)
+strategies:                     # target weights restored at the close of the last session of each month and on every day the target moves; 5 bps a side on traded value
+  base: "the base slice: SMA200 +-2% on SPYSIM, UPRO while on, IEF while off (study 013's rule, unchanged)"
+  map: "A, 50 cells: vehicle (SSO, UPRO, QLD, TQQQ, SPY>TQQQ) x window (50, 100, 150, 200, 225) x average (SMA, EMA), band +-2% fixed, off asset IEF. The base is the UPRO / 200 / SMA cell"
+  dynamic: "A, 45 rules: vehicle x {discrete, continuous} map x direction {A, B} x metric {VIX, RV}, plus VIDYA200 (direction A), on the same band and exit; label `D-<disc|cont>-<A|B>-<VIX|RV>`"
+  macro: "B, 8: TAT+MFGLD-IV, TAT50+MFGLD50, SSO, MACRO, MACRO+MFGLD-IV, SPY>TQQQ, MACRO-TQQQ, MACRO-UPRO (the legacy's list)"
+  octa: "C, 30 per leg and execution: Octa alone, parallel slices D1 to D5 at 80/70/60/50% Octa and at IV36, and the T-bill control D0 at 80/70/60/50% (the matched D0 of an IV36 combination is a comparison, not a configuration)"
+  portfolio: "45 RSST / 35 GDE / 20 slice (study 015's FINAL, JPFP = RSST in the backtest), the slice holding the rule under test"
+  slice_alone: "100% in the slice (the rule under test)"
+  SPY: SPYSIM buy-and-hold, no tax (the benchmark)
+signals:
+  base: {series: SPYSIM, average: sma, window: 200, enter: 0.02, exit: 0.02}      # oq_tools.signals.ma_signal(px, 200, enter=0.02, exit=0.02)
+  map: {windows: [50, 100, 150, 200, 225], averages: [sma, ema], band: 0.02}
+  dynamic:
+    band: 0.02                  # oq_tools.signals.band(px, ma_t, 0.02, 0.02); off until 300 closes exist
+    average: "variable_sma: ma_t = (S_t - S_{t-N_t}) / N_t with S the cumulative sum of the close; uses only closes up to t (oq_tools.signals.trend.variable_sma, added for this study)"
+    vidya: "oq_tools.signals.trend.vidya(px, n_base=200, short=9, long=30): V_t = k s C_t + (1 - k s) V_{t-1}, s = 2 / 201, k = std(C, 9) / std(C, 30) of the close, k s limited to [0, 1], V = C on the first valid k"
+    metric:
+      VIX: "SPY leg: VXOCLS before 1990-01-02 and VIX after; QQQ leg: VXNCLS (from 2001-02-02, forward-filled onto the sessions); lagged one session (the index closes after the exchange); no data -> N_t = 200"
+      RV: "21-session realised volatility of the log returns of the signal series (SPYSIM or QQQSIM), times sqrt(252), up to t (the signal also reads the close of t)"
+    references: "expanding median and 60th and 90th percentiles of the metric up to t, at least 504 observations, otherwise N_t = 200"
+    discrete: {A: {calm: 225, medium: 200, tense: 100}, B: {calm: 150, medium: 200, tense: 300}, regimes: "m <= p60 calm; p60 < m <= p90 medium; m > p90 tense"}
+    continuous: "N_t = clip(round(200 (ref_t / m_t)^k), 50, 300), ref_t the expanding median, k = +1 (A) or -1 (B)"
+    legs: {SPY: [SSO, UPRO, "SPY>TQQQ"], QQQ: [QLD, TQQQ]}
+  macro:
+    alarm: "oq_tools.signals.recession_alarm(DGS10, DTB3, UNRATE, index): the 10y-3m curve with a negative monthly mean in any of the 12 closed months before, or unemployment above its value 12 months earlier, seen 45 sessions after the month stamp; the alarm is the curve OR the unemployment"
+    states: {on: "the base state", off_calm: "SPY at 1x (MACRO), UPRO (MACRO-UPRO)", off_alarm: IEF}
+  octa:
+    series: QQQSIM
+    votes: "8: price above SMA10, EMA200, SMA250, EMA250; ROC20, ROC60, ROC120 above 0; RSI14 above 50 (oq_tools.signals.ma_signal, roc_signal, rsi_signal)"
+    rule: "oq_tools.signals.vote(votes, 6): on with at least 6 of 8 votes, off below 6; on QLD or TQQQ, off ZROZ"
+    slices:
+      D0: "T-bills (CASHX, the TBILL column with interest; not the simulator's CASH column, which earns nothing)"
+      D1: "managed futures (MF: KMLMSIM up to 2000-01-03, DBMFSIM after)"
+      D2: "gold (GLDSIM)"
+      D3: "gold with trend: GLDSIM above its SMA200 +-2% -> gold, otherwise IEF"
+      D4: "MF and gold 50/50"
+      D5: "the base slice itself (a control: another equity rule)"
+    weights: {fixed: [0.80, 0.70, 0.60, 0.50], iv36: "Octa weight proportional to 1 / sigma, sigma the daily deviation over 756 sessions of each leg's gross return (no cost or tax, same execution), read at the last session of each month and held in the next; 50/50 before 756 sessions (study 017's `iv_weight`)"}
+rulers:
+  S: {kind: slice_alone, note: "100% in the rule under test"}
+  P: {kind: portfolio, note: "study 015's FINAL: 45 RSST / 35 GDE / 20 rule (the funds of study 015's `extended`; its `long_funds` before 1999-12-31)"}
+windows:
+  MAIN: {from: 1999-12-31, to: end, decides: true, note: "first return 2000-01-03"}
+  LONG: {from: 1987-12-31, to: end, note: "first return 1988-01-04 (managed futures start 1987-12-31); the configurations with MF, and the SPY-leg dynamic windows"}
+  OOS: {from: 1968-01-02, to: 1999-12-31, note: "only the rules with no MF and no QQQ: the SSO and UPRO dynamic windows on realised volatility, SSO, MACRO, MACRO-UPRO and the fixed SMA200 references; the S ruler only"}
+  end: "the last session the series share (2026-11-27)"
+  parity_legacy: {to: 2026-11-20}                     # the legacy's end: the parity cells are rebuilt to this date
+  sub_windows: {"2000-2009": [2000-01-03, 2009-12-31], "2010-2019": [2010-01-04, 2019-12-31], "2020-2026": [2020-01-02, null]}
+  entry_dates: [2003-01-02, 2010-01-04, 2015-01-02]
+  crises:
+    2000-02: [2000-03-24, 2002-10-09]
+    2008: [2007-10-09, 2009-03-09]
+    Covid: [2020-02-19, 2020-03-23]
+    2022: [2022-01-03, 2022-12-30]
+tax:
+  rate: 0.15                    # Brazilian Law 14,754 as studies 013 to 019 model it, in USD (the PTAX is not in the database)
+  after_tax_measure: "the net curve with the final liquidation (`liquidation_after_tax` of study 019's `curve`): everything sold at the last close and the tax on the unrealised gain paid, as in study 019 and as the legacy's `law_liq`"
+  deferred_sensitivity: "the convention of studies 013 to 018 (the final sale deferred) is reported as a sensitivity"
+  octa_legacy: "the legacy's Octa study used `same_year_usd` (15% on the gain realised in the year, a loss offsetting only the same year); here it is the same 15% with the final liquidation, so its cells are expected to differ"
+  not_modelled: "the tax in BRL with the PTAX (the exchange gain): the database has no PTAX, as in studies 016 to 019"
+decision_rule:                  # frozen: one rule for the three upgrades
+  swap_only_if: >
+    An upgrade replaces the base slice only if, in P on MAIN, after tax with the final liquidation, (i) P(CAGR above the base's) is at least 0.95 (paired stationary bootstrap of the monthly
+    log-return difference), (ii) the gates pbo, walk_forward, bootstrap and cost_stress pass on the curve of the daily log-return difference against the base before tax (the DSR is reported and not
+    required: it is passable only in theory with n of about 10^6, as the legacy treated its G2), and (iii) its maximum drawdown in P is not more than 2 points deeper than the base's. Otherwise the
+    base stays, and the upgrade can be a shadow to monitor.
+  thresholds: {p_cagr_min: 0.95, mdd_worse_max: 0.02, gates: [pbo, walk_forward, bootstrap, cost_stress]}
+  recommended_if_none: base
+  octa_recommendation: "the legacy's criterion, by leg and execution: among the combinations whose Sharpe on MAIN is above Octa plus T-bills at the same weight with P of at least 0.95 (and that are not the D5 control), the one with the highest Sharpe; on LONG its Sharpe has to be above Octa alone's. If none diversifies, there is none"
+  gates: "the seven gates of `oq_tools.validation.gates.run_gates`, the five required and the two monitoring ones, on the daily log-return difference against the base in P (study 017's `diff_equity`, before tax, 5 bps); the PBO over the columns of the family tested (A: the 45 and the base; B: the 8 and the base; C: the 30 of the leg); the DSR at the family's n and at n = 223"
+tests:
+  difference: "monthly log-return of the rule's curve after tax less the base's (month ends of study 013); the gap in CAGR is exp(12 x the mean) - 1"
+  bootstrap: {paths: 5000, mean_block_months: 12, kind: paired stationary bootstrap of the monthly difference, probability that the rule ends ahead of the base}
+  sharpe: "the Sharpe of the monthly excess over CASHX times sqrt(12), of the after-tax curve; its bootstrap is the paired stationary bootstrap of the two monthly excess series (study 017's `sharpe_p`, 5,000 paths, mean block 12)"
+  sortino: "mean monthly excess over CASHX over the downside deviation (the root mean square of min(excess, 0)), times sqrt(12)"
+  spa: {resamples: 5000, mean_block_months: 12, kind: "Reality Check and SPA (`oq_tools.validation.spa.reality_check`) on the monthly return differences, one column per rule"}
+  pbo: {blocks: 16, kind: CSCV over the daily returns before tax}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]                # multiplies the engine's cost
+  er:                           # % a year, the stated expense ratio, taken off the simulation before each fund's launch; the real fund series already carries its own
+    IEF: 0.15
+    UPRO: 0.91
+    SSO: 0.87
+    QLD: 0.95
+    TQQQ: 0.84
+    ZROZ: 0.15
+    RSST: 0.99
+    GDE: 0.20
+  er_rule: "SSO, QLD, TQQQ and ZROZ: the real fund from its launch on the simulation less the ratio before it (the splice of study 013's `long_frame`); IEF, UPRO, RSST and GDE are study 013's and 015's, loaded and not changed; GLD and managed futures are the simulated series as study 017 takes them"
+execution:
+  base: "signal at the close of t, the whole slice switches at the close of t+1, the new asset earns from t+2; the portfolio back to target at the close of the last session of each month and on every day the target moves"
+  same_close: "the legacy's delay 0: switch at the close of t, earn from t+1; reported as a decision only for Octa, and in the parity of A and B"
+  robustness: [one session later than the base (D+1), 2x and 3x cost, three sub-windows, three entry dates, the cut at the legacy's end, the tax deferred]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception), plus the Ken French MOM factor, the rates DGS10 and DTB3 and the indicators VIX, VXOCLS, VXNCLS and UNRATE
+  tickers: [SPYSIM, SPY, SPY.price, CASHX, RSSTSIM, GDESIM, GLDSIM, ZROZSIM, TLTSIM, TMFSIM, VBRSIM, UPROSIM, SSOSIM, QLDSIM, TQQQSIM, TECLSIM, QQQSIM, XLKSIM, IEFSIM, VXUSSIM, DBMFSIM, KMLMSIM, "ZROZSIM?L=2", RSST, GDE, ZROZ, AVUV, SPMO, UPRO, SSO, QLD, TQQQ, TECL, IEF, GLD, TLT, TMF, MATE, JPFP, DBMF, KMLM, RSBT, VXUS, VTISIM, VT]
+  factors: [{kind: factor, name: MOM}]
+  start: 1999-12-31
+  series_dates:                 # read before the first run (dates only)
+    SPYSIM: {first: 1885-03-20, last: 2026-11-27}
+    QQQSIM: {first: 1986-01-02, last: 2026-11-27}
+    UPROSIM: {first: 1885-03-20, last: 2026-11-27}
+    SSOSIM: {first: 1885-03-20, last: 2026-11-27}
+    QLDSIM: {first: 1986-01-02, last: 2026-11-27}
+    TQQQSIM: {first: 1986-01-02, last: 2026-11-27}
+    IEFSIM: {first: 1962-01-02, last: 2026-11-27}
+    GLDSIM: {first: 1968-04-01, last: 2026-11-27}
+    KMLMSIM: {first: 1987-12-31, last: 2026-11-30}
+    DBMFSIM: {first: 2000-01-03, last: 2026-11-27}
+    CASHX: {first: 1885-03-20, last: 2026-11-27}
+    ZROZSIM: {first: 1962-01-02, last: 2026-11-27}
+    RSSTSIM: {first: 1999-12-31, last: 2026-11-27}
+    GDESIM: {first: 1968-04-01, last: 2026-11-27}
+    SSO: {first: 2006-06-21, last: 2026-11-27}
+    QLD: {first: 2006-06-21, last: 2026-11-27}
+    TQQQ: {first: 2010-02-11, last: 2026-11-27}
+    ZROZ: {first: 2009-11-04, last: 2026-11-27}
+    DGS10: {kind: rate, first: 1962-01-02, last: 2026-11-27}
+    DTB3: {kind: rate, first: 1954-01-04, last: 2026-11-27}
+    VIX: {kind: indicator, first: 1990-01-02, last: 2026-11-27}
+    VXOCLS: {kind: indicator, first: 1986-01-02, last: 2021-09-23}
+    VXNCLS: {kind: indicator, first: 2001-02-02, last: 2026-11-19, note: "forward-filled onto the sessions after 2026-11-19 (6 sessions)"}
+    UNRATE: {kind: indicator, first: 1948-01-01, last: 2026-11-01, note: "the planning read found it stopped in 2026-05; `oq-data sync fred --symbols UNRATE` (keyless, 946 rows) brought it to 2026-11-01 before the first run. With the 45-session lag the last month the alarm sees is September 2026"}
+  end: 2026-11-27
+  source_note: "one `oq-data sync fred --symbols UNRATE` (keyless, one symbol); no import and no other write to the database"
+  slice_comes_from: "study 013's code (`core_013`, `run_013`), study 015's (`core_015`, `run_015`), study 017's (`core_017`), study 018's (`core_018`) and study 019's (`curve` with the final liquidation), loaded from their files, never copied and never edited; the signals come from oq_tools.signals"
+bars:
+  warmup: 252
+  h1: {direction: A, variants: 25, ruler: P, window: MAIN, median_d_sharpe_max: 0.0, spa_p_min: 0.05}
+  h2: {direction: B, variants: 20, ruler: P, window: MAIN, median_d_sharpe_max: 0.0, spa_p_min: 0.05}
+  h3: {ruler: P, window: MAIN, variants: 45, spa_p_min: 0.05}
+  h4: {share_min: 0.70, percentile: 0.90, min_obs: 504, window: MAIN, series: VIX}
+  h5: {ruler: P, window: MAIN, cells: 49, spa_p_min: 0.05}
+  h6: {ruler: S, window: MAIN, config: MACRO, p_min: 0.95, also_positive: [LONG, OOS]}
+  h7: {ruler: P, window: MAIN, config: MACRO, p_max: 0.95}
+  h8: {ruler: P, window: MAIN, config: MACRO}
+  h9: {ruler: S, window: MAIN, configs: 8, sortino_p_max: 0.95, gates_other_than_dsr: [pbo, walk_forward, bootstrap, cost_stress], failed_min: 1}
+  h10: {ruler: S, window: MAIN, combo: D4_IV36, control: D0, p_min: 0.95, cases: [QLD_same_close, QLD_base, TQQQ_same_close, TQQQ_base]}
+  h11: {ruler: S, window: MAIN, combo: D4_IV36, execution: base, p_max: 0.95, legs: [QLD, TQQQ]}
+  h12: {ruler: P, window: MAIN, legs: [QLD, TQQQ], execution: base, octa_alone: {leg: QLD, ruler: S, window: MAIN}}
+  tolerance_identity: 1.0e-6
+validation:                     # oq_tools.validation.gates; the PBO over the columns of each family, the gates on the paired difference before tax
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 37}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  rulers: [P]
+  dsr_also_at_n: [223]
+  dsr_origin_family: {family: medium-vote-hunt, n: 136784569, note: "the legacy's number for the family where Octa was found (a sensitivity: the selection of Octa itself does not go away because the family here is another)"}
+  series: "the curve before tax with 5 bps, as studies 013 to 019"
+benchmark: SPY buy-and-hold (SPYSIM total return, no expense ratio)
+integrity:                      # identities with the studies already migrated (read by `cited`) and inside this study
+  S_base_is_017: {study: 017-sleeve-verification, cagr_key: "slice.SLICE_IEF.net.cagr", tolerance: 1.0e-6, note: "the S ruler on MAIN with UPRO / IEF and the deferred-sale convention is study 017's slice"}
+  FINAL_base_is_015: {study: 015-return-stacking-final-portfolio, cagr_key: "portfolio.FINAL.headline_net.cagr", mdd_key: "portfolio.FINAL.headline_net.max_drawdown", tolerance: 1.0e-6, note: "the P ruler with the base slice and the deferred-sale convention, same window and end"}
+  map_base_cell: "the UPRO / SMA / 200 cell of the map is the base slice: the same curve to 1e-12"
+  macro_alarm_on: "MACRO with the alarm always on is the base, to 1e-12; with the alarm always off it is the base with SPY in place of IEF, to 1e-12"
+  weights_sum: "every target weight row sums to 1 (the slice) and the portfolio's to 1, to 1e-12"
+  dynamic_state: "N_t is an integer in [50, 300] and 200 in the warm-up; the state, N_t and the average at t do not change when the series is cut at t (20 random cuts); the variable SMA with N constant equals the rolling mean"
+  octa: "the D0 control holds the TBILL column (CASHX), and the D5 slice is the base slice"
+cited:                          # numbers read from the summaries of studies already migrated and copied into this summary with their source key
+  d015: {study: 015-return-stacking-final-portfolio, keys: {final_cagr: "portfolio.FINAL.headline_net.cagr", final_mdd: "portfolio.FINAL.headline_net.max_drawdown", spy_cagr: "portfolio.SPY.headline_net.cagr", spy_mdd: "portfolio.SPY.headline_net.max_drawdown"}}
+origin_post: none               # there is no post for this study: the comparison is with the legacy studies (What changed vs the legacy)
+legacy_paths:
+  - quantlab etf/tat-dynamic-window (SPEC.md, REPORT.md, RELATORIO.md, results/summary.json, verify.json, report_tables.md)
+  - quantlab etf/tat-sleeve-upgrade (SPEC.md, REPORT.md, WRITEUP.md, results/summary.json, runs.json, report_tables.md)
+  - quantlab etf/octa-k6-diversifier (SPEC.md, REPORT.md, WRITEUP.md, results/summary.json, tables.json, report.json)
+  - quantlab etf/strategy-loop iteration 21 curve-unrate-exit (context only: where the macro alarm came from)
+not_rebuilt:
+  - "The legacy's rolling windows of 5, 10, 15 and 20 years for the dynamic windows and the 1988-99 and 1963-99 sub-periods other than the OOS window registered here (descriptive in the legacy)"
+  - "The legacy's calibration of Octa 1986-2026 without cost: rebuilt on the store's QQQSIM, where it is a check, not the legacy's own data (the legacy used a series it downloaded on 2026-11-22)"
+  - "The legacy's own 4 trial rows of strategy-loop 21: counted in the ledger, not rebuilt"
+  - "The tax in BRL with the PTAX (Law 14,754): the database has no PTAX; the 15% USD model with the final liquidation is used"
+  - "The brokerage permissions (leveraged ETFs need the CLP permission at the broker, denied to the owner on 2026-11-03 in the legacy), cited in the due diligence, not tested"
+legacy_parity:                  # the legacy's own numbers (`tat-dynamic-window`, `tat-sleeve-upgrade` and `octa-k6-diversifier`, ended 2026-11-20); each cell outside the tolerance becomes a row of What changed
+  tolerance: {cagr: 0.005, max_drawdown: 0.02, sharpe: 0.05, p: 0.10, diff: 0.002, share: 0.05, count: 1, gates_passed: 1, sortino: 0.08}
+  expected_outside: "the Octa cells (the legacy used the tax mode same_year_usd and its own downloaded series; here the final liquidation and the store's QQQSIM, ZROZSIM, DBMFSIM), the fixed-window map of SSO, QLD and TQQQ (the real funds' expense ratios here, the simulations raw there), and every cell that depends on the VIX chain or on the curve (DGS10 - DTB3 here, ^TNX - ^IRX there)"
+  dynamic:                      # `tat-dynamic-window`, after tax with the final liquidation (law_liq), delay 1; the tables round to 0.1 point and 0.01
+    map:                        # the SMA200 cell of each vehicle: S = the slice alone, P = 45 RSST / 35 GDE / 20 slice
+      SSO: {S: {cagr: 0.119, max_drawdown: -0.444, sharpe: 0.56}, P: {cagr: 0.120, max_drawdown: -0.383, sharpe: 0.64}}
+      UPRO: {S: {cagr: 0.147921, max_drawdown: -0.578727, sharpe: 0.552247}, P: {cagr: 0.128327, max_drawdown: -0.400407, sharpe: 0.634855}}
+      QLD: {S: {cagr: 0.119, max_drawdown: -0.634, sharpe: 0.48}, P: {cagr: 0.123, max_drawdown: -0.422, sharpe: 0.63}}
+      TQQQ: {S: {cagr: 0.126, max_drawdown: -0.829, sharpe: 0.48}, P: {cagr: 0.132, max_drawdown: -0.453, sharpe: 0.61}}
+      SPY>TQQQ: {S: {cagr: 0.149, max_drawdown: -0.861, sharpe: 0.52}, P: {cagr: 0.136, max_drawdown: -0.463, sharpe: 0.63}}
+    upro_windows_sharpe_S: {50: 0.30, 100: 0.36, 150: 0.43, 200: 0.55, 225: 0.47}   # UPRO, SMA
+    directions_P_main:          # median gap of the Sharpe and of the CAGR to the fixed SMA200 on the same vehicle, the share of variants with a positive Sharpe gap, the SPA p of the gaps
+      A: {median_d_sharpe: -0.017601, median_d_cagr: -0.002450, share_positive: 0.12, spa_p: 0.792}
+      B: {median_d_sharpe: -0.028570, median_d_cagr: -0.005168, share_positive: 0.0, spa_p: 1.0}
+    spa_map_p: 0.8184           # the 49 cells against the base
+    spa_dynamic_p: 0.8564       # the 45 variants against the base
+    gates_max: 3                # the most gates (of 7) any of the 45 passes
+    pbo: 0.66                   # the REPORT's number, CSCV of 16 blocks over the 45 and the base
+    vix_p90_off_share: 0.77     # the REPORT's number
+  macro:
+    TAT:
+      MAIN: {cagr: 0.147921, sortino: 0.856643, sharpe: 0.552247, max_drawdown: -0.578727, calmar: 0.255596}
+      LONG: {cagr: 0.166398, sortino: 0.83069, sharpe: 0.539079, max_drawdown: -0.616016, calmar: 0.270119}
+      OOS: {cagr: 0.133985, sortino: 0.569058, sharpe: 0.381276, max_drawdown: -0.799114, calmar: 0.167667}
+    TAT+MFGLD-IV:
+      MAIN: {cagr: 0.103056, sortino: 1.14834, sharpe: 0.703615, max_drawdown: -0.240428, calmar: 0.428637}
+      LONG: {cagr: 0.097089, sortino: 0.916488, sharpe: 0.575178, max_drawdown: -0.252105, calmar: 0.385111}
+      tests:
+        MAIN: {d_cagr: -0.044864, p_cagr: 0.1656, d_sortino: 0.291697, p_sortino: 0.8846, d_mdd: 0.338299}
+        LONG: {d_cagr: -0.069309, p_cagr: 0.065, d_sortino: 0.085798, p_sortino: 0.67, d_mdd: 0.363911}
+      gates_passed: 3
+    TAT50+MFGLD50:
+      MAIN: {cagr: 0.12369, sortino: 1.016993, sharpe: 0.646785, max_drawdown: -0.315037, calmar: 0.392619}
+      LONG: {cagr: 0.129938, sortino: 0.943512, sharpe: 0.603709, max_drawdown: -0.317857, calmar: 0.408793}
+      tests:
+        MAIN: {d_cagr: -0.024231, p_cagr: 0.2076, d_sortino: 0.160351, p_sortino: 0.9372, d_mdd: 0.26369}
+        LONG: {d_cagr: -0.03646, p_cagr: 0.128, d_sortino: 0.112822, p_sortino: 0.9246, d_mdd: 0.298159}
+      gates_passed: 3
+    SSO:
+      MAIN: {cagr: 0.119027, sortino: 0.851474, sharpe: 0.558564, max_drawdown: -0.44403, calmar: 0.268061}
+      LONG: {cagr: 0.136046, sortino: 0.824465, sharpe: 0.544112, max_drawdown: -0.44403, calmar: 0.30639}
+      OOS: {cagr: 0.132559, sortino: 0.553804, sharpe: 0.377288, max_drawdown: -0.603905, calmar: 0.219502}
+      tests:
+        MAIN: {d_cagr: -0.028893, p_cagr: 0.079, d_sortino: -0.005168, p_sortino: 0.4486, d_mdd: 0.134697}
+        LONG: {d_cagr: -0.030351, p_cagr: 0.0554, d_sortino: -0.006225, p_sortino: 0.4016, d_mdd: 0.171986}
+        OOS: {d_cagr: -0.001427, p_cagr: 0.4424, d_sortino: -0.015254, p_sortino: 0.2538, d_mdd: 0.195209}
+      gates_passed: 3
+    MACRO:
+      MAIN: {cagr: 0.1641, sortino: 0.930885, sharpe: 0.594804, max_drawdown: -0.536675, calmar: 0.305772}
+      LONG: {cagr: 0.185773, sortino: 0.918348, sharpe: 0.590955, max_drawdown: -0.552824, calmar: 0.336044}
+      OOS: {cagr: 0.149911, sortino: 0.627667, sharpe: 0.417285, max_drawdown: -0.783088, calmar: 0.191436}
+      tests:
+        MAIN: {d_cagr: 0.01618, p_cagr: 0.9914, d_sortino: 0.074242, p_sortino: 0.9856, d_mdd: 0.042052}
+        LONG: {d_cagr: 0.019376, p_cagr: 0.9994, d_sortino: 0.087658, p_sortino: 0.9978, d_mdd: 0.063192}
+        OOS: {d_cagr: 0.015926, p_cagr: 0.9772, d_sortino: 0.058609, p_sortino: 0.971, d_mdd: 0.016026}
+      gates_passed: 5
+    MACRO+MFGLD-IV:
+      MAIN: {cagr: 0.105866, sortino: 1.188221, sharpe: 0.725107, max_drawdown: -0.240396, calmar: 0.440382}
+      LONG: {cagr: 0.100104, sortino: 0.962872, sharpe: 0.602266, max_drawdown: -0.267469, calmar: 0.374264}
+      tests:
+        MAIN: {d_cagr: -0.042055, p_cagr: 0.1812, d_sortino: 0.331579, p_sortino: 0.9028, d_mdd: 0.338332}
+        LONG: {d_cagr: -0.066294, p_cagr: 0.0798, d_sortino: 0.132182, p_sortino: 0.734, d_mdd: 0.348547}
+      gates_passed: 3
+    SPY>TQQQ:
+      MAIN: {cagr: 0.149064, sortino: 0.811405, sharpe: 0.519211, max_drawdown: -0.860563, calmar: 0.173217}
+      LONG: {cagr: 0.22264, sortino: 0.9826, sharpe: 0.582194, max_drawdown: -0.860563, calmar: 0.258714}
+      tests:
+        MAIN: {d_cagr: 0.001143, p_cagr: 0.5678, d_sortino: -0.045238, p_sortino: 0.4406, d_mdd: -0.281836}
+        LONG: {d_cagr: 0.056242, p_cagr: 0.851, d_sortino: 0.15191, p_sortino: 0.7948, d_mdd: -0.244547}
+      gates_passed: 2
+    MACRO-TQQQ:
+      MAIN: {cagr: 0.165099, sortino: 0.86289, sharpe: 0.548575, max_drawdown: -0.860563, calmar: 0.19185}
+      LONG: {cagr: 0.243118, sortino: 1.044694, sharpe: 0.61517, max_drawdown: -0.860563, calmar: 0.282511}
+      tests:
+        MAIN: {d_cagr: 0.017179, p_cagr: 0.6728, d_sortino: 0.006247, p_sortino: 0.5612, d_mdd: -0.281836}
+        LONG: {d_cagr: 0.076721, p_cagr: 0.9206, d_sortino: 0.214004, p_sortino: 0.866, d_mdd: -0.244547}
+      gates_passed: 2
+    MACRO-UPRO:
+      MAIN: {cagr: 0.192555, sortino: 1.015666, sharpe: 0.635766, max_drawdown: -0.6401, calmar: 0.30082}
+      LONG: {cagr: 0.222845, sortino: 1.04579, sharpe: 0.657636, max_drawdown: -0.6401, calmar: 0.348141}
+      OOS: {cagr: 0.17495, sortino: 0.715093, sharpe: 0.464466, max_drawdown: -0.803856, calmar: 0.217638}
+      tests:
+        MAIN: {d_cagr: 0.044635, p_cagr: 0.9654, d_sortino: 0.159024, p_sortino: 0.8868, d_mdd: -0.061373}
+        LONG: {d_cagr: 0.056448, p_cagr: 0.9958, d_sortino: 0.2151, p_sortino: 0.9628, d_mdd: -0.024084}
+        OOS: {d_cagr: 0.040964, p_cagr: 0.933, d_sortino: 0.146035, p_sortino: 0.9142, d_mdd: -0.004742}
+      gates_passed: 4
+  octa:
+    QLD_d0:
+      octa: {cagr: 0.137109, max_drawdown: -0.607557, sharpe: 0.546001}
+      D4_IV36: {cagr: 0.104624, max_drawdown: -0.220146, sharpe: 0.723956}
+      D0_50_sharpe: 0.519387
+      D4_50_sharpe: 0.655914
+      octa_long_sharpe: 0.634838
+      D4_IV36_long_sharpe: 0.662951
+      p_vs_cash: 0.9812
+      gates_passed: 3
+      p_vs_div_alone: 0.8848
+      d_vs_div_alone: 0.104951
+      octa_weight_mean: 0.2571
+      recommended: D4_IV36
+    QLD_d1:
+      octa: {cagr: 0.082128, max_drawdown: -0.671557, sharpe: 0.368355}
+      D4_IV36: {cagr: 0.088695, max_drawdown: -0.247553, sharpe: 0.602703}
+      D0_50_sharpe: 0.351546
+      D4_50_sharpe: 0.509801
+      octa_long_sharpe: 0.428385
+      D4_IV36_long_sharpe: 0.510685
+      p_vs_cash: 0.9944
+      gates_passed: 3
+      p_vs_div_alone: 0.45
+      d_vs_div_alone: -0.016302
+      octa_weight_mean: 0.2569
+      recommended: D4_IV36
+    TQQQ_d0:
+      octa: {cagr: 0.171306, max_drawdown: -0.670887, sharpe: 0.577112}
+      D4_IV36: {cagr: 0.114062, max_drawdown: -0.225507, sharpe: 0.744207}
+      D0_50_sharpe: 0.550016
+      D4_50_sharpe: 0.656403
+      octa_long_sharpe: 0.657224
+      D4_IV36_long_sharpe: 0.671783
+      p_vs_cash: 0.9788
+      gates_passed: 3
+      p_vs_div_alone: 0.9204
+      d_vs_div_alone: 0.125202
+      octa_weight_mean: 0.2019
+      recommended: D4_IV36
+    TQQQ_d1:
+      octa: {cagr: 0.088703, max_drawdown: -0.753329, sharpe: 0.388054}
+      D4_IV36: {cagr: 0.095978, max_drawdown: -0.26222, sharpe: 0.617456}
+      D0_50_sharpe: 0.370708
+      D4_50_sharpe: 0.493343
+      octa_long_sharpe: 0.43875
+      D4_IV36_long_sharpe: 0.496807
+      p_vs_cash: 0.995
+      gates_passed: 3
+      p_vs_div_alone: 0.5026
+      d_vs_div_alone: -0.001549
+      octa_weight_mean: 0.2018
+      recommended: D4_IV36
+  octa_calibration:
+    QLD: {cagr: 0.305597, max_drawdown: -0.586024, daily_sharpe_rf0: 0.958789}
+    TQQQ: {cagr: 0.381583, max_drawdown: -0.649677, daily_sharpe_rf0: 0.923567}
+  octa_margin: {switches_per_year: 21.688811, switch_fragile_025: 0.236707, switch_fragile_050: 0.437393}
+  octa_corr:
+    QLD_d1:
+      D1: {corr: 0.16, corr36_min: -0.537, corr36_max: 0.623}
+      D2: {corr: 0.199, corr36_min: -0.184, corr36_max: 0.413}
+      D3: {corr: 0.194, corr36_min: -0.117, corr36_max: 0.451}
+      D4: {corr: 0.233, corr36_min: -0.284, corr36_max: 0.598}
+      D5: {corr: 0.561, corr36_min: 0.344, corr36_max: 0.829}
+  
