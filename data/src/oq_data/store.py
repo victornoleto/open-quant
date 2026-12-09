@@ -14,6 +14,9 @@ Daily series (`series` + `series_point`) keep the contract the backtester has al
 The same series or symbol can come from several providers. Readers that do not name one get the first provider
 in `priority.toml` (next to the database, else `priority.default.toml`), then the rest alphabetically.
 
+Symphony tables (`symphony`, `symphony_backtest`, `symphony_weight`) hold the public catalog, each symphony's tree
+and its official backtest; read the tree and the backtest with `symphony_tree` and `symphony_backtest`.
+
 Readers share one `read_only` connection per process. `writer()` closes it and opens the file for writing: one
 writer at a time, across processes too. See data/README.md for the full schema.
 """
@@ -23,6 +26,7 @@ from __future__ import annotations
 import contextlib
 import os
 import functools
+import json
 import re
 import tomllib
 from collections.abc import Iterator
@@ -56,6 +60,9 @@ SORT_KEYS = {
     "option_eod": "instrument_id, quote_date, expiry, strike, kind",
     "future_eod": "instrument_id, contract, trade_date",
     "membership": "index_symbol, symbol, start_d",
+    "symphony": "provider, symphony_id",
+    "symphony_backtest": "provider, symphony_id, d",
+    "symphony_weight": "provider, symphony_id, d, symbol",
 }
 BAR_COLUMNS = ["o", "h", "l", "c", "v"]
 DAILY_COLUMNS = BAR_COLUMNS + ["adj_c", "div", "split"]
@@ -215,6 +222,43 @@ def members(index_symbol: str, on, provider: str | None = None) -> list[str]:
         [_rank(found)[0], index_symbol, pd.Timestamp(on).date(), pd.Timestamp(on).date()]).fetchall()]
 
 
+def _symphony_provider(table: str, symphony_id: str, provider: str | None, problem: str) -> str:
+    found = [r[0] for r in _con().execute(f"select distinct provider from {table} where symphony_id = ?"
+                                          + (" and provider = ?" if provider else ""),
+                                          [symphony_id] + ([provider] if provider else [])).fetchall()]
+    if not found:
+        raise ValueError(problem + (f" from provider {provider!r}" if provider else "") + " in the market database")
+    return _rank(found)[0]
+
+
+def symphony_tree(symphony_id: str, provider: str | None = None) -> dict:
+    """The symphony definition (the tree the author built) as the dict it was stored from."""
+    row = _con().execute("select tree::varchar from symphony where provider = ? and symphony_id = ?",
+                         [_symphony_provider("symphony", symphony_id, provider, f"unknown symphony {symphony_id!r}"), symphony_id]
+                         ).fetchone()
+    if row[0] is None:
+        raise ValueError(f"symphony {symphony_id!r} has no tree: the source did not provide it")
+    return json.loads(row[0])
+
+
+def symphony_backtest(symphony_id: str, provider: str | None = None) -> tuple[pd.Series, pd.DataFrame]:
+    """The official backtest: the daily equity curve (`equity`, indexed by `date`) and the daily weights (dates ×
+    symbols, 0 where the symphony held nothing), reindexed to the curve's dates."""
+    who = _symphony_provider("symphony_backtest", symphony_id, provider,
+                              f"symphony {symphony_id!r} has no official backtest")
+    con = _con()
+    curve = con.execute("select d, equity from symphony_backtest where provider = ? and symphony_id = ? order by d",
+                        [who, symphony_id]).df()
+    equity = pd.Series(curve["equity"].to_numpy(dtype=float), index=pd.DatetimeIndex(curve["d"], name="date"),
+                       name="equity")
+    long = con.execute("select d, symbol, w from symphony_weight where provider = ? and symphony_id = ?",
+                       [who, symphony_id]).df()
+    wide = long.pivot(index="d", columns="symbol", values="w")
+    wide.index = pd.DatetimeIndex(wide.index, name="date")
+    wide.columns.name = None
+    return equity, wide.reindex(equity.index).fillna(0.0).sort_index(axis=1)
+
+
 def sql(query: str, params: list | dict | None = None) -> pd.DataFrame:
     """Runs a read-only query on the database; push reductions here and get pandas only at the end."""
     return _con().execute(query, params or []).df()
@@ -358,6 +402,24 @@ def put_membership(con: duckdb.DuckDBPyConnection, provider: str, index_symbol: 
     con.execute("delete from membership where provider = ? and index_symbol = ?", [provider, index_symbol])
     _insert(con, "membership", df, {"provider": provider, "index_symbol": index_symbol})
     return len(df)
+
+
+def put_symphonies(con: duckdb.DuckDBPyConnection, provider: str, df: pd.DataFrame) -> int:
+    """Replaces every symphony of `provider`: the `symphony` columns minus `provider` (`record` and `tree` as JSON
+    text, `tree` null when the source has none)."""
+    con.execute("delete from symphony where provider = ?", [provider])
+    _insert(con, "symphony", df, {"provider": provider})
+    return len(df)
+
+
+def put_symphony_backtests(con: duckdb.DuckDBPyConnection, provider: str, curves: pd.DataFrame,
+                           weights: pd.DataFrame) -> tuple[int, int]:
+    """Replaces every official backtest of `provider`: `curves` (`symphony_id, d, equity`) and the non-zero
+    `weights` (`symphony_id, d, symbol, w`). Returns the rows written to each table."""
+    for table, df in (("symphony_backtest", curves), ("symphony_weight", weights)):
+        con.execute(f"delete from {table} where provider = ?", [provider])
+        _insert(con, table, df.assign(d=pd.to_datetime(df["d"]).dt.date), {"provider": provider})
+    return len(curves), len(weights)
 
 
 def log_sync(con: duckdb.DuckDBPyConnection, provider: str, dataset: str, rows: int, first=None, last=None,

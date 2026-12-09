@@ -36,6 +36,18 @@ create table if not exists membership (
     provider varchar not null, index_symbol varchar not null, symbol varchar not null,
     start_d date not null, end_d date);
 
+-- public symphony catalog: `record` is the catalog entry, `tree` the symphony definition (both JSON);
+-- `edited_at` is the author's last semantic edit. The official backtest keeps the daily equity curve and the
+-- non-zero daily weights per symbol; readers rebuild the wide table.
+create table if not exists symphony (
+    provider varchar not null, symphony_id varchar not null, name varchar, created_at timestamp,
+    edited_at timestamp, node_count integer, rebalance varchar, tickers varchar[], record json, tree json);
+create table if not exists symphony_backtest (
+    provider varchar not null, symphony_id varchar not null, d date not null, equity double not null);
+create table if not exists symphony_weight (
+    provider varchar not null, symphony_id varchar not null, d date not null, symbol varchar not null,
+    w double not null);
+
 create table if not exists sync_log (
     provider varchar not null, dataset varchar not null, started_at timestamp, finished_at timestamp,
     rows bigint, first varchar, last varchar, status varchar);

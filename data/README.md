@@ -60,6 +60,9 @@ No indexes; every table is rewritten sorted by its read key, so DuckDB zonemaps 
 | `option_eod` | `instrument_id, quote_date, expiry, strike, kind` | end-of-day option chains |
 | `future_eod` | `contract, trade_date` | futures settlements (VX) |
 | `membership` | `index_symbol, symbol, start_d` | index constituent stints |
+| `symphony` | `provider, symphony_id` | public symphony catalog: metadata, `record` and `tree` as JSON (`store.symphony_tree`) |
+| `symphony_backtest` | `provider, symphony_id, d` | official backtest equity curve (`store.symphony_backtest`) |
+| `symphony_weight` | `provider, symphony_id, d, symbol` | official backtest non-zero daily weights |
 | `sync_log` | — | one row per import/sync run |
 
 Kinds: `total` (total-return index), `price`, `indicator`, `rate` (percent), `factor` (percent returns),
@@ -130,7 +133,7 @@ HistData monthly chunks, Tesouro tenors outside the traded curve (no extrapolati
 
 ## Not migrated
 
-Left out on purpose: MyFxBook, Composer, Morningstar, etfdb, sentiment scrapes, the yfinance Postgres mirror, and
+Left out on purpose: MyFxBook, Morningstar, etfdb, sentiment scrapes, the yfinance Postgres mirror, and
 derived files that the studies rebuild from raw data — near-close/15:45 snapshots, the yfinance screener
 `monthly_metrics`, the tally price cache, Kaggle Brazil `economic_indicators`, AQR `carry_monthly.csv`, the SPY/QQQ
 dividend-yield files, the leveraged-gold-trend copy and the blend `alpaca_close`.
