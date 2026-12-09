@@ -92,7 +92,7 @@ def test_the_ledger_and_the_family():
     rows = list(csv.DictReader((STUDY.parent / "TRIALS.csv").open()))
     mine = [r for r in rows if r["study"] == "022-nasdaq-sleeve-horizon"]
     assert len(mine) == 1 and int(mine[0]["n_configs"]) == META["n_trials"] and mine[0]["family"] == META["family"]
-    assert len(rows) == META["validation"]["dsr"]["ledger_rows"]
+    assert len(rows) >= META["validation"]["dsr"]["ledger_rows"]          # the ledger grows with later studies; the DSR reads the registered snapshot (run.FAMILY_N above)
 
 
 def test_the_identities_hold():
