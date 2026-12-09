@@ -41,6 +41,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### sleeve
 
 - [017 · The 20% slice under verification: SMA200 ±2% on SPY into UPRO or IEF, 2000-2026. The signal is clean, the return comes from the long episodes, and the slice passes four of the five required gates alone against zero in 2000-2026](017-sleeve-verification/REPORT.md) — draft
+- [018 · The asset the 20% slice holds when it is off: IEF stays. RSBT is the best of the managed-futures exits, it does not pass, and with the real fund since 2023 it lost](018-sleeve-exit-asset/REPORT.md) — draft
 
 ## rotation
 
