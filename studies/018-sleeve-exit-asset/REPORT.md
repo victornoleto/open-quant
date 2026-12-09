@@ -80,7 +80,7 @@ P2, the same legs on the long history (DBMF has no history there):
 
 1987-12-31 to 2026-11-27, 467 months, 1.44 switches a year. Reality Check p 0.452, SPA p 0.369, best RSBT (5 exits other than IEF, 5,000 resamples)
 
-In the portfolio the exit is 20% of the money and the slice is off 21.8% of the sessions, so the effect is diluted: no exit moves the CAGR by more than 0.3 points a year in either ruler. The one visible change is the maximum drawdown: KMLM takes it from -40.5% to -36.4% (4.1 points shallower) at the cost of 0.06 points a year, RSBT to -37.9% and DBMF to -38.7%. T-bills cost 0.28 points a year and make the drawdown deeper (-41.8%).
+In the portfolio the exit is 20% of the money and the slice is off 21.8% of the sessions, so the effect is diluted: no exit moves the CAGR by more than about 0.3 points a year in either ruler (T-bills, the largest, by 0.33 in P1). The one visible change is the maximum drawdown: KMLM takes it from -40.5% to -36.4% (4.1 points shallower) at the cost of 0.06 points a year, RSBT to -37.9% and DBMF to -38.7%. T-bills cost 0.28 points a year and make the drawdown deeper (-41.8%).
 
 ## The slice alone (S1 and S2)
 
@@ -107,7 +107,7 @@ In the portfolio the exit is 20% of the money and the slice is off 21.8% of the 
 
 1987-12-31 to 2026-11-27, 467 months, 1.44 switches a year. Reality Check p 0.480, SPA p 0.394, best RSBT (5 exits other than IEF, 5,000 resamples)
 
-Alone, the exit is the whole slice while it is off and the differences are larger and less stable: RSBT +0.71 points a year (P 0.741) and DBMF +0.65 (P 0.723) on S2, KMLM -0.90 (P 0.279), the mix -0.32 (P 0.336). On the long ruler S1 the maximum drawdown of RSBT is worse than IEF's (-64.7% against -60.2%) and KMLM's is -70.4%, (the proxy's managed-futures leg is KMLMSIM before 2000).
+Alone, the exit is the whole slice while it is off and the differences are larger and less stable: RSBT +0.71 points a year (P 0.741) and DBMF +0.65 (P 0.723) on S2, KMLM -0.90 (P 0.279), the mix -0.32 (P 0.336). On the long ruler S1 the maximum drawdown of RSBT is worse than IEF's (-64.7% against -60.2%) and KMLM's is -70.4%,.
 
 ![Gain over IEF](assets/fig02-gain.png)
 
@@ -177,7 +177,7 @@ The low correlation of trend with stocks is an average over all days; the exit i
 
 ![RSBT less IEF by calendar year](assets/fig05-years.png)
 
-On the slice alone the three best calendar years of the difference (2008, 2002, 2000: +16.4, +14.1, +13.9 points) add 44.4 points of log-return against 19.0 for the whole period, so outside them RSBT is behind IEF (H7 passes). In the years the real fund trades, the difference is -7.2 points in 2023 (from February), 0.0 in 2024 and -6.3 in 2025.
+On the slice alone the three best calendar years of the difference (2008, 2002, 2000: +16.4, +14.1, +13.9 points) add 44.4 points of log-return against 19.0 for the whole period, so outside them RSBT is behind IEF (H7 passes). In the years the real fund trades, the difference is -7.2 points in 2023 (the whole calendar year, January on the proxy), 0.0 in 2024 and -6.3 in 2025.
 
 ## The gates and the SPA
 
@@ -188,7 +188,7 @@ On the slice alone the three best calendar years of the difference (2008, 2002, 
 | S1 | 1987-12-31 to 2026-11-27 | 5 | 467 | 0.480 | 0.394 | RSBT |
 | S2 | 1999-12-31 to 2026-11-27 | 6 | 323 | 0.465 | 0.383 | RSBT |
 
-| ruler | challenger | pbo | dsr | walk_forward | bootstrap | cost_stress | required passed | monitoring 12m / 3m | all 7 | DSR p at n = 7 / 14 |
+| ruler | challenger | pbo | dsr | walk_forward | bootstrap | cost_stress | required passed | monitoring 12m / 3m | all 7 | DSR p-value at n = 7 / 14 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | P1 | KMLM | fail | fail | fail | fail | fail | 0 of 5 | fail / pass | 1 of 7 | 0.932 / 0.968 |
 | P1 | DBMF | fail | fail | fail | fail | pass | 1 of 5 | pass / pass | 3 of 7 | 0.766 / 0.859 |
@@ -203,7 +203,7 @@ On the slice alone the three best calendar years of the difference (2008, 2002, 
 
 ![The seven gates](assets/fig06-gates.png)
 
-The SPA does not reject in any ruler (p 0.355 to 0.394; the Reality Check 0.441 to 0.480). On the paired difference over IEF the best challenger (RSBT) passes 1 of the 5 required gates in P1 (cost stress) and 2 on S2 (the PBO and cost stress); the DSR fails for every challenger at the family's n, and the deflated Sharpe at n = 7 and n = 14 reads 0.702 and 0.810 (P1) and 0.709 and 0.816 (S2) for RSBT, also failing (H8 passes).
+The SPA does not reject in any ruler (p 0.355 to 0.394; the Reality Check 0.441 to 0.480). On the paired difference over IEF the best challenger (RSBT) passes 1 of the 5 required gates in P1 (cost stress) and 2 on S2 (the PBO and cost stress); the DSR fails for every challenger at the family's n, and the DSR p-value at n = 7 and n = 14 reads 0.702 and 0.810 (P1) and 0.709 and 0.816 (S2) for RSBT, also failing (H8 passes).
 
 ### The decision
 
@@ -247,6 +247,28 @@ P1: 59 sessions off, 7 state changes, 46 months; S2: 59 sessions off, 7 state ch
 
 From 2023-02-08 every fund is real (IEF, KMLM, DBMF and RSBT), so no proxy enters. The window has 59 sessions off and 7 changes of state, so it is descriptive and the P column is not a test. All five alternatives are behind IEF: RSBT by 2.11 points a year on the slice alone (P 0.049) and 0.40 in the portfolio (P 0.063), KMLM by 2.65 and 0.49, DBMF by 0.66 and 0.11, T-bills by 0.34 and 0.06. The window is also one in which SPY made 17.84% a year with a maximum drawdown of -18.7%, so the slice was mostly on.
 
+## Hypotheses
+
+| H | passes | measured |
+|---|---|---|
+| H1 | yes | swap_portfolio [], swap_slice [], failed_clauses {portfolio {KMLM [spa, p_primary, p_long, gates], DBMF [spa, p_primary, gates], RSBT [spa, p_primary, p_long, gates], RSBT_DECAY [spa, p_primary, p_long, gates], IEF_KMLM [spa, p_primary, p_long, gates]}, slice_alone {KMLM [spa, p_primary, p_long, gates], DBMF [spa, p_primary, gates], RSBT [spa, p_primary, p_long, gates], RSBT_DECAY [spa, p_primary, p_long, gates], IEF_KMLM [spa, p_primary, p_long, gates]}} |
+| H2 | yes | best {P1 RSBT, S2 RSBT}, rsbt {P1 {delta 0.002, p 0.810}, S2 {delta 0.007, p 0.741}} |
+| H3 | yes | s2_delta -0.009, p1_mdd_gain 0.041 |
+| H4 | yes | ann {IEF 0.088, KMLM 0.054, CASH 0.027, RSBT 0.115, SPY 0.073}, off_share 0.218 |
+| H5 | yes | mix_delta -0.003, rsbt_delta 0.007 |
+| H6 | yes | delta {P1 -0.003, S2 -0.013} |
+| H7 | yes | years [2008, 2002, 2000], top 0.444, total 0.190 |
+| H8 | yes | gates {P1 {best RSBT, required_passed 1, required {pbo False, dsr False, walk_forward False, bootstrap False, cost_stress True}}, S2 {best RSBT, required_passed 2, required {pbo True, dsr False, walk_forward False, bootstrap False, cost_stress True}}}, spa_p {P1 0.355, P2 0.369, S1 0.394, S2 0.383} |
+| H9 | yes | corr 0.811, te 0.068, months 45, corr_kmlm_only 0.359 |
+
+All nine came out as registered. The registered bars are low for a result that "holds": H1, H4 to H6 and H8 are statements that something fails or is worse, so their passing is the absence of an edge.
+
+## Wealth against SPY
+
+![Relative wealth](assets/fig07-relative.png)
+
+With IEF as the exit the final portfolio ends 3.76 times SPY after tax (13.56% against 8.11% a year, drawdown -40.5% against -55.1%) and was ahead of SPY on 96.4% of the days after the 252-session warm-up; on the slice alone the exit-IEF curve ends 5.28 times SPY (15.00% a year). Over 5-year windows the portfolio is ahead of SPY in 86.9% and over 10-year windows in 100%; the slice alone in 81.1% and 99.4%. This is the IEF base case, shown as the context of the choice.
+
 ## Robustness
 
 | ruler | scenario | IEF | KMLM | DBMF | RSBT | RSBT_DECAY | IEF_KMLM | CASH |
@@ -282,28 +304,6 @@ CAGR after tax (gain over IEF).
 
 The gain over IEF does not depend on the cost (2x and 3x move every CAGR by about 0.05 and 0.1 points a year in the portfolio and 0.17 and 0.34 on the slice alone and leave the gains unchanged). One session later cuts the RSBT gain on S2 from +0.71 to +0.43 points and the decayed RSBT to -0.05. By sub-window, RSBT is +3.57 points on S2 in 2000-2009 and -0.78 in 2010-2019 and -1.15 in 2020-2026; entering in 2003, 2010 and 2015 the gain is -0.05, -0.87 and -1.30. The gain exists in one decade.
 
-## Hypotheses
-
-| H | passes | measured |
-|---|---|---|
-| H1 | yes | swap_portfolio [], swap_slice [], failed_clauses {portfolio {KMLM [spa, p_primary, p_long, gates], DBMF [spa, p_primary, gates], RSBT [spa, p_primary, p_long, gates], RSBT_DECAY [spa, p_primary, p_long, gates], IEF_KMLM [spa, p_primary, p_long, gates]}, slice_alone {KMLM [spa, p_primary, p_long, gates], DBMF [spa, p_primary, gates], RSBT [spa, p_primary, p_long, gates], RSBT_DECAY [spa, p_primary, p_long, gates], IEF_KMLM [spa, p_primary, p_long, gates]}} |
-| H2 | yes | best {P1 RSBT, S2 RSBT}, rsbt {P1 {delta 0.002, p 0.810}, S2 {delta 0.007, p 0.741}} |
-| H3 | yes | s2_delta -0.009, p1_mdd_gain 0.041 |
-| H4 | yes | ann {IEF 0.088, KMLM 0.054, CASH 0.027, RSBT 0.115, SPY 0.073}, off_share 0.218 |
-| H5 | yes | mix_delta -0.003, rsbt_delta 0.007 |
-| H6 | yes | delta {P1 -0.003, S2 -0.013} |
-| H7 | yes | years [2008, 2002, 2000], top 0.444, total 0.190 |
-| H8 | yes | gates {P1 {best RSBT, required_passed 1, required {pbo False, dsr False, walk_forward False, bootstrap False, cost_stress True}}, S2 {best RSBT, required_passed 2, required {pbo True, dsr False, walk_forward False, bootstrap False, cost_stress True}}}, spa_p {P1 0.355, P2 0.369, S1 0.394, S2 0.383} |
-| H9 | yes | corr 0.811, te 0.068, months 45, corr_kmlm_only 0.359 |
-
-All nine came out as registered. The registered bars are low for a result that "holds": H1, H4 to H6 and H8 are statements that something fails or is worse, so their passing is the absence of an edge.
-
-## Wealth against SPY
-
-![Relative wealth](assets/fig07-relative.png)
-
-With IEF as the exit the final portfolio ends 3.76 times SPY after tax (13.56% against 8.11% a year, drawdown -40.5% against -55.1%) and was ahead of SPY on 96.4% of the days after the 252-session warm-up; on the slice alone the exit-IEF curve ends 5.28 times SPY (15.00% a year). Over 5-year windows the portfolio is ahead of SPY in 86.9% and over 10-year windows in 100%; the slice alone in 81.1% and 99.4%. This is the IEF base case, shown as the context of the choice.
-
 ## What changed vs the legacy
 
 There is no post; the comparison is with the legacy study `sleeve-off-mf`. 108 cells were compared with a tolerance fixed before the run, each on the legacy's window (the rulers cut at 2026-09-30, DBMFSIM as it is): **76 are within the tolerance, 30 are outside and 2 cannot be compared** (the legacy's simulated RSBT is not in the store).
@@ -311,20 +311,22 @@ There is no post; the comparison is with the legacy study `sleeve-off-mf`. 108 c
 | | Legacy | Rebuilt here | Why |
 |---|---|---|---|
 | RSBT before 2023-02-08 | the reference site's simulated RSBT from 2000 (RSBTSIM, and RSBTX built on it) | one explicit proxy, IEF + MF - CASHX - d, calibrated on the real fund (d = +4.95% a year) | no RSBTSIM in the store and none fetched |
-| Tax | BRL with the PTAX, final liquidation | USD, 15% of the net gain each year, final sale deferred | the database has no PTAX |
+| Tax | USD, 15% of the year's net realised gain, the last year's tax taken from the final equity (its `same_year_usd` default; the BRL rule with the PTAX exists in its engine but was not the mode used) | USD, 15% of the net gain each year, final sale deferred | the database has no PTAX; the two USD variants differ only in the last year's tax |
 | Gates | seven, deflated at the legacy's own trial count | five required and two monitoring, DSR at 1,068,429 | `oq_tools.validation` |
 | Reality Check and SPA | the legacy's challengers | 5 challengers and T-bills as a control column | cash was added as the control |
 | MCS 90% | reported | not rebuilt | `oq_tools.validation` has no implementation |
 | 50 / 50 IEF / KMLM | monthly rebalance with the switch-day trades | daily rebalance inside the exit (the mean of the two daily returns) | a simpler definition |
 | DBMF | DBMFSIM | the real fund spliced on DBMFSIM less 0.85% (parity: DBMFSIM as it is) | study 015's convention |
 
-Of the 30 cells outside the tolerance, **20 rest on RSBT** and are expected to differ for the first reason above: S2's RSBT and RSBT-less-2% rows (CAGR 17.90% against 16.82%, gain +1.64 against +0.72 points, P 0.88 against 0.74, and the CAGR, drawdown and gain of both), the drawdown and P of both in P2 and the CAGR and P of both in S1, the P of RSBT less 2% in P1, the return of RSBT on the off sessions (14.9% against 11.6%), the calibration's d (-0.29% against +4.95%) and the correlation of the KMLMSIM-only variant (0.357 against 0.359, outside a tolerance of 0.001). Two more cells cannot be compared (the legacy's own series against the model, and against the real fund). The other 19 of the 41 cells that rest on RSBT fall inside the tolerance: the expectation that every one of them would be outside was wrong, and is reported as such (they include P1's RSBT CAGR 14.65% against 14.47%, drawdown -39.2% against -37.9%, P 0.90 against 0.81).
+Of the 30 cells outside the tolerance, **20 rest on RSBT** and are expected to differ for the first reason above: S2's RSBT and RSBT-less-2% rows (CAGR 17.90% against 16.82%, gain +1.64 against +0.72 points, P 0.88 against 0.74, and the CAGR, drawdown and gain of both), the drawdown and P of both in P2 and the CAGR and P of both in S1, the P of RSBT less 2% in P1, the return of RSBT on the off sessions (14.9% against 11.6%), the calibration's d (-0.29% against +4.95%, which are not the same quantity: the legacy's is for its KMLMSIM model against its own RSBTSIM series, here it is the DBMF model against the real fund; the closest analogue here is the KMLMSIM-only variant's -1.31%) and the correlation of the KMLMSIM-only variant (0.357 against 0.359, outside a tolerance of 0.001). Two more cells cannot be compared (the legacy's own series against the model, and against the real fund). The other 19 of the 41 cells that rest on RSBT fall inside the tolerance: the expectation that every one of them would be outside was wrong, and is reported as such (they include P1's RSBT CAGR 14.65% against 14.47%, drawdown -39.2% against -37.9%, P 0.90 against 0.81).
 
 The **10 outside cells that do not rest on RSBT**:
 
 - **DBMF, 5 cells** (legacy against here): P(ends ahead) in P1 (0.65 against 0.79) and on S2 (0.62 against 0.76), the CAGR on S2 (16.41% against 16.92%), its gain on S2 (+0.35 against +0.81 points) and the gates passed in P1 (3 against 1). Not isolated: the store's DBMFSIM is not the legacy's file.
 - **The gates passed (of seven)**: KMLM in P1 (2 against 0) and the 50 / 50 mix in P1 (2 against 0), a different gate set and a different deflation.
 - **The SPA p in P1, P2 and S1** (legacy 0.24, 0.19 and 0.23; here 0.35, 0.36 and 0.38 on the parity cut): the SPA here has T-bills as a control column and a different RSBT history. S2 (0.28 against 0.37) is inside the tolerance of 0.10. Not isolated.
+
+**Errata to the pre-registration** (`meta.yaml` is frozen and was not edited): it described the legacy's tax as BRL with the PTAX, but the legacy ran its USD `same_year_usd` mode, and it gave the legacy's SPA / Reality Check p as 0.23 to 0.28 where the legacy reports 0.19 to 0.28. Neither enters a bar or a result.
 
 The identities registered with the studies already migrated: the final portfolio with each exit equals study 015's to the last digit (IEF: FINAL, T-bills: FINAL_TBILL, KMLM: HUNT_H15, CAGR and maximum drawdown), and the slice alone with IEF equals study 017's SLICE_IEF. **One registered identity fails**: the slice alone with cash against study 017's SLICE_CASH (13.46% against 13.03%, a gap of 4.3e-3; the registered tolerance is 1e-6, so the identity fails and is reported as such). Study 017 held "cash" as a column named `CASH`, which the simulator treats as uninvested money with no interest; this study holds the T-bill fund series (the `TBILL` column, as study 015's FINAL_TBILL does), so 017's cash exit earns nothing. This is reported and study 017 was not edited.
 
@@ -350,19 +352,22 @@ The identities registered with the studies already migrated: the final portfolio
 
 | Fund | Role | Expense ratio | Net assets | Inception | Source | Risks and notes |
 |---|---|---|---|---|---|---|
-| IEF | the recommended exit, held when the slice is off | 0.15% | about US$44.1B on 2026-11-11 (the iShares UK page); US$44.97B on 2026-12-08 (study 017's reading of the US page) | 2002-07-22 | [iShares IEF page](https://www.ishares.com/us/IEF), [iShares 7-10 Year page](https://www.ishares.com/uk/professionals/en/products/239456/ishares-710-year-treasury-bond-etf), read 2026-12-09 | tracks the ICE U.S. Treasury 7-10 Year Bond Index; the study deducts 0.15% a year before the real fund exists; a US page snippet showed a fee of 0% and is read as a display error against the 0.15% of the other pages; no closure risk at this size |
+| IEF | the recommended exit, held when the slice is off | 0.15% | about US$44.1B on 2026-11-11 (the iShares UK page); US$44.97B on 2026-12-08 (study 017's reading of the US page) | 2002-07-22 | [iShares IEF page](https://www.ishares.com/us/IEF), [iShares 7-10 Year page](https://www.ishares.com/uk/professionals/en/products/239456/ishares-710-year-treasury-bond-etf), read 2026-12-09 | tracks the ICE U.S. Treasury 7-10 Year Bond Index; the study deducts 0.15% a year before the real fund exists; a US page snippet showed a fee of 0% and is read as a display error against the 0.15% of the other pages; no closure risk at this size; interest-rate risk with a duration near 7 years: IEF was the worst exit on the slice alone in 2022 (-51.1% against -45.6% for T-bills) |
 | UPRO | the "on" asset of the slice | see study 017's due diligence of 2026-12-09 | see study 017 | 2009-06-23 | study 017's due diligence | not re-read here: the same day |
 | RSBT | the strongest challenger, not recommended | about 1.01% to 1.02% (1.06% in a listing of 2026-06-01) | about US$134M on 2026-07-31 and US$134.0M on 2026-07-17: **older than a month**, a more recent figure was not found | 2023-02-08 | [The Right Trader](https://therighttrader.com/etf/rsbt), [Pensions & Investments](https://etf.pionline.com/fund/RSBT), [mutualfunds.com](https://www.mutualfunds.com/etfs/rsbt-tidal-trust-ii-return-stacked-bonds-managed-futures-etf/), read 2026-12-09 | actively managed (Tidal / Return Stacked), bonds with managed futures on top, so its returns are not those of the bond or the trend index of KMLM; a fee near 1% on about US$134M can lead to a closure, with no notice found; the real fund has 3.8 years |
 
-The portfolio's other legs (RSST, GDE, JPFP) are in study 016's due diligence and were not re-read here. KMLM and DBMF appear only as alternatives and are not recommended: their expense ratios are study 015's registered 0.90% and 0.85%, not a new reading.
+The portfolio's other legs are in earlier due diligence and were not re-read here: RSST and GDE in study 016, JPFP in study 015.
 
 ## Caveats
 
 - **RSBT before 2023 is a proxy**, with a monthly correlation of 0.811 to the real fund over 45 months and a d of +4.95% a year calibrated on a window of poor managed-futures returns and applied to every session since 1988; the legacy's calibration was -0.29% on its own series. A different d moves the RSBT rows, so they read the direction, not the size.
+- **The sign of the proxy's bias.** The d of +4.95% a year was calibrated on 45 months in which the real RSBT earned about 5 points a year less than IEF plus the managed futures of its model, and it is charged on every session before 2023. The legacy's own check points the other way: its simulated RSBT earned 6.85% a year against 9.14% for IEF + DBMFSIM - T-bills, an implied drag near 2.3% a year, so the proxy here probably understates RSBT before 2023 and "gains little" is probably understated. The decision does not move (the SPA and the gates fail by a wide margin) and no new test was run for it. The same fact explains part of the 20 RSBT cells outside the tolerance and of "+0.71 against +1.64".
+- **Not the same RSBT.** The real RSBT holds an aggregate-bond ETF (about 52% AGG in January 2026, per the legacy's due diligence) and ReSolve's own trend program, not IEF and the KMLM or DBMF index; the proxy is a model of it, not a copy.
+- **KMLM and DBMF** appear only as alternatives and are not recommended: their expense ratios are study 015's registered 0.90% and 0.85%, not a new reading.
 - **In-sample.** Every number from 2000 to 2026 was seen before the rule was chosen; the exit was looked at in studies 013 and 015 (T-bills, KMLM) and counted again here. The DSR at the family's n is a floor.
 - **Simulated series.** SPY before 1993, UPRO before 2009, IEF before 2002, KMLM and DBMF before their funds exist, and the final portfolio's RSST, GDE and JPFP before theirs.
 - **USD and the 15% rule, not BRL**: the PTAX conversion and the broker's cycle are not modelled.
-- **The real-fund window is 45 months and 7 changes of state**: it cannot overturn or confirm the 26-year result; it only shows that the sign is not the proxy's.
+- **The real-fund window is 46 months and 7 changes of state**: it cannot overturn or confirm the 26-year result; it only shows that the sign is not the proxy's.
 - **A registered identity failed** (the cash exit against study 017) and the registered expectation that the RSBT cells would all be outside the tolerance was wrong for 19 of 41; both are reported above.
 - **The MCS** was not rebuilt; the SPA has little power on 323 months of differences of a few tenths of a point.
 - **Study 017's cash exit** holds uninvested money, so its SLICE_CASH numbers (and the gates against cash) read a zero-interest exit; this study's T-bill control is not that.
