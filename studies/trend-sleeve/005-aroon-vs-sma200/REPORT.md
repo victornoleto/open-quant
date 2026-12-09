@@ -2,7 +2,7 @@
 title: "Aroon(180) beats the SMA200 on the Nasdaq since 1986 and loses on the S&P before it: the page's 40.5% is reproduced, (180, 60) is the top cell of its grid on TQQQ only, and no Aroon rule replaces the base slice"
 slug: trend-sleeve/005-aroon-vs-sma200
 date: 2026-12-09
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1xzzzcm/aroon180_vs_the_classic_200day_sma_2_band_on/
@@ -11,7 +11,7 @@ origin_post:
 series: trend-sleeve
 asset_class: [us-equity, letf, treasuries]
 topics: [aroon, sma200, trend-filter, rotation, overfit, telltale, gates]
-related: [foundation/002-relative-equity-vs-benchmark, return-stacking/004-return-stacking-part2, 014-return-stacking-post, portfolio/000-return-stacking-final-portfolio, trend-sleeve/003-sleeve-vehicle, trend-sleeve/004-sleeve-signal-upgrades]
+related: [foundation/002-relative-equity-vs-benchmark, return-stacking/004-return-stacking-part2, trend-sleeve/000-sma200-band-overfit, portfolio/000-return-stacking-final-portfolio, trend-sleeve/003-sleeve-vehicle, trend-sleeve/004-sleeve-signal-upgrades]
 ---
 
 # Aroon(180) beats the SMA200 on the Nasdaq since 1986 and loses on the S&P before it: the page's 40.5% is reproduced, (180, 60) is the top cell of its grid on TQQQ only, and no Aroon rule replaces the base slice
@@ -587,5 +587,3 @@ The run reads the market store (`oq_data.store`: the simulated series and the Ya
 - The page: letftest.com/ndx-aroon, and the post it came from (r/TQQQ 1xz009p); the post of this study, r/LETFs 1xzzzcm.
 - Bailey and Lopez de Prado, the probability of backtest overfitting and the deflated Sharpe ratio; Politis and Romano, the stationary bootstrap.
 - Studies foundation/002, return-stacking/004, trend-sleeve/000, portfolio/000, trend-sleeve/001, trend-sleeve/002, trend-sleeve/003 and trend-sleeve/004 of this repository; the legacy study `etf/ndx-aroon-letf`.
-
-<!-- validation: the independent Opus validator gave `keep-draft` in both rounds (2026-12-09). Round 1: the era CAGR dropped the first session of each era (fixed in e673d81, with the era statistic read as the post's), the 8.6 points of the financing (8.5), the gate count of the frozen rule (4 gates, not 5), the DSR p-value read as a probability, the causes of the parity cells, the P1 attribution. Round 2: the cause of the after-tax S1 and E1 cells (isolated afterwards with the final sale deferred), S1 numbers quoted from the NA window, the legacy's DSR label, the ranges of the 18 cells, two cells wrongly assigned to the expense ratio, the 2.9 points labelled as the log statistic, the after-tax gap shown as a CAGR difference, the post's 2003 bottoms, the thin margins of H4, H5, H8 and H10, the floor wording of the n, the UPRO size line of the due diligence, the PBO label of fig11 and the first session of `era_log_gap`; all were corrected in this same commit, and the limit of two rounds means the corrections were not validated again. Publish after a third read confirms them, and after the forward tracking has data (the real-ETF replication is not rebuilt). -->

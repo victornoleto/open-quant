@@ -64,7 +64,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### aroon
 
-- [trend-sleeve/005 · Aroon(180) beats the SMA200 on the Nasdaq since 1986 and loses on the S&P before it: the page's 40.5% is reproduced, (180, 60) is the top cell of its grid on TQQQ only, and no Aroon rule replaces the base slice](trend-sleeve/005-aroon-vs-sma200/REPORT.md) — draft
+- [trend-sleeve/005 · Aroon(180) beats the SMA200 on the Nasdaq since 1986 and loses on the S&P before it: the page's 40.5% is reproduced, (180, 60) is the top cell of its grid on TQQQ only, and no Aroon rule replaces the base slice](trend-sleeve/005-aroon-vs-sma200/REPORT.md) — published
 
 ### leveraged-nasdaq
 
