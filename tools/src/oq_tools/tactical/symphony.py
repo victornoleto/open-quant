@@ -44,8 +44,9 @@ Tool (`run`):
   `ticker_allocations` (the target decided at each close), `taxes`, `liquidation_value` and `cagr_liquidated`
   (everything sold at the last close, after the tax), `trade_days_per_year` and `strategy_start_date`.
 
-Left out until a study needs them: the parameter overrides and branch ablation of the legacy study, the download of
-symphonies from the catalog and the text description of a tree.
+The perturbation of windows and thresholds, branch ablation and synthetic markets are in
+`oq_tools.tactical.symphony_robust`. Left out until a study needs them: the download of symphonies from the catalog and
+the text description of a tree.
 """
 
 from __future__ import annotations
