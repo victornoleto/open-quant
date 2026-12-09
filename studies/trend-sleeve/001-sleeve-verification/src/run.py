@@ -45,7 +45,7 @@ PAR = META["windows"]["parity_legacy"]
 WIN = META["windows"]
 FAMILY_N = trials.family_n(VALIDATION["dsr"]["family"], rows=VALIDATION["dsr"]["ledger_rows"])
 SUB = "5 bps a side, after the 15% tax"
-EXITS = {"SLICE_IEF": "IEF", "SLICE_GLD": "GLD", "SLICE_CASH": "CASH"}
+EXITS = {"SLICE_IEF": "IEF", "SLICE_GLD": "GLD", "SLICE_CASH": C.TBILL}
 RULERS = {"S2": str(WIN["base"]["from"]), "S1": str(WIN["long"]["from"]), "L": str(WIN["L"]["from"])}
 SLICES = ("D1", "D2", "D3", "D4")
 FIXED_W = (0.80, 0.70, 0.60, 0.50)
@@ -66,7 +66,7 @@ def head(eq: pd.Series, cash: pd.Series) -> dict:
 
 def alone_frame(px: pd.DataFrame, start: str, end: str | None = None, need: tuple = ("SPY", "CASH", "UPRO", "IEF"), mf: bool = False) -> pd.DataFrame:
     """Daily levels (1 on the first session) of SPY, CASH, UPRO and IEF from study return-stacking/004's `long_frame` (UPRO and IEF less their ratios before launch) plus GLDSIM and, when `mf`, managed
-    futures (KMLMSIM until 2000-01-03, DBMFSIM after), from the first session on or after `start` to `end`, on the sessions every needed series shares."""
+    futures (KMLMSIM until 2000-01-03, DBMFSIM after), from the first session on or after `start` to `end`, on the sessions every needed series shares. TBILL is CASH's level: the asset the T-bills exit and D0 hold."""
     f = C13.long_frame(px, upro_er=True)
     f["GLD"] = px["GLDSIM"]
     f = f.loc[pd.Timestamp(start):None if end is None else pd.Timestamp(end)]
@@ -79,7 +79,9 @@ def alone_frame(px: pd.DataFrame, start: str, end: str | None = None, need: tupl
         f["MF"] = (1 + C.splice_returns(kml, dbm, "2000-01-03")).cumprod()
         cols = [*cols, "MF"]
     f = f[sorted(set(cols), key=cols.index)]
-    return f / f.iloc[0]
+    f = f / f.iloc[0]
+    f[C.TBILL] = f["CASH"]
+    return f
 
 
 class Alone:
@@ -890,7 +892,7 @@ def figures(s: dict, extra: dict) -> None:
         xs, ys = [], []
         for w in (50, 60, 70, 80):
             xs.append(w), ys.append(d[f"{sid}_{w}"]["sharpe"])
-        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers", name={"D0": "cash", "D1": "managed futures", "D2": "gold", "D3": "gold with trend", "D4": "managed futures + gold"}[sid],
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers", name={"D0": "T-bills", "D1": "managed futures", "D2": "gold", "D3": "gold with trend", "D4": "managed futures + gold"}[sid],
                                  line=dict(dash=charts.DASHES[i], color=charts.LIGHT[i], width=2), marker=dict(symbol=charts.SYMBOLS[i], size=10, color=charts.LIGHT[i])))
     fig.add_hline(y=d["TAT_alone"]["sharpe"], line_dash="dot", line_color="black", annotation_text="TAT alone", annotation_position="top left")
     fig.update_xaxes(title="share of the TAT in the slice, %", autorange="reversed")

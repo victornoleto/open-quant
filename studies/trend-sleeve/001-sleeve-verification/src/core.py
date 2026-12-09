@@ -27,6 +27,7 @@ STUDY = Path(__file__).resolve().parents[1]
 STUDIES = STUDY.parents[1]
 META = yaml.safe_load((STUDY / "meta.yaml").read_text())
 INITIAL = 10_000.0
+TBILL = "TBILL"          # CASHX (T-bills) held as an asset: the simulator keeps a column named CASH as uninvested money with no interest (study trend-sleeve/002 and portfolio/000 do the same)
 
 
 def _load(name: str, path: Path):
@@ -289,12 +290,12 @@ def iv_weight(ra: pd.Series, rb: pd.Series, window: int = 756) -> pd.Series:
 
 
 def diversifier_weights(on: pd.Series, slice_id: str, w_tat: pd.Series, gold_on: pd.Series) -> pd.DataFrame:
-    """Daily target weights of the TAT (`w_tat` of the portfolio: UPRO while `on` is 1, IEF while 0) beside the rest in one slice: D0 cash, D1 managed futures (MF), D2 gold (GLD), D3 gold
+    """Daily target weights of the TAT (`w_tat` of the portfolio: UPRO while `on` is 1, IEF while 0) beside the rest in one slice: D0 T-bills (CASHX), D1 managed futures (MF), D2 gold (GLD), D3 gold
     while `gold_on` is 1 and IEF otherwise, D4 half MF and half gold. `on` and `gold_on` are the states of the sessions on which the targets are held (already lagged)."""
     rest = 1 - w_tat
     w = pd.DataFrame({"UPRO": w_tat * on, "IEF": w_tat * (1 - on)})
     if slice_id == "D0":
-        w["CASH"] = rest
+        w[TBILL] = rest
     elif slice_id == "D1":
         w["MF"] = rest
     elif slice_id == "D2":

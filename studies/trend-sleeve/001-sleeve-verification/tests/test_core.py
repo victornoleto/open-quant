@@ -264,7 +264,7 @@ def test_diversifier_weights_put_the_tat_and_the_slice_in_the_registered_proport
     on.iloc[100:200] = 0
     gold_on = pd.Series(0, idx)
     gold_on.iloc[50:150] = 1
-    for slice_id, want in (("D0", {"CASH": 0.2}), ("D1", {"MF": 0.2}), ("D2", {"GLD": 0.2}), ("D4", {"MF": 0.1, "GLD": 0.1})):
+    for slice_id, want in (("D0", {C.TBILL: 0.2}), ("D1", {"MF": 0.2}), ("D2", {"GLD": 0.2}), ("D4", {"MF": 0.1, "GLD": 0.1})):
         w = C.diversifier_weights(on, slice_id, pd.Series(0.8, idx), gold_on)
         assert w["UPRO"].iloc[0] == pytest.approx(0.8) and w["IEF"].iloc[150] == pytest.approx(0.8)
         assert w.drop(columns=["UPRO", "IEF"]).iloc[0].to_dict() == pytest.approx(want)
@@ -275,6 +275,23 @@ def test_diversifier_weights_put_the_tat_and_the_slice_in_the_registered_proport
     assert d3.sum(axis=1).to_numpy() == pytest.approx(1.0)
     with pytest.raises(ValueError, match="slice"):
         C.diversifier_weights(on, "D9", pd.Series(0.8, idx), gold_on)
+
+
+def test_the_tbills_exit_and_the_d0_control_earn_cashx():
+    import run                                                                        # the study's run.py: the exit and the control are defined there and in core
+
+    n = 600
+    px = pd.DataFrame({"SPYSIM": walk(n, 1), "UPROSIM": walk(n, 2), "UPRO": walk(n, 2), "IEFSIM": walk(n, 3), "IEF": walk(n, 3), "GLDSIM": walk(n, 4)})
+    px["CASHX"] = 1.0002 ** np.arange(n)                                                # about 5% a year, no noise: a flat cash level would show at once
+    A = run.make_alone(px, pd.Series(0, px.index), "t", str(px.index[0].date()))        # the state is always off: the whole slice sits in its exit
+    want = A.f["CASH"].pct_change()
+    eq = A.curve(run.EXITS["SLICE_CASH"], cost=0.0)
+    assert eq.pct_change().iloc[2:].to_numpy() == pytest.approx(want.iloc[2:].to_numpy(), abs=1e-12)
+    assert eq.iloc[-1] > eq.iloc[0] * 1.05
+    w = C.diversifier_weights(pd.Series(1, A.idx), "D0", pd.Series(0.0, A.idx), pd.Series(0, A.idx))       # the TAT weight is 0: the whole portfolio is the control
+    nav = run.C13.portfolio_curve(w, A.f, 0.0, freq="M")
+    assert nav.pct_change().iloc[2:].to_numpy() == pytest.approx(want.iloc[2:].to_numpy(), abs=1e-12)
+    assert nav.iloc[-1] > nav.iloc[0] * 1.05
 
 
 def test_splice_returns_takes_the_first_series_until_the_cutover():
