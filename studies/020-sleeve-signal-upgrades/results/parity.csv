@@ -1,0 +1,328 @@
+step,cell,post,rebuilt,within,tolerance,note
+tat-dynamic-window map,SSO SMA200 in S: cagr,0.119,0.11759064661562713,True,0.005,
+tat-dynamic-window map,SSO SMA200 in S: max_drawdown,-0.444,-0.4514355044262403,True,0.02,
+tat-dynamic-window map,SSO SMA200 in S: sharpe,0.56,0.5336051505926551,True,0.05,
+tat-dynamic-window map,SSO SMA200 in P: cagr,0.12,0.12129103635263672,True,0.005,
+tat-dynamic-window map,SSO SMA200 in P: max_drawdown,-0.383,-0.38716123608344233,True,0.02,
+tat-dynamic-window map,SSO SMA200 in P: sharpe,0.64,0.627945026211664,True,0.05,
+tat-dynamic-window map,UPRO SMA200 in S: cagr,0.147921,0.1440154375678937,True,0.005,
+tat-dynamic-window map,UPRO SMA200 in S: max_drawdown,-0.578727,-0.5846415100524571,True,0.02,
+tat-dynamic-window map,UPRO SMA200 in S: sharpe,0.552247,0.5203596456504536,True,0.05,
+tat-dynamic-window map,UPRO SMA200 in P: cagr,0.128327,0.12896965671456528,True,0.005,
+tat-dynamic-window map,UPRO SMA200 in P: max_drawdown,-0.400407,-0.4047118724253211,True,0.02,
+tat-dynamic-window map,UPRO SMA200 in P: sharpe,0.634855,0.6233184194514968,True,0.05,
+tat-dynamic-window map,QLD SMA200 in S: cagr,0.119,0.11625841438098149,True,0.005,
+tat-dynamic-window map,QLD SMA200 in S: max_drawdown,-0.634,-0.6343056573967355,True,0.02,
+tat-dynamic-window map,QLD SMA200 in S: sharpe,0.48,0.44756337448636424,True,0.05,
+tat-dynamic-window map,QLD SMA200 in P: cagr,0.123,0.12426731954469063,True,0.005,
+tat-dynamic-window map,QLD SMA200 in P: max_drawdown,-0.422,-0.4230064547618937,True,0.02,
+tat-dynamic-window map,QLD SMA200 in P: sharpe,0.63,0.6140852296659077,True,0.05,
+tat-dynamic-window map,TQQQ SMA200 in S: cagr,0.126,0.11865642797548404,False,0.005,
+tat-dynamic-window map,TQQQ SMA200 in S: max_drawdown,-0.829,-0.8298874448801028,True,0.02,
+tat-dynamic-window map,TQQQ SMA200 in S: sharpe,0.48,0.4365940081643406,True,0.05,
+tat-dynamic-window map,TQQQ SMA200 in P: cagr,0.132,0.13224013701510895,True,0.005,
+tat-dynamic-window map,TQQQ SMA200 in P: max_drawdown,-0.453,-0.45446302072980116,True,0.02,
+tat-dynamic-window map,TQQQ SMA200 in P: sharpe,0.61,0.5977513443169292,True,0.05,
+tat-dynamic-window map,SPY>TQQQ SMA200 in S: cagr,0.149,0.13857503557529993,False,0.005,
+tat-dynamic-window map,SPY>TQQQ SMA200 in S: max_drawdown,-0.861,-0.8615951117856535,True,0.02,
+tat-dynamic-window map,SPY>TQQQ SMA200 in S: sharpe,0.52,0.47523100601755974,True,0.05,
+tat-dynamic-window map,SPY>TQQQ SMA200 in P: cagr,0.136,0.13626689665577763,True,0.005,
+tat-dynamic-window map,SPY>TQQQ SMA200 in P: max_drawdown,-0.463,-0.46422854569613037,True,0.02,
+tat-dynamic-window map,SPY>TQQQ SMA200 in P: sharpe,0.63,0.6142071805083988,True,0.05,
+tat-dynamic-window map,UPRO SMA50 in S: Sharpe,0.3,0.26583689393620014,True,0.05,
+tat-dynamic-window map,UPRO SMA100 in S: Sharpe,0.36,0.3253899575604088,True,0.05,
+tat-dynamic-window map,UPRO SMA150 in S: Sharpe,0.43,0.3966903827371096,True,0.05,
+tat-dynamic-window map,UPRO SMA200 in S: Sharpe,0.55,0.5203596456504536,True,0.05,
+tat-dynamic-window map,UPRO SMA225 in S: Sharpe,0.47,0.44102018569661494,True,0.05,
+tat-dynamic-window directions,direction A in P: median_d_sharpe,-0.017601,-0.018043076995497342,True,0.05,
+tat-dynamic-window directions,direction A in P: median_d_cagr,-0.00245,-0.002254535654706363,True,0.002,
+tat-dynamic-window directions,direction A in P: share_positive,0.12,0.12,True,0.05,
+tat-dynamic-window directions,direction A in P: spa_p,0.792,0.8358,True,0.1,
+tat-dynamic-window directions,direction B in P: median_d_sharpe,-0.02857,-0.028901426923939932,True,0.05,
+tat-dynamic-window directions,direction B in P: median_d_cagr,-0.005168,-0.004660820737648657,True,0.002,
+tat-dynamic-window directions,direction B in P: share_positive,0.0,0.0,True,0.05,
+tat-dynamic-window directions,direction B in P: spa_p,1.0,1.0,True,0.1,
+tat-dynamic-window SPA,the 49 cells against the base: SPA p,0.8184,0.4788,False,0.1,
+tat-dynamic-window SPA,the 45 variants against the base: SPA p,0.8564,0.5312,False,0.1,
+tat-dynamic-window gates,the most gates (of 7) any variant passes,3.0,3.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-dynamic-window gates,PBO over the 45 and the base,0.66,0.8124320124320125,False,0.1,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-dynamic-window VIX,share of sessions with the VIX above its 90th percentile on which the base is off,0.77,0.8775510204081632,False,0.05,
+tat-sleeve-upgrade TAT,MAIN: cagr,0.147921,0.1440154375678937,True,0.005,
+tat-sleeve-upgrade TAT,MAIN: sortino,0.856643,0.8032363819710908,True,0.08,
+tat-sleeve-upgrade TAT,MAIN: sharpe,0.552247,0.5203596456504536,True,0.05,
+tat-sleeve-upgrade TAT,MAIN: max_drawdown,-0.578727,-0.5846415100524571,True,0.02,
+tat-sleeve-upgrade TAT,LONG: cagr,0.166398,0.16257549022748474,True,0.005,
+tat-sleeve-upgrade TAT,LONG: sortino,0.83069,0.8205722167753681,True,0.08,
+tat-sleeve-upgrade TAT,LONG: sharpe,0.539079,0.5319159011839301,True,0.05,
+tat-sleeve-upgrade TAT,LONG: max_drawdown,-0.616016,-0.601659827144301,True,0.02,
+tat-sleeve-upgrade TAT,OOS: cagr,0.133985,0.12645327442668108,False,0.005,
+tat-sleeve-upgrade TAT,OOS: sortino,0.569058,0.5224179054136538,True,0.08,
+tat-sleeve-upgrade TAT,OOS: sharpe,0.381276,0.35191424330791127,True,0.05,
+tat-sleeve-upgrade TAT,OOS: max_drawdown,-0.799114,-0.7993274105634679,True,0.02,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: cagr,0.103056,0.0978104058004352,False,0.005,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: sortino,1.14834,1.0155829501230604,False,0.08,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: sharpe,0.703615,0.6338421360678737,False,0.05,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: max_drawdown,-0.240428,-0.2291619820228029,True,0.02,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: d_cagr,-0.044864,-0.04034696990108187,False,0.002,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: p_cagr,0.1656,0.1866,True,0.1,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: d_sortino,0.291697,0.21234656815196962,True,0.08,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: p_sortino,0.8846,0.8166,True,0.1,
+tat-sleeve-upgrade TAT+MFGLD-IV,MAIN: d_mdd,0.338299,0.3554795280296542,True,0.02,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: cagr,0.097089,0.0987832020042978,True,0.005,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: sortino,0.916488,0.945036325404783,True,0.08,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: sharpe,0.575178,0.5879581255971541,True,0.05,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: max_drawdown,-0.252105,-0.2536378407455062,True,0.02,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: d_cagr,-0.069309,-0.054832826004292096,False,0.002,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: p_cagr,0.065,0.0802,True,0.1,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: d_sortino,0.085798,0.12446410862941493,True,0.08,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: p_sortino,0.67,0.7244,True,0.1,
+tat-sleeve-upgrade TAT+MFGLD-IV,LONG: d_mdd,0.363911,0.3480219863987948,True,0.02,
+tat-sleeve-upgrade TAT+MFGLD-IV,gates passed (of 7),3.0,2.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: cagr,0.12369,0.12386919754323156,True,0.005,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: sortino,1.016993,0.9921738113924702,True,0.08,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: sharpe,0.646785,0.6307795401743407,True,0.05,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: max_drawdown,-0.315037,-0.31553258320185873,True,0.02,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: d_cagr,-0.024231,-0.017591803446227766,False,0.002,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: p_cagr,0.2076,0.2834,True,0.1,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: d_sortino,0.160351,0.18893742942137937,True,0.08,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: p_sortino,0.9372,0.9694,True,0.1,
+tat-sleeve-upgrade TAT50+MFGLD50,MAIN: d_mdd,0.26369,0.2691089268505984,True,0.02,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: cagr,0.129938,0.13004339481806682,True,0.005,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: sortino,0.943512,0.9506503370012489,True,0.08,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: sharpe,0.603709,0.6048621946675823,True,0.05,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: max_drawdown,-0.317857,-0.31553665170346323,True,0.02,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: d_cagr,-0.03646,-0.027962766048740078,False,0.002,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: p_cagr,0.128,0.1368,True,0.1,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: d_sortino,0.112822,0.13007812022588083,True,0.08,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: p_sortino,0.9246,0.9428,True,0.1,
+tat-sleeve-upgrade TAT50+MFGLD50,LONG: d_mdd,0.298159,0.28612317544083776,True,0.02,
+tat-sleeve-upgrade TAT50+MFGLD50,gates passed (of 7),3.0,2.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-sleeve-upgrade SSO,MAIN: cagr,0.119027,0.11759064661562713,True,0.005,
+tat-sleeve-upgrade SSO,MAIN: sortino,0.851474,0.8130816006871854,True,0.08,
+tat-sleeve-upgrade SSO,MAIN: sharpe,0.558564,0.5336051505926551,True,0.05,
+tat-sleeve-upgrade SSO,MAIN: max_drawdown,-0.44403,-0.4514355044262403,True,0.02,
+tat-sleeve-upgrade SSO,MAIN: d_cagr,-0.028893,-0.023074334688091006,False,0.002,
+tat-sleeve-upgrade SSO,MAIN: p_cagr,0.079,0.136,True,0.1,
+tat-sleeve-upgrade SSO,MAIN: d_sortino,-0.005168,0.009845218716094561,True,0.08,
+tat-sleeve-upgrade SSO,MAIN: p_sortino,0.4486,0.6854,False,0.1,
+tat-sleeve-upgrade SSO,MAIN: d_mdd,0.134697,0.13320600562621682,True,0.02,
+tat-sleeve-upgrade SSO,LONG: cagr,0.136046,0.134477860266774,True,0.005,
+tat-sleeve-upgrade SSO,LONG: sortino,0.824465,0.82779549242033,True,0.08,
+tat-sleeve-upgrade SSO,LONG: sharpe,0.544112,0.5435586391102561,True,0.05,
+tat-sleeve-upgrade SSO,LONG: max_drawdown,-0.44403,-0.45143550442624014,True,0.02,
+tat-sleeve-upgrade SSO,LONG: d_cagr,-0.030351,-0.024151114056040812,False,0.002,
+tat-sleeve-upgrade SSO,LONG: p_cagr,0.0554,0.0734,True,0.1,
+tat-sleeve-upgrade SSO,LONG: d_sortino,-0.006225,0.007223275644961946,True,0.08,
+tat-sleeve-upgrade SSO,LONG: p_sortino,0.4016,0.6824,False,0.1,
+tat-sleeve-upgrade SSO,LONG: d_mdd,0.171986,0.15022432271806085,False,0.02,
+tat-sleeve-upgrade SSO,OOS: cagr,0.132559,0.12645016551796084,False,0.005,
+tat-sleeve-upgrade SSO,OOS: sortino,0.553804,0.502271146834262,True,0.08,
+tat-sleeve-upgrade SSO,OOS: sharpe,0.377288,0.34443039686418064,True,0.05,
+tat-sleeve-upgrade SSO,OOS: max_drawdown,-0.603905,-0.6044565919444167,True,0.02,
+tat-sleeve-upgrade SSO,OOS: d_cagr,-0.001427,-2.7594369056209066e-06,True,0.002,
+tat-sleeve-upgrade SSO,OOS: p_cagr,0.4424,0.492,True,0.1,
+tat-sleeve-upgrade SSO,OOS: d_sortino,-0.015254,-0.020146758579391855,True,0.08,
+tat-sleeve-upgrade SSO,OOS: p_sortino,0.2538,0.1796,True,0.1,
+tat-sleeve-upgrade SSO,OOS: d_mdd,0.195209,0.1948708186190512,True,0.02,
+tat-sleeve-upgrade SSO,gates passed (of 7),3.0,2.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-sleeve-upgrade MACRO,MAIN: cagr,0.1641,0.16021186226317874,True,0.005,
+tat-sleeve-upgrade MACRO,MAIN: sortino,0.930885,0.8770754003813779,True,0.08,
+tat-sleeve-upgrade MACRO,MAIN: sharpe,0.594804,0.5630922572584216,True,0.05,
+tat-sleeve-upgrade MACRO,MAIN: max_drawdown,-0.536675,-0.5384956002997426,True,0.02,
+tat-sleeve-upgrade MACRO,MAIN: d_cagr,0.01618,0.014142567873544013,False,0.002,
+tat-sleeve-upgrade MACRO,MAIN: p_cagr,0.9914,0.994,True,0.1,
+tat-sleeve-upgrade MACRO,MAIN: d_sortino,0.074242,0.07383901841028706,True,0.08,
+tat-sleeve-upgrade MACRO,MAIN: p_sortino,0.9856,0.9902,True,0.1,
+tat-sleeve-upgrade MACRO,MAIN: d_mdd,0.042052,0.04614590975271449,True,0.02,
+tat-sleeve-upgrade MACRO,LONG: cagr,0.185773,0.18176444576251272,True,0.005,
+tat-sleeve-upgrade MACRO,LONG: sortino,0.918348,0.9038173173838709,True,0.08,
+tat-sleeve-upgrade MACRO,LONG: sharpe,0.590955,0.5809180961279338,True,0.05,
+tat-sleeve-upgrade MACRO,LONG: max_drawdown,-0.552824,-0.5556761309633425,True,0.02,
+tat-sleeve-upgrade MACRO,LONG: d_cagr,0.019376,0.016493483567597472,False,0.002,
+tat-sleeve-upgrade MACRO,LONG: p_cagr,0.9994,0.999,True,0.1,
+tat-sleeve-upgrade MACRO,LONG: d_sortino,0.087658,0.08324510060850288,True,0.08,
+tat-sleeve-upgrade MACRO,LONG: p_sortino,0.9978,0.9982,True,0.1,
+tat-sleeve-upgrade MACRO,LONG: d_mdd,0.063192,0.045983696180958544,True,0.02,
+tat-sleeve-upgrade MACRO,OOS: cagr,0.149911,0.14253157108786607,False,0.005,
+tat-sleeve-upgrade MACRO,OOS: sortino,0.627667,0.5808801950168246,True,0.08,
+tat-sleeve-upgrade MACRO,OOS: sharpe,0.417285,0.388511198922788,True,0.05,
+tat-sleeve-upgrade MACRO,OOS: max_drawdown,-0.783088,-0.7867229621530314,True,0.02,
+tat-sleeve-upgrade MACRO,OOS: d_cagr,0.015926,0.014270921163686431,True,0.002,
+tat-sleeve-upgrade MACRO,OOS: p_cagr,0.9772,0.9848,True,0.1,
+tat-sleeve-upgrade MACRO,OOS: d_sortino,0.058609,0.05846228960317079,True,0.08,
+tat-sleeve-upgrade MACRO,OOS: p_sortino,0.971,0.9802,True,0.1,
+tat-sleeve-upgrade MACRO,OOS: d_mdd,0.016026,0.012604448410436508,True,0.02,
+tat-sleeve-upgrade MACRO,gates passed (of 7),5.0,4.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: cagr,0.105866,0.10056531292290272,False,0.005,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: sortino,1.188221,1.051412722307058,False,0.08,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: sharpe,0.725107,0.6539322587640671,False,0.05,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: max_drawdown,-0.240396,-0.22908015131343462,True,0.02,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: d_cagr,-0.042055,-0.03794129189980642,False,0.002,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: p_cagr,0.1812,0.2076,True,0.1,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: d_sortino,0.331579,0.24817634033596714,False,0.08,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: p_sortino,0.9028,0.8426,True,0.1,
+tat-sleeve-upgrade MACRO+MFGLD-IV,MAIN: d_mdd,0.338332,0.3555613587390225,True,0.02,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: cagr,0.100104,0.10172885017708812,True,0.005,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: sortino,0.962872,0.9831170800808133,True,0.08,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: sharpe,0.602266,0.6103287059414452,True,0.05,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: max_drawdown,-0.267469,-0.26895052467150693,True,0.02,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: d_cagr,-0.066294,-0.05230083665333942,False,0.002,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: p_cagr,0.0798,0.0922,True,0.1,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: d_sortino,0.132182,0.16254486330544526,True,0.08,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: p_sortino,0.734,0.7718,True,0.1,
+tat-sleeve-upgrade MACRO+MFGLD-IV,LONG: d_mdd,0.348547,0.33270930247279407,True,0.02,
+tat-sleeve-upgrade MACRO+MFGLD-IV,gates passed (of 7),3.0,2.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-sleeve-upgrade SPY>TQQQ,MAIN: cagr,0.149064,0.13857503557529993,False,0.005,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: sortino,0.811405,0.7331012450617397,True,0.08,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: sharpe,0.519211,0.47523100601755974,True,0.05,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: max_drawdown,-0.860563,-0.8615951117856535,True,0.02,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: d_cagr,0.001143,-0.004750555553275311,False,0.002,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: p_cagr,0.5678,0.4816,True,0.1,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: d_sortino,-0.045238,-0.07013513690935114,True,0.08,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: p_sortino,0.4406,0.3784,True,0.1,
+tat-sleeve-upgrade SPY>TQQQ,MAIN: d_mdd,-0.281836,-0.2769536017331964,True,0.02,
+tat-sleeve-upgrade SPY>TQQQ,LONG: cagr,0.22264,0.2133306663396177,False,0.005,
+tat-sleeve-upgrade SPY>TQQQ,LONG: sortino,0.9826,0.956886953317631,True,0.08,
+tat-sleeve-upgrade SPY>TQQQ,LONG: sharpe,0.582194,0.5691513753826389,True,0.05,
+tat-sleeve-upgrade SPY>TQQQ,LONG: max_drawdown,-0.860563,-0.8615951117856993,True,0.02,
+tat-sleeve-upgrade SPY>TQQQ,LONG: d_cagr,0.056242,0.043625176887248235,False,0.002,
+tat-sleeve-upgrade SPY>TQQQ,LONG: p_cagr,0.851,0.8228,True,0.1,
+tat-sleeve-upgrade SPY>TQQQ,LONG: d_sortino,0.15191,0.1363147365422629,True,0.08,
+tat-sleeve-upgrade SPY>TQQQ,LONG: p_sortino,0.7948,0.7642,True,0.1,
+tat-sleeve-upgrade SPY>TQQQ,LONG: d_mdd,-0.244547,-0.25993528464139826,True,0.02,
+tat-sleeve-upgrade SPY>TQQQ,gates passed (of 7),2.0,1.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: cagr,0.165099,0.1548844294066143,False,0.005,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: sortino,0.86289,0.7844065977435771,True,0.08,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: sharpe,0.548575,0.5051437043229825,True,0.05,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: max_drawdown,-0.860563,-0.8615951117856535,True,0.02,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: d_cagr,0.017179,0.009490725896669557,False,0.002,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: p_cagr,0.6728,0.5858,True,0.1,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: d_sortino,0.006247,-0.01882978422751369,True,0.08,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: p_sortino,0.5612,0.5026,True,0.1,
+tat-sleeve-upgrade MACRO-TQQQ,MAIN: d_mdd,-0.281836,-0.2769536017331964,True,0.02,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: cagr,0.243118,0.23388270294576574,False,0.005,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: sortino,1.044694,1.0162729832300783,True,0.08,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: sharpe,0.61517,0.6007097160012007,True,0.05,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: max_drawdown,-0.860563,-0.8615951117856993,True,0.02,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: d_cagr,0.076721,0.06128971918878069,False,0.002,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: p_cagr,0.9206,0.9046,True,0.1,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: d_sortino,0.214004,0.19570076645471024,True,0.08,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: p_sortino,0.866,0.8442,True,0.1,
+tat-sleeve-upgrade MACRO-TQQQ,LONG: d_mdd,-0.244547,-0.25993528464139826,True,0.02,
+tat-sleeve-upgrade MACRO-TQQQ,gates passed (of 7),2.0,1.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+tat-sleeve-upgrade MACRO-UPRO,MAIN: cagr,0.192555,0.18842981917863888,True,0.005,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: sortino,1.015666,0.9617745051581287,True,0.08,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: sharpe,0.635766,0.6065322366879242,True,0.05,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: max_drawdown,-0.6401,-0.6401425329365977,True,0.02,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: d_cagr,0.044635,0.038781733195986684,False,0.002,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: p_cagr,0.9654,0.9644,True,0.1,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: d_sortino,0.159024,0.15853812318703786,True,0.08,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: p_sortino,0.8868,0.8832,True,0.1,
+tat-sleeve-upgrade MACRO-UPRO,MAIN: d_mdd,-0.061373,-0.055501022884140605,True,0.02,
+tat-sleeve-upgrade MACRO-UPRO,LONG: cagr,0.222845,0.2172526224858253,False,0.005,
+tat-sleeve-upgrade MACRO-UPRO,LONG: sortino,1.04579,1.0181849555359108,True,0.08,
+tat-sleeve-upgrade MACRO-UPRO,LONG: sharpe,0.657636,0.6426364031819767,True,0.05,
+tat-sleeve-upgrade MACRO-UPRO,LONG: max_drawdown,-0.6401,-0.6401425329365977,True,0.02,
+tat-sleeve-upgrade MACRO-UPRO,LONG: d_cagr,0.056448,0.046996127598037944,False,0.002,
+tat-sleeve-upgrade MACRO-UPRO,LONG: p_cagr,0.9958,0.9918,True,0.1,
+tat-sleeve-upgrade MACRO-UPRO,LONG: d_sortino,0.2151,0.19761273876054275,True,0.08,
+tat-sleeve-upgrade MACRO-UPRO,LONG: p_sortino,0.9628,0.9638,True,0.1,
+tat-sleeve-upgrade MACRO-UPRO,LONG: d_mdd,-0.024084,-0.038482705792296734,True,0.02,
+tat-sleeve-upgrade MACRO-UPRO,OOS: cagr,0.17495,0.16576864164418104,False,0.005,
+tat-sleeve-upgrade MACRO-UPRO,OOS: sortino,0.715093,0.6630439075522112,True,0.08,
+tat-sleeve-upgrade MACRO-UPRO,OOS: sharpe,0.464466,0.43350529417097755,True,0.05,
+tat-sleeve-upgrade MACRO-UPRO,OOS: max_drawdown,-0.803856,-0.8043751991972387,True,0.02,
+tat-sleeve-upgrade MACRO-UPRO,OOS: d_cagr,0.040964,0.03489583154139603,False,0.002,
+tat-sleeve-upgrade MACRO-UPRO,OOS: p_cagr,0.933,0.9362,True,0.1,
+tat-sleeve-upgrade MACRO-UPRO,OOS: d_sortino,0.146035,0.14062600213855736,True,0.08,
+tat-sleeve-upgrade MACRO-UPRO,OOS: p_sortino,0.9142,0.9262,True,0.1,
+tat-sleeve-upgrade MACRO-UPRO,OOS: d_mdd,-0.004742,-0.005047788633770756,True,0.02,
+tat-sleeve-upgrade MACRO-UPRO,gates passed (of 7),4.0,4.0,True,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+octa-k6-diversifier QLD_d0,octa: cagr,0.137109,0.14140271328686427,True,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,octa: max_drawdown,-0.607557,-0.6053326218821395,True,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,octa: sharpe,0.546001,0.524307375121803,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,D4_IV36: cagr,0.104624,0.10381937547094576,True,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,D4_IV36: max_drawdown,-0.220146,-0.23045368880967365,True,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,D4_IV36: sharpe,0.723956,0.6491830646881042,False,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,D0_50_sharpe,0.519387,0.49698740462405044,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,D4_50_sharpe,0.655914,0.6346126343719038,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,octa_long_sharpe,0.634838,0.644120348914189,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,D4_IV36_long_sharpe,0.662951,0.663968505001811,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,P(D4_IV36 Sharpe above Octa + T-bills),0.9812,0.995,True,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,gates passed (of 7),3.0,5.0,False,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+octa-k6-diversifier QLD_d0,P(D4_IV36 Sharpe above the slice alone),0.8848,0.7666,False,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,Sharpe gap to the slice alone,0.104951,0.0625946374445272,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d0,mean Octa weight of IV36,0.2571,0.2970047946359191,True,0.1,
+octa-k6-diversifier QLD_d0,the recommendation is D4_IV36 (1 = yes),1.0,1.0,True,0.1,
+octa-k6-diversifier QLD_d1,octa: cagr,0.082128,0.08121250275290004,True,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,octa: max_drawdown,-0.671557,-0.670233249326326,True,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,octa: sharpe,0.368355,0.3441873037729804,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,D4_IV36: cagr,0.088695,0.08660111394333402,True,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,D4_IV36: max_drawdown,-0.247553,-0.2469303162568891,True,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,D4_IV36: sharpe,0.602703,0.5405310398262649,False,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,D0_50_sharpe,0.351546,0.3266627042101538,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,D4_50_sharpe,0.509801,0.48670913972709556,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,octa_long_sharpe,0.428385,0.4364376530481574,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,D4_IV36_long_sharpe,0.510685,0.5127587883837361,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,P(D4_IV36 Sharpe above Octa + T-bills),0.9944,0.9988,True,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,gates passed (of 7),3.0,5.0,False,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+octa-k6-diversifier QLD_d1,P(D4_IV36 Sharpe above the slice alone),0.45,0.3472,False,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,Sharpe gap to the slice alone,-0.016302,-0.04605738741731202,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier QLD_d1,mean Octa weight of IV36,0.2569,0.2969324642229532,True,0.1,
+octa-k6-diversifier QLD_d1,the recommendation is D4_IV36 (1 = yes),1.0,1.0,True,0.1,
+octa-k6-diversifier TQQQ_d0,octa: cagr,0.171306,0.17654973715002462,False,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,octa: max_drawdown,-0.670887,-0.6697003933010318,True,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,octa: sharpe,0.577112,0.547053323829932,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,D4_IV36: cagr,0.114062,0.11029322615619087,True,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,D4_IV36: max_drawdown,-0.225507,-0.3234396098593737,False,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,D4_IV36: sharpe,0.744207,0.6179729388925911,False,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,D0_50_sharpe,0.550016,0.5199739389209622,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,D4_50_sharpe,0.656403,0.6280649062492121,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,octa_long_sharpe,0.657224,0.663300022644435,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,D4_IV36_long_sharpe,0.671783,0.6720115444508147,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,P(D4_IV36 Sharpe above Octa + T-bills),0.9788,0.9968,True,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,gates passed (of 7),3.0,5.0,False,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+octa-k6-diversifier TQQQ_d0,P(D4_IV36 Sharpe above the slice alone),0.9204,0.6624,False,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,Sharpe gap to the slice alone,0.125202,0.031384511649014124,False,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d0,mean Octa weight of IV36,0.2019,0.2467947340724653,True,0.1,
+octa-k6-diversifier TQQQ_d0,the recommendation is D4_IV36 (1 = yes),1.0,0.0,False,0.1,
+octa-k6-diversifier TQQQ_d1,octa: cagr,0.088703,0.08767317566194643,True,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,octa: max_drawdown,-0.753329,-0.7523361244355649,True,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,octa: sharpe,0.388054,0.3588200983886506,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,D4_IV36: cagr,0.095978,0.0900661326515808,False,0.005,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,D4_IV36: max_drawdown,-0.26222,-0.3423950749285267,False,0.02,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,D4_IV36: sharpe,0.617456,0.5103704907303505,False,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,D0_50_sharpe,0.370708,0.34036388830835645,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,D4_50_sharpe,0.493343,0.4656556883828947,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,octa_long_sharpe,0.43875,0.4443588301339092,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,D4_IV36_long_sharpe,0.496807,0.49799402854353675,True,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,P(D4_IV36 Sharpe above Octa + T-bills),0.995,0.9994,True,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,gates passed (of 7),3.0,5.0,False,1.0,the gates of the portfolio's difference curve; the legacy's PBO and DSR used its own n
+octa-k6-diversifier TQQQ_d1,P(D4_IV36 Sharpe above the slice alone),0.5026,0.2754,False,0.1,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,Sharpe gap to the slice alone,-0.001549,-0.0762179365132265,False,0.05,the legacy's Octa study taxed with same_year_usd; here the final liquidation
+octa-k6-diversifier TQQQ_d1,mean Octa weight of IV36,0.2018,0.2466605654109254,True,0.1,
+octa-k6-diversifier TQQQ_d1,the recommendation is D4_IV36 (1 = yes),1.0,1.0,True,0.1,
+octa-k6-diversifier calibration,QLD: cagr,0.305597,0.3054419418787373,True,0.005,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier calibration,QLD: max_drawdown,-0.586024,-0.5860239613443995,True,0.02,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier calibration,QLD: daily_sharpe_rf0,0.958789,0.9583869740779004,True,0.05,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier calibration,TQQQ: cagr,0.381583,0.38141962770945237,True,0.005,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier calibration,TQQQ: max_drawdown,-0.649677,-0.6496773177033868,True,0.02,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier calibration,TQQQ: daily_sharpe_rf0,0.923567,0.9232681783330016,True,0.05,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier margin,switches a year,21.688811,21.66674297924298,True,1.0,
+octa-k6-diversifier margin,switches under 0.25% of slack,0.236707,0.22126929674099485,True,0.05,
+octa-k6-diversifier margin,switches under 0.50% of slack,0.437393,0.4202401372212693,True,0.05,
+octa-k6-diversifier correlation,"QLD one session later, D1: corr",0.16,0.15449246023475988,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D1: corr36_min",-0.537,-0.5342659265393352,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D1: corr36_max",0.623,0.6212946468850967,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D2: corr",0.199,0.20316029866223945,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D2: corr36_min",-0.184,-0.1773465653817616,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D2: corr36_max",0.413,0.4102650614884496,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D3: corr",0.194,0.20065154601938712,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D3: corr36_min",-0.117,-0.11319534257652827,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D3: corr36_max",0.451,0.4504782520741467,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D4: corr",0.233,0.233605125382833,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D4: corr36_min",-0.284,-0.2534965814415189,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D4: corr36_max",0.598,0.5988541348395011,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D5: corr",0.561,0.5669811332455623,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D5: corr36_min",0.344,0.3481925711014368,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
+octa-k6-diversifier correlation,"QLD one session later, D5: corr36_max",0.829,0.8302182654728303,True,0.1,"the legacy used series it downloaded; here the store's simulated QQQ, ZROZ and DBMF"
