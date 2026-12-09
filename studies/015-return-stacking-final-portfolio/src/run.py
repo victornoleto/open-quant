@@ -440,21 +440,35 @@ def long_funds(px: pd.DataFrame, start: str, end: str | None, k: float) -> pd.Da
     return f / f.iloc[0]
 
 
-def recheck(S: FS, funds: pd.DataFrame, px: pd.DataFrame, cpi_cagr: float, lev: float, cells: list, t0: float) -> dict:
-    """The re-check scenarios on FINAL: the windows, the long simulations, the global index, the gold at -9.1% real, the co-fall of gold and trend, SPY levered to the volatility."""
+def window_edges(S: FS) -> dict:
+    """The edge of FINAL (after tax) over SPY in the full window of `S`, from 2003, to 2019, to 2021 and without 2008."""
     fin, spy = S.curve("FINAL", tax=TAX), S.curve("SPY")
-    out = {"windows": {"full": edge(fin, spy)}}
+    out = {"full": edge(fin, spy)}
     s03 = S.sliced(BARS["windows_recheck"]["start_2003"])
-    out["windows"]["start_2003"] = edge(s03.curve("FINAL", tax=TAX), s03.curve("SPY"))
+    out["start_2003"] = edge(s03.curve("FINAL", tax=TAX), s03.curve("SPY"))
     for tag in ("end_2019", "end_2021"):
         cut = pd.Timestamp(BARS["windows_recheck"][tag])
         a, b = fin.loc[:cut], spy.loc[:cut]
-        out["windows"][tag] = edge(a / a.iloc[0], b / b.iloc[0])
-    out["windows"]["without_2008"] = ex_year(fin, spy, 2008)
-    edges = [out["windows"][k]["edge"] for k in ("start_2003", "end_2019", "end_2021", "without_2008")]
-    out["windows"]["edge_range"] = [min(edges), max(edges)]
+        out[tag] = edge(a / a.iloc[0], b / b.iloc[0])
+    out["without_2008"] = ex_year(fin, spy, 2008)
+    edges = [out[k]["edge"] for k in ("start_2003", "end_2019", "end_2021", "without_2008")]
+    out["edge_range"] = [min(edges), max(edges)]
+    return out
+
+
+def parity_frame(frame: pd.DataFrame, px: pd.DataFrame, lev: float, tag: str) -> FS:
+    """`frame` cut at the end of the post's window and rebased, as a setup: the re-check cells that the post prints are compared on its window, not on the base one."""
+    f = frame.loc[:PARITY_END]
+    return FS(tag, f / f.iloc[0], px, False, lev)
+
+
+def recheck(S: FS, Pf: FS, funds: pd.DataFrame, px: pd.DataFrame, cpi_cagr: float, lev: float, cells: list, t0: float) -> dict:
+    """The re-check scenarios on FINAL: the windows, the long simulations, the global index, the gold at -9.1% real, the co-fall of gold and trend, SPY levered to the volatility.
+    The base window is what the report shows; the cells compared with the post are computed on its window (`Pf`) and listed under `*_parity`."""
+    fin, spy = S.curve("FINAL", tax=TAX), S.curve("SPY")
+    out = {"windows": window_edges(S), "windows_parity": window_edges(Pf)}
     for k in ("start_2003", "end_2019", "end_2021", "without_2008"):
-        range_cell(cells, "recheck", f"edge {k}", 0.062, 0.071, out["windows"][k]["edge"], 0.01)
+        range_cell(cells, "recheck", f"edge {k}", 0.062, 0.071, out["windows_parity"][k]["edge"], 0.01)
     tick("recheck windows", t0)
 
     out["long"] = {}
@@ -472,26 +486,32 @@ def recheck(S: FS, funds: pd.DataFrame, px: pd.DataFrame, cpi_cagr: float, lev: 
     tick("recheck long", t0)
 
     vt = C.load_008().load_004().build_vt(px, float(yaml.safe_load((STUDY.parent / "008-ex-us-rolling-windows" / "meta.yaml").read_text())["datasets"]["vt_proxy"]["us_weight"]))
+    vt_all = vt
     vt = vt.reindex(S.idx).ffill()
     vt = vt / vt.iloc[0]
     out["vt"] = {"vt_cagr": cagr_of(vt), "edge_vs_vt": cagr_of(fin) - cagr_of(vt), "vt_max_drawdown": mdd_of(vt), "spy_edge_vs_vt": cagr_of(spy) - cagr_of(vt)}
-    R13.cell(cells, "recheck", "edge over VT", 0.082, out["vt"]["edge_vs_vt"], 0.01)
+    vp = vt_all.reindex(Pf.idx).ffill()
+    vp = vp / vp.iloc[0]
+    out["vt"]["edge_vs_vt_parity"] = cagr_of(Pf.curve("FINAL", tax=TAX)) - cagr_of(vp)
+    R13.cell(cells, "recheck", "edge over VT", 0.082, out["vt"]["edge_vs_vt_parity"], 0.01)
 
-    out["scenarios"] = {}
+    out["scenarios"], out["scenarios_parity"] = {}, {}
     for kind in ("gold_real", "co_fall", "co_fall_zero"):
-        F = FS(kind, extended(scenario_funds(funds_base(funds), px, cpi_cagr, kind), px, META["costs"]["er"]["JPFP"])[0], px, False, lev)
-        e = edge(F.curve("FINAL", tax=TAX), F.curve("SPY"))
-        out["scenarios"][kind] = {**e, "headline_net": head(F.curve("FINAL", tax=TAX), F.cash)}
-    R13.cell(cells, "recheck", "gold at -9.1% real: CAGR", 0.085, out["scenarios"]["gold_real"]["cagr"], 0.01)
-    R13.cell(cells, "recheck", "gold at -9.1% real: max drawdown", -0.46, out["scenarios"]["gold_real"]["max_drawdown"], TOL["max_drawdown"])
-    range_cell(cells, "recheck", "co-fall: max drawdown", -0.51, -0.49, min(out["scenarios"][k]["max_drawdown"] for k in ("co_fall", "co_fall_zero")), TOL["max_drawdown"])
+        frame = extended(scenario_funds(funds_base(funds), px, cpi_cagr, kind), px, META["costs"]["er"]["JPFP"])[0]
+        for key, F in (("scenarios", FS(kind, frame, px, False, lev)), ("scenarios_parity", parity_frame(frame, px, lev, kind + "_parity"))):
+            out[key][kind] = {**edge(F.curve("FINAL", tax=TAX), F.curve("SPY")), "headline_net": head(F.curve("FINAL", tax=TAX), F.cash)}
+    sp = out["scenarios_parity"]
+    R13.cell(cells, "recheck", "gold at -9.1% real: CAGR", 0.085, sp["gold_real"]["cagr"], 0.01)
+    R13.cell(cells, "recheck", "gold at -9.1% real: max drawdown", -0.46, sp["gold_real"]["max_drawdown"], TOL["max_drawdown"])
+    range_cell(cells, "recheck", "co-fall: max drawdown", -0.51, -0.49, min(sp[k]["max_drawdown"] for k in ("co_fall", "co_fall_zero")), TOL["max_drawdown"])
     tick("recheck scenarios", t0)
 
     pre, lv = S.curve("FINAL"), S.curve("SPY_LEV")
     boot = R13.cagr_bootstrap(pre, lv, BOOT["paths"], BOOT["mean_block_months"], SEED)
-    out["levered_spy"] = {"leverage": lev, "levered": head(lv, S.cash), "final_pre": head(pre, S.cash), "p_final_above": boot["p_above"]}
-    R13.cell(cells, "recheck", "SPY levered: CAGR", 0.091, out["levered_spy"]["levered"]["cagr"], 0.01)
-    R13.cell(cells, "recheck", "SPY levered: max drawdown", -0.61, out["levered_spy"]["levered"]["max_drawdown"], TOL["max_drawdown"])
+    out["levered_spy"] = {"leverage": lev, "levered": head(lv, S.cash), "final_pre": head(pre, S.cash), "p_final_above": boot["p_above"],
+                          "levered_parity": head(Pf.curve("SPY_LEV"), Pf.cash), "final_pre_parity": head(Pf.curve("FINAL"), Pf.cash)}
+    R13.cell(cells, "recheck", "SPY levered: CAGR", 0.091, out["levered_spy"]["levered_parity"]["cagr"], 0.01)
+    R13.cell(cells, "recheck", "SPY levered: max drawdown", -0.61, out["levered_spy"]["levered_parity"]["max_drawdown"], TOL["max_drawdown"])
     return out
 
 
@@ -648,14 +668,15 @@ def run() -> tuple[dict, dict]:
     t0 = tick("bug", t0)
     cited = cited_block()
     rob = robustness(S)
-    rec = recheck(S, funds, px, cpi_cagr, lev, cells, t0)
+    rec = recheck(S, Pf, funds, px, cpi_cagr, lev, cells, t0)
     names = tuple(n for n in (*PORTFOLIO_TRIALS, *HUNT))
     gates = gates_block(S, names, t0)
     g = gates["detail"]
     R13.cell(cells, "gates", "PBO", 0.25, g["pbo"]["pbo"], 0.15)
     R13.cell(cells, "gates", "walk-forward positive blocks", 7, g["walk_forward"]["positive_windows"], 1)
     R13.cell(cells, "gates", "bootstrap Sharpe interval, low", 0.26, g["bootstrap"]["ci_low"], 0.10)
-    R13.cell(cells, "gates", "3x costs, CAGR after tax", 0.141, rob["cost_3x"]["net"]["cagr"], TOL["cagr"])
+    rob_parity = robustness(Pf)
+    R13.cell(cells, "gates", "3x costs, CAGR after tax", 0.141, rob_parity["cost_3x"]["net"]["cagr"], TOL["cagr"])
     ser = series_block(S, Pf)
     R13.cell(cells, "series", "information ratio against SPY (monthly, before tax, parity window)", 0.63, ser["parity_window"]["ir_monthly"], 0.10)
     R13.cell(cells, "series", "t of the information ratio (monthly, before tax, parity window)", 3.3, ser["parity_window"]["ir_monthly"] * ser["parity_window"]["years"] ** 0.5, 0.5)
@@ -668,7 +689,7 @@ def run() -> tuple[dict, dict]:
                "trials": {"registered": META["n_trials"], "counted": len(PORTFOLIO_TRIALS) + len(HUNT), "family": META["n_trials_family"],
                           "ledger_family": trials.family_n(VALIDATION["dsr"]["family"], rows=VALIDATION["dsr"]["ledger_rows"])},
                "parity": {"n": len(cells), "within": sum(c["within"] is True for c in cells), "outside": len(outside), "cells": cells, "window": [str(Pf.idx[0].date()), str(Pf.idx[-1].date())]},
-               "parity_table": parity, "slice": facts, "years": yrs, "portfolio": portfolio, "decisions": dec, "hunt": hunt, "bug": bug, "cited": cited, "robustness": rob, "recheck": rec,
+               "parity_table": parity, "slice": facts, "years": yrs, "portfolio": portfolio, "decisions": dec, "hunt": hunt, "bug": bug, "cited": cited, "robustness": rob, "robustness_parity": {"cost_3x": rob_parity["cost_3x"]}, "recheck": rec,
                "series": ser, "gates": gates, "relative": rel, "trend_legs": trend, "live": live}
     summary["hypotheses"] = hypotheses(summary)
     summary["verdicts"] = {k: v["pass"] for k, v in summary["hypotheses"].items()}
@@ -731,13 +752,13 @@ def t_decisions(s: dict) -> str:
     for k, v in s["decisions"].items():
         if k == "identity_rsst45_final":
             continue
-        rows.append({"#": k, "decision": v["name"], "C": LABEL[v["c"]], "against A": LABEL[v["a"]], "P(CAGR C > A)": f"{v['p']:.2f}", "dCAGR (pp)": f"{v['cagr_gap'] * 100:+.2f}",
+        rows.append({"#": k, "decision": v["name"], "C": LABEL[v["c"]], "against A": LABEL[v["a"]], "P(CAGR C > A)": f"{v['p']:.3f}", "dCAGR (pp)": f"{v['cagr_gap'] * 100:+.2f}",
                      "dMaxDD (pp)": f"{v['mdd_gap'] * 100:+.1f}", "verdict": v["verdict"], "registered": v["registered"]})
     return tb(rows, list(rows[0]))
 
 
 def t_hunt(s: dict) -> str:
-    rows = [{"cell": LABEL[n], "P(CAGR FINAL > cell)": f"{v['p']:.2f}", "cell CAGR": pc(v["cagr_a"]), "cell Max DD": pc(v["mdd_a"]), "dCAGR FINAL - cell (pp)": f"{v['cagr_gap'] * 100:+.2f}",
+    rows = [{"cell": LABEL[n], "P(CAGR FINAL > cell)": f"{v['p']:.3f}", "cell CAGR": pc(v["cagr_a"]), "cell Max DD": pc(v["mdd_a"]), "dCAGR FINAL - cell (pp)": f"{v['cagr_gap'] * 100:+.2f}",
              "dMaxDD (pp)": f"{v['mdd_gap'] * 100:+.1f}", "Covid": pc(v["covid"]), "verdict": v["verdict"]} for n, v in s["hunt"].items() if n != "_counts"]
     return tb(rows, list(rows[0]))
 
@@ -887,8 +908,8 @@ def figures(s: dict, extra: dict) -> None:
     d = {k: v for k, v in s["decisions"].items() if k != "identity_rsst45_final"}
     label = [f"{k}. {v['name']} -> {v['verdict']} (dMaxDD {v['mdd_gap'] * 100:+.1f} pp)" for k, v in d.items()]
     dp = pd.DataFrame({"P(CAGR of the choice > the alternative's)": [v["p"] for v in d.values()]}, index=label)
-    _save(charts.bar(dp, title="The decisions under one bar: how often the choice beats the alternative on CAGR", value_format="{:.2f}", orientation="h", y_title=None,
-                     subtitle="Bootstrap of monthly returns, after tax; holds needs 0.80 (or a brake), undoes is 0.20 or less; verdict and drawdown gap in each label"), "fig05-decisions.png")
+    _save(charts.bar(dp, title="The decisions under one bar: how often the choice beats the alternative on CAGR", value_format="{:.3f}", orientation="h", y_title=None,
+                     subtitle="Monthly-return bootstrap, after tax; holds: 0.80 or more (or a brake); undoes: 0.20 or less"), "fig05-decisions.png")
 
     w = {LABEL[n]: C13.window_stats(S.curve(n, tax=TAX), C13.month_end_positions(S.idx), 10).set_index("end")["cagr"] for n in ("FINAL", "NOB")}
     w["SPY"] = C13.window_stats(S.curve("SPY"), C13.month_end_positions(S.idx), 10).set_index("end")["cagr"]

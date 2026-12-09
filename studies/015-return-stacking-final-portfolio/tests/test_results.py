@@ -79,7 +79,7 @@ def test_registered_trials_match_the_ledger():
 
 def test_the_parity_with_the_post_is_recorded_and_the_misses_are_listed():
     p = SUMMARY["parity"]
-    assert (p["n"], p["within"], p["outside"]) == (103, 92, 11) and len(p["cells"]) == 103
+    assert (p["n"], p["within"], p["outside"]) == (103, 95, 8) and len(p["cells"]) == 103
     for c in p["cells"]:
         assert c["within"] == (abs(c["rebuilt"] - c["post"]) <= c["tolerance"] + 1e-9), c
 
@@ -137,7 +137,9 @@ def test_the_numbers_quoted_in_the_report_are_the_summary_ones():
               f"{d['5a']['cagr_a']:.2%}", f"{d['5a']['mdd_a']:.1%}", f"{d['12']['cagr_c']:.2%}", f"{s['ir']:.2f}", f"{s['ir_monthly']:.2f}", f"{s['parity_window']['ir_monthly']:.2f}",
               f"{s['t']:.1f}", f"{s['n_series']:,}", f"{s['dsr_p_series']:.2f}", f"{s['dsr_p_post_n']:.2f}", f"{g['dsr']['p_value_family']:.3f}", f"{g['pbo']['pbo']:.3f}",
               f"{g['forward_stress']['return']:.1%}", f"{g['bootstrap']['ci_low']:.2f}", f"{SUMMARY['hypotheses']['H10']['spa_p_min']:.3f}", f"{g['dsr']['p_value_program']:.3f}",
-              f"{g['dsr']['n_trials_program']:,}"]
+              f"{g['dsr']['n_trials_program']:,}",
+              f"{SUMMARY['recheck']['vt']['edge_vs_vt_parity']:.1%}", f"{SUMMARY['recheck']['scenarios_parity']['gold_real']['cagr']:.2%}", f"{SUMMARY['recheck']['levered_spy']['levered_parity']['cagr']:.2%}",
+              f"{SUMMARY['robustness_parity']['cost_3x']['net']['cagr']:.2%}", f"{SUMMARY['recheck']['windows_parity']['without_2008']['edge'] * 100:.1f}"]
     assert [q for q in quoted if q not in report] == []
 
 

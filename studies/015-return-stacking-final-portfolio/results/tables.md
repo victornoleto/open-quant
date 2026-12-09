@@ -16,11 +16,11 @@
 | slice | 12 | 12 | 0 |
 | years | 9 | 8 | 1 |
 | bug | 2 | 2 | 0 |
-| recheck | 15 | 10 | 5 |
-| gates | 4 | 3 | 1 |
+| recheck | 15 | 12 | 3 |
+| gates | 4 | 4 | 0 |
 | series | 3 | 2 | 1 |
 | trend legs | 6 | 6 | 0 |
-| all | 103 | 92 | 11 |
+| all | 103 | 95 | 8 |
 
 <!-- t_parity_outside -->
 | group | cell | post | rebuilt | tolerance |
@@ -29,12 +29,9 @@
 | table | R40_IEF: wealth | 2.17 | 2.069 | 0.05 |
 | table | NOB: dd_2022 | -0.189 | -0.12 | 0.02 |
 | years | calendar years ahead of SPY (of 27) | 19 | 18 | 0 |
-| recheck | edge without_2008 | 0.0665 | 0.04814 | 0.0145 |
 | recheck | 1970-99 without trend: edge | 0.018 | 0.006106 | 0.01 |
 | recheck | 1988-99 half trend leg: edge | 0.02 | -0.008231 | 0.01 |
 | recheck | 1988-99 full trend leg: edge | 0.051 | 0.01555 | 0.01 |
-| recheck | edge over VT | 0.082 | 0.06857 | 0.01 |
-| gates | 3x costs, CAGR after tax | 0.141 | 0.1346 | 0.003 |
 | series | largest n still significant (before tax, parity window) | 59 | 6 | 30 |
 
 <!-- t_parity_table -->
@@ -67,33 +64,33 @@
 <!-- t_decisions -->
 | # | decision | C | against A | P(CAGR C > A) | dCAGR (pp) | dMaxDD (pp) | verdict | registered |
 |---|---|---|---|---|---|---|---|---|
-| 1 | baseline SPY | 30 RSST + 15 JPFP / 35 GDE / 20 slice | SPY | 1.00 | +5.45 | +14.7 | holds | holds |
-| 2 | ex-US no | 30 RSST + 15 JPFP / 35 GDE / 20 slice | RSIT 10 (20 RSST + 15 JPFP + 10 RSIT) | 0.93 | +0.32 | +0.8 | holds | holds |
-| 3 | stack, do not swap | 30 RSST + 15 JPFP / 35 GDE / 20 slice | swap (halves of SPY and the legs) | 0.99 | +3.56 | -15.7 | tie | holds |
-| 5a | leverage only behind a signal | 30 RSST + 15 JPFP / 35 GDE / 20 slice | UPRO fixed 20% | 0.82 | +1.60 | +24.2 | holds | holds |
-| 5b | the slice instead of the factors | 30 RSST + 15 JPFP / 35 GDE / 20 slice | AVUV 10 / SPMO 10 instead of the slice | 0.86 | +1.12 | +6.2 | holds | tie |
-| 6 | the +-2% band | 30 RSST + 15 JPFP / 35 GDE / 20 slice | plain SMA200, no band | 0.98 | +0.94 | +1.3 | holds | tie |
-| 9 | exit into IEF | 30 RSST + 15 JPFP / 35 GDE / 20 slice | exit into T-bills | 0.98 | +0.32 | +1.3 | holds | not undoes |
-| 11a | less gold: GDE 40 | 30 RSST + 15 JPFP / 35 GDE / 20 slice | GDE 40 (25 RSST + 15 JPFP) | 0.20 | -0.16 | +0.1 | tie | tie |
-| 11b | less gold: GDE 30 | 30 RSST + 15 JPFP / 35 GDE / 20 slice | GDE 30 (35 RSST + 15 JPFP) | 0.80 | +0.16 | +0.1 | tie | tie |
-| 12 | two trend managers | JPFP as a proxy (SPY + DBMF - cash) | 45 RSST / 35 GDE | 0.88 | +0.19 | +0.4 | holds | tie |
+| 1 | baseline SPY | 30 RSST + 15 JPFP / 35 GDE / 20 slice | SPY | 1.000 | +5.45 | +14.7 | holds | holds |
+| 2 | ex-US no | 30 RSST + 15 JPFP / 35 GDE / 20 slice | RSIT 10 (20 RSST + 15 JPFP + 10 RSIT) | 0.934 | +0.32 | +0.8 | holds | holds |
+| 3 | stack, do not swap | 30 RSST + 15 JPFP / 35 GDE / 20 slice | swap (halves of SPY and the legs) | 0.995 | +3.56 | -15.7 | tie | holds |
+| 5a | leverage only behind a signal | 30 RSST + 15 JPFP / 35 GDE / 20 slice | UPRO fixed 20% | 0.818 | +1.60 | +24.2 | holds | holds |
+| 5b | the slice instead of the factors | 30 RSST + 15 JPFP / 35 GDE / 20 slice | AVUV 10 / SPMO 10 instead of the slice | 0.861 | +1.12 | +6.2 | holds | tie |
+| 6 | the +-2% band | 30 RSST + 15 JPFP / 35 GDE / 20 slice | plain SMA200, no band | 0.984 | +0.94 | +1.3 | holds | tie |
+| 9 | exit into IEF | 30 RSST + 15 JPFP / 35 GDE / 20 slice | exit into T-bills | 0.980 | +0.32 | +1.3 | holds | not undoes |
+| 11a | less gold: GDE 40 | 30 RSST + 15 JPFP / 35 GDE / 20 slice | GDE 40 (25 RSST + 15 JPFP) | 0.203 | -0.16 | +0.1 | tie | tie |
+| 11b | less gold: GDE 30 | 30 RSST + 15 JPFP / 35 GDE / 20 slice | GDE 30 (35 RSST + 15 JPFP) | 0.797 | +0.16 | +0.1 | tie | tie |
+| 12 | two trend managers | JPFP as a proxy (SPY + DBMF - cash) | 45 RSST / 35 GDE | 0.877 | +0.19 | +0.4 | holds | tie |
 
 <!-- t_hunt -->
 | cell | P(CAGR FINAL > cell) | cell CAGR | cell Max DD | dCAGR FINAL - cell (pp) | dMaxDD (pp) | Covid | verdict |
 |---|---|---|---|---|---|---|---|
-| H1 vol target 60% / 21 d | 0.33 | 13.6% | -40.4% | -0.08 | -0.1 | -33.0% | tie |
-| H2 exit ZROZ | 0.32 | 13.7% | -38.4% | -0.16 | -2.1 | -34.9% | tie |
-| H2 exit TLT | 0.50 | 13.5% | -39.8% | +0.01 | -0.7 | -34.1% | tie |
-| H3 GDE to GLD when off | 0.58 | 13.4% | -30.2% | +0.14 | -10.3 | -28.6% | tie |
-| H4 gold trend SMA150 | 0.86 | 12.8% | -41.4% | +0.71 | +0.9 | -34.8% | holds |
-| H5 yearly rebalance | 0.00 | 13.9% | -39.2% | -0.38 | -1.3 | -33.9% | undoes |
-| H6 3 closes in a row | 0.71 | 13.4% | -40.8% | +0.18 | +0.3 | -35.2% | tie |
-| H7 slice 35 | 0.24 | 14.1% | -39.0% | -0.51 | -1.5 | -33.9% | tie |
-| H8 DBMF 10 | 0.82 | 13.2% | -35.6% | +0.32 | -4.9 | -31.5% | tie |
-| H11 SSO 30 for UPRO 20 | 0.96 | 12.8% | -36.0% | +0.73 | -4.5 | -30.7% | tie |
-| H13 back after 5 closes | 0.23 | 13.8% | -38.5% | -0.22 | -2.0 | -31.5% | tie |
-| H14 vol filter 25% | 0.07 | 13.8% | -40.3% | -0.25 | -0.2 | -31.5% | undoes |
-| H15 exit KMLM | 0.59 | 13.5% | -36.4% | +0.07 | -4.1 | -33.2% | tie |
+| H1 vol target 60% / 21 d | 0.333 | 13.6% | -40.4% | -0.08 | -0.1 | -33.0% | tie |
+| H2 exit ZROZ | 0.320 | 13.7% | -38.4% | -0.16 | -2.1 | -34.9% | tie |
+| H2 exit TLT | 0.504 | 13.5% | -39.8% | +0.01 | -0.7 | -34.1% | tie |
+| H3 GDE to GLD when off | 0.580 | 13.4% | -30.2% | +0.14 | -10.3 | -28.6% | tie |
+| H4 gold trend SMA150 | 0.859 | 12.8% | -41.4% | +0.71 | +0.9 | -34.8% | holds |
+| H5 yearly rebalance | 0.002 | 13.9% | -39.2% | -0.38 | -1.3 | -33.9% | undoes |
+| H6 3 closes in a row | 0.711 | 13.4% | -40.8% | +0.18 | +0.3 | -35.2% | tie |
+| H7 slice 35 | 0.245 | 14.1% | -39.0% | -0.51 | -1.5 | -33.9% | tie |
+| H8 DBMF 10 | 0.818 | 13.2% | -35.6% | +0.32 | -4.9 | -31.5% | tie |
+| H11 SSO 30 for UPRO 20 | 0.959 | 12.8% | -36.0% | +0.73 | -4.5 | -30.7% | tie |
+| H13 back after 5 closes | 0.227 | 13.8% | -38.5% | -0.22 | -2.0 | -31.5% | tie |
+| H14 vol filter 25% | 0.065 | 13.8% | -40.3% | -0.25 | -0.2 | -31.5% | undoes |
+| H15 exit KMLM | 0.593 | 13.5% | -36.4% | +0.07 | -4.1 | -33.2% | tie |
 
 <!-- t_bug -->
 | window | portfolio | corrected | bugged | gain from the bug (pp) | first day on (corrected / bugged) |
