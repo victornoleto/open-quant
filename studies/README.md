@@ -38,6 +38,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [014 · The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising](014-sma200-band-overfit/REPORT.md) — published
 
+### sleeve
+
+- [017 · The 20% slice under verification: SMA200 ±2% on SPY into UPRO or IEF, 2000-2026. The signal is clean, the return comes from the long episodes, and the slice passes four of the five required gates](017-sleeve-verification/REPORT.md) — draft
+
 ## rotation
 
 ### relative-equity
