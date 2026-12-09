@@ -1,5 +1,5 @@
 ---
-title: "The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule"
+title: "The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every overlapping 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule"
 slug: 023-tqqq-dipbuy-shield
 date: 2026-12-09
 status: draft
@@ -14,14 +14,14 @@ topics: [dip-buy, volatility-shield, tqqq, selection, monte-carlo, telltale, swa
 related: [002-relative-equity-vs-benchmark, 015-return-stacking-final-portfolio, 017-sleeve-verification, 020-sleeve-signal-upgrades, 021-aroon-vs-sma200, 022-nasdaq-sleeve-horizon]
 ---
 
-# The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule
+# The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every overlapping 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule
 
 **TL;DR**
 
 - **The page replicates.** On the page's own conventions (10 bps, no tax) the full rule makes 37.0% a year with a -83.9% maximum drawdown on the synthetic 3x fund of the ^NDX (1985-10 to 2026-11-24) and 44.9% with -57.6% on the real TQQQ (H1 holds). The pieces only work together: the dip-buy alone has a -96.3% drawdown against -90.8% for the SMA alone, and the full rule's 37.0% beats the SMA alone (20.3%), the shield alone (25.4%) and the dip-buy alone (28.2%) (H2 holds).
-- **On this repository's ruler the edge is large and comes from the 1990s and the 2010s.** The slice alone after the 15% tax makes 32.9% a year from 1986-11 to 2026-09 against 19.0% for TAT-NDX200: +11.7 points, P(CAGR above) 1.00 (H3 holds). All 243 neighbouring cells beat TAT-NDX200 and the post's default ranks 9th (H4 holds), but the rule makes 45.4% in 1986-99, 5.0% in 2000-09 and 42.6% in 2010-26, and on the S&P (UPRO) it loses to the base in 1963-87 (6.8% against 10.5%, H5 holds) while winning on the longer windows.
+- **On this repository's ruler the edge is large and comes from the 1990s and the 2010s.** The slice alone after the 15% tax makes 32.9% a year from 1986-11 to 2026-09 against 19.0% for TAT-NDX200: a gap of +11.7 points a year (see Data & method for the gap), P(CAGR above) 1.00 (H3 holds). All 243 neighbouring cells beat TAT-NDX200 and the post's default ranks 9th (H4 holds), but the rule makes 45.4% in 1986-99, 5.0% in 2000-09 and 42.6% in 2010-26, and on the S&P (UPRO) it loses to the base in 1963-87 (6.8% against 10.5%, H5 holds) while winning on the longer windows.
 - **The selection does not survive its own filter, and the adopted cell is the three criteria's own pick.** None of the 20 best cells has P(DIP above SMA_X3) of 0.90 at 20 years (the best is 0.76; H6 holds, the holdout criterion falls back to its highest median ratio), and all three criteria pick a 4% band: `4|30|40|2|50` twice and `4|30|50|1|50` once. With the QQQ exit the adopted rule ends above MACRO in 0.78 of the central Nasdaq paths and 0.31 when the premium is cut (H7 holds), and in 0.38 of the S&P paths and 0.25 of its 20-year windows (H8 holds). The QQQ exit does not help in every scenario: it is 0.09 points behind cash in the 756-session blocks (H9 does not hold).
-- **TAT-NDXDIP-MACRO (the adopted rule, QQQ exit, IEF) is the best version and still no persistent winner.** P(ends above QQQ at 20 years) is 0.80 in the central scenario and 0.54 when the premium is cut, it ends above QQQ in all 237 historical 20-year windows (H10 holds), and IEF is no worse than cash in the four scenarios (H11 holds); but no version passes the persistence criterion (H12 holds: it passes 2 of 4 checks).
+- **TAT-NDXDIP-MACRO (the adopted rule, QQQ exit, IEF) has the highest Nasdaq Monte Carlo median and the most persistence checks, and is still no persistent winner.** P(ends above QQQ at 20 years) is 0.80 in the central scenario and 0.54 when the premium is cut, it ends above QQQ in all of the telltale's 20-year windows since 1986, which overlap (about two independent periods; H10 holds), and IEF is no worse than cash in the four scenarios (H11 holds); but no version passes the persistence criterion (H12 holds: it passes 2 of 4 checks).
 - **It does not replace the base slice** (H13 holds). In study 015's final portfolio the gain is +2.89 points a year with P 1.00, but the drawdown is 3.8 points deeper than the base's (the limit is 2) and the bootstrap gate fails; on the parity cut all four rule gates pass and only the drawdown fails. The base slice stays; TAT-NDXDIP-MACRO is a shadow to monitor, and 2026 is why: the full rule lost 42.9% between 2026-06-02 and 2026-11-24 on the real TQQQ.
 
 ## Why
@@ -42,6 +42,7 @@ This study rebuilds that on the market store and `oq_tools` with every configura
 - **Data.** Total-return series of the store (`oq_data.store`), simulated before each fund's inception, to 2026-11-27; the page's own backtests use the ^NDX price, the ^IRX rate and the real TQQQ with its open (`store.bars`). Nothing is synced and nothing is written to the database. The Monte Carlo and the windows use frozen samples (the Nasdaq from 1986-01-03 and the S&P from 1885-03-20, both to 2026-09-30, the legacy's end).
 - **Execution.** Five rulers. **A**, the page: the port of `runBacktest` (fills CLOSE, NEXT and OPEN, 10 bps a side, no tax). **S**, the slice alone: the signal at the close of t, the whole position switches at the close of t+1 and the new asset earns from t+2, 5 bps a side, 15% tax on the gain realised in each year with a final liquidation (study 019's `curve`). **H**, the path engine of study 022 (loaded from its file): the wealth liquidated after tax at 10, 20 and 30 years from the historical windows and the Monte Carlo. **T**, the telltale: the continuous curves before tax relative to QQQSIM (SPYSIM on the S&P) through `oq_tools.core.relative`. **P**, study 015's final portfolio (30% RSST, 15% JPFP, 35% GDE, 20% slice), where the swap decision is made on MAIN (1999-12-31 to the end).
 - **The rule.** The states (trend, dip, shield, half) come from `dip_shield`. The weights are this study's: the fund while the trend is on or in a dip; the protection leg in the shield; half and half in the panic; and while off, cash or the protection leg (the cash versions) or, with the MACRO exit, the 1x fund (QQQ, SPY) while the recession alarm is off. The signal of the rules of ruler B is the ^NDX (^GSPC) price, as in the legacy; the selection, the Monte Carlo and the telltale read the total return of the 1x fund, as the legacy selection did.
+- **The gap.** The gap of a rule over a comparison is the annualised mean of the monthly log-return difference of their after-tax curves, `exp(12 x mean) - 1`, the quantity the paired bootstrap tests; it is not the difference of the two CAGRs (D_FULL 32.9% less TAT-NDX200 19.0% is 13.9 points; the gap is +11.7). "CAGR difference" below is the plain difference.
 - **The grid.** 3^5 = 243 cells: band {2, 3, 4}%, RSI {25, 30, 35}, volatility {40, 50, 60}%, stop {1, 2, 3}%, rising lookback {25, 50, 100} sessions. A cell is written `band|rsi|vol|stop|roc`; the post's default is `3|30|50|2|50` and the adopted setting `4|30|40|2|50`.
 - **The selection.** The 20 best cells of this study's own ranking (the legacy's list is not read), on the 3x and 2x funds, in the central scenario and the cut one on both samples. Three criteria written before the run: a holdout (the S&P 1885-1967, filter P(DIP above SMA_X3) of at least 0.90 at 20 years in b63 on the Nasdaq; the winner has the highest median ratio over the 732 historical 20-year windows of the S&P that end by 1967), the mean rank of the median CAGR on six measures, and the centre of the plateau.
 - **Monte Carlo.** 10,000 paths of 30 years (seed 20261121, chunks of 1,000 by `SeedSequence.spawn`): b63 (the central one, a mean block of 63 sessions), b21, b252, b756, `cut` (the index premium removed: on the Nasdaq the daily mean moved to the S&P's, on the S&P -2 points a year) and `fin` (+1 point a year of cost per unit of leverage above 1x); `ief-flat` is the b63 check that IEF's edge is not duration luck.
@@ -132,7 +133,7 @@ Ruler B of the legacy, on the slice alone (100% in the rule, one session delay, 
 | SMA_TQQQ_CASH | 15.7% | -90% | 0.48 | 18.4% | 2.4 | 3,412,342 | -2.7 | 0.01 |
 | SMA_QLD_CASH | 14.6% | -75% | 0.47 | 16.9% | 2.4 | 2,273,868 | -3.7 | 0.05 |
 
-The full rule makes 32.9% against 19.0% for TAT-NDX200 (SMA200 ±2% of QQQ into TQQQ, IEF while off): +11.7 points a year, P 1.00 (H3 holds; the post: 34.0% against 19.5%). The ablation repeats the page's: the trend alone into TQQQ is 16.6%, the shield adds 4.9 points, the dip-buy 7.7, together 16.3 over the trend alone. The cost is the switching: 4.6 trades a year against 2.4, and a drawdown of -84%, no better than TAT-NDX200's -85%. Holding IEF while off adds 1.4 points (34.3%) and the 2x fund gives 25.8% with a -69% drawdown.
+The full rule makes 32.9% against 19.0% for TAT-NDX200 (SMA200 ±2% of QQQ into TQQQ, IEF while off): a gap of +11.7 points a year, P 1.00 (H3 holds; the post: 34.0% against 19.5%). The ablation repeats the page's: the trend alone into TQQQ is 16.6%, the shield adds 4.9 points, the dip-buy 7.7, together 16.3 over the trend alone. The cost is the switching: 4.6 trades a year against 2.4, and a drawdown of -84%, no better than TAT-NDX200's -85%. Holding IEF while off adds 1.4 points (34.3%) and the 2x fund gives 25.8% with a -69% drawdown.
 
 By era (after tax), the edge is not spread evenly:
 
@@ -324,7 +325,7 @@ The three criteria on the 20 best cells:
 
 Best filter probability 0.764; cells past the 0.90 filter: 0; fallback used: yes.
 
-No cell of the 20 passes the 0.90 filter (the best is 0.764; the post: 0.771), so the holdout criterion falls back to the highest median ratio and picks `4|30|40|2|50`, the adopted setting, with a median ratio of 0.65 to SMA_X3 over the 732 S&P windows that end by 1967 (a ratio below 1: on the S&P before 1968 every candidate cell loses to the plain SMA). The robust criterion picks the same cell (mean rank 5.5, the best of 20), and the centre of the plateau is `4|30|50|1|50`. All three picks have a 4% band (H6 holds). The procedure the post wrote before running picks what the post then adopted: this is a result of the procedure, not an independent confirmation, because the adopted setting was also the author's bet and the 20 cells share the 4% band.
+No cell of the 20 passes the 0.90 filter (the best is 0.764; the post: 0.771), so the holdout criterion falls back to the highest median ratio and picks `4|30|40|2|50`, the adopted setting, with a median ratio of 0.65 to SMA_X3 over the 732 S&P windows that end by 1967 (a ratio below 1: on the S&P before 1968 every candidate cell loses to the plain SMA). The robust criterion picks the same cell (mean rank 5.5, the best of 20), and the centre of the plateau is `4|30|50|1|50`. All three picks have a 4% band (H6 holds). The procedure the post wrote before running picks what the post then adopted: this is a result of the procedure, not an independent confirmation, because the adopted setting was also the author's bet and 16 of the 20 cells have a 4% band.
 
 ## Monte Carlo: the adopted rule against MACRO and QQQ
 
@@ -351,7 +352,7 @@ No cell of the 20 passes the 0.90 filter (the best is 0.764; the post: 0.771), s
 
 ![Monte Carlo CAGR](assets/fig03-mc-cagr.png)
 
-(The 0.00 of a row against itself is the comparison of the strategy with itself, not a result.) With the QQQ exit the adopted rule ends above MACRO in 0.78 of the paths at 20 years, with a median CAGR of 20.9% against MACRO's 12.8% and QQQ's 14.0%; the version with cash instead of the QQQ exit makes 19.5% and ends above MACRO in 0.73; TAT-NDXDIP-MACRO (the adopted rule, QQQ exit, IEF) makes 22.2%, ends above QQQ in 0.80 of the paths and below the capital in 0.05. The post's numbers for the same cells are 21.0%, 0.79, 19.7%, 0.74 (cash), within 0.02 on every cell compared.
+(The 0.00 of a row against itself is the comparison of the strategy with itself, not a result.) With the QQQ exit the adopted rule ends above MACRO in 0.78 of the paths at 20 years, with a median CAGR of 20.9% against MACRO's 12.8% and QQQ's 14.0%; the version with cash instead of the QQQ exit makes 19.5% and ends above MACRO in 0.73; TAT-NDXDIP-MACRO (the adopted rule, QQQ exit, IEF) makes 22.2%, ends above QQQ in 0.80 of the paths and below the capital in 0.05. The post's numbers for the same cells are 21.0%, 0.79, 19.7%, 0.74 (cash), within 0.02 on these four cells.
 
 ### The scenarios and the S&P
 
@@ -529,7 +530,7 @@ The odds improve with the horizon (0.73 at 10 years, 0.80 at 20, 0.84 at 30 for 
 
 ![Share of windows above MACRO and the 1x fund](assets/fig05-history-windows.png)
 
-On the Nasdaq, DIP-MACRO-ADOPTED ends above MACRO in 0.98 of the 10-year windows and in every window of 15 years or more (the post: 0.98 at 10 years and 1.00 at 20 and 30); on the S&P the share falls from 0.37 at one year to 0.19 at 30.
+On the Nasdaq, DIP-MACRO-ADOPTED ends above MACRO in 0.98 of the 10-year windows and in every window of 15 years or more (the post: 0.98 at 10 years and 1.00 at 20 and 30); on the S&P the share is between 0.19 and 0.45 at every horizon (0.37 at one year, 0.45 at three, 0.19 at 30).
 
 The telltale of `oq_tools.core.relative` on the continuous curves (before tax, 5 bps), against QQQ on the Nasdaq (from 1986-01-03) and against SPYSIM on the S&P (from 1885-03-20): the share of windows in which the curve ends above the benchmark, by horizon.
 
@@ -552,7 +553,7 @@ The telltale of `oq_tools.core.relative` on the continuous curves (before tax, 5
 | SPX | DIP-MACRO-ADOPTED | 3,378.61 | 0.60 | 0.65 | 0.66 | 0.67 | 0.76 | 0.85 | 0.90 |
 | SPX | TAT-NDXDIP-MACRO | 6,049.66 | 0.61 | 0.65 | 0.68 | 0.68 | 0.78 | 0.88 | 0.92 |
 
-TAT-NDXDIP-MACRO ends above QQQ in 1.00 (rounded) of the windows of 10 years or more and in all 237 of 20 years (H10 holds; P above QQQ in b63 is 0.80, in the 0.60 to 0.90 band) and its final ratio to QQQ is 1,366 over 1986-2026. The legacy's 0.69 was a run that filled at the open with a one-session delay and counted the real account; this run does neither.
+TAT-NDXDIP-MACRO ends above QQQ in 1.00 of the telltale's windows at 10, 15, 20 and 30 years (the share H10 reads at 20 years, on the continuous curves before tax; the windows overlap, about two independent 20-year periods since 1986; H10 holds; P above QQQ in b63 is 0.80, in the 0.60 to 0.90 band) and its final ratio to QQQ is 1,366 over 1986-2026. The legacy's 0.69 was a run that filled at the open with a one-session delay and counted the real account; this run does neither.
 
 ![Relative wealth](assets/fig01-relative-qqq.png)
 
@@ -699,11 +700,11 @@ Three later entry dates give the same sign:
 
 ## Robustness
 
-- **Costs.** 2x and 3x the engine's cost leave the gap to TAT-NDX200 above +11 points (table above) and TAT-NDXDIP-MACRO's CAGR gap to the base in the portfolio at 3.28 points at the base cost, 3.18 at 2x and 3.09 at 3x.
+- **Costs.** 2x and 3x the engine's cost leave the gap to TAT-NDX200 above +11 points (table above) and TAT-NDXDIP-MACRO's CAGR difference from the base in the portfolio at 3.28 points at the base cost, 3.18 at 2x and 3.09 at 3x.
 - **Delay.** One session later costs the rule 2.1 points on the slice and leaves it at +12.0 points over TAT-NDX200; the same close would add 3 points.
 - **The window.** From the real TQQQ's history (2010) the gaps are larger (+13.8 points); to the last session instead of the legacy's end they are about the same.
 - **Entry dates.** 2003, 2010 and 2015 give +3.06, +3.90 and +4.34 points for TAT-NDXDIP-MACRO in the portfolio, P 1.00 each, drawdown 2.5 to 3.8 points deeper.
-- **Gates.** The PBO of the candidates and the base is 0.33; the DSR passes only at the family's n (the gate is not required).
+- **Gates.** The PBO of the candidates and the base is 0.33; the DSR gate fails at every n (the p-value must be below 0.05; p 0.992 at the family's n, 0.723 at n = 544, 0.500 at n = 88) and is not required.
 - **What was not robust.** The S&P: the full rule loses to the base in 1963-87 and the adopted rule loses to MACRO in the S&P Monte Carlo (0.38), and its Nasdaq edge is the 1986-99 and the 2010-26 eras.
 
 ## Hypotheses
@@ -776,8 +777,8 @@ The post's numbers against this rebuild, the cells outside the tolerances of `me
 | telltale | median ratio to QQQ at 20 years, b63 | - | x1.73 the legacy | - |
 | telltale | median excess a year over QQQ | 0.0437 | 0.0726 | +0.0289 |
 
-- **Rules, vehicles, grid.** Every CAGR of ruler B is 0.5 to 1.1 points below the post's (D_FULL 32.9% against 34.0%, the grid's median 30.4% against 31.2%), a near-uniform shift, probably because this study takes the stated expense ratio off each fund before its launch (TQQQ 0.84%, QLD 0.95%, UPRO 0.91%, SSO 0.87%, IEF 0.15%), which the legacy took as built, and because the tax is the 15% with the final liquidation where the legacy's `same_year_usd` taxed differently (neither cause was isolated). The rankings are the same (default 9th, post 8th; best cell identical, `4|30|50|1|50`).
-- **SPX_SMA_UPRO.** The post's 15.4% against 11.3% here is the one large miss on ruler B (-4.1 points). The post's number is close to the base slice (SMA200 ±2% of SPYSIM into UPRO with IEF while off, 14.8% here), so the post's row may hold IEF where this study's control holds cash; not diagnosed.
+- **Rules, vehicles, grid.** Every CAGR of ruler B except SPX_SMA_UPRO (below) is 0.5 to 1.1 points below the post's (D_FULL 32.9% against 34.0%, the grid's median 30.4% against 31.2%), a near-uniform shift, probably because this study takes the stated expense ratio off each fund before its launch (TQQQ 0.84%, QLD 0.95%, UPRO 0.91%, SSO 0.87%, IEF 0.15%), which the legacy took as built, and because the tax is the 15% with the final liquidation where the legacy's `same_year_usd` taxed differently (neither cause was isolated). The rankings are the same (default 9th, post 8th; best cell identical, `4|30|50|1|50`).
+- **SPX_SMA_UPRO.** The post's row reads "SPY SMA200 ±2% into UPRO, bonds while off" at 15.4%; the parity cell above compares it with this study's `SMA_UPRO_CASH` control (cash while off, 11.3%, -4.1 points), which is the wrong counterpart. The matching rule here is the base slice (SMA200 ±2% of SPYSIM into UPRO, IEF while off) at 14.8%, 0.6 points below the post's, the same near-uniform shift as the other ruler B rows; the cell is kept as computed in `results/parity.csv` rather than recomputed after the run.
 - **The page's SMA alone.** The post's text gives 19% for the SMA alone on the synthetic fund; the legacy's own replication file has 20.3%, which this study reproduces (20.3%). The text's 19% is not reproduced by either.
 - **The Monte Carlo.** 45 of the 47 cells of the Nasdaq b63 table and 30 of 31 of the S&P's are within tolerance; the three outside are the SMA_X3_CASH control (its p99, and P above MACRO 0.47 against 0.53 on the Nasdaq and 0.12 against 0.21 on the S&P). The S&P `cut` scenario differs: P(above MACRO) 0.32 here against the post's 0.09; the definition in `meta.yaml` (-2 points a year) may be a milder cut than the legacy's. Not reconciled. The S&P eras differ by +2.3 points in 1928-62 for the SMA_X3_CASH and MACRO controls.
 - **The telltale.** P above QQQ at 20 years is 0.80 here against the legacy's 0.69 and the median ratio is 4.06 against 2.35: the legacy filled at the open with a one-session delay (not rebuilt; the store has no opening gap for the simulated legs before 1999) and counted the real account.
@@ -812,7 +813,7 @@ Numbers cited from earlier studies:
 
 ## Conclusion / what I'd run
 
-- **Do not replace the base slice.** The base (SMA200 ±2% of SPYSIM into UPRO or IEF) stays. TAT-NDXDIP-MACRO is the best of the candidates (+2.89 points a year in the portfolio, P 1.00) and fails the frozen rule on the drawdown (3.8 points deeper against 2) and, on MAIN, the bootstrap gate.
+- **Do not replace the base slice.** The base (SMA200 ±2% of SPYSIM into UPRO or IEF) stays. TAT-NDXDIP-MACRO has the highest gain of the candidates on MAIN (+2.89 points a year in the portfolio, P 1.00; DIP-ADOPTED_CASH is ahead from 2010) and fails the frozen rule on the drawdown (3.8 points deeper against 2) and, on MAIN, the bootstrap gate.
 - **Keep TAT-NDXDIP-MACRO as a shadow to monitor** with the real ETFs, not as a position: the edge sits in 1986-99 and 2010-26 and in the Nasdaq premium (0.54 above QQQ when it is cut), the selection is an in-sample pick whose three criteria all land on a 4% band, and the 2026 drawdown (-53.6% on the real TQQQ in six months) is the cost the rule pays for the same trade-offs.
 - **If it were run anyway**, with the QQQ exit and IEF in place of cash: it is the version that passes the most persistence checks (2 of 4; P above QQQ 0.80 in b63, 0.54 in `cut`, 0.0498 below the capital) and IEF's edge is not duration luck.
 
