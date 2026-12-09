@@ -39,6 +39,7 @@ TAX = META["costs"]["tax_rate"]
 BOOT = META["bootstrap"]["cagr"]
 INITIAL = C13.INITIAL
 PARITY_END = str(META["windows"]["parity_legacy"]["to"])
+CW_END = "2026-11-20"   # the end of `cart-upro-weights` (its SPEC), a deviation from the registered parity window, declared in the REPORT
 LONG_END = str(META["windows"]["long"]["to"])
 LONG_START = str(META["windows"]["long"]["from"])
 RSST_PP = META["rsst_scenarios"]
@@ -271,7 +272,7 @@ def grid_block(S: FS, t0: float) -> tuple[dict, pd.DataFrame]:
         others = [k for k in range(len(GRID_NAMES)) if k != j]
         top_c, top_s = max(others, key=lambda k: pc[k]), max(others, key=lambda k: ps[k])
         refs[ref] = {"max_p_cagr": float(pc[top_c]), "best_cagr_cell": GRID_NAMES[top_c], "max_p_sharpe": float(ps[top_s]), "best_sharpe_cell": GRID_NAMES[top_s],
-                     "cells_at_or_above_0.95": [GRID_NAMES[k] for k in others if max(pc[k], ps[k]) >= 0.95]}
+                     "cells_at_or_above_0.95": [GRID_NAMES[k] for k in others if max(pc[k], ps[k]) >= BARS["h7"]["p_max"]]}
     gde = np.array([SPLIT[n][1] for n in GRID_NAMES])
     cagr = np.array([cells[n]["cagr"] for n in GRID_NAMES])
     sharpe = np.array([cells[n]["sharpe"] for n in GRID_NAMES])
@@ -281,7 +282,7 @@ def grid_block(S: FS, t0: float) -> tuple[dict, pd.DataFrame]:
     out = {"cells": cells, "refs": refs, "spearman_gde_cagr": C.spearman(gde, cagr), "spearman_gde_sharpe": C.spearman(gde, sharpe), "best_cagr_cell": GRID_NAMES[int(np.argmax(cagr))],
            "best_sharpe_cell": GRID_NAMES[int(np.argmax(sharpe))], "cagr_range": [float(cagr.min()), float(cagr.max())], "cagr_range_40_to_45": [float(min(cagr[j40], cagr[j45])), float(max(cagr[j40], cagr[j45]))],
            "check_cart_over_cart45": {"vectorised": float(C.p_better(cg, cg[:, j45])[j40]), "study_013": float(chk)},
-           "all_cells_pass_nothing": bool(all(r["max_p_cagr"] < 0.95 and r["max_p_sharpe"] < 0.95 for r in refs.values()))}
+           "all_cells_pass_nothing": bool(all(r["max_p_cagr"] < BARS["h7"]["p_max"] and r["max_p_sharpe"] < BARS["h7"]["p_max"] for r in refs.values()))}
     return out, pd.DataFrame([{"cell": n, **cells[n]} for n in GRID_NAMES])
 
 
@@ -388,7 +389,7 @@ def parity_block(funds: pd.DataFrame, long_f: pd.DataFrame, px: pd.DataFrame, t0
     pcell(cells, "f5-gates slice", "P(drawdown at least 5 points shallower) (same pairs)", nos["p_mdd_cut_5pp"], sl["p_mdd_cut"], "p")
     nm = LP["no_upro_fixed_mix_B"]
     # `no-upro-fixed-mix` carries RSST as RSSTSIM with no discount (its own REPORT), so its cells are rebuilt at 0 points; the registered parity
-    # run used the f5-gates scenario (minus 2 points) for them too, which a validator caught: the registered numbers are in the REPORT.
+    # run used the f5-gates scenario (minus 2 points) for them too, which a validator caught (the REPORT declares the deviation).
     P0 = FS("parity0", cut(with_rsst(funds, RSST_PP["main"]), PARITY_END), px)
     for tag, name, post in (("F5", "F5", nm["F5"]), ("F1", "F1", nm["F1"]), ("current (45/35/20 here)", "CART45", nm["current"])):
         h = head(P0.curve(name, tax=TAX), P0.cash)
@@ -396,15 +397,18 @@ def parity_block(funds: pd.DataFrame, long_f: pd.DataFrame, px: pd.DataFrame, t0
         pcell(cells, "no-upro-fixed-mix B", f"{tag}: max drawdown", post["max_drawdown"], h["max_drawdown"], "max_drawdown")
         pcell(cells, "no-upro-fixed-mix B", f"{tag}: Sharpe", post["sharpe"], h["sharpe_post"], "sharpe")
     cw = LP["cart_upro_weights"]
-    c45, c40 = Pf.curve("CART45", tax=TAX), Pf.curve("CART", tax=TAX)
-    h45, h40 = head(c45, Pf.cash), head(c40, Pf.cash)
-    for tag, h, post in (("R45G35 (45/35)", h45, cw["R45G35"]), ("R40G40 (40/40)", h40, cw["R40G40"])):
+    h45, h40 = head(Pf.curve("CART45", tax=TAX), Pf.cash), head(Pf.curve("CART", tax=TAX), Pf.cash)
+    # `cart-upro-weights` runs to 2026-11-20 (its SPEC), not to 2026-10-26: its cells are rebuilt on that window (RSST minus 2 points, as its SPEC says)
+    Pc = FS("parity_cw", cut(with_rsst(funds, RSST_PP["legacy"]), CW_END), px)
+    c45, c40 = Pc.curve("CART45", tax=TAX), Pc.curve("CART", tax=TAX)
+    hc45, hc40 = head(c45, Pc.cash), head(c40, Pc.cash)
+    for tag, h, post in (("R45G35 (45/35)", hc45, cw["R45G35"]), ("R40G40 (40/40)", hc40, cw["R40G40"])):
         pcell(cells, "cart-upro-weights", f"{tag}: CAGR", post["cagr"], h["cagr"], "cagr")
         pcell(cells, "cart-upro-weights", f"{tag}: Sharpe", post["sharpe"], h["sharpe_post"], "sharpe")
         pcell(cells, "cart-upro-weights", f"{tag}: max drawdown", post["max_drawdown"], h["max_drawdown"], "max_drawdown")
-    pos = C13.month_end_positions(Pf.idx)
+    pos = C13.month_end_positions(Pc.idx)
     R = C.monthly_returns(np.vstack([c40.to_numpy(), c45.to_numpy()]), pos).T
-    cm = C.monthly_returns(Pf.cash.to_numpy()[None, :], pos)[0]
+    cm = C.monthly_returns(Pc.cash.to_numpy()[None, :], pos)[0]
     idx = C.path_indices(R.shape[0], BOOT["paths"], BOOT["mean_block_months"], SEED)
     pc, ps = C.path_cagr(R, idx), C.path_sharpe(R - cm[:, None], idx)
     p_c, p_s = float((pc[:, 0] > pc[:, 1]).mean()), float((ps[:, 0] > ps[:, 1]).mean())
@@ -412,7 +416,7 @@ def parity_block(funds: pd.DataFrame, long_f: pd.DataFrame, px: pd.DataFrame, t0
     pcell(cells, "cart-upro-weights", "P(40/40 over 45/35) in Sharpe", cw["p_sharpe_40_over_45"], p_s, "p")
     tick("parity", t0)
     outside = [c for c in cells if c["within"] is False]
-    return {"n": len(cells), "within": sum(c["within"] is True for c in cells), "outside": len(outside), "cells": cells, "window": [str(Pf.idx[0].date()), str(Pf.idx[-1].date())],
+    return {"n": len(cells), "within": sum(c["within"] is True for c in cells), "outside": len(outside), "cells": cells, "window": [str(Pf.idx[0].date()), str(Pf.idx[-1].date())], "cw_window": [str(Pc.idx[0].date()), str(Pc.idx[-1].date())],
             "long_window": [str(Pl.idx[0].date()), str(Pl.idx[-1].date())], "secondary": sec, "gates_all_passed": g["all_passed"], "p_cagr_40_over_45": p_c, "p_sharpe_40_over_45": p_s,
             "head": {"F5": hf, "SPY": hs, "CART": h40, "CART45": h45}}
 
@@ -674,7 +678,7 @@ def figures(s: dict, extra: dict) -> None:
     for lab, key in (("40 / 40", "CART"), ("45 / 35", "CART45")):
         c = s["grid"]["cells"][key]
         fig.add_annotation(x=round(c["gde"] * 100), y=c["cagr"], text=lab, showarrow=True, arrowhead=2, ax=0, ay=-34)
-    fig.update_layout(yaxis2=dict(title="Sharpe", overlaying="y", side="right", showgrid=False), showlegend=True)
+    fig.update_layout(yaxis=dict(tickformat=".1%"), yaxis2=dict(title="Sharpe", overlaying="y", side="right", showgrid=False), showlegend=True)
     _save(fig, "fig04-cart-grid.png")
 
     w = {LABEL[n]: C13.window_stats(S.curve(n, tax=TAX), C13.month_end_positions(S.idx), 10).set_index("end")["cagr"] for n in ("F5", "CART")}

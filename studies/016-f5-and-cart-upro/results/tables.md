@@ -135,14 +135,14 @@ Verdict by scenario: {'main': 'C', 'legacy': 'C', 'harsher': 'C'}
 | no-upro-fixed-mix B | current (45/35/20 here): CAGR | 0.1358 | 0.1411 | 0.0050 | no |
 | no-upro-fixed-mix B | current (45/35/20 here): max drawdown | -0.4138 | -0.4047 | 0.0200 | yes |
 | no-upro-fixed-mix B | current (45/35/20 here): Sharpe | 0.6830 | 0.6923 | 0.0500 | yes |
-| cart-upro-weights | R45G35 (45/35): CAGR | 0.1212 | 0.1311 | 0.0050 | no |
-| cart-upro-weights | R45G35 (45/35): Sharpe | 0.5980 | 0.6460 | 0.0500 | yes |
+| cart-upro-weights | R45G35 (45/35): CAGR | 0.1212 | 0.1225 | 0.0050 | yes |
+| cart-upro-weights | R45G35 (45/35): Sharpe | 0.5980 | 0.5984 | 0.0500 | yes |
 | cart-upro-weights | R45G35 (45/35): max drawdown | -0.4070 | -0.4117 | 0.0200 | yes |
-| cart-upro-weights | R40G40 (40/40): CAGR | 0.1237 | 0.1340 | 0.0050 | no |
-| cart-upro-weights | R40G40 (40/40): Sharpe | 0.6100 | 0.6597 | 0.0500 | yes |
+| cart-upro-weights | R40G40 (40/40): CAGR | 0.1237 | 0.1251 | 0.0050 | yes |
+| cart-upro-weights | R40G40 (40/40): Sharpe | 0.6100 | 0.6108 | 0.0500 | yes |
 | cart-upro-weights | R40G40 (40/40): max drawdown | -0.4070 | -0.4108 | 0.0200 | yes |
-| cart-upro-weights | P(40/40 over 45/35) in CAGR | 0.9240 | 0.9295 | 0.1000 | yes |
-| cart-upro-weights | P(40/40 over 45/35) in Sharpe | 0.9270 | 0.9335 | 0.1000 | yes |
+| cart-upro-weights | P(40/40 over 45/35) in CAGR | 0.9240 | 0.9070 | 0.1000 | yes |
+| cart-upro-weights | P(40/40 over 45/35) in Sharpe | 0.9270 | 0.9105 | 0.1000 | yes |
 
 <!-- t_cited -->
 | study | key | value | source |

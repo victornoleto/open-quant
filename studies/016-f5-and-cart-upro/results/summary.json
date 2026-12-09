@@ -1847,8 +1847,8 @@
  },
  "parity": {
   "n": 39,
-  "within": 25,
-  "outside": 14,
+  "within": 27,
+  "outside": 12,
   "cells": [
    {
     "step": "f5-gates 2000+",
@@ -2102,15 +2102,15 @@
     "step": "cart-upro-weights",
     "cell": "R45G35 (45/35): CAGR",
     "post": 0.1212,
-    "rebuilt": 0.13114835289181892,
-    "within": false,
+    "rebuilt": 0.12245758589189325,
+    "within": true,
     "tolerance": 0.005
    },
    {
     "step": "cart-upro-weights",
     "cell": "R45G35 (45/35): Sharpe",
     "post": 0.598,
-    "rebuilt": 0.6459708475189089,
+    "rebuilt": 0.5983686579993296,
     "within": true,
     "tolerance": 0.05
    },
@@ -2126,15 +2126,15 @@
     "step": "cart-upro-weights",
     "cell": "R40G40 (40/40): CAGR",
     "post": 0.1237,
-    "rebuilt": 0.13395214609929829,
-    "within": false,
+    "rebuilt": 0.12507079335281812,
+    "within": true,
     "tolerance": 0.005
    },
    {
     "step": "cart-upro-weights",
     "cell": "R40G40 (40/40): Sharpe",
     "post": 0.61,
-    "rebuilt": 0.6596841103417267,
+    "rebuilt": 0.6108031767281863,
     "within": true,
     "tolerance": 0.05
    },
@@ -2150,7 +2150,7 @@
     "step": "cart-upro-weights",
     "cell": "P(40/40 over 45/35) in CAGR",
     "post": 0.924,
-    "rebuilt": 0.9295,
+    "rebuilt": 0.907,
     "within": true,
     "tolerance": 0.1
    },
@@ -2158,7 +2158,7 @@
     "step": "cart-upro-weights",
     "cell": "P(40/40 over 45/35) in Sharpe",
     "post": 0.927,
-    "rebuilt": 0.9335,
+    "rebuilt": 0.9105,
     "within": true,
     "tolerance": 0.1
    }
@@ -2166,6 +2166,10 @@
   "window": [
    "1999-12-31",
    "2026-10-26"
+  ],
+  "cw_window": [
+   "1999-12-31",
+   "2026-11-20"
   ],
   "long_window": [
    "1987-12-31",
@@ -2192,8 +2196,8 @@
    }
   },
   "gates_all_passed": 6,
-  "p_cagr_40_over_45": 0.9295,
-  "p_sharpe_40_over_45": 0.9335,
+  "p_cagr_40_over_45": 0.907,
+  "p_sharpe_40_over_45": 0.9105,
   "head": {
    "F5": {
     "cagr": 0.12267711909406763,
