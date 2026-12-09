@@ -36,3 +36,4 @@ date,family,study,n_configs,source
 2026-12-09,leveraged-sleeve-signal,legacy tat-futures-vehicle FUT3-med-d and FUT3-med-m (spread measured from the E-mini basis),2,quantlab studies/etf/tat-futures-vehicle (not rebuilt: no index futures in the database)
 2026-12-09,leveraged-sleeve-signal,020-sleeve-signal-upgrades,223,meta.yaml
 2026-12-09,leveraged-sleeve-signal,legacy strategy-loop 21 curve-unrate-exit (origin of the macro alarm; MACRO chosen after the result in tat-sleeve-upgrade),4,quantlab studies/etf/strategy-loop/iterations/21-curve-unrate-exit (not rebuilt)
+2026-12-09,leveraged-sleeve-signal,021-aroon-vs-sma200,79,meta.yaml
