@@ -2,7 +2,7 @@
 title: "F5 against CART-UPRO: the portfolio without the leveraged slice, the one with it, and a weight search that finds nothing a fixed mix does not already give, 2000-2026"
 slug: portfolio/001-f5-and-cart-upro
 date: 2026-12-09
-status: draft
+status: published
 language: en
 series: portfolio
 asset_class: [us-equity, letf, treasuries, gold, managed-futures]
@@ -162,7 +162,7 @@ With the 20% slice fixed, the RSST / GDE split moves from 0 / 80 to 80 / 0 in st
 
 ![The CART-UPRO weight grid](assets/fig04-cart-grid.png)
 
-The CAGR is monotone in the GDE weight (Spearman 1.0 for the CAGR, 0.99 for the Sharpe) from 12.38% to 14.97%, so the grid has no interior maximum to find: every step towards gold buys CAGR, and the Sharpe rises with it up to 5 / 75 (0.695) and flattens, while the drawdown is shallowest at 45 / 35 (-40.5%) and deepens to -44.3% at 0 / 80. **No cell beats 40 / 40 with P at or above 0.95**; the highest is 0.796 in CAGR (the 25 / 55 cell), and against 45 / 35 the highest is 0.802 in Sharpe (40 / 40 itself). 40 / 40 over 45 / 35 is P = 0.797 in CAGR on the base window (0.9295 on the legacy's window, where the legacy has 0.924). The choice between 40 / 40 and 45 / 35 is a five-point-of-weight preference with 0.16 points of CAGR and 0.1 of drawdown between them, and the data do not separate any two cells of the grid.
+The CAGR is monotone in the GDE weight (Spearman 1.0 for the CAGR, 0.99 for the Sharpe) from 12.38% to 14.97%, so the grid has no interior maximum to find: every step towards gold buys CAGR, and the Sharpe rises with it up to 5 / 75 (0.695) and flattens, while the drawdown is shallowest at 45 / 35 (-40.5%) and deepens to -44.3% at 0 / 80. **No cell beats 40 / 40 with P at or above 0.95**; the highest is 0.796 in CAGR (the 25 / 55 cell), and against 45 / 35 the highest is 0.802 in Sharpe (40 / 40 itself). 40 / 40 over 45 / 35 is P = 0.797 in CAGR on the base window (0.907 on the legacy's window, where the legacy has 0.924). The choice between 40 / 40 and 45 / 35 is a five-point-of-weight preference with 0.16 points of CAGR and 0.1 of drawdown between them, and the data do not separate any two cells of the grid.
 
 ## The slice as insurance
 
@@ -207,7 +207,7 @@ H2 and H3 survive every scenario (P 0.974 or more). **H1 does not**: it holds at
 | H7 | yes | nothing_beats_the_references True, spearman_gde_cagr 1.000 |
 | H8 | yes | p_cagr 0.812, p_mdd_cut 0.198 |
 
-All eight pass as registered. That is a statement about reproducing the legacy, written down before the run: the hypotheses were registered from what the legacy found, so passing them says the rebuild agrees with it. The fragility of H1 (above) and the 14 parity cells outside their tolerance (below) are the parts of this study that are not "as expected".
+All eight pass as registered. That is a statement about reproducing the legacy, written down before the run: the hypotheses were registered from what the legacy found, so passing them says the rebuild agrees with it. The fragility of H1 (above) and the 12 parity cells outside their tolerance (below) are the parts of this study that are not "as expected".
 
 ## What changed vs the legacy
 
@@ -223,7 +223,7 @@ There is no post; the comparison is with the three legacy studies (`etf/f5-gates
 | PBO | 0.752 on six portfolios | 0.113 on the parity window and 0.159 on the base, over eight | the legacy's six include its "current" portfolio, 30 RSST / 15 RSIT / 35 GDE / 20 slice (RSIT, ex-US stock plus trend, is not rebuilt), where this study has CART and the no-slice mix instead; cause not isolated, and a PBO that swings from 0.11 to 0.75 on the membership of a handful of related portfolios is a diagnostic either way |
 | Windows | three, down to 1972-03-20 | two (1987-12-31 on, 1999-12-31 on) | no managed-futures series before 1987-12-31 in the database |
 
-The 14 cells outside the tolerance, by cause:
+The 12 cells outside the tolerance, by cause:
 
 - **F5 CAGR 12.27% against 10.92%, F5 Sharpe 0.68 against 0.61, SPY CAGR 8.33% against 7.64%, F5 and SPY in 1988-1999 (19.94% against 18.02%, 18.98% against 17.06%), the excess in 2000+ (3.64% against 3.05%)**: the rebuilt portfolios are above the legacy's in return, on the same data window. The legacy's own decomposition gives 0.65 points of the 1.35 gap in F5 (the liquidation, BRL and fee steps the rebuild does not carry); the other 0.70 points, and the same gap on SPY (0.69 points, from a buy and hold the legacy also taxes on liquidation), are **not isolated**; the `no-upro-fixed-mix` cells at 0 points (below) show the same 0.5 to 0.75 points above the legacy before any of those three steps. The 1988-1999 cells differ by the same 1.9 points for F5 and for SPY, which points at a common cause (the final liquidation of a twelve-year gain is the first candidate) and not at the portfolio.
 - **The `no-upro-fixed-mix` CAGRs at 0 points for F5 (13.04% against 12.33%) and F1 (13.42% against 12.68%)**: 0.7 points above the legacy, in the same direction as the `f5-gates` cells; their Sharpe and drawdown are within tolerance. Candidates are the SPMO proxy and the AVUV stand-in against the legacy's simulations (both are legs of F5 and F1); **not isolated**.

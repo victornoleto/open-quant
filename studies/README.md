@@ -79,4 +79,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### return-stacking
 
 - [portfolio/000 · Return stacking, final part: the portfolio I'm actually running (30 RSST + 15 JPFP / 35 GDE / 20 UPRO on a 200-day SMA) and the 12 decisions that got me there, under one bar, 2000-2026](portfolio/000-return-stacking-final-portfolio/REPORT.md) — published
-- [portfolio/001 · F5 against CART-UPRO: the portfolio without the leveraged slice, the one with it, and a weight search that finds nothing a fixed mix does not already give, 2000-2026](portfolio/001-f5-and-cart-upro/REPORT.md) — draft
+- [portfolio/001 · F5 against CART-UPRO: the portfolio without the leveraged slice, the one with it, and a weight search that finds nothing a fixed mix does not already give, 2000-2026](portfolio/001-f5-and-cart-upro/REPORT.md) — published
