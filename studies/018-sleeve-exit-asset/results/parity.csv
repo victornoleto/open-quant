@@ -1,0 +1,109 @@
+step,cell,post,rebuilt,within,tolerance,note
+sleeve-off-mf P1,IEF: cagr,0.142117,0.1424867017107465,True,0.005,
+sleeve-off-mf P1,IEF: max_drawdown,-0.40455,-0.40471187242532125,True,0.02,
+sleeve-off-mf P1,IEF: sharpe,0.696881,0.6990025962324659,True,0.05,
+sleeve-off-mf P1,KMLM: cagr,0.14127,0.14172760700025844,True,0.005,
+sleeve-off-mf P1,KMLM: max_drawdown,-0.364261,-0.3641412410147689,True,0.02,
+sleeve-off-mf P1,KMLM: sharpe,0.6951,0.6977252114355192,True,0.05,
+sleeve-off-mf P1,KMLM: delta,-0.000742,-0.0006643934935549439,True,0.002,
+sleeve-off-mf P1,KMLM: p,0.4058,0.4108,True,0.1,
+sleeve-off-mf P1,KMLM: gates passed (of 7),2.0,0.0,False,1.0,
+sleeve-off-mf P1,DBMF: cagr,0.143054,0.14458409579410691,True,0.005,
+sleeve-off-mf P1,DBMF: max_drawdown,-0.401905,-0.3856304830925765,True,0.02,
+sleeve-off-mf P1,DBMF: sharpe,0.700614,0.709529293184069,True,0.05,
+sleeve-off-mf P1,DBMF: delta,0.00082,0.0018357325972344974,True,0.002,
+sleeve-off-mf P1,DBMF: p,0.6506,0.788,False,0.1,
+sleeve-off-mf P1,DBMF: gates passed (of 7),3.0,1.0,False,1.0,
+sleeve-off-mf P1,RSBT: cagr,0.146458,0.1447053784242065,True,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT: max_drawdown,-0.392238,-0.3787898584114567,True,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT: sharpe,0.715076,0.7106039066888183,True,0.05,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT: delta,0.003801,0.0019418845453353791,True,0.002,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT: p,0.9034,0.8096,True,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT: gates passed (of 7),3.0,2.0,True,1.0,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT_DECAY: cagr,0.145375,0.14362366534306914,True,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT_DECAY: max_drawdown,-0.394683,-0.3812311709904308,True,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT_DECAY: sharpe,0.709924,0.7053986125495623,True,0.05,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT_DECAY: delta,0.002853,0.000995121163699832,True,0.002,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT_DECAY: p,0.8368,0.6798,False,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,RSBT_DECAY: gates passed (of 7),3.0,2.0,True,1.0,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P1,IEF_KMLM: cagr,0.141776,0.14213377075152778,True,0.005,
+sleeve-off-mf P1,IEF_KMLM: max_drawdown,-0.383345,-0.3839683267704564,True,0.02,
+sleeve-off-mf P1,IEF_KMLM: sharpe,0.697275,0.6993703767146766,True,0.05,
+sleeve-off-mf P1,IEF_KMLM: delta,-0.000298,-0.00030890088927282565,True,0.002,
+sleeve-off-mf P1,IEF_KMLM: p,0.4234,0.4186,True,0.1,
+sleeve-off-mf P1,IEF_KMLM: gates passed (of 7),2.0,0.0,False,1.0,
+P1 SPA,SPA p,0.2426,0.3464,False,0.1,
+sleeve-off-mf S2,IEF: cagr,0.160014,0.15983879582649596,True,0.005,
+sleeve-off-mf S2,IEF: max_drawdown,-0.584857,-0.5846415100524571,True,0.02,
+sleeve-off-mf S2,IEF: sharpe,0.566468,0.5663891631319178,True,0.05,
+sleeve-off-mf S2,KMLM: cagr,0.149002,0.1491820949390037,True,0.005,
+sleeve-off-mf S2,KMLM: max_drawdown,-0.563674,-0.5635358551182397,True,0.02,
+sleeve-off-mf S2,KMLM: sharpe,0.526919,0.5277260508648627,True,0.05,
+sleeve-off-mf S2,KMLM: delta,-0.009492,-0.0091876784425992,True,0.002,
+sleeve-off-mf S2,KMLM: p,0.2764,0.2744,True,0.1,
+sleeve-off-mf S2,KMLM: gates passed (of 7),2.0,1.0,True,1.0,
+sleeve-off-mf S2,DBMF: cagr,0.164068,0.16922198944662714,False,0.005,
+sleeve-off-mf S2,DBMF: max_drawdown,-0.542473,-0.561687014004818,True,0.02,
+sleeve-off-mf S2,DBMF: sharpe,0.576384,0.5913413062774932,True,0.05,
+sleeve-off-mf S2,DBMF: delta,0.003494,0.008089720570608753,False,0.002,
+sleeve-off-mf S2,DBMF: p,0.6248,0.7582,False,0.1,
+sleeve-off-mf S2,DBMF: gates passed (of 7),3.0,2.0,True,1.0,
+sleeve-off-mf S2,RSBT: cagr,0.179046,0.16819092929815693,False,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT: max_drawdown,-0.546417,-0.5725022341096635,False,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT: sharpe,0.610456,0.5857726279762011,True,0.05,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT: delta,0.016406,0.007200792185207594,False,0.002,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT: p,0.8762,0.7422,False,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT: gates passed (of 7),3.0,3.0,True,1.0,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT_DECAY: cagr,0.173398,0.16256766037615922,False,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT_DECAY: max_drawdown,-0.549759,-0.5800937494323336,False,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT_DECAY: sharpe,0.595464,0.5704235569594267,True,0.05,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT_DECAY: delta,0.011538,0.0023526909282036183,False,0.002,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT_DECAY: p,0.7926,0.5852,False,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,RSBT_DECAY: gates passed (of 7),3.0,3.0,True,1.0,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S2,IEF_KMLM: cagr,0.156285,0.15603609882457925,True,0.005,
+sleeve-off-mf S2,IEF_KMLM: max_drawdown,-0.553448,-0.5525649480090373,True,0.02,
+sleeve-off-mf S2,IEF_KMLM: sharpe,0.554221,0.5539568728878829,True,0.05,
+sleeve-off-mf S2,IEF_KMLM: delta,-0.003215,-0.0032784961307708864,True,0.002,
+sleeve-off-mf S2,IEF_KMLM: p,0.3456,0.3378,True,0.1,
+sleeve-off-mf S2,IEF_KMLM: gates passed (of 7),2.0,2.0,True,1.0,
+S2 SPA,SPA p,0.2754,0.3716,True,0.1,
+sleeve-off-mf P2,IEF: cagr,0.164919,0.16688809539067218,True,0.005,
+sleeve-off-mf P2,IEF: max_drawdown,-0.415845,-0.39859769332377093,True,0.02,
+sleeve-off-mf P2,KMLM: cagr,0.164359,0.16634939752356595,True,0.005,
+sleeve-off-mf P2,KMLM: max_drawdown,-0.39678,-0.3948399554487084,True,0.02,
+sleeve-off-mf P2,KMLM: p,0.4226,0.4312,True,0.1,
+sleeve-off-mf P2,RSBT: cagr,0.168437,0.16844013734474175,True,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P2,RSBT: max_drawdown,-0.405424,-0.3762720455108248,False,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P2,RSBT: p,0.905,0.7752,False,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P2,RSBT_DECAY: cagr,0.167509,0.16751468520749757,True,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P2,RSBT_DECAY: max_drawdown,-0.407767,-0.37944695655963856,False,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P2,RSBT_DECAY: p,0.8336,0.6316,False,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf P2,IEF_KMLM: cagr,0.164731,0.16664438606351628,True,0.005,
+sleeve-off-mf P2,IEF_KMLM: max_drawdown,-0.397236,-0.381449357776247,True,0.02,
+sleeve-off-mf P2,IEF_KMLM: p,0.4446,0.438,True,0.1,
+P2 SPA,SPA p,0.1918,0.3572,False,0.1,
+sleeve-off-mf S1,IEF: cagr,0.177289,0.1737202053534301,True,0.005,
+sleeve-off-mf S1,IEF: max_drawdown,-0.594047,-0.601659827144301,True,0.02,
+sleeve-off-mf S1,KMLM: cagr,0.168616,0.1651440446851271,True,0.005,
+sleeve-off-mf S1,KMLM: max_drawdown,-0.699158,-0.7040108666542308,True,0.02,
+sleeve-off-mf S1,KMLM: p,0.2776,0.2818,True,0.1,
+sleeve-off-mf S1,RSBT: cagr,0.192527,0.1789926274501785,False,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S1,RSBT: max_drawdown,-0.637923,-0.6474394560096017,True,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S1,RSBT: p,0.8744,0.695,False,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S1,RSBT_DECAY: cagr,0.187639,0.17414550712387733,False,0.005,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S1,RSBT_DECAY: max_drawdown,-0.640112,-0.6580651966783354,True,0.02,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S1,RSBT_DECAY: p,0.7836,0.5258,False,0.1,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf S1,IEF_KMLM: cagr,0.174518,0.17068356070216417,True,0.005,
+sleeve-off-mf S1,IEF_KMLM: max_drawdown,-0.64367,-0.6506295588809068,True,0.02,
+sleeve-off-mf S1,IEF_KMLM: p,0.3554,0.3476,True,0.1,
+S1 SPA,SPA p,0.229,0.3814,False,0.1,
+sleeve-off-mf off sessions,share of sessions off,0.21834,0.21844262295081968,True,0.05,
+sleeve-off-mf off sessions,RSBT: annualised return on the off sessions,0.149129,0.11568036872566881,False,0.01,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf off sessions,SPY: annualised return on the off sessions,0.0804,0.071795002247628,True,0.01,
+sleeve-off-mf off sessions,IEF: annualised return on the off sessions,0.079656,0.08816397364983014,True,0.01,
+sleeve-off-mf off sessions,KMLM: annualised return on the off sessions,0.048114,0.053911535705846156,True,0.01,
+sleeve-off-mf off sessions,CASH: annualised return on the off sessions,0.026783,0.02676677597088276,True,0.01,
+sleeve-off-mf calibration,d of the proxy (yearly),-0.0029184522,0.049523240470951115,False,0.002,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf fidelity,model against the legacy's own RSBT series: monthly correlation,0.62789,,,0.001,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf fidelity,the legacy's own series against the real fund: monthly correlation,0.999994,,,0.001,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
+sleeve-off-mf fidelity,model with KMLMSIM against the real fund: monthly correlation,0.35682,0.35919397358327726,False,0.001,"no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series"
