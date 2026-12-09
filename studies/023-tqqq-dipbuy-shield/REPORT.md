@@ -2,7 +2,7 @@
 title: "The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every overlapping 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule"
 slug: 023-tqqq-dipbuy-shield
 date: 2026-12-09
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1y5om4l/stresstesting_the_tqqq_200day_sma_dipbuy/
