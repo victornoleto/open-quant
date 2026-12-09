@@ -1,0 +1,109 @@
+"""The committed results back the report: bars recomputed from meta.yaml, the registered rules met, the ledger, the parity, the figures."""
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+STUDY = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(STUDY / "src"))
+import run  # noqa: E402
+
+META = yaml.safe_load((STUDY / "meta.yaml").read_text())
+SUMMARY = json.loads((STUDY / "results/summary.json").read_text())
+FIGURES = ("fig01-growth-after-tax", "fig02-drawdowns", "fig03-slice-timeline", "fig04-exposure", "fig05-decisions", "fig06-ten-year", "fig07-calendar-years", "fig08-long-simulation")
+VERDICTS = {"H1": True, "H2": True, "H3": False, "H4": True, "H5a": True, "H5b": False, "H6": False, "H7": True, "H8": False, "H9": True, "H10": True, "H11": True, "H12": False,
+            "H13": True, "H14": True}
+DECISIONS = {"1": "holds", "2": "holds", "3": "tie", "5a": "holds", "5b": "holds", "6": "holds", "9": "holds", "11a": "tie", "11b": "tie", "12": "holds"}
+
+
+def test_verdicts_match_summary_and_meta():
+    assert run.verdicts(SUMMARY) == SUMMARY["verdicts"] == VERDICTS
+
+
+def test_the_bars_are_the_registered_ones():
+    b, bar = META["bars"], META["one_bar"]
+    assert bar["holds"] == {"p_min": 0.8, "drawdown_deeper_max": 0.02} and bar["undoes"] == {"p_max": 0.2, "drawdown_not_shallower_by": 0.02}
+    assert bar["brake"] == {"drawdown_shallower_min": 0.02, "switches_ratio_max": 0.5, "p_min": 0.2}
+    assert b["h7"] == {"cagr_gain_min": 0.001, "cagr_gain_max": 0.006} and b["h8"] == {"cells": 13, "undoes_max": 0} and b["h13"]["wealth_min"] == 1.5
+    assert b["h14"]["post_n"] == 59 and b["h10"]["rc_p_min"] == 0.05 and b["h4"]["pbo_min"] == 0.5
+    assert META["n_trials"] == 25 and META["n_trials_family"] == 116 and META["sleeve_rule"]["name"] == "SMA200 +-2% -> UPRO / IEF"
+
+
+def test_the_registered_verdicts_that_failed_are_reported_as_failed():
+    h = SUMMARY["hypotheses"]
+    for k in ("H3", "H5b", "H6", "H12"):
+        assert h[k]["pass"] is False and h[k]["verdict"] != h[k]["registered"], k
+    assert h["H8"]["pass"] is False and h["H8"]["counts"]["undoes"] == 2                   # the registered bar wants no cell that undoes FINAL; yearly rebalancing and the vol filter do
+    assert {k: v["verdict"] for k, v in SUMMARY["decisions"].items() if isinstance(v, dict)} == DECISIONS
+
+
+def test_every_decision_is_the_one_bar_applied_to_its_own_numbers():
+    for k, d in SUMMARY["decisions"].items():
+        if not isinstance(d, dict):
+            continue
+        assert d["verdict"] == run.C.verdict(d["p"], d["mdd_c"], d["mdd_a"], d["kind"], d["switch_ratio"]), k
+        assert d["cagr_gap"] == pytest.approx(d["cagr_c"] - d["cagr_a"]) and d["mdd_gap"] == pytest.approx(d["mdd_c"] - d["mdd_a"])
+    for n, c in SUMMARY["hunt"].items():
+        if n != "_counts":
+            assert c["verdict"] == run.C.verdict(c["p"], c["mdd_c"], c["mdd_a"], "growth"), n
+    assert SUMMARY["decisions"]["identity_rsst45_final"] < 1e-9                                # JPFP = RSST: FINAL is the 45 RSST portfolio
+
+
+def test_headline_of_the_final_portfolio_after_tax():
+    f = SUMMARY["portfolio"]["FINAL"]
+    assert (round(f["headline_net"]["cagr"], 3), round(f["headline_net"]["max_drawdown"], 3)) == (0.136, -0.405)
+    assert f["headline_net"]["cagr"] < f["cagr_pre"] and SUMMARY["window"] == ["1999-12-31", "2026-11-27"]
+    assert SUMMARY["hypotheses"]["H13"]["wealth"] == pytest.approx(f["lens"]["wealth"], abs=1e-12)
+
+
+def test_the_parity_window_reproduces_the_posts_table():
+    t = SUMMARY["parity_table"]["FINAL"]
+    assert (round(t["cagr_pre"], 3), round(t["headline_net"]["cagr"], 3), round(t["headline_net"]["max_drawdown"], 3)) == (0.154, 0.142, -0.405)
+    assert SUMMARY["parity"]["window"] == ["1999-12-31", "2026-09-30"] and SUMMARY["slice"]["switches"] == 40 and SUMMARY["slice"]["off_periods"] == 20
+
+
+def test_registered_trials_match_the_ledger():
+    from oq_tools.validation import trials
+    with open(trials.LEDGER, newline="", encoding="utf-8") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["family"] == META["family"]]
+    assert sum(int(r["n_configs"]) for r in rows if r["study"] == META["slug"]) == META["n_trials"] == 25
+    assert sum(int(r["n_configs"]) for r in rows) == META["n_trials_family"] == 116
+    t = SUMMARY["trials"]
+    assert t["counted"] == t["registered"] == META["n_trials"] and t["ledger_family"] == t["family"] == 116
+    assert SUMMARY["gates"]["detail"]["dsr"]["n_trials_family"] == trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"])
+
+
+def test_the_parity_with_the_post_is_recorded_and_the_misses_are_listed():
+    p = SUMMARY["parity"]
+    assert (p["n"], p["within"], p["outside"]) == (103, 92, 11) and len(p["cells"]) == 103
+    for c in p["cells"]:
+        assert c["within"] == (abs(c["rebuilt"] - c["post"]) <= c["tolerance"] + 1e-9), c
+
+
+def test_the_cited_numbers_come_from_the_summaries_of_the_cited_studies():
+    for d, spec in META["cited"].items():
+        for name, key in spec["keys"].items():
+            got = SUMMARY["cited"][d][name]
+            assert got["source"] == f"studies/{spec['study']}/results/summary.json#{key}" and got["value"] == run.C.cited(spec["study"], key)["value"]
+
+
+def test_the_edge_over_spy_is_not_established_with_the_series_counted():
+    s = SUMMARY["series"]
+    assert s["n_series"] == sum(s["families"].values()) and SUMMARY["hypotheses"]["H14"]["pass"] and s["dsr_p_series"] > 0.05
+    assert s["parity_window"]["ir_monthly"] == pytest.approx(0.62, abs=0.01)                    # the post's 0.63 reproduces as the monthly information ratio
+
+
+def test_the_files_of_the_run_exist():
+    for name in ("summary.json", "tables.md", "parity.csv", "decisions.csv"):
+        assert (STUDY / "results" / name).stat().st_size > 0, name
+    assert len(list(csv.DictReader((STUDY / "results/decisions.csv").open(encoding="utf-8")))) == 10
+
+
+def test_the_figures_exist():
+    for f in FIGURES:
+        assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000, f
+    assert sorted(p.stem for p in (STUDY / "assets").glob("*.png")) == sorted(FIGURES)

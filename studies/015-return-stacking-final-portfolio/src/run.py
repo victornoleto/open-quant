@@ -861,19 +861,21 @@ def figures(s: dict, extra: dict) -> None:
     spy_px = S.base_px["SPY"]
     sma = spy_px.rolling(200).mean().loc[S.idx[0]:]
     spy_px = spy_px.loc[S.idx[0]:]
+    sma, spy_px = sma / spy_px.iloc[0], spy_px / spy_px.iloc[0]
     fig = charts.line(pd.DataFrame({"SPY": spy_px, "SMA200": sma, "SMA200 +2%": sma * 1.02, "SMA200 -2%": sma * 0.98}), title="SPY, its 200-day SMA and the +-2% band; periods in IEF hatched", log=True, dashes=True,
-                      y_title="SPY total return (log)", x_title="date", subtitle="Hatched bands: the slice held IEF (the position, signal at t, trade at t+1)")
+                      y_title="SPY total return, 1999-12-31 = 1 (log)", x_title="date", subtitle="Hatched bands: the slice held IEF (the position, signal at t, trade at t+1)")
     off = (pos == 0).astype(int)
     edges = off.diff().fillna(off.iloc[0])
     starts, ends = list(off.index[edges == 1]), list(off.index[edges == -1])
-    if off.iloc[0] == 1:
-        starts = [off.index[0]] + starts
     if len(starts) > len(ends):
         ends.append(off.index[-1])
     lo, hi = float(spy_px.min()) * 0.9, float(spy_px.max()) * 1.1
-    for i, (a, b) in enumerate(zip(starts, ends)):
-        fig.add_trace(go.Scatter(x=[a, a, b, b, a], y=[lo, hi, hi, lo, lo], mode="lines", fill="toself", fillpattern=dict(shape="/", size=6), fillcolor="rgba(120,120,120,0.45)",
-                                 line=dict(width=0), name="in IEF (hatched)", legendgroup="ief", showlegend=i == 0, hoverinfo="skip"))
+    xs, ys = [], []
+    for a, b in zip(starts, ends):                              # one trace, polygons separated by gaps
+        xs += [a, a, b, b, a, None]
+        ys += [lo, hi, hi, lo, lo, None]
+    fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", fill="toself", fillpattern=dict(shape="/", size=6, fgcolor="rgba(90,90,90,0.8)", bgcolor="rgba(0,0,0,0)"),
+                             line=dict(width=0), name="in IEF (hatched)", hoverinfo="skip"))
     _save(fig, "fig03-slice-timeline.png")
 
     ex = s["slice"]
