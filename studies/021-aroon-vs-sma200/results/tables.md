@@ -55,27 +55,37 @@
 | fund | 1990s | 2000-02 | 2003-09 | 2010s | 2020-26 | 2003-26 | all |
 |---|---|---|---|---|---|---|---|
 | SPY | +4.9 | +1.1 | -3.0 | +0.6 | +1.8 | -0.2 | +1.7 |
-| SSO | +9.1 | +2.0 | -6.6 | +0.5 | +1.4 | -1.5 | +2.2 |
+| SSO | +9.2 | +2.0 | -6.6 | +0.5 | +1.4 | -1.5 | +2.2 |
 | UPRO | +13.3 | +2.8 | -10.5 | -0.5 | -1.4 | -3.9 | +2.0 |
-| QQQ | +7.7 | +1.6 | -3.7 | +9.0 | +0.3 | +2.7 | +4.3 |
-| QLD | +15.2 | +1.6 | -7.2 | +17.8 | -2.1 | +4.4 | +7.4 |
-| TQQQ | +22.8 | +0.8 | -11.5 | +26.6 | -6.6 | +4.9 | +9.1 |
+| QQQ | +7.8 | +1.7 | -3.7 | +9.0 | +0.3 | +2.7 | +4.3 |
+| QLD | +15.3 | +1.6 | -7.2 | +17.9 | -2.1 | +4.4 | +7.4 |
+| TQQQ | +22.9 | +0.8 | -11.5 | +26.7 | -6.7 | +4.9 | +9.1 |
+
+<!-- t_eras_log -->
+| fund | 1990s | 2000-02 | 2003-09 | 2010s | 2020-26 | 2003-26 | all |
+|---|---|---|---|---|---|---|---|
+| SPY | +4.3 | +1.1 | -2.8 | +0.6 | +1.6 | -0.1 | +1.5 |
+| SSO | +7.9 | +2.2 | -5.8 | +0.4 | +1.1 | -1.3 | +2.0 |
+| UPRO | +11.2 | +3.2 | -9.0 | -0.4 | -1.1 | -3.2 | +1.7 |
+| QQQ | +6.2 | +1.7 | -3.5 | +8.3 | +0.2 | +2.4 | +3.8 |
+| QLD | +11.1 | +2.0 | -6.5 | +15.6 | -1.6 | +3.7 | +6.2 |
+| TQQQ | +15.6 | +1.1 | -10.4 | +22.4 | -4.6 | +4.0 | +7.6 |
 
 <!-- t_eras_bh -->
 | fund | rule | 2000-02 | 2003-09 | 2010s | 2020-26 | 2003-26 | all |
 |---|---|---|---|---|---|---|---|
-| SPY | Aroon | +14.7 | +0.9 | -3.5 | -1.7 | -1.7 | +0.2 |
-| SPY | SMA200 | +13.6 | +3.9 | -4.1 | -3.5 | -1.5 | -1.4 |
-| SSO | Aroon | +30.2 | +5.9 | -7.0 | -2.5 | -1.6 | +2.1 |
-| SSO | SMA200 | +28.1 | +12.5 | -7.5 | -3.8 | -0.1 | -0.1 |
-| UPRO | Aroon | +42.1 | +13.4 | -10.7 | -2.6 | -0.2 | +5.1 |
-| UPRO | SMA200 | +39.3 | +23.9 | -10.2 | -1.3 | +3.7 | +3.1 |
-| QQQ | Aroon | +33.5 | -4.9 | +0.0 | -1.1 | -1.9 | +2.4 |
-| QQQ | SMA200 | +31.9 | -1.2 | -9.0 | -1.3 | -4.5 | -1.9 |
-| QLD | Aroon | +54.2 | -4.8 | +0.0 | -0.2 | -1.7 | +8.3 |
-| QLD | SMA200 | +52.6 | +2.4 | -17.8 | +1.9 | -6.1 | +0.9 |
-| TQQQ | Aroon | +55.7 | -2.9 | +0.0 | +2.3 | -0.5 | +16.1 |
-| TQQQ | SMA200 | +55.0 | +8.6 | -26.6 | +8.9 | -5.4 | +7.0 |
+| SPY | Aroon | +14.6 | +0.4 | -3.5 | -1.7 | -1.8 | +0.2 |
+| SPY | SMA200 | +13.6 | +3.4 | -4.1 | -3.5 | -1.6 | -1.4 |
+| SSO | Aroon | +29.9 | +5.0 | -7.0 | -2.5 | -1.9 | +2.1 |
+| SSO | SMA200 | +27.9 | +11.6 | -7.5 | -3.8 | -0.4 | -0.1 |
+| UPRO | Aroon | +41.6 | +12.2 | -10.7 | -2.7 | -0.6 | +5.1 |
+| UPRO | SMA200 | +38.9 | +22.7 | -10.2 | -1.3 | +3.3 | +3.1 |
+| QQQ | Aroon | +33.9 | -5.5 | +0.0 | -1.1 | -2.1 | +2.4 |
+| QQQ | SMA200 | +32.2 | -1.8 | -9.0 | -1.3 | -4.7 | -1.9 |
+| QLD | Aroon | +55.4 | -6.0 | +0.0 | -0.2 | -2.1 | +8.3 |
+| QLD | SMA200 | +53.8 | +1.1 | -17.9 | +1.9 | -6.6 | +0.9 |
+| TQQQ | Aroon | +57.7 | -4.7 | +0.0 | +2.3 | -1.1 | +16.1 |
+| TQQQ | SMA200 | +56.9 | +6.8 | -26.7 | +9.0 | -6.1 | +7.0 |
 
 <!-- t_sp -->
 | window | fund | Aroon CAGR | SMA200 CAGR | held CAGR | gap (pts) | P(Aroon ahead) | in market (A / S) |
@@ -244,20 +254,20 @@
 | SPX_SMA_CASH | 9.7% | -79% | 0.28 | 11.2% | 100,433 | -0.8 | 0.20 |
 
 <!-- t_rules_eras -->
-| rule | 1986-99 | 2000-09 | 2010-26 | 2003-26 | 2000-02 |
-|---|---|---|---|---|---|
-| A_CASH | — | -12.2% | 42.0% | 27.9% | -34.0% |
-| A_SQQQ | — | -29.3% | 35.9% | 12.4% | -26.5% |
-| A_TMF | — | -8.7% | 36.7% | 25.1% | -25.3% |
-| A_IEF | — | -10.3% | 41.4% | 27.8% | -29.6% |
-| A_SQQQ_VOL | — | -12.7% | 35.4% | 14.3% | 27.4% |
-| A_SQQQ_RSI | — | -20.0% | 48.2% | 40.9% | -70.0% |
-| A_FULL_SITE | — | 0.1% | 48.2% | 40.2% | -34.1% |
-| A_FULL_POST | — | -4.2% | 43.6% | 35.0% | -36.6% |
-| A_QQQ | — | 2.1% | 18.6% | 14.3% | -3.1% |
-| A_QLD | — | -3.5% | 31.8% | 22.7% | -16.9% |
-| TQQQ_BH | — | -48.0% | 41.0% | 28.4% | -89.8% |
-| QQQ_BH | — | -6.8% | 19.0% | 16.1% | -36.6% |
+| rule | 2000-09 | 2010-26 | 2003-26 | 2000-02 |
+|---|---|---|---|---|
+| A_CASH | -11.3% | 42.3% | 27.9% | -31.7% |
+| A_SQQQ | -28.6% | 36.3% | 11.7% | -23.9% |
+| A_TMF | -7.7% | 37.1% | 24.7% | -22.6% |
+| A_IEF | -9.4% | 41.8% | 27.7% | -27.1% |
+| A_SQQQ_VOL | -11.8% | 35.8% | 13.7% | 31.8% |
+| A_SQQQ_RSI | -19.1% | 48.6% | 40.0% | -68.9% |
+| A_FULL_SITE | 1.2% | 48.6% | 39.4% | -31.8% |
+| A_FULL_POST | -3.4% | 43.9% | 34.4% | -34.6% |
+| A_QQQ | 2.4% | 18.7% | 14.3% | -1.9% |
+| A_QLD | -2.8% | 32.0% | 22.7% | -14.9% |
+| TQQQ_BH | -47.5% | 41.4% | 29.1% | -89.4% |
+| QQQ_BH | -6.4% | 19.1% | 16.3% | -35.8% |
 
 <!-- t_portfolio -->
 | slice rule | CAGR after tax | max DD | Sharpe | gap to base (pts) | P(beats base) | max DD vs base (pts) | $10k after tax |
@@ -280,20 +290,20 @@
 | S_SPY | 11.3% | -39.6% | 0.62 | -1.7 | 0.03 | +0.9 | 178,635 |
 
 <!-- t_decision -->
-| window | candidate | P(CAGR above base) | gap (pts) | max DD vs base (pts) | required gates | all gates | failed clauses | swap |
-|---|---|---|---|---|---|---|---|---|
-| MAIN 2000 to the end | A_FULL_SITE | 0.985 | +2.87 | -2.5 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| MAIN 2000 to the end | S_IEF_UPRO | 0.287 | -0.31 | -3.7 | 1 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| MAIN 2000 to the end | A_IEF | 0.797 | +0.92 | -6.8 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| to the parity cut | A_FULL_SITE | 0.990 | +3.01 | -2.5 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| to the parity cut | S_IEF_UPRO | 0.280 | -0.33 | -3.7 | 1 of 5 | 2 of 7 | p_cagr, gates, drawdown | no |
-| to the parity cut | A_IEF | 0.841 | +1.10 | -6.8 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| one session later | A_FULL_SITE | 0.990 | +3.32 | -5.9 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| one session later | S_IEF_UPRO | 0.674 | +0.28 | -3.1 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
-| one session later | A_IEF | 0.882 | +1.45 | -4.9 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| from 2010 | A_FULL_SITE | 1.000 | +3.94 | -6.8 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| from 2010 | S_IEF_UPRO | 0.516 | +0.05 | -10.3 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
-| from 2010 | A_IEF | 0.998 | +2.92 | -8.9 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| window | candidate | P(CAGR above base) | gap (pts) | max DD vs base (pts) | rule gates | required gates | all gates | failed clauses | swap |
+|---|---|---|---|---|---|---|---|---|---|
+| MAIN 2000 to the end | A_FULL_SITE | 0.985 | +2.87 | -2.5 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| MAIN 2000 to the end | S_IEF_UPRO | 0.287 | -0.31 | -3.7 | 1 of 4 | 1 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| MAIN 2000 to the end | A_IEF | 0.797 | +0.92 | -6.8 | 2 of 4 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| to the parity cut | A_FULL_SITE | 0.990 | +3.01 | -2.5 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| to the parity cut | S_IEF_UPRO | 0.280 | -0.33 | -3.7 | 1 of 4 | 1 of 5 | 2 of 7 | p_cagr, gates, drawdown | no |
+| to the parity cut | A_IEF | 0.841 | +1.10 | -6.8 | 2 of 4 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| one session later | A_FULL_SITE | 0.990 | +3.32 | -5.9 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| one session later | S_IEF_UPRO | 0.674 | +0.28 | -3.1 | 2 of 4 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
+| one session later | A_IEF | 0.882 | +1.45 | -4.9 | 2 of 4 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| from 2010 | A_FULL_SITE | 1.000 | +3.94 | -6.8 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| from 2010 | S_IEF_UPRO | 0.516 | +0.05 | -10.3 | 2 of 4 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
+| from 2010 | A_IEF | 0.998 | +2.92 | -8.9 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
 
 <!-- t_gates -->
 | candidate | pbo | dsr | walk_forward | bootstrap | cost_stress | oos_block | forward_stress | PBO | walk-forward | DSR p at n=79 | DSR p at n=16 | DSR p at the family n |
@@ -335,8 +345,8 @@
 | head_to_head E1 | 72 | 71 | 1 |
 | head_to_head M3 | 36 | 31 | 5 |
 | head_to_head P1 | 36 | 30 | 6 |
-| eras_gap | 36 | 16 | 14 |
-| eras_vs_bh | 96 | 62 | 22 |
+| eras_gap | 36 | 30 | 0 |
+| eras_vs_bh | 96 | 84 | 0 |
 | grid | 10 | 6 | 4 |
 | rules NA | 20 | 10 | 10 |
 | rules S1 | 16 | 8 | 8 |
@@ -345,6 +355,13 @@
 | vs_ours M3 | 1 | 1 | 0 |
 | vs_ours P1 | 2 | 2 | 0 |
 | portfolio_M1 | 18 | 11 | 7 |
+| raw head_to_head NC | 18 | 18 | 0 |
+| raw head_to_head E1 | 18 | 17 | 1 |
+| raw head_to_head M3 | 9 | 9 | 0 |
+| raw head_to_head P1 | 9 | 9 | 0 |
+| raw rules NA | 11 | 10 | 1 |
+| raw rules S1 | 10 | 2 | 8 |
+| raw rules E1 | 10 | 0 | 10 |
 | post | 11 | 10 | 1 |
 
 <!-- t_parity_outside -->
@@ -371,42 +388,6 @@
 | head_to_head P1 | UPRO aroon CAGR | 0.0491 | 0.0425 | -0.0066 |
 | head_to_head P1 | UPRO sma CAGR | 0.1217 | 0.1115 | -0.0102 |
 | head_to_head P1 | UPRO bh CAGR | 0.0327 | 0.0234 | -0.0093 |
-| eras_gap | SPY 1990s | 0.0428 | 0.0489 | +0.0062 |
-| eras_gap | SSO 1990s | 0.0790 | 0.0913 | +0.0123 |
-| eras_gap | SSO 2003-09 | -0.0593 | -0.0661 | -0.0068 |
-| eras_gap | UPRO 1990s | 0.1120 | 0.1326 | +0.0206 |
-| eras_gap | UPRO 2003-09 | -0.0901 | -0.1048 | -0.0147 |
-| eras_gap | QQQ 1990s | 0.0610 | 0.0775 | +0.0164 |
-| eras_gap | QQQ 2010s | 0.0812 | 0.0899 | +0.0088 |
-| eras_gap | QLD 1990s | 0.1115 | 0.1525 | +0.0410 |
-| eras_gap | QLD 2003-09 | -0.0668 | -0.0719 | -0.0051 |
-| eras_gap | QLD 2010s | 0.1544 | 0.1785 | +0.0240 |
-| eras_gap | TQQQ 1990s | 0.1562 | 0.2284 | +0.0722 |
-| eras_gap | TQQQ 2003-09 | -0.1054 | -0.1151 | -0.0097 |
-| eras_gap | TQQQ 2010s | 0.2221 | 0.2657 | +0.0436 |
-| eras_gap | TQQQ 2020-26 | -0.0466 | -0.0662 | -0.0196 |
-| eras_vs_bh | SSO_Aroon 2000-02 | 0.2959 | 0.3016 | +0.0057 |
-| eras_vs_bh | SSO_Aroon 2003-09 | 0.0493 | 0.0589 | +0.0096 |
-| eras_vs_bh | SSO_SMA200 2000-02 | 0.2763 | 0.2813 | +0.0050 |
-| eras_vs_bh | SSO_SMA200 2003-09 | 0.1167 | 0.1250 | +0.0083 |
-| eras_vs_bh | UPRO_Aroon 2000-02 | 0.4143 | 0.4209 | +0.0066 |
-| eras_vs_bh | UPRO_Aroon 2003-09 | 0.1208 | 0.1343 | +0.0135 |
-| eras_vs_bh | UPRO_Aroon 2003-26 | -0.0070 | -0.0019 | +0.0051 |
-| eras_vs_bh | UPRO_SMA200 2000-02 | 0.3872 | 0.3931 | +0.0059 |
-| eras_vs_bh | UPRO_SMA200 2003-09 | 0.2265 | 0.2391 | +0.0126 |
-| eras_vs_bh | QQQ_Aroon 2003-09 | -0.0549 | -0.0489 | +0.0060 |
-| eras_vs_bh | QQQ_SMA200 2000-02 | 0.3239 | 0.3189 | -0.0050 |
-| eras_vs_bh | QQQ_SMA200 2003-09 | -0.0167 | -0.0116 | +0.0051 |
-| eras_vs_bh | QLD_Aroon 2000-02 | 0.5538 | 0.5417 | -0.0121 |
-| eras_vs_bh | QLD_Aroon 2003-09 | -0.0618 | -0.0479 | +0.0139 |
-| eras_vs_bh | QLD_SMA200 2000-02 | 0.5382 | 0.5256 | -0.0126 |
-| eras_vs_bh | QLD_SMA200 2003-09 | 0.0122 | 0.0240 | +0.0118 |
-| eras_vs_bh | TQQQ_Aroon 2000-02 | 0.5778 | 0.5573 | -0.0205 |
-| eras_vs_bh | TQQQ_Aroon 2003-09 | -0.0499 | -0.0290 | +0.0209 |
-| eras_vs_bh | TQQQ_Aroon 2003-26 | -0.0122 | -0.0047 | +0.0075 |
-| eras_vs_bh | TQQQ_SMA200 2000-02 | 0.5708 | 0.5497 | -0.0211 |
-| eras_vs_bh | TQQQ_SMA200 2003-09 | 0.0676 | 0.0860 | +0.0184 |
-| eras_vs_bh | TQQQ_SMA200 2003-26 | -0.0602 | -0.0541 | +0.0061 |
 | grid | TQQQ SMA200 to cash CAGR | 0.2055 | 0.1999 | -0.0056 |
 | grid | TQQQ (180, 60) CAGR | 0.2971 | 0.2912 | -0.0059 |
 | grid | UPRO SMA200 to cash CAGR | 0.1581 | 0.1520 | -0.0061 |
@@ -446,6 +427,26 @@
 | portfolio_M1 | S_IEF_UPRO last 3 months | 0.0009 | -0.0086 | -0.0095 |
 | portfolio_M1 | S_IEF_UPRO PBO | 0.3150 | 0.2648 | -0.0502 |
 | portfolio_M1 | A_FULL_SITE CAGR after tax | 0.1780 | 0.1727 | -0.0053 |
+| raw head_to_head E1 | UPRO sma CAGR | 0.2297 | 0.2247 | -0.0050 |
+| raw rules NA | QQQ_BH CAGR after tax | 0.1440 | 0.1389 | -0.0051 |
+| raw rules S1 | A_FULL_SITE CAGR after tax | 0.2590 | 0.2455 | -0.0135 |
+| raw rules S1 | A_CASH CAGR after tax | 0.1850 | 0.1748 | -0.0102 |
+| raw rules S1 | A_SQQQ CAGR after tax | 0.0640 | 0.0504 | -0.0136 |
+| raw rules S1 | A_SQQQ_VOL CAGR after tax | 0.1270 | 0.1151 | -0.0119 |
+| raw rules S1 | A_SQQQ_RSI CAGR after tax | 0.1660 | 0.1504 | -0.0156 |
+| raw rules S1 | NDX_SMA CAGR after tax | 0.1440 | 0.1367 | -0.0073 |
+| raw rules S1 | A_QQQ CAGR after tax | 0.1160 | 0.1103 | -0.0057 |
+| raw rules S1 | QQQ_BH CAGR after tax | 0.0880 | 0.0824 | -0.0056 |
+| raw rules E1 | A_FULL_SITE CAGR after tax | 0.4440 | 0.4351 | -0.0089 |
+| raw rules E1 | A_CASH CAGR after tax | 0.4090 | 0.3948 | -0.0142 |
+| raw rules E1 | A_SQQQ CAGR after tax | 0.3510 | 0.3376 | -0.0134 |
+| raw rules E1 | A_SQQQ_VOL CAGR after tax | 0.3240 | 0.3162 | -0.0078 |
+| raw rules E1 | A_SQQQ_RSI CAGR after tax | 0.4690 | 0.4535 | -0.0155 |
+| raw rules E1 | TQQQ_BH CAGR after tax | 0.4130 | 0.3957 | -0.0173 |
+| raw rules E1 | NDX_SMA CAGR after tax | 0.2470 | 0.2403 | -0.0067 |
+| raw rules E1 | OURS CAGR after tax | 0.2110 | 0.2052 | -0.0058 |
+| raw rules E1 | A_QQQ CAGR after tax | 0.1770 | 0.1696 | -0.0074 |
+| raw rules E1 | QQQ_BH CAGR after tax | 0.1910 | 0.1791 | -0.0119 |
 | post | full strategy before tax CAGR (from 1986-07) | 0.3450 | 0.3386 | -0.0064 |
 
 <!-- t_cited -->
@@ -481,5 +482,5 @@
 | H8 | at most 50% (TQQQ) and 25% (UPRO) of cells beat the SMA200; (180, 60) is the best on TQQQ | TQQQ 43% (rank 1), UPRO 17% (rank 10) | holds |
 | H9 | A_CASH beats A_SQQQ by at least 5 pts, after tax | 25.9% against 17.4%: +8.5 pts | holds |
 | H10 | telltale P of Aroon at least the SMA200's at 10 and 20 years on TQQQ | 10y 0.88 / 0.83; 20y 1.00 / 1.00 | holds |
-| H11 | no candidate passes the swap rule in P on MAIN | A_FULL_SITE: 3 of 5 required gates, S_IEF_UPRO: 1 of 5 required gates, A_IEF: 2 of 5 required gates | holds |
+| H11 | no candidate passes the swap rule in P on MAIN | A_FULL_SITE: 3 of the rule's 4 gates, S_IEF_UPRO: 1 of the rule's 4 gates, A_IEF: 2 of the rule's 4 gates | holds |
 | H12 | buy-and-hold beats Aroon on 6 of 6 and the SMA200 on 5 of 6 (UPRO the exception), 2003-26 | BH beats Aroon 6 of 6, the SMA200 5 of 6 | holds |

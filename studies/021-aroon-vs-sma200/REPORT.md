@@ -18,11 +18,11 @@ related: [002-relative-equity-vs-benchmark, 013-return-stacking-part2, 014-retur
 
 **TL;DR**
 
-- **The page's 40.5% is reproduced from its own rules, and it leaves out the swap financing.** Ported from the page's logic, the post's settings give 40.52% a year with a -85.65% maximum drawdown and 10,000 becoming US$11.9 billion (1985-10-01 to 2026-11-18; the legacy: 40.52%, -85.65%, US$11.93bn). Turning the financing on takes 8.6 points off (32.0%); all 48 replication cells are inside the tolerance (H1 and H2 hold).
+- **The page's 40.5% is reproduced from its own rules, and it leaves out the swap financing.** Ported from the page's logic, the post's settings give 40.52% a year with a -85.65% maximum drawdown and 10,000 becoming US$11.9 billion (1985-10-01 to 2026-11-18; the legacy: 40.52%, -85.65%, US$11.93bn). Turning the financing on takes 8.5 points off (32.0%); all 48 replication cells are inside the tolerance (H1 and H2 hold).
 - **Head to head, Aroon(180) +-60 wins on the author's window: the higher CAGR on all six funds** (November 1986 to September 2026, no tax, one session of delay, 5 bps a side, T-bills while off): +1.7, +2.2, +2.0 points on SPY, SSO, UPRO and +4.3, +7.4, +9.1 on QQQ, QLD, TQQQ, and P(Aroon ends ahead) of 0.99, 0.99 and 0.96 on the Nasdaq trio (H3, H4 hold). The post's own statistic (the monthly log difference) reads +1.5, +2.0, +1.7 and +3.8, +6.2, +7.6, within 0.1 point of the post's.
 - **The edge is the window.** On the S&P from 1963 to 1987 the sign inverts (-2.4, -4.6, -6.9 points; P of 0.03, 0.02, 0.02), over 1968 to 2026 UPRO loses 1.4 points, 2003-09 is negative on all six funds (-3.0 to -11.5), and from 2003 holding the fund beat Aroon on all six and the SMA200 on five (H5 to H7, H12 hold). On TQQQ (180, 60) is the best of 30 nearby cells, but only 13 of them beat the SMA200, and on UPRO 5 of 30 do and (180, 60) ranks 10th (H8 holds).
 - **Against the Nasdaq held, Aroon is not worse than the SMA200** (new here): P(the TQQQ ends ahead of QQQ) is 0.88 after 10 years for Aroon and 0.83 for the SMA200, and 1.00 and 1.00 after 20 (H10 holds). The short leg costs 8.5 points a year (A_CASH 25.9% against A_SQQQ 17.4%, after tax; H9 holds).
-- **No Aroon rule replaces the base slice** (H11 holds). The page's strategy (A_FULL_SITE) adds 2.9 points a year in study 015's final portfolio after tax (P = 0.985) but passes 3 of the 5 required gates and its drawdown is 2.5 points deeper than the 2-point limit allows; the other two candidates do not reach P = 0.95. Everything here is in-sample: (180, 60) and the page's other numbers were found on the same 40 years, 79 configurations are counted (family n = 1,068,761) and the deflated Sharpe is a floor.
+- **No Aroon rule replaces the base slice** (H11 holds). The page's strategy (A_FULL_SITE) adds 2.9 points a year in study 015's final portfolio after tax (P = 0.985) but fails the bootstrap gate (3 of the rule's 4 gates) and its drawdown is 2.5 points deeper than the base's, against a limit of 2; the other two candidates do not reach P = 0.95. Everything here is in-sample: (180, 60) and the page's other numbers were found on the same 40 years, 79 configurations are counted (family n = 1,068,761) and the deflated Sharpe is a floor.
 
 ## Why
 
@@ -87,7 +87,7 @@ The first column is this study's number, the second the post's and the legacy's 
 | drawdown 2020 | -52.9% | -52.9% | — |
 | drawdown 2022 | -76.0% | -76.0% | — |
 
-What the configurations say, all within 0.01 of the legacy: **financing is the largest single item** (32.0% against 40.5%, a drop of 8.6 points); **executing at the next close instead of the signal close costs 1.9 points** (38.6%); the page's current defaults (financing on, the trim into TMF, RSI below 31, a 2% stop) give 38.1%, 35.3% at the next close; the TMF trim alone adds 4.0 points to the post's settings (44.5%) and the page's defaults with financing off and the post's fee reach 47.7%. About 71% a year in 1985-99 and 3.5% in 2000-09: the headline is a 1990s number.
+What the configurations say, all within 0.01 of the legacy: **financing is the largest single item** (32.0% against 40.5%, a drop of 8.5 points); **executing at the next close instead of the signal close costs 1.9 points** (38.6%); the page's current defaults (financing on, the trim into TMF, RSI below 31, a 2% stop) give 38.1%, 35.3% at the next close; the TMF trim alone adds 4.0 points to the post's settings (44.5%) and the page's defaults with financing off and the post's fee reach 47.7%. About 71% a year in 1985-99 and 3.5% in 2000-09: the headline is a 1990s number.
 
 ## Part 2: Aroon against the SMA200, same rules for both
 
@@ -139,15 +139,28 @@ The gap Aroon less SMA200 in points a year, by era (the CAGR of each curve insid
 | fund | 1990s | 2000-02 | 2003-09 | 2010s | 2020-26 | 2003-26 | all |
 |---|---|---|---|---|---|---|---|
 | SPY | +4.9 | +1.1 | -3.0 | +0.6 | +1.8 | -0.2 | +1.7 |
-| SSO | +9.1 | +2.0 | -6.6 | +0.5 | +1.4 | -1.5 | +2.2 |
+| SSO | +9.2 | +2.0 | -6.6 | +0.5 | +1.4 | -1.5 | +2.2 |
 | UPRO | +13.3 | +2.8 | -10.5 | -0.5 | -1.4 | -3.9 | +2.0 |
-| QQQ | +7.7 | +1.6 | -3.7 | +9.0 | +0.3 | +2.7 | +4.3 |
-| QLD | +15.2 | +1.6 | -7.2 | +17.8 | -2.1 | +4.4 | +7.4 |
-| TQQQ | +22.8 | +0.8 | -11.5 | +26.6 | -6.6 | +4.9 | +9.1 |
+| QQQ | +7.8 | +1.7 | -3.7 | +9.0 | +0.3 | +2.7 | +4.3 |
+| QLD | +15.3 | +1.6 | -7.2 | +17.9 | -2.1 | +4.4 | +7.4 |
+| TQQQ | +22.9 | +0.8 | -11.5 | +26.7 | -6.7 | +4.9 | +9.1 |
 
 ![Aroon less SMA200 by era](assets/fig02-era-gap.png)
 
-The gap is the 1990s and the 2010s (the SMA200 trades 2.4 times a year on the Nasdaq against 0.25 for Aroon, and sits out dips in a rising market while Aroon stays long), and it flips in 2003-09 (-3.0 to -11.5); the post's reading is that Aroon stays bearish for months after the 2002 and 2009 bottoms. The Nasdaq edge of the 2010s is +9.0, +17.8 and +26.6 points on QQQ, QLD and TQQQ; in 2020-26 it is +0.3, -2.1 and -6.6.
+The same gap in the post's statistic (the monthly log difference inside the era), which the legacy tabulated:
+
+| fund | 1990s | 2000-02 | 2003-09 | 2010s | 2020-26 | 2003-26 | all |
+|---|---|---|---|---|---|---|---|
+| SPY | +4.3 | +1.1 | -2.8 | +0.6 | +1.6 | -0.1 | +1.5 |
+| SSO | +7.9 | +2.2 | -5.8 | +0.4 | +1.1 | -1.3 | +2.0 |
+| UPRO | +11.2 | +3.2 | -9.0 | -0.4 | -1.1 | -3.2 | +1.7 |
+| QQQ | +6.2 | +1.7 | -3.5 | +8.3 | +0.2 | +2.4 | +3.8 |
+| QLD | +11.1 | +2.0 | -6.5 | +15.6 | -1.6 | +3.7 | +6.2 |
+| TQQQ | +15.6 | +1.1 | -10.4 | +22.4 | -4.6 | +4.0 | +7.6 |
+
+The CAGR difference reads larger than the log statistic where the levels are high (TQQQ in the 1990s, +22.9 against +15.6); the post's own cells for TQQQ in 2003-09 and 2020-26 are -10.5 and -4.7, here -10.4 and -4.6.
+
+The gap is the 1990s and the 2010s (the SMA200 trades 2.4 times a year on the Nasdaq against 0.25 for Aroon, and sits out dips in a rising market while Aroon stays long), and it flips in 2003-09 (-3.0 to -11.5); the post's reading is that Aroon stays bearish for months after the 2002 and 2009 bottoms. The Nasdaq edge of the 2010s is +9.0, +17.9 and +26.7 points on QQQ, QLD and TQQQ; in 2020-26 it is +0.3, -2.1 and -6.7.
 
 ![Share of the sessions out of the market, by era](assets/fig03-out-of-market.png)
 
@@ -157,22 +170,22 @@ Against the fund held, in points a year:
 
 | fund | rule | 2000-02 | 2003-09 | 2010s | 2020-26 | 2003-26 | all |
 |---|---|---|---|---|---|---|---|
-| SPY | Aroon | +14.7 | +0.9 | -3.5 | -1.7 | -1.7 | +0.2 |
-| SPY | SMA200 | +13.6 | +3.9 | -4.1 | -3.5 | -1.5 | -1.4 |
-| SSO | Aroon | +30.2 | +5.9 | -7.0 | -2.5 | -1.6 | +2.1 |
-| SSO | SMA200 | +28.1 | +12.5 | -7.5 | -3.8 | -0.1 | -0.1 |
-| UPRO | Aroon | +42.1 | +13.4 | -10.7 | -2.6 | -0.2 | +5.1 |
-| UPRO | SMA200 | +39.3 | +23.9 | -10.2 | -1.3 | +3.7 | +3.1 |
-| QQQ | Aroon | +33.5 | -4.9 | +0.0 | -1.1 | -1.9 | +2.4 |
-| QQQ | SMA200 | +31.9 | -1.2 | -9.0 | -1.3 | -4.5 | -1.9 |
-| QLD | Aroon | +54.2 | -4.8 | +0.0 | -0.2 | -1.7 | +8.3 |
-| QLD | SMA200 | +52.6 | +2.4 | -17.8 | +1.9 | -6.1 | +0.9 |
-| TQQQ | Aroon | +55.7 | -2.9 | +0.0 | +2.3 | -0.5 | +16.1 |
-| TQQQ | SMA200 | +55.0 | +8.6 | -26.6 | +8.9 | -5.4 | +7.0 |
+| SPY | Aroon | +14.6 | +0.4 | -3.5 | -1.7 | -1.8 | +0.2 |
+| SPY | SMA200 | +13.6 | +3.4 | -4.1 | -3.5 | -1.6 | -1.4 |
+| SSO | Aroon | +29.9 | +5.0 | -7.0 | -2.5 | -1.9 | +2.1 |
+| SSO | SMA200 | +27.9 | +11.6 | -7.5 | -3.8 | -0.4 | -0.1 |
+| UPRO | Aroon | +41.6 | +12.2 | -10.7 | -2.7 | -0.6 | +5.1 |
+| UPRO | SMA200 | +38.9 | +22.7 | -10.2 | -1.3 | +3.3 | +3.1 |
+| QQQ | Aroon | +33.9 | -5.5 | +0.0 | -1.1 | -2.1 | +2.4 |
+| QQQ | SMA200 | +32.2 | -1.8 | -9.0 | -1.3 | -4.7 | -1.9 |
+| QLD | Aroon | +55.4 | -6.0 | +0.0 | -0.2 | -2.1 | +8.3 |
+| QLD | SMA200 | +53.8 | +1.1 | -17.9 | +1.9 | -6.6 | +0.9 |
+| TQQQ | Aroon | +57.7 | -4.7 | +0.0 | +2.3 | -1.1 | +16.1 |
+| TQQQ | SMA200 | +56.9 | +6.8 | -26.7 | +9.0 | -6.1 | +7.0 |
 
 ![Aroon and the SMA200 less the fund held](assets/fig05-vs-held.png)
 
-Aroon is the fund held in a bull run (0.0 on the Nasdaq trio in the 2010s) and the SMA200 lags it by 9.0 to 26.6 points there. Almost all of both rules' long-run edge is one event, 2000-02 (+55.7 and +55.0 on TQQQ). **From 2003 to 2026 holding beat Aroon on all six funds** (-0.2 on UPRO to -1.9 on QQQ) **and the SMA200 on five**, UPRO being the exception (+3.7 for the SMA200; the post: Aroon -0.7 to -2.2, SMA200 -0.3 to -6.5 and +3.3 on UPRO). That is H12.
+Aroon is the fund held in a bull run (0.0 on the Nasdaq trio in the 2010s) and the SMA200 lags it by 9.0 to 26.7 points there. Almost all of both rules' long-run edge is one event, 2000-02 (+57.7 and +56.9 on TQQQ). **From 2003 to 2026 holding beat Aroon on all six funds** (-0.6 on UPRO to -2.1 on QQQ and QLD) **and the SMA200 on five**, UPRO being the exception (+3.3 for the SMA200; the post: Aroon -0.7 to -2.2, SMA200 -0.3 to -6.5 and +3.3 on UPRO). That is H12.
 
 ## The S&P before the author's window
 
@@ -192,7 +205,7 @@ The index has 180 closes before 1963-01-02, so Aroon(180) exists for the whole o
 
 ![Aroon less SMA200 on the S&P funds, by window](assets/fig06-sp-before-1987.png)
 
-Before 1987 Aroon loses to the SMA200 on all three funds with P between 0.02 and 0.03 (H5 holds); over 1968 to 2026 it ties on SPY (+0.1) and loses on SSO and UPRO (-0.4 and -1.4; H6 holds), with P between 0.29 and 0.56. The SMA200 was in the market more than Aroon in that stretch (72% against 66% of the sessions). The post's own statistic (the monthly log difference) reads -2.1, -4.1 and -6.2 points on SPY, SSO and UPRO there, and -1.2 on UPRO over 1968-2026. The post says a post-1986 Nasdaq edge that disappears on earlier S&P data is the pattern it has seen with every Nasdaq-only rule it tested; this study tests the one rule.
+Before 1987 Aroon loses to the SMA200 on all three funds with P between 0.02 and 0.03 (H5 holds); over 1968 to 2026 it ties on SPY (+0.1) and loses on SSO and UPRO (-0.4 and -1.4; H6 holds), with P between 0.29 and 0.56. The SMA200 was in the market more than Aroon in 1963-1987 (72% against 66% of the sessions; over 1968-2026 the two are level, 76% and 75%). The post's own statistic (the monthly log difference) reads -2.1, -4.1 and -6.2 points on SPY, SSO and UPRO there, and -1.2 on UPRO over 1968-2026. The post says a post-1986 Nasdaq edge that disappears on earlier S&P data is the pattern it has seen with every Nasdaq-only rule it tested; this study tests the one rule.
 
 ## The grid: is (180, 60) a plateau?
 
@@ -229,7 +242,7 @@ Aroon(N) +-band to cash, N in {90, 120, 150, 180, 210, 250} and band in {0, 20, 
 
 ![Grid on UPRO](assets/fig08-grid-upro.png)
 
-On TQQQ (180, 60) is the top cell, ahead of (180, 80) by 1.7 points, but the neighbourhood is not a plateau: 13 of the 30 cells beat the SMA200, the median cell is 0.9 points below it and the cells at 90 to 150 days are mostly under it; (180, 40) and (210, 40) are close. On UPRO 5 of the 30 cells beat the SMA200 and the best is (90, 80). After tax the order is the same: 47% of the cells beat the SMA200 on TQQQ and 17% on UPRO, and (180, 60) ranks 1st and 10th. (180, 60) was chosen by looking at the same 40 years of the Nasdaq; the grid says a point of that kind is the top of a ridge on TQQQ and an ordinary cell on UPRO. H8 holds on the bars registered, and the honest reading is the selection bias: the more cells looked at, the more the top one is flattered.
+On TQQQ (180, 60) is the top cell, ahead of (180, 80) by 1.7 points, and there is a plateau around it, as the post says: the six cells of 180 to 250 days and bands 40 and 60 earn 25.9% to 29.1%, all above the SMA200's 20.0%. Outside that block the grid is poor: only 7 of the other 24 cells beat the SMA200 (13 of 30 in all), the median cell is 0.9 points below it, and the short lengths and narrow bands lose by up to 9.9 points. On UPRO 5 of the 30 cells beat the SMA200 and the best is (90, 80). After tax the order is the same: 47% of the cells beat the SMA200 on TQQQ and 17% on UPRO, and (180, 60) ranks 1st and 10th. (180, 60) was chosen by looking at the same 40 years of the Nasdaq; the grid says a point of that kind is the top of a ridge on TQQQ and an ordinary cell on UPRO. H8 holds on the bars registered, and the honest reading is the selection bias: the more cells looked at, the more the top one is flattered.
 
 ## Against QQQ: the relative metric and the telltale
 
@@ -302,7 +315,7 @@ The short leg is where the money goes: **A_CASH earns 25.9% and A_SQQQ 17.4%, a 
 | NDX_SMA_CASH | 12.1% | -86% | 0.44 | 14.5% | 214,317 | -3.1 | 0.26 |
 | SPX_SMA_CASH | 14.2% | -55% | 0.52 | 16.5% | 347,091 | -1.3 | 0.03 |
 
-The picture of S1 is different: A_SQQQ is the worst Nasdaq rule (4.9%, P = 0.15 against the base) and A_FULL_SITE the best (24.3%), with the RSI bounce doing most of it (A_SQQQ_RSI 14.8% against A_SQQQ 4.9%) and 2000-09 being negative before tax for every rule that holds TQQQ or QLD except A_FULL_SITE (A_CASH -12.2% a year, A_FULL_SITE +0.1%). In the ETF era (E1) A_SQQQ_RSI earns 45.3% and A_FULL_SITE 43.5%, against 39.5% for A_CASH, 39.6% for TQQQ held and 20.5% for the base slice (the full table of every window is in `results/rules.csv`). On the S&P (M3 and P1), no Aroon rule beats the base slice, and the SMA200 to cash on SPY (SPX_SMA_CASH) is not worse than the base by more than 1.1 points:
+The picture of S1 is different: A_SQQQ is the worst Nasdaq rule (4.9%, P = 0.15 against the base) and A_FULL_SITE the best (24.3%), with the RSI bounce doing most of it (A_SQQQ_RSI 14.8% against A_SQQQ 4.9%) and 2000-09 being negative before tax for every rule that holds TQQQ or QLD except A_FULL_SITE (A_CASH -11.3% a year, A_FULL_SITE +1.2%). In the ETF era (E1) A_SQQQ_RSI earns 45.3% and A_FULL_SITE 43.5%, against 39.5% for A_CASH, 39.6% for TQQQ held and 20.5% for the base slice (the full table of every window is in `results/rules.csv`). On the S&P (M3 and P1), no Aroon rule beats the base slice, and the SMA200 on the S&P into UPRO with cash while off (SPX_SMA_CASH) is not worse than the base by more than 1.1 points:
 
 **1968-04-02 to 2026-09-30**
 
@@ -334,20 +347,20 @@ The picture of S1 is different: A_SQQQ is the worst Nasdaq rule (4.9%, P = 0.15 
 
 The rules before tax, by era (NA window):
 
-| rule | 1986-99 | 2000-09 | 2010-26 | 2003-26 | 2000-02 |
-|---|---|---|---|---|---|
-| A_CASH | — | -12.2% | 42.0% | 27.9% | -34.0% |
-| A_SQQQ | — | -29.3% | 35.9% | 12.4% | -26.5% |
-| A_TMF | — | -8.7% | 36.7% | 25.1% | -25.3% |
-| A_IEF | — | -10.3% | 41.4% | 27.8% | -29.6% |
-| A_SQQQ_VOL | — | -12.7% | 35.4% | 14.3% | 27.4% |
-| A_SQQQ_RSI | — | -20.0% | 48.2% | 40.9% | -70.0% |
-| A_FULL_SITE | — | 0.1% | 48.2% | 40.2% | -34.1% |
-| A_FULL_POST | — | -4.2% | 43.6% | 35.0% | -36.6% |
-| A_QQQ | — | 2.1% | 18.6% | 14.3% | -3.1% |
-| A_QLD | — | -3.5% | 31.8% | 22.7% | -16.9% |
-| TQQQ_BH | — | -48.0% | 41.0% | 28.4% | -89.8% |
-| QQQ_BH | — | -6.8% | 19.0% | 16.1% | -36.6% |
+| rule | 2000-09 | 2010-26 | 2003-26 | 2000-02 |
+|---|---|---|---|---|
+| A_CASH | -11.3% | 42.3% | 27.9% | -31.7% |
+| A_SQQQ | -28.6% | 36.3% | 11.7% | -23.9% |
+| A_TMF | -7.7% | 37.1% | 24.7% | -22.6% |
+| A_IEF | -9.4% | 41.8% | 27.7% | -27.1% |
+| A_SQQQ_VOL | -11.8% | 35.8% | 13.7% | 31.8% |
+| A_SQQQ_RSI | -19.1% | 48.6% | 40.0% | -68.9% |
+| A_FULL_SITE | 1.2% | 48.6% | 39.4% | -31.8% |
+| A_FULL_POST | -3.4% | 43.9% | 34.4% | -34.6% |
+| A_QQQ | 2.4% | 18.7% | 14.3% | -1.9% |
+| A_QLD | -2.8% | 32.0% | 22.7% | -14.9% |
+| TQQQ_BH | -47.5% | 41.4% | 29.1% | -89.4% |
+| QQQ_BH | -6.4% | 19.1% | 16.3% | -35.8% |
 
 ## Study 015's portfolio and the decision
 
@@ -374,20 +387,20 @@ Each rule in the 20% slice of the final portfolio, MAIN (1999-12-31 to 2026-11-2
 
 A_FULL_SITE adds 2.9 points a year (16.4% against 13.2%) with a Sharpe of 0.69 against 0.64, and its maximum drawdown is -43.0% against the base's -40.5%. The frozen swap rule on the three candidates, in four windows (MAIN, the legacy's cut, one session later and from 2010):
 
-| window | candidate | P(CAGR above base) | gap (pts) | max DD vs base (pts) | required gates | all gates | failed clauses | swap |
-|---|---|---|---|---|---|---|---|---|
-| MAIN 2000 to the end | A_FULL_SITE | 0.985 | +2.87 | -2.5 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| MAIN 2000 to the end | S_IEF_UPRO | 0.287 | -0.31 | -3.7 | 1 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| MAIN 2000 to the end | A_IEF | 0.797 | +0.92 | -6.8 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| to the parity cut | A_FULL_SITE | 0.990 | +3.01 | -2.5 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| to the parity cut | S_IEF_UPRO | 0.280 | -0.33 | -3.7 | 1 of 5 | 2 of 7 | p_cagr, gates, drawdown | no |
-| to the parity cut | A_IEF | 0.841 | +1.10 | -6.8 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| one session later | A_FULL_SITE | 0.990 | +3.32 | -5.9 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| one session later | S_IEF_UPRO | 0.674 | +0.28 | -3.1 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
-| one session later | A_IEF | 0.882 | +1.45 | -4.9 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
-| from 2010 | A_FULL_SITE | 1.000 | +3.94 | -6.8 | 3 of 5 | 4 of 7 | gates, drawdown | no |
-| from 2010 | S_IEF_UPRO | 0.516 | +0.05 | -10.3 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
-| from 2010 | A_IEF | 0.998 | +2.92 | -8.9 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| window | candidate | P(CAGR above base) | gap (pts) | max DD vs base (pts) | rule gates | required gates | all gates | failed clauses | swap |
+|---|---|---|---|---|---|---|---|---|---|
+| MAIN 2000 to the end | A_FULL_SITE | 0.985 | +2.87 | -2.5 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| MAIN 2000 to the end | S_IEF_UPRO | 0.287 | -0.31 | -3.7 | 1 of 4 | 1 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| MAIN 2000 to the end | A_IEF | 0.797 | +0.92 | -6.8 | 2 of 4 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| to the parity cut | A_FULL_SITE | 0.990 | +3.01 | -2.5 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| to the parity cut | S_IEF_UPRO | 0.280 | -0.33 | -3.7 | 1 of 4 | 1 of 5 | 2 of 7 | p_cagr, gates, drawdown | no |
+| to the parity cut | A_IEF | 0.841 | +1.10 | -6.8 | 2 of 4 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| one session later | A_FULL_SITE | 0.990 | +3.32 | -5.9 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| one session later | S_IEF_UPRO | 0.674 | +0.28 | -3.1 | 2 of 4 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
+| one session later | A_IEF | 0.882 | +1.45 | -4.9 | 2 of 4 | 2 of 5 | 3 of 7 | p_cagr, gates, drawdown | no |
+| from 2010 | A_FULL_SITE | 1.000 | +3.94 | -6.8 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
+| from 2010 | S_IEF_UPRO | 0.516 | +0.05 | -10.3 | 2 of 4 | 2 of 5 | 4 of 7 | p_cagr, gates, drawdown | no |
+| from 2010 | A_IEF | 0.998 | +2.92 | -8.9 | 3 of 4 | 3 of 5 | 4 of 7 | gates, drawdown | no |
 
 ![The gates of the three candidates](assets/fig11-gates.png)
 
@@ -397,7 +410,7 @@ A_FULL_SITE adds 2.9 points a year (16.4% against 13.2%) with a Sharpe of 0.69 a
 | S_IEF_UPRO | pass | fail | fail | fail | fail | pass | pass | 0.26 | 3 of 8 | 0.996 | 0.977 | 1.000 |
 | A_IEF | pass | fail | fail | fail | pass | pass | fail | 0.26 | 5 of 8 | 0.944 | 0.828 | 1.000 |
 
-On MAIN **A_FULL_SITE clears the P bar (0.985) and fails two of the clauses**: the gates (3 of the 5 required: the bootstrap on the Sharpe of the difference has a confidence interval from -0.18 to +0.91 and the DSR fails, with a walk-forward of 7 blocks of 8) and the drawdown (2.5 points deeper, the limit is 2). S_IEF_UPRO (the minimal swap on the S&P) is below the base (-0.3 points, P = 0.29) and A_IEF adds 0.9 points with P = 0.80, so neither reaches the bar. The decision does not change in the three other windows: A_FULL_SITE gets to P = 0.99 to 1.00 and to a drawdown 2.5 to 6.8 points deeper. The deflated Sharpe at n = 79 is 0.68 for A_FULL_SITE and at n = 16 (the legacy's count) 0.43, and 0.998 at the family's n, which says only that the family's n is not a binding test of a difference this size (power 0.0). H11 holds: **the base slice stays**.
+On MAIN **A_FULL_SITE clears the P bar (0.985) and fails two of the clauses**: the gates (3 of the rule's 4: the bootstrap fails, its interval for the Sharpe of the difference running from -0.18 to +0.91, while the PBO, the walk-forward with 7 of 8 blocks positive and the cost stress pass; the DSR, which the rule does not require, also fails) and the drawdown (2.5 points deeper than the base's, the limit is 2). S_IEF_UPRO (the minimal swap on the S&P) is below the base (-0.3 points, P = 0.29) and A_IEF adds 0.9 points with P = 0.80, so neither reaches the bar. The decision does not change in the three other windows: A_FULL_SITE gets to P = 0.99 to 1.00 and to a drawdown 2.5 to 6.8 points deeper. The DSR p-value of A_FULL_SITE (small is good; the gate asks for 0.05) is 0.68 at n = 79, 0.43 at n = 16 (the legacy's count) and 0.998 at the family's n: the Sharpe of the difference does not survive the deflation at any of them, and the rule does not require it (the power of the gates is 0.0). H11 holds: **the base slice stays**.
 
 ## Robustness
 
@@ -418,7 +431,7 @@ Aroon less SMA200 in points a year (the post's monthly statistic) and, in bracke
 | window 2020-2026 | 2020-01-02 to 2026-11-27 | +1.7 (0.79) | +1.4 (0.64) | -0.7 (0.46) | +0.1 (0.53) | -2.0 (0.39) | -5.4 (0.27) |
 
 - **Costs and D+1.** Doubling and tripling the cost moves the gap by 0.5 point at most, upward (Aroon trades far less than the SMA200); one more session of delay widens it on the S&P trio (UPRO +1.7 to +3.2).
-- **The raw simulation** (no expense ratio before launch, the legacy's convention) leaves the gaps where they were (UPRO +1.7, TQQQ +7.7) and brings the levels back toward the legacy's (TQQQ Aroon 29.6%, the legacy's 29.7%, this study's 29.1%; TQQQ held 13.6%, the legacy's 13.6%).
+- **The raw simulation** (no expense ratio before launch, the legacy's convention) leaves the gaps where they were (UPRO +1.7, TQQQ +7.7) and brings the levels back to the legacy's (TQQQ Aroon 29.6%, the legacy's 29.7%, this study's 29.1%; TQQQ held 13.6%, the legacy's 13.6%). In the other windows too: 53 of the legacy's 54 head-to-head CAGR cells (NC, E1, M3 and P1) are inside the tolerance on the raw series (the exception is the SMA200 on UPRO in the ETF era, 0.5 point below), and A_FULL_SITE from 1986-07 earns 34.4% before tax with a -89.0% drawdown, the post's 34.5% and -89%. The after-tax rule cells of S1 and E1 stay 1 to 2 points below the legacy's on the raw series as well (2 of 20 inside), so there the difference is not the expense ratio.
 - **The entry date is the weak spot.** Entering in 2003 the gap is -0.1, -1.3 and -3.2 points on the S&P trio and +4.0 on TQQQ; entering in 2010, UPRO is -0.7 and TQQQ +10.7; entering in 2015, TQQQ +5.8 (P = 0.76).
 - **By decade the sign changes.** 2000-2009 is negative on all six funds (TQQQ -7.1; P between 0.09 and 0.22), 2010-2019 is positive on the Nasdaq trio (TQQQ +22.4, P = 1.00) and 2020-2026 is negative on QLD and TQQQ (-2.0 and -5.4).
 - **The gates and the swap rule** hold the decision under D+1 and from 2010 (the table above): no candidate swaps in any of the four windows.
@@ -437,18 +450,18 @@ Aroon less SMA200 in points a year (the post's monthly statistic) and, in bracke
 | H8 | at most 50% (TQQQ) and 25% (UPRO) of cells beat the SMA200; (180, 60) is the best on TQQQ | TQQQ 43% (rank 1), UPRO 17% (rank 10) | holds |
 | H9 | A_CASH beats A_SQQQ by at least 5 pts, after tax | 25.9% against 17.4%: +8.5 pts | holds |
 | H10 | telltale P of Aroon at least the SMA200's at 10 and 20 years on TQQQ | 10y 0.88 / 0.83; 20y 1.00 / 1.00 | holds |
-| H11 | no candidate passes the swap rule in P on MAIN | A_FULL_SITE: 3 of 5 required gates, S_IEF_UPRO: 1 of 5 required gates, A_IEF: 2 of 5 required gates | holds |
+| H11 | no candidate passes the swap rule in P on MAIN | A_FULL_SITE: 3 of the rule's 4 gates, S_IEF_UPRO: 1 of the rule's 4 gates, A_IEF: 2 of the rule's 4 gates | holds |
 | H12 | buy-and-hold beats Aroon on 6 of 6 and the SMA200 on 5 of 6 (UPRO the exception), 2003-26 | BH beats Aroon 6 of 6, the SMA200 5 of 6 | holds |
 
 All twelve hold on the bars registered before the first run. Two of them hold by thin margins: H8 (TQQQ share 43% against the 50% bar, UPRO 17% against 25%) and H4's TQQQ (0.96 against 0.95).
 
 ## Decision
 
-**The base slice stays.** No candidate meets the swap rule: A_FULL_SITE (the page's strategy) fails the gates and the drawdown clause, S_IEF_UPRO and A_IEF fail the P bar. The Aroon rule is worth a forward tracking with the real ETFs as a shadow, with the discount of everything below.
+**The base slice stays.** No candidate meets the swap rule: A_FULL_SITE (the page's strategy) fails the gates and the drawdown clause, S_IEF_UPRO and A_IEF fail the P bar. The one candidate worth a forward tracking with the real ETFs, as a shadow and not as money, is A_FULL_SITE (+2.9 points, P = 0.985, a drawdown 2.5 points deeper than the base's; A_IEF is 6.8 and A_CASH 7.3 points deeper), with the discount of everything below.
 
 ## What changed vs the original post
 
-The legacy parity has 491 cells; 18 are not comparable (the 1986-89 era opens before the window starts), 376 of the other 473 are inside the registered tolerance and 97 are outside. Each group of cells outside the tolerance has a cause:
+The legacy parity has 491 cells on this study's convention; 18 are not comparable (the 1986-89 era opens before the window starts), 412 of the other 473 are inside the registered tolerance and 61 are outside. The same cells were also run on the raw simulation series, the legacy's convention (85 cells, 65 inside). By step:
 
 | step | cells | within tolerance | outside |
 |---|---:|---:|---:|
@@ -457,8 +470,8 @@ The legacy parity has 491 cells; 18 are not comparable (the 1986-89 era opens be
 | head_to_head E1 | 72 | 71 | 1 |
 | head_to_head M3 | 36 | 31 | 5 |
 | head_to_head P1 | 36 | 30 | 6 |
-| eras_gap | 36 | 16 | 14 |
-| eras_vs_bh | 96 | 62 | 22 |
+| eras_gap | 36 | 30 | 0 |
+| eras_vs_bh | 96 | 84 | 0 |
 | grid | 10 | 6 | 4 |
 | rules NA | 20 | 10 | 10 |
 | rules S1 | 16 | 8 | 8 |
@@ -467,6 +480,13 @@ The legacy parity has 491 cells; 18 are not comparable (the 1986-89 era opens be
 | vs_ours M3 | 1 | 1 | 0 |
 | vs_ours P1 | 2 | 2 | 0 |
 | portfolio_M1 | 18 | 11 | 7 |
+| raw head_to_head NC | 18 | 18 | 0 |
+| raw head_to_head E1 | 18 | 17 | 1 |
+| raw head_to_head M3 | 9 | 9 | 0 |
+| raw head_to_head P1 | 9 | 9 | 0 |
+| raw rules NA | 11 | 10 | 1 |
+| raw rules S1 | 10 | 2 | 8 |
+| raw rules E1 | 10 | 0 | 10 |
 | post | 11 | 10 | 1 |
 
 | Item | Post / legacy | This study | Why |
@@ -474,23 +494,24 @@ The legacy parity has 491 cells; 18 are not comparable (the 1986-89 era opens be
 | The page's claim, post's settings | 40.5%, -85.5%, US$11.5bn (the reproduction 40.52%, -85.7%, US$11.9bn) | 40.52%, -85.65%, US$11.93bn | the same logic on the same data, to the digit |
 | Financing on | 32.0% | 32.0% | the same |
 | Next close; the page's defaults; both | 38.6%; 38.1%; 35.3% | 38.6%; 38.1%; 35.3% | the same |
-| The full strategy since 1986-07, before tax, one session later | about 34.5%, -89% | 33.9%, -89.0% | the legs carry the stated expense ratio before launch; the legacy took the simulation as built |
-| Head to head, CAGR of the leveraged funds (NC) | UPRO 17.9%, QLD 25.9%, TQQQ 29.7% | 17.4%, 25.3%, 29.1% | **expense ratio before launch**: 0.5 to 0.6 point on the funds that carry one; SPY, SSO and QQQ are inside the tolerance (SSO within 0.5 point). The raw-simulation run gives TQQQ 29.6% |
+| The full strategy since 1986-07, before tax, one session later | about 34.5%, -89% | 33.9%, -89.0% (34.4% on the raw simulation) | the legs carry the stated expense ratio before launch; the legacy took the simulation as built |
+| Head to head, CAGR of the leveraged funds (NC) | UPRO 17.9%, QLD 25.9%, TQQQ 29.7% | 17.4%, 25.3%, 29.1% | **expense ratio before launch**: 0.5 to 0.6 point on the funds that carry one; SPY, SSO and QQQ are inside the tolerance (SSO within 0.5 point). The raw-simulation run gives TQQQ 29.6% and puts 53 of the 54 head-to-head cells inside |
 | The post's gap Aroon - SMA200 | +1.5, +1.9, +1.7; +3.7, +6.2, +7.6 | +1.5, +2.0, +1.7; +3.8, +6.2, +7.6 | within the tolerance; the CAGR difference reads larger (+1.7 to +9.1) because the statistic is a log difference |
-| The S&P before 1987 (the monthly statistic) | -2.2, -4.3, -6.5 (P 0.02, 0.01, 0.01) | -2.1, -4.1, -6.2 (P 0.03, 0.02, 0.02) | the same sign and bar; the leveraged funds carry the expense ratio (the CAGR differences are -2.4, -4.6, -6.9) |
+| The S&P before 1987 (the monthly statistic) | -2.2, -4.3, -6.5 (P 0.02, 0.01, 0.01) | -2.1, -4.1, -6.2 (P 0.03, 0.02, 0.02) | the same sign and bar (the CAGR differences are -2.4, -4.6, -6.9) |
 | 1968-2026, UPRO (monthly) | -1.3 | -1.2 (CAGR difference -1.4) | the same |
-| 2003-09 and the eras | TQQQ -10.5 (the post), the legacy's era table | -11.5, and 14 of the 36 era-gap cells outside | the legacy's era gaps and its vs-held table do not add up in the 1990s (QQQ: Aroon 0.0 and SMA200 -7.6 against held imply 7.6 points, the table says 6.1), which suggests the log statistic; here both come from the same curves and the gap is a CAGR difference. Not isolated |
+| The eras (Aroon - SMA200) | the legacy's era table: TQQQ -10.5 in 2003-09 and -4.7 in 2020-26 | -10.4 and -4.6 in the post's statistic (the monthly log difference inside the era); -11.5 and -6.7 as a CAGR difference | 30 of the 30 comparable era-gap cells and 84 of the 84 vs-held cells are inside the tolerance |
+| The plateau of the grid | "a decent plateau around N 180-250 and band 40-60" | the six cells of that block earn 25.9% to 29.1%, all above the SMA200's 20.0%; 7 of the other 24 cells beat it | the same |
 | The grid | TQQQ 43%, best (180, 60); UPRO 13%, rank 10 | TQQQ 43% and rank 1; UPRO 17% and rank 10 | 5 of 30 cells above the SMA200 on UPRO against 4 of 30; the rank is the legacy's |
 | The short leg | about 9 points | 8.5 points (the legacy 8.5) | after tax, with the final liquidation |
-| The portfolio (A_FULL_SITE, to the cut) | +3.15 points, P 0.99, 4 of 7 gates, PBO 0.315, DSR at n = 16 0.55 | +3.0, P 0.99, 4 of 7 gates, PBO 0.26, DSR at n = 16 0.40 | the gates of `oq_tools.validation` are not the legacy's G1 to G7, and the PBO is over the 15 rules and the base; the last 12 and 3 months differ (+9.0% and -0.9% against +7.8% and -2.1%) |
+| The portfolio (A_FULL_SITE, to the cut) | +3.15 points, P 0.99, 4 of 7 gates, PBO 0.315, DSR at n = 16 0.55 (a probability) | +3.0, P 0.99, 4 of 7 gates, PBO 0.26, DSR at n = 16 0.60 (the p-value is 0.40) | the gates of `oq_tools.validation` are not the legacy's G1 to G7, and the PBO is over the 15 rules and the base; the last 12 and 3 months (+9.0% and -0.9% against +7.8% and -2.1%) and the after-tax CAGR (17.3% against 17.8%) differ with no cause isolated |
 | **New here** | | the relative equity and the telltale against QQQ; the expense ratio before launch; the after-tax measure with the final liquidation; the swap rule of study 020 for the three candidates; the grid after tax | |
 
-Of the cells outside the tolerance, 21 of the head-to-head and 4 of the grid and 28 of the rules cells are the expense ratio of the leveraged funds (0.5 to 1.8 points; larger the longer and the earlier the window) and, for the rules, the tax mode of the legacy (`same_year_usd` against the 15% with the final liquidation); the two are not isolated from each other; the era and the vs-held cells (36) are the era statistic and the expense ratio; the portfolio cells (7) are the gates and the last months. The legacy's forward tracking of A_FULL_SITE with the real ETFs from 2026-11-18 (`src/forward.py`), the 50/50 blend of Aroon and the SMA200, the drawdown-entry variant of the comments and the real-fund replication of the page (fewer than ten sessions) are not rebuilt.
+Of the 61 cells outside the tolerance: 35 are the expense ratio of the leveraged funds taken off before launch (0.5 to 1.0 point on the CAGRs; on the raw series 53 of the 54 head-to-head cells and 10 of the 11 rule cells of NA come back inside; the 4 grid cells are the same shift and were not rerun on the raw series); 18 are the after-tax CAGRs of S1 and E1, 1.0 to 1.8 points below the legacy's with or without the ratio, where the tax mode (the legacy's `same_year_usd` against the 15% with the final liquidation) is the likely cause, not isolated; 7 are the portfolio's gates and last months and 1 is the full strategy before tax (33.9% against 34.5%, 34.4% on the raw series). The era cells are all inside once they are read with the post's statistic. The legacy's forward tracking of A_FULL_SITE with the real ETFs from 2026-11-18 (`src/forward.py`), the 50/50 blend of Aroon and the SMA200, the drawdown-entry variant of the comments and the real-fund replication of the page (fewer than ten sessions) are not rebuilt.
 
 ## Conclusion / what I'd run
 
 - **Keep the base slice** (SMA200 +-2% on the S&P into UPRO, IEF while off). No Aroon rule replaces it under the swap rule fixed before the run.
-- **If I add anything, it is Aroon on the Nasdaq as a forward shadow, not a swap.** Its case is the 40-year Nasdaq edge (the higher CAGR on all six funds, P = 0.96 to 0.99 on the Nasdaq trio) and the telltale against QQQ; its problems are the S&P before 1987 (it loses), 2003-09, the entry-date dependence, a (180, 60) that sits on the top of a ridge found by looking at the same data, about a dozen state changes in 40 years behind every probability here, and a drawdown 2.5 points deeper in the portfolio. A forward tracking with the real ETFs is the only data the author and I have not seen.
+- **If I add anything, it is Aroon on the Nasdaq as a forward shadow, not a swap.** Its case is the 40-year Nasdaq edge (the higher CAGR on all six funds, P = 0.96 to 0.99 on the Nasdaq trio) and the telltale against QQQ; its problems are the S&P before 1987 (it loses), 2003-09, the entry-date dependence, a (180, 60) that sits on the top of a ridge found by looking at the same data, about a dozen state changes in 40 years behind every probability here, and a drawdown 2.5 points deeper in the portfolio. The shadow is A_FULL_SITE, tracked forward with the real ETFs, which are the only data the author and I have not seen.
 - **Do not run the page's strategy as published**: the 40.5% is a model without swap financing and with execution at the signal close (32.0% with the financing, 38.6% at the next close and 35.3% for the page's defaults at the next close), and the SQQQ leg costs 8.5 points a year against cash.
 - **Not shown**: the real-fund replication of the page, the Brazilian tax in BRL, the 50/50 blend and the drawdown-entry variant of the comments.
 
@@ -507,13 +528,15 @@ Of the cells outside the tolerance, 21 of the head-to-head and 4 of the grid and
 ## Caveats
 
 - **In-sample, and (180, 60) was found on the data it is tested on.** The author chose 180 / 60 / 31 / 45 / 2 / 7 / 29 by looking at the same 40 years, with a search of unknown size, so every probability and every deflated number here is a floor of the honest n; the only data the author had not looked at is the S&P before 1987 (H5, H6), where the rule loses. The family's n is 1,068,761 and the power of the gates is 0.0.
+- **The Aroon rules of S1 and E1 are after-tax and short.** The tax liquidation falls on the last session, so the after-tax CAGRs of the 2000 and 2010 windows are not comparable with the 1986 window's.
 - **Few decisions behind every P.** Aroon changes state about a dozen times in 40 years; the paired bootstrap of the monthly difference counts months, not independent decisions, and the 20-year telltale is two independent windows.
 - **The probability of ending ahead can be high on a small gap.** The P of A_FULL_SITE (0.985) is on +2.9 points with a deeper drawdown, which is why the gates and the drawdown clause exist.
 - **Simulated before launch.** QLD and SSO are simulated before 2006, UPRO before 2009, TQQQ before 2010, and SQQQ, SPXU and TMF are the store's modifiers over the whole span; the stated expense ratios are taken off before launch, the swap financing is not published, and the TQQQ held shows a -100% drawdown in the simulation. The raw-simulation sensitivity brings the legacy's levels back.
 - **The page is a model.** The replication reproduces the page's own funds (a synthetic 3x with a floored daily return, dynamic financing, TMF from the 30-year yield), not the real TQQQ, SQQQ and TMF; the page's data are Yahoo's, forward-filled.
 - **The index closes are Yahoo's** (`^NDX`, `^GSPC`, synced on 2026-12-09); the Aroon reads the price index (no dividends), the SMA200 the total return, as the post; a revision of the vendor's history would move the state.
 - **The tax is a model**: 15% of each year's realised gain in USD with the final liquidation; Law 14,754 taxes the gain in BRL and the PTAX is not in the database. Losses are not carried forward.
-- **The parity** has 97 cells outside the tolerance of 473 compared; the causes are above. The 1986-89 era is not shown: the series start in November 1986.
+- **The parity** has 61 cells outside the tolerance of 473 compared (20 of 85 on the raw simulation); the causes are above. The 1986-89 era is not shown: the window starts in November 1986.
+- **The PBO covers 16 columns** (the 15 rules and the base), not the 79 configurations, and it is the same number for the three candidates.
 - **No due diligence of the other tickers.** SPY, SSO, QQQ, QLD, TQQQ, SQQQ, SPXU and TMF appear only as tested legs or as the signal's underlying; none is recommended or kept.
 - **Not rebuilt**: the forward tracking of A_FULL_SITE against the base with the real ETFs, the 50/50 blend, the drawdown-entry variant of the comments, the Brazilian tax in BRL and the real-fund replication of the page.
 - **Broker practicalities** (the leveraged-ETF permission, the margin) were not tested.

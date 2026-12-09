@@ -53,6 +53,9 @@ def test_the_numbers_the_report_quotes():
     assert SUMMARY["grid"]["TQQQ"]["share_beat"] == pytest.approx(13 / 30) and SUMMARY["grid"]["UPRO"]["share_beat"] == pytest.approx(5 / 30) and SUMMARY["grid"]["UPRO"]["rank_180_60"] == 10
     assert SUMMARY["head_to_head"]["P1"]["funds"]["UPRO"]["aroon_sma"]["p"] <= 0.05
     assert SUMMARY["relative"]["TQQQ|Aroon"]["telltale"]["20"]["p_gt1"] == pytest.approx(1.0)
+    e = SUMMARY["head_to_head"]["NC"]["eras"]
+    assert e["TQQQ"]["2003-09"]["aroon_sma_log"] == pytest.approx(-0.104, abs=1e-3) and e["TQQQ"]["2020-26"]["aroon_sma_log"] == pytest.approx(-0.046, abs=1e-3)
+    assert e["TQQQ"]["2000-02"]["aroon_bh"] == pytest.approx(0.577, abs=1e-3) and e["UPRO"]["2003-26"]["sma_bh"] == pytest.approx(0.0326, abs=2e-4)
     rb = SUMMARY["robustness"]
     assert rb["raw_simulation"]["funds"]["TQQQ"]["aroon_sma"]["gap"] > 0 and rb["window_2000-2009"]["funds"]["TQQQ"]["aroon_sma"]["gap"] < 0 and rb["entry_2003-01-02"]["funds"]["UPRO"]["aroon_sma"]["gap"] < 0
 
@@ -69,6 +72,8 @@ def test_the_decisions_are_the_frozen_rule_on_the_measured_numbers():
     main = SUMMARY["portfolio"]["MAIN"]["candidates"]
     assert main["A_FULL_SITE"]["decision"]["failed"] == ["gates", "drawdown"] and main["A_FULL_SITE"]["p_cagr"] >= 0.95
     assert main["S_IEF_UPRO"]["gates"]["required_passed"] == 1 and main["A_IEF"]["gates"]["required_passed"] == 2
+    assert SUMMARY["hypotheses"]["H11"]["rule_gates_passed"] == {"A_FULL_SITE": 3, "S_IEF_UPRO": 1, "A_IEF": 2}      # of the rule's four gates; A_FULL_SITE fails only the bootstrap
+    assert main["A_FULL_SITE"]["decision"]["gates_detail"] == {"pbo": True, "walk_forward": True, "bootstrap": False, "cost_stress": True}
 
 
 def test_the_identities_with_the_earlier_studies_and_inside_the_study():
@@ -92,7 +97,7 @@ def test_the_ledger_counts_the_registered_family():
 
 def test_the_parity_cells_are_recomputed_from_their_own_tolerance():
     p = SUMMARY["parity"]
-    assert p["n"] == len(p["cells"]) == 491
+    assert p["n"] == len(p["cells"]) == 576
     for c in p["cells"]:
         if c["rebuilt"] is None:
             assert c["within"] is None
@@ -100,7 +105,15 @@ def test_the_parity_cells_are_recomputed_from_their_own_tolerance():
             assert c["within"] == (abs(c["rebuilt"] - c["post"]) <= c["tolerance"] + 1e-9), c
     assert p["within"] == sum(bool(c["within"]) for c in p["cells"]) and len(p["outside"]) == sum(c["within"] is False for c in p["cells"])
     # every replication cell of the page's own numbers is inside: the page is reproduced from its rules
-    assert all(c["within"] for c in p["cells"] if c["step"] == "replication" and c["cell"].startswith("R_POST CAGR"))
+    assert all(c["within"] for c in p["cells"] if c["step"] == "replication")
+    # the eras are read with the post's statistic and the first session of each era counted: none is outside; the raw simulation puts the head to head inside (53 of 54), the expense ratio being the difference
+    by = {}
+    for c in p["cells"]:
+        by.setdefault(c["step"], []).append(c["within"])
+    assert not any(v is False for k in ("eras_gap", "eras_vs_bh") for v in by[k])
+    assert sum(bool(v) for k in by if k.startswith("raw head_to_head") for v in by[k]) == 53 and sum(v is False for k in by if k.startswith("raw head_to_head") for v in by[k]) == 1
+    assert sum(v is False for k in ("head_to_head NC", "head_to_head E1", "head_to_head M3", "head_to_head P1") for v in by[k]) == 21
+    assert sum(v is False for k in by if not k.startswith("raw") for v in by[k]) == 61 and sum(v is False for k in by if k.startswith("raw") for v in by[k]) == 20
 
 
 def test_the_tables_are_rebuilt_from_the_summary():

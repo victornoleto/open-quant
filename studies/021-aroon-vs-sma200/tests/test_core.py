@@ -322,6 +322,22 @@ def test_two_asset_weights():
 
 # ---- the statistics --------------------------------------------------------------------------------------
 
+def test_era_cagr_counts_the_return_of_the_first_session_of_the_era():
+    idx = days(100)
+    eq = pd.Series(np.r_[np.ones(50), 2.0 * np.ones(50)], idx)           # one jump, on the 51st session
+    assert C.era_cagr(eq, idx[50], idx[99]) == pytest.approx(2.0 ** (252 / 50) - 1)       # the jump is the first session's return: it belongs to the era
+    assert C.era_cagr(eq, idx[51], idx[99]) == pytest.approx(0.0)
+
+
+def test_era_log_gap_is_the_monthly_statistic_inside_the_era():
+    idx = pd.bdate_range("2000-01-03", periods=900)
+    a = pd.Series(1.001 ** np.arange(900), idx)
+    b = pd.Series(1.0005 ** np.arange(900), idx)
+    got = C.era_log_gap(a, b, "2000-06-01", "2002-06-01")
+    assert got == pytest.approx(np.expm1(12 * (np.log(1.001) - np.log(1.0005)) * 21), rel=0.05)   # about 21 sessions a month
+    assert C.era_log_gap(a, b, "1990-01-01", "1991-01-01") is None and C.era_log_gap(a, b, None, None) is not None
+
+
 def test_era_cagr_and_gap():
     idx = days(600)
     a = pd.Series(1.001 ** np.arange(600), idx)

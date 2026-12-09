@@ -194,7 +194,7 @@ def era_table(curves: dict, funds) -> dict:
     out = {}
     for fund in funds:
         a, s, b = (curves[(fund, r)] for r in ("Aroon", "SMA200", "BH"))
-        out[fund] = {str(k): {"aroon": C.era_cagr(a, *v), "sma": C.era_cagr(s, *v), "bh": C.era_cagr(b, *v), "aroon_sma": C.era_gap(a, s, *v), "aroon_bh": C.era_gap(a, b, *v), "sma_bh": C.era_gap(s, b, *v)}
+        out[fund] = {str(k): {"aroon": C.era_cagr(a, *v), "sma": C.era_cagr(s, *v), "bh": C.era_cagr(b, *v), "aroon_sma": C.era_gap(a, s, *v), "aroon_sma_log": C.era_log_gap(a, s, *v), "aroon_bh": C.era_gap(a, b, *v), "sma_bh": C.era_gap(s, b, *v)}
                      for k, v in WIN["eras"].items()}
     return out
 
@@ -264,10 +264,10 @@ def control_weights(R: Ruler, w: World, name: str, lag: int = 1) -> pd.DataFrame
     return pd.DataFrame({name.removesuffix("_BH"): 1.0}, R.idx)
 
 
-def rules_block(w: World, tag: str, cols, start: str, end: str | None, rules, controls, *, eras: bool = False, lag: int = 1) -> tuple[dict, Ruler]:
+def rules_block(w: World, tag: str, cols, start: str, end: str | None, rules, controls, *, eras: bool = False, lag: int = 1, raw: bool = False) -> tuple[dict, Ruler]:
     """Each rule and control on the slice alone after the 15% tax with the final liquidation, and before it: the headline, the switches, and, for a rule, the gap to the base slice with its P and the eras
     before tax."""
-    R = s_ruler(w, tag, cols, start, end)
+    R = s_ruler(w, tag, cols, start, end, raw=raw)
     out: dict = {"window": [str(R.idx[0].date()), str(R.idx[-1].date())], "sessions": int(len(R.idx)), "rows": {}}
     names = [*rules, *controls]
     wts = {n: (rule_held(R, w, n, lag) if n in C.RULES else control_weights(R, w, n, lag)) for n in names}
@@ -477,6 +477,12 @@ def run() -> tuple[dict, dict]:
     t0 = tick("head to head", t0)
     s["relative"] = relative_block(c_end, R_end)
     s["robustness"] = robustness(w)
+    raw = {"head_to_head": {k: h2h_block(w, f"raw|{k}", f, str(WIN[k]["from"]), CUT if k != "P1" else str(WIN[k]["to"]), cols=c, raw=True)[0] for k, f, c in (("E1", C.FUNDS, CARRY), ("M3", C.SP_FUNDS, ("SPY", "SSO", "UPRO", "CASH")),
+                                                                                                                                                         ("P1", C.SP_FUNDS, ("SPY", "SSO", "UPRO", "CASH")))},
+           "rules": {k: rules_block(w, f"raw|{k}", ALL_COLS, start, CUT, names, ctl, raw=True)[0] for k, start, names, ctl in (("NA", "1986-07-01", C.NDX_RULES, NDX_CONTROLS), ("S1", "1999-12-31", RULES_ALL, ALL_CONTROLS),
+                                                                                                                              ("E1", str(WIN["E1"]["from"]), RULES_ALL, ALL_CONTROLS))}}
+    raw["head_to_head"]["NC"] = s["robustness"]["raw_simulation"]
+    s["raw"] = raw
     t0 = tick("robustness", t0)
     s["grid"] = {"TQQQ": grid_block(w, "TQQQ", nc, CUT), "UPRO": grid_block(w, "UPRO", str(WIN["M3"]["from"]), CUT)}
     t0 = tick("grid", t0)
@@ -543,7 +549,7 @@ def hypotheses(s: dict) -> dict:
     p10 = {hz: {rule: t[f"TQQQ|{rule}"]["telltale"][hz]["p_gt1"] for rule in ("Aroon", "SMA200", "BH")} for hz in ("10", "20")}
     out["H10"] = {"pass": bool(all(p10[hz]["Aroon"] >= p10[hz]["SMA200"] for hz in p10)), "p_gt1": p10}
     sw = {c: bool(s["portfolio"]["MAIN"]["candidates"][c]["decision"]["swap"]) for c in CANDS}
-    out["H11"] = {"pass": bool(not any(sw.values())), "swap": sw, "gates_passed": {c: s["portfolio"]["MAIN"]["candidates"][c]["gates"]["required_passed"] for c in CANDS}}
+    out["H11"] = {"pass": bool(not any(sw.values())), "swap": sw, "rule_gates_passed": {c: int(sum(s["portfolio"]["MAIN"]["candidates"][c]["decision"]["gates_detail"].values())) for c in CANDS}}
     e = {f: h["NC"]["eras"][f]["2003-26"] for f in C.FUNDS}
     beats_a = sum(v["aroon_bh"] < 0 for v in e.values())
     beats_s = sum(v["sma_bh"] < 0 for v in e.values())
@@ -584,7 +590,7 @@ def parity(s: dict) -> dict:
     eras = s["head_to_head"]["NC"]["eras"]
     for fund, row in P["eras_gap"].items():
         for era, v in row.items():
-            pcell(cells, "eras_gap", f"{fund} {era}", v, eras[fund][era]["aroon_sma"], "diff")
+            pcell(cells, "eras_gap", f"{fund} {era}", v, eras[fund][era]["aroon_sma_log"], "diff")
     for key, row in P["eras_vs_bh"].items():
         fund, rule = key.split("_")
         for era, v in row.items():
@@ -626,6 +632,17 @@ def parity(s: dict) -> dict:
         post = m1[c]
         pcell(cells, "portfolio_M1", f"{c} CAGR after tax", post["cagr"], got["rows"][k]["cagr"], "cagr")
         pcell(cells, "portfolio_M1", f"{c} max drawdown", post["max_drawdown"], got["rows"][k]["max_drawdown"], "max_drawdown")
+    # the same cells on the raw simulation series (no expense ratio before launch, as the legacy took them)
+    raw = s["raw"]
+    for win, rows in P["head_to_head"].items():
+        for fund, post in rows.items():
+            got = raw["head_to_head"][win]["funds"][fund]
+            for col, key in (("aroon", "Aroon"), ("sma", "SMA200"), ("bh", "BH")):
+                pcell(cells, f"raw head_to_head {win}", f"{fund} {col} CAGR", post[col]["cagr"], got[key]["cagr"], "cagr")
+    for win, rows in P["rules"].items():
+        for name, post in rows.items():
+            got = raw["rules"][win]["rows"][{"OURS": "BASE"}.get(name, name)]["after_tax"]
+            pcell(cells, f"raw rules {win}", f"{name} CAGR after tax", post["cagr"], got["cagr"], "cagr")
     claims = P["post_claims"]
     pcell(cells, "post", "page claim CAGR", claims["page_claim"]["cagr"], r["R_POST"]["cagr"], "replication_cagr")
     pcell(cells, "post", "page claim max drawdown", claims["page_claim"]["max_drawdown"], r["R_POST"]["max_drawdown"], "replication_mdd")
@@ -699,6 +716,12 @@ def t_h2h_gap(s: dict) -> str:
 def t_eras(s: dict) -> str:
     eras = [e for e in WIN["eras"] if s["head_to_head"]["NC"]["eras"]["TQQQ"][e]["aroon_sma"] is not None]      # 1986-89 starts before the window
     rows = [{"fund": f, **{k: pp(v[k]["aroon_sma"]) for k in eras}} for f, v in s["head_to_head"]["NC"]["eras"].items()]
+    return tb(rows, ["fund", *eras])
+
+
+def t_eras_log(s: dict) -> str:
+    eras = [e for e in WIN["eras"] if s["head_to_head"]["NC"]["eras"]["TQQQ"][e]["aroon_sma_log"] is not None]
+    rows = [{"fund": f, **{k: pp(v[k]["aroon_sma_log"]) for k in eras}} for f, v in s["head_to_head"]["NC"]["eras"].items()]
     return tb(rows, ["fund", *eras])
 
 
@@ -795,7 +818,8 @@ def t_rules_sp(s: dict) -> str:
 
 def t_rules_eras(s: dict) -> str:
     rows = [{"rule": n, **{k: pc(v) for k, v in r["eras_pre_tax"].items()}} for n, r in s["rules"]["NA"]["rows"].items() if n in C.NDX_RULES or n in ("TQQQ_BH", "QQQ_BH")]
-    return tb(rows, ["rule", *WIN["eras_rules"]])
+    eras = [e for e in WIN["eras_rules"] if any(r[e] is not None for r in rows)]            # 1986-99 opens before the window
+    return tb(rows, ["rule", *eras])
 
 
 def t_portfolio(s: dict) -> str:
@@ -813,9 +837,9 @@ def t_decision(s: dict) -> str:
     for tag, label in (("MAIN", "MAIN 2000 to the end"), ("CUT", "to the parity cut"), ("D1", "one session later"), ("E1", "from 2010")):
         for c, v in s["portfolio"][tag]["candidates"].items():
             g = v["gates"]
-            rows.append({"window": label, "candidate": c, "P(CAGR above base)": f"{v['p_cagr']:.3f}", "gap (pts)": pp(v["gap"], 2), "max DD vs base (pts)": pp(v["mdd_gap"]), "required gates": f"{g['required_passed']} of 5", "all gates": f"{g['all_passed']} of 7",
+            rows.append({"window": label, "candidate": c, "P(CAGR above base)": f"{v['p_cagr']:.3f}", "gap (pts)": pp(v["gap"], 2), "max DD vs base (pts)": pp(v["mdd_gap"]), "rule gates": f"{sum(v['decision']['gates_detail'].values())} of 4", "required gates": f"{g['required_passed']} of 5", "all gates": f"{g['all_passed']} of 7",
                          "failed clauses": ", ".join(v["decision"]["failed"]) or "none", "swap": "yes" if v["decision"]["swap"] else "no"})
-    return tb(rows, ["window", "candidate", "P(CAGR above base)", "gap (pts)", "max DD vs base (pts)", "required gates", "all gates", "failed clauses", "swap"])
+    return tb(rows, ["window", "candidate", "P(CAGR above base)", "gap (pts)", "max DD vs base (pts)", "rule gates", "required gates", "all gates", "failed clauses", "swap"])
 
 
 def t_gates(s: dict) -> str:
@@ -891,12 +915,12 @@ def t_hyp(s: dict) -> str:
            "H4": lambda h: ", ".join(f"{k} {v:.2f}" for k, v in h["p"].items()), "H5": lambda h: ", ".join(f"{k} {pp(h['gaps'][k])} (P {h['p'][k]:.2f})" for k in h["gaps"]), "H6": lambda h: f"{pp(h['gap'])} pts",
            "H7": lambda h: f"{pp(max(h['gaps'].values()))} to {pp(min(h['gaps'].values()))} pts", "H8": lambda h: f"TQQQ {pc(h['tqqq_share'], 0)} (rank {h['tqqq_rank']}), UPRO {pc(h['upro_share'], 0)} (rank {h['upro_rank']})",
            "H9": lambda h: f"{pc(h['a_cash'])} against {pc(h['a_sqqq'])}: {pp(h['gap'])} pts", "H10": lambda h: f"10y {h['p_gt1']['10']['Aroon']:.2f} / {h['p_gt1']['10']['SMA200']:.2f}; 20y {h['p_gt1']['20']['Aroon']:.2f} / {h['p_gt1']['20']['SMA200']:.2f}",
-           "H11": lambda h: ", ".join(f"{k}: {v} of 5 required gates" for k, v in h["gates_passed"].items()), "H12": lambda h: f"BH beats Aroon {h['bh_beats_aroon']} of 6, the SMA200 {h['bh_beats_sma']} of 6"}
+           "H11": lambda h: ", ".join(f"{k}: {v} of the rule's 4 gates" for k, v in h["rule_gates_passed"].items()), "H12": lambda h: f"BH beats Aroon {h['bh_beats_aroon']} of 6, the SMA200 {h['bh_beats_sma']} of 6"}
     rows = [{"hypothesis": k, "bar": bar[k], "result": key[k](v), "verdict": "holds" if v["pass"] else "does not hold"} for k, v in s["hypotheses"].items()]
     return tb(rows, ["hypothesis", "bar", "result", "verdict"])
 
 
-TABLES = (t_data, t_replication, t_replication_eras, t_h2h, t_h2h_gap, t_eras, t_eras_bh, t_sp, t_etf_era, t_grid, t_grid_cells, t_relative, t_rules_na, t_rules_s1, t_rules_e1, t_rules_sp, t_rules_eras, t_portfolio, t_decision, t_gates,
+TABLES = (t_data, t_replication, t_replication_eras, t_h2h, t_h2h_gap, t_eras, t_eras_log, t_eras_bh, t_sp, t_etf_era, t_grid, t_grid_cells, t_relative, t_rules_na, t_rules_s1, t_rules_e1, t_rules_sp, t_rules_eras, t_portfolio, t_decision, t_gates,
           t_robust, t_trials, t_parity, t_parity_outside, t_cited, t_identities, t_hyp)
 
 

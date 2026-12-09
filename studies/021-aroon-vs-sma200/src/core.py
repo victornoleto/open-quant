@@ -326,7 +326,7 @@ def era_cagr(eq: pd.Series, start, end) -> float | None:
     x = eq.loc[a:b] if a is not None or b is not None else eq
     if len(x) < 5 or (a is not None and eq.index[0] > a + pd.Timedelta(days=10)) or (b is not None and eq.index[-1] < b - pd.Timedelta(days=10)):
         return None
-    ret = x.pct_change().dropna()
+    ret = eq.pct_change().loc[a:b].dropna()          # the first session of the era earns its return from the close before it
     return float((1.0 + ret).prod() ** (TRADING_DAYS / len(ret)) - 1.0)
 
 
@@ -334,6 +334,14 @@ def era_gap(a: pd.Series, b: pd.Series, start, end) -> float | None:
     """The yearly gap of two curves in an era: `a`'s CAGR less `b`'s, as `era_cagr` reads them."""
     x, y = era_cagr(a, start, end), era_cagr(b, start, end)
     return None if x is None or y is None else x - y
+
+
+def era_log_gap(a: pd.Series, b: pd.Series, start, end) -> float | None:
+    """The post's statistic inside an era: the monthly log-return difference of the two curves cut to the era, as a yearly rate (`exp(12 x the mean) - 1`); None where either curve does not cover it."""
+    if era_cagr(a, start, end) is None or era_cagr(b, start, end) is None:
+        return None
+    lo, hi = (None if start is None else pd.Timestamp(str(start))), (None if end is None else pd.Timestamp(str(end)))
+    return float(load_018().delta_annual(monthly_gap(a.loc[lo:hi], b.loc[lo:hi])))
 
 
 def monthly_gap(a: pd.Series, b: pd.Series) -> np.ndarray:
