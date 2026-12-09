@@ -1,0 +1,315 @@
+slug: 023-tqqq-dipbuy-shield
+kind: study
+registered: 2026-12-09          # written and committed before the first run of any rule, ruler, scenario, test or gate on market data (only the dates and counts of the series were read)
+question: >
+  Post #1 of the r/LETFs thread (2026-11-26) stress-tests a rule published on letftest.com: the SMA200 +-3% of the Nasdaq-100 into TQQQ, a dip-buy while out (RSI(10) below 30 with the SMA rising over 50 sessions, stopped 2% under the entry) and a volatility
+  shield (10-day volatility above 50% a year goes to cash, half TQQQ again when the RSI is below 35 for two closes). The post replicates the page, runs it with frictions, looks at 243 neighbouring settings, picks one by three rules written beforehand,
+  runs rolling windows and a Monte Carlo on the Nasdaq (1986+) and the S&P (1885+), and adopts `TAT-NDXDIP-MACRO` (4% | RSI 30 | vol 40% | stop 2% | ROC 50, QQQ instead of cash when the trend is off and no recession alarm is on; cash replaced by IEF in the
+  follow-up) as a deliberate bet. Rebuilt on the market store and `oq_tools`, with every configuration looked at counted: (A) the replication of the page (a 3x synthetic fund on the ^NDX from 1985 and the real TQQQ from 2010) and its ablation; (B) the rules
+  on this repository's ruler (the slice alone, a one-session delay, 5 bps, the 15% tax with the final liquidation) by era and on the S&P; (C) the neighbourhood of 3^5 cells on the Nasdaq and on the S&P; (D) the selection of one setting from the top 20 with
+  the honest n (rolling windows and a Monte Carlo of 10,000 paths on both samples, the three criteria, the QQQ exit); (E) the telltale of the adopted rule against QQQ and SPY and cash against IEF; (F) the decision: does it replace the base slice in study
+  015's final portfolio under the swap rule frozen in study 020; (G) the diagnosis of 2026.
+hypotheses:
+  H1: >
+    The page is replicated: on the synthetic 3x fund (signal on the ^NDX, next-close fill, 10 bps, 1985-10-01 to 2026-11-24) the full rule makes 37.0% a year with a -83.9% maximum drawdown and on the real TQQQ (next-open fill, 2010-02-11 to 2026-11-24) 44.9% and
+    -57.6%, each CAGR within 0.5 points and each drawdown within 2 points.
+  H2: >
+    The pieces only work together (the page, synthetic): the dip-buy alone has a deeper maximum drawdown than the SMA alone (the post: -96.3% against -90.8%), and the full rule has a higher CAGR than the SMA alone, the shield alone and the dip-buy alone.
+  H3: >
+    On this repository's ruler (slice alone, from 1986-11-03 to 2026-09-30, after the 15% tax with the final liquidation) the full rule into TQQQ with cash (D_FULL) beats TAT-NDX200 (SMA200 +-2% of QQQ into TQQQ, IEF while off) by at least 5 points a year in CAGR,
+    with P(CAGR above) of at least 0.95 by the paired bootstrap (the post: 34.0% against 19.5%).
+  H4: >
+    The neighbourhood is a plateau on the Nasdaq (TQQQ with cash, from 1986-11-03 to 2026-09-30, before tax): at least 90% of the 243 cells beat TAT-NDX200 in CAGR, and the post's default (3% | 30 | 50% | 2% | 50) is among the 25 best cells (the post: 243 of 243; #8).
+  H5: >
+    The rule does not travel to the S&P (study 013's convention for the S&P era, signal on the S&P into UPRO, 1963-01-02 to 1987-12-31, after tax): the full rule (S_FULL) makes a lower CAGR than TAT-SMA200 (SMA200 +-2% of SPY into UPRO, IEF while off).
+  H6: >
+    The selection does not survive its own filter: none of the 20 best cells has P(DIP_X3 above SMA_X3) of 0.90 or more at 20 years in the central Monte Carlo scenario (b63) on the Nasdaq (the post: the best 0.77), and at least two of the three criteria
+    pick a cell with a 4% band.
+  H7: >
+    On the Nasdaq the adopted rule with the QQQ exit (DIP-MACRO-ADOPTED) beats MACRO (SMA200 +-2% of SPY into UPRO; off: SPY without the recession alarm, IEF with it) in the central scenario and not when the premium is cut: at 20 years P(DIP-MACRO-ADOPTED ends
+    above MACRO) is at least 0.70 in b63 and at most 0.40 in `cut` (the post: 0.79 and 0.31).
+  H8: >
+    On the S&P it loses: at 20 years P(DIP-MACRO-ADOPTED ends above MACRO) is below 0.50 in b63 of the S&P sample (1885+), and the share of the historical 20-year windows of the S&P in which it ends above MACRO is below 0.50 (the post: 0.38 and 0.24).
+  H9: >
+    The QQQ exit helps in every Nasdaq scenario: in each of the six scenarios of the second stage (b63, b21, b252, b756, `cut`, `fin`) the median CAGR at 20 years of DIP-MACRO-ADOPTED is at least that of DIP-ADOPTED_CASH (the post: +1.3 points in b63).
+  H10: >
+    The telltale against QQQ: for TAT-NDXDIP-MACRO (the adopted rule with the QQQ exit and IEF in place of cash, base execution) P(ends above QQQ at 20 years) in b63 is at least 0.60 and below 0.90, and the share of the historical 20-year windows (continuous
+    curves, before tax, from 1986) that end above QQQ is at least 0.95 (the legacy: 0.69 in a run that filled at the open).
+  H11: >
+    IEF is no worse than cash: at 20 years in b63, b21, b252 and `cut`, P(TAT-NDXDIP-MACRO ends above QQQ) is at least P(DIP-MACRO-ADOPTED_CASH ends above QQQ), the same rule with the protection leg in cash.
+  H12: >
+    No version of the rule passes the persistence criterion of study 022 (at 20 years P(ends above QQQ) of at least 0.90 in b63 and at least 0.75 in `cut`, P(ends below the capital) of at most 0.05 in b63, a median ratio to QQQ above 1 in each of the six
+    scenarios of the second stage): none of DIP-ADOPTED_CASH, DIP-MACRO-ADOPTED, TAT-NDXDIP-MACRO and the other versions of the second stage passes (the post: no version passed).
+  H13: >
+    Decision: TAT-NDXDIP-MACRO does not replace the base slice under the swap rule frozen in study 020 (P of at least 0.95, four gates, a drawdown at most 2 points deeper) in study 015's final portfolio on MAIN (the post: 4 of 7 gates and P 0.99 against
+    its own comparison, MACRO).
+family: leveraged-sleeve-signal
+n_trials: 544
+n_trials_family: 1069610
+n_trials_note: >
+  Every configuration that gets its own row in a decision or comparison table, counted once, on the base execution. Ruler B: 10 rules (D_FULL, D_SMA, D_SHIELD, D_DIP, D_NOROC, D_FULL_IEF, D_FULL_QLD, S_FULL, S_SMA, S_FULL_SSO) and the grid of 3^5 = 243 cells
+  on the Nasdaq and 243 on the S&P, with D_FULL and S_FULL being cells of the grid: 8 + 486 = 494. Selection: the 20 best cells on QLD and on SSO (the X3 versions are cells of the grid, another ruler): 40, less D_FULL_QLD and S_FULL_SSO already counted if the
+  default is among the 20: registered at the maximum, 38. The QQQ and SPY exits (DIP-MACRO) of at most five distinct settings (the three picks, the default and the adopted one) on each of the two universes: 10. TAT-NDXDIP-MACRO with IEF: 1. OCTA_K6_TQQQ
+  (the Octa K6 rule of study 020 against the adopted rule): 1. Total 544. Not trials (the convention of studies 017 to 022): the controls (QQQ, SPY, TQQQ and UPRO held, SMA_X2 and SMA_X3 into IEF and into cash, TAT-SMA200, MACRO), the universes, the
+  scenarios of the Monte Carlo, the horizons, windows and eras, tax and no tax, 2x and 3x costs, one session later, the page's three fills, and the parity cut; the same configuration on another ruler (the slice, the portfolio, a path) counts once. Not
+  rebuilt and in the ledger as their own rows: the DCA addendum of the legacy `dipshield-selection` (7 configurations) and the 50/50 mix of `octa-vs-ndxdip` (1). The family's cumulative n (1,069,610 = 1,069,058 already in the ledger + 544 + 7 + 1) is the one
+  the deflated Sharpe uses; it is also reported at n = 544 and at n = 88 (the legacy selection's own count). The setting adopted by the post was chosen after the search on the Nasdaq it is judged on, so every deflated number is a floor of the honest n.
+power:                          # oq_tools.validation.power.p_pass(years=26.9, sharpe=0.5, trials=1069610)
+  p_pass_required_gates: 0.0    # n 1,069,610 is above the table's largest n column (100,000), so the lookup returns 0.0 with no simulations
+  expected_sharpe: 0.5          # of a leveraged rotation rule over 26.9 years (1999-12-31 to 2026-11-27)
+strategies:                     # decided at the close of t, traded at the close of t+1, earning from t+2; 5 bps a side
+  page:                         # A: the page's own conventions (10 bps, no tax)
+    PAGE_FULL: "SMA200 +-3% of the ^NDX price + dip-buy (RSI(10) < 30, SMA rising over 50 sessions, stop 2%) + shield (10-day volatility above 50%, half in the fund when the RSI is below 35 for 2 closes); the fund while on or in a dip, cash while off or in the shield; the page holds the fund until the SMA exists"
+    PAGE_SMA: "the trend alone"
+    PAGE_SHIELD: "trend + shield"
+    PAGE_DIP: "trend + dip-buy"
+    PAGE_NOROC: "the full rule with no rising-SMA filter on the dip-buy"
+  rules:                        # B: the slice alone (ruler S); the rule's signal is the ^NDX price (^GSPC for the S&P), as the legacy
+    D_FULL: "the full rule (3% | 30 | 50% | 2% | 50) on the ^NDX -> TQQQ, cash while off"
+    D_SMA: "the trend alone -> TQQQ / cash"
+    D_SHIELD: "trend + shield"
+    D_DIP: "trend + dip-buy, no shield"
+    D_NOROC: "the full rule with no rising-SMA filter"
+    D_FULL_IEF: "D_FULL with IEF in place of cash"
+    D_FULL_QLD: "D_FULL into QLD"
+    S_FULL: "the full rule on the ^GSPC -> UPRO, cash while off"
+    S_SMA: "the trend alone on the ^GSPC -> UPRO / cash"
+    S_FULL_SSO: "S_FULL into SSO"
+  grid: "3^5 cells on the Nasdaq (TQQQ) and on the S&P (UPRO), cash while off: band {2, 3, 4}%, RSI {25, 30, 35}, volatility {40, 50, 60}%, stop {1, 2, 3}%, ROC {25, 50, 100} (the rising-SMA lookback); a cell is `band|rsi|vol|stop|roc`; the post's default is 3|30|50|2|50"
+  selection:                    # D and E: the signal is the total-return level of the 1x fund (QQQSIM, SPYSIM; on a path its cumulated return), as the legacy selection and the rule's sheet (QQQ adjusted)
+    DIP-k_X3: "the k-th best cell of this study's ranking, the 3x fund (TQQQ, UPRO) while on, in a dip or the half of the panic; cash in the shield and while off"
+    DIP-k_X2: "the same on the 2x fund (QLD, SSO)"
+    DIP-MACRO: "a DIP rule with the exit of MACRO: while off and not in the shield, the 1x fund (QQQ, SPY) with no recession alarm and cash with it; the shield and the panic as in DIP (cash / half)"
+    TAT-NDXDIP-MACRO: "the adopted setting 4|30|40|2|50 with the QQQ exit and IEF in the place of cash: on or in a dip -> TQQQ; panic -> 50% TQQQ + 50% IEF; shield -> IEF; off without alarm -> QQQ; off with alarm -> IEF; the shield beats the trend"
+    DIP-ADOPTED_CASH: "the adopted setting with cash and no QQQ exit"
+    OCTA_K6_TQQQ: "study 020's Octa K6 state of the 1x level -> TQQQ, ZROZ while off (the rival of octa-vs-ndxdip)"
+  controls: "not counted: X1_BH (QQQ, SPY), X2_BH, X3_BH, SMA_X2 and SMA_X3 (SMA200 +-2% of the 1x level -> the fund / IEF; SMA_X3 on the Nasdaq is TAT-NDX200), the same into cash, TAT-SMA200 (the base slice: SMA200 +-2% of SPY -> UPRO / IEF), MACRO (TAT-SMA200 with SPY while off and no alarm and IEF with it)"
+  portfolio: "30 RSST / 15 JPFP / 35 GDE / 20 slice (study 015's FINAL, JPFP = RSST in the backtest), the slice holding the rule under test"
+  slice_alone: "100% in the rule"
+signals:                        # the state machine comes from oq_tools.signals
+  dip_shield: "oq_tools.signals.composite.dip_shield(px, sma=200, band, rsi_len=10, rsi_buy, rising=ROC, stop, vol, vol_len=10, panic_rsi=35, panic_days=2): the columns trend, dip, shield, half (tested day by day against the legacy in the tools task)"
+  dip_shield_panel: "oq_tools.signals.composite.dip_shield_panel: the same machine over many paths at once (a new function of this study's tools commit, tested column by column against dip_shield, 100% coverage); the Monte Carlo reads the states of 1,000 paths in one call"
+  alarm: "oq_tools.signals.composite.recession_alarm(DGS10, DTB3, UNRATE, index) (study 020's `macro_alarm`); the alarm travels with the returns of each Monte Carlo row, as in the legacy"
+  octa: "study 020's `octa_state(level, 6)`"
+  sma: "oq_tools.signals.trend.ma_signal(px, 200, enter=0.02, exit=0.02)"
+  warm_up: "dip_shield is off until the SMA exists. The page holds the fund before it (the legacy `pre='TQQQ'`), so the page cells set the weight to 1 where the SMA is missing; this repository's rules are off (the legacy `pre='BEAR'`)"
+  nothing_else_new: "no other signal is written in this study; the weights (what each state holds) are the study's"
+legs:
+  rule: "Study 013's and 020's expense-ratio rule (UPRO 0.91, TQQQ 0.84, QLD 0.95, SSO 0.87, IEF 0.15, ZROZ 0.15, % a year before the launch of the real fund); QQQ and SPY are the index total return (QQQSIM, SPYSIM); cash is CASHX; IEF is cash before IEFSIM starts (1962)"
+  page: "the page's synthetic fund: 3 x (the ^NDX return + 0.8% / 252 of dividend) - (0.88% + 2 x (the previous day's ^IRX + 0.45%)) / 252, floored at -95%, cash = the previous ^IRX / 252; the real TQQQ with its gap (open over the previous adjusted close) and its intraday (adjusted close over the open); the fill of the page's `runBacktest` (CLOSE, NEXT, OPEN)"
+  monte_carlo: "the stationary bootstrap resamples jointly the daily returns of X1, X2, X3, SPY, UPRO, IEF, CASH, ZROZ and the recession alarm of the sample's sessions; the half legs (50% of the fund and 50% of cash or IEF) are derived after each scenario's shift, rebalanced every session as the legacy"
+rulers:
+  A: {kind: page, note: "the page's own fill, 10 bps, no tax, the ^NDX price index, the real TQQQ with its open"}
+  S: {kind: slice_alone, note: "100% in the rule (study 021's simulator with the 15% tax and the final liquidation), and before the tax beside it"}
+  H: {kind: path_engine, note: "one asset at a time on many paths (study 022's engine, loaded from its file): the wealth liquidated after tax at 10, 20 and 30 years from the historical windows and the Monte Carlo"}
+  T: {kind: telltale, note: "the continuous curves before tax, relative to QQQSIM (SPYSIM on the S&P) through oq_tools.core.relative"}
+  P: {kind: portfolio, note: "study 015's FINAL: 30 RSST / 15 JPFP / 35 GDE / 20 rule"}
+windows:
+  PAGE_END: {to: 2026-11-24, note: "the legacy's cut (the 2026-11-25 session was open when the page was downloaded); also read to the last session"}
+  NA: {from: 1986-11-03, to: 2026-09-30, note: "the legacy's window for the rules and the grid; the end also refreshed to the last session"}
+  ERAS: {"1986-99": [1986-01-01, 1999-12-31], "2000-09": [2000-01-01, 2009-12-31], "2010-26": [2010-01-01, null], "2003-26": [2003-01-01, null]}
+  SP_P1: {from: 1963-01-02, to: 1987-12-31, note: "the S&P era the post and the legacy single out"}
+  SP_M3: {from: 1968-01-02, to: 2026-09-30}
+  E1: {from: 2010-02-11, to: end, note: "the real TQQQ's own history"}
+  MAIN: {from: 1999-12-31, to: end, decides: true, note: "ruler P decides the swap, as studies 019 to 022"}
+  NASDAQ_HIST: {from: 1986-01-03, to: 2026-09-30, note: "the Monte Carlo and window sample of the Nasdaq (frozen, as study 022)"}
+  SP_HIST: {from: 1885-03-20, to: 2026-09-30, note: "the S&P sample (SPYSIM, SSOSIM, UPROSIM start in 1885)"}
+  SP_ERAS: {"1886-1927": [1886-01-01, 1927-12-31], "1928-62": [1928-01-01, 1962-12-31], "1963-87": [1963-01-01, 1987-12-31], "1988-2009": [1988-01-01, 2009-12-31], "2010-26": [2010-01-01, null]}
+  DIAG_2026: {from: 2026-06-02, to: 2026-11-24}
+  entry_dates: [2003-01-02, 2010-01-04, 2015-01-02]
+  end: "the last session the series share (2026-11-27 for the simulated series)"
+selection:                      # the three criteria of the legacy SPEC section 4, written before the run
+  universe: "the 20 best cells of this study's grid ranking (the Nasdaq into TQQQ, ruler S, NA, before tax, by CAGR); the legacy's own list is not read; a table maps this study's rank to the legacy's"
+  holdout: "the S&P 1885-1967 (never in the grid ranking): the filter is P(DIP_X3 above SMA_X3) of at least 0.90 at 20 years in b63 on the Nasdaq; the winner has the highest median ratio DIP_X3 / SMA_X3 over the historical 20-year windows of the S&P that end by 1967-12-31 (UPRO); with no cell past the filter the highest median without it, and the report says so"
+  robust: "the mean rank (1 = best) of the median CAGR on six measures: the 10- and 20-year historical windows and the Monte Carlo b63 at 20 years, on the Nasdaq and on the S&P; ties broken by the smallest median maximum drawdown in the Monte Carlo b63 at 20 years on the Nasdaq"
+  centre: "the cell with the highest median CAGR among its one-step neighbours (grid step) in the Nasdaq ranking, computed by rule"
+  adopted: "4|30|40|2|50, fixed (the legacy's #16 and the rule's sheet), evaluated whether or not the procedure above picks it"
+  default: "3|30|50|2|50, fixed"
+  stage_1: "the 20 cells x {X2, X3} in b63 and `cut` on both universes (cash exit)"
+  stage_2: "the distinct picks (at most three), the default and the adopted cell, their DIP and DIP-MACRO versions, TAT-NDXDIP-MACRO, OCTA_K6_TQQQ (Nasdaq) and the controls, in the six scenarios on the Nasdaq and the S&P"
+monte_carlo:
+  paths: 10000
+  years: 30                     # 7,560 sessions after a 252-session warm-up of the signals; read at 10, 20 and 30
+  warmup: 252
+  seed: 20261121                # study 022's; chunks of 1,000 paths by np.random.SeedSequence(seed).spawn, so the result does not depend on the number of processes
+  chunk: 1000
+  samples: {nasdaq: [1986-01-03, 2026-09-30], sp: [1885-03-20, 2026-09-30]}
+  stationary_bootstrap: "oq_tools.validation.bootstrap.stationary_indices"
+  scenarios:
+    b63: "the central one: mean block 63 sessions"
+    b21: "mean block 21"
+    b252: "mean block 252"
+    b756: "mean block 756"
+    cut: "Nasdaq: the daily mean of the index moved to the S&P's on the same sample, the 2x and 3x funds shifted two and three times (study 022's C4a); S&P: -2 points a year on the index (the 2x and 3x funds shifted two and three times)"
+    fin: "+1 point a year of cost per unit of leverage above 1x (2x: -1, 3x and UPRO: -2), study 022's C7"
+    ief-flat: "only in block E: b63 with the mean daily return of IEF set to that of cash, the check that the IEF edge is not duration luck"
+  summary: "per scenario x horizon x strategy: P(ends above QQQ / SPY), P(above MACRO), P(above SMA_X3), the CAGR quantiles (1, 10, 50, 90, 99 and the mean), P(below the capital), the median and p05 of the ratio to the 1x fund, the median maximum drawdown"
+tax:
+  rate: 0.15                    # Brazilian Law 14,754 as studies 013 to 022 model it, in USD (the PTAX is not in the database)
+  engine: "the path engine's tax of study 022 (15% of the gain realised in each year of 252 sessions, a loss offsets only within the year, the wealth read is the liquidated one, the cap of study 022's 4c2468e)"
+  slice_and_portfolio: "after the 15% tax with the final liquidation (`liquidation_after_tax` of study 019's `curve`), and before the tax beside it"
+  page: "no tax (the page's)"
+decision_rule:                  # frozen: study 020's swap rule, the one of studies 021 and 022
+  swap_only_if: >
+    A candidate replaces the base slice only if, in P on MAIN, after tax with the final liquidation, (i) P(CAGR above the base's) is at least 0.95 (paired stationary bootstrap of the monthly log-return difference), (ii) the gates pbo,
+    walk_forward, bootstrap and cost_stress pass on the curve of the daily log-return difference against the base before tax (the DSR is reported at the family's n, at n = 544 and at n = 88, and is not required), and (iii) its maximum
+    drawdown in P is not more than 2 points deeper than the base's. Otherwise the base stays and the candidate can be a shadow to monitor.
+  thresholds: {p_cagr_min: 0.95, mdd_worse_max: 0.02, gates: [pbo, walk_forward, bootstrap, cost_stress]}
+  candidates: [TAT-NDXDIP-MACRO, DIP-ADOPTED_CASH, D_FULL]
+  also_candidates: "the settings the procedure picks, when different from the adopted one (added to the candidates and to the PBO columns by the run, named in the summary)"
+  recommended_if_none: base
+  gates: "the seven gates of `oq_tools.validation.gates.run_gates` on the daily log-return difference against the base in P (study 017's `diff_equity`, before tax, 5 bps); the PBO over the candidates and the base (CSCV, 16 blocks)"
+  against_macro: "the same seven gates and the paired P of TAT-NDXDIP-MACRO against TAT-SMA200-MACRO (what the post did), reported with no decision"
+tests:
+  difference: "monthly log-return of the rule's curve less the comparison's (month ends of study 013); the gap in CAGR is exp(12 x the mean) - 1"
+  bootstrap: {paths: 5000, mean_block_months: 12, kind: paired stationary bootstrap of the monthly difference, probability that the rule ends ahead}
+  telltale: {horizons: [1, 3, 5, 10, 15, 20, 30], warmup: 252, kind: "oq_tools.core.relative on the continuous curves before tax", benchmark: "QQQSIM (SPYSIM on the S&P)"}
+  pbo: {blocks: 16, kind: CSCV over the daily returns before tax}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value (the page: 10 bps)
+  page_bps: 10
+  stress: [2, 3]                # multiplies the engine's cost
+  er:                           # % a year, the stated expense ratio, taken off the simulation before each fund's launch
+    IEF: 0.15
+    UPRO: 0.91
+    SSO: 0.87
+    QLD: 0.95
+    TQQQ: 0.84
+    ZROZ: 0.15
+    RSST: 0.99
+    GDE: 0.20
+execution:
+  base: "signal at the close of t, the whole position switches at the close of t+1, the new asset earns from t+2 (the legacy's delay 1)"
+  same_close: "delay 0 (switch at the close of t, earn from t+1): the ceiling"
+  page: "CLOSE, NEXT (the synthetic page) and OPEN (the real TQQQ page), the port of the page's `runBacktest`"
+  robustness: [one session later than the base (D+1), 2x and 3x cost, three entry dates, the cut at the legacy's end against the refreshed end, the tax, delay 0]
+  not_rebuilt_open: "the legacy telltale's fills at the open (D+0 and D+1 at the open) are not redone in the Monte Carlo or the windows: the store has no opening gap for the simulated legs before 1999; the real-TQQQ page cell is the only fill at the open"
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception) and store.bars (^NDX, ^GSPC, ^IRX, ^TYX, TQQQ with its open); nothing is synced and nothing is written to the database
+  tickers: [SPYSIM, SPY, CASHX, QQQSIM, QLDSIM, TQQQSIM, SSOSIM, UPROSIM, IEFSIM, ZROZSIM, TLTSIM, RSSTSIM, GDESIM, KMLMSIM, DBMFSIM, UPRO, TQQQ, QLD, SSO, IEF, ZROZ, RSST, GDE, JPFP, RSBT, "QLDSIM?L=1.2", "TQQQSIM?L=1.2"]
+  factors: [{kind: factor, name: MOM}]
+  macro: [{kind: rate, name: DGS10}, {kind: rate, name: DTB3}, {kind: indicator, name: UNRATE}]
+  start: 1999-12-31
+  series_dates:                 # read before the first run (dates only)
+    "^NDX": {first: 1985-10-01, last: 2026-12-08}
+    "^GSPC": {first: 1928-01-03, last: 2026-12-08}
+    "^IRX": {first: 1960-01-04, last: 2026-12-08}
+    "^TYX": {first: 1977-02-15, last: 2026-12-08}
+    TQQQ: {first: 2010-02-11, last: 2026-11-27, columns: "o, c, adj_c"}
+    SPYSIM: {first: 1885-03-20, last: 2026-11-27}
+    QQQSIM: {first: 1986-01-02, last: 2026-11-27}
+    QLDSIM: {first: 1986-01-02, last: 2026-11-27}
+    TQQQSIM: {first: 1986-01-02, last: 2026-11-27}
+    SSOSIM: {first: 1885-03-20, last: 2026-11-27}
+    UPROSIM: {first: 1885-03-20, last: 2026-11-27}
+    IEFSIM: {first: 1962-01-02, last: 2026-11-27}
+    ZROZSIM: {first: 1962-01-02, last: 2026-11-27}
+    CASHX: {first: 1885-03-20, last: 2026-11-27}
+    RSSTSIM: {first: 1999-12-31, last: 2026-11-27}
+    GDESIM: {first: 1968-04-01, last: 2026-11-27}
+    DGS10: {first: 1962-01-02, last: 2026-11-27}
+    DTB3: {first: 1954-01-04, last: 2026-11-27}
+    UNRATE: {first: 1948-01-01, last: 2026-11-01}
+  end: 2026-11-27
+  slice_comes_from: "studies 013, 015, 017, 018, 019, 020, 021 and 022, loaded from their files, never copied and never edited; the state machine comes from oq_tools.signals"
+bars:
+  warmup: 252
+  h1: {syn_cagr: 0.370, syn_mdd: -0.839, real_cagr: 0.449, real_mdd: -0.576, cagr_tol: 0.005, mdd_tol: 0.02}
+  h2: {note: "MDD(PAGE_DIP) deeper than MDD(PAGE_SMA); CAGR(PAGE_FULL) above PAGE_SMA, PAGE_SHIELD and PAGE_DIP"}
+  h3: {ruler: S, window: NA, gap_min: 0.05, p_min: 0.95, against: TAT-NDX200}
+  h4: {share_min: 0.90, default_rank_max: 25, cells: 243, against: TAT-NDX200}
+  h5: {window: SP_P1, rule: S_FULL, against: TAT-SMA200}
+  h6: {filter_p_min: 0.90, scenario: b63, years: 20, criteria_on_band_4_min: 2}
+  h7: {years: 20, nasdaq_b63_min: 0.70, nasdaq_cut_max: 0.40, against: MACRO}
+  h8: {years: 20, sp_b63_max: 0.50, sp_windows_max: 0.50, against: MACRO}
+  h9: {years: 20, scenarios: [b63, b21, b252, b756, cut, fin]}
+  h10: {years: 20, p_b63_min: 0.60, p_b63_max: 0.90, windows_min: 0.95}
+  h11: {years: 20, scenarios: [b63, b21, b252, cut]}
+  h12: {years: 20, p_b63_min: 0.90, p_cut_min: 0.75, p_below_max: 0.05, scenarios: [b63, b21, b252, b756, cut, fin]}
+  h13: {ruler: P, window: MAIN}
+  tolerance_identity: 1.0e-6
+validation:                     # oq_tools.validation.gates; the PBO over the columns of the candidates and the base, the gates on the paired difference before tax
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 43}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  rulers: [P]
+  dsr_also_at_n: [544, 88]
+  series: "the curve before tax with 5 bps, as studies 013 to 022"
+benchmark: QQQ buy-and-hold (QQQSIM total return, no expense ratio, no tax) on the Nasdaq; SPYSIM on the S&P; MACRO as the post's comparison point; SPY and QQQ in the portfolio part
+integrity:
+  S_base_is_017: {study: 017-sleeve-verification, cagr_key: "slice.SLICE_IEF.net.cagr", tolerance: 1.0e-6, note: "the S ruler on MAIN with UPRO / IEF and the deferred-sale convention is study 017's slice"}
+  FINAL_base_is_015: {study: 015-return-stacking-final-portfolio, cagr_key: "portfolio.FINAL.headline_net.cagr", mdd_key: "portfolio.FINAL.headline_net.max_drawdown", tolerance: 1.0e-6, note: "the P ruler with the base slice and the deferred-sale convention"}
+  panel_is_dip_shield: "the vectorised panel of the path engine equals `dip_shield` column by column on 20 historical and simulated paths (max abs diff 0)"
+  engine_is_simulator: "the path engine's liquidated TAT-NDX200 on three years of the historical Nasdaq equals study 019's `curve` after-tax CAGR within 0.2 points a year (study 022's check)"
+  no_look_ahead: "the code of every strategy at t does not change when the path is cut at t (20 random cuts on the historical path)"
+  weights_sum: "every target weight row sums to 1 (the slice) and the portfolio's to 1, to 1e-12"
+  mc_reproducible: "the same seed gives the same paths whatever the number of processes (one chunk with 1 and 2 workers)"
+cited:                          # numbers read from the summaries of studies already migrated and copied into this summary with their source key
+  d015: {study: 015-return-stacking-final-portfolio, keys: {final_cagr: "portfolio.FINAL.headline_net.cagr", final_mdd: "portfolio.FINAL.headline_net.max_drawdown", spy_cagr: "portfolio.SPY.headline_net.cagr", spy_mdd: "portfolio.SPY.headline_net.max_drawdown"}}
+origin_post:
+  url: https://www.reddit.com/r/LETFs/comments/1y5om4l/stresstesting_the_tqqq_200day_sma_dipbuy/
+  id: 1y5om4l
+  date: 2026-11-26
+legacy_paths:
+  - quantlab etf/ndx-sma-dipbuy-shield (REPORT.md, SPEC.md, src/rule.py, results/replication.json, results/compare.json, results/summary.json)
+  - quantlab etf/dipshield-selection (REPORT.md, SPEC.md, results/choice.json, candidates.json, diag.json, summary.json)
+  - quantlab etf/ndx-letf-telltale (REPORT.md, SPEC.md, SPEC_IEF.md, results/summary.json, ief.json)
+  - quantlab etf/octa-vs-ndxdip (REPORT.md)
+  - quantlab portfolio/journal/2026-11-26-ndxdip-macro-adopted.md and 2026-11-26-ndxdip-cash-to-ief.md; portfolio/rules/tat-ndxdip-macro.md
+not_rebuilt:
+  - "The DCA addendum of `dipshield-selection` (7 configurations, a monthly contribution through the 20 years): in the ledger as its own row; no DCA run here"
+  - "The 50/50 mix of `octa-vs-ndxdip`: one row in the ledger; only the Octa K6 into TQQQ rule is rebuilt, as the rival of the adopted rule"
+  - "The legacy telltale's fills at the open in the Monte Carlo and the windows (see execution.not_rebuilt_open)"
+  - "The post's stricter tests of the Aroon rule (study 021 is cited for it) and the dividend-vault pages of the comments"
+  - "The forward tracking of the adopted rule with the real ETFs and the broker permission for TQQQ: not a study"
+  - "The tax in BRL with the PTAX (Law 14,754): the database has no PTAX; the 15% USD model with the final liquidation is used"
+legacy_parity:                  # the post's own numbers (and the legacy's where the post gives none); each cell outside the tolerance becomes a row of What changed
+  tolerance: {cagr: 0.005, mdd: 0.03, rank: 5, mc_cagr: 0.02, mc_p: 0.05, mc_mdd: 0.03, windows_p: 0.10, era_cagr: 0.02, filter_p: 0.05, ret: 0.05, share: 0.03}
+  expected_outside: "the cells that depend on the simulated series before launch (the stated expense ratio is taken off QLD, TQQQ, UPRO, SSO and IEF before their launch; the legacy took them as built), the signal on the total return of the 1x fund in place of the ^NDX / ^GSPC price in the selection, the Monte Carlo and the telltale (the legacy's selection read the same total return; the rules of ruler B read the price), the random generator (numpy's here, the legacy's workers had another stream), the tax mode (the legacy `same_year_usd`, here the 15% with the final liquidation), the fills at the open the telltale used, the ranking of the grid (a different list of 20), and every cell that depends on data after 2026-09-30"
+  page:
+    synthetic: {FULL: [0.370, -0.839], SMA: [0.20348845776737035, -0.9084280161806041], SHIELD: [0.25369738937799946, -0.8314792729290497], DIP: [0.282312485255404, -0.9627284429409867], bh_cagr: 0.1478769989772113}
+    real: {FULL: [0.449, -0.576], SMA: [0.26718021211152365, -0.6311410505180481], SHIELD: [0.28559885861658874, -0.6311410505180488], DIP: [0.42856100827185273, -0.6208707683909584], bh_cagr: 0.3809105507664663}
+    post_sma_only: {synthetic: 0.19, real: 0.27}
+    eras_synthetic: {1985-99: 0.5469408891473493, 2000-09: 0.08592138724073872, 2010-26: 0.4197244760361516}
+  rules_ruler_b:                # CAGR after tax, max drawdown, trades a year (the post's table; Nov 1986 to Sep 2026)
+    D_FULL: {cagr: 0.340, mdd: -0.84, switches: 4.6}
+    D_FULL_QLD: {cagr: 0.267, mdd: -0.69}
+    AROON: {cagr: 0.328, mdd: -0.89, note: "cited from study 021 (A_FULL_SITE is a different rule; the legacy's AROON column)"}
+    NDX_SMA_TQQQ: {cagr: 0.195, mdd: -0.85, switches: 2.4}
+    SPX_SMA_UPRO: {cagr: 0.154, mdd: -0.79}
+    TQQQ_BH: {cagr: 0.136, mdd: -1.00}
+    vehicles: {TQQQ: 0.340, QLD: 0.267, UPRO: 0.202, SSO: 0.164}
+  grid_ndx: {cells_beating_sma: 243, median: 0.312, p10: 0.281, p90: 0.356, sma: 0.221, default_rank: 8, best_cell: "4|30|50|1|50", best_cagr: 0.388, top7_band_4: 7}
+  selection: {adopted: "4|30|40|2|50", filter_max_p: 0.7706, exit_qqq_gain_pp: 0.013, picks: {holdout: "4|30|40|2|50", robust: "4|30|40|2|50", centre: "4|30|50|1|50"}}
+  mc_nasdaq_b63_20y:            # CAGR p1, p10, p50, mean, p90, p99; median max drawdown; P(above MACRO)
+    DIP-MACRO-ADOPTED: {q: [-0.091, 0.036, 0.210, 0.219, 0.411, 0.601], mdd: -0.84, p_macro: 0.79}
+    DIP-ADOPTED_CASH: {q: [-0.100, 0.021, 0.197, 0.206, 0.400, 0.592], mdd: -0.85, p_macro: 0.74}
+    DIP-DEFAULT_CASH: {q: [-0.115, 0.008, 0.196, 0.207, 0.415, 0.624], mdd: -0.87, p_macro: 0.72}
+    SMA_X3_CASH: {q: [-0.137, -0.027, 0.141, 0.150, 0.342, 0.538], mdd: -0.87, p_macro: 0.53}
+    MACRO: {q: [-0.068, 0.021, 0.132, 0.137, 0.262, 0.384], mdd: -0.72}
+    X1_BH: {q: [0.003, 0.061, 0.141, 0.141, 0.221, 0.285], mdd: -0.54, p_macro: 0.53}
+  mc_sp_b63_20y:
+    DIP-MACRO-ADOPTED: {q: [-0.133, -0.041, 0.088, 0.094, 0.239, 0.381], mdd: -0.82, p_macro: 0.38}
+    SMA_X3_CASH: {q: [-0.099, -0.017, 0.096, 0.104, 0.236, 0.364], mdd: -0.76, p_macro: 0.21}
+    MACRO: {q: [-0.090, -0.010, 0.103, 0.111, 0.242, 0.373], mdd: -0.76}
+    X1_BH: {q: [-0.004, 0.038, 0.091, 0.091, 0.146, 0.190], mdd: -0.43, p_macro: 0.41}
+  stress_20y:                   # median CAGR, P(above MACRO) of DIP-MACRO-ADOPTED
+    nasdaq: {b21: [0.168, 0.70], b63: [0.210, 0.79], b252: [0.267, 0.91], b756: [0.304, 0.97], cut: [0.090, 0.31], fin: [0.192, 0.78]}
+    sp: {b21: [0.071, 0.43], b63: [0.088, 0.38], b252: [0.121, 0.36], b756: [0.139, 0.35], cut: [0.039, 0.09], fin: [0.072, 0.36]}
+  windows_p_above_macro:        # DIP-MACRO-ADOPTED, historical windows by horizon in years
+    nasdaq: {1: 0.73, 3: 0.87, 10: 0.98, 20: 1.00, 30: 1.00}
+    sp: {1: 0.37, 3: 0.43, 10: 0.32, 20: 0.24, 30: 0.18}
+  sp_eras_cagr:                 # 1886-1927, 1928-62, 1963-87, 1988-2009, 2010-26
+    DIP-MACRO-ADOPTED: [0.119, 0.159, 0.072, 0.196, 0.272]
+    SMA_X3_CASH: [0.126, 0.193, 0.114, 0.154, 0.212]
+    MACRO: [0.126, 0.200, 0.118, 0.174, 0.233]
+    X1_BH: [0.080, 0.092, 0.098, 0.095, 0.143]
+  telltale_legacy: {p_gt1_mc20_b63: 0.6923, ratio_median: 2.350602717076131, excess_ann_p50: 0.0436598148661731, note: "the legacy filled at the open with D+1 and counted the real account"}
+  diag_2026: {FULL_OPEN: [-0.4289, -0.5365], SMA_OPEN: [-0.3845, -0.4189], BH: -0.4609, macro: -0.2093, legs: {trend: -0.411, dip: -0.235}, shield_days: 2}
+  post_gates: {pbo: 0.05, walk_forward: [6, 8], cost_stress_gap: 0.023, last12: 0.07, dsr_p: 0.91, bootstrap_ci_low: -0.008, last3: -0.03, passed: 4, gap_portfolio: 0.024, p: 0.99}
+  exit_rule_share_3y: 0.14

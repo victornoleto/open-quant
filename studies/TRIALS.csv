@@ -39,3 +39,6 @@ date,family,study,n_configs,source
 2026-12-09,leveraged-sleeve-signal,021-aroon-vs-sma200,79,meta.yaml
 2026-12-09,leveraged-sleeve-signal,022-nasdaq-sleeve-horizon,22,meta.yaml
 2026-12-09,leveraged-sleeve-signal,legacy ndx-letf-loop (25 rules and one audit; its own family counted 275),275,quantlab studies/etf/ndx-letf-loop (not rebuilt: a search loop)
+2026-12-09,leveraged-sleeve-signal,023-tqqq-dipbuy-shield,544,meta.yaml
+2026-12-09,leveraged-sleeve-signal,legacy dipshield-selection DCA addendum (7 configurations; a monthly contribution through 20 years),7,quantlab studies/etf/dipshield-selection (not rebuilt)
+2026-12-09,leveraged-sleeve-signal,legacy octa-vs-ndxdip 50/50 mix (1 configuration),1,quantlab studies/etf/octa-vs-ndxdip (not rebuilt)
