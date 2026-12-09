@@ -106,7 +106,7 @@ H1 pass, H2 fail
 |---|---|---|---|---|---|
 | slice, exit IEF | 17.20% | 15.00% | -58.5% | 0.54 | 429,550 |
 | slice, exit gold | 19.10% | 16.74% | -54.7% | 0.58 | 643,626 |
-| slice, exit T-bills | 15.05% | 13.03% | -55.6% | 0.48 | 269,997 |
+| slice, exit T-bills | 15.51% | 13.46% | -54.7% | 0.50 | 298,680 |
 | SPY | — | 8.11% | -55.1% | 0.46 | — |
 | UPRO held | — | 5.41% | -98.5% | 0.32 | — |
 
@@ -117,28 +117,28 @@ SPY and UPRO held are buy-and-hold with no tax. Switches a year 1.52; share of d
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | S2 | absolute | SLICE_IEF | pass | fail | pass | pass | pass | 4 of 5 | fail / fail | 4 of 7 | 0.010 / 0.128 |
 | S2 | absolute | SLICE_GLD | pass | fail | pass | pass | pass | 4 of 5 | fail / fail | 4 of 7 | 0.006 / 0.094 |
-| S2 | absolute | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.018 / 0.188 |
+| S2 | absolute | SLICE_CASH | pass | fail | pass | pass | pass | 4 of 5 | fail / fail | 4 of 7 | 0.016 / 0.174 |
 | S2 | against SPY | SLICE_IEF | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.092 / 0.454 |
 | S2 | against SPY | SLICE_GLD | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.056 / 0.355 |
-| S2 | against SPY | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.154 / 0.576 |
+| S2 | against SPY | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.137 / 0.548 |
 | S1 | absolute | SLICE_IEF | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.001 / 0.025 |
 | S1 | absolute | SLICE_GLD | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.001 / 0.025 |
-| S1 | absolute | SLICE_CASH | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.002 / 0.046 |
+| S1 | absolute | SLICE_CASH | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.001 / 0.039 |
 | S1 | against SPY | SLICE_IEF | fail | fail | fail | fail | pass | 1 of 5 | fail / fail | 1 of 7 | 0.074 / 0.407 |
 | S1 | against SPY | SLICE_GLD | fail | fail | fail | fail | pass | 1 of 5 | fail / fail | 1 of 7 | 0.069 / 0.394 |
-| S1 | against SPY | SLICE_CASH | fail | fail | fail | fail | pass | 1 of 5 | fail / fail | 1 of 7 | 0.141 / 0.555 |
+| S1 | against SPY | SLICE_CASH | fail | fail | fail | fail | pass | 1 of 5 | fail / fail | 1 of 7 | 0.118 / 0.511 |
 | L | absolute | SLICE_IEF | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.000 / 0.007 |
 | L | absolute | SLICE_GLD | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.000 / 0.008 |
-| L | absolute | SLICE_CASH | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.001 / 0.024 |
+| L | absolute | SLICE_CASH | fail | fail | pass | pass | pass | 3 of 5 | fail / fail | 3 of 7 | 0.000 / 0.013 |
 | L | against SPY | SLICE_IEF | fail | fail | pass | fail | pass | 2 of 5 | fail / fail | 2 of 7 | 0.063 / 0.368 |
 | L | against SPY | SLICE_GLD | fail | fail | pass | fail | pass | 2 of 5 | fail / fail | 2 of 7 | 0.058 / 0.354 |
-| L | against SPY | SLICE_CASH | fail | fail | fail | fail | pass | 1 of 5 | fail / fail | 1 of 7 | 0.184 / 0.618 |
+| L | against SPY | SLICE_CASH | fail | fail | fail | fail | pass | 1 of 5 | fail / fail | 1 of 7 | 0.113 / 0.493 |
 | S2_after_tax | absolute | SLICE_IEF | pass | fail | pass | pass | pass | 4 of 5 | fail / fail | 4 of 7 | 0.019 / 0.194 |
 | S2_after_tax | absolute | SLICE_GLD | pass | fail | pass | pass | pass | 4 of 5 | fail / fail | 4 of 7 | 0.012 / 0.150 |
-| S2_after_tax | absolute | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.033 / 0.265 |
+| S2_after_tax | absolute | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.030 / 0.248 |
 | S2_after_tax | against SPY | SLICE_IEF | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.160 / 0.586 |
 | S2_after_tax | against SPY | SLICE_GLD | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.107 / 0.489 |
-| S2_after_tax | against SPY | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.242 / 0.697 |
+| S2_after_tax | against SPY | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.222 / 0.673 |
 
 <!-- t_gates_portfolio -->
 | series | pbo | dsr | walk_forward | bootstrap | cost_stress | required passed | all 7 | PBO | bootstrap Sharpe low | walk-forward positive windows |
@@ -158,59 +158,59 @@ SPY and UPRO held are buy-and-hold with no tax. Switches a year 1.52; share of d
 | configuration | CAGR after tax | max drawdown | Sharpe | P over cash at the same weight | P over the sub-slice alone | P over the TAT alone |
 |---|---|---|---|---|---|---|
 | TAT_alone | 15.00% | -58.5% | 0.538 | — | — | — |
-| D0_80 | 12.54% | -49.7% | 0.515 | — | — | — |
-| D0_70 | 11.21% | -44.9% | 0.500 | — | — | — |
-| D0_60 | 9.79% | -39.8% | 0.481 | — | — | — |
-| D0_50 | 8.30% | -34.3% | 0.456 | — | — | — |
-| D1_80 | 14.08% | -48.4% | 0.562 | 1.000 | 0.526 | 0.957 |
-| D1_70 | 13.48% | -42.9% | 0.576 | 1.000 | 0.556 | 0.951 |
-| D1_60 | 12.78% | -37.1% | 0.593 | 1.000 | 0.591 | 0.943 |
-| D1_50 | 12.01% | -30.9% | 0.612 | 0.999 | 0.640 | 0.930 |
-| D1_IV36 | 9.10% | -20.9% | 0.590 | 0.882 | 0.628 | 0.669 |
-| D2_80 | 14.73% | -49.1% | 0.585 | 0.996 | 0.579 | 0.964 |
-| D2_70 | 14.42% | -44.1% | 0.613 | 0.994 | 0.631 | 0.954 |
-| D2_60 | 14.00% | -38.9% | 0.642 | 0.991 | 0.698 | 0.941 |
-| D2_50 | 13.47% | -34.4% | 0.670 | 0.987 | 0.772 | 0.924 |
-| D2_IV36 | 11.92% | -31.9% | 0.665 | 0.908 | 0.843 | 0.808 |
-| D3_80 | 14.39% | -50.1% | 0.575 | 0.997 | 0.743 | 0.956 |
-| D3_70 | 13.91% | -45.7% | 0.597 | 0.995 | 0.781 | 0.949 |
-| D3_60 | 13.29% | -41.2% | 0.620 | 0.992 | 0.829 | 0.932 |
-| D3_50 | 12.55% | -36.5% | 0.641 | 0.988 | 0.878 | 0.907 |
-| D3_IV36 | 10.28% | -27.4% | 0.612 | 0.858 | 0.924 | 0.704 |
-| D4_80 | 14.42% | -48.7% | 0.575 | 1.000 | 0.398 | 0.991 |
-| D4_70 | 13.98% | -43.3% | 0.598 | 1.000 | 0.441 | 0.990 |
-| D4_60 | 13.44% | -37.7% | 0.626 | 1.000 | 0.493 | 0.988 |
-| D4_50 | 12.82% | -31.6% | 0.660 | 1.000 | 0.560 | 0.986 |
-| D4_IV36 | 10.17% | -21.1% | 0.674 | 0.947 | 0.636 | 0.851 |
+| D0_80 | 13.00% | -49.4% | 0.531 | — | — | — |
+| D0_70 | 11.85% | -44.4% | 0.527 | — | — | — |
+| D0_60 | 10.62% | -39.0% | 0.521 | — | — | — |
+| D0_50 | 9.31% | -33.3% | 0.515 | — | — | — |
+| D1_80 | 14.08% | -48.4% | 0.562 | 0.988 | 0.526 | 0.957 |
+| D1_70 | 13.48% | -42.9% | 0.576 | 0.986 | 0.556 | 0.951 |
+| D1_60 | 12.78% | -37.1% | 0.593 | 0.980 | 0.591 | 0.943 |
+| D1_50 | 12.01% | -30.9% | 0.612 | 0.973 | 0.640 | 0.930 |
+| D1_IV36 | 9.10% | -20.9% | 0.590 | 0.743 | 0.628 | 0.669 |
+| D2_80 | 14.73% | -49.1% | 0.585 | 0.984 | 0.579 | 0.964 |
+| D2_70 | 14.42% | -44.1% | 0.613 | 0.977 | 0.631 | 0.954 |
+| D2_60 | 14.00% | -38.9% | 0.642 | 0.969 | 0.698 | 0.941 |
+| D2_50 | 13.47% | -34.4% | 0.670 | 0.955 | 0.772 | 0.924 |
+| D2_IV36 | 11.92% | -31.9% | 0.665 | 0.847 | 0.843 | 0.808 |
+| D3_80 | 14.39% | -50.1% | 0.575 | 0.981 | 0.743 | 0.956 |
+| D3_70 | 13.91% | -45.7% | 0.597 | 0.976 | 0.781 | 0.949 |
+| D3_60 | 13.29% | -41.2% | 0.620 | 0.968 | 0.829 | 0.932 |
+| D3_50 | 12.55% | -36.5% | 0.641 | 0.952 | 0.878 | 0.907 |
+| D3_IV36 | 10.28% | -27.4% | 0.612 | 0.759 | 0.924 | 0.704 |
+| D4_80 | 14.42% | -48.7% | 0.575 | 0.999 | 0.398 | 0.991 |
+| D4_70 | 13.98% | -43.3% | 0.598 | 0.998 | 0.441 | 0.990 |
+| D4_60 | 13.44% | -37.7% | 0.626 | 0.998 | 0.493 | 0.988 |
+| D4_50 | 12.82% | -31.6% | 0.660 | 0.997 | 0.560 | 0.986 |
+| D4_IV36 | 10.17% | -21.1% | 0.674 | 0.891 | 0.636 | 0.851 |
 
 <!-- window long: 1987-12-31 to 2026-11-27 -->
 | configuration | CAGR after tax | max drawdown | Sharpe | P over cash at the same weight | P over the sub-slice alone | P over the TAT alone |
 |---|---|---|---|---|---|---|
 | TAT_alone | 16.68% | -60.2% | 0.544 | — | — | — |
-| D0_80 | 13.93% | -49.7% | 0.513 | — | — | — |
-| D0_70 | 12.43% | -44.9% | 0.492 | — | — | — |
-| D0_60 | 10.83% | -39.8% | 0.466 | — | — | — |
-| D0_50 | 9.16% | -34.3% | 0.431 | — | — | — |
-| D1_80 | 16.10% | -48.4% | 0.580 | 1.000 | 0.566 | 0.997 |
-| D1_70 | 15.61% | -42.9% | 0.603 | 1.000 | 0.625 | 0.996 |
-| D1_60 | 15.00% | -37.1% | 0.629 | 1.000 | 0.691 | 0.995 |
-| D1_50 | 14.28% | -32.7% | 0.657 | 1.000 | 0.771 | 0.991 |
-| D1_IV36 | 11.77% | -25.9% | 0.672 | 0.989 | 0.886 | 0.899 |
-| D2_80 | 15.24% | -49.1% | 0.554 | 0.980 | 0.941 | 0.679 |
-| D2_70 | 14.32% | -44.1% | 0.558 | 0.974 | 0.954 | 0.654 |
-| D2_60 | 13.29% | -38.9% | 0.559 | 0.965 | 0.968 | 0.606 |
-| D2_50 | 12.16% | -34.4% | 0.553 | 0.953 | 0.979 | 0.547 |
-| D2_IV36 | 9.43% | -31.9% | 0.480 | 0.635 | 0.992 | 0.337 |
-| D3_80 | 15.35% | -50.1% | 0.556 | 0.997 | 0.957 | 0.772 |
-| D3_70 | 14.50% | -45.7% | 0.563 | 0.997 | 0.967 | 0.747 |
-| D3_60 | 13.51% | -41.2% | 0.567 | 0.995 | 0.975 | 0.702 |
-| D3_50 | 12.42% | -36.5% | 0.568 | 0.992 | 0.984 | 0.640 |
-| D3_IV36 | 9.57% | -36.1% | 0.517 | 0.751 | 0.998 | 0.414 |
-| D4_80 | 15.69% | -48.7% | 0.568 | 1.000 | 0.759 | 0.981 |
-| D4_70 | 15.00% | -43.3% | 0.584 | 1.000 | 0.792 | 0.979 |
-| D4_60 | 14.20% | -37.7% | 0.603 | 1.000 | 0.831 | 0.977 |
-| D4_50 | 13.30% | -31.6% | 0.624 | 1.000 | 0.877 | 0.970 |
-| D4_IV36 | 10.15% | -25.4% | 0.617 | 0.952 | 0.951 | 0.736 |
+| D0_80 | 14.59% | -49.4% | 0.535 | — | — | — |
+| D0_70 | 13.39% | -44.4% | 0.529 | — | — | — |
+| D0_60 | 12.09% | -39.0% | 0.523 | — | — | — |
+| D0_50 | 10.71% | -33.3% | 0.516 | — | — | — |
+| D1_80 | 16.10% | -48.4% | 0.580 | 0.999 | 0.566 | 0.997 |
+| D1_70 | 15.61% | -42.9% | 0.603 | 0.999 | 0.625 | 0.996 |
+| D1_60 | 15.00% | -37.1% | 0.629 | 0.999 | 0.691 | 0.995 |
+| D1_50 | 14.28% | -32.7% | 0.657 | 0.998 | 0.771 | 0.991 |
+| D1_IV36 | 11.77% | -25.9% | 0.672 | 0.941 | 0.886 | 0.899 |
+| D2_80 | 15.24% | -49.1% | 0.554 | 0.812 | 0.941 | 0.679 |
+| D2_70 | 14.32% | -44.1% | 0.558 | 0.787 | 0.954 | 0.654 |
+| D2_60 | 13.29% | -38.9% | 0.559 | 0.746 | 0.968 | 0.606 |
+| D2_50 | 12.16% | -34.4% | 0.553 | 0.688 | 0.979 | 0.547 |
+| D2_IV36 | 9.43% | -31.9% | 0.480 | 0.401 | 0.992 | 0.337 |
+| D3_80 | 15.35% | -50.1% | 0.556 | 0.902 | 0.957 | 0.772 |
+| D3_70 | 14.50% | -45.7% | 0.563 | 0.883 | 0.967 | 0.747 |
+| D3_60 | 13.51% | -41.2% | 0.567 | 0.848 | 0.975 | 0.702 |
+| D3_50 | 12.42% | -36.5% | 0.568 | 0.801 | 0.984 | 0.640 |
+| D3_IV36 | 9.57% | -36.1% | 0.517 | 0.495 | 0.998 | 0.414 |
+| D4_80 | 15.69% | -48.7% | 0.568 | 0.999 | 0.759 | 0.981 |
+| D4_70 | 15.00% | -43.3% | 0.584 | 0.999 | 0.792 | 0.979 |
+| D4_60 | 14.20% | -37.7% | 0.603 | 0.997 | 0.831 | 0.977 |
+| D4_50 | 13.30% | -31.6% | 0.624 | 0.995 | 0.877 | 0.970 |
+| D4_IV36 | 10.15% | -25.4% | 0.617 | 0.811 | 0.951 | 0.736 |
 
 <!-- t_spa -->
 | variant | mean monthly return gap to FINAL | CAGR gap |
@@ -244,9 +244,9 @@ Reality Check p 0.552, SPA p 0.111, best variant HUNT_H7 (14 variants, 323 month
 <!-- t_windows -->
 | ruler | window | SLICE_IEF | SLICE_GLD | SLICE_CASH | SPY | switches a year |
 |---|---|---|---|---|---|---|
-| S2 | 1999-12-31 to 2026-11-27 | 15.00% | 16.74% | 13.03% | 8.11% | 1.52 |
-| S1 | 1987-12-31 to 2026-11-27 | 16.68% | 16.89% | 14.77% | 11.35% | 1.44 |
-| L | 1968-04-01 to 2026-11-27 | 14.21% | 14.40% | 11.74% | 10.73% | 1.40 |
+| S2 | 1999-12-31 to 2026-11-27 | 15.00% | 16.74% | 13.46% | 8.11% | 1.52 |
+| S1 | 1987-12-31 to 2026-11-27 | 16.68% | 16.89% | 15.31% | 11.35% | 1.44 |
+| L | 1968-04-01 to 2026-11-27 | 14.21% | 14.40% | 12.95% | 10.73% | 1.40 |
 
 | window | slice | FINAL | SPY | slice - SPY | FINAL - SPY |
 |---|---|---|---|---|---|
@@ -309,9 +309,9 @@ Reality Check p 0.552, SPA p 0.111, best variant HUNT_H7 (14 variants, 323 month
 | rotation-absolute-gates S2 | SLICE_GLD: CAGR after tax | 0.1769 | 0.1773 | 0.0050 | yes |
 | rotation-absolute-gates S2 | SLICE_GLD: max drawdown | -0.5474 | -0.5472 | 0.0200 | yes |
 | rotation-absolute-gates S2 | SLICE_GLD: Sharpe | 0.6075 | 0.6092 | 0.0500 | yes |
-| rotation-absolute-gates S2 | SLICE_CASH: CAGR after tax | 0.1448 | 0.1398 | 0.0050 | yes |
-| rotation-absolute-gates S2 | SLICE_CASH: max drawdown | -0.5459 | -0.5564 | 0.0200 | yes |
-| rotation-absolute-gates S2 | SLICE_CASH: Sharpe | 0.5254 | 0.5116 | 0.0500 | yes |
+| rotation-absolute-gates S2 | SLICE_CASH: CAGR after tax | 0.1448 | 0.1442 | 0.0050 | yes |
+| rotation-absolute-gates S2 | SLICE_CASH: max drawdown | -0.5459 | -0.5467 | 0.0200 | yes |
+| rotation-absolute-gates S2 | SLICE_CASH: Sharpe | 0.5254 | 0.5239 | 0.0500 | yes |
 | rotation-absolute-gates S2 | SPY: CAGR | 0.0834 | 0.0834 | 0.0050 | yes |
 | rotation-absolute-gates S2 | SPY: max drawdown | -0.5514 | -0.5514 | 0.0200 | yes |
 | rotation-absolute-gates S2 | SLICE_IEF: gates passed, absolute (of 7) | 6.0000 | 6.0000 | 1.0000 | yes |
@@ -333,9 +333,9 @@ Reality Check p 0.552, SPA p 0.111, best variant HUNT_H7 (14 variants, 323 month
 | tat-sma200-diversifier B | TAT alone: Sharpe (ruler S, main window) | 0.5522 | 0.5224 | 0.0500 | yes |
 | tat-sma200-diversifier B | combinations: lowest Sharpe | 0.6000 | 0.5457 | 0.0500 | no |
 | tat-sma200-diversifier B | combinations: highest Sharpe | 0.7000 | 0.6553 | 0.0500 | yes |
-| tat-sma200-diversifier B | P over cash at the same weight, managed futures and gold, fixed weights: lowest | 0.9890 | 0.9996 | 0.1000 | yes |
-| tat-sma200-diversifier B | P over cash at the same weight, managed futures and gold, fixed weights: highest | 0.9950 | 1.0000 | 0.1000 | yes |
-| tat-sma200-diversifier B | P over cash, inverse volatility, managed futures and gold | 0.9470 | 0.9466 | 0.1000 | yes |
+| tat-sma200-diversifier B | P over cash at the same weight, managed futures and gold, fixed weights: lowest | 0.9890 | 0.9962 | 0.1000 | yes |
+| tat-sma200-diversifier B | P over cash at the same weight, managed futures and gold, fixed weights: highest | 0.9950 | 0.9984 | 0.1000 | yes |
+| tat-sma200-diversifier B | P over cash, inverse volatility, managed futures and gold | 0.9470 | 0.8880 | 0.1000 | yes |
 | tat-sma200-diversifier B | P over the slice alone, inverse volatility, managed futures and gold | 0.9060 | 0.6088 | 0.1000 | no |
 
 <!-- t_cited -->
@@ -371,5 +371,5 @@ Reality Check p 0.552, SPA p 0.111, best variant HUNT_H7 (14 variants, 323 month
 | H8 | yes | required_passed 4, required {pbo True, dsr False, walk_forward True, bootstrap True, cost_stress True}, all_passed 4 |
 | H9 | yes | required_passed {SLICE_IEF 3, SLICE_GLD 3, SLICE_CASH 3} |
 | H10 | yes | required_passed 2, p_cagr 0.822, cagr_gap 0.009 |
-| H11 | yes | d4_fixed_p {D4_80 1.000, D4_70 1.000, D4_60 1.000, D4_50 1.000}, tat_sharpe 0.538 |
+| H11 | yes | d4_fixed_p {D4_80 0.999, D4_70 0.998, D4_60 0.998, D4_50 0.997}, tat_sharpe 0.538 |
 | H12 | yes | spa_p 0.111, rc_p 0.552, best_variant HUNT_H7 |

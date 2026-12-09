@@ -45,9 +45,9 @@ rotation-absolute-gates S2,SLICE_IEF: Sharpe,0.5664684581,0.5663891631319178,Tru
 rotation-absolute-gates S2,SLICE_GLD: CAGR after tax,0.1768861155,0.17733161383375928,True,0.005
 rotation-absolute-gates S2,SLICE_GLD: max drawdown,-0.5473768823,-0.5471525412187662,True,0.02
 rotation-absolute-gates S2,SLICE_GLD: Sharpe,0.6074836066,0.6092365695789547,True,0.05
-rotation-absolute-gates S2,SLICE_CASH: CAGR after tax,0.1448378389,0.13984591318650996,True,0.005
-rotation-absolute-gates S2,SLICE_CASH: max drawdown,-0.5459335403,-0.5564132182574326,True,0.02
-rotation-absolute-gates S2,SLICE_CASH: Sharpe,0.5254204318,0.5116132345552986,True,0.05
+rotation-absolute-gates S2,SLICE_CASH: CAGR after tax,0.1448378389,0.14417783950481877,True,0.005
+rotation-absolute-gates S2,SLICE_CASH: max drawdown,-0.5459335403,-0.5466990960401086,True,0.02
+rotation-absolute-gates S2,SLICE_CASH: Sharpe,0.5254204318,0.5239011547899048,True,0.05
 rotation-absolute-gates S2,SPY: CAGR,0.0833969045,0.083417161062439,True,0.005
 rotation-absolute-gates S2,SPY: max drawdown,-0.5514127408,-0.55141274076624,True,0.02
 rotation-absolute-gates S2,"SLICE_IEF: gates passed, absolute (of 7)",6.0,6.0,True,1.0
@@ -69,7 +69,7 @@ tat-sma200-diversifier A,"first session on the new asset, lag2 (legacy s+3)",3.0
 tat-sma200-diversifier B,"TAT alone: Sharpe (ruler S, main window)",0.552246981,0.5223602754072372,True,0.05
 tat-sma200-diversifier B,combinations: lowest Sharpe,0.6,0.5457240828406686,False,0.05
 tat-sma200-diversifier B,combinations: highest Sharpe,0.7,0.6553325085179902,True,0.05
-tat-sma200-diversifier B,"P over cash at the same weight, managed futures and gold, fixed weights: lowest",0.989,0.9996,True,0.1
-tat-sma200-diversifier B,"P over cash at the same weight, managed futures and gold, fixed weights: highest",0.995,1.0,True,0.1
-tat-sma200-diversifier B,"P over cash, inverse volatility, managed futures and gold",0.947,0.9466,True,0.1
+tat-sma200-diversifier B,"P over cash at the same weight, managed futures and gold, fixed weights: lowest",0.989,0.9962,True,0.1
+tat-sma200-diversifier B,"P over cash at the same weight, managed futures and gold, fixed weights: highest",0.995,0.9984,True,0.1
+tat-sma200-diversifier B,"P over cash, inverse volatility, managed futures and gold",0.947,0.888,True,0.1
 tat-sma200-diversifier B,"P over the slice alone, inverse volatility, managed futures and gold",0.906,0.6088,False,0.1
