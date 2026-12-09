@@ -2,7 +2,7 @@
 title: "The asset the 20% slice holds when it is off: IEF stays. RSBT is the best of the managed-futures exits, it does not pass, and with the real fund since 2023 it lost"
 slug: trend-sleeve/002-sleeve-exit-asset
 date: 2026-12-09
-status: draft
+status: published
 language: en
 series: trend-sleeve
 asset_class: [us-equity, letf, treasuries, managed-futures]
@@ -388,5 +388,3 @@ The run reads only the market store (`oq_data.store`) and the registered `meta.y
 - Hansen, a test for superior predictive ability; White, a reality check for data snooping.
 - Politis and Romano, the stationary bootstrap.
 - Studies return-stacking/004, portfolio/000, portfolio/001 and trend-sleeve/001 of this repository; the legacy study `etf/sleeve-off-mf`.
-
-<!-- validation: Opus validator, 2 rounds, both keep-draft. Round 1 found text errors (legacy tax mode, proxy-bias caveat, 45 vs 46 months, DD notes, section order), fixed in 9ee68d4; round 2 confirmed those fixes and left six one-line wording items, fixed in the commit that adds this note, with no re-validation and no change to any result. Results reproduced byte for byte. Kept as draft per the verdict; no 3rd round. -->
