@@ -1,0 +1,40 @@
+step,cell,post,rebuilt,within,tolerance
+f5-gates 2000+,F5: CAGR,0.1092,0.12267711909406763,False,0.005
+f5-gates 2000+,F5: max drawdown,-0.4774,-0.47311402287996707,True,0.02
+f5-gates 2000+,F5: Sharpe,0.605,0.6794600946716557,False,0.05
+f5-gates 2000+,SPY: CAGR,0.0764,0.08333437694643475,False,0.005
+f5-gates 2000+,SPY: max drawdown,-0.552,-0.55141274076624,True,0.02
+f5-gates 2000+,SPY: Sharpe,0.443,0.4780207625617141,True,0.05
+f5-gates 1988-99,F5: CAGR,0.1802,0.19944987028866024,False,0.005
+f5-gates 1988-99,F5: max drawdown,-0.1812,-0.16851069724989187,True,0.02
+f5-gates 1988-99,SPY: CAGR,0.1706,0.1898168683624457,False,0.005
+f5-gates 1988-99,SPY: max drawdown,-0.192,-0.19183386072487973,True,0.02
+f5-gates secondary 2000,excess over SPY,0.0305,0.03639657726610646,False,0.005
+f5-gates secondary 2000,lower bound of the 90% interval,0.0089,0.013515650343723115,True,0.01
+f5-gates secondary 1988,excess over SPY,0.0082,0.008072084492351438,True,0.005
+f5-gates secondary 1988,lower bound of the 90% interval,-0.0177,-0.020342252151282846,True,0.01
+f5-gates gates,PBO,0.7516,0.1132090132090132,False,0.15
+f5-gates gates,gates passed (of 7),3.0,6.0,False,1.0
+f5-gates slice,45/35/20: CAGR,0.1272,0.13114835289181892,True,0.005
+f5-gates slice,45/35/20: max drawdown,-0.4074,-0.41171414148970675,True,0.02
+f5-gates slice,"no slice (legacy 56.25/43.75, here 50/50): CAGR",0.1135,0.12194026780406621,False,0.005
+f5-gates slice,"no slice (legacy 56.25/43.75, here 50/50): max drawdown",-0.4602,-0.467036866912817,True,0.02
+f5-gates slice,"P(slice CAGR higher) (legacy 45/35 against 56.25/43.75, here 40/40 against 50/50)",0.9174,0.883,True,0.1
+f5-gates slice,P(drawdown at least 5 points shallower) (same pairs),0.2222,0.2335,True,0.1
+no-upro-fixed-mix B,F5: CAGR,0.1233,0.12267711909406763,True,0.005
+no-upro-fixed-mix B,F5: max drawdown,-0.474,-0.47311402287996707,True,0.02
+no-upro-fixed-mix B,F5: Sharpe,0.689,0.6794600946716557,True,0.05
+no-upro-fixed-mix B,F1: CAGR,0.1268,0.12529830654523288,True,0.005
+no-upro-fixed-mix B,F1: max drawdown,-0.4623,-0.45814341919232665,True,0.02
+no-upro-fixed-mix B,F1: Sharpe,0.695,0.6801203188820163,True,0.05
+no-upro-fixed-mix B,current (45/35/20 here): CAGR,0.1358,0.13114835289181892,True,0.005
+no-upro-fixed-mix B,current (45/35/20 here): max drawdown,-0.4138,-0.41171414148970675,True,0.02
+no-upro-fixed-mix B,current (45/35/20 here): Sharpe,0.683,0.6459708475189089,True,0.05
+cart-upro-weights,R45G35 (45/35): CAGR,0.1212,0.13114835289181892,False,0.005
+cart-upro-weights,R45G35 (45/35): Sharpe,0.598,0.6459708475189089,True,0.05
+cart-upro-weights,R45G35 (45/35): max drawdown,-0.407,-0.41171414148970675,True,0.02
+cart-upro-weights,R40G40 (40/40): CAGR,0.1237,0.13395214609929829,False,0.005
+cart-upro-weights,R40G40 (40/40): Sharpe,0.61,0.6596841103417267,True,0.05
+cart-upro-weights,R40G40 (40/40): max drawdown,-0.407,-0.4108059924921388,True,0.02
+cart-upro-weights,P(40/40 over 45/35) in CAGR,0.924,0.9295,True,0.1
+cart-upro-weights,P(40/40 over 45/35) in Sharpe,0.927,0.9335,True,0.1
