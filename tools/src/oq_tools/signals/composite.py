@@ -143,6 +143,19 @@ def recession_alarm(long_rate: pd.Series, short_rate: pd.Series, unemployment: p
 _OFF, _ON, _DIP = 0, 1, 2
 
 
+def _dip_params(sma, band, rsi_len, rsi_buy, rising, stop, vol, vol_len, panic_rsi, panic_days):
+    """The checks `dip_shield` and `dip_shield_panel` share; returns the five integer parameters."""
+    sma, rsi_len, rising = _int("sma", sma, 1), _int("rsi_len", rsi_len, 1), _int("rising", rising, 0)
+    vol_len, panic_days = _int("vol_len", vol_len, 2), _int("panic_days", panic_days, 1)
+    for name, value, ok in (("band", band, 0 <= band < 1), ("stop", stop, 0 < stop < 1),
+                            ("vol", vol, 0 < vol < np.inf), ("rsi_buy", rsi_buy, 0 <= rsi_buy <= 100),
+                            ("panic_rsi", panic_rsi, 0 <= panic_rsi <= 100)):
+        if not ok:
+            raise ValueError(f"{name} is out of range, got {value}: band in [0, 1), stop in (0, 1) (fractions), vol "
+                             "positive and finite, rsi_buy and panic_rsi in [0, 100]")
+    return sma, rsi_len, rising, vol_len, panic_days
+
+
 def dip_shield(prices: pd.Series, *, sma: int = 200, band: float = 0.04, rsi_len: int = 10, rsi_buy: float = 30.0,
                rising: int = 50, stop: float = 0.02, vol: float = 0.40, vol_len: int = 10, panic_rsi: float = 35.0,
                panic_days: int = 2) -> pd.DataFrame:
@@ -161,14 +174,7 @@ def dip_shield(prices: pd.Series, *, sma: int = 200, band: float = 0.04, rsi_len
     TQQQ / 50% cash; `shield` → cash; `trend` or `dip` → TQQQ; otherwise cash while the recession alarm is on, QQQ
     when it is off."""
     _check_prices(prices)
-    sma, rsi_len, rising = _int("sma", sma, 1), _int("rsi_len", rsi_len, 1), _int("rising", rising, 0)
-    vol_len, panic_days = _int("vol_len", vol_len, 2), _int("panic_days", panic_days, 1)
-    for name, value, ok in (("band", band, 0 <= band < 1), ("stop", stop, 0 < stop < 1),
-                            ("vol", vol, 0 < vol < np.inf), ("rsi_buy", rsi_buy, 0 <= rsi_buy <= 100),
-                            ("panic_rsi", panic_rsi, 0 <= panic_rsi <= 100)):
-        if not ok:
-            raise ValueError(f"{name} is out of range, got {value}: band in [0, 1), stop in (0, 1) (fractions), vol "
-                             "positive and finite, rsi_buy and panic_rsi in [0, 100]")
+    sma, rsi_len, rising, vol_len, panic_days = _dip_params(sma, band, rsi_len, rsi_buy, rising, stop, vol, vol_len, panic_rsi, panic_days)
 
     average = _sma(prices, sma)
     x, avg = prices.to_numpy(float), average.to_numpy()
@@ -195,3 +201,58 @@ def dip_shield(prices: pd.Series, *, sma: int = 200, band: float = 0.04, rsi_len
         panic = panic + 1 if crisis[t] and panic_rsi_low[t] else 0
         trend[t], dip[t], half[t] = state == _ON, state == _DIP, panic >= panic_days
     return pd.DataFrame({"trend": trend, "dip": dip, "shield": crisis.astype(int), "half": half}, prices.index)
+
+
+def dip_shield_panel(prices: pd.DataFrame, *, sma: int = 200, band: float = 0.04, rsi_len: int = 10, rsi_buy: float = 30.0,
+                     rising: int = 50, stop: float = 0.02, vol: float = 0.40, vol_len: int = 10, panic_rsi: float = 35.0,
+                     panic_days: int = 2) -> dict[str, pd.DataFrame]:
+    """`dip_shield` over many independent paths at once: every column of `prices` is one path on the shared index (a
+    Monte Carlo of simulated paths, say), and the result is `{"trend", "dip", "shield", "half"}`, four 0/1 `int8`
+    frames shaped like `prices`, column for column the same as `dip_shield(prices[c])`. The averages, the RSI and the
+    volatility are taken on the whole matrix and the state machine steps through time once for all the paths, so
+    10,000 paths of 30 years cost a few seconds instead of 10,000 Python loops. Same parameters, same checks."""
+    if not isinstance(prices, pd.DataFrame):
+        raise TypeError(f"prices must be a pandas DataFrame with one column per path, got {type(prices).__name__}")
+    if prices.shape[1] == 0:
+        raise ValueError("prices needs at least one path (column)")
+    if not (prices.index.is_monotonic_increasing and prices.index.is_unique):
+        raise ValueError("prices index must be strictly increasing, with no repeated dates: sort it and drop duplicates")
+    values = prices.to_numpy(float)
+    if (~np.isfinite(values) | (values <= 0)).any():
+        raise ValueError("prices have a missing or non-positive value: pass closing prices that are positive and finite")
+    sma, rsi_len, rising, vol_len, panic_days = _dip_params(sma, band, rsi_len, rsi_buy, rising, stop, vol, vol_len, panic_rsi, panic_days)
+
+    T, P = values.shape
+    mean = prices.rolling(sma, min_periods=sma).mean()
+    avg = mean.to_numpy()
+    low_rsi, panic_low = np.zeros((T, P), bool), np.zeros((T, P), bool)
+    if T > rsi_len:                                              # Wilder's RSI, seeded with the simple mean of the first changes
+        change = np.diff(values, axis=0)
+        gain, loss = np.maximum(change, 0.0), np.maximum(-change, 0.0)
+        g = np.array([gain[:rsi_len, j].mean() for j in range(P)])    # column by column: the same summation order as `rsi`
+        lo = np.array([loss[:rsi_len, j].mean() for j in range(P)])
+        for t in range(rsi_len, T):
+            if t > rsi_len:
+                g = (g * (rsi_len - 1) + gain[t - 1]) / rsi_len
+                lo = (lo * (rsi_len - 1) + loss[t - 1]) / rsi_len
+            strength = np.where(lo == 0, 100.0, 100 - 100 / (1 + g / np.where(lo == 0, 1.0, lo)))
+            low_rsi[t], panic_low[t] = strength < rsi_buy, strength < panic_rsi
+    crisis = (np.log(prices).diff().rolling(vol_len).std() * np.sqrt(252) > vol).to_numpy()
+    avg_up = np.ones((T, P), bool) if rising == 0 else (mean > mean.shift(rising)).to_numpy()
+
+    trend, dip, half = (np.zeros((T, P), np.int8) for _ in range(3))
+    state, entry, panic = np.zeros(P, np.int8), np.ones(P), np.zeros(P, int)
+    for t in range(T):
+        p, a = values[t], avg[t]
+        on, in_dip = state == _ON, state == _DIP
+        fall = on & (p < a * (1 - band))
+        rise = ~on & (p > a * (1 + band))
+        stopped = in_dip & ~rise & (p / entry - 1 <= -stop)
+        buy = (state == _OFF) & ~rise & low_rsi[t] & avg_up[t]
+        state = np.where(fall | stopped, _OFF, np.where(rise, _ON, np.where(buy, _DIP, state))).astype(np.int8)
+        state[np.isnan(a)] = _OFF
+        entry = np.where(buy, p, entry)
+        panic = np.where(crisis[t] & panic_low[t], panic + 1, 0)
+        trend[t], dip[t], half[t] = state == _ON, state == _DIP, panic >= panic_days
+    frame = lambda a: pd.DataFrame(a, prices.index, prices.columns)  # noqa: E731
+    return {"trend": frame(trend), "dip": frame(dip), "shield": frame(crisis.astype(np.int8)), "half": frame(half)}

@@ -6,7 +6,7 @@ caller decides when the position changes: the series says what the rule holds at
 
 Two modules: `trend` (moving-average band, the same band over a grid of entry and exit pairs, crossover, ROC, volatility cap, Aroon, RSI, AR(1), volatility percentile, variable-length average, VIDYA) and
 `composite` (k-of-n vote with hysteresis, k-closes confirmation, recession alarm, rearm window, and `dip_shield`, which returns a DataFrame of
-0/1 columns: the trend, dip, shield and half states).
+0/1 columns: the trend, dip, shield and half states, and `dip_shield_panel`, the same machine over many paths at once).
 
 Ported from the legacy LETF indicator registry, the voting indicator, the post strategies and the Aroon and
 band-rotation studies.

@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from oq_tools.signals.composite import confirm, dip_shield, rearm, recession_alarm, vote
+from oq_tools.signals.composite import confirm, dip_shield, dip_shield_panel, rearm, recession_alarm, vote
 from oq_tools.signals.trend import ar1_signal, ma_signal, vol_signal
 
 
@@ -272,6 +272,82 @@ def test_dip_shield_rejects_what_it_cannot_run():
             dip_shield(px, **bad)
     assert dip_shield(series([1, 2]), sma=5).shape == (2, 4)  # shorter than every window: all zeros
     assert dip_shield(series([1, 2]), sma=5).to_numpy().sum() == 0
+
+
+# ---------- dip_shield_panel: the same machine over many paths at once ----------
+
+PANEL_CASES = (
+    {},
+    {"sma": 20, "band": 0.02, "rsi_len": 5, "rsi_buy": 35, "rising": 10, "stop": 0.01, "vol": 0.30, "vol_len": 5},
+    {"sma": 30, "band": 0.0, "rsi_len": 3, "rsi_buy": 45, "rising": 0, "stop": 0.03, "vol": 0.15, "vol_len": 10, "panic_rsi": 50, "panic_days": 3},
+    {"sma": 2, "band": 0.5, "rsi_len": 1, "rsi_buy": 50, "rising": 1, "stop": 0.25, "vol": 0.40, "vol_len": 2, "panic_days": 1},
+)
+
+
+def walks(paths: int = 6, n: int = 450, seed: int = 3) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    vol = rng.uniform(0.006, 0.05, paths)           # calm and violent paths: the shield, the panic and the stop all fire somewhere
+    steps = rng.normal(0.0002, 1.0, (n, paths)) * vol
+    return pd.DataFrame(100 * np.exp(np.cumsum(steps, axis=0)), pd.bdate_range("2000-01-03", periods=n))
+
+
+@pytest.mark.parametrize("kw", PANEL_CASES)
+def test_dip_shield_panel_is_dip_shield_column_by_column(kw):
+    px = walks()
+    out = dip_shield_panel(px, **kw)
+    assert list(out) == ["trend", "dip", "shield", "half"]
+    for name, frame in out.items():
+        assert frame.shape == px.shape and frame.index.equals(px.index) and frame.columns.equals(px.columns)
+        assert (frame.dtypes == np.int8).all()
+    for c in px:
+        one = dip_shield(px[c], **kw)
+        for name in one:
+            assert out[name][c].tolist() == one[name].tolist(), (c, name, kw)
+    assert sum(int(out[k].to_numpy().sum()) for k in ("dip", "shield", "half")) > 0       # the cases do reach the dip, shield and panic states
+
+
+def test_dip_shield_panel_on_the_exact_edges_and_with_one_column():
+    px = pd.DataFrame({"a": series([1, 1, 12, 12, 4, 1, 1, 3, 10]), "b": series([10, 20, 19, 19, 25, 30, 20, 9, 8])})
+    out = dip_shield_panel(px, sma=2, band=0.5, rsi_len=1, rising=0, stop=0.25, vol=0.40, vol_len=2)
+    for c in px:
+        assert out["trend"][c].tolist() == dip_shield(px[c], sma=2, band=0.5, rsi_len=1, rising=0, stop=0.25, vol=0.40, vol_len=2)["trend"].tolist()
+    assert out["trend"]["a"].tolist() == [0, 0, 1, 1, 1, 0, 0, 0, 1]                      # the strict exit and the strict entry, as in dip_shield
+    solo = dip_shield_panel(px[["a"]], **PANEL_CASES[1])
+    assert solo["trend"].shape == (9, 1) and solo["trend"]["a"].tolist() == dip_shield(px["a"], **PANEL_CASES[1])["trend"].tolist()
+    short = dip_shield_panel(px, sma=50)                                                  # shorter than every window: all zeros
+    assert all(int(f.to_numpy().sum()) == 0 for f in short.values())
+
+
+def test_dip_shield_panel_is_causal():
+    px = walks(paths=3, n=300, seed=5)
+    full = dip_shield_panel(px, **PANEL_CASES[1])
+    cut = dip_shield_panel(px.iloc[:200], **PANEL_CASES[1])
+    for k in full:
+        assert (full[k].iloc[:200].to_numpy() == cut[k].to_numpy()).all()
+
+
+def test_dip_shield_panel_rejects_what_it_cannot_run():
+    px = walks(paths=2, n=30)
+    with pytest.raises(TypeError, match="prices must be a pandas DataFrame"):
+        dip_shield_panel(px["a" if "a" in px else 0])
+    with pytest.raises(ValueError, match="positive and finite"):
+        dip_shield_panel(px.assign(**{"bad": -1.0}))
+    gap = px.copy()
+    gap.iloc[3, 0] = np.nan
+    with pytest.raises(ValueError, match="positive and finite"):
+        dip_shield_panel(gap)
+    with pytest.raises(ValueError, match="strictly increasing"):
+        dip_shield_panel(px.iloc[::-1])
+    with pytest.raises(ValueError, match="at least one path"):
+        dip_shield_panel(px.iloc[:, :0])
+    for bad in ({"sma": 0}, {"rsi_len": 0}, {"vol_len": 1}, {"panic_days": 0}):
+        with pytest.raises(ValueError, match="must be at least"):
+            dip_shield_panel(px, **bad)
+    with pytest.raises(ValueError, match="rising must be at least 0"):
+        dip_shield_panel(px, rising=-1)
+    for bad in ({"band": -0.1}, {"band": 1}, {"stop": 0}, {"stop": 1}, {"vol": 0}, {"vol": np.inf}, {"rsi_buy": 101}, {"panic_rsi": -1}, {"band": np.nan}):
+        with pytest.raises(ValueError, match="out of range"):
+            dip_shield_panel(px, **bad)
 
 
 # ---------- the contract on every signal: 0/1, aligned, causal ----------
