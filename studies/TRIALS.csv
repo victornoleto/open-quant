@@ -32,3 +32,5 @@ date,family,study,n_configs,source
 2026-12-09,leveraged-sleeve-signal,017-sleeve-verification,30,meta.yaml
 2026-12-09,leveraged-sleeve-signal,legacy sleeve-final-verification part B (the 44 challengers) and tat-sma200-diversifier part C (the 25 portfolios of ruler P) (not rebuilt: see 017 meta.yaml not_rebuilt),69,quantlab studies/etf/sleeve-final-verification and tat-sma200-diversifier (not rebuilt)
 2026-12-09,leveraged-sleeve-signal,018-sleeve-exit-asset,14,meta.yaml
+2026-12-09,leveraged-sleeve-signal,019-sleeve-vehicle,24,meta.yaml
+2026-12-09,leveraged-sleeve-signal,legacy tat-futures-vehicle FUT3-med-d and FUT3-med-m (spread measured from the E-mini basis),2,quantlab studies/etf/tat-futures-vehicle (not rebuilt: no index futures in the database)
