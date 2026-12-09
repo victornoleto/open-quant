@@ -14,10 +14,10 @@ related: [013-return-stacking-part2, 014-sma200-band-overfit, 015-return-stackin
 
 **TL;DR**
 
-- **The signal and the execution are clean; three of the registered integrity bars still fail, each for a reason that is not a defect of the slice.** The band equals an independent loop on all 35,489 sessions since 1885 (0 days of difference) and the state does not change when the panel is cut at 20 random dates (20 of 20); the new asset is held from s+2 at the registered lag, with a residual of 1.1e-16, and the tax is 15% of the gain to 5.4e-13. Three bars fail: the cost on a switch day matches c x (sold + bought) only to 9.2e-8 (the bar was 1e-9; the simulator keeps a small cash residual when switches come close), the IEF simulation was expected to fail the correlation test over the whole period and does not (it is already the real fund after launch: correlation 1.000000 from 2002-07-29), and the slice does not fail to protect in a fast fall as registered (Covid: +41.7 points over UPRO held, bar below 30).
-- **The return of the slice (15.00% a year after tax, maximum drawdown -58.5%, 1999-12-31 to 2026-11-27, against 8.11% and -55.1% for SPY) comes from the long episodes.** In gross log-return a year, the 21 long episodes add 18.2 points, the 7 whipsaws subtract 4.2, the time in IEF adds 1.9 and the tax takes 1.9; the slice is on UPRO 74.7% of the days. In the 26 drawdowns of 20% or more since 1988, 15 (58%) see no change of state between peak and trough: the slice is not a drawdown insurance in the fast falls it does not see.
-- **Alone, against zero, it passes 4 of the 5 required gates; only the deflated Sharpe fails, and it fails at the family's n (1,068,415, p = 0.949), not at n = 3 (p = 0.010).** Against SPY it passes 3 of 5 for each of the three exits, and over the longer rulers (1987-2026 and 1968-2026) the PBO fails too. Inside study 015's final portfolio the slice adds 0.93 points of CAGR a year (13.56% against 12.63%) and 5.2 points of drawdown, but P(CAGR higher) is 0.822 and the difference passes 2 of 5 gates: the slice is not shown to be worth its place beyond doubt.
-- **A gold and managed-futures slice beside it lifts the Sharpe beyond de-leveraging, and not beyond the slice alone.** The 50 / 50 slice at 80 / 70 / 60 / 50% beats cash at the same weight with P of 1.000 / 1.000 / 1.000 / 1.000, but beats the slice alone with P of 0.398 to 0.560: the effect is the de-leveraging the legacy already took out, not an extra edge. The final portfolio is not beaten by the 14 variants study 015 built (SPA p = 0.111; Reality Check p = 0.552), a result that rests on 323 months and on variants that differ by tenths of a point.
+- **The signal and the execution are clean; three of the registered bars fail (H2, H3, H7), none of them on a point that breaks the slice.** The band equals an independent loop on all 35,489 sessions since 1885 (0 days of difference) and the state does not change when the panel is cut at 20 random dates (20 of 20); the new asset is held from s+2 at the registered lag, with a residual of 1.1e-16, and the tax is 15% of the gain to 5.4e-13. Three bars fail: the cost on a switch day matches c x (sold + bought) only to 9.2e-8 (the bar was 1e-9; cause not isolated), the IEF simulation was expected to fail the correlation test over the whole period and does not (it is already the real fund after launch: correlation 1.000000 from 2002-07-29), and the slice is not left unprotected in every fast fall as registered (Covid: +41.7 points over UPRO held, bar below 30).
+- **The return of the slice (15.00% a year after tax, maximum drawdown -58.5%, 1999-12-31 to 2026-11-27, against 8.11% and -55.1% for SPY) comes from the long episodes.** In gross log-return a year, the 14 long episodes add 18.2 points, the 7 whipsaws subtract 4.2, the time in IEF adds 1.9 and the tax takes 1.9; the slice is on UPRO 74.7% of the days. In the 26 drawdowns of 20% or more since 1988, 15 (58%) see no change of state between peak and trough: the slice is not a drawdown insurance in the fast falls it does not see.
+- **Alone, against zero, it passes 4 of the 5 required gates; only the deflated Sharpe fails, and it fails at the family's n (1,068,415, p = 0.949, the registered reading; p = 0.010 at n = 3 and 0.128 at n = 30, for information).** Against SPY it passes 3 of 5 for each of the three exits, and over the longer rulers (1987-2026 and 1968-2026) the PBO fails too. Inside study 015's final portfolio the slice adds 0.93 points of CAGR a year (13.56% against 12.63%) and cuts the maximum drawdown by 5.2 points (-45.7% to -40.5%), but P(CAGR higher) is 0.822 and the difference passes 2 of 5 gates: the slice is not shown to be worth its place beyond doubt.
+- **A gold and managed-futures slice beside it lifts the Sharpe beyond de-leveraging and beyond the slice alone, at a cost in CAGR.** The 50 / 50 slice at 80 / 70 / 60 / 50% has P over cash at the same weight of 1.000 at the four weights and P over the TAT alone of 0.991 / 0.990 / 0.988 / 0.986 (Sharpe 0.575 to 0.660 against 0.538, CAGR 0.6 to 2.2 points lower, maximum drawdown 9.8 to 26.9 points shallower); with the inverse-volatility weight it does not reach 0.95 (0.851). The final portfolio is not beaten by the 14 variants study 015 built (SPA p = 0.111; Reality Check p = 0.552), a result that rests on 323 months and on variants that differ by tenths of a point.
 - **Nine of the twelve registered hypotheses came out as registered and three failed (H2, H3, H7); the parity with the legacy is 71 cells of 74 within the tolerance fixed before the run.** Everything is in-sample, on simulated series before 1993 (SPY), 2009 (UPRO) and 2002 (IEF), after a 15% USD tax; passing four required gates says the rule is not an accident of the code, not that it will work.
 
 ## Why
@@ -35,7 +35,7 @@ Twelve hypotheses (H1 to H12), their bars, the 30 configurations and the family 
 - **The gates** are the seven of `oq_tools.validation` on the curve before tax with 5 bps (five required: PBO, DSR, walk-forward, bootstrap, cost stress; the 12-month block and the 3-month forward stress are reported). The slice alone is run against zero and against SPY (the difference in daily log-returns), three exits as the PBO's configurations; the final portfolio is run on its own curve, against SPY, and on the difference from the same legs without the slice. The DSR counts the family's n (1,068,415) and, as extra information, n = 3 and n = 30.
 - **Diversifiers** (H11): a slice in managed futures (D1), gold (D2), gold with trend (D3) or 50 / 50 managed futures and gold (D4) beside the slice at 80 / 70 / 60 / 50% or an inverse-volatility weight over 756 sessions (IV36), against cash at the same weight and against the slice alone (a paired stationary bootstrap of the monthly excess returns, 5,000 resamples, mean block 12 months, seed 0).
 - **SPA** (H12): Hansen's SPA and the Reality Check over the monthly returns after tax of the 14 variants of the final portfolio that study 015 built, relative to the final portfolio itself (5,000 resamples, mean block 12 months, seed 0).
-- **Trials**: 30 configurations (5 named, 25 of part B of the diversifier) in a new family, `leveraged-sleeve-signal`, plus 69 legacy trials this study does not rebuild (the 44 challengers of the battery and the 25 portfolios of part C), so n = 1,068,415 with the ledger's rows. The power of the bars is not tabulated at this n (the table stops below it).
+- **Trials**: 30 configurations (5 named, 25 of part B of the diversifier) in the family `leveraged-sleeve-signal` (which already held the trials of studies 013 and 014 and the legacy's), plus 69 legacy trials this study does not rebuild (the 44 challengers of the battery and the 25 portfolios of part C), so n = 1,068,415 with the ledger's rows. The power of the bars is not tabulated at this n (the table stops below it).
 
 ## Integrity: the signal, the dates, the cost and the series
 
@@ -50,7 +50,7 @@ Twelve hypotheses (H1 to H12), their bars, the 30 configurations and the family 
 | cost on a full-switch day (all switch days) | largest gap to c x (sold + bought) 9.2e-08 over 41 switches | — |
 | tax in the synthetic case | paid 208.1316, 15% of the gain 208.1316, gap 5.4e-13 | — |
 
-H1 passes, H2 fails. The signal is causal and the dates are what the model says: the lag, the tax and the 20 cuts pass to the digit. **H2 fails on one clause**: the cost identity was registered to 1e-9 and the largest gap over the 41 switch days is 9.2e-8. The gap is 9.2e-8 of the NAV (about a thousandth of a basis point), and in a synthetic case with switches close together it comes from the cash the simulator carries between two trades, not from a mischarged cost; the bar as registered was not met and is not moved. Each extra multiple of the base cost takes 0.17 points off the slice's CAGR (below).
+H1 passes, H2 fails. The signal is causal and the dates are what the model says: the lag, the tax and the 20 cuts pass to the digit. **H2 fails on one clause**: the cost identity was registered to 1e-9 and the largest gap over the 41 switch days is 9.2e-8. The gap is 9.2e-8 of the NAV (about a thousandth of a basis point), measured on the 41 real switch days; its cause is not isolated (the lag and the tax identities pass to the digit); the bar as registered was not met and is not moved. Each extra multiple of the base cost takes 0.17 points off the slice's CAGR (below).
 
 <!-- t_data -->
 | series | from | sessions | daily correlation | annualised difference (sim - real) | passes |
@@ -60,7 +60,7 @@ H1 passes, H2 fails. The signal is causal and the dates are what the model says:
 | IEF | 2002-07-29 | 6124 | 1.000000 | -0.000 pp | pass |
 | IEF_2004 | 2004-01-05 | 5762 | 1.000000 | -0.000 pp | pass |
 
-**H3 fails**: the registered expectation was that the IEF simulation fails the correlation test over the whole period (the legacy: 0.9985) and passes from 2004. In the store the IEF series after its launch is already the real fund (IEFSIM is spliced onto the real series), so the comparison is the fund against itself; not isolated (the legacy's own comparison is not rebuilt). SPY and UPRO pass as registered; the claim that the simulated series stand for the real ETFs holds, and the one clause that fails is about a defect the store does not have.
+**H3 fails**: the registered expectation was that the IEF simulation fails the correlation test over the whole period (the legacy: 0.9985) and passes from 2004. In the store the IEF series after its launch is already the real fund (IEFSIM is spliced onto the real series), so the comparison is the fund against itself; the legacy's own comparison is not rebuilt. SPY and UPRO pass as registered; note that the simulated SPY after 1993 is the real SPY plus a small drift, and the IEF is the fund itself, so only UPRO is a real test of a simulation here; the clause that fails is about a defect the store does not have.
 
 ### The signal on the price without dividends
 
@@ -99,7 +99,7 @@ H4 passes: the price signal switches more (59 against 49) and costs 0.55 points 
 | 1988-2026 (1987-12-31 to 2026-11-27) | 17.2% | 19.1% | -3.6% | 1.8% | -1.8% | 28 / 29 | 9 | -25% | 78.2% |
 | 1962-1999 (1962-01-02 to 1999-12-31) | 13.5% | 13.5% | -2.4% | 2.4% | -1.4% | 25 / 25 | 6 | -27% | 75.5% |
 
-H5 passes on 2000-2026: the long episodes add 18.2 points a year (bar 15), the whipsaws -4.2 (bar -2), the time in IEF +1.9 (above zero), the tax -1.9 and the share of days on UPRO is 74.7% (70 to 80%). The IEF leg is a small, positive part of the return; the sessions where IEF fell while the slice was off cost 0.36 points of cumulative log-return over the whole window. The time on UPRO, not the exit, is where the return is; the median give-back of the episodes is -24% (the table's column).
+H5 passes on 2000-2026: the long episodes add 18.2 points a year (bar 15), the whipsaws -4.2 (bar -2), the time in IEF +1.9 (above zero), the tax -1.9 and the share of days on UPRO is 74.7% (70 to 80%). The IEF leg is a small, positive part of the return; the off episodes in which IEF lost cost 0.36 points a year of log-return. The time on UPRO, not the exit, is where the return is; the median give-back of the episodes is -24% (the table's column).
 
 ### Drawdowns with no exit
 
@@ -211,9 +211,9 @@ SPY and UPRO held are buy-and-hold with no tax. Switches a year 1.52; share of d
 | S2_after_tax | against SPY | SLICE_GLD | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.107 / 0.489 |
 | S2_after_tax | against SPY | SLICE_CASH | pass | fail | pass | fail | pass | 3 of 5 | fail / fail | 3 of 7 | 0.242 / 0.697 |
 
-**H8 passes**: on 2000-2026 against zero, with IEF as the exit, 4 of the 5 required gates pass and the one that fails is the DSR (p = 0.949 at n = 1,068,415, with the observed periodic Sharpe 0.0392 against the 0.0594 a search of that size would find by chance; p = 0.010 at n = 3 and 0.128 at n = 30). The PBO over the three exits is 0.217, 7 of the 8 walk-forward windows are positive, the 90% bootstrap interval of the Sharpe is 0.07 to 1.16 and the Sharpe at 2x and 3x the cost is 0.619 and 0.614 against 0.623. **H9 passes**: against SPY, at most 3 of 5 for the three exits. The two monitoring gates fail on every row: the slice made -15.0% in the last 12 months (to 2026-11-27) and -21.6% in the last three; that is the drawdown of 2026-08 to 2026-11 above. The legacy's absolute 6 of 7 is on its window, which ends on 2026-09-30, before that fall (the parity table reproduces 6 of 7 on that window).
+**H8 passes**: on 2000-2026 against zero, with IEF as the exit, 4 of the 5 required gates pass and the one that fails is the DSR (p = 0.949 at n = 1,068,415, with the observed periodic Sharpe 0.0392 against the 0.0594 a search of that size would find by chance; p = 0.010 at n = 3 and 0.128 at n = 30). The PBO over the three exits is 0.217, 7 of the 8 walk-forward windows are positive, the 99.9% bootstrap interval of the Sharpe is 0.07 to 1.16 and the Sharpe at 2x and 3x the cost is 0.619 and 0.614 against 0.623. **H9 passes**: against SPY, at most 3 of 5 for the three exits. The two monitoring gates fail on every row: the slice made -15.0% in the last 12 months (to 2026-11-27) and -21.6% in the last three; that is the drawdown of 2026-08 to 2026-11 above. The legacy's absolute 6 of 7 is on its window, which ends on 2026-09-30, before that fall (the parity table reproduces 6 of 7 on that window).
 
-Reading across the rulers: the PBO fails on the longer rulers (S1, L) and the bootstrap against SPY fails on all nine rows against SPY; after tax (S2_after_tax) the numbers do not change.
+Reading across the rulers: the PBO fails on the longer rulers (S1, L) and the bootstrap against SPY fails on all nine rows against SPY; after tax (S2_after_tax) the counts of gates do not change (the DSR p at n = 3 goes from 0.010 to 0.019).
 
 ![Gates](assets/fig05-gates.png)
 
@@ -232,41 +232,72 @@ Reading across the rulers: the PBO fails on the longer rulers (S1, L) and the bo
 | maximum drawdown | -40.5% | -45.7% | +5.2 pp |
 | P(CAGR with the slice above without) | 0.822 | — | bar < 0.95 |
 
-**H10 passes**: the slice's contribution (the final portfolio minus the same legs without it) passes 2 of 5 required gates (at most 3), and P(CAGR with the slice above without) is 0.822 (below 0.95): the slice adds growth, 0.93 points of CAGR and 5.2 points of drawdown protection at the point estimate, but not beyond doubt. The PBO over the 15 configurations (the final portfolio and the 14 variants) is 0.514, and the final portfolio alone passes 3 of 5, so the slice is part of a portfolio that does not clear the gates as a whole. The 0.822 is of the same order as study 016's 0.812 for the 40 / 40 / 20 version, and below the legacy's 0.917.
+**H10 passes**: the slice's contribution (the final portfolio minus the same legs without it) passes 2 of 5 required gates (at most 3), and P(CAGR with the slice above without) is 0.822 (below 0.95): the slice adds growth, 0.93 points of CAGR and a maximum drawdown 5.2 points shallower at the point estimate, but not beyond doubt. The PBO over the 15 configurations (the final portfolio and the 14 variants) is 0.514, and the final portfolio alone passes 3 of 5, so the slice is part of a portfolio that does not clear the gates as a whole. The 0.822 is of the same order as study 016's 0.812 for the 40 / 40 / 20 version, and below the legacy's 0.917.
 
 ## Gold and managed futures in parallel
 
 <!-- t_div -->
 <!-- window main: 1999-12-31 to 2026-11-27 -->
-| configuration | CAGR after tax | max drawdown | Sharpe | P over cash at the same weight | P over the slice alone |
-|---|---|---|---|---|---|
-| TAT_alone | 15.00% | -58.5% | 0.538 | — | — |
-| D0_80 | 12.54% | -49.7% | 0.515 | — | — |
-| D0_70 | 11.21% | -44.9% | 0.500 | — | — |
-| D0_60 | 9.79% | -39.8% | 0.481 | — | — |
-| D0_50 | 8.30% | -34.3% | 0.456 | — | — |
-| D1_80 | 14.08% | -48.4% | 0.562 | 1.000 | 0.526 |
-| D1_70 | 13.48% | -42.9% | 0.576 | 1.000 | 0.556 |
-| D1_60 | 12.78% | -37.1% | 0.593 | 1.000 | 0.591 |
-| D1_50 | 12.01% | -30.9% | 0.612 | 0.999 | 0.640 |
-| D1_IV36 | 9.10% | -20.9% | 0.590 | 0.882 | 0.628 |
-| D2_80 | 14.73% | -49.1% | 0.585 | 0.996 | 0.579 |
-| D2_70 | 14.42% | -44.1% | 0.613 | 0.994 | 0.631 |
-| D2_60 | 14.00% | -38.9% | 0.642 | 0.991 | 0.698 |
-| D2_50 | 13.47% | -34.4% | 0.670 | 0.987 | 0.772 |
-| D2_IV36 | 11.92% | -31.9% | 0.665 | 0.908 | 0.843 |
-| D3_80 | 14.39% | -50.1% | 0.575 | 0.997 | 0.743 |
-| D3_70 | 13.91% | -45.7% | 0.597 | 0.995 | 0.781 |
-| D3_60 | 13.29% | -41.2% | 0.620 | 0.992 | 0.829 |
-| D3_50 | 12.55% | -36.5% | 0.641 | 0.988 | 0.878 |
-| D3_IV36 | 10.28% | -27.4% | 0.612 | 0.858 | 0.924 |
-| D4_80 | 14.42% | -48.7% | 0.575 | 1.000 | 0.398 |
-| D4_70 | 13.98% | -43.3% | 0.598 | 1.000 | 0.441 |
-| D4_60 | 13.44% | -37.7% | 0.626 | 1.000 | 0.493 |
-| D4_50 | 12.82% | -31.6% | 0.660 | 1.000 | 0.560 |
-| D4_IV36 | 10.17% | -21.1% | 0.674 | 0.947 | 0.636 |
+| configuration | CAGR after tax | max drawdown | Sharpe | P over cash at the same weight | P over the sub-slice alone | P over the TAT alone |
+|---|---|---|---|---|---|---|
+| TAT_alone | 15.00% | -58.5% | 0.538 | — | — | — |
+| D0_80 | 12.54% | -49.7% | 0.515 | — | — | — |
+| D0_70 | 11.21% | -44.9% | 0.500 | — | — | — |
+| D0_60 | 9.79% | -39.8% | 0.481 | — | — | — |
+| D0_50 | 8.30% | -34.3% | 0.456 | — | — | — |
+| D1_80 | 14.08% | -48.4% | 0.562 | 1.000 | 0.526 | 0.957 |
+| D1_70 | 13.48% | -42.9% | 0.576 | 1.000 | 0.556 | 0.951 |
+| D1_60 | 12.78% | -37.1% | 0.593 | 1.000 | 0.591 | 0.943 |
+| D1_50 | 12.01% | -30.9% | 0.612 | 0.999 | 0.640 | 0.930 |
+| D1_IV36 | 9.10% | -20.9% | 0.590 | 0.882 | 0.628 | 0.669 |
+| D2_80 | 14.73% | -49.1% | 0.585 | 0.996 | 0.579 | 0.964 |
+| D2_70 | 14.42% | -44.1% | 0.613 | 0.994 | 0.631 | 0.954 |
+| D2_60 | 14.00% | -38.9% | 0.642 | 0.991 | 0.698 | 0.941 |
+| D2_50 | 13.47% | -34.4% | 0.670 | 0.987 | 0.772 | 0.924 |
+| D2_IV36 | 11.92% | -31.9% | 0.665 | 0.908 | 0.843 | 0.808 |
+| D3_80 | 14.39% | -50.1% | 0.575 | 0.997 | 0.743 | 0.956 |
+| D3_70 | 13.91% | -45.7% | 0.597 | 0.995 | 0.781 | 0.949 |
+| D3_60 | 13.29% | -41.2% | 0.620 | 0.992 | 0.829 | 0.932 |
+| D3_50 | 12.55% | -36.5% | 0.641 | 0.988 | 0.878 | 0.907 |
+| D3_IV36 | 10.28% | -27.4% | 0.612 | 0.858 | 0.924 | 0.704 |
+| D4_80 | 14.42% | -48.7% | 0.575 | 1.000 | 0.398 | 0.991 |
+| D4_70 | 13.98% | -43.3% | 0.598 | 1.000 | 0.441 | 0.990 |
+| D4_60 | 13.44% | -37.7% | 0.626 | 1.000 | 0.493 | 0.988 |
+| D4_50 | 12.82% | -31.6% | 0.660 | 1.000 | 0.560 | 0.986 |
+| D4_IV36 | 10.17% | -21.1% | 0.674 | 0.947 | 0.636 | 0.851 |
 
-D0 is cash (the de-leveraging control), D1 managed futures, D2 gold, D3 gold with trend, D4 half managed futures and half gold; the number is the weight kept in the slice. **H11 passes as registered**: for the four fixed weights of the 50 / 50 slice, P over cash at the same weight is 1.000, 1.000, 1.000 and 1.000 (the bar: at least 0.95 for one of them). The registered comparison is against cash at the same weight, which is the de-leveraging control. Against the slice alone the same four rows give 0.398 to 0.560 and the Sharpe goes from 0.538 to 0.575-0.660: a lift of 0.04 to 0.12 of Sharpe at the cost of 0.6 to 2.2 points of CAGR a year. **That is the honest reading**: the diversifier is better than lowering the slice's weight, and not better than the slice, with the Sharpe moving inside the noise of a bootstrap of 323 months. The long window (1987-2026) agrees (the same table in `results/tables.md` of the run): the 50 / 50 slice has P of 1.000 over cash and 0.759 to 0.877 over the slice alone.
+<!-- window long: 1987-12-31 to 2026-11-27 -->
+| configuration | CAGR after tax | max drawdown | Sharpe | P over cash at the same weight | P over the sub-slice alone | P over the TAT alone |
+|---|---|---|---|---|---|---|
+| TAT_alone | 16.68% | -60.2% | 0.544 | — | — | — |
+| D0_80 | 13.93% | -49.7% | 0.513 | — | — | — |
+| D0_70 | 12.43% | -44.9% | 0.492 | — | — | — |
+| D0_60 | 10.83% | -39.8% | 0.466 | — | — | — |
+| D0_50 | 9.16% | -34.3% | 0.431 | — | — | — |
+| D1_80 | 16.10% | -48.4% | 0.580 | 1.000 | 0.566 | 0.997 |
+| D1_70 | 15.61% | -42.9% | 0.603 | 1.000 | 0.625 | 0.996 |
+| D1_60 | 15.00% | -37.1% | 0.629 | 1.000 | 0.691 | 0.995 |
+| D1_50 | 14.28% | -32.7% | 0.657 | 1.000 | 0.771 | 0.991 |
+| D1_IV36 | 11.77% | -25.9% | 0.672 | 0.989 | 0.886 | 0.899 |
+| D2_80 | 15.24% | -49.1% | 0.554 | 0.980 | 0.941 | 0.679 |
+| D2_70 | 14.32% | -44.1% | 0.558 | 0.974 | 0.954 | 0.654 |
+| D2_60 | 13.29% | -38.9% | 0.559 | 0.965 | 0.968 | 0.606 |
+| D2_50 | 12.16% | -34.4% | 0.553 | 0.953 | 0.979 | 0.547 |
+| D2_IV36 | 9.43% | -31.9% | 0.480 | 0.635 | 0.992 | 0.337 |
+| D3_80 | 15.35% | -50.1% | 0.556 | 0.997 | 0.957 | 0.772 |
+| D3_70 | 14.50% | -45.7% | 0.563 | 0.997 | 0.967 | 0.747 |
+| D3_60 | 13.51% | -41.2% | 0.567 | 0.995 | 0.975 | 0.702 |
+| D3_50 | 12.42% | -36.5% | 0.568 | 0.992 | 0.984 | 0.640 |
+| D3_IV36 | 9.57% | -36.1% | 0.517 | 0.751 | 0.998 | 0.414 |
+| D4_80 | 15.69% | -48.7% | 0.568 | 1.000 | 0.759 | 0.981 |
+| D4_70 | 15.00% | -43.3% | 0.584 | 1.000 | 0.792 | 0.979 |
+| D4_60 | 14.20% | -37.7% | 0.603 | 1.000 | 0.831 | 0.977 |
+| D4_50 | 13.30% | -31.6% | 0.624 | 1.000 | 0.877 | 0.970 |
+| D4_IV36 | 10.15% | -25.4% | 0.617 | 0.952 | 0.951 | 0.736 |
+
+D0 is cash (the de-leveraging control), D1 managed futures, D2 gold, D3 gold with trend, D4 half managed futures and half gold; the number is the weight kept in the slice. "P over the sub-slice alone" compares the combination with the managed-futures / gold slice held alone (the legacy's "against managed futures and gold alone"); "P over the TAT alone" compares it with the slice alone.
+
+**H11 passes as registered**: for the four fixed weights of the 50 / 50 slice, P over cash at the same weight is 1.000 at each (the bar: at least 0.95 for one of them), so the diversifier is better than lowering the weight of the slice. Against the slice itself (the TAT alone) the same four rows give 0.991, 0.990, 0.988 and 0.986: the Sharpe goes from 0.538 to 0.575-0.660 at the cost of 0.6 to 2.2 points of CAGR a year and with a maximum drawdown 9.8 to 26.9 points shallower (-48.7% to -31.6% against -58.5%). The gold slice alone (D2) reaches 0.924 to 0.964 and managed futures alone (D1) 0.930 to 0.957, so it is the 50 / 50 mix that clears 0.95 in every row. With the inverse-volatility weight no combination reaches 0.95 against the TAT (0.669 to 0.851), and against the 50 / 50 sub-slice alone the combinations are at 0.398 to 0.560: the TAT adds nothing distinguishable to the sub-slice. The long window (1987-2026) agrees: P over cash 1.000 and over the TAT alone 0.970 to 0.981 for the 50 / 50 slice at fixed weights. The comparison is on 323 monthly returns after tax; it is a statement about the Sharpe on this sample, in a study that also looked at 25 diversifier configurations.
 
 ![Diversifiers](assets/fig06-diversifier.png)
 
@@ -334,19 +365,19 @@ The cost is not what moves the slice: 3x the base cost takes 0.34 points of CAGR
 | H | passes | measured |
 |---|---|---|
 | H1 | yes | mismatch_days 0, days 35489, cuts_passed 20 |
-| H2 | no | lags_ok True, cost_max_abs_dev 0.000, tax_abs_diff 0.000 |
+| H2 | no | lags_ok True, cost_max_abs_dev 9.220e-08, tax_abs_diff 5.400e-13 |
 | H3 | no | spy True, upro True, ief_full_passes True, ief_2004_passes True, ief_corr 1.000, ief_2004_corr 1.000 |
 | H4 | yes | switches_price 59, switches_tr 49, cagr_delta -0.006 |
 | H5 | yes | on_trend 0.182, on_whipsaw -0.042, off 0.019, tax -0.019, time_on 0.747 |
 | H6 | yes | n 26, n_no_exit 15, share_no_exit 0.577 |
-| H7 | no |  |
-| H8 | yes | required_passed 4, all_passed 4 |
-| H9 | yes |  |
+| H7 | no | slow {2000-02 0.646, 2008 0.723}, fast {1987 crash 0.042, Covid 0.417} |
+| H8 | yes | required_passed 4, required {pbo True, dsr False, walk_forward True, bootstrap True, cost_stress True}, all_passed 4 |
+| H9 | yes | required_passed {SLICE_IEF 3, SLICE_GLD 3, SLICE_CASH 3} |
 | H10 | yes | required_passed 2, p_cagr 0.822, cagr_gap 0.009 |
-| H11 | yes | tat_sharpe 0.538 |
+| H11 | yes | d4_fixed_p {D4_80 1.000, D4_70 1.000, D4_60 1.000, D4_50 1.000}, tat_sharpe 0.538 |
 | H12 | yes | spa_p 0.111, rc_p 0.552, best_variant HUNT_H7 |
 
-Nine pass and three fail. The failures are H2 (the cost identity: 9.2e-8 against a registered 1e-9), H3 (the IEF simulation is already the real fund, so the registered failure of the whole-period correlation does not exist) and H7 (Covid is not a fast fall the slice misses). None of them touches the main findings: the signal is causal, the series are the real ones, the return is in the long episodes, and the slice passes four of five required gates alone. The bars passed by construction (H1, H4 to H6, H8, H9) were registered from what the legacy found, so passing them says the rebuild agrees with it.
+Nine pass and three fail; the failures are not adjusted. The failures are H2 (the cost identity: 9.2e-8 against a registered 1e-9), H3 (the IEF simulation is already the real fund, so the registered failure of the whole-period correlation does not exist) and H7 (Covid is not a fast fall the slice misses). None of them touches the main findings: the signal is causal, the series match the real funds where they exist, the return is in the long episodes, and the slice passes four of five required gates alone. The bars were set from the legacy's numbers (H1, H4 to H6, H8, H9 and H11 among them), so passing them says the rebuild agrees with it.
 
 ## What changed vs the legacy
 
@@ -364,9 +395,9 @@ There is no post; the comparison is with the four legacy pieces of work (`etf/sl
 The three cells outside the tolerance:
 
 - **The IEF correlation (0.9985 against 1.0000)**: the registered H3 expectation; the store's IEFSIM is already the real IEF after launch (above), so the legacy's lower figure compares the fund with a different simulation. Not a difference in the slice.
-- **The lowest Sharpe of the combinations of part B (0.60 against 0.546)** and the **P over the slice alone for the inverse-volatility 50 / 50 slice (0.906 against 0.609)**: the rebuilt Sharpe of the TAT alone (0.522, within tolerance) is 0.03 below the legacy's, and the combinations carry that gap; for the inverse-volatility cell the candidate is the registered weight rule (fixed at the last session of the month, traded in the next, 50 / 50 until 756 sessions exist). **Not isolated.** The P over cash at the same weight (0.947 against 0.947, and 0.9996 to 1.000 against 0.989 to 0.995) is within tolerance.
+- **The lowest Sharpe of the combinations of part B (0.60 against 0.546)**: the 0.60 is the rounded headline registered in `meta.yaml`; the legacy's own table has 0.569 as the lowest (managed futures at 80%), which is 0.023 from the rebuilt value and within the tolerance, so this cell is an artefact of the registered number. The **P over the managed-futures / gold slice alone for the inverse-volatility 50 / 50 combination (0.906 against 0.609)** is the same quantity as the legacy's "against managed futures and gold alone"; the rebuilt Sharpe of the TAT alone (0.522, within tolerance) is 0.03 below the legacy's, and the combinations carry that gap; for the inverse-volatility cell the candidate is the registered weight rule (fixed at the last session of the month, traded in the next, 50 / 50 until 756 sessions exist). **Not isolated.** The P over cash at the same weight (0.947 against 0.947, and 0.9996 to 1.000 against 0.989 to 0.995) is within tolerance.
 
-One identity registered with the 013 study does not hold to the tolerance: the slice alone from 1962 with IEF, before tax, lag 2 and 5 bps, rebuilt through the simulator, gives 15.573% a year against 15.584% in study 013 (a difference of 1.1e-4, the registered tolerance is 1e-6). The simulator loses the return of the first session after a switch and charges the cost one session before study 013's vectorised curve does; the two are the same series up to that convention. The final portfolio's identities with study 015 hold to the last digit (CAGR 13.5557%, maximum drawdown -40.4712%, SPY 8.1060%). This is a failure of a registered bar, reported as such.
+One identity registered with the 013 study does not hold to the tolerance: the slice alone from 1962 with IEF, before tax, lag 2 and 5 bps, rebuilt through the simulator, gives 15.573% a year against 15.584% in study 013 (a difference of 1.1e-4; the registered tolerance is 1e-6). The cause is not isolated; the alignment test (new asset from s+2, residual 1.1e-16) and the 2000-2026 identities pass, so the gap is specific to the 1962 start. The final portfolio's identities with study 015 hold to the last digit (CAGR 13.5557%, maximum drawdown -40.4712%, SPY 8.1060%). This is a failure of a registered bar, reported as such.
 
 <!-- t_identities -->
 | identity | this study | cited | abs diff |
@@ -379,9 +410,9 @@ One identity registered with the 013 study does not hold to the tolerance: the s
 ## Conclusion / what I'd run
 
 - **Keep the slice as the rule is.** The signal is causal (0 of 35,489 sessions and 20 of 20 cuts), the dates and the tax are what the model says, the return is in the long episodes, and alone it passes four of five required gates with only the DSR failing. In 2000-2019 it adds 7.6 to 9.1 points a year over SPY; in 2020-2026 only 1.6.
-- **Read it on the adjusted chart, and plan for the drawdown.** The price-only signal costs 0.55 points; as of 2026-11-27 the slice is off, 1.7% from the point where it turns back on, after a -33% fall that ended with the exit; 58% of its drawdowns of 20% or more happen with no change of state, so a 20% slice in a portfolio can still lose half of itself.
-- **Do not add the gold and managed-futures slice for the Sharpe.** It beats lowering the weight, and not the slice: P 0.40 to 0.56 over it.
-- **The execution date is the risk worth watching.** One session later costs 2.4 points a year of the slice's CAGR; the cost model does not move it. Among the things tested, the day of the trade is the only one that moves the result by more than a point.
+- **Read it on the adjusted chart, and plan for the drawdown.** The price-only signal costs 0.55 points; as of 2026-11-27 the slice is off, with a rise of 2.34% needed to turn it back on, after a -33% fall that ended with the exit; 58% of its drawdowns of 20% or more happen with no change of state, so a 20% slice in a portfolio can still lose half of itself.
+- **A 50 / 50 gold and managed-futures slice beside it is the one addition that clears 0.95 against the slice alone** (P 0.986 to 0.991 at fixed weights), at 0.6 to 2.2 points of CAGR a year less, and it is a Sharpe result on 323 months after 25 configurations; managed-futures funds also need their own due diligence before any weight (study 028 and later).
+- **The execution date is the risk worth watching.** One session later costs 2.4 points a year of the slice's CAGR; the cost model moves it by 0.17 points per extra multiple of the base cost.
 - **Not shown**: that the slice adds beyond doubt to the final portfolio (P 0.822), that it works out of sample, or that the exit asset matters (gold as the exit gives 1.7 points more in this window and fails the same gates; the exit asset is study 028's question).
 
 **Fund due diligence (Rule 6).** The two funds the slice holds, read on 2026-12-09, each figure with its date. RSST, GDE and JPFP (the portfolio's other legs) are in study 016's due diligence of the same day and were not re-read here (within a month); SPY is the signal and is not held; gold (GLD), KMLM and DBMF appear only in the exit and diversifier comparisons and are not recommended here.
@@ -389,7 +420,7 @@ One identity registered with the 013 study does not hold to the tolerance: the s
 | Fund | Role | Expense ratio | Net assets | Inception | Source | Risks and notes |
 |---|---|---|---|---|---|---|
 | UPRO | the "on" asset of the slice | 0.88% net (waiver through 2027-09-30) | US$4.63B (the ProShares page, no as-of date shown; its NAV is of 2026-12-08); another listing gave US$5.45B on 2026-09-18 | 2009-06-23 | [ProShares UPRO page](https://www.proshares.com/our-etfs/leveraged-and-inverse/upro), read 2026-12-09 | 3x the daily S&P 500 return: other holding periods differ materially; the study deducts 0.91% a year before launch; the slice holds it 74.7% of the days, and UPRO held had a maximum drawdown of -98.5% in this window |
-| IEF | the "off" asset of the slice | 0.15% | US$44.97B on 2026-12-08 | 2002-07-22 | [iShares IEF page](https://www.ishares.com/us/products/239456/ishares-7-10-year-treasury-bond-etf), read 2026-12-09 | effective duration 6.92 years on 2026-12-07: in 2022 the IEF exit lost more than T-bills would have (0.36 points of the slice's cumulative log-return over the window); no notice of an index, manager or fee change found on 2026-12-09 |
+| IEF | the "off" asset of the slice | 0.15% | US$44.97B on 2026-12-08 | 2002-07-22 | [iShares IEF page](https://www.ishares.com/us/products/239456/ishares-7-10-year-treasury-bond-etf), read 2026-12-09 | effective duration 6.92 years on 2026-12-07: the off episodes in which IEF lost cost the slice 0.36 points a year of log-return in this window; no notice of an index, manager or fee change found on 2026-12-09 |
 
 ## Caveats
 
@@ -398,7 +429,7 @@ One identity registered with the 013 study does not hold to the tolerance: the s
 - **USD and the 15% rule, not BRL.** The PTAX conversion, the broker's tax cycle and the 30% US withholding on distributions are not modelled; study 016 quantifies the part of them that bears on the other legs.
 - **The monitoring gates fail on the last twelve and three months** (-15.0% and -21.6% for the slice), by the 2026 drawdown; they are not required and say the slice is in a bad stretch, not that the rule broke.
 - **Three registered bars failed** (H2, H3, H7) and one registered identity (the 1962 slice against study 013); each is described above and none was adjusted.
-- **A new trial family** (`leveraged-sleeve-signal`) was opened with 30 configurations of this study and 69 legacy trials not rebuilt; the DSR at the family's n is about 1.07 million, which makes it fail by construction for any strategy, the slice included, and the n = 3 and n = 30 columns are the ones to read it with.
+- **The trial family** `leveraged-sleeve-signal` (already holding the trials of studies 013 and 014 and the legacy's) takes 30 configurations of this study and 69 legacy trials not rebuilt, n = 1,068,415; the registered DSR reading is at that n, and the n = 3 and n = 30 columns are information next to it.
 - **The SPA has little power** on 323 months of differences of a few tenths of a point.
 - **GLD, KMLM and DBMF** are only comparisons here and carry no due diligence; the exit asset is study 028's question.
 

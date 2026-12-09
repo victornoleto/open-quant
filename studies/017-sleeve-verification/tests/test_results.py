@@ -46,6 +46,16 @@ def test_each_verdict_is_the_bar_applied_to_its_own_numbers():
     assert max(h["H11"]["d4_fixed_p"].values()) >= b["h11"]["p_min"] and h["H12"]["spa_p"] >= b["h12"]["spa_p_min"]
 
 
+def test_the_diversifier_compares_with_the_tat_and_with_the_sub_slice():
+    for tag in ("main", "long"):
+        cfg = SUMMARY["diversifier"][tag]["configs"]
+        combos = {k: v for k, v in cfg.items() if "slice" in v}
+        assert len(combos) == 20 and all({"p_vs_cash", "p_vs_slice_alone", "p_vs_tat"} <= set(v) for v in combos.values())
+        assert all(cfg[f"D4_{w}"]["p_vs_tat"] >= 0.95 for w in (80, 70, 60, 50)) and all(cfg[f"D4_{w}"]["p_vs_tat"] != cfg[f"D4_{w}"]["p_vs_slice_alone"] for w in (80, 70, 60, 50))
+    text = (STUDY / "results/tables.md").read_text()
+    assert "P over the TAT alone" in text and "P over the sub-slice alone" in text
+
+
 def test_registered_trials_match_the_ledger():
     from oq_tools.validation import trials
     with open(trials.LEDGER, newline="", encoding="utf-8") as fh:

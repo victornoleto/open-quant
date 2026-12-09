@@ -762,8 +762,9 @@ def t_div(s: dict) -> str:
         rows = []
         for k, r in d["configs"].items():
             rows.append({"configuration": k, "CAGR after tax": pc(r["cagr"], 2), "max drawdown": pc(r["max_drawdown"]), "Sharpe": f"{r['sharpe']:.3f}", "P over cash at the same weight": f"{r['p_vs_cash']:.3f}" if "p_vs_cash" in r else "—",
-                         "P over the slice alone": f"{r['p_vs_slice_alone']:.3f}" if "p_vs_slice_alone" in r else "—"})
-        out.append(f"<!-- window {tag}: {d['window'][0]} to {d['window'][1]} -->\n" + tb(rows, ["configuration", "CAGR after tax", "max drawdown", "Sharpe", "P over cash at the same weight", "P over the slice alone"]))
+                         "P over the sub-slice alone": f"{r['p_vs_slice_alone']:.3f}" if "p_vs_slice_alone" in r else "—",
+                         "P over the TAT alone": f"{r['p_vs_tat']:.3f}" if "p_vs_tat" in r else "—"})
+        out.append(f"<!-- window {tag}: {d['window'][0]} to {d['window'][1]} -->\n" + tb(rows, ["configuration", "CAGR after tax", "max drawdown", "Sharpe", "P over cash at the same weight", "P over the sub-slice alone", "P over the TAT alone"]))
     return "\n\n".join(out)
 
 
@@ -810,9 +811,18 @@ def t_identities(s: dict) -> str:
     return tb(rows, ["identity", "this study", "cited", "abs diff"])
 
 
+def _m(v) -> str:
+    if isinstance(v, bool):
+        return str(v)
+    if isinstance(v, float):
+        return f"{v:.3e}" if v != 0 and abs(v) < 1e-3 else f"{v:.3f}"
+    if isinstance(v, dict):
+        return "{" + ", ".join(f"{k} {_m(x)}" for k, x in v.items()) + "}"
+    return str(v)
+
+
 def t_hyp(s: dict) -> str:
-    rows = [{"H": k, "passes": "yes" if v["pass"] else "no", "measured": ", ".join(f"{kk} {vv:.3f}" if isinstance(vv, float) else f"{kk} {vv}" for kk, vv in v.items() if kk != "pass" and not isinstance(vv, (dict, list)))}
-            for k, v in s["hypotheses"].items()]
+    rows = [{"H": k, "passes": "yes" if v["pass"] else "no", "measured": ", ".join(f"{kk} {_m(vv)}" for kk, vv in v.items() if kk != "pass")} for k, v in s["hypotheses"].items()]
     return tb(rows, ["H", "passes", "measured"])
 
 
