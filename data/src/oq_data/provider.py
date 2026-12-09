@@ -72,7 +72,7 @@ def merge_same_vendor(candidates: list[pd.Series], tol: float = 1e-9) -> tuple[p
             if len(earlier):
                 base = pd.concat([earlier, base])
                 notes.append(f"extended back {len(earlier)} points (agree on {equal:.1%} of {shared})")
-        elif len(other):
+        else:
             notes.append(f"dropped a copy of {len(other)} points (agree on {equal:.1%} of {shared} shared)")
     return base, notes
 

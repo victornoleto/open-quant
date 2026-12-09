@@ -168,11 +168,11 @@ def main(argv: list[str] | None = None) -> int:
         return check()
     elif a.cmd == "compact":
         compact()
-    elif a.cmd == "providers":
+    else:  # providers
         for name, mod in discover().items():
             print(f"{name:18} {', '.join(mod.datasets())}")
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     sys.exit(main())

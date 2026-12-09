@@ -142,3 +142,32 @@ def test_sync_log_records_runs(db):
         store.log_sync(con, "alpha", "daily", rows=3, first="2020-01-01", last="2020-01-03")
     log = store.sql("select provider, dataset, rows, status from sync_log")
     assert log.iloc[0].tolist() == ["alpha", "daily", 3, "ok"]
+
+
+def test_has_and_series_in(db):
+    store.write("total", "SPY", series([1.0, 2.0]), provider="alpha")
+    assert store.has("total", "SPY") and not store.has("total", "NOPE")
+    with store.writer() as con:
+        assert store.series_in(con, "alpha", "total", "SPY").tolist() == [1.0, 2.0]
+        assert store.series_in(con, "alpha", "total", "NOPE").empty
+
+
+def test_bars_rejects_an_unknown_freq_and_a_symbol_without_rows(db):
+    with pytest.raises(ValueError, match="unknown freq '2x'"):
+        store.bars("SPY", "2x")
+    with store.writer() as con:
+        store.instrument(con, "alpha", "SPY", "us-etf")
+    with pytest.raises(ValueError, match="no 1d bars for 'SPY'"):
+        store.bars("SPY", "1d")
+
+
+def test_members_of_an_unknown_index(db):
+    with pytest.raises(ValueError, match="no membership for index 'NOPE'"):
+        store.members("NOPE", "2020-01-01")
+
+
+def test_empty_bar_writes_change_nothing(db):
+    with store.writer() as con:
+        assert store.put_bars(con, "alpha", "SPY", "us-etf", "1d", pd.DataFrame()) == 0
+        assert store.put_bars_query(con, "alpha", "us-etf", "1d", "select 'SPY' symbol, current_date d where false") == 0
+        assert con.execute("select count(*) from instrument").fetchone()[0] == 0

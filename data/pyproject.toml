@@ -20,3 +20,18 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/oq_data"]
+
+# `uv run pytest data/tests -q --cov` measures the oq_data package (store, cli, paths, provider contract) and gates
+# it at 100%. Vendor providers under data/providers are not measured: most of them call a network API. To include
+# them, add "data/providers" to `source` once their tests simulate the network.
+[tool.pytest.ini_options]
+addopts = "-q --cov-config=data/pyproject.toml"
+
+[tool.coverage.run]
+branch = true
+source = ["oq_data"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
