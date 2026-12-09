@@ -55,6 +55,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [021 · Aroon(180) beats the SMA200 on the Nasdaq since 1986 and loses on the S&P before it: the page's 40.5% is reproduced, (180, 60) is the top cell of its grid on TQQQ only, and no Aroon rule replaces the base slice](021-aroon-vs-sma200/REPORT.md) — draft
 
+### leveraged-nasdaq
+
+- [022 · A leveraged Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice](022-nasdaq-sleeve-horizon/REPORT.md) — draft
+
 ## return-stacking
 
 ### return-stacking
