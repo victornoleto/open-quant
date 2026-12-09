@@ -557,13 +557,14 @@ def quad_state(qld: pd.Series) -> pd.Series:
     """Quad Risk K2 on QLD's own simulation: 2 of 4 (price above SMA250, price above SMA100, 21-session volatility below 40%, AR(1) of 29 pairs above 0). The legacy left the vote undefined until every vote was ready
     (the SMA250, 249 sessions in), so the votes are zeroed until then. The legacy AR(1) of a 30-return window uses 29 pairs, which is `ar1_signal(px, 29)` (checked against the legacy formula in the tests)."""
     votes = pd.DataFrame({"s250": ma_signal(qld, 250), "s100": ma_signal(qld, 100), "vol": vol_signal(qld, 21, 0.40), "ar1": ar1_signal(qld, 29)})
-    votes.iloc[:249] = 0
+    votes.iloc[:249] = 0                                   # the sessions before the SMA250 exists: see `rearm_state`
     return vote(votes, 2)
 
 
-def rearm_state(quad: pd.Series, t: int, d: int) -> pd.Series:
-    """The rearm window of Quad K2: `d` sessions from a return to on that follows at least `t` sessions off."""
-    return rearm(quad, t, d)
+def rearm_state(quad: pd.Series, t: int, d: int, ready: int = 249) -> pd.Series:
+    """The rearm window of Quad K2: `d` sessions from a return to on that follows at least `t` sessions off. The sessions before the votes are ready (`ready`: the SMA250 needs 249 earlier sessions) are not
+    off, they are undefined, as in the legacy gate; the state is read from the first ready session on (`oq_tools.signals.rearm`: "pass the state from the first day every vote is ready and reindex with 0")."""
+    return rearm(quad.iloc[ready:], t, d).reindex(quad.index, fill_value=0)
 
 
 def decided_weights(rule: str, cal: pd.DatetimeIndex, *, spy: pd.Series, qqq: pd.Series, qld: pd.Series, zroz: pd.Series) -> pd.DataFrame:
@@ -580,7 +581,7 @@ def decided_weights(rule: str, cal: pd.DatetimeIndex, *, spy: pd.Series, qqq: pd
         return c21.two_asset(quad, "QLD", "ZROZ")
     if rule in REARM_PARAMS:
         t, d = REARM_PARAMS[rule]
-        up = on(rearm_state(quad_state(qld).loc[qld.index[0]:], t, d)).astype(bool)
+        up = on(rearm_state(quad_state(qld), t, d)).astype(bool)
         hot = on(vol_rank_signal(zroz, 60, 1260, threshold=0.70)).astype(bool)
         isn = quad == 1
         on_w = np.where(hot, 0.75, 1.0) * isn

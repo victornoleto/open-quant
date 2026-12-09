@@ -377,6 +377,19 @@ def test_quad_k2_is_two_of_four_and_off_until_the_sma250_exists():
     assert (q.to_numpy()[300:] == (votes.sum(axis=1) >= 2).astype(int).to_numpy()[300:]).all() and q.iloc[:249].sum() == 0 and 0 < q.mean() < 1
 
 
+def test_the_rearm_does_not_count_the_warm_up_as_a_long_off():
+    # the legacy gate ignored the sessions before every vote was ready: a state that is on from the first ready session is not a return after a crash
+    idx = days(600)
+    quad = pd.Series(0, idx)
+    quad.iloc[249:] = 1
+    up = C.rearm_state(quad, 35, 60)
+    assert up.index.equals(idx) and int(up.sum()) == 0
+    # a real crash after the warm-up does arm it: 40 sessions off, then on
+    quad.iloc[300:340] = 0
+    up = C.rearm_state(quad, 35, 60)
+    assert int(up.iloc[340:400].sum()) == 60 and int(up.iloc[:340].sum()) == 0
+
+
 def test_the_rotation_weights_add_to_one_and_the_rearm_opens_only_after_a_long_off():
     s = sims()
     kw = {k: s[k] for k in ("spy", "qqq", "qld", "zroz")}
