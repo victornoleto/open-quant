@@ -100,3 +100,11 @@ stack-final-portfolio:
     not statistically established.
   differs_from: leveraged-sleeve-signal (it chooses the weights, the vehicles and the hunt cells of the assembled portfolio and judges every decision under one bar, not the signal of the slice; a separate family keeps the counts of studies 003 to 014 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
+stack-weight-search:
+  opened: 2026-12-09
+  hypothesis: >
+    The portfolio without the leveraged slice (F5: 35 RSST / 30 GDE / 20 SPMO / 15 AVUV) is behind the one with it (CART-UPRO: 40 RSST / 40 GDE / a 20% SMA200 +-2% slice) and
+    fails the gates against SPY, a search over the weights of either (the four-leg simplex in steps of 5%, the RSST / GDE split of the slice portfolio) picks nothing that the
+    fixed weights do not already give once every weight looked at is counted, and the slice is insurance, not a source of return.
+  differs_from: stack-final-portfolio (it searches the weights of two fixed portfolios over a grid and runs the legacy's A / B / C verdict, not the twelve decisions of the post's final portfolio; a separate family keeps the counts of studies 003 to 015 unchanged)
+  power: 0.0 (five required gates, table cell 20 years, Sharpe 0.5, n 100000)
