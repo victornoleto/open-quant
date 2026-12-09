@@ -1,0 +1,283 @@
+step,cell,post,rebuilt,within,tolerance,note
+tat-futures-vehicle S_REAL,UPRO: cagr,0.212679,0.21514196417166698,True,0.005,
+tat-futures-vehicle S_REAL,UPRO: max_drawdown,-0.578727,-0.5846415100524573,True,0.02,
+tat-futures-vehicle S_MAIN,UPRO: cagr,0.147921,0.1440154375678937,True,0.005,
+tat-futures-vehicle S_MAIN,UPRO: max_drawdown,-0.578727,-0.5846415100524571,True,0.02,
+tat-futures-vehicle S_LONG,UPRO: cagr,0.166398,0.16257549022748474,True,0.005,
+tat-futures-vehicle S_LONG,UPRO: max_drawdown,-0.616016,-0.601659827144301,True,0.02,
+tat-futures-vehicle P_REAL,UPRO: cagr,0.176961,0.17961346200057737,True,0.005,
+tat-futures-vehicle P_REAL,UPRO: max_drawdown,-0.338596,-0.3385963705033963,True,0.02,
+tat-futures-vehicle P_MAIN,UPRO: cagr,0.128327,0.12896965671456528,True,0.005,
+tat-futures-vehicle P_MAIN,UPRO: max_drawdown,-0.400407,-0.40471187242532125,True,0.02,
+tat-futures-vehicle P_LONG,UPRO: cagr,0.155929,0.1572634240836006,True,0.005,
+tat-futures-vehicle P_LONG,UPRO: max_drawdown,-0.394301,-0.39859769332377093,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-040-d: cagr,0.207023,0.20758007320343475,True,0.005,
+tat-futures-vehicle S_REAL,FUT3-040-d: max_drawdown,-0.583219,-0.5796872926000001,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-040-d: d_cagr,-0.005656,-0.0061892028726276355,True,0.002,
+tat-futures-vehicle S_REAL,FUT3-040-d: d_mdd,-0.004491,0.004954217452457277,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-040-d: p,0.3372,0.2902,True,0.1,
+tat-futures-vehicle S_MAIN,FUT3-040-d: cagr,0.148634,0.14494143083589872,True,0.005,
+tat-futures-vehicle S_MAIN,FUT3-040-d: max_drawdown,-0.583219,-0.5796872926000012,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-040-d: d_cagr,0.000714,0.0008085743684998503,True,0.002,
+tat-futures-vehicle S_MAIN,FUT3-040-d: d_mdd,-0.004491,0.004954217452455945,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-040-d: p,0.5138,0.536,True,0.1,
+tat-futures-vehicle S_LONG,FUT3-040-d: cagr,0.172185,0.16782465722138862,True,0.005,
+tat-futures-vehicle S_LONG,FUT3-040-d: max_drawdown,-0.583219,-0.5796872926000006,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-040-d: d_cagr,0.005787,0.004511836162954872,True,0.002,
+tat-futures-vehicle S_LONG,FUT3-040-d: d_mdd,0.032797,0.02197253454430037,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-040-d: p,0.7506,0.7268,True,0.1,
+tat-futures-vehicle P_REAL,FUT3-040-d: cagr,0.176165,0.1804927878083373,True,0.005,
+tat-futures-vehicle P_REAL,FUT3-040-d: max_drawdown,-0.338303,-0.33832515990082357,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-040-d: d_cagr,-0.000797,0.0007413668361598716,True,0.002,
+tat-futures-vehicle P_REAL,FUT3-040-d: d_mdd,0.000293,0.00027121060257273566,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-040-d: p,0.3634,0.6168,False,0.1,
+tat-futures-vehicle P_MAIN,FUT3-040-d: cagr,0.128602,0.13056161833621904,True,0.005,
+tat-futures-vehicle P_MAIN,FUT3-040-d: max_drawdown,-0.396308,-0.39773861399104915,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-040-d: d_cagr,0.000275,0.0014086211772274546,True,0.002,
+tat-futures-vehicle P_MAIN,FUT3-040-d: d_mdd,0.004099,0.0069732584342721005,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-040-d: p,0.5372,0.7812,False,0.1,
+tat-futures-vehicle P_LONG,FUT3-040-d: cagr,0.157373,0.15981081558973176,True,0.005,
+tat-futures-vehicle P_LONG,FUT3-040-d: max_drawdown,-0.389824,-0.3929072726368307,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-040-d: d_cagr,0.001443,0.002199621353782653,True,0.002,
+tat-futures-vehicle P_LONG,FUT3-040-d: d_mdd,0.004477,0.005690420686940256,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-040-d: p,0.8132,0.9404,False,0.1,
+tat-futures-vehicle S_REAL,FUT3-100-d: cagr,0.190566,0.1907967233630623,True,0.005,
+tat-futures-vehicle S_REAL,FUT3-100-d: max_drawdown,-0.585361,-0.5818071169167307,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-100-d: d_cagr,-0.022113,-0.019926677451795022,False,0.002,
+tat-futures-vehicle S_REAL,FUT3-100-d: d_mdd,-0.006633,0.0028343931357266428,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-100-d: p,0.0724,0.0468,True,0.1,
+tat-futures-vehicle S_MAIN,FUT3-100-d: cagr,0.134901,0.13089906361796255,True,0.005,
+tat-futures-vehicle S_MAIN,FUT3-100-d: max_drawdown,-0.585361,-0.5818071169167316,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-100-d: d_cagr,-0.01302,-0.011453249898987865,True,0.002,
+tat-futures-vehicle S_MAIN,FUT3-100-d: d_mdd,-0.006633,0.0028343931357255325,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-100-d: p,0.0984,0.0958,True,0.1,
+tat-futures-vehicle S_LONG,FUT3-100-d: cagr,0.15754,0.1528402006938152,True,0.005,
+tat-futures-vehicle S_LONG,FUT3-100-d: max_drawdown,-0.585361,-0.5818071169167314,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-100-d: d_cagr,-0.008858,-0.008367849043306447,True,0.002,
+tat-futures-vehicle S_LONG,FUT3-100-d: d_mdd,0.030656,0.019852710227569625,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-100-d: p,0.1492,0.1264,True,0.1,
+tat-futures-vehicle P_REAL,FUT3-100-d: cagr,0.172873,0.17722444775124876,True,0.005,
+tat-futures-vehicle P_REAL,FUT3-100-d: max_drawdown,-0.338395,-0.33841761105435786,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-100-d: d_cagr,-0.004089,-0.0020142128356579617,False,0.002,
+tat-futures-vehicle P_REAL,FUT3-100-d: d_mdd,0.000202,0.00017875944903844587,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-100-d: p,0.076,0.2048,False,0.1,
+tat-futures-vehicle P_MAIN,FUT3-100-d: cagr,0.125836,0.12779969126635837,True,0.005,
+tat-futures-vehicle P_MAIN,FUT3-100-d: max_drawdown,-0.397088,-0.39830692156548253,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-100-d: d_cagr,-0.002491,-0.00103522610020774,True,0.002,
+tat-futures-vehicle P_MAIN,FUT3-100-d: d_mdd,0.003319,0.006404950859838721,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-100-d: p,0.1084,0.2912,False,0.1,
+tat-futures-vehicle P_LONG,FUT3-100-d: cagr,0.154391,0.15683748101968686,True,0.005,
+tat-futures-vehicle P_LONG,FUT3-100-d: max_drawdown,-0.39041,-0.39351560934245067,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-100-d: d_cagr,-0.001538,-0.0003677936152739497,True,0.002,
+tat-futures-vehicle P_LONG,FUT3-100-d: d_mdd,0.003891,0.005082083981320262,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-100-d: p,0.1814,0.4018,False,0.1,
+tat-futures-vehicle S_REAL,FUT3-040-m: cagr,0.213152,0.2134982829962182,True,0.005,
+tat-futures-vehicle S_REAL,FUT3-040-m: max_drawdown,-0.584475,-0.5811556824783228,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-040-m: d_cagr,0.000473,-0.0013452905875291827,True,0.002,
+tat-futures-vehicle S_REAL,FUT3-040-m: d_mdd,-0.005748,0.0034858275741345146,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-040-m: p,0.5066,0.4416,True,0.1,
+tat-futures-vehicle S_MAIN,FUT3-040-m: cagr,0.157817,0.15475668454406222,True,0.005,
+tat-futures-vehicle S_MAIN,FUT3-040-m: max_drawdown,-0.584475,-0.581155682478324,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-040-m: d_cagr,0.009896,0.009379180542663837,True,0.002,
+tat-futures-vehicle S_MAIN,FUT3-040-m: d_mdd,-0.005748,0.0034858275741330713,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-040-m: p,0.811,0.8406,True,0.1,
+tat-futures-vehicle S_LONG,FUT3-040-m: cagr,0.178639,0.1763201814451838,True,0.005,
+tat-futures-vehicle S_LONG,FUT3-040-m: max_drawdown,-0.584475,-0.5811556824783228,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-040-m: d_cagr,0.012241,0.011813994765313082,True,0.002,
+tat-futures-vehicle S_LONG,FUT3-040-m: d_mdd,0.031541,0.020504144665978163,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-040-m: p,0.909,0.9322,True,0.1,
+tat-futures-vehicle P_REAL,FUT3-040-m: cagr,0.177383,0.18164689300005718,True,0.005,
+tat-futures-vehicle P_REAL,FUT3-040-m: max_drawdown,-0.334439,-0.33411338521674755,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-040-m: d_cagr,0.000422,0.0017143978636378144,True,0.002,
+tat-futures-vehicle P_REAL,FUT3-040-m: d_mdd,0.004157,0.004482985286648755,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-040-m: p,0.5574,0.7662,False,0.1,
+tat-futures-vehicle P_MAIN,FUT3-040-m: cagr,0.130387,0.1324200293427138,True,0.005,
+tat-futures-vehicle P_MAIN,FUT3-040-m: max_drawdown,-0.393056,-0.3954876352754355,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-040-m: d_cagr,0.00206,0.00305300309844245,True,0.002,
+tat-futures-vehicle P_MAIN,FUT3-040-m: d_mdd,0.007351,0.009224237149885739,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-040-m: p,0.8268,0.9472,False,0.1,
+tat-futures-vehicle P_LONG,FUT3-040-m: cagr,0.158715,0.1615089090980335,True,0.005,
+tat-futures-vehicle P_LONG,FUT3-040-m: max_drawdown,-0.387044,-0.39041722868288353,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-040-m: d_cagr,0.002786,0.00366588901293605,True,0.002,
+tat-futures-vehicle P_LONG,FUT3-040-m: d_mdd,0.007257,0.008180464640887397,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-040-m: p,0.9492,0.9936,True,0.1,
+tat-futures-vehicle S_REAL,FUT3-100-m: cagr,0.196834,0.19683896224137065,True,0.005,
+tat-futures-vehicle S_REAL,FUT3-100-m: max_drawdown,-0.586854,-0.5836005033819713,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-100-m: d_cagr,-0.015846,-0.014980875011513612,True,0.002,
+tat-futures-vehicle S_REAL,FUT3-100-m: d_mdd,-0.008127,0.001041006670486011,True,0.02,
+tat-futures-vehicle S_REAL,FUT3-100-m: p,0.1448,0.097,True,0.1,
+tat-futures-vehicle S_MAIN,FUT3-100-m: cagr,0.14413,0.1407360575716461,True,0.005,
+tat-futures-vehicle S_MAIN,FUT3-100-m: max_drawdown,-0.586854,-0.5836005033819718,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-100-m: d_cagr,-0.003791,-0.002863549678881686,True,0.002,
+tat-futures-vehicle S_MAIN,FUT3-100-m: d_mdd,-0.008127,0.001041006670485345,True,0.02,
+tat-futures-vehicle S_MAIN,FUT3-100-m: p,0.3324,0.384,True,0.1,
+tat-futures-vehicle S_LONG,FUT3-100-m: cagr,0.164072,0.16143455984707078,True,0.005,
+tat-futures-vehicle S_LONG,FUT3-100-m: max_drawdown,-0.586854,-0.5836005033819711,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-100-m: d_cagr,-0.002326,-0.000980670115365102,True,0.002,
+tat-futures-vehicle S_LONG,FUT3-100-m: d_mdd,0.029162,0.018059323762329882,True,0.02,
+tat-futures-vehicle S_LONG,FUT3-100-m: p,0.3834,0.444,True,0.1,
+tat-futures-vehicle P_REAL,FUT3-100-m: cagr,0.174144,0.1784328924990124,True,0.005,
+tat-futures-vehicle P_REAL,FUT3-100-m: max_drawdown,-0.334576,-0.3342736205302561,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-100-m: d_cagr,-0.002817,-0.0009953526194780092,True,0.002,
+tat-futures-vehicle P_REAL,FUT3-100-m: d_mdd,0.004021,0.004322749973140194,True,0.02,
+tat-futures-vehicle P_REAL,FUT3-100-m: p,0.1504,0.328,False,0.1,
+tat-futures-vehicle P_MAIN,FUT3-100-m: cagr,0.127658,0.12969331022575492,True,0.005,
+tat-futures-vehicle P_MAIN,FUT3-100-m: max_drawdown,-0.393864,-0.3959192938163485,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-100-m: d_cagr,-0.000669,0.0006403132197894635,True,0.002,
+tat-futures-vehicle P_MAIN,FUT3-100-m: d_mdd,0.006543,0.008792578608972756,True,0.02,
+tat-futures-vehicle P_MAIN,FUT3-100-m: p,0.3526,0.6296,False,0.1,
+tat-futures-vehicle P_LONG,FUT3-100-m: cagr,0.155775,0.15857410883311363,True,0.005,
+tat-futures-vehicle P_LONG,FUT3-100-m: max_drawdown,-0.387649,-0.3910598448902569,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-100-m: d_cagr,-0.000154,0.0011317503699501956,True,0.002,
+tat-futures-vehicle P_LONG,FUT3-100-m: d_mdd,0.006652,0.007537848433514016,True,0.02,
+tat-futures-vehicle P_LONG,FUT3-100-m: p,0.4508,0.7628,False,0.1,
+tat-futures-vehicle decomposition S_REAL,FUT3-med-d: gap gross,0.008905,0.008070403707303964,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition S_REAL,FUT3-med-d: gap old_liq,-0.008345,-0.007079609737475007,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition S_REAL,FUT3-med-d: gap law_liq,-0.003666,-0.0061892028726276355,False,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition S_MAIN,FUT3-med-d: gap gross,0.010945,0.010951712821887446,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition S_MAIN,FUT3-med-d: gap old_liq,-0.00057,0.00022550441179428272,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition S_MAIN,FUT3-med-d: gap law_liq,0.002851,0.0008085743684998503,False,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition P_REAL,FUT3-med-d: gap gross,0.001789,0.0016594605299418198,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition P_REAL,FUT3-med-d: gap old_liq,0.000675,0.0001091486981411425,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition P_REAL,FUT3-med-d: gap law_liq,-0.00042,0.0007413668361598716,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition P_MAIN,FUT3-med-d: gap gross,0.002159,0.002212403896040192,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition P_MAIN,FUT3-med-d: gap old_liq,0.001253,0.0009970756612034518,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle decomposition P_MAIN,FUT3-med-d: gap law_liq,0.000691,0.0014086211772274546,True,0.002,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-futures-vehicle costs,"UPRO cost of carry, real fund: median",0.024321,0.026376823055441655,True,0.003,
+tat-futures-vehicle costs,"UPRO cost of carry, real fund: mean",0.024564,0.027455761666589383,True,0.003,
+tat-futures-vehicle costs,"UPRO cost of carry, UPROSIM 2000-2008: mean",0.029085,0.035092293098613246,False,0.003,
+"tat-futures-vehicle capital US$100,000",whole MES contracts,2.0,2.0,True,2.0,
+"tat-futures-vehicle capital US$100,000",leverage with whole contracts,3.4675,3.455195068359375,True,0.25,
+"tat-futures-vehicle capital US$250,000",whole MES contracts,4.0,4.0,True,2.0,
+"tat-futures-vehicle capital US$250,000",leverage with whole contracts,2.774,2.7641560546875,True,0.25,
+"tat-futures-vehicle capital US$500,000",whole MES contracts,9.0,9.0,True,2.0,
+"tat-futures-vehicle capital US$500,000",leverage with whole contracts,3.12075,3.1096755615234377,True,0.25,
+"tat-futures-vehicle capital US$1,000,000",whole MES contracts,17.0,17.0,True,2.0,
+"tat-futures-vehicle capital US$1,000,000",leverage with whole contracts,2.947375,2.9369158081054687,True,0.25,
+"tat-futures-vehicle capital US$2,000,000",whole MES contracts,35.0,35.0,True,2.0,
+"tat-futures-vehicle capital US$2,000,000",leverage with whole contracts,3.034063,3.023295684814453,True,0.25,
+tat-futures-vehicle gates,primary: gates passed (of 7),3.0,6.0,False,1.0,the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40%
+tat-leaps-vehicle S_REAL,UPRO: cagr,0.191811,0.19216244597258877,True,0.005,
+tat-leaps-vehicle S_REAL,UPRO: max_drawdown,-0.578727,-0.584641510052457,True,0.02,
+tat-leaps-vehicle P_REAL,UPRO: cagr,0.154599,0.1573540071337196,True,0.005,
+tat-leaps-vehicle P_REAL,UPRO: max_drawdown,-0.338596,-0.3385963705033962,True,0.02,
+tat-leaps-vehicle S_SYN,UPRO: cagr,0.147921,0.1440154375678937,True,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,UPRO: max_drawdown,-0.578727,-0.5846415100524571,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,UPRO: cagr,0.128327,0.12896965671456528,True,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,UPRO: max_drawdown,-0.400407,-0.40471187242532125,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_REAL,LEAPS-d70-3x: cagr,0.156243,0.15736967903022792,True,0.005,
+tat-leaps-vehicle S_REAL,LEAPS-d70-3x: max_drawdown,-0.599278,-0.5983223180157144,True,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d70-3x: d_cagr,-0.035568,-0.029148033749255717,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d70-3x: d_cagr_gross,-0.026246,-0.019629071497141035,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d70-3x: d_mdd,-0.020551,-0.013680807963257435,True,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d70-3x: p,0.0552,0.0484,True,0.1,
+tat-leaps-vehicle P_REAL,LEAPS-d70-3x: cagr,0.14846,0.15264411989344095,True,0.005,
+tat-leaps-vehicle P_REAL,LEAPS-d70-3x: max_drawdown,-0.331274,-0.3342301694193185,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d70-3x: d_cagr,-0.006139,-0.00406436789844741,False,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d70-3x: d_cagr_gross,-0.004872,-0.003990790224465485,True,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d70-3x: d_mdd,0.007322,0.004366201084077703,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d70-3x: p,0.0878,0.1428,True,0.1,
+tat-leaps-vehicle S_SYN,LEAPS-d70-3x: cagr,0.207936,0.26336504320197296,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d70-3x: max_drawdown,-0.495686,-0.3676235726664323,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d70-3x: d_cagr,0.060015,0.10421022576510623,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d70-3x: d_cagr_gross,0.076424,0.12175108739792208,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d70-3x: d_mdd,0.083041,0.21701793738602482,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d70-3x: p,0.988,0.999,True,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d70-3x: cagr,0.139088,0.151005774809565,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d70-3x: max_drawdown,-0.384414,-0.38515368878127987,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d70-3x: d_cagr,0.010761,0.01949811441514482,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d70-3x: d_cagr_gross,0.013333,0.022276783504241882,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d70-3x: d_mdd,0.015993,0.019558183644041383,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d70-3x: p,0.9848,0.9988,True,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_REAL,LEAPS-d60-3x: cagr,0.152658,0.1490502302097345,True,0.005,
+tat-leaps-vehicle S_REAL,LEAPS-d60-3x: max_drawdown,-0.62112,-0.6190887724958076,True,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d60-3x: d_cagr,-0.039153,-0.036117909801332206,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d60-3x: d_cagr_gross,-0.029807,-0.0263847286987979,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d60-3x: d_mdd,-0.042393,-0.03444726244335061,True,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d60-3x: p,0.0552,0.0164,True,0.1,
+tat-leaps-vehicle P_REAL,LEAPS-d60-3x: cagr,0.148381,0.151700630972591,True,0.005,
+tat-leaps-vehicle P_REAL,LEAPS-d60-3x: max_drawdown,-0.331039,-0.33581300771735767,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d60-3x: d_cagr,-0.006218,-0.004878548329459565,True,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d60-3x: d_cagr_gross,-0.00497,-0.004756051644176186,True,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d60-3x: d_mdd,0.007557,0.0027833627860385235,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d60-3x: p,0.11,0.0976,True,0.1,
+tat-leaps-vehicle S_SYN,LEAPS-d60-3x: cagr,0.22905,0.27590947308953995,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d60-3x: max_drawdown,-0.475836,-0.39584138472994135,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d60-3x: d_cagr,0.081129,0.11516278960301427,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d60-3x: d_cagr_gross,0.100767,0.13399127618817092,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d60-3x: d_mdd,0.102891,0.18880012532251578,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d60-3x: p,0.9928,0.9978,True,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d60-3x: cagr,0.143338,0.1540252209235411,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d60-3x: max_drawdown,-0.380033,-0.3814796367579889,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d60-3x: d_cagr,0.015011,0.022169766003550438,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d60-3x: d_cagr_gross,0.018107,0.025311400533821908,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d60-3x: d_mdd,0.020374,0.023232235667332346,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d60-3x: p,0.9934,0.9976,True,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_REAL,LEAPS-d80-max: cagr,0.154021,0.1443132517150869,False,0.005,
+tat-leaps-vehicle S_REAL,LEAPS-d80-max: max_drawdown,-0.530829,-0.5586622704233036,False,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d80-max: d_cagr,-0.03779,-0.04008648895540519,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d80-max: d_cagr_gross,-0.029458,-0.032799391888583565,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d80-max: d_mdd,0.047898,0.025979239629153383,False,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d80-max: p,0.0514,0.0234,True,0.1,
+tat-leaps-vehicle P_REAL,LEAPS-d80-max: cagr,0.146611,0.14906040393640785,True,0.005,
+tat-leaps-vehicle P_REAL,LEAPS-d80-max: max_drawdown,-0.331636,-0.33469599144717477,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d80-max: d_cagr,-0.007988,-0.0071569274308710944,True,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d80-max: d_cagr_gross,-0.006835,-0.007332538068850812,True,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d80-max: d_mdd,0.00696,0.0039003790562214258,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d80-max: p,0.045,0.0466,True,0.1,
+tat-leaps-vehicle S_SYN,LEAPS-d80-max: cagr,0.176935,0.23071986076929996,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-max: max_drawdown,-0.47911,-0.4065078436200811,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-max: d_cagr,0.029015,0.07570712186774214,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-max: d_cagr_gross,0.040861,0.09014438280204987,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-max: d_mdd,0.099617,0.17813366643237605,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-max: p,0.8332,0.9962,False,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-max: cagr,0.132702,0.14458521588802764,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-max: max_drawdown,-0.386137,-0.3893947859983542,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-max: d_cagr,0.004375,0.013817082314515004,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-max: d_cagr_gross,0.006231,0.01592085858214704,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-max: d_mdd,0.01427,0.015317086426967053,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-max: p,0.7592,0.9946,False,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_REAL,LEAPS-d80-2x: cagr,0.119253,0.12271064535704701,True,0.005,
+tat-leaps-vehicle S_REAL,LEAPS-d80-2x: max_drawdown,-0.469479,-0.45888128227310354,True,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d80-2x: d_cagr,-0.072558,-0.05818513850778019,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d80-2x: d_cagr_gross,-0.068825,-0.05586198743912015,False,0.002,
+tat-leaps-vehicle S_REAL,LEAPS-d80-2x: d_mdd,0.109248,0.12576022777935347,True,0.02,
+tat-leaps-vehicle S_REAL,LEAPS-d80-2x: p,0.031,0.0376,True,0.1,
+tat-leaps-vehicle P_REAL,LEAPS-d80-2x: cagr,0.137618,0.14186422478266358,True,0.005,
+tat-leaps-vehicle P_REAL,LEAPS-d80-2x: max_drawdown,-0.315616,-0.3173450396949721,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d80-2x: d_cagr,-0.016981,-0.013366890927309633,False,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d80-2x: d_cagr_gross,-0.016974,-0.014367009806800123,False,0.002,
+tat-leaps-vehicle P_REAL,LEAPS-d80-2x: d_mdd,0.02298,0.021251330808424118,True,0.02,
+tat-leaps-vehicle P_REAL,LEAPS-d80-2x: p,0.0122,0.0234,True,0.1,
+tat-leaps-vehicle S_SYN,LEAPS-d80-2x: cagr,0.145935,0.17884256184862646,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-2x: max_drawdown,-0.411938,-0.33183991374865857,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-2x: d_cagr,-0.001985,0.030410466063894217,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-2x: d_cagr_gross,0.005728,0.037817709746507354,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-2x: d_mdd,0.166789,0.25280159630379856,False,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle S_SYN,LEAPS-d80-2x: p,0.4016,0.8092,False,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-2x: cagr,0.125582,0.13357098143651758,False,0.005,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-2x: max_drawdown,-0.376657,-0.3791621295767982,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-2x: d_cagr,-0.002745,0.0040714011655153615,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-2x: d_cagr_gross,-0.00175,0.004999720182120929,False,0.002,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-2x: d_mdd,0.023751,0.02554974284852307,True,0.02,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle P_SYN,LEAPS-d80-2x: p,0.264,0.7192,False,0.1,"BS with the VIX stands in for the legacy's pricer (VIX term structure, skew, SKEW)"
+tat-leaps-vehicle gates,primary: gates passed (of 7),2.0,0.0,False,1.0,
+tat-leaps-vehicle integrity,delta leverage on the days on,3.012533,2.9590982445523455,True,0.25,
+tat-leaps-vehicle integrity,share of sizings cut by the premium cap,0.095238,0.23076923076923078,False,0.1,
+tat-leaps-vehicle integrity,entries,12.0,12.0,True,2.0,
+tat-leaps-vehicle integrity,mean cost of an entry (share of equity),0.003952,0.004213626041401018,True,0.003,
+"tat-leaps-vehicle practical US$100,000",whole calls,1.0,1.0,True,2.0,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$100,000",delta leverage,2.506742,2.549120025634765,True,0.25,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$100,000",premium as a share of the slice,0.645407,0.7060782801346767,True,0.1,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$250,000",whole calls,3.0,3.0,True,2.0,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$250,000",delta leverage,3.00809,3.058944030761718,True,0.25,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$250,000",premium as a share of the slice,0.774488,0.8472939361616121,True,0.1,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$500,000",whole calls,6.0,6.0,True,2.0,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$500,000",delta leverage,3.00809,3.058944030761718,True,0.25,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$500,000",premium as a share of the slice,0.774488,0.8472939361616121,True,0.1,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$1,000,000",whole calls,12.0,12.0,True,2.0,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$1,000,000",delta leverage,3.00809,3.058944030761718,True,0.25,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$1,000,000",premium as a share of the slice,0.774488,0.8472939361616121,True,0.1,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$2,000,000",whole calls,24.0,24.0,True,2.0,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$2,000,000",delta leverage,3.00809,3.058944030761718,True,0.25,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
+"tat-leaps-vehicle practical US$2,000,000",premium as a share of the slice,0.774488,0.8472939361616121,True,0.1,the legacy's SPX chain scaled to SPY on 2026-11-19; here Black-Scholes on the last session
