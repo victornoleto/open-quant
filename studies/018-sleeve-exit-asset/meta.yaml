@@ -1,0 +1,227 @@
+slug: 018-sleeve-exit-asset
+kind: study
+registered: 2026-12-09          # written and committed before the first run of any exit asset, ruler, test or gate on market data (only the dates of the series were read)
+question: >
+  The 20% slice of the final portfolio (SMA200 +-2% on SPY -> UPRO, IEF while it is off; the rule of studies 013 and 015) holds IEF when the signal turns it off. The legacy study `sleeve-off-mf`
+  asked, before any candidate was run, whether a managed-futures fund would do better in that seat: KMLM, DBMF or RSBT (a return stack of bonds and managed futures), with RSBT extended
+  back and a 50 / 50 IEF / KMLM mix to tell "stack" from "swap". It kept IEF: the best challenger (RSBT) gained 0.38 points a year in the portfolio and 1.64 on the slice alone, with a Reality Check p of
+  0.23 to 0.28, three of seven gates and a gain that came from 2000, 2002 and 2022. Rebuilt on the market store after the 15% tax and 5 bps a side, with the trial family counted and T-bills added
+  as the control: which asset should the slice hold when it is off - IEF, KMLM, DBMF, RSBT (an explicit proxy before its launch, the real fund after), RSBT with a 2% a year decay, half IEF and half KMLM,
+  or cash - judged in the portfolio (study 015's FINAL) and on the slice alone, on the short window the funds share and on the long one, against the same rule of decision the legacy fixed?
+hypotheses:
+  H1: >
+    No challenger takes the seat: none of KMLM, DBMF, RSBT, RSBT with decay and the 50 / 50 mix meets the decision rule (Reality Check / SPA p below 0.05 on the primary ruler, P(beats IEF) of at
+    least 0.95 on it and 0.80 on the long ruler, maximum drawdown no more than 3 points worse than IEF's, at most 3 switches a year, and the five required gates passed on the paired difference), in the
+    portfolio (P1, P2) or on the slice alone (S2, S1); IEF stays (the legacy: no challenger flagged in either).
+  H2: >
+    RSBT is the best of the managed-futures exits but does not pass: in P1 and in S2 it has the largest average yearly gain over IEF among KMLM, DBMF and RSBT, that gain is above zero, and P(beats IEF) is
+    below 0.95 (the legacy: P1 +0.38 points, P 0.90; S2 +1.64, P 0.88).
+  H3: >
+    KMLM is a risk choice, not an edge: on the slice alone (S2) its gain over IEF is below zero, and in the portfolio (P1) it makes the maximum drawdown at least 2 points shallower (the legacy: -0.95 points a
+    year; -40.5% to -36.4%).
+  H4: >
+    On the sessions in which the slice is off (1988 on, gross of cost and tax) IEF earns more a year than KMLM and more than cash (the legacy: 8.0% against 4.8% and 2.7%): low correlation with stocks
+    is an average over all days, not what the exit asset earns on the days it is used.
+  H5: >
+    Stacking is not swapping: the 50 / 50 IEF / KMLM mix has a gain over IEF at or below zero on the slice alone (S2), while RSBT (the bonds with the managed futures on top) has a gain above zero (the legacy: -0.32 and +1.64).
+  H6: >
+    Cash is the worse exit: T-bills have a gain over IEF below zero in the portfolio (P1) and on the slice alone (S2) (the legacy `rotation-absolute-gates`: 14.48% against 16.00% on the slice alone).
+  H7: >
+    The RSBT gain is concentrated: on the slice alone (S2) the three best calendar years of the difference RSBT less IEF add up to more than the difference over the whole period (the legacy: 2000, 2002 and 2022).
+  H8: >
+    The best challenger does not pass the gates and the search does not reject: the challenger with the largest gain passes at most 3 of the 5 required gates of `oq_tools.validation` on the paired difference
+    in P1 and in S2, and the SPA p is at least 0.05 in P1, P2, S1 and S2 (the legacy: 3 of 7 gates; 0.24, 0.19, 0.23, 0.28).
+  H9: >
+    The proxy is not the fund: the monthly correlation of the proxy (IEF + managed futures - cash - d) with the real RSBT from 2023-02 to the end is below 0.95, so every RSBT number before 2023 reads the
+    direction and not the size (the legacy: 0.89 for its model with DBMF against its own RSBT series over 2000-2026 and 0.36 for the model with KMLM against the real fund).
+family: leveraged-sleeve-signal
+n_trials: 14
+n_trials_family: 1068429
+n_trials_note: >
+  Every configuration looked at, counted once: 7 exit assets (IEF, KMLM, DBMF, RSBT, RSBT_DECAY, IEF_KMLM, CASH) x 2 contexts (the slice alone at 100%; the slice inside study 015's FINAL) = 14. IEF, CASH and KMLM
+  are already in the ledger through studies 013 and 015 (the base slice, FINAL_TBILL, HUNT_H15) and are counted again here: that is conservative, and the deflated numbers are a floor. The family's cumulative n
+  (1,068,429 = 1,068,415 already in the ledger + 14) adds no legacy line: everything `sleeve-off-mf` looked at is rebuilt here or is not a trial (the Model Confidence Set is a test, not a configuration).
+  Not trials: the four rulers (P1, P2, S1, S2), the common real-fund window, the cut at 2026-09-30, the lags, the costs at 2x and 3x, the sub-windows, the entry dates, the profile of the off sessions
+  and the legacy-parity versions. The bars were fixed after reading the legacy study, so they test the rebuild and not a fresh claim, and the exit was looked at on 2000-2026, so every deflated number is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=26, sharpe=0.55, trials=1068429), table 6dda3df
+  p_pass_required_gates: 0.0    # n 1,068,429 is above the table's largest n column (100,000), so the lookup returns 0.0 with no simulations
+  expected_sharpe: 0.55         # of the slice alone after tax (study 017)
+funds:                          # the exit asset in each of the seven configurations; every one earns from t+2, 5 bps a side
+  IEF: "study 013's IEF: the real fund from 2002-07-26 on IEFSIM less 0.15% a year before (the base exit)"
+  KMLM: "KMLMSIM as it is (it already carries the cost; study 005's rule gives deducted 0): study 015's `extended` convention, so FINAL with this exit is study 015's HUNT_H15 (identity)"
+  DBMF: "the real fund from 2019-05-08 on DBMFSIM less 0.85% a year before it (study 005's rule, study 015's costs.er): DBMFSIM is gross of fees; the legacy-parity version uses DBMFSIM as it is. No history before 2000-01-03"
+  RSBT: "an explicit proxy until 2023-02-08 (daily return IEF + MF - CASHX - d / 252, MF = KMLMSIM until 2000-01-03 and DBMFSIM as it is after) with the real fund spliced on by returns from 2023-02-09; d is calibrated so the proxy's log growth equals the real fund's over 2023-02-09 to 2026-11-27 (the value goes in the summary). The legacy had RSBTSIM of the reference site from 2000; the store does not and it is not fetched"
+  RSBT_DECAY: "RSBT less 2% a year over the whole period (the legacy's decay stress)"
+  IEF_KMLM: "half IEF and half KMLM, rebalanced daily inside the exit (the mean of the two daily returns; the legacy: a monthly rebalance with the switch-day trades)"
+  CASH: "CASHX (T-bills; the control, never a candidate): FINAL with this exit is study 015's FINAL_TBILL (identity)"
+  availability: "an exit with no return in the first 5 sessions of a ruler is left out of that ruler (DBMF in P2 and S1; it has one from 2000-01-04, so it stays in P1 and S2)"
+strategies:                     # target weights restored at the close of the last session of each month and on switch days; 5 bps a side on traded value
+  portfolio: "30 RSST + 15 JPFP / 35 GDE / 20 slice (study 015's FINAL, JPFP = RSST in the backtest), the slice holding the exit asset when it is off"
+  slice_alone: "100% in the slice: UPRO while the signal is on, the exit asset while it is off"
+  SPY: SPYSIM buy-and-hold, no tax (the benchmark)
+sleeve_rule:                    # the rule of studies 013, 015 and 017
+  name: SMA200 +-2% -> UPRO / exit
+  signal: SPY total-return close (SPYSIM) against its simple average of the last 200 closes, today included, computed on the full history
+  band: {enter: 0.02, exit: 0.02}   # oq_tools.signals.ma_signal(px, 200, enter=0.02, exit=0.02)
+  held: UPRO
+  exit_asset: the exit under test
+  execution: signal at the close of t, the whole slice switches at the close of t+1, 5 bps a side on each leg; the new asset earns from t+2
+  weight: 0.20
+rulers:                         # the legacy's four, ending at the last session the series share (2026-11-27)
+  P1: {kind: portfolio, from: 1999-12-31, funds: "study 015's FINAL funds (study 013's funds extended by study 015)", primary: true}
+  P2: {kind: portfolio, from: 1987-12-31, funds: "study 015's `long_funds` (RSST = JPFP = SPY + MF - CASHX, MF = KMLMSIM until 2000-01-03 and DBMFSIM after; the legacy's SMFX)", long_for: P1}
+  S1: {kind: slice_alone, from: 1987-12-31, funds: "study 013's `long_frame` (SPYSIM, CASHX, UPRO, IEF) from the first KMLMSIM session", long_for: S2}
+  S2: {kind: slice_alone, from: 1999-12-31, funds: "the same frame from the base day of the portfolio", primary: true}
+windows:
+  base: {from: 1999-12-31, to: "the last session the series share (2026-11-27)"}
+  long: {from: 1987-12-31, to: "the last session the series share (2026-11-27)"}
+  real_funds: {from: 2023-02-08, to: "the last session the series share (2026-11-27)", note: "the four real funds (IEF, KMLM, DBMF, RSBT); the first return is 2023-02-09; descriptive, a handful of switches"}
+  parity_legacy: {to: 2026-09-30}                     # the legacy's end, for every ruler
+  sub_windows: {"2000-2009": [2000-01-03, 2009-12-31], "2010-2019": [2010-01-04, 2019-12-31], "2020-2026": [2020-01-02, null]}
+  entry_dates: [2003-01-02, 2010-01-04, 2015-01-02]
+  crises:                       # window maximum drawdown of the equity curve (study 015's `window_mdd`)
+    2000-02: [2000-03-24, 2002-10-09]
+    2008: [2007-10-09, 2009-03-09]
+    Covid: [2020-02-19, 2020-03-23]
+    2022: [2022-01-03, 2022-10-12]
+rsbt_proxy:
+  model: "IEF + MF - CASHX - d"
+  mf: "KMLMSIM to 2000-01-03, DBMFSIM after (as it is)"
+  calibration: "d equates the proxy's log growth with the real RSBT's over 2023-02-09 to 2026-11-27 (the real fund's first return to the end)"
+  spliced_real_from: 2023-02-08
+  decay: 0.02
+  fidelity: "monthly correlation and tracking error of the proxy against the real fund (2023-02 on), and of the variant with KMLMSIM as the only managed-futures leg (the legacy's model before 2000); descriptive"
+tests:
+  difference: "monthly log-return of the exit's curve after tax less IEF's (study 017's month ends); the gain is exp(12 x the mean) - 1 (the legacy's pp a year)"
+  bootstrap: {paths: 5000, mean_block_months: 12, kind: paired stationary bootstrap of the monthly difference, probability that the exit ends ahead of IEF}
+  spa: {resamples: 5000, mean_block_months: 12, columns: "every exit but IEF (cash included as a control column; DBMF out of the long rulers), D = monthly return after tax of the exit less IEF's; `oq_tools.validation.spa.reality_check`"}
+  gates: "the seven gates of `oq_tools.validation` on the equity curve of the daily log-return difference of the exit over IEF (before tax, 5 bps, study 017's `diff_equity`), in P1 and in S2; PBO over the seven exits; the DSR at the family's n and at n = 7 and n = 14"
+  off_profile: "annualised geometric return of each asset on the sessions on which the slice holds the exit (held = 0), gross of cost and tax, on the long window (1988 on) and on the base window (DBMF)"
+  year_diffs: "calendar-year log-return difference of the exit's curve after tax over IEF's, the first year from the base day"
+decision_rule:                  # frozen: the legacy's rule of signalling (its SPEC section 5) with the five required gates in place of its seven
+  swap_only_if: {spa_p_below: 0.05, p_primary_min: 0.95, p_long_min: 0.80, mdd_worse_max: 0.03, switches_per_year_max: 3, required_gates_passed: 5}
+  portfolio: {primary: P1, long: P2}
+  slice_alone: {primary: S2, long: S1}
+  missing_long: "a challenger with no history on the long ruler is not penalised there (the legacy's default), so the rule is the one the legacy applied"
+  candidates: [KMLM, DBMF, RSBT, RSBT_DECAY, IEF_KMLM]      # CASH is the control, never a candidate
+  recommended_if_none: IEF
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]
+  tax_rate: 0.15                # Brazilian Law 14,754 as studies 013 to 017 model it: average cost, 15% of the net realised result of each calendar year, paid on the first session of the next year, final sale deferred; USD (the PTAX is not in the database)
+  er:                           # % a year; the real fund series already carries its own
+    IEF: 0.15
+    DBMF: 0.85
+    UPRO: 0.91
+    RSST: 0.99
+    GDE: 0.20
+  er_rule: "As in studies 005, 013 and 015: the rules of study 013's `build` are reused (`er_pre`) and study 015's registered ratio for DBMF (0.85); nothing here is measured again"
+execution:
+  base: signal at the close of t, switch at the close of t+1, the new asset earns from t+2; the portfolio back to target at the close of the last session of each month and on switch days
+  robustness: [one session later (lag 2), 2x and 3x cost, three sub-windows, three entry dates, the cut at the legacy's end, the common window of the four real funds]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception), plus the Ken French MOM factor
+  tickers: [SPYSIM, SPY, SPY.price, CASHX, RSSTSIM, GDESIM, GLDSIM, ZROZSIM, TLTSIM, TMFSIM, VBRSIM, UPROSIM, SSOSIM, TQQQSIM, TECLSIM, QQQSIM, XLKSIM, IEFSIM, VXUSSIM, DBMFSIM, KMLMSIM, "ZROZSIM?L=2", RSST, GDE, ZROZ, AVUV, SPMO, UPRO, SSO, TMF, TQQQ, TECL, IEF, GLD, TLT, MATE, JPFP, DBMF, KMLM, RSBT, VXUS, VTISIM, VT]
+  factors: [{kind: factor, name: MOM}]
+  start: 1999-12-31
+  fund_history:                 # measured before the first run (load_prices: first and last session only)
+    SPYSIM: {first: 1885-03-20}
+    UPROSIM: {first: 1885-03-20}
+    IEFSIM: {first: 1962-01-02}
+    IEF: {first: 2002-07-26}
+    KMLMSIM: {first: 1987-12-31, last: 2026-11-30}
+    KMLM: {first: 2020-12-02}
+    DBMFSIM: {first: 2000-01-03}
+    DBMF: {first: 2019-05-08}
+    RSBT: {first: 2023-02-08, note: "the first return is 2023-02-09"}
+    RSBTSIM: {first: none, note: "not in the store (unknown ticker) and not fetched: the sync of the reference provider spends analysis credits and runs only on purpose, so RSBT before its launch is the explicit proxy"}
+    end: 2026-11-27
+    source: nothing needed a sync; no `oq-data sync`, no import and no write to the database in this study
+  slice_comes_from: "study 013's code (`core_013`, `run_013`), study 015's (`core_015`, `run_015`) and study 017's (`core_017`), loaded from their files, never copied and never edited; the signal comes from oq_tools.signals"
+bars:
+  warmup: 252
+  h1: {spa_p_below: 0.05, p_primary_min: 0.95, p_long_min: 0.80, mdd_worse_max: 0.03, switches_max: 3, required_gates: 5}
+  h2: {among: [KMLM, DBMF, RSBT], rulers: [P1, S2], delta_min: 0.0, p_max: 0.95}
+  h3: {s2_delta_max: 0.0, p1_mdd_gain_min: 0.02}
+  h4: {window: S1, ief_over: [KMLM, CASH]}
+  h5: {mix_s2_delta_max: 0.0, rsbt_s2_delta_min: 0.0}
+  h6: {rulers: [P1, S2], delta_max: 0.0}
+  h7: {ruler: S2, top_k: 3, share_min: 1.0}
+  h8: {required_passed_max: 3, rulers: [P1, S2], spa_p_min: 0.05, spa_rulers: [P1, P2, S1, S2], best_by: gain over IEF among the candidates}
+  h9: {corr_max: 0.95}
+  tolerance_identity: 1.0e-6
+validation:                     # oq_tools.validation.gates; the PBO is computed on the seven exits together, the gates on the paired difference before tax
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 33}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  rulers: [P1, S2]
+  pbo_configs: [IEF, KMLM, DBMF, RSBT, RSBT_DECAY, IEF_KMLM, CASH]
+  dsr_also_at_n: [7, 14]
+  series: "the curve before tax with 5 bps, as studies 013 to 017"
+benchmark: SPY buy-and-hold (SPYSIM total return, no expense ratio)
+legacy_parity:                  # the legacy's own numbers (`sleeve-off-mf/results/offmf.json`, ended 2026-09-30, its RSBTX is RSBT here); each cell outside the tolerance becomes a row of What changed
+  tolerance: {cagr: 0.005, max_drawdown: 0.02, sharpe: 0.05, p: 0.10, corr: 0.001, diff: 0.002, count: 2, gates_passed: 1, log_return: 0.01, share: 0.05}
+  expected_outside: "every cell that depends on RSBT before 2023: the store has no RSBTSIM, so the proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series; each cell is still compared with the tolerance and the note says why it differs"
+  rulers:
+    P1:
+      IEF: {cagr: 0.142117, max_drawdown: -0.40455, sharpe: 0.696881}
+      KMLM: {cagr: 0.14127, max_drawdown: -0.364261, sharpe: 0.6951, p: 0.4058, delta: -0.000742, gates_passed: 2}
+      DBMF: {cagr: 0.143054, max_drawdown: -0.401905, sharpe: 0.700614, p: 0.6506, delta: 0.00082, gates_passed: 3}
+      RSBT: {cagr: 0.146458, max_drawdown: -0.392238, sharpe: 0.715076, p: 0.9034, delta: 0.003801, gates_passed: 3}
+      RSBT_DECAY: {cagr: 0.145375, max_drawdown: -0.394683, sharpe: 0.709924, p: 0.8368, delta: 0.002853, gates_passed: 3}
+      IEF_KMLM: {cagr: 0.141776, max_drawdown: -0.383345, sharpe: 0.697275, p: 0.4234, delta: -0.000298, gates_passed: 2}
+      spa_p: 0.2426
+    S2:
+      IEF: {cagr: 0.160014, max_drawdown: -0.584857, sharpe: 0.566468}
+      KMLM: {cagr: 0.149002, max_drawdown: -0.563674, sharpe: 0.526919, p: 0.2764, delta: -0.009492, gates_passed: 2}
+      DBMF: {cagr: 0.164068, max_drawdown: -0.542473, sharpe: 0.576384, p: 0.6248, delta: 0.003494, gates_passed: 3}
+      RSBT: {cagr: 0.179046, max_drawdown: -0.546417, sharpe: 0.610456, p: 0.8762, delta: 0.016406, gates_passed: 3}
+      RSBT_DECAY: {cagr: 0.173398, max_drawdown: -0.549759, sharpe: 0.595464, p: 0.7926, delta: 0.011538, gates_passed: 3}
+      IEF_KMLM: {cagr: 0.156285, max_drawdown: -0.553448, sharpe: 0.554221, p: 0.3456, delta: -0.003215, gates_passed: 2}
+      spa_p: 0.2754
+    P2:
+      IEF: {cagr: 0.164919, max_drawdown: -0.415845}
+      KMLM: {cagr: 0.164359, max_drawdown: -0.39678, p: 0.4226}
+      RSBT: {cagr: 0.168437, max_drawdown: -0.405424, p: 0.905}
+      RSBT_DECAY: {cagr: 0.167509, max_drawdown: -0.407767, p: 0.8336}
+      IEF_KMLM: {cagr: 0.164731, max_drawdown: -0.397236, p: 0.4446}
+      spa_p: 0.1918
+    S1:
+      IEF: {cagr: 0.177289, max_drawdown: -0.594047}
+      KMLM: {cagr: 0.168616, max_drawdown: -0.699158, p: 0.2776}
+      RSBT: {cagr: 0.192527, max_drawdown: -0.637923, p: 0.8744}
+      RSBT_DECAY: {cagr: 0.187639, max_drawdown: -0.640112, p: 0.7836}
+      IEF_KMLM: {cagr: 0.174518, max_drawdown: -0.64367, p: 0.3554}
+      spa_p: 0.229
+  off_profile:                  # S1 window, gross of cost and tax; annualised geometric returns on the sessions the slice is off
+    off_share: 0.21834
+    RSBT: 0.149129
+    SPY: 0.0804
+    IEF: 0.079656
+    KMLM: 0.048114
+    CASH: 0.026783
+  calibration: {d: -0.0029184522}
+  fidelity: {model_vs_own_series_corr: 0.627890, own_series_vs_real_corr: 0.999994, model_vs_real_corr: 0.356820}
+  differences: [the legacy's RSBTSIM of the reference site from 2000 against the explicit proxy here (no RSBTSIM in the store), the legacy's engine (the reference site's account simulator) against study 013's simulator, the legacy's tax in BRL against 15% in USD with the final sale deferred, RSSTSIM and GDESIM of the legacy's file against the store's, KMLMSIM and DBMFSIM of the legacy against the store's, DBMF with the real fund spliced after 2019-05-08 in the base against DBMFSIM as it is in the parity version, the 50 / 50 mix rebalanced daily inside the exit against monthly, the gates of `oq_tools.validation` (five required and two monitoring) against the legacy's seven, the legacy's `medium-rotation` family count against `leveraged-sleeve-signal` here]
+integrity:                      # identities with the studies already migrated, read by `cited` (not copied)
+  FINAL_IEF_is_015: {study: 015-return-stacking-final-portfolio, cagr_key: "portfolio.FINAL.headline_net.cagr", mdd_key: "portfolio.FINAL.headline_net.max_drawdown", tolerance: 1.0e-6}
+  FINAL_CASH_is_015: {study: 015-return-stacking-final-portfolio, cagr_key: "portfolio.FINAL_TBILL.headline_net.cagr", mdd_key: "portfolio.FINAL_TBILL.headline_net.max_drawdown", tolerance: 1.0e-6}
+  FINAL_KMLM_is_015: {study: 015-return-stacking-final-portfolio, cagr_key: "hunt.HUNT_H15.headline_net.cagr", mdd_key: "hunt.HUNT_H15.headline_net.max_drawdown", tolerance: 1.0e-6}
+  S2_IEF_is_017: {study: 017-sleeve-verification, cagr_key: "slice.SLICE_IEF.net.cagr", tolerance: 1.0e-6}
+  S2_CASH_is_017: {study: 017-sleeve-verification, cagr_key: "slice.SLICE_CASH.net.cagr", tolerance: 1.0e-6}
+cited:                          # numbers read from the summaries of studies already migrated and copied into this summary with their source key
+  d015: {study: 015-return-stacking-final-portfolio, keys: {final_cagr: "portfolio.FINAL.headline_net.cagr", final_mdd: "portfolio.FINAL.headline_net.max_drawdown", spy_cagr: "portfolio.SPY.headline_net.cagr", spy_mdd: "portfolio.SPY.headline_net.max_drawdown"}}
+  d017: {study: 017-sleeve-verification, keys: {slice_ief_cagr: "slice.SLICE_IEF.net.cagr", slice_ief_mdd: "slice.SLICE_IEF.net.max_drawdown", slice_cash_cagr: "slice.SLICE_CASH.net.cagr"}}
+origin_post: none               # there is no post for this study: the comparison is with the legacy study (What changed vs the legacy)
+legacy_paths:
+  - quantlab etf/sleeve-off-mf (SPEC.md, RELATORIO.md, REPORT.md, src/rsbt.py, src/offmf.py, results/offmf.json)
+not_rebuilt:
+  - "The Model Confidence Set (90%): `oq_tools.validation` has no implementation and this study does not add one; the Reality Check and the SPA carry the multiple-comparison question"
+  - "RSBTSIM of the reference site (2000-2023) and the RSBTX built on it: not in the store and not fetched; the explicit proxy replaces both, so the legacy's `OFF_RSBTSIM` and `OFF_RSBTX` are one exit here"
+  - "The tax in BRL with the PTAX (Law 14,754) and the final liquidation: the database has no PTAX; the 15% USD model of studies 013 to 017 is used"
+  - "The legacy's `sleeve-final-verification` signalling flag beyond the decision rule of its SPEC section 5, which is applied here"
