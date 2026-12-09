@@ -228,7 +228,7 @@ execution:
   robustness: [one session later (D+2 for the slice), 2x and 3x cost, yearly rebalancing (hunt H5)]
 datasets:
   source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception), plus the Ken French MOM factor and the CPI
-  tickers: [SPYSIM, CASHX, RSSTSIM, GDESIM, GLDSIM, ZROZSIM, TLTSIM, TMFSIM, VBRSIM, UPROSIM, SSOSIM, TQQQSIM, TECLSIM, QQQSIM, XLKSIM, IEFSIM, VXUSSIM, DBMFSIM, KMLMSIM, "ZROZSIM?L=2", RSST, GDE, ZROZ, AVUV, SPMO, UPRO, SSO, TMF, TQQQ, TECL, IEF, MATE, JPFP, DBMF, KMLM, VXUS, VT]
+  tickers: [SPYSIM, CASHX, RSSTSIM, GDESIM, GLDSIM, ZROZSIM, TLTSIM, TMFSIM, VBRSIM, UPROSIM, SSOSIM, TQQQSIM, TECLSIM, QQQSIM, XLKSIM, IEFSIM, VXUSSIM, DBMFSIM, KMLMSIM, "ZROZSIM?L=2", RSST, GDE, ZROZ, AVUV, SPMO, UPRO, SSO, TMF, TQQQ, TECL, IEF, MATE, JPFP, DBMF, KMLM, VXUS, VTISIM, VT]
   factors: [{kind: factor, name: MOM}, {kind: indicator, name: CPIAUCSL}]
   start: 1999-12-31             # the first session every fund series exists (RSSTSIM's base day); the end is the last session they share, 2026-11-27
   fund_history:                 # measured before the first run (load_prices): first and last date and rows
