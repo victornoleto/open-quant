@@ -25,3 +25,5 @@ date,family,study,n_configs,source
 2026-12-08,leveraged-sleeve-signal,013-return-stacking-part2,162,meta.yaml
 2026-12-08,leveraged-sleeve-signal,014-sma200-band-overfit,762970,meta.yaml
 2026-12-08,leveraged-sleeve-signal,legacy rotation-band-overfit sector grids X1-X4 (post-hoc; only the three rules and the held fund per pair rebuilt),305184,quantlab studies/etf/rotation-band-overfit (not rebuilt: the 76296-cell grids of SMH-USD SMH-SOXL XLK-TECL VGT-TECL)
+2026-12-09,stack-final-portfolio,015-return-stacking-final-portfolio,25,meta.yaml
+2026-12-09,stack-final-portfolio,legacy overnight hunt (the 104 trials less the 13 cells rebuilt in study 015),91,quantlab studies/etf/ overnight clone hunt (not rebuilt: hunt cells H9 H10 H12 H16 H17 and the other cells of each grid)

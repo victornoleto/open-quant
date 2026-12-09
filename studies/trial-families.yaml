@@ -92,3 +92,11 @@ leveraged-sleeve-signal:
     than T-bills, and the exit into IEF is at least as good as T-bills.
   differs_from: return-stacking-mix-search (a leveraged sleeve and a moving-average signal, not static weights over the same five funds; a separate family keeps the counts of studies 003 to 012 unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
+stack-final-portfolio:
+  opened: 2026-12-09
+  hypothesis: >
+    The portfolio the post runs (30 RSST + 15 JPFP / 35 GDE / a 20% SMA200 +-2% slice, UPRO / IEF) beats SPY after the 15% tax, each of the twelve decisions that led
+    to it holds or ties under one bar for all of them (none is undone by an alternative), and with every trial of the four-post series counted the edge over SPY is
+    not statistically established.
+  differs_from: leveraged-sleeve-signal (it chooses the weights, the vehicles and the hunt cells of the assembled portfolio and judges every decision under one bar, not the signal of the slice; a separate family keeps the counts of studies 003 to 014 unchanged)
+  power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
