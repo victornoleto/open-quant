@@ -166,8 +166,8 @@ def codes(R: np.ndarray) -> dict:
 # ---- the account ----------------------------------------------------------------------------------------------------
 
 def _snap(V, basis, realized):
-    """(the wealth as the engine of study 013 reads it, the liquidated wealth: the 15% tax also on the gain not yet realised)."""
-    return V - TAX * np.maximum(realized, 0), V - TAX * np.maximum(realized + V - basis, 0)
+    """(the wealth as the engine of study 013 reads it, the liquidated wealth: the 15% tax also on the gain not yet realised), both floored at zero: a position that collapsed after a gain was realised owes more tax than it has left."""
+    return np.maximum(V - TAX * np.maximum(realized, 0), 0.0), np.maximum(V - TAX * np.maximum(realized + V - basis, 0), 0.0)     # the account cannot go below zero
 
 
 def run_single(R: np.ndarray, code: np.ndarray, marks, *, newyear=None, contrib: float = 0.0, every: int = STEP, bench: np.ndarray | None = None, keep: bool = False, cost: float = COST) -> dict:
@@ -194,8 +194,8 @@ def run_single(R: np.ndarray, code: np.ndarray, marks, *, newyear=None, contrib:
         V = V * (1.0 + R[ar, WARM + d, cur])
         m = ny[..., d]
         if np.any(m):
-            due = TAX * np.maximum(realized, 0)
-            f = due / V
+            due = np.minimum(TAX * np.maximum(realized, 0), V)      # the pro rata sale cannot sell more than the position
+            f = np.divide(due, V, out=np.zeros_like(due), where=V > 0)
             realized = np.where(m, f * (V - basis), realized)
             basis = np.where(m, basis * (1.0 - f), basis)
             V = np.where(m, V - due, V)
@@ -238,7 +238,7 @@ def run_mix(R: np.ndarray, assets, w, marks, *, newyear=None, contrib: float = 0
         H = H * (1.0 + R[:, WARM + d, assets])
         m = ny[..., d]
         if np.any(m):
-            f = (TAX * np.maximum(realized, 0) / H.sum(1))[:, None]
+            f = (np.minimum(TAX * np.maximum(realized, 0) / H.sum(1), 1.0))[:, None]
             mm = np.reshape(m, (-1, 1)) if np.ndim(m) else m
             realized = np.where(m, (f * (H - basis)).sum(1), realized)
             basis, H = np.where(mm, basis * (1.0 - f), basis), np.where(mm, H * (1.0 - f), H)
@@ -310,7 +310,7 @@ def _stats(res: dict, s: str, years: int, contrib: float, dates, invested: float
     deep = mdd < -0.8
     out = {"p_beat_x1": float((w > b1).mean()), "p_beat_spy": float((w > bs).mean()), "ratio_median": float(np.median(q)), "ratio_mean": float(q.mean()), "ratio_p05": float(np.quantile(q, 0.05)),
            "ratio_p01": float(np.quantile(q, 0.01)), "ratio_min": float(q.min()), "ratio_max": float(q.max()), "p_below_invested": float((w < invested).mean()), "wealth_median": float(np.median(w)),
-           "wealth_p05": float(np.quantile(w, 0.05)), "raw_growth_median": float(np.median(np.log(res[s]["raw"])) / years) if not contrib else None, "cagr_median": float(np.median(w) ** (1.0 / years) - 1.0) if not contrib else None, "mdd_median": float(np.median(mdd)), "mdd_worst": float(mdd.min()),
+           "wealth_p05": float(np.quantile(w, 0.05)), "raw_growth_median": float(np.log(np.median(res[s]["raw"])) / years) if not contrib else None, "cagr_median": float(np.median(w) ** (1.0 / years) - 1.0) if not contrib else None, "mdd_median": float(np.median(mdd)), "mdd_worst": float(mdd.min()),
            "p_mdd_80": float(deep.mean()), "p_mdd_90": float((mdd < -0.9).mean()), "p_mdd_99": float((mdd < -0.99).mean()), "n_mdd_80": int(deep.sum()),
            "p_beat_x1_given_mdd_80": float((w > b1)[deep].mean()) if deep.any() else None, "years_below_median": float(np.median(below)), "years_below_p95": float(np.quantile(below, 0.95)),
            "years_below_max": float(below.max())}

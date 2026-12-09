@@ -179,6 +179,24 @@ def test_the_tax_of_a_year_is_paid_on_the_first_session_of_the_next_and_a_loss_d
     assert out2["nav"][0][200] == pytest.approx(nav[200])     # the same payment: the later loss is not carried back
 
 
+def test_the_tax_due_never_exceeds_the_wealth_and_the_wealth_is_never_negative():
+    # a gain realised by a sale, then the asset held collapses: the tax due on the year's gain is more than what is left
+    n = C.WARM + 300
+    R = np.zeros((1, n, 6))
+    R[0, C.WARM + 1, C.X3] = 1.0                               # +100% in session 1
+    R[0, C.WARM + 60, C.IEF] = -1.0                            # the position is wiped out after the sale into IEF
+    code = np.full((1, n), C.IEF, np.int8)
+    code[0, C.WARM - 1:C.WARM + 10] = C.X3                    # X3 for the first sessions, then sold
+    ny = np.zeros(300, bool)
+    ny[200] = True
+    with np.errstate(all="raise"):                            # a wealth of exactly zero must not divide by itself
+        out = C.run_single(R, code, [250], newyear=ny, keep=True)
+    assert (out["nav"][0] >= 0).all()
+    assert out[250]["raw"][0] >= 0 and out[250]["liq"][0] >= 0
+    raw, liq = C._snap(np.array([0.01]), np.array([1.0]), np.array([2.0]))
+    assert raw[0] == 0.0 and liq[0] == 0.0                     # the account cannot go below zero
+
+
 def test_a_switch_trades_one_session_after_the_decision_and_costs_both_sides():
     n = C.WARM + 20
     R = np.zeros((1, n, 6))
