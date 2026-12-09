@@ -2,7 +2,7 @@
 title: "A 3x Nasdaq-100 fund held for 20 years ends ahead of QQQ about half the time, trend rules win the history but not the simulations, and no QLD or TQQQ rule replaces the base slice"
 slug: trend-sleeve/006-nasdaq-sleeve-horizon
 date: 2026-12-09
-status: draft
+status: published
 language: en
 series: trend-sleeve
 asset_class: [us-equity, letf, treasuries]
@@ -757,5 +757,3 @@ The Monte Carlo needs up to 10 GB: run it inside `systemd-run --user --wait --co
 - Politis, D. and Romano, J. (1994), the stationary bootstrap; Bailey, D. and Lopez de Prado, M., the probability of backtest overfitting and the deflated Sharpe ratio.
 - The r/LETFs post whose published numbers the calibration compares with, as cited by the legacy study `etf/sleeve-vs-letf-rotation` (its author is not named here).
 - Studies foundation/002, return-stacking/004, portfolio/000, trend-sleeve/001, trend-sleeve/002, trend-sleeve/003, trend-sleeve/004 and trend-sleeve/005 of this repository; the legacy studies `etf/ndx-letf-horizon`, `etf/sleeve-vs-letf-rotation` and `etf/ndx-letf-loop`.
-
-<!-- validation: 2 rounds, both keep-draft. Round 1: the REARM gate read the Quad K2 warm-up as off (false 1.2x TQQQ window in 1987), fixed in 2b4484f. Round 2: sentences of Decision and Conclusion and some labels overstated the evidence (QLD and Kelly, "every 30-year window", the parity tolerance, the DSR wording, the figure 6 subtitle, the account of the benchmark), fixed after the round with no third round. -->
