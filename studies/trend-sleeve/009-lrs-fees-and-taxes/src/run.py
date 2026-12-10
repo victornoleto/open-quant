@@ -481,7 +481,7 @@ def figures(s: dict, curves: dict) -> None:
     frame = frame.groupby(first + ((frame.index - first) // 5) * 5).sum()
     frame.index = [f"{y}-{y + 4}" for y in frame.index]
     charts.save(charts.bar(frame / 1e6, title="Tax paid by LRS, five-year blocks (US$ million)", value_format="{:.1f}", y_title="US$ million",
-                           subtitle="Main window; US = lot report (FIFO, 24% short, 15% long) with each year scaled to the tax paid; BR = Law 14,754 paid in dollars"), ASSETS / "fig03-tax-by-year.png")
+                           subtitle="Main window; US = lot report (FIFO, 24% short, 15% long) with every year scaled by one factor so the total is the tax paid; BR = Law 14,754 paid in dollars"), ASSETS / "fig03-tax-by-year.png")
     rk = pd.DataFrame(s["ranking"]["cells"])
     rk["label"] = ""
     charts.save(charts.scatter(rk.assign(x=rk["cagr"] * 100, y=rk["cagr_br"] * 100), x="x", y="y", label="label", title="The 132 settings: gross CAGR against CAGR taxed in BRL",

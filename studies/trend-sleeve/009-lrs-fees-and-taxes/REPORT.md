@@ -79,12 +79,12 @@ The figure plots LRS at D+1 with the Brazilian regime liquidated against the pos
 
 ## Brazil in reais against the US by lot
 
-Base case, `main` window 1968-2026, D+1, 5 bps a side, liquidated at the end (the `br_usd` line is the liquidated 14.15%; the 14.19% quoted under Regimes is its net curve without liquidation). The maximum drawdown and Sharpe are of the curve net of the tax already paid.
+Base case, `main` window 1968-2026, D+1, 5 bps a side, liquidated at the end (the `br_usd` line is the liquidated 14.15%; on its net curve without liquidation, as defined under Regimes, it is 14.19%). The maximum drawdown and Sharpe are of the curve net of the tax already paid.
 
 | series | regime | CAGR taxed | drag (pp) | final value (US$) | max drawdown | Sharpe |
 |---|---|---|---|---|---|---|
 | LRS | gross | 15.70% | | 51.8 M | −81.8% | 0.47 |
-| LRS | Brazil in dollars (`br_usd`) | 14.15% | 1.55 | | −83.2% | 0.43 |
+| LRS | Brazil in dollars (`br_usd`) | 14.15% | 1.54 | | −83.2% | 0.43 |
 | LRS | Brazil in reais (`br`) | 13.99% | 1.71 | 21.6 M | −83.2% | 0.43 |
 | LRS | US 24% / 15% | 14.12% | 1.57 | 23.2 M | −83.2% | 0.43 |
 | LRS | US 40.8% / 23.8% | 13.14% | 2.55 | 14.0 M | −84.0% | 0.41 |
@@ -96,7 +96,7 @@ Base case, `main` window 1968-2026, D+1, 5 bps a side, liquidated at the end (th
 | SSO/ZROZ/GLD | Brazil in reais | 11.09% | 1.04 | 4.77 M | −47.6% | 0.43 |
 | SSO/ZROZ/GLD | US 24% / 15% | 11.20% | 1.02 | | −46.4% | 0.43 |
 
-- **The tax is a tenth of the CAGR.** LRS pays 1.71 of 15.70 points in Brazil, a total of US$ 4.5 M of tax in 40 of the 59 years (US$ 4.4 M in 24 of them in the US; the two totals are not on the same base: the Brazilian one is the tax paid up to the last session, the US one includes the tax on the final liquidation), and it is the late years that pay: US$ 2.3 M of the Brazilian total falls in 2025-26 (figure 3). Counting the tax paid out of the portfolio, the final value is 58% below gross in Brazil and 55% in the US, and the median over the 26 windows of 31 years is 37% and 35% (the post's own: 47%).
+- **The tax is a tenth of the CAGR.** LRS pays 1.71 of 15.70 points in Brazil, a total of US$ 4.5 M of tax in 40 of the 59 years (US$ 4.4 M in 24 of them in the US; the two totals are not on the same base: the Brazilian one counts every year's tax, 2026's still due included, but not the tax on the unrealized gain at the end; the US one includes it), and it is the late years that pay: US$ 2.3 M of the Brazilian total falls in 2025-26 (figure 3 shows the 2023-2027 block, US$ 2.4 M). Counting the tax paid out of the portfolio, the final value is 58% below gross in Brazil and 55% in the US, and the median over the 26 windows of 31 years is 37% and 35% (the post's own: 47%).
 - **The comparators pay too, and less.** SPY loses 0.31 points once its gain is liquidated (the post compared against untaxed SPY); SSO/ZROZ/GLD loses 1.04, most likely because its yearly rebalance realizes gains. LRS's lead over them narrows from 5.0 points over SPY and 3.6 over SSO/ZROZ/GLD (gross, `main`) to 3.6 and 2.9 (all taxed alike).
 - **At 30% the lead survives, at the US top bracket too.** Brazil at 30%: LRS 12.11% against SPY 10.05% and SSO/ZROZ/GLD 9.89%.
 - **The exchange rate is a small extra cost.** With the PTAX the Brazilian regime costs LRS 0.17 points more than the same 15% in dollars on `main` (0.16 on `post58`, 0.35 on `post30`), the Gayed rule 0.28 (0.28 and 0.58): the base of the tax moves with the real, and the tax is paid back in dollars.
