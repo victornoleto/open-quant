@@ -1,0 +1,189 @@
+slug: portfolio/002-core-plus-m4ux
+kind: study
+registered: 2026-12-10          # written and committed before any simulation of the account; only the dates and counts of the series were read
+question: >
+  The portfolio in use is one account: 70% in a return-stacked core (55% GDE / 45% RSST, bought once and never sold to rebalance) and 30% in the M4UX sleeve (study composer/001), a 5 percentage point band between the two sides,
+  a monthly contribution to the side below its target, and one 15% tax on the realized result of the two sides together (tools 9 and 10 of the queue: `oq_tools.tactical.core_sleeve`). Rebuilt on the market store with every configuration
+  counted: (A) does the sleeve improve the core alone, after tax, in return, Sharpe and drawdown, on a 1988 start with simulated history and on the real ETFs since 2011; (B) how much sleeve, from 0% to 100%, and what shape does the
+  drawdown take; (C) which transfer and contribution rules matter (none, annual, band, fixed or shortfall contribution, selling GDE against RSST); (D) does the gain survive when the sleeve's historical edge is taken away (a Monte Carlo
+  that resamples both sides together); (E) the risk the sleeve adds, the rolling 10-year windows, the single tax and the robustness (the 7 gates, costs 2x and 3x, one more session of delay, the same close, entry dates, crashes, the window after
+  the trees' last edit). The sleeve is the product of the search of the family `composer-catalog-decay`, so the gates deflate by the family.
+hypotheses:
+  H1: >
+    The sleeve improves the core: the 30% account (base rule) against the core alone (0%), both after the single tax, has an IRR at least 3.0 points a year higher, a Sharpe at least 0.08 higher and a maximum drawdown (of the time-weighted curve)
+    not deeper by more than 2 points, on the long panel (1988) and on the real panel (2011) (the legacy with the tax: 20.9% against 14.6%, 0.80 against 0.64, -35% against -47%; 2011: 22.1% against 16.5%, 0.97 against 0.77, -32% against -34%).
+  H2: >
+    The drawdown is U-shaped: across the sweep of the sleeve share on the long panel (0% to 100%, steps of 10%), the smallest maximum drawdown is at a share between 10% and 40%, and the drawdown at 100% is at least 10 points deeper than that
+    minimum (the legacy: minimum at 20%, -34%; 100%: -60%).
+  H3: >
+    The return rises with the share: the IRR is strictly increasing from 0% to 100% on the long panel (the legacy: about +1.9 points for each 10 points of share).
+  H4: >
+    The legacy's acceptance bootstrap holds for the 30% sleeve: a paired stationary bootstrap of the daily returns of the time-weighted curves (30% against 0%, long panel, 2,000 resamples, mean block 20, seed 0, the same indices for both) has
+    P(improves) of at least 0.70, with improves = (delta Sharpe > 0.02 and delta drawdown >= 0) or (delta drawdown > 0.01 and delta Sharpe >= 0) (the legacy: 62%, which did not pass).
+  H5: >
+    The transfer rule matters, the contribution rule does not (30%, long panel): (a) with no transfer (shortfall contribution) the sleeve's share goes above 60% at some session after the first month (the legacy: mean 74%, maximum 100%); (b) the IRR
+    of shortfall + band 5 points and of fixed + band 5 points differ by at most 0.5 points; (c) the IRR of the band and of the annual transfer (both shortfall) differ by at most 1.0 point; (d) selling GDE against RSST (the core rebalanced at 5 points)
+    pays at least 20% more tax in total than the base rule and does not raise the IRR (the legacy: +40% tax).
+  H6: >
+    The gain depends on the sleeve's historical edge: in the joint Monte Carlo (long panel, 3,000 paths of 10 years, the daily returns of the core alone and of the sleeve alone resampled together) the 30% account beats the core alone in at least
+    90% of the paths with the historical edge and in at most 50% with the edge taken away (the sleeve's mean daily return set to the core's); half the edge is read as a description (the legacy 06: 98%, 43% and 82%).
+  H7: >
+    The sleeve is a large share of the risk and diversifies where it matters: at a 30% share the sleeve accounts for at least 30% of the variance of the two-sided portfolio, and its correlation with the core on the core's worst 5% of days is lower than
+    on all days (the legacy: 28% at 20%; 0.13 against 0.56).
+  H8: >
+    In the rolling 10-year windows (29 starts, the first session of January from 1988 to 2016, long panel, each window its own simulation) the 30% account has a higher IRR than the core alone in at least 90% of the windows (the legacy: 100%).
+  H9: >
+    The gates: the 30% account (time-weighted net curve, real panel, as the M4UX's own gate in composer/001) passes fewer than 5 of the 5 required gates at the n of its trial family (the sleeve was chosen inside that family).
+  H10: >
+    The single tax costs little and the sleeve costs more of it: at 30% (long panel) the IRR without the tax less the IRR with it is at most 3.0 points a year and is larger than the same difference of the core alone.
+family: composer-catalog-decay
+n_trials: 18
+n_trials_note: >
+  Every account simulated and looked at counts: 11 shares of the sleeve (0% to 100%, the base rule; the 30% one is the portfolio in use, counted once here) and 7 rules at 30% (fixed + never, shortfall + never, fixed + annual, shortfall + annual,
+  fixed + band 5, shortfall + band 10, shortfall + band 5 with the core rebalanced at 5 points): 18 in all. The sleeve is the M4UX, picked among the 2,699 trees and the 242 configurations the family `composer-catalog-decay` already counts, so the 18 enter
+  that family and the gates deflate by its cumulative n at the snapshot of this study's ledger row (2,941 + 18 = 2,959). The deflated Sharpe at n = 18 (this study's own accounts) is a description only, with no bar, and does not change H9. Not trials
+  (nothing is chosen from them): the four entry dates, the 29 rolling windows, the crashes, the window after the trees' last edit, costs 2x and 3x, one more session of delay, the same close, the gross against net reading, the Monte Carlo scenarios,
+  the risk split, the benchmarks (QQQ and SPY with the same contribution) and the sweep without tax run only for parity with the legacy.
+configs:                        # 18; every one is `simulate_account` with the account parameters below, except what the row changes
+  S_share_sweep: {count: 11, target: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], rule: "shortfall contribution + band 5 points"}
+  R_rules_at_30:
+    - {key: "fixed+never", contrib_mode: fixed, transfer: never}
+    - {key: "shortfall+never", contrib_mode: shortfall, transfer: never}
+    - {key: "fixed+annual", contrib_mode: fixed, transfer: annual}
+    - {key: "shortfall+annual", contrib_mode: shortfall, transfer: annual}
+    - {key: "fixed+band5", contrib_mode: fixed, transfer: band, band: 0.05}
+    - {key: "shortfall+band10", contrib_mode: shortfall, transfer: band, band: 0.10}
+    - {key: "shortfall+band5+core5", contrib_mode: shortfall, transfer: band, band: 0.05, core_band: 0.05}
+  portfolio_in_use: "S 0.3: shortfall + band 5 points, no core band (counted once, in S)"
+  counts: {S: 11, R: 7, total: 18}
+power:                          # oq_tools.validation.power.p_pass(years=15.7, sharpe=0.97, trials=2959)
+  p_pass_required_gates: 0.001  # table cell: 10 years, Sharpe 0.8, n 100,000 (the lookup clamps years and Sharpe down and n up to the table)
+  expected_sharpe: 0.97         # the legacy's Sharpe of the 30% account on the real ETFs since 2011 (report 03, section 3)
+account:
+  core: {GDE: 0.55, RSST: 0.45}   # bought at the close of the first session, normalized to 1, never sold except in the configuration with `core_band`
+  target: 0.30
+  transfer: band
+  band: 0.05
+  contrib: 1000                  # per month, on the first session of the month
+  contrib_mode: shortfall        # split by how far each bucket is below its target value after the money comes in
+  core_band: null
+  exec: next_open                # the sleeve's orders; the core trades only at the close
+  cost: 0.0005                   # 5 bps a side
+  min_change: 0.05
+  tax_rate: 0.15                 # one tax on the realized result of the two sides together, no loss carried
+  initial: 10000
+  tool: "oq_tools.tactical.core_sleeve.simulate_account"
+sleeve:
+  source: "the M4UX of study composer/001, `m4ux_weights(mix(RW), C)` loaded from that study's files (its `core` and `run` modules), never copied and never edited; the trees are read by that study's store ids through `oq_data.store`; columns TQQQ, PSQ, ZROZ, BIL"
+  why_weights: "the sleeve enters the account as daily target weights (not as a curve, tool 10), so the cost and the tax of the M4UX's own orders are inside the account"
+core:
+  source: "study return-stacking/000's `build_funds(px, er_pre, rsst='long')` loaded from its file; only the GDE and RSST columns: the real fund from its launch (GDE 2022-03-17, RSST 2023-09-06) spliced by returns onto GDESIM and, for RSST, RSSTSIM (from 1999-12-31) and before it study static-leverage/002's proxy (SPY + KMLM - cash less 0.99% a year, KMLMSIM from 1987-12-31)"
+  er_pre: "study return-stacking/000's `er_rules` (GDE 0.0, ZROZ 0.0 measured: the simulated series already carry the fee)"
+benchmark: "the core alone (target 0); QQQ and SPY held as the core of the same account with the same contribution and tax (QQQSIM and SPYSIM on the long panel, the real ETFs on the real panel)"
+bars:
+  h1: {delta_irr_min: 0.03, delta_sharpe_min: 0.08, dd_deeper_max: 0.02, panels: [long, real]}
+  h2: {min_share_range: [0.1, 0.4], dd_gap_min: 0.10}
+  h3: {strictly_increasing: true, shares: 11}
+  h4: {p_min: 0.70, improves: "(delta Sharpe > 0.02 and delta drawdown >= 0) or (delta drawdown > 0.01 and delta Sharpe >= 0)"}
+  h5: {share_above: 0.60, irr_fixed_vs_shortfall_max: 0.005, irr_band_vs_annual_max: 0.010, core_band_tax_ratio_min: 1.2, core_band_irr_gain_max: 0.0}
+  h6: {p_hist_min: 0.90, p_no_edge_max: 0.50, share: 0.30}
+  h7: {risk_share_min: 0.30, share: 0.30, corr_worst5_below_corr: true}
+  h8: {win_share_min: 0.90, windows: 29}
+  h9: {max_passed_required: 4}
+  h10: {gap_max: 0.03, larger_than_core: true}
+bootstrap:
+  acceptance: {resamples: 2000, kind: stationary, block_mean: 20, seed: 0, same_indices_for_both: true, series: "daily returns of the time-weighted net curve (`AccountRun.unit`) and CASHX's daily return", statistic: "the share of resamples in which `improves` holds on the resampled Sharpe and drawdown"}
+monte_carlo:
+  tool: "oq_tools.tactical.core_sleeve.joint_bootstrap"
+  paths: 3000
+  years: [10, 20]               # 10 years carries the bars; 20 years is descriptive
+  block: 20
+  band: 0.05
+  initial: 10000
+  contrib: 1000
+  every: 21
+  seed: 0
+  shares: [0.0, 0.1, 0.2, 0.3, 0.5, 1.0]
+  core_returns: "daily returns of the `unit` net of the core alone (target 0, no contribution), long panel"
+  sleeve_returns: "daily returns of the `unit` net of the sleeve alone (target 1, no contribution), long panel"
+  scenarios: {historical: "shift 0", half_edge: "shift = half of the mean daily (sleeve - core)", no_edge: "shift = the mean daily (sleeve - core)"}
+risk_split: {tool: "oq_tools.tactical.core_sleeve.risk_split", share: 0.30, series: "the same core and sleeve daily returns"}
+windows:
+  long_start: 1988-01-04
+  start: 2011-02-23             # the real panel's start, composer/001's
+  end: 2026-11-06               # the last session BIL and SHY share (composer/001's end); nothing is synced
+  starts: {1988: 1988-01-04, 2000: 2000-01-03, 2011: 2011-02-23, 2019: 2019-01-02}   # descriptive; 1988 and 2000 on the long panel, 2011 and 2019 on the real one
+  rolling_10y: "the first session of January of each year 1988 to 2016 (29 windows), each to the last session before the same date 10 years later; each window is its own simulation on the long panel"
+  rolling_shares: [0.0, 0.1, 0.2, 0.3, 0.5, 1.0]
+  crashes: {"1990": [1990-07-16, 1990-10-11], "1998": [1998-07-17, 1998-10-08], "2000-02": [2000-03-24, 2002-10-09], "2007-09": [2007-10-09, 2009-03-09], "2018": [2018-09-20, 2018-12-24], "covid": [2020-02-19, 2020-03-23], "2022": [2021-11-19, 2022-12-28], "2025": [2025-02-19, 2025-04-08]}   # peak to trough of the S&P 500, the legacy's
+  post_edit_start: 2023-10-10   # the session after the last edit of the four trees (composer/001), descriptive
+  each_window_is_its_own_simulation: "the account and the tax restart in each window"
+metrics:
+  unit: "`AccountRun.unit` (time-weighted: contributions are not returns), net of the single tax"
+  irr: "`AccountRun.irr()`, the yearly internal rate of the investor's cash flows, liquidated at the end after the tax on the unrealized gain"
+  cagr: "the unit curve annualised on 252 sessions"
+  sharpe: "`oq_tools.validation.sharpe.sharpe` of the unit's daily return less CASHX's"
+  max_drawdown: "of the unit curve"
+  worst_year: "the worst calendar-year return of the unit curve among the years with at least 200 sessions in the window"
+  share: "the sleeve's share of the account (`AccountRun.share`): minimum, maximum and mean after the first 21 sessions"
+  transfers_per_year: "rows of `AccountRun.transfers` over the years of the window"
+  tax_total: "the sum of `taxes.tax` over every year of the run (the last year's pending tax included), without the tax on the unrealized gain at liquidation"
+  tax_drag: "IRR of the gross run less the IRR of the net run"
+robustness:
+  gates: "the 7 gates (`run_gates`; the five required and `oos_block`, `forward_stress`) on the 30% account's net unit curve, real panel; `rerun(mult)` is the same account at cost x mult; the PBO matrix is the 18 configurations' daily net unit returns on the real window"
+  costs: {multipliers: [2, 3], shares: [0.0, 0.3, 1.0], panels: [long, real]}
+  d_plus_1: "the sleeve's target weights of the previous session (shift 1), next open"
+  same_close: "exec=close (the sleeve's order at the signal's own close)"
+  entry_dates: {shares: [0.0, 0.1, 0.2, 0.3], read: "IRR, Sharpe, maximum drawdown, worst year and the share's range"}
+  crashes: "the unit curve's return over each crash window, from the full runs, for shares 0, 10, 20, 30, 50 and 100%"
+  post_edit: {from: 2023-10-10, shares: [0.0, 0.3, 1.0], panel: real, read: descriptive}
+  relative: "`oq_tools.core.relative` (relative equity, 5-year windows, telltale) of the 30% account over the core alone, over QQQ and over SPY, all with the same contribution and tax"
+  identities:
+    i: "target 1, no contribution, real panel: the account's net equity is the M4UX's net equity of composer/001 (`c1.run`, 5 bps, next open, 15% tax) to 1e-9 relative"
+    ii: "target 0, no contribution, no tax and no cost: the account is the 55/45 bought-and-held GDE and RSST (drift) to 1e-12 relative"
+validation:
+  pbo: {}
+  dsr: {family: composer-catalog-decay, ledger_rows: 46}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "the 30% account's net unit curve (the gates read the curve after the tax)"
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]                # 10 and 15 bps
+tax:
+  rate: 0.15                    # Brazilian rule of the legacy: one tax on the net realized result of the two sides together, paid on the first session of the next year, no loss carried
+  carry_loss: false
+  one_tax_on_the_sum: true
+execution:
+  base: "the sleeve: signal at the close of t, order at the open of t+1 (`next_open`), only when a weight moves by more than 5 points; the long panel has no opens, so the order of the next open is the previous close, that is the close of the signal day (optimistic, as in composer/001); the core: bought at the close of the first session and never traded"
+  robustness: "one more session of delay (D+1) and the same close"
+datasets:
+  source: "`oq_data.store` through `oq_tools.core.backtest.load_prices` for the core (study return-stacking/000's tickers) and composer/001's panels for the sleeve (`oq_tools.tactical.symphony.prices` for the real ETFs, `oq_tools.core.tickers.series` for the simulated ones); nothing is synced and nothing is written to the database"
+  core_tickers: [SPYSIM, IEFSIM, GLDSIM, GDESIM, ZROZSIM, TMFSIM, SSOSIM, UPROSIM, KMLMSIM, DBMFSIM, RSSTSIM, CASHX, EFFRX, NTSX, GDE, RSST, ZROZ]
+  series_dates:                 # read before the first run (dates and counts only)
+    core: {GDESIM: [1968-04-01, 2026-11-27, 14763], RSSTSIM: [1999-12-31, 2026-11-27, 6768], KMLMSIM: [1987-12-31, 2026-11-30, 9802], GDE: [2022-03-17, 2026-11-27, 1180], RSST: [2023-09-06, 2026-11-27, 811]}
+    funds: {GDE: [1968-04-01, 2026-11-27, 14763], RSST: [1987-12-31, 2026-11-27, 9801]}
+    real_panel: {TQQQ: [2010-02-11, 2026-11-06, 4211], PSQ: [2006-06-21, 2026-11-06, 5128], ZROZ: [2009-11-04, 2026-11-06, 4278], BIL: [2007-05-30, 2026-11-06, 4893]}
+    long_panel: {sleeve_columns: [1986-12-11, 2026-11-06, 10053]}
+    windows_checked: "1988-01-04 to 2026-11-06 (9,786 sessions, long) and 2011-02-23 to 2026-11-06 (3,951 sessions, real) have no missing close or open in any account column, core or sleeve"
+  core_beyond_the_window: "the core's funds end 2026-11-27 and the sleeve's real ETFs BIL and SHY end 2026-11-06: the account ends at the sleeve's end"
+origin_post: null               # no post: the legacy study only
+origin_studies: [composer/001-blend4-to-m4ux, return-stacking/000-return-stacked-core]
+legacy_paths:
+  - tactical-backtester reports/03-core-portfolio-m4ux.md
+  - tactical-backtester reports/06-final-portfolio.md
+  - tactical-backtester scripts/portfolio (portfolio_m4ux.py, portfolio_m4ux_report.py, final_portfolio.py)
+content_policy: >
+  The sleeve is built from third-party rule trees whose terms forbid public use. Here the sleeve is only "the M4UX of composer/001" (TQQQ, PSQ, ZROZ and BIL, our own assembly); no tree, rule, name, author or parameter of the trees is in any tracked file
+  of this study. The trees are read inside composer/001's code by that study's store ids, and only this study's own account statistics are written.
+out_of_scope:
+  - "the optional bond bucket (IEF, TLT, ZROZ, BND) of the legacy's final report"
+  - "the M4UX-3 and M4UX-2 variants and the four rules as four sleeves (composer/001)"
+  - "the tax on the transfers inside the Monte Carlo (the tool resamples returns already net of each side's tax)"
+  - "loss carried forward (`carry_loss` does not exist in the account)"
+  - "the legacy's RSST v2 reconstruction (the core here is return-stacking/000's)"
+  - "the sleeve as a curve (tool 10) and the strategy-curve asset: the sleeve enters as weights so the cost and tax of its orders are inside the account"

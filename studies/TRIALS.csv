@@ -44,3 +44,4 @@ date,family,study,n_configs,source
 2026-12-09,leveraged-sleeve-signal,legacy octa-vs-ndxdip 50/50 mix (1 configuration),1,quantlab studies/etf/octa-vs-ndxdip (not rebuilt)
 2026-12-09,composer-catalog-decay,composer/000-composer-2000-symphonies,2699,meta.yaml
 2026-12-10,composer-catalog-decay,composer/001-blend4-to-m4ux,242,meta.yaml
+2026-12-10,composer-catalog-decay,portfolio/002-core-plus-m4ux,18,meta.yaml
