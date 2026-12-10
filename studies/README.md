@@ -79,6 +79,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### overfit
 
 - [composer/000 · The better a public symphony's backtest, the worse what came after its last edit: the rebuild reproduces the decay (rank correlation -0.19, 85% beating QQQ before and 27% after), the next open and one session of delay cut the median CAGR from 54% to 39% and 25%, and the best backtest still passes all five gates](composer/000-composer-2000-symphonies/REPORT.md) — draft
+- [composer/001 · One of 242 configurations is accepted for the leveraged Blend 4 (a lower-risk point), the best pure gain fails deflation (p = 0.998), and the move to M4UX adds +0.05 Sharpe that fails in synthetic markets (P = 0.455 against the M4X), two of five required gates and the window after the trees' last edit (0.65 against 0.91)](composer/001-blend4-to-m4ux/REPORT.md) — draft
 
 ## portfolio
 
