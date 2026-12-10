@@ -1,0 +1,5 @@
+cohort,N,T,rc_p,spa_p,best,n_ids
+in_sample,220,3747,0.143,0.164,m6EiC7IVBwPkQ83m2efU,758
+oos_2023,46,980,0.6,0.742,eJJWInrnDAi5LgVdo4Rg,250
+oos_2024,113,730,0.4885,0.58,eJJWInrnDAi5LgVdo4Rg,742
+oos_2025,211,478,0.6975,0.576,eJJWInrnDAi5LgVdo4Rg,1314

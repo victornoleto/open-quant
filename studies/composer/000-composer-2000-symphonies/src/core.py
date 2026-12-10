@@ -179,7 +179,7 @@ def decay_sample(rows: pd.DataFrame, f: dict = SAMPLE) -> pd.Series:
     Duplicates are read among the rows that pass every other filter, and the lowest `symphony_id` stays."""
     keep = ((rows["status"] == "ok") & (rows["years"] >= 5.0) & (rows["n_if"] >= 1) & (rows["open_vol"] >= 0.08)
             & (rows["suspect"] == 0) & (rows["n_after"] >= MIN_AFTER)).fillna(False).to_numpy().copy()
-    key = rows[["open_cagr", "open_sharpe", "open_tpy"]].round(9).astype(str).agg("|".join, axis=1).to_numpy()
+    key = list(zip(*(rows[c].round(9).tolist() for c in ("open_cagr", "open_sharpe", "open_tpy"))))
     seen = set()
     for i in np.argsort(rows["symphony_id"].to_numpy(), kind="stable"):
         if keep[i] and key[i] in seen:
