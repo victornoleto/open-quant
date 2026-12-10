@@ -12,6 +12,9 @@ Rules:
   over time (`Wd`: n × allocations × tickers) and `mode: OPTIMIZE` (`tactical_optimize`) swaps in optimal weights;
 - withdrawals (`sw/pw/swr/pwr_stats_*`, `withdrawal_start_rates`, `withdrawal_surface`) are the backtester's, with
   the LOOP projection when `withdrawal_surface_include`;
+- indicators: Price, SMA, EMA, RSI, Drawdown, T10Y, VIX, VIX3M, Threshold, Value. EMA (`{"type": "EMA", "ticker",
+  "lookback"}`: span n, seeded on the first close, NaN until n closes exist, `oq_tools.signals.trend.ema`) is an
+  open-quant extension: the reference site's tactical tool has no EMA;
 - the rest of the response (stats, charts, tables) is the backtester over the fixed allocations and the strategy,
   without the benchmark in the lists;
 - `signal_charts` and `attribution`: see the functions below.
@@ -41,6 +44,7 @@ import pandas as pd
 
 from oq_tools.core.market import load_indicator
 from oq_tools.core import backtest as bt, sim
+from oq_tools.signals import trend
 from oq_tools.tactical import symphony, tactical_optimize, tactical_ranked as rk, turnover_tax
 from oq_tools.core.validate import reject_unsupported
 from oq_tools.tactical.signal import OPS, rsi
@@ -86,6 +90,8 @@ def indicator(c: dict, ext: dict | None = None) -> pd.Series | float:
             out = (1 - v / v.cummax()) * 100
         elif kind == "SMA":
             out = v.rolling(int(c["lookback"])).mean()
+        elif kind == "EMA":  # open-quant extension: the reference site's tactical tool has no EMA
+            out = trend.ema(v, int(c["lookback"]))
         elif kind == "RSI":
             out = rsi(v, int(c["lookback"]))
         else:
@@ -156,6 +162,7 @@ def price_scale(ticker: str, end: pd.Timestamp) -> float:
 def _label(c: dict) -> str:
     kind, delay = c["type"], c.get("delay")
     base = {"Price": lambda: f"{c['ticker']} Price", "SMA": lambda: f"{c['ticker']} {c['lookback']}D SMA",
+            "EMA": lambda: f"{c['ticker']} {c['lookback']}D EMA",
             "RSI": lambda: f"{c['ticker']} RSI({c['lookback']})", "T10Y": lambda: "10Y Treasury Yield",
             "Drawdown": lambda: f"{c['ticker']} Drawdown", "VIX": lambda: "VIX", "VIX3M": lambda: "VIX 3M", "Threshold": lambda: "Threshold",
             "Value": lambda: "Value"}[kind]()
@@ -167,7 +174,7 @@ def _series(c: dict, index: pd.DatetimeIndex, ext: dict | None = None) -> np.nda
     if isinstance(v, float):
         return np.full(len(index), v)
     out = v.reindex(index).to_numpy()
-    if c["type"] in ("Price", "SMA"):  # in a what-if the scale is the base day's (the future series stays on it)
+    if c["type"] in ("Price", "SMA", "EMA"):  # in a what-if the scale is the base day's (the future series stays on it)
         out = out * price_scale(c["ticker"], ext["base"] if ext else index[-1])
     return out
 

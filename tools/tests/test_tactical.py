@@ -442,3 +442,78 @@ def test_simulate_forwards_the_simulator_options(monkeypatch):
     fx = pd.Series([5.0, 6.0, 6.0, 6.0], index=pd.bdate_range("2020-12-28", periods=4))
     assert tactical.simulate({**body, "tax_rate": 15}, fx=fx).net.liquidation_after_tax == pytest.approx(
         10_000 - 0.15 * 10_000 * (6.0 / 5.0 - 1) * 5.0 / 6.0)
+
+
+# --- EMA indicator and end-of-window liquidation (study trend-sleeve/009) ---------------------------------------------
+
+def test_ema_indicator_is_the_signals_ema_with_label_and_price_scale(monkeypatch):
+    from oq_tools.signals import trend
+
+    closes = pd.Series([100.0, 102.0, 101.0, 105.0, 107.0], index=pd.bdate_range("2020-01-01", periods=5))
+    monkeypatch.setattr(tactical, "ticker_series", lambda t: closes)
+    c = {"type": "EMA", "ticker": "X", "lookback": 3}
+    out = tactical.indicator(c)
+    assert out.equals(trend.ema(closes, 3)) and out.iloc[:2].isna().all() and out.iloc[2:].notna().all()
+    assert tactical.indicator({**c, "delay": 1}).equals(trend.ema(closes, 3).shift(1))
+    assert tactical._label(c) == "X 3D EMA" and tactical._label({**c, "delay": 1}) == "X 3D EMA (lag 1D)"
+    monkeypatch.setattr(tactical, "price_scale", lambda t, end: 2.0)
+    assert tactical._series(c, closes.index)[2:] == pytest.approx(2.0 * trend.ema(closes, 3).to_numpy()[2:])
+
+
+def test_ema_band_signal_runs_through_the_simulator(monkeypatch):
+    closes = pd.Series([100.0, 101, 102, 103, 90, 80, 85, 95, 110, 120], index=pd.bdate_range("2020-01-01", periods=10))
+    monkeypatch.setattr(tactical, "ticker_series", lambda t: closes if t == "S" else pd.Series(1.0, closes.index))
+    monkeypatch.setattr(bt, "load_prices", lambda tickers, window=None: pd.DataFrame(
+        {t: closes if t == "S" else pd.Series(1.0, closes.index) for t in tickers}))
+    body = {"allocations": [_alloc("on", {"S": 100}, ["s"]), _alloc("off", {"Y": 100})], "start_date": "2020-01-01",
+            "end_date": "2030-01-01", "signals": [{"name": "s", "comparison": ">", "tolerance": None,
+                                                   "indicator_1": {"type": "Price", "ticker": "S"},
+                                                   "indicator_2": {"type": "EMA", "ticker": "S", "lookback": 3}}]}
+    got = tactical.signals(body, closes.index)["s"]
+    ema = closes.ewm(span=3, adjust=False).mean()
+    expect = np.where(np.arange(10) < 2, np.nan, (closes > ema).astype(float))
+    assert np.array_equal(got, expect, equal_nan=True)
+
+
+def _liquidation_body(**kw):
+    return {"allocations": SWITCH, "start_date": "2020-01-01", "end_date": "2030-01-01", "trading_cost": 0,
+            "short_term_tax_rate": 24, "long_term_tax_rate": 15, "tax_lot_method": "FIFO", **kw}
+
+
+def test_liquidate_at_end_sells_the_open_lots_on_the_last_session(monkeypatch):
+    from oq_tools.tactical import turnover_tax
+
+    _mock(monkeypatch, {"X": [100.0, 100, 120, 120], "Y": [1.0] * 4}, {"s": [1, 1, 1, 1]})
+    plain = turnover_tax.tactical_report(_liquidation_body())
+    assert plain["turnover_taxes"]["summary"]["estimated_tax"] == 0  # a held position realizes nothing
+    out = turnover_tax.tactical_report(_liquidation_body(liquidate_at_end=True))["turnover_taxes"]
+    sale = out["events"][0]
+    assert (sale["event_type"], sale["date"], sale["term"]) == ("liquidation", "2020-01-06", "short_term")
+    assert sale["realized_gain"] == pytest.approx(2000) and out["summary"]["estimated_tax"] == pytest.approx(480)
+    assert out["unrealized_summary"]["lot_count"] == 0
+    assert out["after_tax_overlay"]["after_tax_ending_value"] == pytest.approx(12_000 - 480)
+
+
+def test_liquidation_uses_the_long_term_rate_and_offsets_a_loss(monkeypatch):
+    from oq_tools.tactical import turnover_tax
+
+    long_run = {"X": [100.0] + [100.0] * 400 + [150.0], "Y": [1.0] * 402}
+    _mock(monkeypatch, long_run, {"s": [1] * 402})
+    out = turnover_tax.tactical_report(_liquidation_body(liquidate_at_end=True))["turnover_taxes"]
+    assert out["events"][0]["term"] == "long_term" and out["summary"]["estimated_tax"] == pytest.approx(0.15 * 5000)
+    # a loss realized by the switch in the same year offsets the gain of the liquidation
+    _mock(monkeypatch, {"X": [100.0, 80, 80, 120, 150], "Y": [1.0] * 5}, {"s": [1, 0, 0, 1, 1]})
+    mixed = turnover_tax.tactical_report(_liquidation_body(liquidate_at_end=True))["turnover_taxes"]["summary"]
+    assert mixed["short_term_loss"] == pytest.approx(-2000) and mixed["short_term_gain"] == pytest.approx(2000)
+    assert mixed["estimated_tax"] == 0
+
+
+@needs_db
+@pytest.mark.parametrize("case", ["turnover_tax_tactical/taxes_fifo", "turnover_tax_tactical/multi_asset"])
+def test_liquidate_at_end_off_leaves_the_report_unchanged(case):
+    from oq_tools.tactical import turnover_tax
+
+    body = snapshot.request(case)
+    dump = lambda r: json.dumps(r, sort_keys=True, default=str)  # noqa: E731
+    assert dump(turnover_tax.tactical_report({**body, "liquidate_at_end": False})) == dump(turnover_tax.tactical_report(body))
+    assert dump(turnover_tax.tactical_report({**body, "liquidate_at_end": True})) != dump(turnover_tax.tactical_report(body))

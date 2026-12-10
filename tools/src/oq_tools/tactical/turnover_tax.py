@@ -8,6 +8,10 @@ Rules:
   cost per share first) and buys a new lot with what comes in. Share = the ticker's total return series;
 - long term: held for more than 365 days;
 - yearly tax on the net short- and long-term gain, with cross offsetting and loss carried forward;
+- `liquidate_at_end` (bool, default False; an open-quant extension): after the last session every lot still open is
+  sold at the last close (`event_type` "liquidation", no trading cost: at 5 bps it is under 0.01 p.p. of CAGR), so the
+  last year's offsetting and `after_tax_overlay` already carry the tax on the unrealized gain. Without it a position
+  that is never sold pays no tax, which flatters buy and hold; off, the output is identical;
 - relative differences of ~1e-4 in tiny trades come from price series rounded to 3 decimals.
 """
 
@@ -302,6 +306,10 @@ def engine(px: pd.DataFrame, port_tickers: list[str], value_series: pd.Series, p
                            "trades": [_trade(t, cw[j], cw[j], cw[j] * amount / before) for j, t in enumerate(tickers)
                                       if cw[j]]})  # only what the allocation in force holds
             trade(d, "cashflow", cw * amount)
+    if body.get("liquidate_at_end"):  # the open lots are sold on the last session, so their tax enters the last year
+        for j, t in enumerate(tickers):
+            for s in lots.sell(t, idx[-1], np.inf, px[t].iloc[-1]):
+                sales.append({**s, "event_type": "liquidation"})
     years = len(idx) / bt.TRADING_DAYS
     cost = body.get("trading_cost", 0) / 100
     sales = [{k: s[k] for k in ("date", "ticker", "event_type", "term", "acquisition_date", "holding_period_days",
