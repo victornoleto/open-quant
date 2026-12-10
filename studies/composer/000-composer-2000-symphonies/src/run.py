@@ -44,6 +44,7 @@ BARS, SEED, WIN = META["bars"], META["seed"], META["windows"]
 CAP = 300                       # seconds per symphony (meta.universe.time_cap)
 ROBUST_CAP = 3600               # seconds per symphony of the robustness battery (a guard, not a rule)
 FIRST_CASE = "baeJiuASyGwMZGYRfQmn"
+NODE_CAP = 2500                 # the post's tree-size cap; the study has none, this only reads the sensitivity to it (added after the first validation round)
 POST_FIRST_START = pd.Timestamp("2016-01-04")    # the first day of the daily bars that only one provider holds
 G: dict = {}                    # state shared with the forked workers (set before the pool starts)
 
@@ -238,7 +239,8 @@ def build_summary(rows: pd.DataFrame, rets: dict, repro: pd.DataFrame, rob: pd.D
                      "decay_sample": len(ds), "paired": len(pp), "floor_2016": int(ok["floor"].sum()),
                      "floor_2016_in_sample": int(ds["floor"].sum()), "median_nodes": float(rows["node_count"].median()),
                      "max_nodes": int(rows["node_count"].max()), "official": len(G["official"]), "workers": workers,
-                     "suspect_dropped": int((ok["suspect"] > 0).sum())}
+                     "suspect_dropped": int((ok["suspect"] > 0).sum()), "nodes_over_cap": int((rows["node_count"] > NODE_CAP).sum()),
+                 "nodes_over_cap_in_sample": int((ds["node_count"] > NODE_CAP).sum())}
     # H1: reproduction (the gap to the official CAGR only in aggregate)
     n_off, r = len(G["official"]), repro
     gap = r["gap"].abs() if len(r) else pd.Series(dtype=float)
@@ -257,6 +259,12 @@ def build_summary(rows: pd.DataFrame, rets: dict, repro: pd.DataFrame, rob: pd.D
                  "median_before": float(pp["sh_before"].median()), "median_after": float(pp["sh_after"].median()),
                  "median_qqq_before": float(pp["q_sh_before"].median()), "median_qqq_after": float(pp["q_sh_after"].median())}
     liq = pp.dropna(subset=["liq_before", "liq_after"])
+    cap = pp[pp["node_count"] <= NODE_CAP]
+    crho, clo, chi = C.spearman_ci(cap["sh_before"], cap["sh_after"], BARS["h2"]["resamples"], BARS["h2"]["seed"])
+    out["cap2500"] = {"n": len(cap), "excluded": len(pp) - len(cap), "rho": crho, "ci_lo": clo, "ci_hi": chi,
+                      "before": share(cap["sh_before"] > cap["q_sh_before"]), "after": share(cap["sh_after"] > cap["q_sh_after"]),
+                      "best": gates["best_before_cap2500"]["symphony_id"], "passed_required": gates["best_before_cap2500"]["passed_required"],
+                      "gates": gates["best_before_cap2500"]["passes"], "dsr_p": gates["best_before_cap2500"]["gates"]["dsr"]["p_value_family"]}
     out["h3"] = {"n_paired": len(pp), "before": share(pp["sh_before"] > pp["q_sh_before"]), "after": share(pp["sh_after"] > pp["q_sh_after"]),
                  "n_decay": len(ds), "after_decay_sample": share(ds["sh_after"] > ds["q_sh_after"]),
                  "liq_before": share(liq["liq_before"] > liq["q_liq_before"]), "liq_after": share(liq["liq_after"] > liq["q_liq_after"]),
@@ -313,6 +321,9 @@ def build_summary(rows: pd.DataFrame, rets: dict, repro: pd.DataFrame, rob: pd.D
                  "share_ge_mean": float(pert["share_ge"].mean()), "share_ge_zero": int((pert["share_ge"] == 0).sum()),
                  "fragility_median": float(pert["fragility"].median()),
                  "spearman_fragility_decay": C.spearman(merged["fragility"], merged["sh_before"] - merged["sh_after"]),
+                 "spearman_fragility_before": C.spearman(merged["fragility"], merged["sh_before"]),
+                 "spearman_fragility_after": C.spearman(merged["fragility"], merged["sh_after"]),
+                 "partial_fragility_decay": C.partial_spearman(merged["fragility"], merged["sh_before"] - merged["sh_after"], merged["sh_before"]),
                  "ablated": len(abl), "dead_share_median": float(abl["dead_share"].median()), "max_abs_delta_median": float(abl["max_abs_delta"].median())}
     out["h10"] = {"sample": len(ok_r), "with_paths": len(syn), "p_median": float(syn["p_gt_qqq"].median()), "p_mean": float(syn["p_gt_qqq"].mean()),
                   "share_p_above_half": share(syn["p_gt_qqq"] > 0.5), "median_sharpe_diff": float(syn["synth_median_diff"].median())}
@@ -392,18 +403,18 @@ def parity_rows(s: dict) -> list[dict]:
         {"cell": "first rebuilt symphony: allocation equal on (sessions)", "post": "99.3% (3,746)", "rebuilt": f"{c['equal']:.1%} ({int(c['sessions']):,})"},
         {"cell": "beats QQQ on Sharpe before / after the last edit", "post": "79% / 31%", "rebuilt": f"{s['h3']['before']:.0%} / {s['h3']['after']:.0%}"},
         {"cell": "Spearman, Sharpe before x after (gross)", "post": "-0.20", "rebuilt": f"{s['h2']['rho']:+.2f}"},
-        {"cell": "Spearman after tax / excess over QQQ", "post": "-0.22 / -0.21", "rebuilt": f"{s['h2']['rho_net']:+.2f} / {s['h2']['rho_excess']:+.2f}"},
-        {"cell": "within edit quarters: weighted Spearman / share negative", "post": "-0.21 / 87%", "rebuilt": f"{s['h2']['within']['weighted_rho']:+.2f} / {s['h2']['within']['share_negative']:.0%}"},
+        {"cell": "Spearman after tax / excess over QQQ", "post": "-0.22 / -0.23 (legacy)", "rebuilt": f"{s['h2']['rho_net']:+.2f} / {s['h2']['rho_excess']:+.2f}"},
+        {"cell": "within edit quarters: weighted Spearman / share negative", "post": "-0.21 / 87% (legacy)", "rebuilt": f"{s['h2']['within']['weighted_rho']:+.2f} / {s['h2']['within']['share_negative']:.0%}"},
         {"cell": "D1 Sharpe before / after / beats QQQ", "post": "0.54 / 0.78 / 42%", "rebuilt": f"{d['D1']['sh_before']:.2f} / {d['D1']['sh_after']:.2f} / {d['D1']['beats_after']:.0%}"},
         {"cell": "D10 Sharpe before / after / beats QQQ", "post": "2.57 / 0.53 / 17%", "rebuilt": f"{d['D10']['sh_before']:.2f} / {d['D10']['sh_after']:.2f} / {d['D10']['beats_after']:.0%}"},
         {"cell": "<= 5 conditions: Sharpe after / beats QQQ", "post": "0.79 / 38%", "rebuilt": f"{bk['<=5']['sh_after']:.2f} / {bk['<=5']['beats_after']:.0%}"},
         {"cell": "61-200 conditions: Sharpe after / beats QQQ", "post": "0.56 / 22%", "rebuilt": f"{bk['61-200']['sh_after']:.2f} / {bk['61-200']['beats_after']:.0%}"},
-        {"cell": "Reality Check / SPA p, in-sample", "post": "0.02 / 0.008", "rebuilt": f"{s['h6']['in_sample']['rc_p']:.3f} / {s['h6']['in_sample']['spa_p']:.3f}"},
+        {"cell": "Reality Check / SPA p, in-sample", "post": "0.02 / 0.008 (the post says 0.02; 0.008 is the legacy's SPA)", "rebuilt": f"{s['h6']['in_sample']['rc_p']:.3f} / {s['h6']['in_sample']['spa_p']:.3f}"},
         {"cell": "Reality Check / SPA p, out of sample 2023, 2024, 2025", "post": "0.90/0.70, 0.77/0.78, 0.67/0.64",
          "rebuilt": ", ".join(f"{s['h6'][k]['rc_p']:.2f}/{s['h6'][k]['spa_p']:.2f}" for k in ("oos_2023", "oos_2024", "oos_2025"))},
         {"cell": "first symphony CAGR: same close / next open / one day late", "post": "44.6% / 34.2% / 15.9%", "rebuilt": f"{c['close_cagr']:.1%} / {c['open_cagr']:.1%} / {c['late_cagr']:.1%}"},
-        {"cell": "first symphony CAGR at the next open with 20 bps a side", "post": "19.1% (28.4% at the same close)", "rebuilt": f"{c['open_cagr_20bps']:.1%}"},
-        {"cell": "first symphony Sharpe after its edit, and QQQ's", "post": "0.48 / 0.58", "rebuilt": f"{c['sh_after']:.2f} / {c['q_sh_after']:.2f}"},
+        {"cell": "first symphony CAGR at the next open with 20 bps a side", "post": "19.1% (28.4% at the same close; the post)", "rebuilt": f"{c['open_cagr_20bps']:.1%}"},
+        {"cell": "first symphony Sharpe after its edit, and QQQ's", "post": "0.48 / 0.58 (legacy)", "rebuilt": f"{c['sh_after']:.2f} / {c['q_sh_after']:.2f}"},
         {"cell": "the next open lowers the Sharpe (share of the sample)", "post": "88% (the legacy)", "rebuilt": f"{s['h7']['open_below_close']:.0%}"},
     ]
 
@@ -434,13 +445,19 @@ def tables(s: dict) -> str:
                                                                           ["mode", "Sharpe", "CAGR", "beats QQQ on Sharpe"], {"Sharpe": "{:.2f}", "CAGR": "{:.1%}", "beats QQQ on Sharpe": "{:.0%}"}),
         "\n## Execution by quintile of trades a year\n", markdown_table(s["h7"]["quintiles"], ["quintile", "n", "trades_year", "close", "open", "late", "lost"], {"trades_year": "{:.1f}", "close": "{:.1%}", "open": "{:.1%}", "late": "{:.1%}", "lost": "{:.1%}"}),
         "\n## Costs\n", markdown_table([{"cost": k, **v} for k, v in sorted(s["costs"].items(), key=lambda kv: int(kv[0][:-3]))], ["cost", "rho", "before_beats_qqq", "after_beats_qqq", "median_cagr", "median_sharpe"], {"rho": "{:+.3f}", "before_beats_qqq": "{:.0%}", "after_beats_qqq": "{:.0%}", "median_cagr": "{:.1%}", "median_sharpe": "{:.2f}"}),
+        "\n## Sensitivity to the post's tree-size cap (descriptive, added after the first validation round)\n",
+        markdown_table([{"measure": k, "value": v} for k, v in [
+            ("trees over 2,500 nodes / in the decay sample", f"{f['nodes_over_cap']} / {f['nodes_over_cap_in_sample']}"), ("symphonies at or under the cap", f"{s['cap2500']['n']:,}"),
+            ("Spearman, Sharpe before x after", f"{s['cap2500']['rho']:+.3f} ({s['cap2500']['ci_lo']:+.3f} to {s['cap2500']['ci_hi']:+.3f})"),
+            ("beats QQQ before / after", f"{s['cap2500']['before']:.1%} / {s['cap2500']['after']:.1%}"), ("best backtest under the cap", f"`{s['cap2500']['best']}`: {s['cap2500']['passed_required']} of 5 required gates, DSR p {s['cap2500']['dsr_p']:.3f}")]],
+                       ["measure", "value"]),
         "\n## Gates on the best backtest and the best after the edit\n"]
     for k in ("best_before", "best_after"):
         g = s["h8"][k]
         t.append(markdown_table([{"gate": n, "passed": g["passes"].get(n)} for n in g["passes"]], ["gate", "passed"]) + f"\n\n{k}: `{g['symphony_id']}`, {g['passed_required']} of 5 required.\n")
     t += ["\n## Robustness (sample of 50)\n", markdown_table([{"measure": k, "value": f"{v:,}" if isinstance(v, int) else f"{v:.3f}"} for k, v in s["h9"].items()] + [{"measure": f"synthetic {k}", "value": f"{v:,}" if isinstance(v, int) else f"{v:.3f}"} for k, v in s["h10"].items()], ["measure", "value"]),
           "\n## Verdicts\n", markdown_table([{"hypothesis": k, "holds": v} for k, v in s["verdicts"].items()], ["hypothesis", "holds"]),
-          "\n## The post against the rebuilt\n", markdown_table(parity_rows(s), ["cell", "post", "rebuilt"])]
+          "\n## The post against the rebuilt\n", markdown_table(parity_rows(s), ["cell", "post", "rebuilt"]).replace("| post |", "| post or legacy |")]
     return "\n".join(t) + "\n"
 
 
@@ -452,8 +469,12 @@ def figures(rows: pd.DataFrame, summary: dict, rob: pd.DataFrame, repro: pd.Data
     sv = lambda fig, name: charts.save(fig, ASSETS / name)  # noqa: E731
     d = pd.DataFrame(summary["h4"]["deciles"]).set_index("decile")
     pts = pp.assign(who=np.where(pp["sh_after"] > pp["q_sh_after"], "beats QQQ after the edit", "trails QQQ after the edit"), tag="")
-    sv(charts.scatter(pts, x="sh_before", y="sh_after", label="tag", color="who", x_title="Sharpe before the last edit", y_title="Sharpe after the last edit",
-                      title="The better the backtest, the worse what came next", subtitle=f"{len(pp):,} symphonies, next-open fills, 5 bps; Spearman {summary['h2']['rho']:+.2f}"), "fig01-decay-scatter.png")
+    lo, hi = np.floor(pp["sh_after"].quantile(0.005) * 2) / 2, np.ceil(pp["sh_after"].quantile(0.995) * 2) / 2
+    clipped = int(((pp["sh_after"] < lo) | (pp["sh_after"] > hi)).sum())
+    fig = charts.scatter(pts, x="sh_before", y="sh_after", label="tag", color="who", x_title="Sharpe before the last edit", y_title="Sharpe after the last edit",
+                         title="The better the backtest, the worse what came next",
+                         subtitle=f"{len(pp):,} symphonies, next-open fills, 5 bps; Spearman {summary['h2']['rho']:+.2f}; {clipped} points beyond the vertical axis are not shown")
+    sv(fig.update_yaxes(range=[lo, hi]), "fig01-decay-scatter.png")
     sv(charts.bar(d[["sh_before", "sh_after", "q_sh_after"]].rename(columns={"sh_before": "before the edit", "sh_after": "after the edit", "q_sh_after": "QQQ after"}),
                   title="Median Sharpe by decile of the backtest", subtitle="D1 = worst backtests, D10 = best; gross, next open", y_title="Sharpe", value_format="{:.2f}"), "fig02-deciles.png")
     b = pd.DataFrame({"before the edit": pd.Series(summary["h4"]["beats_before"]), "after the edit": d["beats_after"]})
@@ -508,7 +529,8 @@ def main() -> None:
     rob = pd.DataFrame(pool(_robust, [(i, starts[i]) for i in [*ids, FIRST_CASE]], a.workers)).sort_values("symphony_id").reset_index(drop=True)
     tick(f"robustness on {len(ids)} + 1")
     ds = rows[rows["in_sample"]].set_index("symphony_id")
-    best = {"best_before": pairs.set_index("symphony_id")["sh_before"].idxmax(), "best_after": ds["sh_after"].idxmax()}
+    best = {"best_before": pairs.set_index("symphony_id")["sh_before"].idxmax(), "best_after": ds["sh_after"].idxmax(),
+            "best_before_cap2500": pairs[pairs["node_count"] <= NODE_CAP].set_index("symphony_id")["sh_before"].idxmax()}
     R = pd.concat({i: rets[i] for i in ds.index}, axis=1).loc[WIN["pbo"]["from"].isoformat():]
     pbo_matrix = R.dropna(axis=1, how="any").to_numpy(float)
     gates = {k: gates_of(v, rows, pbo_matrix) for k, v in best.items()}

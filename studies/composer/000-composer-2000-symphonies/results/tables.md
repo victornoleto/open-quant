@@ -95,6 +95,16 @@ Spearman -0.188 (95% interval -0.236 to -0.139, n = 1,608).
 | 10bps | -0.221 | 80% | 19% | 34.4% | 1.15 |
 | 15bps | -0.207 | 74% | 13% | 30.2% | 1.06 |
 
+## Sensitivity to the post's tree-size cap (descriptive, added after the first validation round)
+
+| measure | value |
+|---|---|
+| trees over 2,500 nodes / in the decay sample | 287 / 98 |
+| symphonies at or under the cap | 1,510 |
+| Spearman, Sharpe before x after | -0.171 (-0.218 to -0.120) |
+| beats QQQ before / after | 84.0% / 28.1% |
+| best backtest under the cap | `jCGcapZN3bG8vyAvm0Lu`: 5 of 5 required gates, DSR p 0.010 |
+
 ## Gates on the best backtest and the best after the edit
 
 | gate | passed |
@@ -130,11 +140,14 @@ best_after: `615tjXQOKbRptHF6bjQi`, 3 of 5 required.
 | dead_share_median | 0.000 |
 | fragility_median | 0.166 |
 | max_abs_delta_median | 0.555 |
+| partial_fragility_decay | 0.235 |
 | perturbed | 50 |
 | sample | 50 |
 | share_ge_mean | 0.122 |
 | share_ge_median | 0.070 |
 | share_ge_zero | 12 |
+| spearman_fragility_after | -0.122 |
+| spearman_fragility_before | 0.837 |
 | spearman_fragility_decay | 0.736 |
 | synthetic median_sharpe_diff | 0.079 |
 | synthetic p_mean | 0.587 |
@@ -160,7 +173,7 @@ best_after: `615tjXQOKbRptHF6bjQi`, 3 of 5 required.
 
 ## The post against the rebuilt
 
-| cell | post | rebuilt |
+| cell | post or legacy | rebuilt |
 |---|---|---|
 | strategies listed / with a tree / ran cleanly | 2,702 / 2,699 / 2,036 | 2,702 / 2,699 / 2,607 |
 | decay sample (>= 5 years, a condition, vol >= 8%, no duplicate, >= 1 year after the edit) | 1,571 | 1,608 |
@@ -168,15 +181,15 @@ best_after: `615tjXQOKbRptHF6bjQi`, 3 of 5 required.
 | first rebuilt symphony: allocation equal on (sessions) | 99.3% (3,746) | 99.9% (3,746) |
 | beats QQQ on Sharpe before / after the last edit | 79% / 31% | 85% / 27% |
 | Spearman, Sharpe before x after (gross) | -0.20 | -0.19 |
-| Spearman after tax / excess over QQQ | -0.22 / -0.21 | -0.23 / -0.19 |
-| within edit quarters: weighted Spearman / share negative | -0.21 / 87% | -0.19 / 77% |
+| Spearman after tax / excess over QQQ | -0.22 / -0.23 (legacy) | -0.23 / -0.19 |
+| within edit quarters: weighted Spearman / share negative | -0.21 / 87% (legacy) | -0.19 / 77% |
 | D1 Sharpe before / after / beats QQQ | 0.54 / 0.78 / 42% | 0.60 / 0.79 / 37% |
 | D10 Sharpe before / after / beats QQQ | 2.57 / 0.53 / 17% | 2.77 / 0.55 / 19% |
 | <= 5 conditions: Sharpe after / beats QQQ | 0.79 / 38% | 0.78 / 32% |
 | 61-200 conditions: Sharpe after / beats QQQ | 0.56 / 22% | 0.66 / 24% |
-| Reality Check / SPA p, in-sample | 0.02 / 0.008 | 0.143 / 0.164 |
+| Reality Check / SPA p, in-sample | 0.02 / 0.008 (the post says 0.02; 0.008 is the legacy's SPA) | 0.143 / 0.164 |
 | Reality Check / SPA p, out of sample 2023, 2024, 2025 | 0.90/0.70, 0.77/0.78, 0.67/0.64 | 0.60/0.74, 0.49/0.58, 0.70/0.58 |
 | first symphony CAGR: same close / next open / one day late | 44.6% / 34.2% / 15.9% | 46.9% / 30.1% / 14.2% |
-| first symphony CAGR at the next open with 20 bps a side | 19.1% (28.4% at the same close) | 16.9% |
-| first symphony Sharpe after its edit, and QQQ's | 0.48 / 0.58 | 0.67 / 0.78 |
+| first symphony CAGR at the next open with 20 bps a side | 19.1% (28.4% at the same close; the post) | 16.9% |
+| first symphony Sharpe after its edit, and QQQ's | 0.48 / 0.58 (legacy) | 0.67 / 0.78 |
 | the next open lowers the Sharpe (share of the sample) | 88% (the legacy) | 95% |

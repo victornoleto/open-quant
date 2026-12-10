@@ -275,6 +275,14 @@ def test_spearman_ci_is_exact_on_a_monotone_pair_and_repeatable():
     assert C.spearman([1, 2, 3], [1, 2, 3]) == pytest.approx(1.0)
 
 
+def test_partial_spearman_removes_the_shared_term():
+    rng = np.random.default_rng(3)
+    z, a = rng.normal(size=400), rng.normal(0, 0.3, 400)
+    x, y = z + rng.normal(0, 0.3, 400), -z + rng.normal(0, 0.3, 400)
+    assert C.spearman(x, y) < -0.8 and abs(C.partial_spearman(x, y, z)) < 0.2  # all of their correlation is z
+    assert C.partial_spearman(z + a, z + a + rng.normal(0, 0.1, 400), z) > 0.8  # they share `a` besides z
+
+
 # ---- the Reality Check --------------------------------------------------------------------------------------------------
 
 def returns(n=300, k=6, seed=0):

@@ -123,6 +123,14 @@ def test_the_gates_and_the_robustness_numbers_are_locked():
     assert len(rob) == 51 and run.FIRST_CASE in set(rob["symphony_id"]) and not rob.filter(regex="error|timeout").notna().any().any()
 
 
+def test_the_sensitivity_to_the_post_node_cap_and_the_fragility_decomposition_are_locked():
+    c, f, h9 = SUMMARY["cap2500"], SUMMARY["funnel"], SUMMARY["h9"]
+    assert f["nodes_over_cap"] == 287 and f["nodes_over_cap_in_sample"] == 98 == c["excluded"] and c["n"] == 1510
+    assert c["rho"] == pytest.approx(-0.171, abs=ABS) and c["ci_hi"] < 0 and c["passed_required"] == 5 and c["dsr_p"] == pytest.approx(0.010, abs=0.005)
+    assert h9["spearman_fragility_before"] == pytest.approx(0.837, abs=0.01) and h9["spearman_fragility_after"] == pytest.approx(-0.122, abs=0.01)
+    assert h9["partial_fragility_decay"] == pytest.approx(0.235, abs=0.01)
+
+
 def test_the_figures_the_tables_and_the_parity_exist():
     for f in FIGURES:
         assert (STUDY / "assets" / f"{f}.png").stat().st_size > 10_000

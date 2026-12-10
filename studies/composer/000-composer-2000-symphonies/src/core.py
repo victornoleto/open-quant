@@ -17,6 +17,7 @@ import pandas as pd
 import yaml
 from scipy.stats import rankdata
 
+from oq_tools.core.relative import relative_equity
 from oq_tools.core.sim import simulate
 from oq_tools.tactical.symphony import Symphony, norm_ticker
 from oq_tools.tactical.symphony_robust import _prepare
@@ -147,8 +148,7 @@ def evaluate(tree: dict, closes: pd.DataFrame, opens: pd.DataFrame, q_close: pd.
         row[f"liq_{tag}"] = _liq_cagr(_run(prep, closes, opens, start=s, end=e, execution="next_open", cost=cost, tax=tax), sess)
         row[f"q_liq_{tag}"] = _liq_cagr(simulate(wq, oq, cq, start=s, end=e, exec="close", cost=0.0, tax_rate=tax, initial=INITIAL), sess)
     if len(after) > 1:  # growth of the symphony over QQQ's after the edit: the telltale of one symphony
-        g, h = gross.equity.reindex(after), qeq.reindex(after)
-        row["rel_after"] = float((g.iloc[-1] / g.iloc[0]) / (h.iloc[-1] / h.iloc[0]))
+        row["rel_after"] = float(relative_equity(gross.equity.reindex(after), qeq.reindex(after)).iloc[-1])
     else:
         row["rel_after"] = float("nan")
     return row, ret
@@ -175,8 +175,10 @@ def reproduction(tree: dict, closes: pd.DataFrame, opens: pd.DataFrame, official
 
 # ---------------------------------------------------------------- the sample, the cuts and the cohorts
 def decay_sample(rows: pd.DataFrame, f: dict = SAMPLE) -> pd.Series:
-    """Boolean mask (aligned to `rows`) of the decay sample, filters in the order of the meta (`universe.decay_sample`).
-    Duplicates are read among the rows that pass every other filter, and the lowest `symphony_id` stays."""
+    """Boolean mask (aligned to `rows`) of the decay sample (the filters of the meta's `universe.decay_sample`: the run, the
+    years, an `if`, the volatility, no suspect ticker, the sessions after the edit). The duplicates are read last, among the
+    rows that pass every other filter (twins differ in their edit date, so a twin that fails a filter must not hide the
+    other), and the lowest `symphony_id` stays."""
     keep = ((rows["status"] == "ok") & (rows["years"] >= 5.0) & (rows["n_if"] >= 1) & (rows["open_vol"] >= 0.08)
             & (rows["suspect"] == 0) & (rows["n_after"] >= MIN_AFTER)).fillna(False).to_numpy().copy()
     key = list(zip(*(rows[c].round(9).tolist() for c in ("open_cagr", "open_sharpe", "open_tpy"))))
@@ -220,6 +222,12 @@ def complexity_buckets(df: pd.DataFrame) -> pd.DataFrame:
 
 def spearman(x, y) -> float:
     return float(np.corrcoef(rankdata(x), rankdata(y))[0, 1])
+
+
+def partial_spearman(x, y, z) -> float:
+    """Spearman correlation of `x` and `y` with the rank effect of `z` removed (the partial correlation of the ranks)."""
+    xy, xz, yz = spearman(x, y), spearman(x, z), spearman(y, z)
+    return float((xy - xz * yz) / np.sqrt((1 - xz**2) * (1 - yz**2)))
 
 
 def spearman_ci(x, y, resamples: int = 2000, seed: int = 0) -> tuple[float, float, float]:

@@ -78,7 +78,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### overfit
 
-- [composer/000 · The better a public symphony's backtest, the worse what came after its last edit: the rebuild reproduces the decay (rank correlation -0.19, 85% beating QQQ before and 27% after), the next open and one session of delay cost the rest, and the best backtest still passes all five gates](composer/000-composer-2000-symphonies/REPORT.md) — draft
+- [composer/000 · The better a public symphony's backtest, the worse what came after its last edit: the rebuild reproduces the decay (rank correlation -0.19, 85% beating QQQ before and 27% after), the next open and one session of delay cut the median CAGR from 54% to 39% and 25%, and the best backtest still passes all five gates](composer/000-composer-2000-symphonies/REPORT.md) — draft
 
 ## portfolio
 

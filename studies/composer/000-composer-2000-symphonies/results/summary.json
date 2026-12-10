@@ -51,6 +51,27 @@
    "variants": 50
   }
  },
+ "cap2500": {
+  "after": 0.280794701986755,
+  "before": 0.8397350993377484,
+  "best": "jCGcapZN3bG8vyAvm0Lu",
+  "ci_hi": -0.12024156767633626,
+  "ci_lo": -0.21836046152621164,
+  "dsr_p": 0.010396318787337822,
+  "excluded": 98,
+  "gates": {
+   "bootstrap": true,
+   "cost_stress": true,
+   "dsr": true,
+   "forward_stress": true,
+   "oos_block": false,
+   "pbo": true,
+   "walk_forward": true
+  },
+  "n": 1510,
+  "passed_required": 5,
+  "rho": -0.17114957617342216
+ },
  "case": {
   "close_cagr": 0.46861674287699095,
   "close_sharpe": 1.6400440007774566,
@@ -120,6 +141,8 @@
   "listed": 2702,
   "max_nodes": 9991,
   "median_nodes": 84.0,
+  "nodes_over_cap": 287,
+  "nodes_over_cap_in_sample": 98,
   "official": 68,
   "paired": 1608,
   "ran": 2607,
@@ -604,11 +627,14 @@
   "dead_share_median": 0.0,
   "fragility_median": 0.16643941857346656,
   "max_abs_delta_median": 0.5552852860428475,
+  "partial_fragility_decay": 0.2346744391436524,
   "perturbed": 50,
   "sample": 50,
   "share_ge_mean": 0.1216,
   "share_ge_median": 0.07,
   "share_ge_zero": 12,
+  "spearman_fragility_after": -0.1223049219687875,
+  "spearman_fragility_before": 0.836830732292917,
   "spearman_fragility_decay": 0.7355102040816326
  },
  "n_trials": 2699,
