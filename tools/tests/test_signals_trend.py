@@ -8,7 +8,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, band_grid, clenow, cross_signal, ema, ewmac, ma_signal,
-                                    percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, variable_sma, vidya,
+                                    percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, stoch_rsi, variable_sma, vidya,
                                     vol_rank_signal, vol_signal)
 
 
@@ -237,6 +237,50 @@ def test_rsi_by_hand():
     np.testing.assert_allclose(one.to_numpy(), [np.nan, 0, 100])
 
 
+def legacy_rsi(px: pd.Series, n: int) -> pd.Series:
+    """The post panel's RSI, written out as the legacy code has it (quantlab letf/post_strategies/signals.py)."""
+    delta = px.diff()
+    gain = delta.clip(lower=0.0).rolling(n, min_periods=n).mean()
+    loss = (-delta.clip(upper=0.0)).rolling(n, min_periods=n).mean()
+    out = 100.0 - 100.0 / (1.0 + gain / loss.replace(0.0, np.nan))
+    return out.fillna(50.0).where(gain.notna())
+
+
+def test_rsi_simple_by_hand():
+    # n=2: t=2 has changes (+1, -1): gain 0.5, loss 0.5, RSI 50; t=3 changes (-1, +2): gain 1, loss 0.5, RS 2
+    out = rsi(series([10, 11, 10, 12]), 2, smoothing="simple")
+    np.testing.assert_allclose(out.to_numpy(), [np.nan, np.nan, 50, 100 - 100 / 3])
+    assert rsi(series([1, 2, 3, 4]), 2, smoothing="simple").iloc[2:].tolist() == [50, 50]  # no loss: 50, not 100
+    assert rsi(series([4, 3, 2, 1]), 2, smoothing="simple").iloc[2:].tolist() == [0, 0]
+    assert rsi(series([1, 2]), 2, smoothing="simple").isna().all()
+
+
+def test_rsi_simple_matches_the_legacy_formula():
+    px = random_prices(300, seed=3)
+    for n in (2, 14, 30):
+        np.testing.assert_allclose(rsi(px, n, smoothing="simple").to_numpy(), legacy_rsi(px, n).to_numpy(), atol=1e-12,
+                                   equal_nan=True)
+    assert not rsi(px, 14).equals(rsi(px, 14, smoothing="simple"))  # the default stays Wilder's
+
+
+def test_stoch_rsi_matches_the_legacy_formula():
+    px = random_prices(300, seed=4)
+    r = legacy_rsi(px, 14)
+    lo, hi = r.rolling(14, min_periods=14).min(), r.rolling(14, min_periods=14).max()
+    expected = (r - lo) / (hi - lo).replace(0.0, np.nan) * 100.0
+    out = stoch_rsi(px)
+    np.testing.assert_allclose(out.to_numpy(), expected.to_numpy(), atol=1e-12, equal_nan=True)
+    assert out.first_valid_index() == px.index[2 * 14 - 1]  # RSI from day 14, then 14 RSI values
+    assert out.dropna().between(0, 100).all()
+    wilder = stoch_rsi(px, 14, smoothing="wilder")
+    assert not np.allclose(wilder.dropna().to_numpy(), out.dropna().to_numpy()[-len(wilder.dropna()):])
+
+
+def test_stoch_rsi_is_nan_where_the_rsi_does_not_move():
+    flat = series([1, 2, 3, 4, 5, 6, 7, 8])  # no loss: the simple RSI is 50 everywhere it exists
+    assert stoch_rsi(flat, 3).isna().all()
+
+
 def test_rsi_signal_by_hand():
     assert rsi_signal(series([10, 11, 10, 12]), 2).tolist() == [0, 0, 0, 1]  # RSI 50 exactly does not turn on
     assert rsi_signal(series([10, 11, 10, 12]), 2, threshold=90).tolist() == [0, 0, 0, 0]
@@ -263,6 +307,20 @@ def test_ar1_signal_by_hand():
 
 
 # ---------- percentile of the volatility ----------
+
+def test_percentile_rank_pandas_method():
+    values = series([1, 3, 2, 5, 4, np.nan, 6, 7, 8, 9, 2, 2])
+    for window, minimum in ((4, None), (5, 3), (3, 1)):
+        expected = values.rolling(window, min_periods=window if minimum is None else minimum).rank(pct=True)
+        out = percentile_rank(values, window, min_periods=minimum, method="pandas")
+        np.testing.assert_allclose(out.to_numpy(), expected.to_numpy(), equal_nan=True)
+    # by hand: [1, 3, 2] ranks the last value 2 second of three; a tie shares the mean rank: [3, 2, 2] ranks 1.5 of 3
+    np.testing.assert_allclose(percentile_rank(series([1, 3, 2, 2]), 3, min_periods=3, method="pandas").to_numpy(),
+                               [np.nan, np.nan, 2 / 3, 1.5 / 3])
+    assert percentile_rank(series([1, 3, 2]), 3, min_periods=1, method="pandas").iloc[0] == 1.0  # a lone value ranks 1
+    # the strict method ignores min_periods and keeps its 0-to-1 scale: the same window is 0.5 there, not 2/3
+    assert percentile_rank(series([1, 3, 2]), 3).iloc[2] == 0.5
+
 
 def test_percentile_rank_by_hand():
     out = percentile_rank(series([1, 3, 2, 5, 4, np.nan, 6, 7, 8, 9]), 4)
@@ -353,6 +411,14 @@ def test_windows_and_options_are_checked():
         ar1(px, 1)
     with pytest.raises(ValueError, match="window must be at least 2"):
         percentile_rank(px, 1)
+    with pytest.raises(ValueError, match="method must be 'strict' or 'pandas'"):
+        percentile_rank(px, 2, method="loose")
+    with pytest.raises(ValueError, match="min_periods must be at least 1"):
+        percentile_rank(px, 2, min_periods=0, method="pandas")
+    with pytest.raises(ValueError, match="smoothing must be 'wilder' or 'simple'"):
+        rsi(px, 2, smoothing="ema")
+    with pytest.raises(ValueError, match="smoothing must be 'wilder' or 'simple'"):
+        stoch_rsi(px, 2, smoothing="ema")
     with pytest.raises(TypeError, match="values must be a pandas Series"):
         percentile_rank([1, 2, 3], 2)
     with pytest.raises(ValueError, match="strictly increasing"):

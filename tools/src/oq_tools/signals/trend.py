@@ -239,13 +239,24 @@ def _rsi_of(gain: float, loss: float) -> float:
     return 100.0 if loss == 0 else 100 - 100 / (1 + gain / loss)
 
 
-def rsi(prices: pd.Series, n: int) -> pd.Series:
+def rsi(prices: pd.Series, n: int, *, smoothing: str = "wilder") -> pd.Series:
     """Wilder's RSI, 0 to 100, as a float: the average gain and loss are seeded with the simple mean of the first `n`
     changes, then updated as `(average · (n − 1) + change) / n`. NaN until day `n`. A zero average loss gives 100
     (the legacy code gave 99.01 there; no threshold under 99 is affected). The legacy Octa rule seeds an
-    `ewm(alpha=1/n)` on the first change instead: it differs only near the start and the gap decays as `(1 − 1/n)^t`."""
+    `ewm(alpha=1/n)` on the first change instead: it differs only near the start and the gap decays as `(1 − 1/n)^t`.
+
+    `smoothing="simple"` is the RSI the post's panel computes (the Octa and Quint votes): the plain mean of the last `n`
+    gains and losses, NaN until day `n`; a zero average loss gives 50, not 100 (`fillna(50)` in that code)."""
     _check_prices(prices)
     _int("n", n, 1)
+    if smoothing not in ("wilder", "simple"):
+        raise ValueError(f"smoothing must be 'wilder' or 'simple', got {smoothing!r}")
+    if smoothing == "simple":
+        delta = prices.diff()
+        gain = delta.clip(lower=0.0).rolling(n, min_periods=n).mean()
+        loss = (-delta.clip(upper=0.0)).rolling(n, min_periods=n).mean()
+        out = 100.0 - 100.0 / (1.0 + gain / loss.replace(0.0, np.nan))
+        return out.fillna(50.0).where(gain.notna())
     x = prices.to_numpy(float)
     out = np.full(len(x), np.nan)
     if len(x) > n:
@@ -258,6 +269,15 @@ def rsi(prices: pd.Series, n: int) -> pd.Series:
             lo = (lo * (n - 1) + loss[t - 1]) / n
             out[t] = _rsi_of(g, lo)
     return pd.Series(out, prices.index)
+
+
+def stoch_rsi(prices: pd.Series, n: int = 14, *, smoothing: str = "simple") -> pd.Series:
+    """Stochastic RSI, 0 to 100: `(rsi − min) / (max − min) · 100` over the last `n` values of the `n`-day RSI (with the
+    `smoothing` of `rsi`; the post's panel uses the simple one). NaN until day `2n − 1`, and NaN where the RSI did not
+    move over the window (max = min)."""
+    r = rsi(prices, n, smoothing=smoothing)
+    low, high = r.rolling(n, min_periods=n).min(), r.rolling(n, min_periods=n).max()
+    return (r - low) / (high - low).replace(0.0, np.nan) * 100.0
 
 
 def rsi_signal(prices: pd.Series, n: int, *, threshold: float = 50.0) -> pd.Series:
@@ -286,11 +306,22 @@ def ar1_signal(prices: pd.Series, n: int) -> pd.Series:
 
 # ---------- percentile of the volatility ----------
 
-def percentile_rank(values: pd.Series, window: int) -> pd.Series:
+def percentile_rank(values: pd.Series, window: int, *, min_periods: int | None = None,
+                    method: str = "strict") -> pd.Series:
     """In each window of `window` values, the fraction strictly below the last one, over `window − 1` (0 to 1). NaN
-    where the window holds a NaN, so a volatility still warming up passes straight through."""
+    where the window holds a NaN, so a volatility still warming up passes straight through.
+
+    `method="pandas"` is the percentile the post's panel uses: `values.rolling(window, min_periods).rank(pct=True)`,
+    the average rank of the last value (ties share the mean rank) over the non-NaN count of the window, so it lies in
+    (0, 1] and a short window (`min_periods` below `window`) already ranks. `min_periods` (default `window`) only
+    applies to that method; `strict` always needs the full window."""
     _check_series(values, "values")
     _int("window", window, 2)
+    if method not in ("strict", "pandas"):
+        raise ValueError(f"method must be 'strict' or 'pandas', got {method!r}")
+    if method == "pandas":
+        minimum = window if min_periods is None else _int("min_periods", min_periods, 1)
+        return values.rolling(window, min_periods=minimum).rank(pct=True)
 
     def rank_of_last(a: np.ndarray) -> float:
         return float((a < a[-1]).sum()) / (len(a) - 1)
