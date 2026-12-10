@@ -15,6 +15,21 @@ Rules:
 - the rest of the response (stats, charts, tables) is the backtester over the fixed allocations and the strategy,
   without the benchmark in the lists;
 - `signal_charts` and `attribution`: see the functions below.
+
+Realistic execution (opt-in; without it the vectorized path above runs untouched, with parity to the reference site):
+- `execution: "next_open"` trades the decision of the close of t at the open of t+1; `min_change` (p.p.) trades only
+  when some weight of the decided target moves more than that from the last target traded, so the portfolio drifts in
+  between (without it, every session rebalances to the target); `tax_rate` (%) is the annual capital-gains tax on the
+  realized result (`tax_carry_loss` carries a loss forward); `trading_cost` (%) is then charged on every order.
+  `execution: "close"` is the default and, alone, changes nothing. Any of these (or `min_change`/`tax_rate`) hands the
+  daily target to `core.sim` (shares, average cost, tax paid on the first session of the next year) and the strategy
+  curve becomes its net equity; the response adds `taxes`, `liquidation_value`, `cagr_liquidated` and
+  `trade_days_per_year` (as in `symphony`). `simulate(body)` is the same simulation, always through the simulator.
+- D+1 at the close is not an execution mode: put `delay: 1` on the indicators of the signals.
+- Left out: ranked allocations and `mode: OPTIMIZE` in this mode, and the other consumers of `path` (grid search,
+  what-if, turnover report), which raise when given these options; `include_turnover_taxes` (the simulator charges every
+  order); tax in BRL, per-order commission and whole shares. `attribution` puts execution, cost and tax in its
+  adjustment row.
 """
 
 from __future__ import annotations
@@ -23,8 +38,8 @@ import numpy as np
 import pandas as pd
 
 from oq_tools.core.market import load_indicator
-from oq_tools.core import backtest as bt
-from oq_tools.tactical import tactical_optimize, tactical_ranked as rk, turnover_tax
+from oq_tools.core import backtest as bt, sim
+from oq_tools.tactical import symphony, tactical_optimize, tactical_ranked as rk, turnover_tax
 from oq_tools.core.validate import reject_unsupported
 from oq_tools.tactical.signal import OPS, rsi
 from oq_tools.core.tickers import series as ticker_series, treasury_yields
@@ -186,7 +201,7 @@ def signal_charts(body: dict, index: pd.DatetimeIndex, ext: dict | None = None) 
     return out
 
 
-def attribution(p: dict, cagr: float, cost: float) -> dict:
+def attribution(p: dict, cagr: float, cost: float, realistic: bool = False) -> dict:
     """Return and risk attribution (days t ≥ 1, weights that earn on the day × return). Columns = (allocation,
     ticker), zero outside the days the allocation earns, plus the trading cost (strat − Σ contributions). Ticker and
     allocation are sums of those columns; Carino and risk use the total of all columns."""
@@ -246,8 +261,8 @@ def attribution(p: dict, cagr: float, cost: float) -> dict:
                          **contrib([k * M + i])})
         allocation_rows.append({**row(f"allocation:{k}", a["name"], "ALLOCATION", "", k, a["name"], active_days=days,
                                       active_time_pct=days / n * 100), **contrib(idx), "symbols": syms})
-    adjustment_rows = [{**row("adjustment:trading-costs", "Trading Costs", "ADJUSTMENT", "", None, ""),
-                        **contrib([K * M])}] if cost else []
+    key, label = ("adjustment:execution", "Execution, Costs and Taxes") if realistic else ("adjustment:trading-costs", "Trading Costs")
+    adjustment_rows = [{**row(key, label, "ADJUSTMENT", "", None, ""), **contrib([K * M])}] if cost else []
     return {"available": True, "unavailable_reason": "", "cagr_available": True, "cagr_unavailable_reason": "",
             "risk_available": True, "risk_unavailable_reason": "", "symbol_rows": symbol_rows,
             "allocation_rows": allocation_rows, "adjustment_rows": adjustment_rows,
@@ -343,9 +358,15 @@ def ranked_name(k: int) -> str:
     return f"__ranked{k}__"
 
 
-def path(body: dict, load_extra: tuple[str, ...] = ()) -> dict:
+NO_REALISTIC = {"execution": "close", "min_change": None, "tax_rate": 0, "tax_carry_loss": False}
+
+
+def path(body: dict, load_extra: tuple[str, ...] = (), realistic: bool = False) -> dict:
     """Path of the strategy: allocation chosen at the close (pick), the one that earns on the day (held), weights of
-    each allocation at each day's close (Wd: n × K × M; constant for fixed ones), returns and value (net of cost)."""
+    each allocation at each day's close (Wd: n × K × M; constant for fixed ones), returns and value (net of cost).
+    The realistic execution options only go through `run` and `simulate` (`realistic=True`); everyone else raises."""
+    if not realistic:
+        reject_unsupported("tactical path (grid search, what-if, turnover, OPTIMIZE)", body, NO_REALISTIC)
     if body.get("mode", "BACKTEST") != "BACKTEST":
         raise NotImplementedError("tactical: OPTIMIZE mode goes through tactical_optimize.resolve")
     allocs = body["allocations"]
@@ -420,7 +441,10 @@ def run(body: dict) -> dict:
     optimized = []
     if body.get("mode", "BACKTEST") == "OPTIMIZE":
         body, optimized = tactical_optimize.resolve(body)
-    p = path(body, tactical_optimize.candidates(body) if optimized else ())
+    p = path(body, tactical_optimize.candidates(body) if optimized else (), realistic=True)
+    opts = _realistic(body)
+    if opts:
+        _simulated(body, p, opts)
     px, pick, held, Wd, alloc_rets, strat, gross, value, allocs, tickers, window = (
         p[k] for k in ("px", "pick", "held", "Wd", "alloc_rets", "strat", "gross", "value", "allocs", "tickers",
                        "window"))
@@ -449,10 +473,66 @@ def run(body: dict) -> dict:
     ranked = {"ranked_holdings": [row for k, r in p["ranked"].items()
                                   for row in rk.holdings_rows(allocs[k], idx, tickers, r, held == k)],
               "ranked_score_charts": [rk.score_chart(allocs[k], idx, r) for k, r in p["ranked"].items()]}
-    return {**out, **ranked, "optimized_allocations": optimized, "strategy_start_date": idx[0].strftime("%Y-%m-%d"), **per, "allocation_stats": stats_,
+    extra = {}
+    if opts:
+        liq, years = float(p["sim"].net.liquidation_after_tax), (idx[-1] - idx[0]).days / bt.DAYS_PER_YEAR
+        start_val = body.get("start_val", 10_000)
+        extra = {"taxes": [{"year": int(r.year), "realized": float(r.realized), "tax": float(r.tax),
+                            "pending": bool(r.pending)} for r in p["sim"].net.taxes.itertuples()],
+                 "liquidation_value": liq, "cagr_liquidated": ((liq / start_val) ** (1 / years) - 1) * 100,
+                 "trade_days_per_year": p["sim"].net.trade_days / years}
+    return {**out, **ranked, **extra, "optimized_allocations": optimized, "strategy_start_date": idx[0].strftime("%Y-%m-%d"), **per, "allocation_stats": stats_,
             "signal_charts": signal_charts(body, idx), "what_if_seed": what_if_seed(body, idx), **cash,
             **_turnover_placeholders(body),
-            "attribution": attribution(p, out["stats"][-1]["cagr"], body.get("trading_cost", 0))}
+            "attribution": attribution(p, out["stats"][-1]["cagr"], bool(opts) or body.get("trading_cost", 0), bool(opts))}
+
+
+def _realistic(body: dict, always: bool = False) -> dict | None:
+    """Options of the simulated execution (`exec`, `min_change`, `cost`, `tax_rate` as fractions, `carry_loss`), or
+    None when the request asks for none of them (the vectorized path runs). `always` returns them regardless."""
+    execution = body.get("execution", "close")
+    if execution not in sim.EXECUTIONS:
+        raise ValueError(f"$.execution must be one of {sim.EXECUTIONS}: got {execution!r}")
+    min_change, tax = symphony._fraction(body, "min_change"), symphony._fraction(body, "tax_rate", 0)
+    if not (always or execution != "close" or min_change is not None or tax):
+        return None
+    if body.get("include_turnover_taxes"):
+        raise ValueError("$.include_turnover_taxes does not combine with the simulated execution, which charges "
+                         "trading_cost on every order: remove the key")
+    return {"exec": execution, "min_change": min_change, "cost": symphony._fraction(body, "trading_cost", 0),
+            "tax_rate": tax, "carry_loss": bool(body.get("tax_carry_loss"))}
+
+
+def _sim(body: dict, p: dict, opts: dict) -> sim.SimResult:
+    """The daily target of `path` (the allocation decided at each close) traded by `core.sim`."""
+    if p["ranked"]:
+        raise NotImplementedError("tactical: ranked allocations are not supported with the simulated execution "
+                                  "(execution, min_change, tax_rate): their weights drift by design")
+    idx, closes = p["px"].index, p["px"]
+    W = pd.DataFrame(p["Wd"][np.arange(len(idx)), p["pick"]], index=idx, columns=p["tickers"])
+    # without `min_change` every session rebalances to the target, as the vectorized path does
+    kw = {"min_change": 0.0, "schedule": idx} if opts["min_change"] is None else {"min_change": opts["min_change"]}
+    return sim.simulate(W, symphony.opens(closes), closes, exec=opts["exec"], cost=opts["cost"],
+                        tax_rate=opts["tax_rate"], carry_loss=opts["carry_loss"], initial=body.get("start_val", 10_000), **kw)
+
+
+def simulate(body: dict) -> sim.SimResult:
+    """The strategy of `body` through `core.sim`, whatever options it carries (`close` with no cost and no tax equals
+    the vectorized path)."""
+    opts = _realistic(body, always=True)
+    return _sim(body, path(body, realistic=True), opts)
+
+
+def _returns(equity: pd.Series) -> np.ndarray:
+    return equity.pct_change().fillna(0).to_numpy()
+
+
+def _simulated(body: dict, p: dict, opts: dict) -> None:
+    """Replaces the strategy curve of `p` by the simulator's net equity (`gross`: the same run without cost or tax)."""
+    res = p["sim"] = _sim(body, p, opts)
+    eq = res.net.equity
+    p["strat"], p["gross"] = _returns(eq), _returns(_sim(body, p, {**opts, "cost": 0.0, "tax_rate": 0.0}).net.equity)
+    p["value"] = p["synthetic"][STRATEGY] = 10_000 * eq / eq.iloc[0]
 
 
 WITHDRAWAL_KEYS = ("withdrawal_surface_include", "withdrawal_surface_projection", "withdrawal_surface_projection_min_years",

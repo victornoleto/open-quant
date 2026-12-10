@@ -301,3 +301,132 @@ def test_what_if_seed_with_a_ranked_allocation_without_fallback():
     body["allocations"] = [{k: v for k, v in a.items() if k != "rank_fallback_ticker"} for a in body["allocations"]]
     idx = tactical.path(body)["px"].index
     assert tactical.what_if_seed(body, idx)["tickers"]
+
+
+# --- realistic execution: `execution`, `min_change`, `tax_rate` through core.sim ---------------------------------------
+
+import json  # noqa: E402
+
+from oq_tools.core import market  # noqa: E402
+
+
+def _mock(monkeypatch, prices: dict, sig: dict, opens: dict | None = None, start: str = "2020-01-01"):
+    """Hand-made closes (business days from `start`), signal states and opens (`None`: the previous close)."""
+    df = pd.DataFrame(prices, index=pd.bdate_range(start, periods=len(next(iter(prices.values())))))
+    monkeypatch.setattr(bt, "load_prices", lambda tickers, window=None: df[list(tickers)])
+    monkeypatch.setattr(tactical, "signals", lambda b, index, ext=None: {k: np.array(v, float) for k, v in sig.items()})
+    monkeypatch.setattr(market, "open_ratio", lambda t: pd.Series(np.array(opens[t]) / np.array(prices[t]), df.index)
+                        if opens else None)
+
+
+def _sim(monkeypatch, prices, sig, allocs, opens=None, start="2020-01-01", **body):
+    _mock(monkeypatch, prices, sig, opens, start)
+    return tactical.simulate({"allocations": allocs, "start_date": start, "end_date": "2030-01-01", **body})
+
+
+MIX = [_alloc("mix", {"X": 60, "Y": 40}, ["s"]), _alloc("y", {"Y": 100})]
+FLAT = {"Y": [1.0] * 12}
+
+
+def test_close_without_options_matches_the_vectorized_path(monkeypatch):
+    prices = {"X": [100, 102, 99, 105, 110, 108], "Y": [50, 50.5, 51, 50.2, 50.8, 51.5]}
+    sig = {"s": [1, 1, 0, 0, 1, 1]}
+    body = {"execution": "close"}
+    res = _sim(monkeypatch, prices, sig, MIX, **body)
+    classic = _path(monkeypatch, prices, sig, MIX, **body)  # `close` stays on the vectorized path
+    assert res.net.equity.to_numpy() == pytest.approx(classic["value"].to_numpy(), rel=1e-9)
+
+
+def test_next_open_buys_at_the_open_of_the_next_session(monkeypatch):
+    prices = {"X": [100, 110, 121, 121], "Y": [1, 1, 1, 1]}
+    opens = {"X": [100, 105, 115, 121], "Y": [1, 1, 1, 1]}
+    res = _sim(monkeypatch, prices, {"s": [0, 1, 1, 1]}, SWITCH, opens, execution="next_open")
+    # day 1 decides X; the order fills at the open of day 2 (115) and earns 121/115 by that close
+    assert res.net.equity.tolist() == pytest.approx([10_000, 10_000, 10_000 * 121 / 115, 10_000 * 121 / 115])
+    buy = res.net.ledger.query("ticker == 'X' and side == 'BUY'").iloc[0]
+    assert buy.price == 115 and buy.date == pd.bdate_range("2020-01-01", periods=4)[2]
+
+
+def test_min_change_does_not_trade_below_the_limit(monkeypatch):
+    prices = {"X": [100, 101, 102, 103, 104, 105], "Y": [1.0] * 6}
+    allocs = [_alloc("a", {"X": 60, "Y": 40}, ["s"]), _alloc("b", {"X": 62, "Y": 38})]
+    sig = {"s": [1, 0, 1, 0, 1, 0]}  # the target flips by 2 p.p. every session
+    still = _sim(monkeypatch, prices, sig, allocs, min_change=5)
+    assert still.net.trade_days == 1  # only the first entry
+    assert still.net.weights["X"].iloc[-1] > 0.60  # no rebalance: X drifted up
+    assert _sim(monkeypatch, prices, sig, allocs, min_change=1).net.trade_days == 5  # the last session keeps the decision of the one before
+
+
+def test_tax_rate_charges_only_the_realized_gain(monkeypatch):
+    start = "2020-12-28"  # 4 sessions in 2020, then 2021
+    sold = _sim(monkeypatch, {"X": [100, 100, 120, 120, 120, 120], "Y": [1.0] * 6}, {"s": [1, 1, 0, 0, 0, 0]}, SWITCH,
+                start=start, execution="close", tax_rate=15)
+    y2020 = sold.net.taxes.set_index("year").loc[2020]
+    assert (y2020.realized, y2020.tax, y2020.pending) == (pytest.approx(2000), pytest.approx(300), False)
+    gap = (sold.gross.equity - sold.net.equity).to_numpy()  # 300 is paid on the first session of 2021
+    assert gap[:4] == pytest.approx([0] * 4) and gap[4:] == pytest.approx([300] * 2)
+    held = _sim(monkeypatch, {"X": [100, 110, 120, 120, 120, 120], "Y": [1.0] * 6}, {"s": [1] * 6}, SWITCH, start=start,
+                tax_rate=15)
+    assert held.net.taxes.tax.sum() == 0  # the gain is not realized
+    assert held.net.liquidation_after_tax == pytest.approx(12_000 - 0.15 * 2000)
+
+
+def test_tax_loss_carry_forward(monkeypatch):
+    prices = {"X": [100, 100, 80, 80, 80, 80, 100, 100, 100], "Y": [1.0] * 9}
+    sig = {"s": [1, 1, 0, 0, 1, 1, 1, 0, 0]}  # loses 2,000 in 2020, gains 2,000 in 2021
+    def liq(**kw):
+        return _sim(monkeypatch, prices, sig, SWITCH, start="2020-12-28", tax_rate=15, **kw).net.liquidation_after_tax
+    assert liq() == pytest.approx(10_000 - 300)
+    assert liq(tax_carry_loss=True) == pytest.approx(10_000)
+
+
+@pytest.mark.parametrize("body, match", [({"execution": "open"}, "execution must be one of"),
+                                         ({"min_change": 100}, "min_change"), ({"tax_rate": -1}, "tax_rate"),
+                                         ({"tax_rate": 15, "include_turnover_taxes": True, "trading_cost": 1},
+                                          "every order")])
+def test_realistic_options_are_validated(monkeypatch, body, match):
+    with pytest.raises(ValueError, match=match):
+        _sim(monkeypatch, {"X": [1.0, 1.1], "Y": [1.0, 1.0]}, {"s": [1, 1]}, SWITCH, **body)
+
+
+def test_other_consumers_of_the_path_reject_the_options(monkeypatch):
+    up = {"X": [1, 1.1, 1.2], "Y": [1, 1, 1]}
+    for body in ({"execution": "next_open"}, {"min_change": 0}, {"tax_rate": 15}, {"tax_carry_loss": True}):
+        with pytest.raises(NotImplementedError, match="not supported"):
+            _path(monkeypatch, up, {"s": [1, 1, 1]}, SWITCH, **body)
+    assert _path(monkeypatch, up, {"s": [1, 1, 1]}, SWITCH, execution="close", tax_rate=0)["pick"].tolist() == [0, 0, 0]
+
+
+def _body() -> dict:
+    return snapshot.request("tactical/sma_no_tolerance")
+
+
+REALISTIC = {"execution": "next_open", "min_change": 5, "tax_rate": 15, "tax_carry_loss": True, "trading_cost": 0.1}
+
+
+@needs_db
+def test_close_is_the_classic_response_and_the_options_add_the_simulator_blocks():
+    body = _body()
+    dump = lambda r: json.dumps(r, sort_keys=True, default=str)  # noqa: E731  (NaN-safe comparison)
+    classic = run(body)
+    assert dump(run({**body, "execution": "close"})) == dump(classic)
+    assert "taxes" not in classic and classic["attribution"]["adjustment_rows"] == []
+    out = run({**body, **REALISTIC})
+    res = tactical.simulate({**body, **REALISTIC})
+    for key in ("taxes", "liquidation_value", "cagr_liquidated", "trade_days_per_year"):
+        assert key in out
+    assert out["liquidation_value"] == pytest.approx(res.net.liquidation_after_tax)
+    assert out["trade_days_per_year"] > 0 and [t["year"] for t in out["taxes"]] == res.net.taxes.year.tolist()
+    strategy = out["charts"]["history"][-1]  # dates, then one series per backtest: the strategy comes last
+    assert strategy[-1] == pytest.approx(body.get("start_val", 10_000) * res.net.equity.iloc[-1] / res.net.equity.iloc[0])
+    assert [r["key"] for r in out["attribution"]["adjustment_rows"]] == ["adjustment:execution"]
+
+
+@needs_db
+def test_ranked_allocations_are_not_simulated():
+    body = snapshot.request("tactical/ranked_basic")
+    with pytest.raises(NotImplementedError, match="ranked"):
+        run({**body, "execution": "next_open"})
+    opt = snapshot.request("tactical/optimize_cagr")
+    with pytest.raises(NotImplementedError, match="not supported"):
+        run({**opt, "tax_rate": 15})
