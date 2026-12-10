@@ -74,6 +74,12 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [trend-sleeve/007 · The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every overlapping 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule](trend-sleeve/007-tqqq-dipbuy-shield/REPORT.md) — published
 
+## composer
+
+### overfit
+
+- [composer/000 · The better a public symphony's backtest, the worse what came after its last edit: the rebuild reproduces the decay (rank correlation -0.19, 85% beating QQQ before and 27% after), the next open and one session of delay cost the rest, and the best backtest still passes all five gates](composer/000-composer-2000-symphonies/REPORT.md) — draft
+
 ## portfolio
 
 ### return-stacking
