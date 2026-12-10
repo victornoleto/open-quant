@@ -65,6 +65,7 @@ class Panel:
     lo: pd.Timestamp
     hi: pd.Timestamp
     cache: dict = field(default_factory=dict)
+    ready: dict = field(default_factory=dict)        # each tree's first ready session
 
     def __post_init__(self):
         self.ret = self.C.pct_change().fillna(0.0)
@@ -74,17 +75,23 @@ class Panel:
         self.first = self.C[sorted(cols)].dropna().index[0]
 
 
-def rule_weights(trees: dict[str, dict], C: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    """Each tree's target weights over the panel's sessions (zero where the tree is not ready), on its tickers' history."""
-    out = {}
+def rule_weights(trees: dict[str, dict], C: pd.DataFrame) -> tuple[dict[str, pd.DataFrame], dict[str, pd.Timestamp]]:
+    """Each tree's target weights over the panel's sessions, on its tickers' whole history, and its first ready session (the
+    first where every condition and score is defined). Before it the weights are zero: a tree whose indicators are not yet
+    defined would otherwise fall through to its else branches."""
+    out, ready = {}, {}
     for k, tree in trees.items():
         sym = Symphony(tree)
-        out[k] = sym.weights(C[sorted(sym.tickers())]).reindex(C.index).fillna(0.0)
-    return out
+        w = sym.weights(C[sorted(sym.tickers())])
+        ok = pd.Series(sym.ready.to_numpy(), index=w.index)
+        ready[k] = ok.index[ok.to_numpy()][0]
+        out[k] = w.where(ok, 0.0).reindex(C.index).fillna(0.0)
+    return out, ready
 
 
 def make_panel(C: pd.DataFrame, O: pd.DataFrame, rf: pd.Series, trees: dict[str, dict], lo, hi) -> Panel:
-    return Panel(C, O, rf.reindex(C.index).fillna(0.0), rule_weights(trees, C), pd.Timestamp(lo), pd.Timestamp(hi))
+    rw, ready = rule_weights(trees, C)
+    return Panel(C, O, rf.reindex(C.index).fillna(0.0), rw, pd.Timestamp(lo), pd.Timestamp(hi), ready=ready)
 
 
 # ---------------------------------------------------------------- assembly

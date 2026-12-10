@@ -492,3 +492,18 @@ def test_classify_judges_against_the_version_reference_and_marks_a_risk_choice()
     one = [c for c in cands if c["group"] == "inv_vol" and c["version"] == "l"]
     assert len(one) == 1 and "wf_dsh" in one[0] and "/" in one[0]["neighbors_ok"]
     assert all(c["verdict"] in ("rejected", "accepted", "inconclusive", "risk choice") for c in cands)
+
+
+def test_a_tree_is_zero_before_its_first_ready_session():
+    idx = pd.bdate_range("2024-01-01", periods=30)
+    Cl = pd.DataFrame({"A": np.linspace(100, 130, 30), "B": 100.0, "C": 100.0}, idx)
+    tree = {"step": "root", "rebalance": "daily", "children": [{"step": "if", "children": [
+        {"step": "if-child", "lhs-fn": "moving-average-price", "lhs-val": "A", "lhs-fn-params": {"window": 5}, "comparator": "gt",
+         "rhs-fixed-value?": True, "rhs-val": 0, "children": [{"step": "asset", "ticker": "B"}]},
+        {"step": "if-child", "is-else-condition?": True, "children": [{"step": "asset", "ticker": "C"}]}]}]}
+    w, ready = C.rule_weights({"R1": tree}, Cl)
+    assert ready["R1"] == idx[4]                                        # the 5-day average exists from the 5th session
+    assert (w["R1"].iloc[:4] == 0).all().all() and w["R1"].iloc[4]["B"] == 1.0
+    P = C.make_panel(Cl.assign(QQQ=1.0, SPY=1.0, BIL=1.0, SHY=1.0, IEF=1.0), Cl.assign(QQQ=1.0, SPY=1.0, BIL=1.0, SHY=1.0, IEF=1.0),
+                     pd.Series(0.0, idx), {"R1": tree}, idx[0], idx[-1])
+    assert P.ready == ready and P.rf.eq(0).all()
