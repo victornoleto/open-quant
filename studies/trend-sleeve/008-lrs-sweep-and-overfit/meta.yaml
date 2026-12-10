@@ -1,0 +1,202 @@
+slug: trend-sleeve/008-lrs-sweep-and-overfit
+kind: study
+registered: 2026-12-10          # written and committed before the first run of any cell, grid or test on market data
+question: >
+  The author's first leveraged-rotation (LRS) study ran a parameter sweep on a hosted backtester (SMA or EMA x lookback x
+  tolerance x 2x or 3x x gold share of the exit) and picked winners (EMA125 5% in SPY; EMA75 1% in QQQ), found that the SPY
+  average is a better signal for QQQ than the QQQ average, ranked 960 settings with a score of his own over ~230 rolling
+  windows, and was told by a reader that he had probably overfit. Rebuilt on one engine with the whole search counted: does the
+  sweep reproduce, is the SPY signal on QQQ really better than the QQQ signal, does the author's own score put his pick on top,
+  is the search overfit (PBO, two eras, the "ranking until 2010" check done honestly), is the tolerance only a way to trade less,
+  what do costs do to it, and does the legacy's last rule (EQ5_3x, five legs each with its own average) survive the deflated
+  Sharpe once the family's trials are counted (legacy: p 0.226 with n 873,221).
+hypotheses:
+  H1: >
+    Parity with post #92 (the two anchors, same-close execution, no trading cost, the post's fixed drag, 1995-01-01 to
+    2025-11-10): SPY EMA125 5% 2x Gold0 and QQQ EMA75 1% 2x Gold100 land within 0.3 percentage points of CAGR and 2 points of
+    maximum drawdown of the post (17.82% / -33.04% and 24.69% / -56.27%). Leveraged fund of the parity runs, chosen here
+    before any result: `<signal>SIM?L=<lev>&E=0` (the reference site's leverage formula, financing included) minus the post's
+    drag of 0.87% a year; the variant with the default fund fee (`E` not 0: 0.5% a point of leverage) would count the fee
+    twice and is reported, not chosen.
+  H2: >
+    SPY signal on QQQ (post #84), main window, asset QQQ: the SPY signal has the larger Sharpe than the QQQ signal in at least
+    50% of the 1,320 paired cells (average x lookback x tolerance x leverage x gold), and at the post's point (EMA125 5% Gold25
+    3x) the Sharpe of SPY -> QQQ is above both QQQ -> QQQ and SPY -> SPY.
+  H3: >
+    The author's own score (post #83) picks his winner: rebuilt on the 1970 window with SPY -> SPY, the post's winner (EMA125 5%
+    2x Gold75) is in the top 10 of the 1,320 configurations.
+  H4: >
+    The search is overfit (the lesson of post #83): the probability of backtest overfitting (CSCV, 16 blocks of daily returns,
+    the whole 5,280-column matrix of the main window, by Sharpe) is 0.5 or more; the Spearman correlation between the Sharpe
+    ranks of the two eras (start to 1999 and 2000 to the end) is below 0.5; and the honest "ranking until 2010" check (score
+    over windows that end by 2010 against the score over windows that start in 2010 or later) correlates less than the post's
+    version (windows that end by 2010 against all windows).
+  H5: >
+    The tolerance only trades less (1970 window, SPY -> SPY, 3x, Gold0): SMA200 0% switches at least 4 times a year and EMA125
+    5% at most 1 time a year. (Post: 322 and 42 trades in 55 years.)
+  H6: >
+    Costs (1970 window, SPY -> SPY): the CAGR of the post's winner (EMA125 5% 2x Gold75) falls by less than 1.0 percentage
+    point from 5 bps a side to 15 bps (3x), and the CAGR of SMA200 0% 3x Gold0 falls by 1.0 point or more.
+  H7: >
+    The legacy's EQ5_3x dies in the deflated Sharpe: rebuilt (UPRO / TQQQ / TNA-like / TECL / 2x gold, each switched by its own
+    average to ZROZ or IEF, 20% each, monthly rebalance, 15% tax, financing in the funds), its CAGR is within 3 percentage points
+    of the legacy 26.75% and its DSR p-value with the family's trials in the ledger is 0.05 or more. (Legacy: 26.75% and p 0.226
+    with n 873,221.)
+  H8: >
+    No anchor and not EQ5_3x pass the five required gates (PBO, DSR, walk-forward, bootstrap, cost stress) with the family's n.
+family: leveraged-sleeve-signal
+n_trials: 5289
+n_trials_note: >
+  Every configuration looked at, counted once. The grid: 4 signal -> asset pairs (SPY or QQQ signal, SPY or QQQ asset) x 2
+  averages x 11 lookbacks x 6 tolerances x 2 leverages x 5 gold shares = 5,280 (the code asserts it). The EQ5 rebuild: EQ5_3x,
+  EQ5_2x, EQ4_3x (no QQQ leg) and the five legs alone = 8. The post's "ranking until 2010" as a selection rule (the winner of the
+  score over windows that end by 2010) = 1. 5,280 + 8 + 1 = 5,289. Not counted, because they re-run configurations already in the
+  grid or are robustness of them: the anchors, the parity runs with the post's drag, the ~230 rolling windows of the score, the
+  costs 2x and 3x, same-close and two-session execution, the 15% tax runs, the eras, the bootstrap histories, the neighbours of
+  the anchors. The ledger carries two legacy rows that are not rebuilt: (a) the searches of the posts themselves, whose exact
+  grids are lost (post #92: 800 simulations for each of two tickers = 1,600; post #83: 960 combinations) = 2,560; (b) the
+  phases of the legacy study etf/lrs, counted from its REPORT: P1a 1,552 + P5 1,552 (SMA/EMA x lookback x four exits x two
+  funds on SPY and on QQQ) + P6 9,312 reports (IWM, XLK, GLD) + P2 116 (twelve standalone indicators) + P3 72,000 (genetic
+  search: 6 panels x population 200 x 60 generations) + P4a 144 (6 underlyings x 3 leverages x 8 lookbacks) + P10 11 (six
+  portfolios and five legs) + P18a 446,006 (asymmetric band sweep) = 530,693. Left out of (b) as re-runs or without a countable
+  grid: P0, P4b, P7, P8, P9, P12 to P17 and P18b, so (b) is a floor. The bars were fixed after reading the posts and the legacy
+  report (they test the rebuild, not a fresh claim); the author chose his picks after seeing 1995-2025, so any deflated Sharpe
+  of an anchor is a floor of the true deflation.
+n_trials_family: 1608152        # family_n('leveraged-sleeve-signal', rows=ledger_rows): 1,069,610 before this study + 5,289 + 2,560 + 530,693
+power:                          # oq_tools.validation.power.p_pass(years=39, sharpe=0.6, trials=1608152)
+  p_pass_required_gates: 0.0    # the table has no cell at or above 1,608,152 trials (its largest is 100000, itself 0.0 at 20 years and Sharpe 0.5)
+  expected_sharpe: 0.6          # in excess of T-bills, like study trend-sleeve/000
+grid:                           # 5,280 cells, asserted in the code
+  signals: [SPYSIM, QQQSIM]     # the index whose average is read
+  assets: [SPY, QQQ]            # the index the leveraged fund follows; on-fund SPY: 2x SSOSIM, 3x UPROSIM; QQQ: 2x QLDSIM, 3x TQQQSIM
+  kinds: [sma, ema]             # oq_tools.signals: sma = simple average of the last n closes; ema = span n, adjust=False, masked until n closes exist
+  lookbacks: [50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300]
+  tolerance: [0.0, 0.01, 0.02, 0.03, 0.04, 0.05]   # symmetric: oq_tools.signals.band_grid with enter = exit = tolerance (the reference site's semantics)
+  leverage: [2, 3]
+  gold: [0.0, 0.25, 0.5, 0.75, 1.0]                # share of the exit held in GLDSIM; the rest in CASHX; rebalanced daily while out
+  cells: 5280
+  cells_per_pair: 1320          # 2 x 11 x 6 x 2 x 5 (the 660 of an earlier plan was a miscount)
+semantics: >
+  The state is oq_tools.signals.band on the average of the signal series computed on its whole history (off while the average
+  warms up, on above average x (1 + tol), off at or below average x (1 - tol), held in between; tol = 0 is close > average). The
+  position is the state of two sessions earlier ("delay 1"): decide at the close of t, trade at the close of t+1, the new
+  position earns from t+2. Cost: 5 bps a side on the value traded; a switch trades the fund (1 side) and the gold share
+  (`gold` sides), so it pays 5 bps x (1 + gold); the daily rebalance of gold against cash while out is free. Same-close
+  ("D+0": the author's and the reference site's default) is the state of the previous close. No tax in the grid. Day 0 of a
+  window is the base (return 0); an opening position in the fund pays one side on day 1. Equal-edge ties turn the state off.
+  The grid never calls a per-cell backtest: one matrix of states per (signal, average, lookback) block, then one matrix of net
+  returns per (asset, leverage, gold).
+windows:
+  main: {start: "the first session with 300 sessions of QQQSIM behind it (1987-03-11)", end: 2026-11-27, pairs: all four}
+  long_1970: {start: 1970-01-02, end: 2026-11-27, pairs: [SPYSIM -> SPY]}      # the window of post #83 (1,320 cells)
+  parity: {post_92: [1995-01-01, 2025-11-10], post_84: [1995-01-01, 2025-11-19], post_83: [1970-01-02, 2025-11-21]}   # the posts' own end dates; GLDSIM starts 1968-04-01, QQQSIM 1986-01-02
+  eras: {split: 2000-01-01, note: era 1 = start of the main window to 1999-12-31, era 2 = 2000-01-01 to the end}
+metrics:
+  primary: {S: "Sharpe of the daily return in excess of CASHX, x sqrt(252)"}
+  secondary: [CAGR, max drawdown (daily), volatility, Sortino, Calmar, switches a year, share of time on]
+post_score:                     # the ranking of post #83 rebuilt; its SQL was not recoverable, so these choices are ours and are registered here
+  universe: the 1,320 SPYSIM -> SPY cells on the 1970 window, delay 1, 5 bps
+  windows: rolling windows of 5, 10, 15, 20, 25 and 30 years, one starting on the first session of each January from 1970 (about 230 windows, as the author says), ending by the last session
+  per_window: the difference of Calmar, Sortino and Sharpe (excess over CASHX) between the cell and buy-and-hold SPYSIM over the same window
+  average: for each window length, the mean over its windows of each difference after winsorising the differences at the 5th and 95th percentile of the 1,320 cells within that window
+  score: 0.5 x Calmar difference + 0.35 x Sortino difference + 0.15 x Sharpe difference, per window length; final = mean over lengths weighted by the length in years
+  rank_until_2010: {post_version: "score over the windows that end by 2010 against the score over all windows (Spearman)", honest_version: "score over the windows that end by 2010 against the score over the windows that start in 2010 or later (Spearman)"}
+overfit:
+  pbo: {blocks: 16, matrix: the 5,280 columns of daily net returns of the main window, stat: sharpe}
+  eras: {statistic: Sharpe, split: 2000-01-01, measure: Spearman rank correlation over the 5,280 cells; also by pair}
+  neighbourhood: the +-1 step in lookback and in tolerance (same average, leverage, gold) of each anchor, reported
+  reality_check: {resamples: 1000, mean_block_days: 20, benchmark: "SMA200 0% of the same pair, leverage and gold", statistic: mean daily return difference, universe: the 1,320 cells of each pair, implementation: oq_tools.validation.spa.reality_check}
+eq5:                            # legacy etf/lrs phase 10, the portfolio of five single-asset winners
+  legs:
+    SPY: {signal: SPYSIM, kind: sma, n: 295, on: UPROSIM, on_2x: SSOSIM}
+    QQQ: {signal: QQQSIM, kind: ema, n: 255, on: TQQQSIM, on_2x: QLDSIM}
+    IWM: {signal: IWMSIM, kind: ema, n: 50, on: "IWMSIM?L=3", on_2x: "IWMSIM?L=2"}
+    XLK: {signal: XLKSIM, kind: sma, n: 85, on: TECLSIM, on_2x: "XLKSIM?L=2"}
+    GLD: {signal: GLDSIM, kind: ema, n: 290, on: "GLDSIM?L=2", on_2x: "GLDSIM?L=2"}   # no 3x gold fund exists: the gold leg is 2x in every variant, like the legacy's correction P16
+  off: {SPY: ZROZSIM, QQQ: IEFSIM, IWM: ZROZSIM, XLK: ZROZSIM, GLD: ZROZSIM}
+  weights: "0.2 each (EQ4_3x without QQQ: 0.25 each), the portfolio rebalanced to them on the last session of each month (the legacy: every 21 sessions)"
+  variants: [EQ5_3x, EQ5_2x, EQ4_3x, SPY leg, QQQ leg, IWM leg, XLK leg, GLD leg]      # 8 configurations
+  window: [the main window start (1987-03-11), 2026-11-27]
+  tax: {rate: 0.15, engine: oq_tools.core.sim (average cost, the tax paid on the first session of the next year, Law 14,754 in USD), runs: [without tax, with 15% tax]}
+  legacy_reference: {cagr_with_financing: 0.2675, cagr_without_financing: 0.3121, dsr_p_family: 0.2256, n_family: 873221, dsr_p_program: 0.2329}
+anchors:                        # the rules every table follows (all D+1, 5 bps, main window and 1970 where the pair is SPY -> SPY)
+  post92_spy: {signal: SPYSIM, asset: SPY, kind: ema, n: 125, tol: 0.05, lev: 2, gold: 0.0}
+  post92_qqq: {signal: QQQSIM, asset: QQQ, kind: ema, n: 75, tol: 0.01, lev: 2, gold: 1.0}
+  post83_winner: {signal: SPYSIM, asset: SPY, kind: ema, n: 125, tol: 0.05, lev: 2, gold: 0.75}
+  post83_pick: {signal: SPYSIM, asset: SPY, kind: ema, n: 125, tol: 0.05, lev: 3, gold: 0.0}
+  post84_cross: {signal: SPYSIM, asset: QQQ, kind: ema, n: 125, tol: 0.05, lev: 3, gold: 0.25}
+  gayed: {signal: SPYSIM, asset: SPY, kind: sma, n: 200, tol: 0.0, lev: 3, gold: 0.0}
+  comment_4pct: {signal: SPYSIM, asset: SPY, kind: sma, n: 200, tol: 0.04, lev: 3, gold: 0.0}   # the post's comment: 4% instead of 0%
+parity:                         # the posts' own numbers, from their images; same-close, no trading cost, drag 0.87% a year on a leveraged fund, 0.20% x gold share on the exit
+  fund: "<index>SIM?L=<lev>&E=0 minus the fixed drag; the grid funds (SSOSIM, UPROSIM, QLDSIM, TQQQSIM) are the second variant"
+  tolerance: {cagr: 0.003, max_drawdown: 0.02, switches_per_year: 0.5, sharpe: 0.03}
+  engine: tactical.run supports neither the EMA nor a fixed drag, so the parity runs go through the study's own same-close engine (the one of the grid, delay 0, drag added), which the tests check cell by cell against oq_tools.signals.ma_signal
+  post_92: {spy_ema125_5_2x_gold0: {cagr: 0.1782, mdd: -0.3304, vol: 0.2443}, qqq_ema75_1_2x_gold100: {cagr: 0.2469, mdd: -0.5627, vol: 0.3666}, bh_spy: {cagr: 0.1116, mdd: -0.5515, vol: 0.1907}, bh_qqq: {cagr: 0.1580, mdd: -0.8297, vol: 0.2723}}
+  post_84: {spy_2x: {cagr: 0.1824, mdd: -0.3468, vol: 0.2456, sharpe: 0.71}, spy_3x: {cagr: 0.2371, mdd: -0.5253, vol: 0.3674, sharpe: 0.70}, qqq_2x: {cagr: 0.1666, mdd: -0.8549, vol: 0.3674, sharpe: 0.54}, qqq_3x: {cagr: 0.1798, mdd: -0.9551, vol: 0.5503, sharpe: 0.54}, spy_qqq_2x: {cagr: 0.2893, mdd: -0.6432, vol: 0.3774, sharpe: 0.80}, spy_qqq_3x: {cagr: 0.3644, mdd: -0.8366, vol: 0.5653, sharpe: 0.79}}   # all EMA125 5% Gold25, 1995-01-01 to the post's date
+  post_83: {sma200_0_3x_gold0: {cagr: 0.1613, mdd: -0.7151, sharpe: 0.48, trades: 322}, ema125_5_3x_gold0: {cagr: 0.1719, mdd: -0.5788, sharpe: 0.50, trades: 42}, winner_text: "final wealth 12x buy-and-hold SPY, maximum drawdown 12.80 points better (the image shows 15.57% / -48.09% under the label Gold 25%)"}
+  differences: [financing and fee model of the funds (the site's formula with the fixed drag against the grid's own funds), the posts' exact end dates, trades counted by the site against switches counted here, delay]
+benchmark: SPYSIM buy-and-hold (QQQSIM for pairs with asset QQQ), total return, no expense ratio
+bars:
+  warmup: 252
+  h1: {anchors: [post92_spy, post92_qqq], window: parity.post_92, cagr_gap_max: 0.003, mdd_gap_max: 0.02}
+  h2: {universe: main window asset QQQ, pairs: 1320, spy_signal_sharpe_win_min: 0.5, point: post84_cross}
+  h3: {universe: 1970 window SPY -> SPY, cells: 1320, winner: post83_winner, rank_max: 10}
+  h4: {pbo_min: 0.5, era_spearman_max: 0.5, honest_spearman_below_post: true}
+  h5: {window: 1970, cell_sma200: gayed, cell_ema: post83_pick, sma200_switches_min: 4.0, ema_switches_max: 1.0}
+  h6: {window: 1970, winner: post83_winner, winner_cagr_drop_max: 0.01, sma200: gayed, sma200_cagr_drop_min: 0.01, stress_multiplier: 3}
+  h7: {leg: EQ5_3x with tax, cagr_gap_max: 0.03, dsr_p_min: 0.05}
+  h8: {series: [the seven anchors, EQ5_3x], gates: 5, all_fail_overall: true}
+  relative_horizons: [3, 5, 10]
+validation:                     # oq_tools.validation.gates, on the anchors (main window, before tax) and on EQ5_3x (with tax); the pbo gate of an anchor is the CSCV of the grid matrix, of EQ5_3x the CSCV of its 8 configurations
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 49}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: [the seven anchors, EQ5_3x]
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]
+execution:
+  base: decide at the close of t, trade at the close of t+1, the new position earns from t+2
+  parity: the same close (the position of a session is the state of the previous close)
+  robustness: [same close (D+0), one session later (D+2), costs 2x and 3x]
+tax:
+  rate: 0.15                    # Law 14,754 in USD (study trend-sleeve/000's reading); the Brazilian-reais version and the US tax belong to the study lrs-fees-and-taxes
+  runs: [the seven anchors, EQ5_3x, EQ5_2x, EQ4_3x]
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, QQQSIM, IWMSIM, XLKSIM, GLDSIM, SSOSIM, UPROSIM, QLDSIM, TQQQSIM, TECLSIM, ZROZSIM, IEFSIM, CASHX, EFFRX, "IWMSIM?L=3", "IWMSIM?L=2", "XLKSIM?L=2", "GLDSIM?L=2", "SPYSIM?L=2&E=0", "SPYSIM?L=3&E=0", "QQQSIM?L=2&E=0", "QQQSIM?L=3&E=0"]
+  history:                      # measured before the first run (load_prices): first and last date
+    SPYSIM: [1885-03-20, 2026-11-27]
+    QQQSIM: [1986-01-02, 2026-11-27]
+    IWMSIM: [1978-12-29, 2026-11-27]
+    XLKSIM: [1926-06-30, 2026-11-27]
+    GLDSIM: [1968-04-01, 2026-11-27]
+    SSOSIM: [1885-03-20, 2026-11-27]
+    UPROSIM: [1885-03-20, 2026-11-27]
+    QLDSIM: [1986-01-02, 2026-11-27]
+    TQQQSIM: [1986-01-02, 2026-11-27]
+    TECLSIM: [1926-06-30, 2026-11-27]
+    ZROZSIM: [1962-01-02, 2026-11-27]
+    IEFSIM: [1962-01-02, 2026-11-27]
+    CASHX: [1885-03-20, 2026-11-27]
+    EFFRX: [1885-03-20, 2026-11-27]
+    "IWMSIM?L=3": [1978-12-29, 2026-11-27]
+    "GLDSIM?L=2": [1968-04-01, 2026-11-27]
+  note: no sync was needed; everything is in the store (there is no TNASIM or UGLSIM; IWMSIM?L=3 and GLDSIM?L=2 stand for them)
+not_rebuilt:
+  - "The 18 phases of the legacy etf/lrs other than the EQ5 portfolio (P1a, P2, P3, P4, P5, P6, P18a...): they are a legacy row of the ledger, not rerun."
+  - "The exact grids of the posts (a gist and a drive file that are not in the repository): the grid here is a plausible superset, and the posts' own searches are a legacy row."
+  - "Real-fund (non-simulated) checks of the legs, the Brazilian-reais tax and the dollar rate: the study lrs-fees-and-taxes."
+origin_post:
+  - {id: 1ouf2ml, date: 2025-11-11, url: "https://www.reddit.com/r/LETFs/comments/1ouf2ml/leveraged_rotation_strategy_lrs_parameter/", note: "Post #92: LRS parameter optimizations (SPY and QQQ winners)"}
+  - {id: 1p1l1sa, date: 2025-11-19, url: "https://www.reddit.com/r/LETFs/comments/1p1l1sa/qqq_x_spy_in_leveraged_rotation_strategy/", note: "Post #84: QQQ x SPY"}
+  - {id: 1p4t114, date: 2025-11-23, url: "https://www.reddit.com/r/LETFs/comments/1p4t114/the_best_optimization_for_leveraged_rotation/", note: "Post #83: the best optimization (960 combinations)"}
+legacy_paths:
+  - quantlab studies/etf/lrs (REPORT.md, SPEC.md, EQ5_3X_STRATEGY.md; phases/phase_10_portfolio, results_ffr/summary.json)
+  - quantlab studies/_archive/lrs_robust, studies/_archive/market-lab-lrs
+  - quantlab strategies/_archive/lrs-eq5-3x, lrs-eq4-3x, 014-adaptive-leveraged-lrs
