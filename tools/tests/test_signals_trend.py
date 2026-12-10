@@ -7,9 +7,9 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, band_grid, clenow, cross_signal, ema, ewmac, ma_signal,
-                                    percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, stoch_rsi, variable_sma, vidya,
-                                    vol_rank_signal, vol_signal)
+from oq_tools.signals.trend import (alma, aroon, aroon_signal, ar1, ar1_signal, atr, band, band_grid, clenow, cross_signal, ema, ewmac, ma_signal,
+                                    efficiency_ratio, momentum_13612, percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, stoch_rsi, variable_sma,
+                                    vidya, vol_rank_signal, vol_signal, williams_vix_fix)
 
 
 def series(values, start="2000-01-03") -> pd.Series:
@@ -746,3 +746,112 @@ def test_ewmac_validates():
         ewmac(walk(60), 4, 16, scalar=1.0, cap=0.0)
     with pytest.raises(TypeError, match="integer"):
         ewmac(walk(60), 4.5, 16, scalar=1.0)
+
+
+# ---------- ALMA, ATR, 13612, efficiency ratio, Williams VIX Fix ----------
+
+def test_alma_by_hand():
+    px = walk(60)
+    n, offset, sigma = 9, 0.85, 6.0
+    m, sd = offset * (n - 1), n / sigma
+    w = np.array([np.exp(-((i - m) ** 2) / (2 * sd * sd)) for i in range(n)])
+    w /= w.sum()
+    out = alma(px, n, offset, sigma)
+    assert out.iloc[:n - 1].isna().all()
+    for t in (n - 1, 30, 59):
+        assert out.iloc[t] == pytest.approx(float(np.dot(w, px.iloc[t - n + 1:t + 1])))
+
+
+def test_alma_with_a_flat_offset_is_a_centred_average_and_a_short_series_is_nan():
+    px = series([1.0, 2.0, 3.0, 4.0, 5.0])
+    assert alma(px, 3, offset=0.5, sigma=1e6).iloc[-1] == pytest.approx(4.0)   # a very wide window is the plain mean
+    assert alma(px, 6).isna().all()
+
+
+def test_alma_validates():
+    with pytest.raises(ValueError, match="offset"):
+        alma(walk(30), 5, offset=1.5)
+    with pytest.raises(ValueError, match="sigma"):
+        alma(walk(30), 5, sigma=0.0)
+
+
+def _atr_by_hand(h, lo, c, n):
+    tr = [h[0] - lo[0]] + [max(h[i] - lo[i], abs(h[i] - c[i - 1]), abs(lo[i] - c[i - 1])) for i in range(1, len(h))]
+    out = [np.nan] * len(h)
+    out[n - 1] = float(np.mean(tr[:n]))
+    for i in range(n, len(h)):
+        out[i] = (out[i - 1] * (n - 1) + tr[i]) / n
+    return out
+
+
+def test_atr_by_hand():
+    c = walk(40)
+    rng = np.abs(np.sin(np.arange(40))) + 0.1
+    h, lo = c + rng, c - rng
+    out = atr(h, lo, c, 5)
+    np.testing.assert_allclose(out.to_numpy(), _atr_by_hand(h.to_numpy(), lo.to_numpy(), c.to_numpy(), 5), equal_nan=True)
+    assert out.iloc[:4].isna().all() and out.iloc[4:].notna().all()
+
+
+def test_atr_short_series_is_nan_and_validates():
+    c = series([10.0, 11.0, 12.0])
+    assert atr(c + 1, c - 1, c, 5).isna().all()
+    with pytest.raises(ValueError, match="same index"):
+        atr(c + 1, (c - 1).iloc[1:], c)
+    with pytest.raises(ValueError, match="high is below low"):
+        atr(c - 1, c + 1, c)
+
+
+def test_momentum_13612_by_hand():
+    # 14 month-end closes, two sessions a month: the first is ignored, the last is the month-end
+    months = pd.period_range("2020-01", periods=14, freq="M")
+    idx = [d for m in months for d in (m.to_timestamp() + pd.Timedelta(days=1), m.to_timestamp(how="end").normalize())]
+    month_end = 100 * 1.02 ** np.arange(14)
+    px = pd.Series(np.repeat(month_end, 2) * np.tile([0.97, 1.0], 14), pd.DatetimeIndex(idx))
+    me = px.iloc[1::2]
+    r = {k: me / me.shift(k) - 1 for k in (1, 3, 6, 12)}
+    u = momentum_13612(px, weighted=False)
+    w = momentum_13612(px, weighted=True)
+    assert u.index.equals(me.index) and u.iloc[:12].isna().all() and u.iloc[12:].notna().all()
+    np.testing.assert_allclose(u.to_numpy(), ((r[1] + r[3] + r[6] + r[12]) / 4).to_numpy())
+    np.testing.assert_allclose(w.to_numpy(), ((12 * r[1] + 4 * r[3] + 2 * r[6] + r[12]) / 4).to_numpy())
+    assert w.iloc[-1] > u.iloc[-1]     # the weights lean on the recent months of a rising series
+
+
+def test_efficiency_ratio_by_hand():
+    px = series([100.0, 101.0, 102.0, 101.0, 103.0, 104.0])
+    out = efficiency_ratio(px, 3)
+    lp = np.log(px.to_numpy())
+    steps = np.abs(np.diff(lp))
+    for t in (3, 4, 5):
+        assert out.iloc[t] == pytest.approx((lp[t] - lp[t - 3]) / steps[t - 3:t].sum())
+    assert out.iloc[:3].isna().all()
+
+
+def test_efficiency_ratio_extremes():
+    up = series(100 * 1.01 ** np.arange(10))
+    assert efficiency_ratio(up, 5).iloc[-1] == pytest.approx(1.0)
+    assert efficiency_ratio(series(100 * 0.99 ** np.arange(10)), 5).iloc[-1] == pytest.approx(-1.0)
+    assert efficiency_ratio(series(np.full(10, 50.0)), 5).isna().all()    # nothing moved: no path to divide by
+
+
+def test_williams_vix_fix_by_hand():
+    close = series([10.0, 12.0, 11.0, 9.0, 10.0])
+    low = series([9.5, 11.0, 10.0, 8.0, 9.0])
+    out = williams_vix_fix(close, low, 3)
+    assert out.iloc[:2].isna().all()
+    assert out.iloc[2] == pytest.approx((12 - 10) / 12 * 100)
+    assert out.iloc[3] == pytest.approx((12 - 8) / 12 * 100)
+    assert out.iloc[4] == pytest.approx((11 - 9) / 11 * 100)    # the 12 left the window
+    with pytest.raises(ValueError, match="same index"):
+        williams_vix_fix(close, low.iloc[1:])
+
+
+def test_new_indicators_do_not_look_ahead():
+    px = walk(150)
+    hi, lo = px * 1.01, px * 0.99
+    for f in (lambda p, h, l: alma(p, 10), lambda p, h, l: atr(h, l, p, 7), lambda p, h, l: efficiency_ratio(p, 20),
+              lambda p, h, l: williams_vix_fix(p, l, 22)):
+        full = f(px, hi, lo)
+        for cut in (60, 110):
+            pd.testing.assert_series_equal(f(px.iloc[:cut], hi.iloc[:cut], lo.iloc[:cut]), full.iloc[:cut])

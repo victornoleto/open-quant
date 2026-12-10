@@ -425,3 +425,81 @@ def ewmac(prices: pd.Series, fast: int, slow: int, *, scalar: float, cap: float 
     gap = _average(prices, fast, "ema") - _average(prices, slow, "ema")
     sigma = prices.diff().rolling(slow, min_periods=slow).std()
     return (scalar * gap / sigma.replace(0, np.nan)).clip(-cap, cap)
+
+
+# ---------- ALMA, ATR, the 13612 momentum, the efficiency ratio and the Williams VIX Fix ----------
+
+def alma(prices: pd.Series, n: int, offset: float = 0.85, sigma: float = 6.0) -> pd.Series:
+    """Arnaud Legoux moving average: a Gaussian-weighted average of the last `n` closes, the weight of the close `i` places from the oldest being
+    `exp(-(i - offset · (n - 1))² / (2 (n / sigma)²))`, normalised to sum to 1. `offset` near 1 puts the peak on the latest close (less lag), `sigma` sets
+    the width. NaN until `n` closes exist."""
+    _check_prices(prices)
+    n = _int("n", n, 1)
+    if not (np.isfinite(offset) and 0 <= offset <= 1):
+        raise ValueError(f"offset must be in [0, 1], got {offset}")
+    if not (np.isfinite(sigma) and sigma > 0):
+        raise ValueError(f"sigma must be positive and finite, got {sigma}")
+    weights = np.exp(-((np.arange(n) - offset * (n - 1)) ** 2) / (2.0 * (n / sigma) ** 2))
+    weights /= weights.sum()
+    out = np.full(len(prices), np.nan)
+    if len(prices) >= n:
+        out[n - 1:] = sliding_window_view(prices.to_numpy(float), n) @ weights
+    return pd.Series(out, prices.index)
+
+
+def atr(high: pd.Series, low: pd.Series, close: pd.Series, n: int = 14) -> pd.Series:
+    """Wilder's average true range, in price points: the true range is `max(high − low, |high − previous close|, |low − previous close|)` (just
+    `high − low` on the first bar); the average is seeded with the simple mean of the first `n` true ranges, then updated as `(average · (n − 1) + tr) / n`
+    (Wilder's RMA, Pine's `ta.atr`). NaN until bar `n`."""
+    for name, s in (("high", high), ("low", low), ("close", close)):
+        _check_prices(s, name)
+    if not (high.index.equals(low.index) and high.index.equals(close.index)):
+        raise ValueError("high, low and close must share the same index: align them before calling")
+    n = _int("n", n, 1)
+    if (high < low).any():
+        raise ValueError("high is below low on some date: check the columns are not swapped")
+    h, lo, c = high.to_numpy(float), low.to_numpy(float), close.to_numpy(float)
+    prev = np.r_[c[0], c[:-1]]
+    tr = np.maximum(h - lo, np.maximum(np.abs(h - prev), np.abs(lo - prev)))
+    out = np.full(len(tr), np.nan)
+    if len(tr) >= n:
+        out[n - 1] = tr[:n].mean()
+        for t in range(n, len(tr)):
+            out[t] = (out[t - 1] * (n - 1) + tr[t]) / n
+    return pd.Series(out, close.index)
+
+
+def momentum_13612(prices: pd.Series, *, weighted: bool) -> pd.Series:
+    """Keller's 13612 momentum on the month-end closes (the last close of each calendar month in `prices`): the returns over 1, 3, 6 and 12 months, `r1 … r12`.
+    `weighted` is 13612W, `(12 r1 + 4 r3 + 2 r6 + r12) / 4` (Keller and Keuning's DAA); otherwise 13612U, the plain mean of the four (HAA, Carlson's blend).
+    Returned on the month-end dates (the last session of each month), NaN until 12 earlier month-ends exist; the caller reindexes it to days
+    and holds it forward."""
+    _check_prices(prices)
+    month = prices.groupby([prices.index.year, prices.index.month]).tail(1)
+    r = {k: month / month.shift(k) - 1 for k in (1, 3, 6, 12)}
+    if weighted:
+        return (12 * r[1] + 4 * r[3] + 2 * r[6] + r[12]) / 4
+    return (r[1] + r[3] + r[6] + r[12]) / 4
+
+
+def efficiency_ratio(prices: pd.Series, n: int) -> pd.Series:
+    """The efficiency ratio of the last `n` daily changes: `ln(P_t / P_{t−n}) / Σ |ln(P_k / P_{k−1})|` over `k = t−n+1 … t`. +1 for a straight climb,
+    −1 for a straight fall, near 0 when the path wanders (Kaufman's ratio; the 'path efficiency' of the multi-signal ranking and the risk-adjusted momentum).
+    NaN until `n + 1` closes exist and where the price did not move."""
+    _check_prices(prices)
+    n = _int("n", n, 1)
+    lp = np.log(prices)
+    path = lp.diff().abs().rolling(n, min_periods=n).sum()
+    return (lp - lp.shift(n)) / path.replace(0.0, np.nan)
+
+
+def williams_vix_fix(close: pd.Series, low: pd.Series, n: int = 22) -> pd.Series:
+    """Larry Williams' VIX Fix, in percent: `(highest close of the last n days − today's low) / highest close · 100`, a synthetic fear gauge that spikes
+    when the price falls far below its recent high (a market bottom). The window includes today. NaN until `n` closes exist."""
+    _check_prices(close, "close")
+    _check_prices(low, "low")
+    if not close.index.equals(low.index):
+        raise ValueError("close and low must share the same index: align them before calling")
+    n = _int("n", n, 1)
+    top = close.rolling(n, min_periods=n).max()
+    return (top - low) / top * 100.0
