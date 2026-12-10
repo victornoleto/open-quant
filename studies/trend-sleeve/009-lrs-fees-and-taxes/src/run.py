@@ -472,12 +472,16 @@ def figures(s: dict, curves: dict) -> None:
     by = lambda d: {int(k): v for k, v in d.items()}      # noqa: E731  (JSON keys are text)
     tb, ts, tl = by(br["tax_by_year"]), by(us["tax_by_year_short"]), by(us["tax_by_year_long"])
     years = sorted(set(tb) | set(ts) | set(tl))
-    frame = pd.DataFrame({"BR in BRL": [tb.get(y, 0.0) for y in years], "US short term": [ts.get(y, 0.0) for y in years],
-                          "US long term": [tl.get(y, 0.0) for y in years]}, index=years)
-    frame = frame.groupby((frame.index // 5) * 5).sum()
+    # The lot report's yearly tax is computed on the pre-tax path (tax_paid is what the overlay actually paid after reinvesting the
+    # remainder), so scale each US year by tax_paid / sum of the yearly estimates; the split by year then adds up to the tax paid.
+    k = us["tax_paid"] / (sum(ts.values()) + sum(tl.values()))
+    frame = pd.DataFrame({"BR in BRL": [tb.get(y, 0.0) for y in years], "US short term": [ts.get(y, 0.0) * k for y in years],
+                          "US long term": [tl.get(y, 0.0) * k for y in years]}, index=years)
+    first = years[0]
+    frame = frame.groupby(first + ((frame.index - first) // 5) * 5).sum()
     frame.index = [f"{y}-{y + 4}" for y in frame.index]
     charts.save(charts.bar(frame / 1e6, title="Tax paid by LRS, five-year blocks (US$ million)", value_format="{:.1f}", y_title="US$ million",
-                           subtitle="Main window; the US lines are the lot report (FIFO, 24% short, 15% long), the BR line is Law 14,754 paid in dollars"), ASSETS / "fig03-tax-by-year.png")
+                           subtitle="Main window; US = lot report (FIFO, 24% short, 15% long) with each year scaled to the tax paid; BR = Law 14,754 paid in dollars"), ASSETS / "fig03-tax-by-year.png")
     rk = pd.DataFrame(s["ranking"]["cells"])
     rk["label"] = ""
     charts.save(charts.scatter(rk.assign(x=rk["cagr"] * 100, y=rk["cagr_br"] * 100), x="x", y="y", label="label", title="The 132 settings: gross CAGR against CAGR taxed in BRL",
