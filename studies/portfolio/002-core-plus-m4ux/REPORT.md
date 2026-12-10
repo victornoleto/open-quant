@@ -1,5 +1,5 @@
 ---
-title: "A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass"
+title: "A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year on the long panel, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass"
 slug: portfolio/002-core-plus-m4ux
 date: 2026-12-10
 status: draft
@@ -10,12 +10,12 @@ topics: [core-sleeve, tax, rebalancing, tactical]
 related: [composer/001-blend4-to-m4ux, return-stacking/000-return-stacked-core, portfolio/000-return-stacking-final-portfolio]
 ---
 
-# A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass
+# A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year on the long panel, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass
 
 **TL;DR**
 
 - **The sleeve improves the core, on both panels (H1 holds).** One account, 10,000 USD at the start and 1,000 USD a month, after the single 15% tax: the core alone (55 GDE / 45 RSST) has an IRR of 14.7%, Sharpe 0.645 and maximum drawdown -46.9% from 1988; the 70/30 account has 21.6%, 0.825 and -38.4% (+6.9 points of IRR, +0.181 Sharpe, +8.6 points of drawdown). On the real ETFs from 2011-02-23: 17.2%, 0.793 and -34.3% against 22.7%, 0.985 and -32.8%.
-- **The return rises in a straight line with the share; the drawdown is U-shaped (H2, H3 hold).** The IRR goes from 14.7% (0%) to 36.2% (100%) in steps of 1.9 to 2.4 points; the shallowest drawdown is at 20% (-37.1%) and the sleeve alone has -62.8%. On the real panel the drawdown is flat (-32.7% to -34.3%) up to 100%, because the real history has no 2000-2002.
+- **The return rises in a straight line with the share; the drawdown is U-shaped (H2, H3 hold).** The IRR goes from 14.7% (0%) to 36.2% (100%) in steps of 1.7 to 2.4 points; the shallowest drawdown is at 20% (-37.1%) and the sleeve alone has -62.8%. On the real panel the drawdown is flat (-32.7% to -34.3%) up to 100%, because the real history has no 2000-2002.
 - **The transfer rule matters, the contribution rule does not, and the tax rule fails its bar (H5 fails).** With no transfer the sleeve's share reaches 99.3% (target 30%). Fixed or shortfall contribution differ by 0.03 points of IRR, the band and the annual transfer by 0.53 points. Selling GDE against RSST costs 12.6% more tax and 0.06 points of IRR, below the registered 20% (the legacy: +40%).
 - **The gain is a bet on the sleeve's edge (H6 holds, as registered).** In 3,000 resampled 10-year paths the 30% account beats the core alone in 96.3% with the historical edge, 79.2% with half of it and 42.4% with none. The acceptance bootstrap of the legacy (P(improves) at least 70%) gives 62.6% (H4 fails, as the legacy's 62%): the Sharpe improves in 99.5% of the paths, the drawdown in 62.8%.
 - **Gates: 4 of 5 required pass at the family's n of 2,959 (H9 holds).** Only the deflated Sharpe fails (p = 0.264); the forward-stress monitoring gate also fails (-10.3% over the last 3 months to 2026-11-06). In the window after the trees' last edit (about three years, descriptive) the core alone is ahead of the 70/30 account (IRR 23.4% against 23.0%, Sharpe 1.09 against 0.99).
@@ -48,7 +48,7 @@ This study joins studies of two groups: the core of return-stacking/000 and the 
 | QQQ, same contribution and tax (long / real) | 13.8% / 17.0% | 0.54 / 0.82 | -83.0% / -35.1% | |
 | SPY, same contribution and tax (long / real) | 10.4% / 12.9% | 0.52 / 0.74 | -55.1% / -33.7% | |
 
-The 70/30 account ends at 7.8 times the core alone over 1988-2026 (relative equity, long) and 2.1 times from 2011; over rolling 5-year holdings it is ahead of the core in 95% (long) and 100% (real) of the windows (`telltale`), of QQQ in 85% and 90%, of SPY in 97% and 100%. The late 1990s are the weak stretch: against QQQ the ratio falls for years, to 0.52 on 2000-03-13, and recovers in the crash (figure 7). The tax paid over the 38 years by the 70/30 account is 12.9M against a final value of 141.6M; the core alone pays none (it never sells).
+The 70/30 account ends at 7.8 times the core alone over 1988-2026 (relative equity, long) and 2.1 times from 2011; over rolling 5-year holdings it is ahead of the core in 95% (long) and 100% (real) of the windows (`telltale`), of QQQ in 85% and 90%, of SPY in 97% and 100%. The late 1990s are the weak stretch: against QQQ the ratio falls for years, to 0.52 on 2000-03-13, and recovers in the crash (figure 7). The tax paid over the 38 years by the 70/30 account is 12.9M against a final value of 141.6M; the core alone pays none during the run (it never sells; its tax drag below is the tax on the unrealized gain at liquidation).
 
 ![Value of one unit after tax](assets/fig02-equity.png)
 
@@ -97,7 +97,7 @@ The IRR is strictly increasing (H3 holds). The smallest drawdown is at 20% (-37.
 
 ## The one tax (H10)
 
-The IRR without the tax less the IRR with it is 2.3 points a year for the 70/30 account (long panel; 2.4 real), against 0.6 (1.3 real) for the core alone and 5.7 for the sleeve alone: at most 3.0 and larger than the core's (H10 holds). The drag rises with the share because the sleeve realizes gains every year; the core realizes nothing.
+The IRR without the tax less the IRR with it is 2.3 points a year for the 70/30 account (long panel; 2.4 real), against 0.6 (1.3 real) for the core alone and 5.7 for the sleeve alone: at most 3.0 and larger than the core's (H10 holds). The drag rises with the share because the sleeve realizes gains every year; the core's own drag is the tax on its unrealized gain when it is liquidated at the end, since it never sells during the run.
 
 ## Does it depend on the sleeve's edge? (H6)
 
@@ -141,8 +141,8 @@ The 30% account falls more than the core in 1990, 1998, 2000-02, 2018 and 2025 a
 |---|---:|---:|---:|---:|---:|---:|
 | Long | 30% | 21.6% (0.83) | 21.0% (0.80) | 20.3% (0.78) | 18.6% (0.73) | 21.6% (0.82) |
 | Long | 100% | 36.2% (0.87) | 33.8% (0.83) | 31.5% (0.78) | 25.5% (0.68) | 36.2% (0.87) |
-| Real | 30% | 22.7% (0.99) | 21.8% (0.95) | 21.4% (0.94) | 22.3% (0.96) | 24.6% (1.05) |
-| Real | 100% | 34.8% (1.07) | 32.6% (1.02) | 30.3% (0.96) | 33.1% (1.01) | 42.0% (1.24) |
+| Real | 30% | 22.7% (0.98) | 21.8% (0.95) | 21.4% (0.94) | 22.3% (0.96) | 24.6% (1.05) |
+| Real | 100% | 34.8% (1.07) | 32.6% (1.02) | 30.3% (0.96) | 33.1% (1.01) | 42.0% (1.23) |
 
   The 70/30 account loses 3.0 points a year of IRR to a one-session delay on the long panel (the sleeve alone 10.7) and 0.4 on the real one. The same-close order (the sleeve fills at the signal day's own close) is optimistic on the real panel (+1.9 points at 30%, +7.2 at 100%) and is not a result to rely on. The core alone does not move with the sleeve's cost or delay.
 - **Entry dates.** The 30% account beats the core alone from every start tested: 1988 (21.6% against 14.7%), 2000 (22.1% against 15.3%, Sharpe 0.81 against 0.62), 2011 (22.7% against 17.2%) and 2019 (25.7% against 21.4%, drawdown -32.8% against -34.3%).
@@ -156,7 +156,7 @@ The 30% account falls more than the core in 1990, 1998, 2000-02, 2018 and 2025 a
 |---|---|---|---|
 | H1 | The sleeve improves the core (+3.0 points IRR, +0.08 Sharpe, drawdown not deeper by 2 points, both panels) | long +6.9 / +0.181 / +8.6 points; real +5.5 / +0.192 / +1.5 points | holds |
 | H2 | U-shaped drawdown (minimum at 10-40%, 100% at least 10 points deeper) | minimum at 20% (-37.1%), 100% is 25.7 points deeper | holds |
-| H3 | IRR strictly increasing with the share | smallest step +1.9 points | holds |
+| H3 | IRR strictly increasing with the share | smallest step +1.7 points | holds |
 | H4 | Acceptance bootstrap P(improves) at least 70% | 62.6% | **fails** |
 | H5 | Transfer matters, contribution does not (a to d) | a, b, c hold; d: +12.6% tax against the bar of +20% | **fails** |
 | H6 | Beats the core at least 90% with the edge, at most 50% without | 96.3% and 42.4% | holds |
@@ -187,9 +187,9 @@ The legacy (reports 03 and 06 of the tactical-backtester) reports the same accou
 
 ## Conclusion / what I'd run
 
-The data support a 30% sleeve in this account only as a bet on the sleeve's edge. With the edge, the account beats the core alone in 96% of 10-year paths; with none it beats it in 42%, and the sleeve was chosen among thousands of configurations (the family's deflated Sharpe fails). What survives without the edge is smaller than the headline: the diversification (the correlation with the core is 0.12 on its worst days), the shallower drawdown from 10% to 40% on the long panel, and the Sharpe that rises in 99.5% of the paths. What the data say about the rules: keep the band (or the annual transfer: a tie on IRR, the band keeps the share and the drawdown tighter); the contribution rule does not matter; do not sell GDE against RSST.
+The data support a 30% sleeve in this account only as a bet on the sleeve's edge. With the edge, the account beats the core alone in 96% of 10-year paths; with none it beats it in 42%, and the sleeve was chosen among thousands of configurations (the family's deflated Sharpe fails). What the data support without the edge is smaller than the headline: the diversification (the correlation with the core is 0.12 on its worst days) is measured over the whole history and does not need the edge, but the shallower drawdown and the Sharpe that rises in 99.5% of the bootstrap paths are historical readings with the edge inside, and in the window after the trees' last edit the 70/30 account's drawdown is deeper than the core's (-25.0% against -22.2%). What the data say about the rules: keep the band (or the annual transfer: a tie on IRR, the band keeps the share and the drawdown tighter); the contribution rule does not matter; do not sell GDE against RSST.
 
-What I'd hold: the core and a sleeve no larger than the current 30%: 20% is the share with the smallest drawdown (the legacy's bootstrap passed it at 76%; this study did not rerun it), and in the window after the trees' last edit the core alone was ahead. The six funds (GDE, RSST, TQQQ, PSQ, ZROZ, BIL) have the due diligence below. This study does not change the other composer/001 caveats: that study's M4UX is a draft whose own robustness is not established.
+What I'd hold, for someone who believes the sleeve keeps some of its edge: the core and a sleeve no larger than the current 30% (without that belief, the core alone): 20% is the share with the smallest drawdown (the legacy's bootstrap passed it at 76%; this study did not rerun it), and in the window after the trees' last edit the core alone was ahead. The six funds (GDE, RSST, TQQQ, PSQ, ZROZ, BIL) have the due diligence below. This study does not change the other composer/001 caveats: that study's M4UX is a draft whose own robustness is not established.
 
 ## Fund due diligence (Rule 6)
 
@@ -201,12 +201,12 @@ The account holds GDE, RSST (the core) and TQQQ, PSQ, ZROZ and BIL (the sleeve).
 | RSST | 45% of the core | 0.99% net and gross | US$531.9M on 2026-12-08 | [Return Stacked ETFs](https://returnstackedetfs.com/), read 2026-12-10 | 1 USD of US large-cap equity plus 1 USD of a trend-following managed-futures overlay (run by ReSolve) per 1 USD; no fee waiver listed; live only since 2023-09-06; no notice of closure |
 | TQQQ | 3x leg of the sleeve | 0.94% gross, 0.78% net; the page says the waiver runs through 2026-09-30, which has passed, so the net figure is unconfirmed | US$29.87B (no as-of date of its own; page price block 2026-12-09) | [ProShares TQQQ page](https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq), read 2026-12-10 | 3x the daily Nasdaq-100 return; other holding periods differ materially; swaps and futures; no notice of closure |
 | PSQ | the -1x hedge | 0.96% gross, 0.95% net (waiver through 2027-09-30) | US$603.1M (no as-of date of its own; page price block 2026-12-09) | [ProShares PSQ page](https://www.proshares.com/our-etfs/leveraged-and-inverse/psq), read 2026-12-10 | -1x the daily Nasdaq-100 return; the smallest fund of the six and rarely held (net-short days): check liquidity before sizing; no notice of closure |
-| ZROZ | the long defense while above its SMA200 | 0.15% net | about US$1.83B (Yahoo Finance, trailing returns dated 2026-11-10: just under a month old; the 2026-12-10 profile page had no data) | [Yahoo Finance ZROZ](https://finance.yahoo.com/quote/ZROZ/analysis/) | long zero-coupon Treasury STRIPS: very long duration, so rate rises hurt; no notice of closure found; the issuer's page was not readable on 2026-12-10 |
+| ZROZ | the long defense while above its SMA200 | 0.15% net | about US$1.91B (Yahoo Finance quote page, trailing returns dated 2026-12-08; the profile page had no data) | [Yahoo Finance ZROZ](https://finance.yahoo.com/quote/ZROZ/), read 2026-12-10 | long zero-coupon Treasury STRIPS: very long duration, so rate rises hurt; no notice of closure found; the issuer's page was not readable on 2026-12-10 |
 | BIL | the cash leg | 0.1352% gross | US$52.51B on 2026-12-08 | [SPDR BIL page](https://www.ssga.com/us/en/individual/etfs/spdr-bloomberg-1-3-month-t-bill-etf-bil), read 2026-12-10 | tracks the Bloomberg 1-3 Month U.S. Treasury Bill Index; no notice of closure (the page footer's "Expiration Date" is an advertising code, not a fund event) |
 
 ## Caveats
 
-- **Mostly simulated history.** The real GDE exists since 2022 and RSST since 2023; before that the core is GDESIM, RSSTSIM and, before 2000, a proxy built on KMLMSIM (itself simulated before 2020). The long panel's sleeve is constructed (TQQQ, PSQ and ZROZ from QQQ, BND and ZROZSIM) and fills at the signal day's close; the real panel is the honest reading from 2011.
+- **Mostly simulated history.** The real GDE exists since 2022 and RSST since 2023; before that the core is GDESIM, RSSTSIM and, before 2000, a proxy built on KMLMSIM (itself simulated before 2020). The long panel's sleeve is constructed (TQQQ and the short PSQ from QQQSIM, ZROZ from ZROZSIM and BIL as CASHX) and fills at the signal day's close; the real panel is the honest reading from 2011.
 - **A peak sample.** TQQQ's whole real life is a bull market; the real panel's QQQ returned 17% a year.
 - **The sleeve was selected.** It is the product of a search of 2,699 trees and 242 configurations (composer/001, itself a draft). The Monte Carlo's no-edge column is the prior; resampling the past cannot create a crisis that did not happen.
 - **The trees are a third party's private content.** A third party cannot reproduce the run without the private provider; `results/` holds our statistics only, and the sleeve is described only as "the M4UX of composer/001".
