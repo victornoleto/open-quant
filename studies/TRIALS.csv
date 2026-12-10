@@ -49,3 +49,5 @@ date,family,study,n_configs,source
 2026-12-10,leveraged-sleeve-signal,legacy LRS posts #92 and #83 own searches (1600 and 960 simulations; grids lost),2560,reddit posts 1ouf2ml and 1p4t114 (not rebuilt)
 2026-12-10,leveraged-sleeve-signal,legacy lrs phases not rebuilt (P1a P2 P3 P4a P5 P6 P10 P18a; P4b P7-P9 P12-P17 left out),530693,quantlab studies/etf/lrs REPORT.md (not rebuilt)
 2026-12-10,leveraged-sleeve-signal,trend-sleeve/009-lrs-fees-and-taxes,133,meta.yaml
+2026-12-10,leveraged-sleeve-signal,trend-sleeve/010-letf-rotation-hunt,732,meta.yaml
+2026-12-10,leveraged-sleeve-signal,legacy letf_rotation_hunt configurations not rebuilt (EDV HMM carry SOXL sweeps),138,quantlab studies/etf/letf_rotation_hunt (not rebuilt)

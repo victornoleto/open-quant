@@ -1,0 +1,254 @@
+slug: trend-sleeve/010-letf-rotation-hunt
+kind: study
+registered: 2026-12-10          # written and committed before the first run of any cell, grid or test on market data
+question: >
+  The author's second big post (#50) reports a 40-year hunt over five leveraged-ETF rotation families (T1 one fund switched by a
+  moving average, T2 a binary HFEA basket, T3 a composite signal or a vote of K, T4 a cross-sectional ranking, T5 a Carver
+  volatility target) and says the winner (a vote of 2 of 4 signals read on QQQ, QLD in and ZROZ out) clears every gate with a
+  deflated Sharpe p of 0.04 at n 426, beats SPY on 99.86% of days and on 100% of the rolling 10, 15 and 20 year windows, and keeps
+  its edge after tax. The five families are rebuilt here as one search of 366 configurations on one engine, with costs and a
+  decision one session before the trade, and the legacy numbers are reproduced first on a second pass. Does the legacy reproduce;
+  does the winner stay on top and is its family really the best; is the search overfit; does the deflated Sharpe pass at the
+  honest n; do the relative-equity claims and the tax claim survive, and against QQQ (the benchmark the comments asked for)?
+hypotheses:
+  H1: >
+    Parity (pass `legacy`: the indicators read the series the legacy read, the same close, no cost, 1986-01-02 to 2026-04-30,
+    warm-up off): the Sharpe without a risk-free rate of the post's winner is within 0.05 of 0.919 and its CAGR within 1.5
+    percentage points of 31.08%; the Sharpe of T1c (QLD in, ZROZ out, SMA200) is within 0.05 of 0.752; the Sharpe of SPY
+    buy-and-hold is within 0.03 of 0.682. The Sortinos are reported against the post, with no bar.
+  H2: >
+    The order of the families (pass `main`): the best Sortino of the T3 family (the T3 grid, the threshold sweep and the rule the
+    post states) is above the best of each other family (T1, T2, T4, T5) by 0.05 or more, the anti-overfit margin the post itself uses.
+  H3: >
+    The winner of the post is the winner of the search (pass `main`): the T3d-ext (b) configuration (vote of 2 of SMA250, SMA100,
+    21-day volatility below 40% and AR(1) over 30 days above 0, QLD in and ZROZ out) is in the top 10% of the 366 configurations by Sortino.
+  H4: >
+    The search is overfit (pass `main`): the probability of backtest overfitting (CSCV, 16 blocks of daily returns, the whole
+    matrix of 366 columns, by Sharpe) is below 0.5 (the post: 0.18, computed per tier of 12 configurations).
+  H5: >
+    The deflated Sharpe at the honest n (pass `main`, the winner's curve): p below 0.05 with n = n_hunt (the configurations the
+    author ran before the post). It is also reported with n = 426 (the post's), with n = n_trials and with n of the family, which is
+    the gate (H9). The post: p 0.04 with n 426.
+  H6: >
+    The relative equity (pass `main`, the lens of study foundation/002): the winner is above SPY on 95% or more of the days after the
+    first 252 sessions, and its final ratio against SPY is above 1 in 100% of the rolling windows of 10, 15 and 20 years (one entry
+    on the first session of each month). The 10-year telltale is reported against the bar of foundation/002 (share of windows above 1
+    over 0.75).
+  H7: >
+    Against QQQ (pass `main`): the Sortino of the winner minus the Sortino of QQQ buy-and-hold is 0.10 or more, the deploy bar of the post.
+  H8: >
+    Tax (pass `main`, the winner): with 15% a year marked to market and a carried loss (`m2`, the legacy's M2) the Sortino edge against
+    SPY taxed the same way is 0.10 or more; and with the Brazilian Law 14,754 in reais (`br`, realised, PTAX) the liquidated CAGR of the
+    winner is above that of SPY and of QQQ, both liquidated.
+  H9: >
+    The winner passes the five required gates (PBO, DSR, walk-forward, bootstrap, cost stress) with the n of the family (the post: "clears
+    every gate"). The expected power of the gates at that n is about 0, recorded below as in study trend-sleeve/008.
+  H10: >
+    Cohorts (pass `main`): the winner beats SPY on the 5-year CAGR from at least 6 of the post's 8 entry dates.
+family: leveraged-sleeve-signal
+n_trials: 732
+n_trials_note: >
+  Every configuration looked at, counted once per pass. N_rebuilt = 366 distinct configurations: T1 300 (6 on funds x 5 off assets x
+  2 averages x 5 lookbacks; it holds T1a, T1b and T1c), T2 10, T3 24 (T3a 1, T3b VIX-managed 1, T3c 1, T3d K 2, 3, 4 = 3, T3d-ext
+  10, the multi-asset grid 8), the threshold sweep of the T3d K2 base 11, the rule the post states 1, T4 4, T5 16; the code asserts
+  every count. The two passes (`main` and `legacy`) are different rules (the source of the signal, the delay, the cost) and both are
+  looked at, so n_trials = 2 x 366 = 732; counting both only makes the deflation stricter (the precedent of study
+  trend-sleeve/009). n_hunt (for H5) = the distinct configurations the author ran before the post, from the legacy report, the
+  exact duplicates it lists counted once: 434 (T1 360, T2 11, T3 7, T3d-ext 10, multi-asset 11, threshold 11, T4 4, T5 20) + 69
+  (the two SOXL sweeps: 23 valid long/short pairs x SOXL and SMH in v1, 23 in v2) = 503. The legacy configurations not rebuilt go
+  to one ledger row of 138: EDV (64: 60 of T1d, 1 of T2d, 3 of the multi-asset grid; the store has no EDV and the legacy read the same
+  series as TLT), the T3e HMM (1; the package is not installed and the legacy labels looked ahead), T5b carry (4; the store has no QQQ
+  dividend yield) and the SOXL sweeps (69). The T3b VIX-managed one is rebuilt: VXX was synced from Tiingo before this registration
+  (2009-01-30 to the end of the window). Not counted, because they re-run a configuration already counted or are robustness of
+  it: the benchmarks, the costs 2x and 3x, the same close and two sessions of delay, the eras, the tax regimes, the cohorts, the
+  rolling windows. The post-close loop of the legacy (iterations 001 to 032, from 2026-05-09: rearm, LRS 1.20 and others) is not
+  here: it belongs to the study qld-tqqq-rotation. The author picked the winner after seeing the whole sample, so any deflated Sharpe of
+  it is a floor of the true deflation.
+n_hunt: 503
+n_hunt_note: "434 (T1 360 + T2 11 + T3 7 + T3d-ext 10 + multi-asset 11 + threshold 11 + T4 4 + T5 20) + 69 SOXL sweep combinations (23 x 2 in v1, 23 in v2)"
+n_trials_family: 1609155        # family_n('leveraged-sleeve-signal', rows=ledger_rows): 1,608,285 before this study + 732 + 138
+power:                          # oq_tools.validation.power.p_pass(years=39.7, sharpe=0.9, trials=1609155)
+  p_pass_required_gates: 0.0    # the table has no cell at or above 1,609,155 trials (its largest is 100000, itself near 0 at 20 years)
+  expected_sharpe: 0.9          # in excess of T-bills; the post's winner has 0.919 without a risk-free rate
+grid:                           # 366 configurations, asserted in the code
+  cells: 366
+  t1:                           # 300: sma or ema, plain `oq_tools.signals.ma_signal` (no band), binary 100/0
+    on: [UPRO, SSO, QLD, TQQQ, SOXL*, UGL]
+    off: [BIL, IEF, TLT, TMF, ZROZ]
+    kinds: [sma, ema]
+    lookbacks: [50, 100, 150, 200, 250]
+  t2:                           # 10: SMA200 on the underlying of the equity leg; on = the basket rebalanced to the target every day
+    t2a: [{basket: "UPRO 55 / TMF 45", off: full_off}, {basket: "UPRO 55 / TMF 45", off: half_off}]
+    t2b: [{basket: "UPRO 60 / TMF 40", off: full_off}, {basket: "UPRO 65 / TMF 35", off: full_off}, {basket: "UPRO 70 / TMF 30", off: full_off}]
+    t2c: [{basket: "TQQQ 55 / TMF 45", off: full_off}, {basket: "TQQQ 60 / TMF 40", off: full_off}]
+    t2d: [{basket: "UPRO 60 / ZROZ 40", off: full_off}]
+    t2e: [{basket: "UPRO 50 / TMF 30 / UGL 20", off: full_off}]
+    t2f: [{basket: "TQQQ 55 / TMF 45", off: half_off}]
+    off_modes: "full_off = 100% BIL; half_off = 100% TMF (what the legacy code did, hfea_binary.py: the TMF sleeve scaled up to fill, whatever the name suggests)"
+  t3:                           # 24 on QLD / ZROZ unless noted, binary 100/0
+    t3a: "SMA200 and 21-day vol below 40%"
+    t3b: "VIX-managed: weight = clip(mean of the last 252 closes of VXX / mean of the last 21, 0, 1); 100% ZROZ before VXX exists (2009-01-30 + 252 sessions)"
+    t3c: "SMA200 and AR(1) over 30 days above 0"
+    t3d: "K in {2, 3, 4} of {SMA200, SMA50, vol21 below 40%, AR30 above 0}"
+    t3d_ext: "(b) SMA250/100; (c) EMA200/50; (d) vol below 30%; (e) vol window 42; (f) AR window 60; each with K in {2, 3}; (a) is the T3d row"
+    multi_asset: "on {UPRO, QLD, TQQQ} x off {ZROZ, IEF, TLT}, K = 2, the T3d signals, minus QLD/ZROZ (the T3d K2 row) = 8"
+  threshold_sweep: "11 variants of the T3d K2 base: both SMAs with a symmetric band of 0.5, 1, 2, 3, 5%; an asymmetric band (on 2, 3, 5% and off 0); AR(1) above 0.05, 0.10, 0.15"
+  post_stated: "1: vote of 2 of [close above SMA250 with a 5% band, close above SMA100 with a 5% band, vol21 below 40%, AR30 above 0] on QQQ, QLD in and ZROZ out, the vote read on the last session of each month and held until the next"
+  t4:                           # 4: pool {UPRO, QLD, UGL, TMF}, master lock SPYSIM above its SMA200 (off: 100% ZROZ), top-k at weight 1/k
+    t4a: "Clenow 90 days, top 2"
+    t4b: "Clenow 90 days, top 3"
+    t4c: "EWMAC composite (16/64 + 64/256) / 2, top 2"
+    t4d: "Clenow top 2, an asset out of the ranking while its 21-day vol is 40% or more, pool plus SOXL*"
+  t5:                           # 16: Carver long only; the off residual in ZROZ
+    qld_alone: "sigma in {0.15, 0.20, 0.25, 0.30, 0.35}, IDM 1 (5)"
+    multi4: "{UPRO, QLD, UGL, TMF}, IDM in {1.5, 2.0, 2.5}, sigma 0.25 (3)"
+    no_gold: "{UPRO, QLD, TMF}, IDM 2.2, sigma 0.25 (1)"
+    no_bond: "{UPRO, QLD, UGL}, IDM 2.2, sigma 0.25 (1)"
+    trinity: "{UPRO, TMF, UGL}, IDM in {2.2, 2.5}, sigma 0.25 (2)"
+    hrp_erc: "weights HRP or ERC (252 sessions, at least 126) on multi-4, sigma in {0.25, 0.30} (4)"
+  assets:                       # the series of the store behind each name
+    UPRO: UPROSIM
+    SSO: SSOSIM
+    QLD: QLDSIM
+    TQQQ: TQQQSIM
+    "SOXL*": "QQQSIM?L=3"       # the legacy used 3x QQQSIM too: there is no semiconductor series before 2001, and the columns are almost the TQQQ's (Caveat)
+    UGL: "GLDSIM?L=2"           # the legacy calibrated a 3% expense ratio; here the modifier's default (1%)
+    TMF: TMFSIM
+    TLT: TLTSIM
+    IEF: IEFSIM
+    ZROZ: ZROZSIM
+    BIL: CASHX
+    underlying: {UPRO: SPYSIM, SSO: SPYSIM, QLD: QQQSIM, TQQQ: QQQSIM, "SOXL*": QQQSIM, UGL: GLDSIM, TMF: TLTSIM}
+passes:
+  main:
+    signals: "read on the underlying index of the fund (SPYSIM for UPRO and SSO, QQQSIM for QLD, TQQQ and SOXL*, GLDSIM for UGL, TLTSIM for TMF in the pools of T4 and T5), the master lock on SPYSIM"
+    execution: "delay 1: decide at the close of t, trade at the close of t+1, the new position earns from t+2"
+    cost_bps: 5                 # per side, on the value traded
+    window: [1987-03-11, 2026-11-27]   # the first session with 300 sessions of QQQSIM behind it, the same as trend-sleeve/008
+  legacy:
+    signals: "read on the series the legacy read: the leveraged fund itself (QLDSIM, UPROSIM, ... the notes of the legacy registry admit it: GATES_ON_QLD)"
+    execution: "delay 0: the position of a session is the state of the previous close (the legacy's shift(1))"
+    cost_bps: 0
+    window: [1986-01-02, 2026-04-30]   # the legacy's lh_56y end; the warm-up is off (a position in the off asset)
+semantics: >
+  The vector engine (src/engine.py) takes the target weights decided at each close and returns the net daily return: the weights
+  held on day j are those decided at the close of j - 1 - delay, the book is rebalanced to them at every close (so a basket pays on its
+  drift), the cost is the fee fraction of the traded value taken out of the portfolio (solved exactly, as core.sim does), the base
+  day of the window has return 0 and the opening purchase from cash pays one side. A test checks the engine against
+  oq_tools.core.sim.simulate. Indicators are all oq_tools.signals, computed on the whole history of each series and read inside the
+  window: the averages, the volatility (sample deviation of daily returns x sqrt(252), strictly below the cap), AR(1) as the legacy
+  computes it (30 returns, 29 pairs: `ar1(px, 31)`), the vote of K (a signal still warming up counts as off, and the vote is off until
+  the longest warm-up of its members is over, as the legacy left it undefined), the band, Clenow (90 days, 250 days a year) and EWMAC
+  (EMA of span 16 and 64, 64 and 256, deviation of the last `slow` price changes, cap 20). The vol cap of 40% is applied as the post
+  wrote it, on QQQ in the `main` pass (on QLD it was about 20% on QQQ); this is one of the changes. T4: the scores of the pool, the
+  top-k by score (a negative score is held when it is still among the top k, as the legacy; fewer than k scores or the lock off is
+  100% ZROZ); the EWMAC scalars are 3.75 for 16/64 and 1.91 for 64/256 in `main` and 3.75 for both in `legacy` (the legacy's bug).
+  T5: forecast = (EWMAC 16/64 x 3.75 + EWMAC 64/256 x 1.91) / 2 x 1.41, capped at 20; the size of an asset is (sigma / sqrt(252) / its
+  21-day daily deviation) x forecast / 10 x IDM (HRP/ERC: x its weight x N), only for a positive forecast; the sum above 1 is cut to 1,
+  the rest in ZROZ, a weight that moved by less than 10% of its new value keeps the old one, then the row is renormalised to 1; the
+  sizing deviation is the fund's own, whatever the pass.
+metrics:
+  S: "Sharpe of the daily return in excess of CASHX x sqrt(252): the program's metric and the one of the gates"
+  S_raw: "Sharpe without a risk-free rate (the post's and the legacy's)"
+  SORTINO: "the legacy's: mean(r) / sqrt(mean(min(r, 0)^2)) x sqrt(252), target 0, no risk-free rate, the denominator over all N days (the metric of the post and of the ranking)"
+  secondary: [CAGR, max drawdown (daily), volatility, share of days above SPY after 252 sessions, final ratio against SPY]
+windows:
+  main: {start: 1987-03-11, end: 2026-11-27}
+  parity: {start: 1986-01-02, end: 2026-04-30}
+  eras: {split: 2000-01-01, note: era 1 = start of the main window to 1999-12-31, era 2 = 2000-01-01 to the end}
+  rolling: {horizons: [3, 5, 10, 15, 20], entry: "the first session of each month", measure: "final ratio against SPY (core.relative.windows, subsampled)"}
+  cohorts: ["1987-08-25", "2000-03-24", "2007-10-09", "2020-02-19", "2021-12-27", "2003-03-11", "2009-03-09", "2022-10-12"]
+anchors:                        # the rules every table follows; the best of each family is chosen by the run (Sortino, pass main)
+  winner: {id: t3d_ext_b_k2, rule: "vote of 2 of SMA250, SMA100, vol21 < 40%, AR30 > 0, QLD in and ZROZ out (the winner the legacy measured, Sortino 1.325; it has no band and is daily)"}
+  canonical: {id: t3d_k2, rule: "the same with SMA200 and SMA50"}
+  t1c: {id: t1_QLD_ZROZ_sma200, rule: "QLD in and ZROZ out when QQQ is above its SMA200"}
+  post_stated: {id: post_stated, rule: "the rule the post describes in words: a 5% band on both averages and a monthly decision"}
+benchmarks:
+  spy: SPYSIM buy-and-hold (total return, no expense ratio)
+  qqq: QQQSIM buy-and-hold (total return, no expense ratio)
+overfit:
+  pbo: {blocks: 16, matrix: "the 366 columns of daily net returns of pass main", stat: sharpe}
+  pbo_iter022: "the 12 configurations of the legacy iteration 022 (10 blocks), pass legacy, as a diagnostic against the post's 0.18"
+  eras: {statistic: Sharpe, split: 2000-01-01, measure: "Spearman rank correlation of the 366 Sharpes of the two eras"}
+tax:
+  rate: 0.15
+  m2: {engine: oq_tools.core.sim, "tax_rate": 0.15, carry_loss: true, mtm: all the tickers, note: "15% a year on the marked-to-market result with a carried loss: the legacy's M2"}
+  br: {engine: oq_tools.core.sim, fx: oq_tools.core.market.load_ptax(), carry_loss: true, note: "Law 14,754 in reais, realised, the liquidated CAGR"}
+  m1: "the legacy's M1 (tax per swing, no offset) does not exist in the tool: only the post's number is quoted"
+  runs: [winner, SPY, QQQ]
+  note: "the US 20% and 30% rates a commenter asked about belong to study trend-sleeve/009"
+costs:
+  base_bps: 5                   # pass main, per side, on the value traded
+  stress: [2, 3]
+execution:
+  base: "main: delay 1 (decide at the close of t, trade at the close of t+1)"
+  parity: "legacy: delay 0 and no cost"
+  robustness: [delay 0, delay 2, costs 2x and 3x]
+post_numbers:                   # from the post text and its images; they go to the REPORT against the rebuilt ones
+  t1c: {sortino: 1.07, sharpe: 0.752, share_days_above_spy: 0.9983, final_ratio: 60.5, mdd: -0.75}
+  t2_best: {id: t2c_tqqq_tmf_55_45, sortino: 0.92, sharpe: 0.653, share_days_above_spy: 0.59}
+  t3_winner: {sortino: 1.325, sharpe: 0.919, edge_sortino: 0.367, edge_sharpe: 0.237, share_days_above_spy: 0.9986, final_ratio: 256}
+  t4b: {sharpe: 0.823, final_ratio: 26}
+  t5: {id: erc_multi4_sigma030, sortino: 1.1399, sharpe: 0.799}
+  spy: {sortino: 0.958, sharpe: 0.682, cagr: 0.1147}
+  winner_net_m2: {sortino: 1.183, edge: 0.226, sharpe: 0.827, cagr: 0.24, final_usd: 60000000, spy_final_usd: 793000}
+  winner_net_m1: {sortino: 1.084, edge: 0.127}
+  rolling: {share_above_1: {"3y": 0.886, "5y": 0.965, "10y": 1.0, "15y": 1.0, "20y": 1.0}, windows: 909, mean_share: 0.896}
+  gates: {dsr_p: 0.04, pbo: 0.18, walk_forward: "7/8", n_trials: 426}
+  cohorts_cagr_5y: {"1987-08-25": [0.247, 0.076], "2000-03-24": [-0.016, -0.037], "2007-10-09": [0.167, 0.006], "2020-02-19": [0.216, 0.145], "2021-12-27": [0.082, 0.113], "2003-03-11": [0.093, 0.126], "2009-03-09": [0.335, 0.253], "2022-10-12": [0.419, 0.234]}
+  legacy_report: {winner_cagr: 0.3108, winner_mdd: -0.645, canonical_sortino: 1.222, canonical_cagr: 0.2793, canonical_mdd: -0.749, reopened_dsr_p: 0.052}
+bars:
+  warmup: 252
+  h1: {winner_sharpe_raw: [0.919, 0.05], winner_cagr: [0.3108, 0.015], t1c_sharpe_raw: [0.752, 0.05], spy_sharpe_raw: [0.682, 0.03]}
+  h2: {margin: 0.05, family: T3, against: [T1, T2, T4, T5]}
+  h3: {anchor: winner, top_share: 0.10}
+  h4: {pbo_max: 0.5}
+  h5: {p_max: 0.05, n: n_hunt}
+  h6: {share_days_above_spy_min: 0.95, horizons: [10, 15, 20], share_windows_above_1_min: 1.0, telltale_10y_p_gt1_min: 0.75}
+  h7: {sortino_edge_min: 0.10}
+  h8: {m2_sortino_edge_min: 0.10, br_cagr_above: [SPY, QQQ]}
+  h9: {gates: 5, n: family}
+  h10: {cohorts_beaten_min: 6, of: 8}
+validation:                     # oq_tools.validation.gates, on the three series (pass main, before tax); the pbo gate is the CSCV of the 366-column matrix
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 52}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: [winner, canonical, t1c]
+seed: 0
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, QQQSIM, QLDSIM, TQQQSIM, UPROSIM, SSOSIM, "QQQSIM?L=3", "GLDSIM?L=2", GLDSIM, TMFSIM, TLTSIM, IEFSIM, ZROZSIM, CASHX, EFFRX, VXX]
+  history:                      # measured before registration (load_prices): first and last date
+    SPYSIM: [1885-03-20, 2026-11-27]
+    QQQSIM: [1986-01-02, 2026-11-27]
+    QLDSIM: [1986-01-02, 2026-11-27]
+    TQQQSIM: [1986-01-02, 2026-11-27]
+    UPROSIM: [1885-03-20, 2026-11-27]
+    SSOSIM: [1885-03-20, 2026-11-27]
+    "QQQSIM?L=3": [1986-01-02, 2026-11-27]
+    "GLDSIM?L=2": [1968-04-01, 2026-11-27]
+    GLDSIM: [1968-04-01, 2026-11-27]
+    TMFSIM: [1962-01-02, 2026-11-27]
+    TLTSIM: [1962-01-02, 2026-11-27]
+    IEFSIM: [1962-01-02, 2026-11-27]
+    ZROZSIM: [1962-01-02, 2026-11-27]
+    CASHX: [1885-03-20, 2026-11-27]
+    EFFRX: [1885-03-20, 2026-11-27]
+    VXX: [2009-01-30, 2026-12-09]   # synced from Tiingo (`oq-data sync tiingo --symbols VXX`) before this registration; read up to 2026-11-27
+    PTAX: [1986-01-02, 2026-11-30]
+  note: "the store has no EDV, no SOXL, no semiconductor series and no QQQ dividend yield; the legacy rows that need them are not rebuilt"
+not_rebuilt:
+  - "EDV (64 configurations: 60 of T1d, 1 of T2d, 3 of the multi-asset grid): the store has no EDV and the legacy used the same series as TLT."
+  - "T3e HMM (1): hmmlearn is not installed and the legacy regime labels looked ahead (core/signals.py:271-273)."
+  - "T5b carry (4): there is no dividend yield of QQQ in the store."
+  - "The SOXL sweeps v1 and v2 (69 combinations): no semiconductor series exists before 2001; SOXL* here is 3x QQQSIM."
+  - "The post-close loop (iterations 001-032 from 2026-05-09): study qld-tqqq-rotation."
+origin_post:
+  - {id: 1t7q8or, date: 2026-05-09, url: "https://www.reddit.com/r/LETFs/comments/1t7q8or/40year_letf_rotation_backtest_5_strategy_families/", note: "Post #50: 40-year LETF rotation backtest, 5 strategy families, 426 configs"}
+legacy_paths:
+  - quantlab studies/etf/letf_rotation_hunt (REPORT.md, configs/iter_*.yaml, core/signals.py, core/strategies/, runners/run_iter_t*.py, analyses/threshold_sweep, analyses/tax_comparison)
+  - quantlab src/quantlab/letf/post_strategies (registry.py, signals.py)
