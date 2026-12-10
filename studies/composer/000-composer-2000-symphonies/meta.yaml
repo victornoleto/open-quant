@@ -1,0 +1,126 @@
+slug: composer/000-composer-2000-symphonies
+kind: study
+registered: 2026-12-09          # written and committed before the first run of any rule, filter, test or gate on the symphonies' prices (only the catalog's counts and the dates of the series were read)
+question: >
+  Post #0 of the r/LETFs thread (2026-11-30) rebuilds the 2,702 public symphonies of a strategy catalog (decision trees of if/else rules on RSI, moving averages, returns and volatility, over ETFs) with its own interpreter and judges
+  them in four ways: (1) the interpreter reproduces the platform's official backtest (34 of 38 strategies match the daily allocation on 96-100% of the days); (2) the better a symphony's backtest, the worse it does after its author's last edit
+  (rank correlation -0.20 of the Sharpe before the edit against after it across 1,571 strategies; 79% beat QQQ on Sharpe before the edit and 31% after), with complexity making it worse and a Reality Check that passes in-sample and fails out of
+  sample; (3) execution is not a detail (signal at the close, fill at the next open instead of the same close costs return; one more day of delay costs most of what is left); (4) a few strategies survive a robustness battery. Rebuilt on the market
+  store and `oq_tools` with every tree of the catalog counted as a trial: (A) the reproduction of the official backtests by `oq_tools.tactical.symphony`; (B) the decay of the Sharpe across the author's last edit, by decile and complexity, with the
+  Reality Check and the SPA; (C) the effect of execution: the same close (the platform's model), the next open (manual trading) and one more session of delay; (D) the robustness of the best-backtest symphony (the 7 gates at the honest n, costs 2x
+  and 3x) and of a pre-registered sample of 50 (perturbed windows and thresholds, ablated branches, synthetic markets that re-run the rule).
+hypotheses:
+  H1: >
+    Reproduction: at least 80% of the symphonies with an official backtest in the store (68) have their target allocation equal to the official one (L1 distance below 0.05) on at least 96% of the common sessions, and the median absolute
+    difference between our CAGR (same close, no cost) and the official curve's, over the same dates, is at most 1.5 points a year (the post: 34 of 38 on 96-100%, the first symphony on 99.3% of 3,746 days).
+  H2: >
+    The sign of the decay: across the decay sample, the Spearman correlation between the Sharpe before the last edit and the Sharpe after it is negative, and the upper limit of its 95% interval (bootstrap of symphonies, 2,000 resamples, seed 0) is
+    below zero (the post: -0.20).
+  H3: >
+    Beating QQQ: the share of the decay sample that beats QQQ on Sharpe over the same window after the edit is at most 0.40, and at least 0.30 below the share that beats it before the edit (the post: 79% before, 31% after).
+  H4: >
+    Deciles: the median Sharpe after the edit of the best decile of backtests (D10, by Sharpe before the edit) is below that of the worst decile (D1), and the share of D10 that beats QQQ after the edit is below the share of D1 (the post: 0.53
+    against 0.78 and 17% against 42%).
+  H5: >
+    Complexity: the share that beats QQQ on Sharpe after the edit among the symphonies with at most 5 `if` conditions is above the share among those with more than 60 (the post: 38% against 22% for 61-200).
+  H6: >
+    Reality Check and SPA (the daily Sharpe-normalised excess over QQQ, 2,000 resamples, mean block 20, seed 0): the in-sample cohort (symphonies that start by 2012-01-13, judged from 2012-01-03 to the end) has an SPA p below 0.05 and the three
+    out-of-sample cohorts (edited by 2022-12-31 and judged from 2023-01-01; by 2023-12-31 from 2024-01-01; by 2024-12-31 from 2025-01-01) have an SPA p above 0.10 (the post: 0.02 in-sample, 0.64 to 0.90 out of sample).
+  H7: >
+    Execution: trading at the next open lowers the gross Sharpe of the whole window against the same close in at least 75% of the decay sample, and the median CAGR lost (same close less next open) in the quintile with the most trades a year is
+    larger than in the quintile with the fewest (the legacy: 88%).
+  H8: >
+    The gates: the symphony with the highest Sharpe before the edit in the decay sample (the one a user would pick from the backtest) passes fewer than five of the five required gates (`pbo`, `dsr`, `walk_forward`, `bootstrap`,
+    `cost_stress`) with the family's n.
+  H9: >
+    Perturbation: on the pre-registered robustness sample (50), the median share of perturbed variants whose Sharpe before the edit is at least the original's (`share_ge`) is at most 0.20, and the Spearman correlation between the fragility
+    (original Sharpe less the median of the variants') and the decay (Sharpe before less Sharpe after the edit) is positive (the legacy: 0 to 4% of the variants match the original).
+  H10: >
+    Synthetic markets: on the robustness sample the median over symphonies of P(the symphony's Sharpe is above QQQ's on a synthetic path whose block structure re-runs the rule) is at most 0.50.
+family: composer-catalog-decay
+n_trials: 2699
+n_trials_note: >
+  Every symphony of the catalog with a tree is tried: 2,699 of the 2,702 listed (three have no tree to run), each once on the base execution. A tree that fails to run (an unsupported function, too little history, a missing price) or exceeds
+  the time cap still counts as a trial with its error recorded. Not trials (they re-read the same 2,699 on other rulers, none selects a configuration): the same close and one session late, costs 2x and 3x, the liquidated-after-tax CAGR, the
+  cohorts of the Reality Check, the 68 official backtests, the decile and complexity cuts. The robustness sample (50 symphonies of the 2,699, each with up to 50 perturbed variants, up to one ablation per `if` branch and 50 synthetic paths) is
+  descriptive, nothing is picked from it, and the variants are not counted. The symphony with the best Sharpe before the edit is the one a user would choose by the backtest, and the 7 gates are applied to it at the full n of the family.
+power:                          # oq_tools.validation.power.p_pass(years=14, sharpe=1.0, trials=2699)
+  p_pass_required_gates: 0.008  # table cell: 10 years, Sharpe 1.0, n 100,000 (the table's largest n; the lookup clamps 2,699 up to it)
+  expected_sharpe: 1.0          # the gross Sharpe a catalog backtest claims over its 14 years (2012-2026); the table's n column is conservative here
+universe:
+  catalog: "every symphony of the store (provider read through `oq_data.store`) that has a tree: 2,699 of 2,702; the study never reads the platform's site or API"
+  decay_sample:                 # the filters of the legacy, fixed before the run
+    ran: "the tree ran without error and without a timeout"
+    years: "at least 5 years from the start (the later of the first ready session and 2012-01-03) to the end"
+    conditions: "at least 1 `if` node in the tree"
+    volatility: "annual volatility at least 8% (next open, gross, over the whole window)"
+    duplicates: "no duplicate: the same CAGR, Sharpe and trades a year at the next open, rounded to 1e-9 (the lowest id stays)"
+    suspect: "no ticker with a daily move above 100% in the price used"
+    after: "at least 252 sessions after the edit"
+    before: "at least 250 sessions before the edit (the measures 'before' only)"
+  time_cap: "300 seconds per symphony (a timeout counts in n and is recorded)"
+  robustness_sample: "the decay sample with at most 300 nodes in the tree (the catalog's `node_count`), 5 per decile of the Sharpe before the edit, drawn with numpy default_rng(0) over the sorted ids: 50 symphonies, plus the post's first rebuilt symphony (store id baeJiuASyGwMZGYRfQmn) as a case study outside the bars"
+strategies:
+  symphonies: "the catalog's trees run by `oq_tools.tactical.symphony` (target weights decided at each close from that day's data; each indicator on the ticker's whole history)"
+  benchmark_qqq: "QQQ bought and held over the same sessions of each symphony's window, through the same simulator (one ticker, weight 1)"
+benchmark: QQQ buy-and-hold on the same window as each symphony, same engine, same dates
+bars:
+  h1: {share_min: 0.80, equal_min: 0.96, l1: 0.05, cagr_gap_median_max: 0.015, official: 68}
+  h2: {rho_max: 0.0, ci_upper_max: 0.0, resamples: 2000, seed: 0}
+  h3: {after_max: 0.40, gap_min: 0.30}
+  h4: {d10_median_below_d1: true, d10_beats_below_d1: true}
+  h5: {low: "<= 5 conditions", high: "> 60 conditions"}
+  h6: {in_sample_spa_max: 0.05, oos_spa_min: 0.10, resamples: 2000, block_mean: 20, seed: 0}
+  h7: {share_min: 0.75, quintile_loss: "most trades a year above fewest"}
+  h8: {max_passed_required: 4}
+  h9: {share_ge_median_max: 0.20, spearman_min: 0.0, sample: 50, variants: 50}
+  h10: {p_median_max: 0.50, paths: 50, block: 120}
+windows:
+  common_start: 2012-01-03      # the legacy's common window; a symphony starts at the later of this and its first ready session
+  split: "the author's last edit (`edited_at`, the date): before = [start, edit), after = [edit, end]"
+  reality_check:
+    in_sample: {starts_by: 2012-01-13, from: 2012-01-03}
+    oos_2023: {edited_by: 2022-12-31, from: 2023-01-01}
+    oos_2024: {edited_by: 2023-12-31, from: 2024-01-01}
+    oos_2025: {edited_by: 2024-12-31, from: 2025-01-01}
+  pbo: {from: 2017-01-03, note: "the daily returns (next open) of the decay sample on their common window, columns without a gap"}
+robustness:
+  perturbation: {mode: sample, n: 50, window: 0.20, threshold: 0.25, rsi_points: 5, seed: 0, execution: next_open, cost_bps: 5, metric: "gross Sharpe over the window before the edit"}
+  ablation: {replace: else, execution: next_open, cost_bps: 5, metric: "gross Sharpe over the window before the edit", read: "descriptive: the share of dead branches (|delta| < 1e-9) and the largest |delta|"}
+  synthetic: {paths: 50, block: 120, scheme: moving, seed: 0, execution: next_open, cost_bps: 5, metric: "gross Sharpe per path, the symphony against QQQ's one-asset tree on the same path"}
+validation:
+  pbo: {}
+  dsr: {family: composer-catalog-decay, ledger_rows: 44}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  gates_on: "the whole next-open curve of the decay sample's symphony with the highest Sharpe before the edit; the symphony with the highest Sharpe after the edit is the reference; `rerun(mult)` is the same symphony at cost x mult; the PBO matrix is the decay sample's next-open daily returns on the PBO window"
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]                # 10 and 15 bps for the whole universe: reported on the decay headline (Spearman, share that beats QQQ after, median CAGR)
+tax:
+  rate: 0.15                    # secondary only: the CAGR liquidated after the 15% tax (everything sold at the last close), symphony and QQQ alike; the headline is gross, the post's basis
+execution:
+  base: "signal at the close of t, order at the open of t+1 (`next_open`), with the symphony's own rebalancing rule (`Symphony.sim_kwargs`; a daily symphony trades only when a target moves by 5 points)"
+  comparison: "the same close (the platform's model): signal and fill at the close of t, the 1% band"
+  robustness: "one session later (D+1): the target weights of the previous session, traded at the close"
+  not_rebuilt: "the 15-minute bars, the 3:45 pm market-on-close fill and the table of the shortlisted blends and 3x variants belong to studies 037 and 038 of the queue; the store holds no intraday bars for this window"
+datasets:
+  source: "`oq_data.store` for the symphony catalog, trees and official backtests (a private provider, not in the repository) and `oq_tools.tactical.symphony.prices` / `.opens` for the prices of each ticker of each tree (adjusted close at the level of the latest raw close, the open as close times the day's open/close ratio); QQQ through the same path; nothing is synced and nothing is written to the database"
+  limit: "the store's reader serves one provider per ticker by the priority file: 727 tickers (single stocks such as large caps) only have daily bars from 2016-01-04, so about 300 symphonies that hold them start in 2016 and the run counts them"
+  series_dates:                 # read before the first run (dates only)
+    catalog: {symphonies: 2702, with_tree: 2699, edited_at_first: 2021-12-16, edited_at_last: 2026-11-12}
+    QQQ: {first: 1999-03-10, last: 2026-11-27}
+origin_post:
+  url: https://www.reddit.com/r/LETFs/comments/1y9923k/i_rebuilt_2000_public_composer_strategies_with/
+  id: 1y9923k
+  date: 2026-11-30
+legacy_paths:
+  - tactical-backtester reports/01-full-study.md (sections 1, 2, 4.1, 4.2, 5 and 8)
+  - tactical-backtester scripts/composer (composer_screen.py, oos_decay.py, verify_composer.py)
+content_policy: >
+  The catalog is a third party's content and its terms forbid public use of it. Only statistics of this study's own interpreter on this repository's prices are published, and aggregate reproduction rates. A symphony appears only by its
+  store id; no name, description, author, tree, transcribed rule or per-symphony official figure (CAGR, curve, weights) is in any tracked file, and the gap to the official CAGR is reported only as aggregates.

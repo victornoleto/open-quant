@@ -108,3 +108,11 @@ stack-weight-search:
     fixed weights do not already give once every weight looked at is counted, and the slice is insurance, not a source of return.
   differs_from: stack-final-portfolio (it searches the weights of two fixed portfolios over a grid and runs the legacy's A / B / C verdict, not the twelve decisions of the post's final portfolio; a separate family keeps the counts of studies static-leverage/000 to portfolio/000 unchanged)
   power: 0.0 (five required gates, table cell 20 years, Sharpe 0.5, n 100000)
+composer-catalog-decay:
+  opened: 2026-12-09
+  hypothesis: >
+    The public catalog of decision-tree strategies is overfit to the years its authors tuned it on: the better a symphony's backtest, the worse it does after the author's last edit (a negative rank correlation, fewer
+    beating QQQ afterwards, the best decile of backtests worst, complexity worse), the White Reality Check and the SPA pass in-sample and fail out of sample, trading at the next open instead of the same close lowers the Sharpe
+    for most symphonies, and the best backtest does not pass the five required gates at the family's n, with perturbed windows and thresholds and synthetic markets that re-run the rule agreeing.
+  differs_from: none of the earlier families; a public catalog of third-party rule trees judged before and after their last edit, with every tree of the catalog counted, not a rule or a signal of the repository's own (a separate family keeps the counts of the sleeve and return-stacking families unchanged)
+  power: 0.008 (five required gates, table cell 10 years, Sharpe 1.0, n 100000)
