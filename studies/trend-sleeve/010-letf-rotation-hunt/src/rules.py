@@ -406,11 +406,13 @@ def target(m: Market, cfg: Cfg, pass_: str) -> tuple[np.ndarray, list[str]]:
 
 # ---- cohorts ------------------------------------------------------------------------------------------------
 
-def cohort_cagr(r: np.ndarray, dates: pd.DatetimeIndex, start, years: int = 5) -> float:
-    """CAGR of the daily returns `r` entered at the close of the first session on or after `start` and held for `years` years
-    (to the last session on or before the anniversary)."""
+def cohort_cagr(r: np.ndarray, dates: pd.DatetimeIndex, start, years: int = 5, minimum: float = 1.0) -> tuple[float, float]:
+    """(CAGR, years held) of the daily returns `r` entered at the close of the first session on or after `start` and held for `years`
+    years or to the end of the series, whichever comes first (the post's last two entry dates are younger than 5 years). It needs
+    `minimum` years of history after the entry."""
     s = int(dates.searchsorted(pd.Timestamp(start)))
     e = int(dates.searchsorted(pd.Timestamp(start) + pd.DateOffset(years=years), side="right")) - 1
-    if s >= len(dates) or e <= s or dates[e] < pd.Timestamp(start) + pd.DateOffset(years=years) - pd.Timedelta(days=7):
-        raise ValueError(f"the window from {start} does not hold {years} years of the series")
-    return float(np.prod(1 + r[s + 1:e + 1]) ** (365.25 / (dates[e] - dates[s]).days) - 1)
+    if s >= len(dates) - 1 or (dates[e] - dates[s]).days / 365.25 < minimum:
+        raise ValueError(f"the window from {start} holds less than {minimum} years of the series")
+    held = (dates[e] - dates[s]).days
+    return float(np.prod(1 + r[s + 1:e + 1]) ** (365.25 / held) - 1), held / 365.25

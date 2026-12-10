@@ -363,11 +363,13 @@ def test_window_and_cohorts(market):
         R.make_window(market, "1990-01-01", "1990-02-01")
     dates = pd.bdate_range("2000-01-03", periods=2000)
     r = np.full(2000, 0.0004)
-    got = R.cohort_cagr(r, dates, "2001-02-15")
+    got, held = R.cohort_cagr(r, dates, "2001-02-15")
     s = dates.searchsorted(pd.Timestamp("2001-02-15"))
     e = dates.searchsorted(pd.Timestamp("2006-02-15"), side="right") - 1
-    assert got == pytest.approx((1.0004 ** (e - s)) ** (365.25 / (dates[e] - dates[s]).days) - 1)
-    with pytest.raises(ValueError, match="does not hold 5 years"):
+    assert got == pytest.approx((1.0004 ** (e - s)) ** (365.25 / (dates[e] - dates[s]).days) - 1) and held == pytest.approx(5.0, abs=0.02)
+    short, held = R.cohort_cagr(r, dates, "2005-06-01")                   # only 2.9 years of series left: held to the end
+    assert 2 < held < 3 and short == pytest.approx(1.0004 ** 261 - 1, rel=0.02)
+    with pytest.raises(ValueError, match="holds less than 1.0 years"):
         R.cohort_cagr(r, dates, "2007-06-01")
     with pytest.raises(KeyError, match="not in the frame"):
         market.px("NOPE")
