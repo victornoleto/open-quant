@@ -94,7 +94,7 @@ def test_the_reproduction_numbers_are_locked_and_only_aggregate():
     assert h["official"] == h["reproduced"] == 68 and h["share_equal"] == pytest.approx(62 / 68) and h["equal_median"] > 0.999
     assert h["gap_median_abs"] == pytest.approx(0.0245, abs=0.001) and h["gap_median_signed"] > 0
     repro = pd.read_csv(STUDY / "results/reproduction.csv")
-    assert list(repro.columns) == ["symphony_id", "sessions", "equal", "cagr"] and len(repro) == 68
+    assert list(repro.columns) == ["symphony_id", "equal", "cagr"] and len(repro) == 68
 
 
 def test_reality_check_and_execution_numbers_are_locked():
@@ -129,6 +129,14 @@ def test_the_sensitivity_to_the_post_node_cap_and_the_fragility_decomposition_ar
     assert c["rho"] == pytest.approx(-0.171, abs=ABS) and c["ci_hi"] < 0 and c["passed_required"] == 5 and c["dsr_p"] == pytest.approx(0.010, abs=0.005)
     assert h9["spearman_fragility_before"] == pytest.approx(0.837, abs=0.01) and h9["spearman_fragility_after"] == pytest.approx(-0.122, abs=0.01)
     assert h9["partial_fragility_decay"] == pytest.approx(0.235, abs=0.01)
+
+
+def test_the_reality_check_to_the_common_end_date_is_locked_and_leaves_the_registered_verdict():
+    t = SUMMARY["h6_trim"]
+    assert t["end"] == "2026-11-06" and t["share_ending_there"] == pytest.approx(0.756, abs=ABS)
+    assert t["in_sample"]["N"] == 757 and t["in_sample"]["spa_p"] == pytest.approx(0.002, abs=0.005)
+    assert all(t[k]["spa_p"] > 0.5 for k in ("oos_2023", "oos_2024", "oos_2025")) and SUMMARY["verdicts"]["H6"] is False
+    assert SUMMARY["h7"]["median_trades_year"]["open"] == pytest.approx(52.2, abs=0.1) and SUMMARY["funnel"]["floor_tickers"] == 426
 
 
 def test_the_figures_the_tables_and_the_parity_exist():

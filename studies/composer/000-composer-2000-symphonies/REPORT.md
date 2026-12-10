@@ -20,8 +20,8 @@ related: [trend-sleeve/007-tqqq-dipbuy-shield, foundation/002-relative-equity-vs
 
 - **The decay replicates.** Across 1,608 symphonies, the rank correlation between the Sharpe before the author's last edit and the Sharpe after it is -0.188 (95% interval -0.236 to -0.139; the post: -0.20). 84.9% beat QQQ on Sharpe over the same window before the edit and 27.0% after it (the post: 79% and 31%). The best decile of backtests (Sharpe 2.77 before) makes 0.55 after and 19% of it beats QQQ; the worst decile makes 0.79 and 37% (H2, H3, H4 hold).
 - **Execution costs a large part of the headline return.** Filling at the next open instead of the same close lowers the Sharpe in 95.1% of the sample (bar 75%) and the median CAGR from 54.3% to 39.1%; one more session of delay leaves 25.0%. The quintile that trades most loses 31.4 points of CAGR to the open, the one that trades least 4.0 (H7 holds).
-- **The rebuild reproduces the official backtests' allocations but not their CAGR.** 62 of the 68 official backtests in the store match the allocation on 96% of the sessions or more (91.2%, bar 80%), but our CAGR at the same close and no cost is higher than the official curve's by 2.4 points a year at the median (bar 1.5): H1 does not hold.
-- **The Reality Check does not pass in-sample, and the best backtest passes the gates.** The in-sample SPA p is 0.164 (the post: 0.02, the legacy's SPA 0.008; bar 0.05), so H6 fails there; the three frozen-then-judged cohorts give 0.58 to 0.74 (bar above 0.10). The symphony with the highest Sharpe before its edit (4.49 over 630 sessions, 0.17 after) passes all five required gates at the family's n of 2,699, so H8 does not hold: the gates read a curve whose collapse comes after it.
+- **The rebuild reproduces the official backtests' allocations but not their CAGR.** 62 of the 68 official backtests in the store match the allocation on 96% of the sessions or more (91.2%, bar 80%), but our CAGR at the same close and no cost is higher than the official curve's by 2.45 points a year at the median absolute gap (+2.39 signed; bar 1.5): H1 does not hold.
+- **The Reality Check fails as registered, but the failure is a data-end artifact; the best backtest passes the gates.** The registered in-sample SPA p is 0.164 (the post: 0.02, the legacy's SPA 0.008; bar 0.05), so H6 does not hold; the three frozen-then-judged cohorts give 0.58 to 0.74 (bar above 0.10). Most symphonies end on 2026-11-06, three weeks before QQQ, and the no-gap rule drops them: judged up to that common end date the in-sample cohort has 757 columns and an SPA p of 0.002, and the three out-of-sample cohorts 0.56 to 0.88, the post's pattern (a descriptive reading added after the second validation round; the registered verdict stays). The symphony with the highest Sharpe before its edit (4.49 over 630 sessions, 0.17 after) passes the four required gates that read its own curve at the family's n of 2,699, and the fifth, the PBO, which reads a matrix it is not part of, so H8 does not hold: the gates read a curve whose collapse comes after it.
 - **Perturbation agrees, synthetic markets do not.** 7% of the perturbed variants (median over 50 symphonies) match the original's pre-edit Sharpe (bar 20%) and the fragility correlates +0.74 with the decay (H9 holds, but see Robustness: the correlation is mostly the shared Sharpe before the edit); on synthetic markets that re-run the rule the median P(symphony beats QQQ on Sharpe) is 0.62, not at most 0.50 (H10 fails). Six of the ten hypotheses hold, four do not.
 
 ## Why
@@ -130,7 +130,7 @@ More blocks buy a higher backtest Sharpe (1.08 to 2.22) and less of it survives,
 
 ## Reality Check
 
-White's Reality Check and Hansen's SPA ask whether the best symphony beats QQQ beyond what the number of trials explains, on the daily Sharpe-normalised excess return (2,000 resamples, mean block 20, seed 0). The in-sample cohort is the symphonies that start by 2012-01-13, judged over the whole window; the three out-of-sample cohorts are the ones edited by the end of 2022, 2023 and 2024, judged from the next 1 January. Only columns with no gap over the window and an annual volatility of at least 8% enter, with identical columns removed.
+White's Reality Check and Hansen's SPA ask whether the best symphony beats QQQ beyond what the number of trials explains, on the daily Sharpe-normalised excess return (2,000 resamples, mean block 20, seed 0). The in-sample cohort is the symphonies that start by 2012-01-13, judged over the whole window; the three out-of-sample cohorts are the ones edited by the end of 2022, 2023 and 2024, judged from the next 1 January. Only columns with no gap over the window and an annual volatility of at least 8% enter, with identical columns removed. A symphony's window ends on the last session where all its tickers have a price, which is 2026-11-06 for 75.6% of the sample (QQQ goes on to 2026-11-27), so the no-gap rule drops those symphonies from every cohort over the three weeks QQQ has and they do not.
 
 | cohort | symphonies | columns tested | sessions | Reality Check p | SPA p |
 |---|---:|---:|---:|---:|---:|
@@ -141,7 +141,18 @@ White's Reality Check and Hansen's SPA ask whether the best symphony beats QQQ b
 
 ![Reality Check](assets/fig08-reality-check.png)
 
-The out-of-sample cohorts do not reject (p well above 0.10), as in the post. The in-sample cohort does not reject either, where the post found p = 0.02: H6 requires it to, and fails. Of the 758 candidate symphonies only 220 columns reach the in-sample test (the gap, volatility and duplicate filters), which lowers its power.
+The out-of-sample cohorts do not reject (p well above 0.10), as in the post. The in-sample cohort does not reject either, where the post found p = 0.02: H6 requires it to, and fails as registered. Of the 758 candidate symphonies only 220 columns reach the in-sample test, against N = 501 in the legacy: 527 of the 758 end on 2026-11-06 and are dropped by the no-gap rule.
+
+Judged instead up to the common end date 2026-11-06 (a descriptive reading added after the second validation round, not a registered test; the verdict above stays), the cohorts keep almost every column:
+
+| cohort | symphonies | columns tested | sessions | Reality Check p | SPA p |
+|---|---:|---:|---:|---:|---:|
+| in-sample (2012 to 2026-11-06) | 758 | 757 | 3,733 | 0.007 | 0.002 |
+| frozen by 2022, judged from 2023 | 250 | 245 | 966 | 0.929 | 0.876 |
+| frozen by 2023, judged from 2024 | 742 | 726 | 716 | 0.752 | 0.561 |
+| frozen by 2024, judged from 2025 | 1,314 | 1,292 | 464 | 0.821 | 0.621 |
+
+There the in-sample cohort rejects (the best symphony beats QQQ beyond what 757 trials explain) and the three out-of-sample cohorts do not, which is the post's pattern. The registered failure of H6 is therefore a consequence of how the no-gap rule meets the end of the data, not evidence against the post's finding.
 
 ## Execution: the same close, the next open, one session late
 
@@ -188,10 +199,10 @@ The decay does not depend on the cost; the symphonies that beat QQQ after the ed
 | walk-forward (6 of 8 windows positive) | 6 of 8, passes | 7 of 8, passes |
 | bootstrap, lower 99.9% bound of the Sharpe above 0 | 0.46 (Sharpe 2.35), passes | -0.25 (Sharpe 0.32), fails |
 | cost stress, Sharpe above 0 at 2x and 3x | 2.15 and 1.95, passes | 0.31 and 0.29, passes |
-| required gates passed | 5 of 5 | 3 of 5 |
+| required gates passed (the PBO is the matrix's, not the symphony's) | 5 of 5 | 3 of 5 |
 | last 12 months / last 3 months (monitoring) | -3.7% fails / +9.0% passes | +3.7% passes / +0.9% passes |
 
-The best backtest passes all five required gates, so H8 (fewer than five) does not hold. It runs 5.1 years from 2021-10-12 with a Sharpe of 4.49 over its 630 sessions before the edit of 2024-04-16 and 0.17 over the 644 after it (QQQ: 0.46 and 0.89); it has 4,537 nodes and trades 216 days a year (values from `results/universe.csv`). The gates read the whole curve, in which the part before the edit dominates, and at the program's n of 1,144,932 its DSR p is 0.353. The gates pass a curve whose collapse the edit-split shows. The best after the edit is a symphony that trades twice a year and whose 323 post-edit sessions give a Sharpe of 18.6, a short-window artifact of a near-flat curve.
+The best backtest passes all five required gates, so H8 (fewer than five) does not hold. One caveat on the first row: the PBO is computed on the matrix of the 251 symphonies that have no gap from 2017-01-03 to the last session, and the best backtest (a window from 2021-10-12 to 2026-11-06) is not a column of it, so the 0.222 is the same for all the symphonies tested and says nothing about this one; the four gates that read its own curve pass. It runs 5.1 years from 2021-10-12 with a Sharpe of 4.49 over its 630 sessions before the edit of 2024-04-16 and 0.17 over the 644 after it (QQQ: 0.46 and 0.89); it has 4,537 nodes and trades 216 days a year (values from `results/universe.csv`). The gates read the whole curve, in which the part before the edit dominates, and at the program's n of 1,144,932 its DSR p is 0.353. The gates pass a curve whose collapse the edit-split shows. The best after the edit is a symphony that trades twice a year and whose 323 post-edit sessions give a Sharpe of 18.6, a short-window artifact of a near-flat curve.
 
 **Perturbation, ablation and synthetic markets** on the pre-registered sample (5 symphonies per decile of the Sharpe before the edit, among the trees with at most 300 nodes; 50 symphonies; 50 perturbed variants each, windows ±20%, thresholds ±25%, RSI ±5 points, metric = Sharpe over the window before the edit at the next open):
 
@@ -219,9 +230,9 @@ A median of 7% of the perturbed variants matches the original: the backtest is a
 | H3 beating QQQ | after at most 40% and at least 30 points below before | 27.0% against 84.9% (57.9 points) | holds |
 | H4 deciles | D10's median Sharpe after and share beating QQQ below D1's | 0.55 against 0.79; 19% against 37% | holds |
 | H5 complexity | share beating QQQ after: 5 or fewer blocks above more than 60 | 31.7% against 19.5% | holds |
-| H6 Reality Check / SPA | in-sample SPA p below 0.05; out-of-sample above 0.10 | in-sample 0.164; out of sample 0.742, 0.580, 0.576 | does not hold |
+| H6 Reality Check / SPA | in-sample SPA p below 0.05; out-of-sample above 0.10 | in-sample 0.164; out of sample 0.742, 0.580, 0.576 | does not hold (read to the common end date: 0.002 and above 0.5; not the registered test) |
 | H7 execution | the open lowers the Sharpe in at least 75%; Q5 loses more CAGR than Q1 | 95.1%; 31.4 against 4.0 points | holds |
-| H8 gates | the best backtest passes fewer than 5 of the 5 required | passes 5 of 5 | does not hold |
+| H8 gates | the best backtest passes fewer than 5 of the 5 required | passes 5 of 5 (the PBO is the matrix's; the other four read its own curve and pass) | does not hold |
 | H9 perturbation | median share_ge at most 0.20; fragility against decay above 0 | 0.07; +0.736 | holds |
 | H10 synthetic markets | median P(symphony above QQQ) at most 0.50 | 0.62 | does not hold |
 
@@ -244,25 +255,25 @@ The post's numbers (and, where marked, the legacy report's) against this rebuild
 | 5 or fewer blocks: Sharpe after / beats QQQ | 0.79 / 38% | 0.78 / 32% |
 | 61 to 200 blocks: Sharpe after / beats QQQ | 0.56 / 22% | 0.66 / 24% |
 | Reality Check / SPA p, in-sample | 0.02 / 0.008 (the post says 0.02; 0.008 is the legacy's SPA) | 0.143 / 0.164 |
-| Reality Check / SPA p, out of sample 2023, 2024, 2025 | 0.90/0.70, 0.77/0.78, 0.67/0.64 | 0.60/0.74, 0.49/0.58, 0.70/0.58 |
-| first symphony CAGR: same close / next open / one day late | 44.6% / 34.2% / 15.9% | 46.9% / 30.1% / 14.2% |
-| first symphony CAGR at the next open with 20 bps a side | 19.1% (28.4% at the same close; the post) | 16.9% |
+| Reality Check / SPA p, out of sample 2023, 2024, 2025 | 0.90/0.70, 0.77/0.78, 0.67/0.64 (legacy; the post: p between 0.64 and 0.90) | 0.60/0.74, 0.49/0.58, 0.70/0.58 |
+| first symphony CAGR: same close / next open / one day late | 44.6% / 34.2% / 15.9% (legacy; the post: 45% / 34% / 16%) | 46.9% / 30.1% / 14.2% |
+| first symphony CAGR at the next open with 20 bps a side | 19.1% (28.4% at the same close) (legacy; the post: 19%) | 16.9% |
 | first symphony Sharpe after its edit, and QQQ's | 0.48 / 0.58 (legacy) | 0.67 / 0.78 |
-| the next open lowers the Sharpe (share of the sample) | 88% (the legacy) | 95% |
+| the next open lowers the Sharpe (share of the sample) | 88% (legacy, a different universe: 402 screened symphonies, Sharpe after tax) | 95% |
 
 What agrees: the sign and size of the decay (-0.19 against -0.20; 85% to 27% against 79% to 31%), the order of the deciles, the loss at the next open and its growth with the trading frequency, the out-of-sample Reality Check, and the first symphony's allocation (99.9% of 3,746 sessions) and its mode-by-mode CAGRs within a few points. What differs, and what each difference most likely is (none was isolated by a run):
 
 - **The funnel (2,607 ran cleanly against 2,036; a sample of 1,608 against 1,571).** The post reports 2,412 trees evaluated and 2,036 that ran cleanly after dropping tickers with broken history; this rebuild runs every tree whose tickers the store holds (69 are missing) and counts as ran cleanly the ones that finish without error (2,607), dropping the ones with a ticker that jumps more than 100% only at the sample's filter (190). The two counts are not defined the same way, so the 571 difference is not a finding; the samples that matter (1,571 and 1,608) are within 3% of each other.
 - **Tree size.** The legacy screen behind the post's 2,412 evaluated trees kept only trees of at most 2,500 nodes (its `--max-nodes` default); this rebuild has no cap. 287 trees exceed it and 98 are in the decay sample, among them the best backtest (4,537 nodes). Under the cap the decay is the same (1,510 symphonies; Spearman -0.171, interval -0.218 to -0.120; 84.0% beat QQQ before and 28.1% after), and the best backtest under the cap (`jCGcapZN3bG8vyAvm0Lu`) also passes all five required gates (DSR p 0.010). So the contrast with the post's "nothing passes" does not come from the cap. These cap figures are descriptive and were added after the first validation round; they are not hypotheses.
-- **Window.** A symphony here starts at the first session where every indicator is defined (or 2012-01-03), not after a fixed warm-up of 260 sessions, so a few more symphonies pass the 5-year filter and the "before" windows are longer.
-- **The in-sample Reality Check (0.164 against 0.008).** The post's N is not stated; ours has 220 columns with no gap. It may differ in the cohort, the vol filter or the removal of duplicate columns; the direction (out of sample does not reject) is the same, the in-sample one is not replicated.
+- **Window.** A symphony here starts at the first session where every indicator is defined (or 2012-01-03), not after a fixed warm-up of 260 sessions, so more symphonies may pass the 5-year filter and the "before" windows may be longer (not measured).
+- **The in-sample Reality Check (0.164 against 0.02 / 0.008).** The legacy's N is 501; ours is 220 because 527 of the 758 candidates end on 2026-11-06 and the no-gap rule drops them (see Reality Check). Judged to the common end date the in-sample SPA p is 0.002, and the post's pattern is reproduced; this was not the registered test.
 - **The share that beats QQQ before and after (85% / 27% against 79% / 31%).** Same direction, a slightly larger drop; our QQQ is the store's total-return series on the symphony's own sessions and the post's is not described to the decimal.
-- **The first symphony.** Same close and one day late within 2.5 points of the post, the next open 4.1 points lower (30.1% against 34.2%) and the Sharpe after the edit 0.67 against 0.48: the store's prices (the daily bars of one provider from 2016) and a rebuilt interpreter differ from the post's in details such as the open used for the fill.
+- **The first symphony.** Same close and one day late within 2.5 points of the legacy's numbers, the next open 4.1 points lower (30.1% against 34.2%) and the Sharpe after the edit 0.67 against 0.48. Two known differences: the legacy window runs from April 2008 and this one from 2012-01-03, and the legacy's 0.48 (and QQQ's 0.58) is a Sharpe less the risk-free rate while this study's is with a zero rate (QQQ's 0.78 here against 0.58, the same shift of about 0.2). The rest (the store's prices, the open used for the fill) was not isolated.
 - **Not in this study.** The 15-minute market-on-close test, the shortlist, Blend 4 and the 3x variants, the telltale back to 1987 and the live-style portfolio belong to studies 037 and 038 of the thread. The post's "nothing passes a strict multiple-testing bar" is not reproduced for the best backtest: it passes the five gates on its whole curve, and the evidence of overfitting is in the edit-split, not in the gates.
 
 ## Conclusion / what I'd run
 
-- **Do not choose a symphony by its backtest.** A high backtest Sharpe is a warning: the best decile makes 2.77 before the edit and 0.55 after, and it beats QQQ less often (19%) than the worst decile (37%). The rank correlation is -0.19 and it holds inside each quarter of edits, with costs 2x and 3x, after tax and for the excess over QQQ.
+- **Do not choose a symphony by its backtest.** A high backtest Sharpe is a warning: the best decile makes 2.77 before the edit and 0.55 after, and it beats QQQ less often (19%) than the worst decile (37%). The rank correlation is -0.19 and it is negative in 10 of the 13 quarters of edits with at least 20 symphonies, and with costs 2x and 3x, after tax and for the excess over QQQ.
 - **Do not read the platform's backtest fill as achievable by a manual trader** (the post notes that the platform trades near the close live; its model is the same close). For a manual trader the base case is the next open: the median CAGR falls from 54.3% to 39.1% and the Sharpe falls in 95% of the sample; one more session of delay leaves 25.0%, and the loss is largest for the rules that trade most (31.4 points a year in the busiest quintile).
 - **Do not read the gates as a certificate.** The best backtest passes all five required gates at n = 2,699; its Sharpe fell from 4.49 to 0.17 after the edit. A gate battery that reads the whole curve cannot see an edit-split; use the edit-split first; the perturbation test (7% of the variants match the original) says the backtest sits at the top of its neighbourhood, but its fragility adds little to the Sharpe before the edit (partial correlation +0.23).
 - **Nothing here is a position.** No symphony, fund or leverage is recommended or kept by this study; the thread's next studies (037 and 038) look at what survives.
@@ -271,10 +282,14 @@ What agrees: the sign and size of the decay (-0.19 against -0.20; 85% to 27% aga
 
 - **The catalog is private to this repository.** The catalog, the trees and the official backtests live in a private provider of the store that is not tracked; a third party cannot reproduce the run, and `results/universe.csv` is the auditable record (ids and our own statistics). The study publishes no name, description, author, rule or per-symphony official figure.
 - **Only the last edit is known.** A symphony may have been tuned several times before it; "after" is the live period of the last version, not proof the author did not tune it in private, and a version edited yesterday is not in the sample (at least 252 sessions after).
-- **The data floor.** 727 tickers (single stocks such as large caps) have daily bars in the store only from 2016-01-04: 604 of the symphonies that ran cleanly start no earlier than that floor, 275 of them in the decay sample. Their "before" windows are shorter than the legacy's, and the numbers are not adjusted for it.
-- **The unexplained CAGR gap.** The allocations match, our CAGR is 2.4 points a year above the official one at the median (H1), and this study did not find out why; the decay and the execution numbers use our own curves throughout and do not depend on the official CAGR.
+- **The data floor.** 426 tickers (first price on 2016-01-04, single stocks among them) have daily bars in the store only from that date: 604 of the symphonies that ran cleanly start no earlier than that floor, 275 of them in the decay sample. Their "before" windows are shorter than the legacy's, and the numbers are not adjusted for it.
+- **The unexplained CAGR gap.** The allocations match, our CAGR is 2.45 points a year above the official one at the median absolute gap (+2.39 signed; H1), and this study did not find out why; the decay and the execution numbers use our own curves throughout and do not depend on the official CAGR.
 - **Dependence.** The catalog is full of remixes that share rules; only exact duplicates are removed, so the effective number of independent symphonies is below 1,608 and the bootstrap interval (-0.236 to -0.139) is too narrow.
 - **Short windows.** The after-edit windows are 252 sessions to about five years; Sharpe on a short window is noisy, and a near-flat curve can show an extreme value (the best after the edit: 18.6). The median is used throughout.
+- **Execution is not only the fill time.** The same close and the next open also differ in the rebalancing band (1% against 5 points), and the median trades a year go from 57.8 to 52.2; the gap between the two columns mixes both. One session late shares the same-close band.
+- **No extra entry-date test.** The windows the study varies are the split at the edit and the Reality Check cohorts; it did not rerun with other start dates.
+- **The fragility test and the cap figures are descriptive.** The decomposition of the fragility (+0.84 with the Sharpe before, -0.12 with the one after, partial +0.23), the tree-size cap and the common-end-date Reality Check were added after validation rounds and change no registered verdict; fig07 is the registered correlation, the partial one is the honest size of it.
+- **Catalog metadata.** `results/universe.csv` publishes each symphony's edit date, node count and `if` count (the catalog's own metadata) next to our statistics; the owner decides whether that stays.
 - **The power cell.** `meta.yaml` records the power of the five gates at 14 years; the table's cell is 10 years, Sharpe 1.0 and n 100,000 (the lookup clamps), and that is the 0.008.
 - **The PBO has 251 columns**: only the symphonies with no gap from 2017-01-03 enter its matrix, a fraction of the sample.
 - **The tax is a model**: 15% of the gain liquidated at the last close, a single rate, in USD.
@@ -295,3 +310,5 @@ uv run pytest studies/composer/000-composer-2000-symphonies/tests
 - Post #0 of the r/LETFs thread (2026-11-30), on rebuilding the public strategy catalog with realistic execution, https://www.reddit.com/r/LETFs/comments/1y9923k/i_rebuilt_2000_public_composer_strategies_with/.
 - White (2000), "A Reality Check for Data Snooping", and Hansen (2005), "A Test for Superior Predictive Ability"; Bailey and Lopez de Prado (2014, the deflated Sharpe) and Bailey, Borwein, Lopez de Prado and Zhu (2017, the probability of backtest overfitting).
 - Studies foundation/002 (relative equity and the telltale) and trend-sleeve/007 (a TQQQ rule judged the same way, with the seven gates), and the repository's `oq_tools.tactical.symphony` and `symphony_robust`.
+
+<!-- validation: keep-draft after two Opus rounds (no third). Round 1 found the H9 correlation inflated by construction, the H10 reading, the post's tree-size cap and a wrong post figure; round 2 found that H6's in-sample failure is a data-end artifact (answered with a descriptive common-end-date reading), that the PBO of H8 is the matrix's and not the symphony's, mislabeled post-versus-legacy cells, and small text overreach; all were corrected in text or in a rerun, no registered verdict changed. Open for the owner: whether the per-symphony metadata in universe.csv (edit date, node_count, n_if) and the family name `composer-catalog-decay` and the legacy paths in meta.yaml (both name the platform beyond the slug and series) are acceptable in a public repository, and whether a registered re-test of the Reality Check to the common end date should replace H6's reading. -->

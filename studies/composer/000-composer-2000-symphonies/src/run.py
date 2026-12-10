@@ -236,7 +236,7 @@ def build_summary(rows: pd.DataFrame, rets: dict, repro: pd.DataFrame, rob: pd.D
     out = {"n_trials": int(META["n_trials"]), "family": META["family"], "seed": SEED, "bars": BARS}
     out["funnel"] = {"listed": G["n_listed"], "with_tree": len(rows), "by_status": rows["status"].value_counts().sort_index().to_dict(),
                      "ran": len(ok), "years_ge_5": int((ok["years"] >= 5).sum()), "with_if": int(((ok["years"] >= 5) & (ok["n_if"] >= 1)).sum()),
-                     "decay_sample": len(ds), "paired": len(pp), "floor_2016": int(ok["floor"].sum()),
+                     "decay_sample": len(ds), "paired": len(pp), "floor_2016": int(ok["floor"].sum()), "floor_tickers": len(G["floor"]),
                      "floor_2016_in_sample": int(ds["floor"].sum()), "median_nodes": float(rows["node_count"].median()),
                      "max_nodes": int(rows["node_count"].max()), "official": len(G["official"]), "workers": workers,
                      "suspect_dropped": int((ok["suspect"] > 0).sum()), "nodes_over_cap": int((rows["node_count"] > NODE_CAP).sum()),
@@ -287,6 +287,12 @@ def build_summary(rows: pd.DataFrame, rets: dict, repro: pd.DataFrame, rob: pd.D
     rc_cfg = BARS["h6"]
     out["h6"] = {k: C.cohort_rc(R, q, starts, edits, spec, resamples=rc_cfg["resamples"], block_mean=rc_cfg["block_mean"], seed=rc_cfg["seed"])
                  for k, spec in WIN["reality_check"].items()}
+    # descriptive, added after the second validation round: most symphonies end on the last session where every ticker has a
+    # price (a tail of NaN in the matrix), so the cohorts are also judged up to that common end date
+    end = pd.Timestamp(ds["end"].mode().iloc[0])
+    out["h6_trim"] = {"end": end, "share_ending_there": share(pd.to_datetime(ds["end"]) == end),
+                      **{k: C.cohort_rc(R.loc[:end], q, starts, edits, spec, resamples=rc_cfg["resamples"], block_mean=rc_cfg["block_mean"], seed=rc_cfg["seed"])
+                         for k, spec in WIN["reality_check"].items()}}
     # H7 and the costs: execution
     lost = ds["close_cagr"] - ds["open_cagr"]
     quint = pd.qcut(ds["open_tpy"].rank(method="first"), 5, labels=[f"Q{i}" for i in range(1, 6)])
@@ -294,6 +300,7 @@ def build_summary(rows: pd.DataFrame, rets: dict, repro: pd.DataFrame, rob: pd.D
                  "late_below_open_sharpe": share(ds["late_sharpe"] < ds["open_sharpe"]),
                  "median_sharpe": {m: float(ds[f"{m}_sharpe"].median()) for m in ("close", "open", "late")},
                  "median_cagr": {m: float(ds[f"{m}_cagr"].median()) for m in ("close", "open", "late")},
+                 "median_trades_year": {m: float(ds[f"{m}_tpy"].median()) for m in ("close", "open")},
                  "median_qqq_sharpe": float(ds["q_sharpe"].median()), "median_qqq_cagr": float(ds["q_cagr"].median()),
                  "beats_qqq_sharpe": {m: share(ds[f"{m}_sharpe"] > ds["q_sharpe"]) for m in ("close", "open", "late")},
                  "quintiles": [{"quintile": k, "n": int(len(g)), "trades_year": float(g["open_tpy"].median()),
@@ -382,7 +389,7 @@ def write_results(rows, rets, repro, rob, summary) -> None:
     kw = {"index": False, "float_format": "%.6g"}
     uni = universe_csv(rows, rets)
     uni.to_csv(RESULTS / "universe.csv", **kw)
-    repro[["symphony_id", "sessions", "equal", "cagr"]].to_csv(RESULTS / "reproduction.csv", **kw)
+    repro[["symphony_id", "equal", "cagr"]].to_csv(RESULTS / "reproduction.csv", **kw)
     pd.DataFrame(summary["h4"]["deciles"]).to_csv(RESULTS / "deciles.csv", **kw)
     pd.DataFrame(summary["h5"]["buckets"]).to_csv(RESULTS / "complexity.csv", **kw)
     pd.DataFrame([{"cohort": k, **v} for k, v in summary["h6"].items()]).to_csv(RESULTS / "reality_check.csv", **kw)
@@ -410,12 +417,12 @@ def parity_rows(s: dict) -> list[dict]:
         {"cell": "<= 5 conditions: Sharpe after / beats QQQ", "post": "0.79 / 38%", "rebuilt": f"{bk['<=5']['sh_after']:.2f} / {bk['<=5']['beats_after']:.0%}"},
         {"cell": "61-200 conditions: Sharpe after / beats QQQ", "post": "0.56 / 22%", "rebuilt": f"{bk['61-200']['sh_after']:.2f} / {bk['61-200']['beats_after']:.0%}"},
         {"cell": "Reality Check / SPA p, in-sample", "post": "0.02 / 0.008 (the post says 0.02; 0.008 is the legacy's SPA)", "rebuilt": f"{s['h6']['in_sample']['rc_p']:.3f} / {s['h6']['in_sample']['spa_p']:.3f}"},
-        {"cell": "Reality Check / SPA p, out of sample 2023, 2024, 2025", "post": "0.90/0.70, 0.77/0.78, 0.67/0.64",
+        {"cell": "Reality Check / SPA p, out of sample 2023, 2024, 2025", "post": "0.90/0.70, 0.77/0.78, 0.67/0.64 (legacy; the post: p between 0.64 and 0.90)",
          "rebuilt": ", ".join(f"{s['h6'][k]['rc_p']:.2f}/{s['h6'][k]['spa_p']:.2f}" for k in ("oos_2023", "oos_2024", "oos_2025"))},
-        {"cell": "first symphony CAGR: same close / next open / one day late", "post": "44.6% / 34.2% / 15.9%", "rebuilt": f"{c['close_cagr']:.1%} / {c['open_cagr']:.1%} / {c['late_cagr']:.1%}"},
-        {"cell": "first symphony CAGR at the next open with 20 bps a side", "post": "19.1% (28.4% at the same close; the post)", "rebuilt": f"{c['open_cagr_20bps']:.1%}"},
+        {"cell": "first symphony CAGR: same close / next open / one day late", "post": "44.6% / 34.2% / 15.9% (legacy; the post: 45% / 34% / 16%)", "rebuilt": f"{c['close_cagr']:.1%} / {c['open_cagr']:.1%} / {c['late_cagr']:.1%}"},
+        {"cell": "first symphony CAGR at the next open with 20 bps a side", "post": "19.1% (28.4% at the same close) (legacy; the post: 19%)", "rebuilt": f"{c['open_cagr_20bps']:.1%}"},
         {"cell": "first symphony Sharpe after its edit, and QQQ's", "post": "0.48 / 0.58 (legacy)", "rebuilt": f"{c['sh_after']:.2f} / {c['q_sh_after']:.2f}"},
-        {"cell": "the next open lowers the Sharpe (share of the sample)", "post": "88% (the legacy)", "rebuilt": f"{s['h7']['open_below_close']:.0%}"},
+        {"cell": "the next open lowers the Sharpe (share of the sample)", "post": "88% (legacy, a different universe: 402 screened symphonies, Sharpe after tax)", "rebuilt": f"{s['h7']['open_below_close']:.0%}"},
     ]
 
 
@@ -451,6 +458,9 @@ def tables(s: dict) -> str:
             ("Spearman, Sharpe before x after", f"{s['cap2500']['rho']:+.3f} ({s['cap2500']['ci_lo']:+.3f} to {s['cap2500']['ci_hi']:+.3f})"),
             ("beats QQQ before / after", f"{s['cap2500']['before']:.1%} / {s['cap2500']['after']:.1%}"), ("best backtest under the cap", f"`{s['cap2500']['best']}`: {s['cap2500']['passed_required']} of 5 required gates, DSR p {s['cap2500']['dsr_p']:.3f}")]],
                        ["measure", "value"]),
+        "\n## Reality Check judged up to the common end date (descriptive, added after the second validation round)\n",
+        markdown_table([{"cohort": k, **v} for k, v in s["h6_trim"].items() if isinstance(v, dict)], ["cohort", "n_ids", "N", "T", "rc_p", "spa_p"], {"rc_p": "{:.3f}", "spa_p": "{:.3f}"}),
+        f"\nCommon end date {s['h6_trim']['end']}, the last session of {s['h6_trim']['share_ending_there']:.1%} of the decay sample.\n",
         "\n## Gates on the best backtest and the best after the edit\n"]
     for k in ("best_before", "best_after"):
         g = s["h8"][k]
@@ -490,7 +500,7 @@ def figures(rows: pd.DataFrame, summary: dict, rob: pd.DataFrame, repro: pd.Data
     rb = rob[rob["symphony_id"] != FIRST_CASE].merge(pp[["symphony_id", "sh_before", "sh_after"]], on="symphony_id").dropna(subset=["fragility"])
     rb = rb.assign(decay=rb["sh_before"] - rb["sh_after"], tag="")
     sv(charts.scatter(rb, x="fragility", y="decay", label="tag", x_title="fragility: Sharpe before the edit less the median of 50 perturbed variants", y_title="decay: Sharpe before less after",
-                      title="Fragile backtests decay more", subtitle=f"{len(rb)} symphonies; Spearman {summary['h9']['spearman_fragility_decay']:+.2f}"), "fig07-perturbation-fragility.png")
+                      title="Fragility of the backtest and decay after the edit", subtitle=f"{len(rb)} symphonies; Spearman {summary['h9']['spearman_fragility_decay']:+.2f}"), "fig07-perturbation-fragility.png")
     rc = pd.DataFrame({k: v["spa_p"] for k, v in summary["h6"].items()}, index=["SPA p"]).T.rename(index={"in_sample": "in-sample", "oos_2023": "frozen 2022, judged 2023+", "oos_2024": "frozen 2023, judged 2024+", "oos_2025": "frozen 2024, judged 2025+"})
     sv(charts.bar(rc, title="Reality Check / SPA: is the best symphony better than QQQ beyond luck?", subtitle="p below 0.05 says yes; in-sample against three frozen-then-judged cohorts", y_title="SPA p-value", value_format="{:.2f}"), "fig08-reality-check.png")
 

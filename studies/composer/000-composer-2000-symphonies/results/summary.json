@@ -138,6 +138,7 @@
   "decay_sample": 1608,
   "floor_2016": 604,
   "floor_2016_in_sample": 275,
+  "floor_tickers": 426,
   "listed": 2702,
   "max_nodes": 9991,
   "median_nodes": 84.0,
@@ -377,6 +378,42 @@
    "spa_p": 0.576
   }
  },
+ "h6_trim": {
+  "end": "2026-11-06",
+  "in_sample": {
+   "N": 757,
+   "T": 3733,
+   "best": "nUWYsPnDjPBmkiamfHUx",
+   "n_ids": 758,
+   "rc_p": 0.007,
+   "spa_p": 0.0015
+  },
+  "oos_2023": {
+   "N": 245,
+   "T": 966,
+   "best": "eJJWInrnDAi5LgVdo4Rg",
+   "n_ids": 250,
+   "rc_p": 0.9295,
+   "spa_p": 0.876
+  },
+  "oos_2024": {
+   "N": 726,
+   "T": 716,
+   "best": "Y7BaEtwYFC9oI4PIr9Ml",
+   "n_ids": 742,
+   "rc_p": 0.752,
+   "spa_p": 0.561
+  },
+  "oos_2025": {
+   "N": 1292,
+   "T": 464,
+   "best": "JCJ9EI7RTInRcVUnXG2V",
+   "n_ids": 1314,
+   "rc_p": 0.8205,
+   "spa_p": 0.6205
+  },
+  "share_ending_there": 0.7562189054726368
+ },
  "h7": {
   "beats_qqq_sharpe": {
    "close": 0.9104477611940298,
@@ -395,6 +432,10 @@
    "close": 1.5884514534706782,
    "late": 0.9460759403519814,
    "open": 1.2520018065979304
+  },
+  "median_trades_year": {
+   "close": 57.843040951853894,
+   "open": 52.21699821043852
   },
   "n": 1608,
   "open_below_close": 0.9508706467661692,

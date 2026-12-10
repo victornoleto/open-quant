@@ -105,6 +105,18 @@ Spearman -0.188 (95% interval -0.236 to -0.139, n = 1,608).
 | beats QQQ before / after | 84.0% / 28.1% |
 | best backtest under the cap | `jCGcapZN3bG8vyAvm0Lu`: 5 of 5 required gates, DSR p 0.010 |
 
+## Reality Check judged up to the common end date (descriptive, added after the second validation round)
+
+| cohort | n_ids | N | T | rc_p | spa_p |
+|---|---:|---:|---:|---:|---:|
+| in_sample | 758 | 757 | 3733 | 0.007 | 0.002 |
+| oos_2023 | 250 | 245 | 966 | 0.929 | 0.876 |
+| oos_2024 | 742 | 726 | 716 | 0.752 | 0.561 |
+| oos_2025 | 1314 | 1292 | 464 | 0.821 | 0.621 |
+
+Common end date 2026-11-06, the last session of 75.6% of the decay sample.
+
+
 ## Gates on the best backtest and the best after the edit
 
 | gate | passed |
@@ -188,8 +200,8 @@ best_after: `615tjXQOKbRptHF6bjQi`, 3 of 5 required.
 | <= 5 conditions: Sharpe after / beats QQQ | 0.79 / 38% | 0.78 / 32% |
 | 61-200 conditions: Sharpe after / beats QQQ | 0.56 / 22% | 0.66 / 24% |
 | Reality Check / SPA p, in-sample | 0.02 / 0.008 (the post says 0.02; 0.008 is the legacy's SPA) | 0.143 / 0.164 |
-| Reality Check / SPA p, out of sample 2023, 2024, 2025 | 0.90/0.70, 0.77/0.78, 0.67/0.64 | 0.60/0.74, 0.49/0.58, 0.70/0.58 |
-| first symphony CAGR: same close / next open / one day late | 44.6% / 34.2% / 15.9% | 46.9% / 30.1% / 14.2% |
-| first symphony CAGR at the next open with 20 bps a side | 19.1% (28.4% at the same close; the post) | 16.9% |
+| Reality Check / SPA p, out of sample 2023, 2024, 2025 | 0.90/0.70, 0.77/0.78, 0.67/0.64 (legacy; the post: p between 0.64 and 0.90) | 0.60/0.74, 0.49/0.58, 0.70/0.58 |
+| first symphony CAGR: same close / next open / one day late | 44.6% / 34.2% / 15.9% (legacy; the post: 45% / 34% / 16%) | 46.9% / 30.1% / 14.2% |
+| first symphony CAGR at the next open with 20 bps a side | 19.1% (28.4% at the same close) (legacy; the post: 19%) | 16.9% |
 | first symphony Sharpe after its edit, and QQQ's | 0.48 / 0.58 (legacy) | 0.67 / 0.78 |
-| the next open lowers the Sharpe (share of the sample) | 88% (the legacy) | 95% |
+| the next open lowers the Sharpe (share of the sample) | 88% (legacy, a different universe: 402 screened symphonies, Sharpe after tax) | 95% |

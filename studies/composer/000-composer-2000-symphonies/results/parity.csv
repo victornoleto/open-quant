@@ -12,8 +12,8 @@ D10 Sharpe before / after / beats QQQ,2.57 / 0.53 / 17%,2.77 / 0.55 / 19%
 <= 5 conditions: Sharpe after / beats QQQ,0.79 / 38%,0.78 / 32%
 61-200 conditions: Sharpe after / beats QQQ,0.56 / 22%,0.66 / 24%
 "Reality Check / SPA p, in-sample",0.02 / 0.008 (the post says 0.02; 0.008 is the legacy's SPA),0.143 / 0.164
-"Reality Check / SPA p, out of sample 2023, 2024, 2025","0.90/0.70, 0.77/0.78, 0.67/0.64","0.60/0.74, 0.49/0.58, 0.70/0.58"
-first symphony CAGR: same close / next open / one day late,44.6% / 34.2% / 15.9%,46.9% / 30.1% / 14.2%
-first symphony CAGR at the next open with 20 bps a side,19.1% (28.4% at the same close; the post),16.9%
+"Reality Check / SPA p, out of sample 2023, 2024, 2025","0.90/0.70, 0.77/0.78, 0.67/0.64 (legacy; the post: p between 0.64 and 0.90)","0.60/0.74, 0.49/0.58, 0.70/0.58"
+first symphony CAGR: same close / next open / one day late,44.6% / 34.2% / 15.9% (legacy; the post: 45% / 34% / 16%),46.9% / 30.1% / 14.2%
+first symphony CAGR at the next open with 20 bps a side,19.1% (28.4% at the same close) (legacy; the post: 19%),16.9%
 "first symphony Sharpe after its edit, and QQQ's",0.48 / 0.58 (legacy),0.67 / 0.78
-the next open lowers the Sharpe (share of the sample),88% (the legacy),95%
+the next open lowers the Sharpe (share of the sample),"88% (legacy, a different universe: 402 screened symphonies, Sharpe after tax)",95%
