@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, band_grid, cross_signal, ema, ma_signal,
+from oq_tools.signals.trend import (aroon, aroon_signal, ar1, ar1_signal, band, band_grid, clenow, cross_signal, ema, ewmac, ma_signal,
                                     percentile_rank, realized_vol, roc, roc_signal, rsi, rsi_signal, sma, variable_sma, vidya,
                                     vol_rank_signal, vol_signal)
 
@@ -576,3 +576,107 @@ def test_vidya_validates():
 
 def test_vidya_is_all_nan_when_the_series_is_shorter_than_the_long_window():
     assert vidya(walk(8), short=3, long=10).isna().all()
+
+
+# ---------- Clenow momentum ----------
+
+def test_clenow_of_a_pure_exponential_is_the_annualised_rate():
+    t = np.arange(120)
+    px = series(100 * np.exp(0.001 * t))
+    out = clenow(px, 90)
+    assert out.iloc[:89].isna().all() and out.iloc[89:].notna().all()
+    np.testing.assert_allclose(out.iloc[89:].to_numpy(), np.expm1(0.001 * 250))  # R² is 1
+    np.testing.assert_allclose(clenow(px, 90, days=252).iloc[-1], np.expm1(0.001 * 252))
+
+
+def test_clenow_matches_a_polyfit_on_noisy_prices():
+    px = walk(200)
+    out = clenow(px, 40)
+    for end in (39, 100, 199):
+        window = np.log(px.to_numpy()[end - 39:end + 1])
+        t = np.arange(40.0)
+        slope, intercept = np.polyfit(t, window, 1)
+        resid = window - (slope * t + intercept)
+        r2 = 1 - (resid @ resid) / ((window - window.mean()) @ (window - window.mean()))
+        assert out.iloc[end] == pytest.approx(np.expm1(slope * 250) * r2, rel=1e-9)
+
+
+def test_clenow_is_zero_on_a_flat_window_and_negative_on_a_decline():
+    flat = series(np.full(30, 50.0))
+    assert clenow(flat, 10).iloc[9:].eq(0.0).all()
+    down = series(100 * np.exp(-0.002 * np.arange(30)))
+    assert (clenow(down, 10).iloc[9:] < 0).all()
+
+
+def test_clenow_does_not_look_ahead():
+    px = walk(150)
+    full = clenow(px, 30)
+    for cut in (40, 90):
+        pd.testing.assert_series_equal(clenow(px.iloc[:cut], 30), full.iloc[:cut])
+
+
+def test_clenow_validates():
+    with pytest.raises(TypeError, match="integer"):
+        clenow(walk(60), 2.5)
+    with pytest.raises(ValueError, match="at least 2"):
+        clenow(walk(60), 1)
+    with pytest.raises(ValueError, match="days must be positive"):
+        clenow(walk(60), 10, days=0)
+    with pytest.raises(ValueError, match="positive"):
+        clenow(series([1.0, 2.0, -1.0, 3.0]), 2)
+
+
+def test_clenow_is_all_nan_when_the_series_is_shorter_than_the_window():
+    assert clenow(walk(20), 90).isna().all()
+
+
+# ---------- EWMAC forecast ----------
+
+def _ewmac_by_hand(px, fast, slow, scalar, cap):
+    values = px.to_numpy()
+    out = np.full(len(values), np.nan)
+    ef, es = values[0], values[0]
+    af, a_s = 2 / (fast + 1), 2 / (slow + 1)
+    diff = np.r_[np.nan, np.diff(values)]
+    for i in range(1, len(values)):
+        ef, es = ef + af * (values[i] - ef), es + a_s * (values[i] - es)
+        if i >= slow and i >= fast - 1:
+            sigma = np.std(diff[i - slow + 1:i + 1], ddof=1)
+            out[i] = np.clip(scalar * (ef - es) / sigma, -cap, cap)
+    return out
+
+
+def test_ewmac_by_hand():
+    px = walk(120)
+    out = ewmac(px, 4, 16, scalar=2.0)
+    np.testing.assert_allclose(out.to_numpy(), _ewmac_by_hand(px, 4, 16, 2.0, 20.0), equal_nan=True)
+    assert out.iloc[:16].isna().all() and out.iloc[16:].notna().all()
+
+
+def test_ewmac_is_capped_and_signed():
+    up = series(100 + np.arange(80) + np.tile([0.0, 0.01], 40))  # a steady climb with a tiny wobble
+    assert ewmac(up, 4, 16, scalar=3.75).iloc[-1] == 20.0
+    assert ewmac(up, 4, 16, scalar=3.75, cap=5.0).iloc[-1] == 5.0
+    assert ewmac(series(300 - np.arange(80) + np.tile([0.0, 0.01], 40)), 4, 16, scalar=3.75).iloc[-1] == -20.0
+
+
+def test_ewmac_is_nan_where_the_price_does_not_move():
+    assert ewmac(series(np.full(60, 10.0)), 4, 16, scalar=1.0).isna().all()
+
+
+def test_ewmac_does_not_look_ahead():
+    px = walk(150)
+    full = ewmac(px, 8, 32, scalar=1.9)
+    for cut in (50, 100):
+        pd.testing.assert_series_equal(ewmac(px.iloc[:cut], 8, 32, scalar=1.9), full.iloc[:cut])
+
+
+def test_ewmac_validates():
+    with pytest.raises(ValueError, match="fast .* below slow"):
+        ewmac(walk(60), 16, 16, scalar=1.0)
+    with pytest.raises(ValueError, match="scalar must be positive"):
+        ewmac(walk(60), 4, 16, scalar=0.0)
+    with pytest.raises(ValueError, match="cap must be positive"):
+        ewmac(walk(60), 4, 16, scalar=1.0, cap=0.0)
+    with pytest.raises(TypeError, match="integer"):
+        ewmac(walk(60), 4.5, 16, scalar=1.0)

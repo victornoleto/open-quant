@@ -1,8 +1,8 @@
 """Trend signals: a moving average with an asymmetric tolerance band, an average crossover, ROC, a realized-volatility
 cap, Aroon, Wilder's RSI, the AR(1) of returns, the percentile of the volatility, an average whose length changes day by
-day (`variable_sma`) and Chande's VIDYA (`vidya`).
+day (`variable_sma`), Chande's VIDYA (`vidya`), Clenow's momentum score (`clenow`) and Carver's EWMAC forecast (`ewmac`).
 
-Two layers. The indicators (`sma`, `ema`, `variable_sma`, `vidya`, `roc`, `realized_vol`, `aroon`, `rsi`, `ar1`, `percentile_rank`) are floats
+Two layers. The indicators (`sma`, `ema`, `variable_sma`, `vidya`, `roc`, `realized_vol`, `aroon`, `rsi`, `ar1`, `percentile_rank`, `clenow`, `ewmac`) are floats
 that are NaN while the window fills. The signals (`band`, `ma_signal`, `cross_signal`, `roc_signal`, `vol_signal`,
 `aroon_signal`, `rsi_signal`, `ar1_signal`, `vol_rank_signal`) are 0/1 ints on the input index, 0 through the warm-up,
 and causal: truncating the series, or rewriting its future, never changes an earlier value. `band_grid` is `ma_signal`
@@ -351,3 +351,46 @@ def vidya(prices: pd.Series, n_base: int = 200, short: int = 9, long: int = 30) 
         for t in range(first + 1, len(close)):
             out[t] = alpha[t] * close[t] + (1.0 - alpha[t]) * out[t - 1]
     return pd.Series(out, prices.index)
+
+
+# ---------- Clenow momentum and the EWMAC forecast (cross-sectional and vol-targeted scores) ----------
+
+def clenow(prices: pd.Series, n: int = 90, *, days: int = 250) -> pd.Series:
+    """Clenow's momentum score: the least-squares slope of ln(price) over the last `n` closes, annualised as
+    `(e^slope)^days − 1`, times the R² of the fit (a smooth trend scores higher than a jumpy one). Negative on a
+    decline. NaN until `n` closes exist; 0 where the window is flat (nothing to fit). Computed for every window at
+    once, no loops. Clenow, *Stocks on the Move*: 90 days and 250 trading days per year."""
+    _check_prices(prices)
+    _int("n", n, 2)
+    if not (np.isfinite(days) and days > 0):
+        raise ValueError(f"days must be positive and finite (trading days per year), got {days}")
+    out = np.full(len(prices), np.nan)
+    if len(prices) >= n:
+        window = sliding_window_view(np.log(prices.to_numpy(float)), n)
+        t = np.arange(n) - (n - 1) / 2
+        centred = window - window.mean(axis=1, keepdims=True)
+        slope = centred @ t / (t @ t)
+        ss_tot = (centred ** 2).sum(axis=1)
+        flat = ss_tot < 1e-20  # a constant price: the fit has no variance to explain; legacy scores it 0
+        r2 = np.where(flat, 0.0, slope ** 2 * (t @ t) / np.where(flat, 1.0, ss_tot))
+        out[n - 1:] = np.expm1(slope * days) * r2
+    return pd.Series(out, prices.index)
+
+
+def ewmac(prices: pd.Series, fast: int, slow: int, *, scalar: float, cap: float = 20.0) -> pd.Series:
+    """EWMAC forecast: `scalar · (EMA_fast − EMA_slow) / σ`, clipped to ±`cap` (Carver's 20), where σ is the sample
+    standard deviation of the last `slow` daily **price changes** (points, not percent). NaN until `slow` changes
+    exist and where σ is 0. The EMAs use span `fast` / `slow` (alpha 2 / (span + 1)), seeded on the first close.
+    Carver's own forecast uses an EWMA of the changes over 36 days for σ; this is the legacy variant, which keeps
+    the rolling window. `scalar` is the forecast scalar the caller picks (Carver: 3.75 for 16/64, 1.91 for 64/256)."""
+    _check_prices(prices)
+    fast, slow = _int("fast", fast, 1), _int("slow", slow, 2)
+    if fast >= slow:
+        raise ValueError(f"fast ({fast}) must be below slow ({slow})")
+    if not (np.isfinite(scalar) and scalar > 0):
+        raise ValueError(f"scalar must be positive and finite, got {scalar}")
+    if not (np.isfinite(cap) and cap > 0):
+        raise ValueError(f"cap must be positive and finite, got {cap}")
+    gap = _average(prices, fast, "ema") - _average(prices, slow, "ema")
+    sigma = prices.diff().rolling(slow, min_periods=slow).std()
+    return (scalar * gap / sigma.replace(0, np.nan)).clip(-cap, cap)

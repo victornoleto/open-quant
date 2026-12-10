@@ -226,6 +226,67 @@ def erc(S: np.ndarray) -> np.ndarray:
     return y / y.sum()
 
 
+def hrp(S: np.ndarray) -> np.ndarray:
+    """Hierarchical risk parity weights (sum 1, all positive) for a covariance `S`, in the order of `S` (Lopez de
+    Prado): cluster the assets on the distance √(½(1 − ρ)) with single linkage, order them so that close assets
+    sit side by side, then split the book top-down: each cluster is cut in half (by position) and the two halves
+    share their parent's weight inversely to their variance, each measured with its own inverse-variance weights.
+    Numpy only; ties in the linkage break toward the lower asset index. A diagonal `S` gives inverse variance."""
+    S = np.asarray(S, float)
+    if S.ndim != 2 or S.shape[0] != S.shape[1] or S.shape[0] == 0:
+        raise ValueError(f"S must be a square covariance matrix, got shape {S.shape}")
+    if not np.isfinite(S).all():
+        raise ValueError("S must be finite: drop assets with missing returns before calling")
+    sd = np.sqrt(np.diag(S))
+    if not (sd > 0).all():
+        raise ValueError("every variance in S must be positive: drop assets without variation before calling")
+    k = len(S)
+    dist = np.sqrt(0.5 * (1 - np.clip(S / np.outer(sd, sd), -1.0, 1.0)))
+    members = {i: [i] for i in range(k)}  # cluster id -> leaves in tree order (the quasi-diagonal order)
+    gap = dist.copy()
+    np.fill_diagonal(gap, np.inf)
+    live = list(range(k))
+    for new in range(k, 2 * k - 1):
+        sub = gap[np.ix_(live, live)]
+        i, j = divmod(int(sub.argmin()), len(live))  # row-major argmin: the lowest pair wins a tie
+        a, b = live[i], live[j]
+        members[new] = members.pop(a) + members.pop(b)
+        merged = np.minimum(gap[a], gap[b])  # single linkage: the closest pair of leaves
+        gap = np.pad(gap, ((0, 1), (0, 1)), constant_values=np.inf)
+        gap[new, :-1] = gap[:-1, new] = merged
+        gap[new, new] = np.inf
+        live = [c for c in live if c not in (a, b)] + [new]
+    order = members[2 * k - 2]
+    w = np.ones(k)
+    pos = {leaf: p for p, leaf in enumerate(order)}
+    clusters = [order]
+    while clusters:
+        nxt = []
+        for c in clusters:
+            if len(c) < 2:
+                continue
+            left, right = c[:len(c) // 2], c[len(c) // 2:]
+            var_l, var_r = _cluster_variance(S, left), _cluster_variance(S, right)
+            alpha = 1 - var_l / (var_l + var_r)
+            for leaf in left:
+                w[pos[leaf]] *= alpha
+            for leaf in right:
+                w[pos[leaf]] *= 1 - alpha
+            nxt += [left, right]
+        clusters = nxt
+    out = np.empty(k)
+    out[order] = w
+    return out
+
+
+def _cluster_variance(S: np.ndarray, idx: list[int]) -> float:
+    """Variance of a cluster held at inverse-variance weights."""
+    sub = S[np.ix_(idx, idx)]
+    iv = 1 / np.diag(sub)
+    w = iv / iv.sum()
+    return float(w @ sub @ w)
+
+
 def erc_weights(body: dict) -> np.ndarray:
     """ERC of the request's parametric covariance (volatilities × correlation matrix)."""
     sig = np.asarray(body["volatility"], float) / 100
