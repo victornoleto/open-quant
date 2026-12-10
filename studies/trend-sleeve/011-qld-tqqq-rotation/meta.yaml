@@ -1,0 +1,229 @@
+slug: trend-sleeve/011-qld-tqqq-rotation
+kind: study
+registered: 2026-12-10          # written and committed before the first run of any cell, grid or test on market data
+question: >
+  The author's third post (#49, "I backtested QLD/TQQQ rotation rules from 1986-2026: top result 39.0% CAGR, but not a free lunch")
+  shows a dashboard of 13 rules (Quad Risk K2, Octa Price K6 on QLD and on TQQQ, three Rearm windows, Quint TrendMomVol K3 on QLD and on
+  TQQQ, the Quint Overlay, and four LRS baselines) between 1986-01-03 and 2026-04-17, with the top rows at 32% to 40% a year, and says
+  itself that DSR and PBO failed. The rules are rebuilt on the store and asked four things the post never asked: do the numbers
+  reproduce; what is left of them when the order goes out at the close of the same day (D+0, the post's own convention), at the next
+  open or at the next close (D+1); does the exit asset (ZROZ in the post) survive against T-bills, intermediate and long Treasuries,
+  gold, QQQ itself and managed futures, as the exit-asset study trend-sleeve/002 found for the SMA200 sleeve; and does the answer change
+  when the rule is checked once a week (a commenter's test the author promised). The honest n of the search behind the post (136.8
+  million vote combinations of the legacy plus the rest) goes into the ledger whole.
+hypotheses:
+  H1: >
+    Parity (pass `parity`: the post's rules as the post computes them, decided at the close and earning on the next session, no cost,
+    the LRS1.20 scalar, 1986-01-03 to 2026-04-17, warm-up off): at least 13 of the 15 rows of the post's table (13 rules and the two
+    buy-and-hold rows) have a CAGR within 1.5 percentage points of the post and a Sharpe without a risk-free rate within 0.05 of the
+    post. The Sortinos are reported against the post, with no bar.
+  H2: >
+    From the close of the same day to the close of the next (pass `main`, both with 5 bps a side, the investable LRS1.20, 1988 to 2026):
+    the loss of CAGR from D+0 to D+1 has a median over the 13 rules of 2.0 percentage points a year or less, and for Quad Risk K2 it is
+    2.0 or less.
+  H3: >
+    Open or close (pass `real`: the funds as traded, 2010-02-11 to 2026-11-27, `core.sim` with `exec="next_open"`): for Quad Risk K2 the
+    CAGR at the next open is within 1.0 percentage point of the CAGR at the same close (the bar of H8 of study trend-sleeve/009); and the
+    next open has a CAGR at least that of the next close (D+1) in at least 7 of the 13 rules.
+  H4: >
+    The exit asset (pass `main`, the 7 on/off rules over 7 exit assets, the lens of study trend-sleeve/002): (a) ZROZ is first in Sortino
+    among the 7 exits for at least 5 of the 7 rules (the post's choice); (b) the intermediate Treasury (IEF) has a Sortino at or above
+    T-bills (CASHX) in at least 5 of the 7 rules (in 002 T-bills were the worst exit); (c) managed futures (KMLM) do not beat IEF in
+    Sortino in at least 5 of the 7 rules (in 002 they did not take its place). H4 passes when all three hold.
+  H5: >
+    The order of the exits is stable (pass `main`, Quad Risk K2): the Spearman rank correlation of the 7 exits by Sortino between the
+    eras 1988-2009 and 2010-2026 is 0.5 or more (the legacy said the order reverses by cohort: failing is expected).
+  H6: >
+    The order of the post survives (pass `main`): the Spearman rank correlation between the post's Sortino and the rebuilt one over the 13
+    rules is 0.8 or more, and Octa Price K6 QLD (first in the post) stays in the top 3.
+  H7: >
+    Quint is a regime rule (pass `main`): the Sortino of Quint K3 TQQQ in 2010-2026 minus its Sortino in 1988-2009 is 0.30 or more (the
+    post: 53% a year on 2010+ and "weakened materially" over the long history).
+  H8: >
+    No series of the decision (Quad Risk K2, Rearm T35D60, Rearm T20D120, Octa Price K6 TQQQ; pass `main`) passes the five required gates
+    with the n of the family (the post's claim: "DSR/PBO failed"). The deflated Sharpe p is also reported with n = 78 and n = the
+    136.8 million of the vote hunt.
+  H9: >
+    A weekly check (the state read on the last session of each week and held through the next; pass `main`, a commenter's test): Quad Risk
+    K2 loses at most 1.0 percentage point of CAGR against the daily check and trades at most half as often.
+family: leveraged-sleeve-signal
+n_trials: 78
+n_trials_note: >
+  Every configuration looked at, counted once per grid. 78 = 13 rules of the post (the `post` grid: Quad Risk K2, Octa K6 QLD and TQQQ,
+  Rearm T35D60, T20D90 and T20D120, Quint K3 QLD and TQQQ, the Quint Overlay, LRS SSO, UPRO, QLD and TQQQ) + 1 `ath_gate` (the 46-week
+  high gate of the legacy study qld_nasdaq_ath_gate, not in the post) + 42 new exit cells (7 on/off rules x 7 exit assets = 49, of which 7
+  are the post's own rules: 5 with ZROZ, 2 with T-bills) + 13 weekly (the 13 rules read once a week) + 5 `qqq_signal` (the five rules that
+  read the QLD, with the four votes computed on QQQ and the volatility cap scaled to 20%) + 4 `parity_scalar` (the four Rearm rules with
+  the scalar 1.20 of the post, a different rule from the investable one, which the `parity` pass runs). The code asserts every count.
+  The execution modes (D+0, next open, D+1, D+2), the costs 2x and 3x, the windows, the eras and the tax regime are robustness, not
+  trials (the convention of studies trend-sleeve/008 to 010). The benchmarks are not trials. The legacy not rebuilt goes to two ledger rows:
+  the vote hunt (136,784,569 combinations, `quantlab docs/TRIALS.csv` and the REPORT of technical_signal_vote_hunt, which produced the Octa
+  and Quint rules and the GA of the Rearm) and the rest (532). The two overlap in part with the post-close loop and with the families
+  already in the ledger (study trend-sleeve/010 counted the vote hunt's winner family): counting both is conservative. The author picked
+  the rules after seeing the whole sample, so any deflated Sharpe of them is a floor of the true deflation. DBMF is out of the exit grid
+  (DBMFSIM starts in 2000 and would break the 1988 window); `sector_letf_risk_off` is a note, not rebuilt.
+legacy_trials:                  # not rebuilt: two ledger rows, the sum of the second is the sum of its items
+  vote_hunt: {n: 136784569, source: "quantlab docs/TRIALS.csv line 46 and studies/_archive/technical_signal_vote_hunt/REPORT.md (stages 1-3, GA and repairs)"}
+  rest:
+    n: 532
+    items:
+      post_close_loop: {n: 192, count: "letf_rotation_hunt runs/post_close iterations 001-030 at 6 configurations each (CONFIG_SPECS, LOCAL_N_CONFIGS = 6) = 180, iteration 031 = 8, iteration 032 = 4 variants (the T3d-K2 taxed baseline and three risk-on variants; the proxy row of the iteration 030 is a re-use and is not counted)"}
+      long_horizon: {n: 8, count: "qld_tqqq_long_horizon SPEC: the 8 rules of its protocol"}
+      risk_off: {n: 32, count: "qld_tqqq_risk_off: 4 signals x 8 off assets"}
+      ath_gate: {n: 1, count: "qld_nasdaq_ath_gate: one rule (this study rebuilds it, so the row of this study counts it again: conservative)"}
+      binary_check: {n: 235, count: "binary_signal_rotation_check: 235 in the legacy ledger (docs/TRIALS.csv line 13)"}
+      sector: {n: 64, count: "sector_letf_risk_off: 4 rules x 8 off assets x 2 pairs (XLK/TECL, SMH/SOXL)"}
+n_trials_family: 138394334      # family_n('leveraged-sleeve-signal', rows=ledger_rows): 1,609,155 before this study + 78 + 136,784,569 + 532
+power:                          # oq_tools.validation.power.p_pass(years=38.9, sharpe=0.9, trials=138394334)
+  p_pass_required_gates: 0.0    # the table has no cell near 138 million trials (its largest is 100000, itself near 0 at 20 years): the floor, not an exact zero
+  expected_sharpe: 0.9          # in excess of T-bills; the post's rules have 0.6 to 1.0 without a risk-free rate
+grids:                          # 78 configurations, asserted in the code
+  post: 13
+  ath_gate: 1
+  exit: {cells: 49, new: 42}
+  weekly: 13
+  qqq_signal: 5
+  parity_scalar: 4
+rules:
+  signals_on: >
+    Every indicator is `oq_tools.signals`, computed on the whole history of its series and read inside the window. Quad votes: price above
+    SMA250, price above SMA100, 21-day volatility below 40%, AR(1) above 0 (`ar1(px, 29)`: 29 pairs, the 30 returns of the legacy; the code
+    writes it so, the sample deviation x sqrt(252), strict). Octa votes: price above SMA10, above EMA200, above SMA250, above EMA250, ROC20,
+    ROC60 and ROC120 above 0, RSI14 above 50 (the simple-mean RSI of the post's code, `rsi(smoothing="simple")`). Quint votes: SMA100 above
+    SMA250, ROC10 above 0, ROC120 above 0, stochastic RSI14 above 50 (`stoch_rsi`, simple smoothing) and the percentile of the 21-day
+    volatility below 0.70 (`percentile_rank(method="pandas", min_periods=252)` over 1260 sessions). A vote still warming up keeps the whole
+    rule off until every vote is ready (the legacy left it undefined: off).
+  quad_k2: {signal_series: QLDSIM, vote: "2 of 4 Quad votes", on_leg: QLD, off_leg: ZROZ}
+  octa_k6_qld: {signal_series: QQQSIM, vote: "6 of 8 Octa votes", on_leg: QLD, off_leg: ZROZ}
+  octa_k6_tqqq: {signal_series: QQQSIM, vote: "6 of 8 Octa votes", on_leg: TQQQ, off_leg: ZROZ}
+  quint_k3_qld: {signal_series: QQQSIM, vote: "3 of 5 Quint votes", on_leg: QLD, off_leg: ZROZ}
+  quint_k3_tqqq: {signal_series: QQQSIM, vote: "3 of 5 Quint votes", on_leg: TQQQ, off_leg: ZROZ}
+  rearm: >
+    T{t}D{d} on the Quad K2 shell (QLD signals): after at least t sessions off, the turn off to on opens a window of d sessions with TQQQ
+    in place of QLD (`composite.rearm`; the legacy neither counts nor resets the off run on the warm-up days, so the state is passed from
+    the first day all four votes are ready and reindexed with 0). The on leg is x 1.20 on every on day (LRS1.20, not only in the window).
+    When the 60-day volatility of ZROZ is above its percentile 0.70 over 1260 sessions (`vol_rank_signal(ZROZ, 60, 1260, threshold=0.70)`):
+    off goes to T-bills (CASHX) and, with the rule on, 25% of the on leg goes to CASHX (the override the commenters asked about).
+    T35D60, T20D90, T20D120. The Quint Overlay is T35D60 where the Quint K3 vote on QQQ also swaps QLD for TQQQ.
+  lrs: "LRS SSO and UPRO: SPYSIM above its SMA200; LRS QLD and TQQQ: QQQSIM above its SMA200; off is CASHX"
+  ath_gate: "QLD while QQQSIM closes the week above 85% of the highest weekly close of the last 46 weeks (the legacy's `qld_nasdaq_ath_gate`; the last session of each week, held through the next); otherwise CASHX"
+  weekly: "the 13 rules with the target decided on the last session of each week and held through the next"
+  qqq_signal: "the five rules that read the QLD (Quad K2, the three Rearm, the Overlay) with the four Quad votes computed on QQQSIM and the volatility cap scaled to 20% (the legacy qld_tqqq_long_horizon did so)"
+  benchmarks: {spy: SPYSIM buy-and-hold, qqq: QQQSIM buy-and-hold}   # total return, no expense ratio; not trials
+lrs120_investable: >
+  `core.sim` forbids weights above 1 (no margin, the program's rule), so in the passes `main` and `real` the on leg of the Rearm is
+  investable: a QLD day is 60% QLD + 40% TQQQ (2.4x, close to 1.2 x 2x); a day of the TQQQ window is 100% TQQQ (3.6x does not exist in
+  a fund: the cap is 3x); with the hot-volatility override 25% CASHX + 75% of that mix. Only the pass `parity` uses the 1.20 scalar of the
+  post, by a three-line vectorised formula (`ret_t = sum of w_(t-1) r_t`, no cost, a sum above 1 allowed).
+execution:                      # every mode through oq_tools.core.sim.simulate (tool 5), rebalance on_change, min_change 1e-9: trade only when the target moves
+  E0_close_d0: "the target decided at the close of t is traded at the close of t (exec close, no shift): the post's convention (the signal of t-1 earns the return of t); executable only with an order in the closing auction"
+  E1_next_open: "traded at the open of t+1 (exec next_open), the opens from `oq_tools.tactical.symphony.opens`; only in the pass `real` (the SIM series have no bar of opens, and next_open on them would be D+0 in disguise: the decision of study trend-sleeve/010)"
+  E2_close_d1: "the target shifted one session, traded at the close of t+1 (exec close): the base of the pass `main` (as 008 to 010)"
+  D2: "shifted two sessions: robustness only"
+passes:
+  parity:
+    rules: "as the post computes them (the LRS1.20 scalar, signals as in the registry of the post's panel), E0, no cost"
+    window: [1986-01-03, 2026-04-17]   # the post's; the warm-up is off (a position in the off asset)
+    frame: "the indicators are computed on the frame trimmed at 1986-01-02, the post's panel's own (so the volatility percentile of ZROZ, 1260 sessions, has no history before 1986 and the override stays off until about 1991); the passes main and real compute on the whole history of each series"
+    metrics: "the panel's: years = n/252, no risk-free rate, Sortino = mean x 252 / (deviation of the negative returns x sqrt(252))"
+  main:
+    rules: "the investable LRS1.20, E2, 5 bps a side"
+    window: [1988-01-04, 2026-11-27]   # every signal is ready, KMLMSIM exists from 1987-12-31; signals computed on the whole history, evaluation from the first day
+  real:
+    rules: "the funds as traded (QLD, TQQQ, ZROZ, SSO, UPRO; CASHX as cash), signals on the SIM series, E0, E1 and E2 on the same dates, 5 bps a side"
+    window: [2010-02-11, 2026-11-27]   # the first bar of TQQQ; QQQ, IEF, TLT, GLD and BIL have bars only until 2026-11-06 and are not traded here
+    note: "no sync: the series are in the store"
+eras: {split: 2010-01-01, note: "era 1 = 1988-01-04 to 2009-12-31, era 2 = 2010-01-04 to 2026-11-27, read on the returns of the main run"}
+exit_grid:
+  rules: [quad_k2, octa_k6_qld, octa_k6_tqqq, quint_k3_qld, quint_k3_tqqq, lrs_qld, lrs_tqqq]
+  exits: {ZROZ: ZROZSIM, TLT: TLTSIM, IEF: IEFSIM, CASHX: CASHX, GLD: GLDSIM, QQQ_1x: QQQSIM, KMLM: KMLMSIM}
+  note: "the 7 on/off rules x 7 exits = 49; the Rearm rules keep the post's ZROZ plus override; DBMF is out (DBMFSIM starts in 2000); relation to trend-sleeve/002-sleeve-exit-asset (SMA200 sleeve: IEF stayed, managed futures did not enter, T-bills were the worst exit)"
+metrics:
+  SORTINO: "the panel's: mean(r) x 252 / (deviation of the negative returns x sqrt(252)), target 0, no risk-free rate (parity and ranking)"
+  S_RAW: "Sharpe without a risk-free rate (the post's)"
+  S: "Sharpe of the daily return in excess of CASHX x sqrt(252): the program's metric and the gates'"
+  secondary: [CAGR, max drawdown (daily), final ratio against SPY and QQQ, trades a year (comment 16), share of days above QQQ (core.relative.relative_summary)]
+benchmarks:
+  spy: SPYSIM buy-and-hold
+  qqq: QQQSIM buy-and-hold
+tax:
+  rate: 0.15
+  regime: {engine: oq_tools.core.sim, tax_rate: 0.15, fx: oq_tools.core.market.load_ptax(), carry_loss: true, note: "Law 14,754 in reais, the liquidated CAGR (`liquidation_after_tax`)"}
+  runs: "the 13 rules and the two benchmarks, pass main (E2)"
+  note: "robustness, not a hypothesis; the tax of the LRS family belongs to study trend-sleeve/009"
+costs:
+  base_bps: 5                   # per side, on the value traded
+  stress: [2, 3]
+post_numbers:                   # from the post's table (1986-01-03 to 2026-04-17); CAGR, max drawdown, Sharpe, Sortino
+  octa_k6_qld: {cagr: 0.3205, mdd: -0.5781, sharpe: 0.983, sortino: 1.375}
+  octa_k6_tqqq: {cagr: 0.4026, mdd: -0.6424, sharpe: 0.951, sortino: 1.268}
+  quad_k2: {cagr: 0.3106, mdd: -0.6450, sharpe: 0.919, sortino: 1.258}
+  rearm_t20d90: {cagr: 0.3899, mdd: -0.5548, sharpe: 0.975, sortino: 1.228}
+  rearm_t20d120: {cagr: 0.3901, mdd: -0.5548, sharpe: 0.961, sortino: 1.207}
+  rearm_t35d60: {cagr: 0.3666, mdd: -0.5548, sharpe: 0.962, sortino: 1.207}
+  quint_overlay: {cagr: 0.3846, mdd: -0.6454, sharpe: 0.872, sortino: 1.084}
+  quint_k3_qld: {cagr: 0.1938, mdd: -0.7007, sharpe: 0.668, sortino: 0.907}
+  qqq_bh: {cagr: 0.1458, mdd: -0.8297, sharpe: 0.658, sortino: 0.866}
+  spy_bh: {cagr: 0.1149, mdd: -0.5514, sharpe: 0.682, sortino: 0.842}
+  quint_k3_tqqq: {cagr: 0.2148, mdd: -0.8769, sharpe: 0.637, sortino: 0.833}
+  lrs_sso: {cagr: 0.1388, mdd: -0.5167, sharpe: 0.664, sortino: 0.759}
+  lrs_qld: {cagr: 0.1833, mdd: -0.8254, sharpe: 0.648, sortino: 0.741}
+  lrs_tqqq: {cagr: 0.1994, mdd: -0.9436, sharpe: 0.609, sortino: 0.696}
+  lrs_upro: {cagr: 0.1640, mdd: -0.7120, sharpe: 0.605, sortino: 0.691}
+  tiingo_2010: {quint_k3_qld: {cagr: 0.3626, mdd: -0.3754}, quint_k3_tqqq: {cagr: 0.5300, mdd: -0.5103}}
+  top_result_title: 0.390         # "top result 39.0% CAGR" (the title; the table's best is Octa K6 TQQQ 40.26% and Rearm T20D120 39.01%)
+  legacy_numbers: {qqq_signal_t35d60: {sortino: 0.9641, cagr: 0.2838, mdd: -0.9109, note: "vote hunt, line 20"}, long_horizon_qld_k2: {net_cagr: 0.2272, pbo: 0.586}, ath_gate: {cagr: 0.2342, qqqsim_cagr: 0.1466, mdd: -0.6367}, sector_letf_risk_off: "TECL/XLK wins 90 of 90 ten-year entries; SOXL with ZROZ beats the SMH in 1 of 41", risk_off: "the ranking reverses by cohort: ZROZ leads the long history, gold the recent"}
+  comments_to_answer: {2: "only ZROZ as exit: test T-bills first; how the SIMs were made", 8: "MDD -55% is about SPY's: time under water", 16: "trades a year", "21.1": "weekly check", "5, 10, 20": "nobody understood LRS1.20 and the override: the REPORT gives the formula"}
+bars:
+  h1: {rows_min: 13, of: 15, cagr_pp: 1.5, sharpe: 0.05}
+  h2: {median_loss_pp_max: 2.0, quad_loss_pp_max: 2.0}
+  h3: {quad_gap_pp_max: 1.0, rules_open_ge_close_min: 7, of: 13}
+  h4: {zroz_first_min: 5, ief_ge_cash_min: 5, kmlm_not_above_ief_min: 5, of: 7}
+  h5: {spearman_min: 0.5}
+  h6: {spearman_min: 0.8, octa_qld_top: 3}
+  h7: {sortino_diff_min: 0.30}
+  h8: {gates: 5, n: family, series: 4}
+  h9: {cagr_loss_pp_max: 1.0, trades_share_max: 0.5}
+validation:                     # oq_tools.validation.gates on the four series (pass main, E2, before tax); the pbo gate is the CSCV of the 78-column matrix of the pass main
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 55}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: [quad_k2, rearm_t35d60, rearm_t20d120, octa_k6_tqqq]
+seed: 0
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception); the PTAX through oq_tools.core.market.load_ptax()
+  tickers: [QQQSIM, QLDSIM, TQQQSIM, SPYSIM, SSOSIM, UPROSIM, CASHX, ZROZSIM, TLTSIM, IEFSIM, GLDSIM, KMLMSIM, QLD, TQQQ, ZROZ, SSO, UPRO]
+  history:                      # measured before registration (load_prices): first and last date
+    QQQSIM: [1986-01-02, 2026-11-27]
+    QLDSIM: [1986-01-02, 2026-11-27]
+    TQQQSIM: [1986-01-02, 2026-11-27]
+    SPYSIM: [1885-03-20, 2026-11-27]
+    SSOSIM: [1885-03-20, 2026-11-27]
+    UPROSIM: [1885-03-20, 2026-11-27]
+    CASHX: [1885-03-20, 2026-11-27]
+    ZROZSIM: [1962-01-02, 2026-11-27]
+    TLTSIM: [1962-01-02, 2026-11-27]
+    IEFSIM: [1962-01-02, 2026-11-27]
+    GLDSIM: [1968-04-01, 2026-11-27]
+    KMLMSIM: [1987-12-31, 2026-11-30]
+    QLD: [2006-06-21, 2026-11-27]
+    TQQQ: [2010-02-11, 2026-11-27]
+    ZROZ: [2009-11-04, 2026-11-27]
+    SSO: [2006-06-21, 2026-11-27]
+    UPRO: [2009-06-25, 2026-11-27]
+  opens: "bars with an open (market.open_ratio): QLD and SSO from 2006-06-21, UPRO 2009-06-25, ZROZ 2009-11-04, TQQQ 2010-02-11, all to 2026-11-27"
+  note: "QQQ, IEF, TLT, GLD and BIL have bars only until 2026-11-06 and are not traded in the real window; no sync was needed"
+origin_post:
+  - {id: 1tbnksd, date: 2026-05-13, url: "https://www.reddit.com/r/LETFs/comments/1tbnksd/i_backtested_qldtqqq_rotation_rules_from_19862026/", note: "Post #49: QLD/TQQQ rotation rules from 1986-2026, top result 39.0% CAGR, but not a free lunch"}
+legacy_paths:
+  - quantlab src/quantlab/letf/post_strategies (registry.py, signals.py, rearm.py, execution.py, metrics.py), ported from studies/_shared/technical_signal_vote_hunt_core.py
+  - quantlab studies/etf/qld_tqqq_long_horizon, studies/_archive/qld_tqqq_risk_off, studies/etf/qld_nasdaq_ath_gate, studies/etf/binary_signal_rotation_check
+  - quantlab studies/etf/letf_rotation_hunt/runs/post_close (iterations 001-032), studies/_archive/technical_signal_vote_hunt
+notes:
+  sector_letf_risk_off: "a note, not rebuilt: the legacy found TECL/XLK ahead in 90 of 90 ten-year entries and SOXL with ZROZ ahead of the SMH in 1 of 41; the store has no XLK, SMH or semiconductor series before 2001"
+  binary_signal_rotation_check: "its 235-row ledger goes to the family; the comparison of public rules belongs to study 029"
+  dbmf: "out of the exit grid: DBMFSIM starts in 2000"

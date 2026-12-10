@@ -51,3 +51,6 @@ date,family,study,n_configs,source
 2026-12-10,leveraged-sleeve-signal,trend-sleeve/009-lrs-fees-and-taxes,133,meta.yaml
 2026-12-10,leveraged-sleeve-signal,trend-sleeve/010-letf-rotation-hunt,732,meta.yaml
 2026-12-10,leveraged-sleeve-signal,legacy letf_rotation_hunt configurations not rebuilt (EDV HMM carry SOXL sweeps),138,quantlab studies/etf/letf_rotation_hunt (not rebuilt)
+2026-12-10,leveraged-sleeve-signal,trend-sleeve/011-qld-tqqq-rotation,78,meta.yaml
+2026-12-10,leveraged-sleeve-signal,legacy technical_signal_vote_hunt (votes of technical signals; stages 1-3 GA and repairs),136784569,quantlab studies/_archive/technical_signal_vote_hunt REPORT.md (not rebuilt)
+2026-12-10,leveraged-sleeve-signal,legacy qld-tqqq rotation studies not rebuilt (post-close loop long horizon risk-off ath gate binary check sector),532,quantlab studies (not rebuilt)
