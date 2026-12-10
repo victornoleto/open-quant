@@ -7,6 +7,9 @@ and the **direct** weights (Inverse Volatility, Inverse Variance and Risk Parity
 For the other objectives there is a single local search (evolutionary population + pairwise refinement),
 deterministic per `seed`.
 
+`run(body, synthetic=)`: the daily curve of a strategy (tactical, symphony) enters as a ticker (`bt.add_curves`, checked
+against the market calendar). It equals its own assets only with `rebalance_freq: "Daily"`.
+
 
 Out of scope (`NotImplementedError`): SWR/PWR with `withdrawal_projection` CAGR/LOOP (`backtest.projection`
 exists), `Maximize Rolling CAGR Tail`, Maximize End Value, cashflow, rebalancing bands, short positions,
@@ -71,16 +74,18 @@ def _check(body: dict) -> None:
 class Evaluator:
     """Window, returns and the portfolio index for several portfolios at once (`W` as fractions, `[P, k]`)."""
 
-    def __init__(self, body: dict, px: pd.DataFrame | None = None):
+    def __init__(self, body: dict, px: pd.DataFrame | None = None, synthetic: dict[str, pd.Series] | None = None):
         """`px`: prices already loaded and cut (tickers + CASHX; the 1st row is the base day). Without it, loads."""
         self.body = body
         self.tickers = list(body["tickers"])
         start, end = body.get("start_date") or "1800-01-01", body.get("end_date") or "2100-01-01"
         self.start = start
+        self.synthetic = synthetic or {}
         self.wd_key = WITHDRAWAL.get(body.get("objective"))  # only SWR/PWR load INFLATION and compute the rate
         if px is None:
             extra = [bt.RISK_FREE] + (["INFLATION"] if self.wd_key else [])
-            prices = bt.load_prices(self.tickers + extra, (start, end))
+            real = [t for t in self.tickers if t not in self.synthetic]
+            prices = bt.add_curves(bt.load_prices(real + extra, (start, end)), self.synthetic)
             px = bt.align({"start_date": start, "end_date": end}, prices[self.tickers]) \
                 .join(prices[extra], how="left").ffill()
         self.px, self.index = px, px.index
@@ -328,7 +333,8 @@ def _refine(sp: Space, w: np.ndarray, evaluate, rng=None) -> tuple[np.ndarray, f
 
 def report(body: dict, ev: Evaluator, w: np.ndarray, evaluations: int = 1, backtest_evaluations: int = 1) -> dict:
     m = ev.metrics(w)
-    firsts = {t: tk.native_start(t) for t in ev.tickers}
+    firsts = {t: ev.synthetic[t].first_valid_index() if t in ev.synthetic else tk.native_start(t)
+              for t in ev.tickers}
     limiting = ""
     if pd.Timestamp(ev.start) < max(firsts.values()):
         limiting = max(firsts, key=lambda t: firsts[t])
@@ -346,9 +352,9 @@ def report(body: dict, ev: Evaluator, w: np.ndarray, evaluations: int = 1, backt
 
 
 @checked
-def run(body: dict) -> dict:
+def run(body: dict, synthetic: dict[str, pd.Series] | None = None) -> dict:
     _check(body)
-    ev = Evaluator(body)
+    ev = Evaluator(body, synthetic=synthetic)
     if body.get("objective") in DIRECT:
         return report(body, ev, direct_weights(body, ev))
     w = optimize(body, ev)

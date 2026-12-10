@@ -10,6 +10,10 @@ Rules (with a single block the scenario is a historical window and matches the b
 
 Blocks are drawn with numpy PCG64 from the request's seed: the same seed gives the same result.
 
+`run(body, synthetic=)`: the daily curve of a strategy (tactical, symphony) enters as a ticker of the allocation. The
+curve rebalances inside, so it equals its own assets only with `rebalance_freq: "Daily"`. `bt.add_curves` checks it
+against the market calendar: a gap or a date that is not a session raises ValueError.
+
 """
 
 from __future__ import annotations
@@ -37,7 +41,7 @@ def portfolios(body: dict) -> list[dict]:
     return [body["portfolio"]] + ([body["portfolio_2"]] if body.get("portfolio_2") else [])
 
 
-def sample(body: dict, ports: list[dict] | None = None) -> dict:
+def sample(body: dict, ports: list[dict] | None = None, synthetic: dict[str, pd.Series] | None = None) -> dict:
     """Daily returns of the sample (sessions common to all assets of the portfolios), CASHX and inflation; weights
     of each portfolio over the joint asset list."""
     ports = ports or portfolios(body)
@@ -45,7 +49,7 @@ def sample(body: dict, ports: list[dict] | None = None) -> dict:
     bt_body = {"start_date": body.get("start_date") or "1800-01-01", "end_date": body.get("end_date") or "2100-01-01",
                "start_val": body["start_val"], "cashflow": 0, "benchmark_ticker": tickers[0],
                "backtests": [{**ports[0], "allocation": {t: 1 for t in tickers}}]}
-    _, px = bt.market(bt_body)
+    _, px = bt.market(bt_body, synthetic, strict=True)
     rets = lambda cols: px[cols].pct_change().to_numpy()[1:]
     ws = [np.array([p["allocation"].get(t, 0) for t in tickers], dtype=float) / 100 for p in ports]
     return {"index": px.index, "R": rets(tickers), "rf": rets(bt.RISK_FREE), "infl": rets("INFLATION"),
@@ -493,10 +497,10 @@ SUMMARY_KEYS = tuple(f"{p}{k}" for k in ("metric_summaries", "real_metric_summar
 
 
 @checked
-def run(body: dict) -> dict:
+def run(body: dict, synthetic: dict[str, pd.Series] | None = None) -> dict:
     if body.get("optimization"):
         raise NotImplementedError("monte-carlo: optimization (see the Monte Carlo Portfolio Optimizer)")
-    data = sample(body)
+    data = sample(body, synthetic=synthetic)
     n = int(round(body["years"] * bt.TRADING_DAYS))
     idx = draw(np.random.default_rng(body.get("seed")), len(data["R"]), n, body)
     ev = evaluate(body, data, idx)

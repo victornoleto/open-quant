@@ -1135,9 +1135,57 @@ def attribution(sim: dict, start_val: float, cagr: float, deflator) -> dict:
             "total_relative_risk_contribution_pct": vol.sum() / vol.sum() * 100}
 
 
-def market(body: dict, synthetic: dict[str, pd.Series] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+def add_curves(prices: pd.DataFrame, curves: dict[str, pd.Series], strict: bool = True) -> pd.DataFrame:
+    """Strategy curves (daily values, e.g. a tactical or symphony equity) entered as tickers. With `strict`, each
+    curve is checked against the market calendar (the sessions of CASHX) over the span both cover: a session the
+    curve lacks or holds as NaN (a gap), a date that is not a session, a non-positive or infinite value, a
+    non-date/unsorted/repeated index, or a name already loaded, raise ValueError naming the curve and the date.
+    Outside that span the curve is trimmed by the common-dates rule like any ticker (NaN before its first or after
+    its last valid date is allowed)."""
+    for name, values in curves.items():
+        if strict:
+            _check_curve(name, values, prices)
+        prices[name] = values
+    return prices
+
+
+def _check_curve(name: str, values: pd.Series, prices: pd.DataFrame) -> None:
+    if name in prices.columns:
+        raise ValueError(f"strategy curve {name!r} has the name of a series already loaded: rename it")
+    idx = values.index
+    if not isinstance(idx, pd.DatetimeIndex):
+        raise ValueError(f"strategy curve {name!r}: the index must be a DatetimeIndex of dates (got {type(idx).__name__})")
+    if idx.has_duplicates:
+        raise ValueError(f"strategy curve {name!r}: repeated date {idx[idx.duplicated()][0]:%Y-%m-%d}; one value per date")
+    if not idx.is_monotonic_increasing:
+        raise ValueError(f"strategy curve {name!r}: dates must be in ascending order")
+    valid = values.dropna()
+    cal = prices[RISK_FREE].dropna().index
+    if valid.empty:
+        raise ValueError(f"strategy curve {name!r} has no values (empty or all NaN)")
+    first, last = max(valid.index[0], cal[0]), min(valid.index[-1], cal[-1])
+    off = idx[(idx >= first) & (idx <= last)].difference(cal)
+    if len(off):
+        raise ValueError(f"strategy curve {name!r}: {off[0]:%Y-%m-%d} is not a market session (CASHX calendar): "
+                         "reindex the curve on the assets' sessions")
+    span = cal[(cal >= first) & (cal <= last)]
+    missing = span.difference(valid.index)
+    if len(missing):
+        raise ValueError(f"strategy curve {name!r} has no value on {missing[0]:%Y-%m-%d} (a gap between "
+                         f"{first:%Y-%m-%d} and {last:%Y-%m-%d}): give it a value on every session, e.g. carry the "
+                         "last value over a day without trading")
+    inside = valid.loc[first:last]
+    bad = inside[~np.isfinite(inside) | (inside <= 0)]
+    if len(bad):
+        raise ValueError(f"strategy curve {name!r}: {bad.index[0]:%Y-%m-%d} holds {bad.iloc[0]!r}; values must be "
+                         "positive and finite")
+
+
+def market(body: dict, synthetic: dict[str, pd.Series] | None = None,
+           strict: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(raw prices, prices aligned on the window): tickers, benchmark, CASHX, INFLATION and price-only series,
-    in the requested currency."""
+    in the requested currency. `strict` checks the `synthetic` curves against the market calendar (`add_curves`);
+    the callers that build their own curve on the assets' common dates leave it off."""
     synthetic = synthetic or {}
     ports = body["backtests"]
     tickers = sorted({t for p in ports for t in p["allocation"]} | {body["benchmark_ticker"]})
@@ -1146,8 +1194,7 @@ def market(body: dict, synthetic: dict[str, pd.Series] | None = None) -> tuple[p
                          if has("price", t)})
     extra = [RISK_FREE, "INFLATION"] + price_only
     prices = load_prices([t for t in tickers if t not in synthetic] + extra, (body["start_date"], body["end_date"]))
-    for name, values in synthetic.items():
-        prices[name] = values
+    prices = add_curves(prices, synthetic, strict)
     cur = body.get("target_currency", "USD")
     if cur != "USD":  # conversion (unhedged): USD value × exchange rate; rate = converted CASHX ÷ CASHX
         fx = (load(f"{RISK_FREE}.{cur}").set_index("date").value / load(RISK_FREE).set_index("date").value).dropna()
