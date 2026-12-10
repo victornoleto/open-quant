@@ -68,3 +68,16 @@ def test_eq5_and_the_gates():
 def test_the_relation_to_study_000_is_read_from_its_summary():
     r = S["related"]["trend_sleeve_000"]
     assert r["pbo_blocks"] == 10 and 0.5 < r["pbo_S_u1"] < 0.7 and r["pbo_S_u3"] > 0.7
+
+
+def test_the_signal_edge_by_era_and_the_window_from_1988():
+    sg = S["signal_vs_asset"]
+    assert sg["QQQ"]["era_e1"]["spy_signal_sharpe_wins"] == pytest.approx(0.785, abs=1e-3)
+    assert sg["QQQ"]["era_e2"]["spy_signal_sharpe_wins"] == pytest.approx(0.451, abs=1e-3)
+    assert sg["QQQ"]["era_e2"]["median_sharpe_gap"] < 0 < sg["SPY"]["era_e2"]["median_sharpe_gap"]
+    f = S["from_1988"]
+    assert f["window"][0] == "1988-01-04" and f["crash_share_cells_below_minus_20pct"] == pytest.approx(0.712, abs=1e-3)
+    assert f["era_spearman_S"] == pytest.approx(0.157, abs=2e-3) and f["era_spearman_S"] < 0.5
+    worse = [k for k, v in f["anchors"].items() if v["D+0"]["CAGR"] > v["D+1"]["CAGR"]]
+    assert worse == ["post92_qqq"]
+    assert f["anchors"]["post92_spy"]["D+1"]["MDD"] == pytest.approx(-0.385, abs=2e-3)

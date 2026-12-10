@@ -240,6 +240,9 @@ def signal_block(cells: pd.DataFrame) -> dict:
                       "wins_by_lev": {int(k): _f((d[d.index.get_level_values("lev") == k] > 0).mean()) for k in (2, 3)},
                       "wins_by_kind": {k: _f((d[d.index.get_level_values("kind") == k] > 0).mean()) for k in ("sma", "ema")},
                       "gap_hist": np.histogram(d.to_numpy(), bins=np.linspace(-0.6, 0.6, 13))[0].tolist()}
+        for e in G.ERAS[1:]:
+            de = spy[f"S_{e}"] - qqq[f"S_{e}"]
+            out[asset][f"era_{e}"] = {"spy_signal_sharpe_wins": _f((de > 0).mean()), "median_sharpe_gap": _f(de.median())}
     base = {"kind": "ema", "n": 125, "tol": 0.05, "lev": 3, "gold": 0.25}
     pt = {}
     for label, sig, asset in (("SPY->QQQ", "SPYSIM", "QQQ"), ("QQQ->QQQ", "QQQSIM", "QQQ"), ("SPY->SPY", "SPYSIM", "SPY"), ("QQQ->SPY", "QQQSIM", "SPY")):
@@ -396,6 +399,38 @@ def tax_block(frame: pd.DataFrame, w: G.Window) -> dict:
     return out
 
 
+# ---- robustness: the window from 1988 (post-validation addition, not pre-registered) -----------------
+
+FROM_1988, CRASH_DAY = "1988-01-01", "1987-10-19"
+
+
+def from1988_block(frame: pd.DataFrame, w: G.Window, res: G.GridResult) -> dict:
+    """The same grid and anchors without the 1987-10-19 session: one day moves the drawdowns, the D+0 versus D+1 gap and the
+    era split. Added after the validation round; the registered window and verdicts are untouched."""
+    w88 = G.make_window(frame, FROM_1988, END)
+    r88 = G.run_grid(frame, w88, G.FULL, G.Spec())
+    cells = r88.cells
+    day = list(w.dates).index(pd.Timestamp(CRASH_DAY))
+    crash = res.returns[day].astype(float)
+    out: dict = {"window": [w88.dates[0], w88.dates[-1], w88.T], "crash_day": CRASH_DAY,
+                 "crash_share_cells_below_minus_20pct": _f((crash < -0.20).mean()), "crash_median_cell_return": _f(np.median(crash)),
+                 "crash_min_cell_return": _f(crash.min()), "era_spearman_S": R.spearman(cells["S_e1"], cells["S_e2"]),
+                 "signal": {}, "anchors": {}}
+    key = ["kind", "n", "tol", "lev", "gold"]
+    for asset in ("QQQ", "SPY"):
+        a = cells[cells["asset"] == asset]
+        d = a[a["signal"] == "SPYSIM"].set_index(key)["S_full"] - a[a["signal"] == "QQQSIM"].set_index(key)["S_full"]
+        out["signal"][asset] = {"spy_signal_sharpe_wins": _f((d > 0).mean()), "median_sharpe_gap": _f(d.median())}
+    for name in ANCHORS:
+        c = cell_of(name)
+        out["anchors"][name] = {}
+        for label, over in (("D+0", {"delay": 0}), ("D+1", {})):
+            pos, r = G.cell_run(frame, w88, **over, **c)
+            st = stats(r, pos, r88.rc, w88.dates)
+            out["anchors"][name][label] = {k: st[k] for k in ("CAGR", "S", "MDD", "TPY")}
+    return out
+
+
 # ---- relative to buy-and-hold ----------------------------------------------------------------------
 
 def relative_block(curves: dict[str, pd.Series], frame: pd.DataFrame, w: G.Window) -> dict:
@@ -517,6 +552,8 @@ def run(fresh: bool = False) -> tuple[dict, pd.DataFrame, dict]:
     s["execution"] = execution_block(frame, wins["main"], res.rc)
     s["tax"] = tax_block(frame, wins["main"])
     t0 = tick("execution and tax", t0)
+    s["from_1988"] = from1988_block(frame, wins["main"], res)
+    t0 = tick("window from 1988", t0)
     curves = {}
     for name in ANCHORS:
         i = G.cell_index(G.FULL, **cell_of(name))
@@ -555,10 +592,11 @@ def t_parity(s: dict) -> str:
             rows.append({"post": "#92", "rule": label, "variant": vn, "CAGR post": pc(v["cagr"]["post"], 2), "CAGR here": pc(v["cagr"]["got"], 2), "gap pp": f"{v['cagr']['gap'] * 100:+.2f}",
                          "MDD post": pc(v["mdd"]["post"], 2), "MDD here": pc(v["mdd"]["got"], 2), "gap pp ": f"{v['mdd']['gap'] * 100:+.2f}"})
     for key, label in (("spy_2x", "SPY 2x"), ("spy_3x", "SPY 3x"), ("qqq_2x", "QQQ 2x"), ("qqq_3x", "QQQ 3x"), ("spy_qqq_2x", "SPY -> QQQ 2x"), ("spy_qqq_3x", "SPY -> QQQ 3x")):
-        v = s["parity"]["post_84"][key]["A"]
-        rows.append({"post": "#84", "rule": f"{label} EMA125 5% Gold25", "variant": "A", "CAGR post": pc(v["cagr"]["post"], 2), "CAGR here": pc(v["cagr"]["got"], 2),
-                     "gap pp": f"{v['cagr']['gap'] * 100:+.2f}", "MDD post": pc(v["mdd"]["post"], 2), "MDD here": pc(v["mdd"]["got"], 2), "gap pp ": f"{v['mdd']['gap'] * 100:+.2f}"})
-    for (key, label), vn in ((k, v) for k in (("sma200_0_3x_gold0", "SPY SMA200 0% 3x Gold0"), ("ema125_5_3x_gold0", "SPY EMA125 5% 3x Gold0")) for v in ("A", "D")):
+        for vn in ("A", "C"):
+            v = s["parity"]["post_84"][key][vn]
+            rows.append({"post": "#84", "rule": f"{label} EMA125 5% Gold25", "variant": vn, "CAGR post": pc(v["cagr"]["post"], 2), "CAGR here": pc(v["cagr"]["got"], 2),
+                         "gap pp": f"{v['cagr']['gap'] * 100:+.2f}", "MDD post": pc(v["mdd"]["post"], 2), "MDD here": pc(v["mdd"]["got"], 2), "gap pp ": f"{v['mdd']['gap'] * 100:+.2f}"})
+    for (key, label), vn in ((k, v) for k in (("sma200_0_3x_gold0", "SPY SMA200 0% 3x Gold0"), ("ema125_5_3x_gold0", "SPY EMA125 5% 3x Gold0")) for v in ("A", "C", "D")):
         v = s["parity"]["post_83"][key][vn]
         rows.append({"post": "#83", "rule": label, "variant": vn, "CAGR post": pc(v["cagr"]["post"], 2), "CAGR here": pc(v["cagr"]["got"], 2), "gap pp": f"{v['cagr']['gap'] * 100:+.2f}",
                      "MDD post": pc(v["mdd"]["post"], 2), "MDD here": pc(v["mdd"]["got"], 2), "gap pp ": f"{v['mdd']['gap'] * 100:+.2f}"})
@@ -597,6 +635,20 @@ def t_signal(s: dict) -> str:
     return markdown_table(rows, list(rows[0])) + "\n\n" + markdown_table(pt, list(pt[0]))
 
 
+def t_signal_eras(s: dict) -> str:
+    sg = s["signal_vs_asset"]
+    rows = [{"asset": a, "era 1987-99 wins": pc(sg[a]["era_e1"]["spy_signal_sharpe_wins"]), "era 1 median gap": f"{sg[a]['era_e1']['median_sharpe_gap']:+.3f}",
+             "era 2000-26 wins": pc(sg[a]["era_e2"]["spy_signal_sharpe_wins"]), "era 2 median gap": f"{sg[a]['era_e2']['median_sharpe_gap']:+.3f}"} for a in ("QQQ", "SPY")]
+    return markdown_table(rows, list(rows[0]))
+
+
+def t_from1988(s: dict) -> str:
+    f = s["from_1988"]
+    rows = [{"rule": k, "D+1 CAGR": pc(v["D+1"]["CAGR"]), "D+0 CAGR": pc(v["D+0"]["CAGR"]), "D+0 minus D+1 pp": f"{(v['D+0']['CAGR'] - v['D+1']['CAGR']) * 100:+.2f}",
+             "D+1 MDD (from 1988)": pc(v["D+1"]["MDD"]), "D+1 MDD (main window)": pc(s["execution"][k]["D+1"]["MDD"])} for k, v in f["anchors"].items()]
+    return markdown_table(rows, list(rows[0]))
+
+
 def t_score(s: dict) -> str:
     sc = s["post_score"]
     rows = [{"rank": i + 1, "rule": f"{r['kind'].upper()}{r['n']} {r['tol'] * 100:g}% {r['lev']}x Gold{r['gold'] * 100:g}", "score": f"{r['score']:.3f}", "Sharpe": f"{r['S_full']:.2f}",
@@ -625,13 +677,13 @@ def t_costs(s: dict) -> str:
 
 
 def t_tax(s: dict) -> str:
-    rows = [{"rule": k, "CAGR before tax": pc(v["cagr_gross"]), "after 15% tax": pc(v["cagr_net"]), "drag pp": f"{v['drag'] * 100:.2f}", "MDD after tax": pc(v["mdd_net"], 0),
+    rows = [{"rule": k, "CAGR before tax (sim, both-sides cost)": pc(v["cagr_gross"]), "after 15% tax": pc(v["cagr_net"]), "drag pp": f"{v['drag'] * 100:.2f}", "MDD after tax": pc(v["mdd_net"], 0),
              "liquidation CAGR": pc(v["liquidation_cagr"])} for k, v in s["tax"].items()]
     return markdown_table(rows, list(rows[0]))
 
 
 def t_eq5(s: dict) -> str:
-    rows = [{"variant": k, "CAGR before tax": pc(v["cagr_gross"]), "after 15% tax": pc(v["cagr_net"]), "MDD after tax": pc(v["mdd_net"], 0), "Sharpe after tax": f"{v['sharpe_net']:.2f}"}
+    rows = [{"variant": k, "CAGR before tax": pc(v["cagr_gross"]), "after 15% tax": pc(v["cagr_net"]), "MDD after tax": pc(v["mdd_net"], 0), "Sharpe after tax (raw, no T-bill deduction)": f"{v['sharpe_net']:.2f}"}
             for k, v in s["eq5"]["variants"].items()]
     return markdown_table(rows, list(rows[0]))
 
@@ -654,7 +706,7 @@ def t_relative(s: dict) -> str:
     return markdown_table(rows, list(rows[0]))
 
 
-TABLES = [t_parity, t_hypotheses, t_top, t_plateau, t_signal, t_score, t_overfit, t_costs, t_tax, t_eq5, t_gates, t_relative]
+TABLES = [t_parity, t_hypotheses, t_top, t_plateau, t_signal, t_signal_eras, t_from1988, t_score, t_overfit, t_costs, t_tax, t_eq5, t_gates, t_relative]
 
 
 # ---- figures -------------------------------------------------------------------------------------------

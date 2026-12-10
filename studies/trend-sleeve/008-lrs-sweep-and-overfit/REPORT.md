@@ -1,5 +1,5 @@
 ---
-title: "Leveraged rotation, swept and counted: the SPY average is the better signal, the best of 5,280 is a lucky pick, and the five-leg portfolio dies in the deflated Sharpe"
+title: "Leveraged rotation, swept and counted: the SPY average is the better signal mostly before 2000, the best of 5,280 is a lucky pick, and the five-leg portfolio dies in the deflated Sharpe"
 slug: trend-sleeve/008-lrs-sweep-and-overfit
 date: 2026-12-10
 status: draft
@@ -24,12 +24,10 @@ related: [trend-sleeve/000-sma200-band-overfit, foundation/002-relative-equity-v
 
 **TL;DR**
 
-- **The SPY average is the better signal, for QQQ and for SPY, but by a small margin.** Over the 1,320 paired settings with QQQ as the held index, the SPY signal has the higher Sharpe in 68.7% (67.2% with SPY held), with a median gap of +0.021. At the post's own point (EMA125 5%, Gold25, 3x) SPY → QQQ has a Sharpe of 0.63 against 0.47 for QQQ → QQQ and 0.54 for SPY → SPY. H2 passes.
-- **The sweep is overfit.** The probability of backtest overfitting over the 5,280 settings is 0.59 (16 blocks); the Sharpe ranks of 1987-1999 and 2000-2026 are uncorrelated (Spearman −0.06); and the author's own "ranking until 2010" check correlates 0.94 with the full ranking only because the two overlap, against 0.15 when it is set against windows that start in 2010. No setting beats the plain SMA200 once the search is paid for (Reality Check p 0.41 to 0.72). H4 passes.
-- **The author's score does not crown his own winner here.** Rebuilt on 237 rolling windows of whole calendar years from 1970, EMA125 5% 2x Gold75 ranks 38th of 1,320 (bar: top 10); his pick for use (EMA125 5% 3x Gold0) ranks 250th. H3 fails, and the score itself is a reconstruction (his query is lost).
-- **The tolerance only trades less, and costs hardly matter.** SMA200 0% 3x Gold0 switches 5.7 times a year and EMA125 5% 0.74 (the post: 322 and 42 trades in 55 years; here 324 and 42). Tripling the cost to 15 bps a side takes 0.15 points of CAGR off the post's winner and 0.64 off SMA200 0% (bar: 1.0, so H6 fails on its second half).
-- **EQ5_3x dies in the deflated Sharpe, as in the legacy, but the rebuild is weaker.** With financing in the funds and 15% tax it makes 19.8% a year (legacy: 26.75%; H7's 3-point bar fails), and its DSR p-value with the family's 1,608,152 trials is 0.68 (legacy: 0.226 with 873,221). It passes four of the five required gates and fails the DSR; none of the seven anchors passes (H8 passes).
-- **Parity with the posts is partial (H1 fails).** Buy and hold SPY matches the post to 0.02 points; the six #84 rules are within 1.3 points of CAGR and the #83 pair within 0.9 and 2.2, with the SPY anchor of #92 5.2 points off in maximum drawdown.
+- **The SPY average is the better signal over the whole window, by a small margin that is mostly pre-2000.** Over the 1,320 paired settings with QQQ as the held index, the SPY signal has the higher Sharpe in 68.7% (67.2% with SPY held), with a median gap of +0.021. At the post's own point (EMA125 5%, Gold25, 3x) SPY → QQQ has a Sharpe of 0.63 against 0.47 for QQQ → QQQ and 0.54 for SPY → SPY. H2 passes as registered, but split at 2000 the QQQ-held edge is 78.5% of pairs in 1987-99 and 45.1% in 2000-26 (median gap −0.006).
+- **The sweep is overfit.** The probability of backtest overfitting over the 5,280 settings is 0.59 (16 blocks); the Sharpe ranks of 1987-1999 and 2000-2026 are uncorrelated (Spearman −0.06); and the author's own "ranking until 2010" check correlates 0.94 with the full ranking only because the two overlap, against 0.15 when it is set against windows that start in 2010. No setting is shown to beat the plain SMA200 once the search is paid for (Reality Check p 0.41 to 0.72). H4 passes. Parity with the posts is partial (H1 fails): buy and hold SPY matches to 0.02 points, the six #84 rules are within 1.3 points of CAGR, and the #92 SPY anchor is 5.2 points off in drawdown.
+- **The author's score does not crown his own winner here, and the tolerance only trades less.** Rebuilt on 237 rolling windows of whole calendar years from 1970, EMA125 5% 2x Gold75 ranks 38th of 1,320 (bar: top 10; H3 fails; the score is a reconstruction, his query is lost). SMA200 0% 3x Gold0 switches 5.7 times a year and EMA125 5% 0.74 (the post: 322 and 42 trades in 55 years; here 324 and 42); tripling the cost to 15 bps a side takes 0.15 points of CAGR off the post's winner and 0.64 off SMA200 0% (bar: 1.0, so H6 fails on its second half).
+- **EQ5_3x dies in the deflated Sharpe, as in the legacy, but the rebuild is weaker.** With financing in the funds and 15% tax it makes 19.8% a year (legacy: 26.75%; H7's 3-point bar fails), and its DSR p-value with the family's 1,608,152 trials is 0.68 (legacy: 0.226 with 873,221). It passes four of the five required gates and fails the DSR; none of the seven anchors passes (H8 passes). The expected power of the gates at that n is 0.0, so the fail is close to guaranteed and reads as "no evidence", not as proof of no edge.
 
 ## Why
 
@@ -38,7 +36,7 @@ Three posts by the author on r/LETFs, 12 days apart (2025-11-11, 2025-11-19, 202
 ## Data & method
 
 - **Data.** `oq_data.store` through `load_prices`: total-return series, simulated before inception (`SPYSIM`, `QQQSIM`, `IWMSIM`, `XLKSIM`, `GLDSIM`, the 2x and 3x funds `SSOSIM`, `UPROSIM`, `QLDSIM`, `TQQQSIM`, `TECLSIM`, `ZROZSIM`, `IEFSIM`, `CASHX`). No sync was needed. The main window runs from 1987-03-11 (the first session with 300 sessions of QQQSIM behind it) to 2026-11-27: 10,006 sessions, 39.7 years. The 1970 window (SPY → SPY, the post #83 window) starts on 1970-01-02.
-- **The grid, 5,280 cells.** Signal (SPY or QQQ index) × held index (SPY or QQQ) × SMA or EMA × 11 lookbacks (50 to 300) × 6 symmetric tolerances (0 to 5%) × 2x or 3x × 5 gold shares of the exit (0 to 100%, the rest in T-bills, rebalanced daily while out). The held fund is `SSOSIM`/`UPROSIM` (SPY 2x/3x) or `QLDSIM`/`TQQQSIM` (QQQ 2x/3x): the site's leverage formula with financing, like study trend-sleeve/000. The state of every tolerance comes from `oq_tools.signals.band_grid` in one matrix per (signal, average, lookback); the rest is array arithmetic, never a backtest per cell.
+- **The grid, 5,280 cells.** Signal (SPY or QQQ index) × held index (SPY or QQQ) × SMA or EMA × 11 lookbacks (50 to 300) × 6 symmetric tolerances (0 to 5%) × 2x or 3x × 5 gold shares of the exit (0 to 100%, the rest in T-bills, rebalanced daily while out). The held fund is `SSOSIM`/`UPROSIM` (SPY 2x/3x) or `QLDSIM`/`TQQQSIM` (QQQ 2x/3x): the reference site's leverage formula with financing, like study trend-sleeve/000. The state of every tolerance comes from `oq_tools.signals.band_grid` in one matrix per (signal, average, lookback); the rest is array arithmetic, never a backtest per cell.
 - **Execution.** Decide at the close of t, trade at the close of t+1, the new position earns from t+2 (D+1); same close (D+0) and one more session (D+2) are robustness. Cost: 5 bps a side on the value traded; a switch trades the fund (one side) and the gold sleeve (its share of a side), so it pays 5 bps × (1 + gold). No tax in the grid; a 15% tax run (Law 14,754 in dollars, average cost, paid the next January) is a robustness line.
 - **Honest n.** 5,280 grid cells + 8 EQ configurations + 1 selection rule = 5,289, plus two legacy rows that are not rebuilt (the posts' own searches, 2,560; the legacy `etf/lrs` phases, 530,693), so the family `leveraged-sleeve-signal` stands at 1,608,152 trials when this study's DSR is read (1,683,734 for the program). The expected power of the five required gates at that n is 0.0 (the table has no cell at or above 1,608,152; its n = 100,000 cell is 0.0).
 - **Anchors.** The settings the posts discuss: #92 SPY (EMA125 5% 2x Gold0) and QQQ (EMA75 1% 2x Gold100); #83 winner (EMA125 5% 2x Gold75), pick (EMA125 5% 3x Gold0) and the Gayed rule (SMA200 0% 3x Gold0) with the comment's 4% version; #84 (SPY → QQQ, EMA125 5% 3x Gold25).
@@ -77,21 +75,29 @@ The leveraged rules were run the way the posts ran them: same close (D+0), no tr
 | #92 | QQQ EMA75 1% 2x Gold100 | C | 24.69% | 22.55% | -2.14 | -56.27% | -58.44% | -2.17 |
 | #92 | QQQ EMA75 1% 2x Gold100 | D | 24.69% | 65.57% | +40.88 | -56.27% | -33.50% | +22.77 |
 | #84 | SPY 2x EMA125 5% Gold25 | A | 18.24% | 19.01% | +0.77 | -34.68% | -37.59% | -2.91 |
+| #84 | SPY 2x EMA125 5% Gold25 | C | 18.24% | 18.56% | +0.32 | -34.68% | -37.82% | -3.14 |
 | #84 | SPY 3x EMA125 5% Gold25 | A | 23.71% | 24.91% | +1.20 | -52.53% | -52.36% | +0.17 |
+| #84 | SPY 3x EMA125 5% Gold25 | C | 23.71% | 23.96% | +0.25 | -52.53% | -52.70% | -0.17 |
 | #84 | QQQ 2x EMA125 5% Gold25 | A | 16.66% | 17.34% | +0.68 | -85.49% | -88.03% | -2.54 |
+| #84 | QQQ 2x EMA125 5% Gold25 | C | 16.66% | 16.92% | +0.26 | -85.49% | -88.06% | -2.57 |
 | #84 | QQQ 3x EMA125 5% Gold25 | A | 17.98% | 19.24% | +1.26 | -95.51% | -96.87% | -1.36 |
+| #84 | QQQ 3x EMA125 5% Gold25 | C | 17.98% | 18.37% | +0.39 | -95.51% | -97.01% | -1.50 |
 | #84 | SPY -> QQQ 2x EMA125 5% Gold25 | A | 28.93% | 28.70% | -0.23 | -64.32% | -64.22% | +0.10 |
+| #84 | SPY -> QQQ 2x EMA125 5% Gold25 | C | 28.93% | 28.21% | -0.72 | -64.32% | -64.32% | +0.00 |
 | #84 | SPY -> QQQ 3x EMA125 5% Gold25 | A | 36.44% | 36.20% | -0.24 | -83.66% | -83.57% | +0.09 |
+| #84 | SPY -> QQQ 3x EMA125 5% Gold25 | C | 36.44% | 35.17% | -1.27 | -83.66% | -83.66% | +0.00 |
 | #83 | SPY SMA200 0% 3x Gold0 | A | 16.13% | 17.00% | +0.87 | -71.51% | -71.16% | +0.35 |
+| #83 | SPY SMA200 0% 3x Gold0 | C | 16.13% | 16.13% | -0.00 | -71.51% | -71.51% | +0.00 |
 | #83 | SPY SMA200 0% 3x Gold0 | D | 16.13% | 48.89% | +32.76 | -71.51% | -37.72% | +33.79 |
 | #83 | SPY EMA125 5% 3x Gold0 | A | 17.19% | 19.43% | +2.24 | -57.88% | -60.30% | -2.42 |
+| #83 | SPY EMA125 5% 3x Gold0 | C | 17.19% | 18.51% | +1.32 | -57.88% | -61.88% | -4.00 |
 | #83 | SPY EMA125 5% 3x Gold0 | D | 17.19% | 23.99% | +6.80 | -57.88% | -47.57% | +10.31 |
 
 - **#92 (H1 fails).** The SPY anchor makes 18.50% here against 17.82% and the drawdown is −38.2% against −33.0%; the QQQ anchor 22.99% against 24.69%, −58.3% against −56.3%. B and C move the CAGR by less than a point and do not close the drawdown gap.
 - **#84.** The two SPY → QQQ rules match within 0.25 points of CAGR, 0.1 of drawdown and 0.01 of Sharpe (0.79 and 0.79 for the 3x rule). The four single-index rules are 0.7 to 1.3 points high in CAGR and two drawdowns are 2.5 to 2.9 points deeper.
 - **#83.** SMA200 0% 3x Gold0 comes within 0.9 points of CAGR, 0.4 of drawdown and 0.02 of Sharpe, and counts 321 switches against 322 trades. EMA125 5% 3x Gold0 is 2.2 points high and 2.4 deeper, 39 switches against 42. The winner makes 17.5 times the final wealth of buy and hold from 1970 (post: 12 times) with a drawdown 2.4 points shallower than SPY (post: 12.8).
 
-The shapes and the ranking of the rules reproduce, and the quantities differ by one to two points because the funds are modelled by the site's formula with financing here and by a fixed drag there (see "What changed").
+The shapes and the ranking of the rules reproduce. Variant C, which counts the fund fee twice, is closer than the registered A in CAGR for 7 of the 10 rules (it reproduces the #83 SMA200 rule to 0.00 points of CAGR and drawdown), so part of the gap is the fund model (the site's formula with financing here, a fixed drag there; see "What changed"). The drawdown gap of the #92 SPY anchor (−5.2 points with A, −5.4 with C) is not explained by any variant. H1 is judged on A, as registered.
 
 ## The sweep
 
@@ -191,9 +197,17 @@ The #92 QQQ anchor, picked on 1995-2025, is the clearest case of a pick that doe
 | SPY->SPY | 0.54 | 17.4% | -82.2% | 38.4% | 0.7 |
 | QQQ->SPY | 0.36 | 9.3% | -84.0% | 39.0% | 1.7 |
 
-- **The SPY average is the better signal for both held indexes.** With QQQ held, the SPY signal has the higher Sharpe in 68.7% of the 1,320 pairs and the higher CAGR in 69.2%; with SPY held, 67.2% and 65.1%. The median Sharpe gap is +0.021 and +0.022, so the effect is consistent and small. It is stronger with the SMA (75.3% of pairs) than with the EMA (62.1%), and the same at 2x (69.4%) and 3x (68.0%).
+- **The SPY average is the better signal for both held indexes over the whole window.** With QQQ held, the SPY signal has the higher Sharpe in 68.7% of the 1,320 pairs and the higher CAGR in 69.2%; with SPY held, 67.2% and 65.1%. The median Sharpe gap is +0.021 and +0.022, so the effect is consistent and small. It is stronger with the SMA (75.3% of pairs) than with the EMA (62.1%), and the same at 2x (69.4%) and 3x (68.0%).
+- **The edge is concentrated before 2000 for QQQ.** Split at 2000 (the same eras as the overfit section; Sharpe of the same cells in each era):
+
+| asset | era 1987-99 wins | era 1 median gap | era 2000-26 wins | era 2 median gap |
+|---|---|---|---|---|
+| QQQ | 78.5% | +0.082 | 45.1% | -0.006 |
+| SPY | 66.7% | +0.053 | 57.7% | +0.011 |
+
+With QQQ held the SPY signal wins 78.5% of the pairs in 1987-99 and 45.1% in 2000-26, where the median gap is −0.006; with SPY held it is 66.7% and 57.7%. Over 2000-2026 the claim is a coin flip for QQQ and a small edge for SPY, so the whole-window 68.7% is largely the 1987-99 era.
 - **It is not a drawdown story.** The SPY signal has the shallower drawdown in only 54.0% of the pairs with QQQ held and 48.0% with SPY held (median +0.8 and −0.1 points), so the post's explanation, that the SPY index triggers the exit before QQQ and so saves the drawdown, is not what the grid shows; the gain is in return per unit of volatility.
-- **The post's point is real and is one of the better cells.** SPY → QQQ EMA125 5% 3x Gold25 ranks 12th of 5,280 by Sharpe; the post's observation (higher Sharpe than SPY → SPY at nearly the same CAGR) holds here with a CAGR 7.7 points higher (25.1% against 17.4%) and the same 0.7 switches a year.
+- **The post's point is real and is one of the better cells.** SPY → QQQ EMA125 5% 3x Gold25 ranks 12th of 5,280 by Sharpe; the post's observation that SPY → QQQ has the higher Sharpe holds here (0.63 against 0.47 for QQQ → QQQ and 0.54 for SPY → SPY), with a CAGR of 25.1% against 14.7% and 17.4% and 0.7 switches a year against 1.7 and 0.7.
 
 ![Sharpe with the SPY signal minus Sharpe with the QQQ signal](assets/fig03-signal-gap.png)
 
@@ -241,7 +255,7 @@ Post #83 ranked 960 settings by a score built from the difference with buy and h
 
 - **PBO is 0.59.** CSCV with 16 blocks and 12,870 splits over the 5,280 daily-return columns: the in-sample winner of a split lands below the out-of-sample median in 59% of the splits (median logit −0.42). By pair: 0.41 (SPY → SPY), 0.43 (SPY → QQQ), 0.67 (QQQ → SPY), 0.79 (QQQ → QQQ). The SPY signal is also the one whose search overfits least.
 - **The eras disagree.** The Spearman correlation of Sharpe ranks between 1987-1999 and 2000-2026 is −0.06 over the whole grid (0.02, −0.26, 0.01 and −0.17 by pair; CAGR 0.08, drawdown 0.23). Of the cells in the top 5% in era 1, 15% are in the top half in era 2, fewer than a coin flip. The best cell of era 1 (SPY → QQQ EMA175 0% 2x Gold0, Sharpe 0.88) has 0.32 in era 2; the best of era 2 (SPY → SPY EMA100 5% 2x Gold100, 0.67) has 0.36 in era 1.
-- **Nothing beats the plain SMA200 once the search is paid for.** White's Reality Check against SMA200 0% of the same pair, leverage and gold, over the 1,320 cells of each pair: p 0.50, 0.72, 0.41 and 0.64; Hansen's SPA 0.28, 0.49, 0.33 and 0.31. The best cell of each pair is a 3x Gold100 setting at the edge of the grid (EMA125 5% or SMA300 5%).
+- **No setting is shown to beat the plain SMA200 once the search is paid for.** White's Reality Check against SMA200 0% of the same pair, leverage and gold, over the 1,320 cells of each pair: p 0.50, 0.72, 0.41 and 0.64; Hansen's SPA 0.28, 0.49, 0.33 and 0.31. The best cell of each pair is a 3x Gold100 setting at the edge of the grid (EMA125 5% or SMA300 5%). This is an absence of evidence: the Gayed rule itself ranks 4,163rd of 5,280 by Sharpe, and a test with a grid this large has little power to separate one rule from its neighbours.
 - **The picks are local peaks.** Five of the seven anchors have a Sharpe at or above all their neighbours one step away in lookback and tolerance (for #92 SPY: 0.54 against a neighbour mean of 0.50; for #84: 0.63 against 0.59), the usual footprint of the best point of a search; the Gayed rule is the opposite (all five neighbours are better: 0.42 against a mean of 0.44), and the #92 QQQ anchor has a quarter of its neighbours above it.
 - **H5, the tolerance only trades less.** On the 1970 window SMA200 0% 3x Gold0 switches 5.69 times a year (324 times in 56.9 years) and EMA125 5% 0.74 (42 times); the comment's SMA200 4% makes 40, close to the "45 trades" the author mentioned.
 - **H6, costs.** Tripling the cost to 15 bps a side takes the post's winner from 15.55% to 15.40% (0.15 points) and SMA200 0% 3x from 12.85% to 12.21% (0.64 points). The second half of the bar (≥ 1.0 point) fails because 5.7 switches a year at 10 extra bps cost only 0.6 points. Costs are not what separates the rules.
@@ -252,13 +266,13 @@ Post #83 ranked 960 settings by a score built from the difference with buy and h
 
 ## Relation to study trend-sleeve/000
 
-Study `trend-sleeve/000` (sma200-band-overfit) measured the overfit of the **band** on one rule: 762,960 cells of SMA or EMA × lookback × entry band × exit band × confirmation × check frequency, 10 universes. It found a flat plateau (99 cells from 14.7% to 18.6% a year on SPY → UPRO since 1928), a PBO of 0.59 (10 blocks, SPY → UPRO, by Sharpe) and 0.79 (QQQ → TQQQ), and that re-picking the best cell each year loses to the fixed rule. This study measures the search that came **before** it: the author's own sweep over the other dials (tolerance, leverage, gold share, and which index is the signal), on a grid about 144 times smaller. It lands in the same place by an independent route: PBO 0.595 over 5,280 cells at 16 blocks (0.41 to 0.79 by pair), an era correlation of −0.06, and a Reality Check that no setting beats SMA200 0%. What this study adds that 000 did not measure is that the **signal index** matters more consistently (68.7% of pairs) than any single tolerance or lookback, and that the gold share of the exit is nearly irrelevant.
+Study `trend-sleeve/000` (sma200-band-overfit) measured the overfit of the **band** on one rule: 762,960 cells of SMA or EMA × lookback × entry band × exit band × confirmation × check frequency, 10 universes. It found a flat plateau (99 cells from 14.7% to 18.6% a year on SPY → UPRO since 1928), a PBO of 0.59 (10 blocks, SPY → UPRO, by Sharpe) and 0.79 (QQQ → TQQQ), and that re-picking the best cell each year loses to the fixed rule. This study measures the search that came **before** it: the author's own sweep over the other dials (tolerance, leverage, gold share, and which index is the signal), on a grid about 144 times smaller. It lands in the same place by an independent route: PBO 0.595 over 5,280 cells at 16 blocks (0.41 to 0.79 by pair), an era correlation of −0.06, and a Reality Check that no setting beats SMA200 0%. What this study adds that 000 did not measure is that the **signal index** matters more consistently over the whole window (68.7% of pairs) than any single tolerance or lookback, though with QQQ held that edge is almost all before 2000 (45.1% of pairs in 2000-26), and that the gold share of the exit is nearly irrelevant.
 
 ## EQ5_3x and the deflated Sharpe (H7)
 
 The legacy's last rule, EQ5_3x, holds five legs at 20% each, every one switched by its own average (SPY SMA295 → UPRO; QQQ EMA255 → TQQQ; IWM EMA50 → a 3x IWM; XLK SMA85 → TECL; GLD EMA290 → a 2x gold fund; each out to ZROZ, QQQ's to IEF), rebalanced to equal weights each month, with the 15% tax. The legacy reported 26.75% with financing in the funds (31.21% without) and a DSR p-value of 0.226 with n = 873,221. The rebuild uses `IWMSIM?L=3` and `GLDSIM?L=2` for the two funds that have no simulated ticker (`TNASIM`, `UGLSIM`), and the gold leg is 2x in every variant, as in the legacy's correction.
 
-| variant | CAGR before tax | after 15% tax | MDD after tax | Sharpe after tax |
+| variant | CAGR before tax | after 15% tax | MDD after tax | Sharpe after tax (raw, no T-bill deduction) |
 |---|---|---|---|---|
 | EQ5_3x | 22.4% | 19.8% | -63% | 0.71 |
 | EQ5_2x | 18.7% | 16.4% | -54% | 0.76 |
@@ -269,8 +283,8 @@ The legacy's last rule, EQ5_3x, holds five legs at 20% each, every one switched 
 | XLK leg | 19.5% | 16.5% | -87% | 0.56 |
 | GLD leg | 12.3% | 11.0% | -61% | 0.50 |
 
-- **CAGR.** EQ5_3x makes 22.4% a year before tax and 19.8% after the 15% tax (legacy 26.75%), with a maximum drawdown of −63.0% and a Sharpe of 0.71 after tax; buy and hold SPY made 10.7% and −55.1% over the same window. The 7-point gap to the legacy fails H7's 3-point bar: the rebuild has a monthly (not 21-session) rebalance, a gold leg at 2x, the site's financing in all funds and a different tax engine, and the legacy's signals were tuned on its own sample.
-- **DSR.** The deflated Sharpe p-value with the family's 1,608,152 trials is 0.677 after tax (0.515 before tax; 0.680 with the program's 1,683,734): the periodic Sharpe of 0.0450 is below the 0.0496 that the best of that many random trials would reach, so the Sharpe cannot be told from luck. The legacy's 0.226 already failed the 0.05 bar; the larger n here only makes it fail by more.
+- **CAGR.** EQ5_3x makes 22.4% a year before tax and 19.8% after the 15% tax (legacy 26.75%), with a maximum drawdown of −63.0% and a Sharpe of 0.71 after tax (raw: the T-bill return is not deducted, unlike the anchors' Sharpe elsewhere in this report); buy and hold SPY made 10.7% and −55.1% over the same window. The 7-point gap to the legacy fails H7's 3-point bar: the rebuild has a monthly (not 21-session) rebalance, a gold leg at 2x, the site's financing in all funds and a different tax engine, and the legacy's signals were tuned on its own sample.
+- **DSR.** The deflated Sharpe p-value with the family's 1,608,152 trials is 0.677 after tax (0.515 before tax; 0.680 with the program's 1,683,734): the periodic Sharpe of 0.0450 is below the 0.0496 that the best of that many random trials would reach, so the Sharpe cannot be told from luck. The legacy's 0.226 already failed the 0.05 bar; the larger n here only makes it fail by more. The expected power of the five gates at this n is 0.0, so a strategy with a real edge would almost never pass either: the DSR verdict is "no evidence", and it would be the same for most of what this family contains.
 - **The other gates.** EQ5_3x passes four of the five: PBO 0.051 (the CSCV of the eight EQ configurations, 16 blocks), walk-forward 8 of 8 windows positive, the bootstrap 99.9% interval of the Sharpe (0.24 to 1.18) above zero, and a positive Sharpe at 2x and 3x costs (0.69 and 0.66). The DSR is the one that fails, and it is the one that counts the search.
 - **Diversification helps the drawdown, not the verdict.** The legs alone make 11.0% (GLD) to 19.2% (QQQ) after tax with drawdowns of −61% to −88%; the portfolio is −63%, better than every leg but GLD's. Dropping the QQQ leg (EQ4_3x) costs 1.8 points of CAGR.
 
@@ -290,11 +304,25 @@ The legacy's last rule, EQ5_3x, holds five legs at 20% each, every one switched 
 | gayed | 12.4% / 0.43 | 12.0% / 0.42 | 11.7% / 0.41 | 11.3% / 0.40 | 14.4% / 0.47 | 11.5% / 0.41 |
 | comment_4pct | 16.1% / 0.51 | 16.1% / 0.51 | 16.1% / 0.51 | 16.0% / 0.51 | 18.5% / 0.56 | 15.2% / 0.49 |
 
-Same-close execution (D+0) flatters every rule by 1.2 to 2.6 points of CAGR over D+1; the QQQ anchor of #92 is the most sensitive, at 18.9% with D+0, 16.3% with D+1 and 19.1% with D+2, with a drawdown that goes from −58.8% to −80.2% to −67.4%: its 6.9 switches a year make the result depend on the day of the trade, not on the signal. At 3x costs the two rules that switch about 6 times a year lose 0.6 (Gayed) and 1.6 points (QQQ anchor); the others lose 0.2 or less.
+On the main window same-close execution (D+0) flatters every rule by 1.2 to 2.6 points of CAGR over D+1, but that gap is one session (see the window from 1988 below). The QQQ anchor of #92 is the most sensitive, at 18.9% with D+0, 16.3% with D+1 and 19.1% with D+2, with a drawdown that goes from −58.8% to −80.2% to −67.4%: its 6.9 switches a year make the result depend on the day of the trade, not on the signal. At 3x costs the two rules that switch about 6 times a year lose 0.6 (Gayed) and 1.6 points (QQQ anchor); the others lose 0.2 or less.
+
+**The window from 1988 (added after the validation round; not pre-registered).** The main window starts on 1987-03-11, seven months before 1987-10-19. That session alone sets the drawdowns and the D+0 gap: 71.2% of the 5,280 cells lose more than 20% in it (median cell −40.8%, worst −61.3%, the 3x funds). The anchors and the grid re-run on 1988-01-04 to 2026-11-27 (9,800 sessions):
+
+| rule | D+1 CAGR | D+0 CAGR | D+0 minus D+1 pp | D+1 MDD (from 1988) | D+1 MDD (main window) |
+|---|---|---|---|---|---|
+| post92_spy | 16.6% | 16.3% | -0.32 | -38.5% | -62.9% |
+| post92_qqq | 16.5% | 19.0% | +2.47 | -80.2% | -80.2% |
+| post83_winner | 17.8% | 17.5% | -0.27 | -38.9% | -65.6% |
+| post83_pick | 20.9% | 20.3% | -0.51 | -53.2% | -81.8% |
+| post84_cross | 28.2% | 27.6% | -0.63 | -84.3% | -84.3% |
+| gayed | 15.6% | 15.3% | -0.29 | -57.4% | -80.0% |
+| comment_4pct | 19.9% | 19.5% | -0.39 | -50.0% | -81.8% |
+
+D+0 earns less than D+1 for six of the seven rules from 1988 (by 0.27 to 0.63 points; the QQQ anchor of #92, at 6.9 switches a year, is the exception at +2.47), so "D+0 flatters" is a property of the crash day, not of the execution. The drawdowns are 23 to 32 points shallower for the SPY-held rules (the #92 SPY anchor −38.5% against −62.9%, the #83 winner −38.9% against −65.6%, the pick −53.2% against −81.8%), and the main-window figures in this report carry the 1987 crash. The Spearman of Sharpe between 1988-99 and 2000-26 is 0.157 instead of −0.062 (still below the 0.5 bar, so H4 holds), and the SPY signal wins on Sharpe in 63.6% of the QQQ-held pairs and 63.0% of the SPY-held ones (median gaps +0.017 and +0.020).
 
 **15% tax (Law 14,754 in dollars, average cost, paid the next January).**
 
-| rule | CAGR before tax | after 15% tax | drag pp | MDD after tax | liquidation CAGR |
+| rule | CAGR before tax (sim, both-sides cost) | after 15% tax | drag pp | MDD after tax | liquidation CAGR |
 |---|---|---|---|---|---|
 | post92_spy | 14.4% | 12.7% | 1.67 | -63% | 12.7% |
 | post92_qqq | 16.3% | 13.8% | 2.48 | -82% | 13.8% |
@@ -304,7 +332,7 @@ Same-close execution (D+0) flatters every rule by 1.2 to 2.6 points of CAGR over
 | gayed | 11.7% | 10.0% | 1.73 | -80% | 9.9% |
 | comment_4pct | 16.1% | 14.4% | 1.70 | -82% | 14.2% |
 
-The tax takes 1.7 to 2.5 points a year from every rule, whether it switches 0.7 or 6 times a year.
+The tax takes 1.7 to 2.5 points a year from every rule, whether it switches 0.7 or 6 times a year. The "before tax" column is the sim engine's own run, which charges its per-order cost itself, so it differs from the D+1 column above by up to 0.3 points (Gayed 11.7% against 12.0%).
 
 **Relative to buy and hold** (the benchmark is SPY, or QQQ for the QQQ-held rules; the telltale of study `foundation/002`):
 
@@ -336,7 +364,7 @@ Every anchor except the QQQ one ends well ahead of its index and is ahead in mor
 | comment_4pct | fail | fail | pass | pass | pass | 0.882 | fail |
 | EQ5_3x | pass | fail | pass | pass | pass | 0.677 | fail |
 
-None of the eight series passes: every anchor fails the PBO (0.595 over the grid) and the DSR (p 0.73 to 0.96), and the walk-forward, bootstrap and cost-stress gates do not discriminate (all pass). The `oos_block` and `forward_stress` monitors are in the summary and do not enter the verdict.
+None of the eight series passes: every anchor fails the PBO (0.595 over the grid; by pair the two SPY-signal pairs are under the 0.5 bar at 0.41 and 0.43, so on a per-pair reading their PBO gate would pass) and the DSR (p 0.73 to 0.96; the power of the DSR gate at this n is 0.0, so it fails by construction), and the walk-forward, bootstrap and cost-stress gates do not discriminate (all pass). The `oos_block` and `forward_stress` monitors are in the summary and do not enter the verdict.
 
 ## What changed vs the original post
 
@@ -344,7 +372,7 @@ None of the eight series passes: every anchor fails the PBO (0.595 over the grid
 |---|---|---|---|
 | Fund model | the reference site's leveraged ticker with a fixed 0.87% drag (and 0.20% × gold) | `SSOSIM`, `UPROSIM`, `QLDSIM`, `TQQQSIM`: the site's formula with financing; parity runs use `SIM?L=<lev>&E=0` minus the post's drag | the grid has to price 3x with financing; the drag in the post is a flat expense |
 | Execution | same close, no cost | decide at the close, trade at the next, 5 bps a side (parity: same close, no cost) | no lookahead; same-close is only the parity run |
-| #92 SPY anchor | 17.82%, −33.04% (1995-2025) | 18.50%, −38.22% in parity; 14.5%, −62.9% on 1987-2026 with D+1 | model and window |
+| #92 SPY anchor | 17.82%, −33.04% (1995-2025) | 18.50%, −38.22% in parity; 14.5%, −62.9% on 1987-2026 with D+1 (−38.5% from 1988) | model and window; the 1987 crash |
 | #92 QQQ anchor | 24.69%, −56.27% | 22.99%, −58.28% in parity; 16.3%, −80.2% in the main run | model; the pick does not carry (Sharpe 0.72 then 0.41) |
 | #84 SPY → QQQ 3x | 36.44%, −83.66%, Sharpe 0.79 | 36.20%, −83.57%, 0.79 | matches |
 | #83 SMA200 0% 3x | 16.13%, −71.51%, 322 trades | 17.00%, −71.16%, 321 switches | within 0.9 points |
@@ -359,8 +387,8 @@ None of the eight series passes: every anchor fails the PBO (0.595 over the grid
 
 - **Do not run anything this sweep selected as the winner.** The argmax of the sweep is a lucky pick (PBO 0.59, era correlation −0.06, no cell beats SMA200 0% after the Reality Check), and not one of the seven anchors or the five-leg portfolio passes the required gates with the family's trials counted.
 - **If a leveraged-rotation sleeve is held at all, read the plateau and not the peak.** A 3% to 5% tolerance cuts the switches to 0.7 to 1.5 a year at the same or a better Sharpe, a lookback from 150 to 300 sits on a flat shelf, the gold share of the exit hardly matters, and 2x has a much shallower drawdown than 3x at the same Sharpe.
-- **Use the SPY average as the signal, for QQQ as well as for SPY.** It wins in about two thirds of the pairs by a small margin (+0.02 Sharpe); that is the only result here that is consistent across the grid, and it is a small one.
-- **Do not size it by the backtest.** The best anchor drawdowns are −63% to −84% on 1987-2026; the author's own 25% of capital is a ceiling, not a floor.
+- **The SPY average is the safer default for the signal, with a small and period-dependent edge.** It wins in about two thirds of the pairs over the whole window (+0.02 Sharpe), but with QQQ held the edge is a 1987-99 result (78.5% of pairs) and a coin flip in 2000-26 (45.1%); with SPY held it holds in both eras (66.7% and 57.7%). It is the most consistent result of the grid and it is small.
+- **Do not size it by the backtest.** The anchor drawdowns are −63% to −84% on 1987-2026 and −38% to −84% from 1988, which leaves out the 1987 crash (the QQQ-held 3x rule stays at −84%); the author's own 25% of capital is a ceiling, not a floor.
 - This study recommends no fund, so the due diligence below only records that.
 
 ## Fund due diligence (Rule 6)
@@ -376,6 +404,8 @@ The Conclusion recommends and holds no fund: `SSOSIM`, `UPROSIM`, `QLDSIM`, `TQQ
 - **EQ5 differs from the legacy in four ways:** monthly instead of every-21-session rebalance, `IWMSIM?L=3` instead of TNA, `GLDSIM?L=2` instead of UGL, and the tax engine (15% in dollars on average cost, not the BRL DARF with the dollar rate), so the CAGR is 7 points below the legacy's.
 - **Tax is the Law 14,754 reading in dollars**; the Brazilian-reais version with PTAX and the US tax are the subject of the next study of the queue (lrs-fees-and-taxes).
 - **One history.** Every result is one path from 1987 (1970 for the long window), simulated before the funds existed; the drawdowns of 3x funds in 1987, 2000-02 and 2008 are the model's.
+- **No fund due diligence.** No fund is recommended, so no fund-level DD was done (see the section above).
+- **The 1987 crash is in the main window.** The window starts seven months before 1987-10-19, which sets most of the drawdowns and the D+0 gap; the window from 1988 is reported in Robustness.
 - **PBO and eras use daily returns and two eras** (1987-1999, 2000-2026) chosen for the comparison with study 000; other splits would give other numbers.
 
 ## Reproduce
