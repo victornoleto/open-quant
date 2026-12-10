@@ -2,7 +2,7 @@
 title: "A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year on the long panel, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass"
 slug: portfolio/002-core-plus-m4ux
 date: 2026-12-10
-status: draft
+status: published
 language: en
 series: portfolio
 asset_class: [us-etf, letf, managed-futures, gold]
@@ -206,7 +206,7 @@ The account holds GDE, RSST (the core) and TQQQ, PSQ, ZROZ and BIL (the sleeve).
 
 ## Caveats
 
-- **Mostly simulated history.** The real GDE exists since 2022 and RSST since 2023; before that the core is GDESIM, RSSTSIM and, before 2000, a proxy built on KMLMSIM (itself simulated before 2020). The long panel's sleeve is constructed (TQQQ and the short PSQ from QQQSIM, ZROZ from ZROZSIM and BIL as CASHX) and fills at the signal day's close; the real panel is the honest reading from 2011.
+- **Mostly simulated history.** The real GDE exists since 2022 and RSST since 2023; before that the core is GDESIM, RSSTSIM and, before 2000, a proxy built on KMLMSIM (itself simulated before 2020). The long panel's sleeve is constructed (TQQQ as TQQQSIM, the short PSQ from QQQSIM, ZROZ from ZROZSIM and BIL as CASHX) and fills at the signal day's close; the real panel is the honest reading from 2011.
 - **A peak sample.** TQQQ's whole real life is a bull market; the real panel's QQQ returned 17% a year.
 - **The sleeve was selected.** It is the product of a search of 2,699 trees and 242 configurations (composer/001, itself a draft). The Monte Carlo's no-edge column is the prior; resampling the past cannot create a crisis that did not happen.
 - **The trees are a third party's private content.** A third party cannot reproduce the run without the private provider; `results/` holds our statistics only, and the sleeve is described only as "the M4UX of composer/001".
