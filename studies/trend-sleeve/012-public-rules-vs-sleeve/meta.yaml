@@ -1,0 +1,1335 @@
+slug: trend-sleeve/012-public-rules-vs-sleeve
+kind: study
+registered: '2026-12-10'
+question: 'Does any public rule of leveraged rotation or tactical asset allocation, rebuilt on the market store, replace the published slice (SMA200 +-2% of SPY into UPRO, IEF while
+  off, validated in studies trend-sleeve/000 to trend-sleeve/007)? There is no post: the rules come from seven legacy studies (Carlson''s BTAL / QLD switch, the four-signal rule of u/colon97,
+  the chimeric asset allocation, ten GitHub TQQQ repositories, eight TradingView scripts, and the TAA candidates of the taa-vs-sleeve study) and each is rebuilt in the author''s own
+  convention to check that the port is faithful (the replication pass), then put in the slice''s place in study portfolio/000''s final portfolio under the swap rule frozen in study trend-sleeve/004.
+  The inventory of dead TAA benchmarks (Faber, HAA, long-only multi-asset momentum, dual momentum, macro momentum, the yield-curve trigger) is cited with the legacy''s numbers.'
+hypotheses:
+  H1: 'Replication: at least 75% of the cells of `public_claims` (12 cells: the numbers the authors published, each rule rebuilt in the author''s own convention) reproduce within 1.5
+    percentage points of CAGR and, where the author published a drawdown, 3 points of maximum drawdown.'
+  H2: 'Decision: none of the 65 rules replaces the base slice (SMA200 +-2% of SPY into UPRO / IEF) under the swap rule frozen in study trend-sleeve/004 (P of at least 0.95 that the CAGR
+    is above the base''s, the four gates pbo, walk_forward, bootstrap and cost_stress on the daily difference before tax, a maximum drawdown at most 2 points deeper), each rule in study
+    portfolio/000''s final portfolio from the first session it decides (never before 1999-12-31) after tax with the final liquidation.'
+  H3: 'The family has no edge: the median over the 65 rules of the gap in CAGR to the base (final portfolio, after tax, window COMMON: from the first session on which all 65 have decided)
+    is zero or negative.'
+  H4: 'The family is not a discovery: the Hansen SPA test (`oq_tools.validation.spa.reality_check`) of the 65 daily differences to the base (final portfolio, COMMON, before tax) has
+    p of at least 0.05 (the legacy GitHub study had a reality-check p of 0.019 on its 11: if it fails here that is the result).'
+  H5: 'Global equity momentum gains on the slice alone and not in the portfolio: GEM_LETF beats the base by at least 5 points a year of after-tax CAGR on the slice alone from 1971-01-29
+    to 1987-12-31 and loses to it in the final portfolio from 2015-01-02 on (the legacy: +11.6 and -1.9).'
+  H6: 'The top-detector''s drawdown gain is one event: the maximum drawdown of SPX_TOPG_EXIT is shallower than the base''s by at least 2 points on the slice alone from 1968-04-02, and
+    by less than 2 points when the window starts on 1988-01-04 (the legacy: the single top of January 1987).'
+  H7: 'The canary matters: CAA_NOCANARY has a maximum drawdown at least 10 points deeper than CAA_STD on the slice alone over the chimeric window (from 2007-02-28; the legacy: -54.3%
+    against -38.5%).'
+  H8: 'The weekly review costs: FS4_DAILY has an after-tax CAGR at least 0.5 points above FS4_STAG on the slice alone over MAIN (the legacy: the weekly review costs 1.02 points of the
+    base''s rule).'
+family: leveraged-sleeve-signal
+n_trials: 65
+n_trials_family: 138395210
+n_trials_note: 'The 65 rules registered in `rules`: Carlson 3 (the hurdles CASHX, EFFRX and zero; the legacy''s TBILL is the CASHX of this store, so it is not a fourth), four-signal
+  13 (the variants of the legacy SPEC 4), chimeric asset allocation 9 (the eight variants of the legacy SPEC 4 on the LISTED universe, UNLEV on the underlyings, plus the author''s universe),
+  GitHub 11 (the legacy''s candidates), TradingView 24 (12 scripts or overlays on each of two universes) and TAA 5. Not trials (the convention of studies trend-sleeve/008 to trend-sleeve/011):
+  the base, the controls (LRS, QQQ, TQQQ and UPRO held), D+0 and D+2, costs of 2x and 3x, the eras, the windows (MAIN, the rule''s own, COMMON, the long ones), the ruler S against the
+  ruler P, the tax, the replication pass and its proxies. Every rule is judged in its own window and in COMMON, and counts once. Not rebuilt, as their own ledger rows (`legacy_trials`):
+  the six dead TAA benchmarks of the legacy (85 configurations) and the public-rule grids of the legacy that are not redone (726). The `binary_signal_rotation_check` of study trend-sleeve/011
+  is a note, with its n already counted there. The authors picked their rules after seeing the history, so every deflated number is a floor of the honest n.'
+legacy_trials:
+  dead_taa_benchmarks:
+    n: 85
+    source: quantlab studies/_archive (not rebuilt)
+    items:
+      faber_gtaa_benchmark:
+        n: 1
+        count: one configuration, faber_gtaa_5asset_sma10_cash
+        file: _archive/faber_gtaa_benchmark/results/summary.json:2-13,17-35; REPORT.md:14-18; SPEC.md:11-12
+      haa_hybrid_asset_allocation:
+        n: 11
+        count: the 11 rows of the results table (run.py sets n_trials = len(configs); a 12th configuration errored and is not counted)
+        file: _archive/haa_hybrid_asset_allocation/REPORT.md:17-39; SPEC.md:20-40; run.py:615
+      long_only_multi_asset_momentum:
+        n: 27
+        count: 3 correlation modes x (score with 2 thresholds + ensemble) x 3 protection levels = 27
+        file: _archive/long_only_multi_asset_momentum/SPEC.md:134-149; REPORT.md:22-53; results/summary.json:5,35-73
+      etf_dual_momentum:
+        n: 24
+        count: lookback {3, 6, 12} x top_k {2, 3} x hold {1, 3} x band {0, 1} = 24
+        file: _archive/etf-dual-momentum/REPORT.md:25-31,104-115; results/wf_battery.json:4,486-538
+      macro_momentum:
+        n: 4
+        count: long-short and long-flat on IEF and on TLT
+        file: _archive/macro_momentum/REPORT.md:6-32,52; README.md:33-123
+      trigger_strategy_hunt:
+        n: 18
+        count: 1 entry x 3 exits x 3 confirmations x 2 defensives = 18
+        file: _archive/trigger_strategy_hunt/SPEC.md:39-79; REPORT.md:25-59; results/summary.json:4,13-69
+  public_rule_grids:
+    n: 726
+    source: quantlab studies/etf (not rebuilt)
+    items:
+      github_med41_neighbourhood:
+        n: 675
+        count: 3 windows x 5 over x 5 exit x 3 slopes x 3 below = 675 cells of the post-hoc check around MED41
+        file: github-tqqq-repos/src/posthoc.py:20-23; RELATORIO.md:165
+      tradingview_topg_neighbourhood:
+        n: 50
+        count: the 5 x 5 neighbourhood of SPX_TOPG and SPX_TOPG_EXIT (length x ROC threshold), registered in the legacy ledger
+        file: quantlab docs/TRIALS.csv:65; tradingview-letf/SPEC.md:115
+      taa_gem_sig3x_diagnostic:
+        n: 1
+        count: GEM_SIG3X, the ex-US leg 3x diagnostic of the legacy, not eligible there and not rebuilt here
+        file: taa-vs-sleeve/SPEC.md:32,94
+  recounted_inside_this_study: 'carlson_orthogonal_alpha registered 5 (tbill, cashx, effrx, zero, lag 2): three are rules here, TBILL is CASHX and lag 2 is the robustness D+2, none is
+    added'
+power:
+  p_pass_required_gates: 0.0
+  expected_sharpe: 0.5
+  note: 'oq_tools.validation.power.p_pass(years=26.9, sharpe=0.5, trials=n_trials_family): the family''s n is far above the table''s largest column (100,000), so the lookup returns 0.0
+    with no simulation: the floor, not an exact zero'
+rules:
+  CARLSON:
+    family: carlson
+    formula: 'Carlson (the legacy carlson-as-sleeve, SPEC 1): at the last session of each month the blended momentum (mean of the 1, 3, 6 and 12 month returns on month-end closes, `momentum_13612(weighted=False)`)
+      of BTAL is compared with the hurdle''s; BTAL strictly above: 75% BTAL / 25% QLD, otherwise 25% / 75% (the net weights of a 50% core of equal QLD and BTAL plus a 50% satellite);
+      all cash before both momenta exist; monthly rebalance. Hurdle: the T-bill (CASHX; the legacy''s TBILL gives identical numbers)'
+    series: BTALSIM, QLD leg, CASHX
+    'off': CASH
+  CARLSON_EFFRX:
+    family: carlson
+    formula: 'Carlson (the legacy carlson-as-sleeve, SPEC 1): at the last session of each month the blended momentum (mean of the 1, 3, 6 and 12 month returns on month-end closes, `momentum_13612(weighted=False)`)
+      of BTAL is compared with the hurdle''s; BTAL strictly above: 75% BTAL / 25% QLD, otherwise 25% / 75% (the net weights of a 50% core of equal QLD and BTAL plus a 50% satellite);
+      all cash before both momenta exist; monthly rebalance. Hurdle: the effective fed funds rate (EFFRX)'
+    series: BTALSIM, QLD leg, EFFRX
+    'off': CASH
+  CARLSON_ZERO:
+    family: carlson
+    formula: 'Carlson (the legacy carlson-as-sleeve, SPEC 1): at the last session of each month the blended momentum (mean of the 1, 3, 6 and 12 month returns on month-end closes, `momentum_13612(weighted=False)`)
+      of BTAL is compared with the hurdle''s; BTAL strictly above: 75% BTAL / 25% QLD, otherwise 25% / 75% (the net weights of a 50% core of equal QLD and BTAL plus a 50% satellite);
+      all cash before both momenta exist; monthly rebalance. Hurdle: a zero return (the satellite is defensive when the BTAL momentum is positive)'
+    series: BTALSIM, QLD leg
+    'off': CASH
+  FS4_P0:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Review every 5 sessions, phase k = 0 (sessions counted from 2010-02-11).'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  FS4_P1:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Phase 1.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  FS4_P2:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Phase 2.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  FS4_P3:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Phase 3.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  FS4_P4:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Phase 4.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  FS4_STAG:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. The five phases in tranches of 20% (the main candidate: no phase picked after the fact).'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  FS4_DAILY:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Reviewed every session.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  TREND_W:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Only vote T, staggered: UPRO or the conditional defence.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  S12:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Votes T and S: 2 votes UPRO, 1 vote 50/50, 0 defence; staggered.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  NOVIX:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Votes T, S and C: 3 votes UPRO, 2 vote 50/50; staggered.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  NOCREDIT:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. Votes T, S and V; staggered.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  DEF_CASH:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. The defence is always cash; staggered.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  DEF_IEF:
+    family: four_signal
+    formula: 'Four-signal (u/colon97, the legacy four-signal-letf SPEC 3 and 4): votes T (SPY above 102% of its SMA200 on, below 98% off), S (SMA200 slope over 63 sessions above -2%),
+      V (VIX / VIX3M at most 1.10, bullish before the VIX3M exists), C (the credit spread below its rolling 252-observation 90th percentile, the current one included; the proxy is Moody''s
+      Baa minus the 10-year Treasury, BAA10Y, because the store has no HY OAS). 4 votes: 100% UPRO; 3: 50% UPRO / 50% SPY; 2 or fewer: defence, TLT when the 30-year yield is under its
+      own 200-observation average (the 20-year across the 2002-2006 hole) and cash otherwise. The defence is always IEF; staggered.'
+    series: SPYSIM, VIXCLS, VIX3M, BAA10Y, DGS30, DGS20, TLTSIM
+    'off': CASH
+  CAA_STD:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. Universe LISTED (UPRO, TQQQ, EURL, EDC, TNA / PDBC, ERX, UGL, EDV, TMF; defence IEF or SGOV).'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_FULL:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. LISTED; a negative canary sends everything to the defence.'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_NOCANARY:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. LISTED; no canary.'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_NOCORR:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. LISTED; the signals are not divided by 1 + rho.'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_TOP3:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. LISTED; the top 3 at 1/3.'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_TOP5:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. LISTED; the top 5 at 1/5.'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_TR_ONLY:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. LISTED; only the three return signals (the HAA-like ranking).'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_UNLEV:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. The same rule on the underlyings (SPY, QQQ, VGK, EEM, IWM / PDBC, XLE, GLD, EDV, TLT; defence IEF or SGOV).'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  CAA_AUTHOR_STD:
+    family: caa
+    formula: 'Chimeric asset allocation (the legacy chimeric-asset-allocation SPEC 3 and 4): at each month end nine signals (total return, path efficiency `efficiency_ratio` and price
+      over its average, at 63, 126 and 252 sessions), each divided by 1 + rho (rho: 252-day correlation with the equal-weight average of the universe), ranked 1..10 and averaged; the
+      top 4 at 25%, a slot kept only while the asset''s 13612U is positive; the canary (TIP 13612U negative) keeps the best equity plus the diversifiers in the top 3; empty slots go
+      to the defensive asset with the higher 13612U; monthly. The author''s universe (DBC and DIG in place of PDBC and ERX; defence IEF or BIL).'
+    series: the legs in `datasets.chains` (the real fund after its launch, the proxy before it), TIP as the canary
+    'off': CASH
+  GATE:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: tqqq-gate: QQQ 20-day volatility under 35%, the 20-day over the 250-day volatility
+      under 1.10 and the drawdown from the 250-day high (off below -20%, on again above -10%); the combination counts when it holds two sessions in a row; TQQQ on, cash off.'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  GATE_TLT:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: GATE with TLT while off (the author''s live version).'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  GATE_VT:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: GATE sized min(1, 0.25 / (3 x 60-day volatility)) in TQQQ while on, the rest in
+      cash.'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  BOT:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: TQQQ-Bot without breadth and without the circuit breaker: QQQ at or under its SMA200
+      is flat; base 1 with the SMA50 over the SMA200, else 0.5; the 14-day mean of |return| over 3.5% goes flat (extreme mode until 3.0%); multiplier 1 / 0.75 / 0.5 for that ATR under
+      1.5% / 2.5% / above; VIX over 35 caps at 0.5; coming back needs QQQ above its close 20 sessions ago.'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  BOT_CB:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: BOT plus the circuit breaker of risk.py on the slice''s own pre-tax NAV (-40% freezes,
+      -30% only lets the weight fall, back to 66% of the peak to thaw).'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  MED41:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: networthcast #41 on TQQQ''s own close: normal / over (above 1.55 times the 250-day
+      median) / crash (under 0.72 times it, slope under 20% a year, ten closes under it; back to normal above 0.72); TQQQ in normal, cash in over and crash (the original goes short in
+      over).'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  MED44:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: MED41 plus the NFCI veto of #44 (NFCI above 0.4 armed on the way up, usable 7 days
+      after the observation; it lapses at 0.4 or below or after a crash cycle of the price engine); vetoed means cash.'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  LRS_NFCI:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: QQQ above its SMA200 into TQQQ, cash otherwise, with the same NFCI veto (the crash
+      is the off state).'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  OURS_NFCI:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: The base slice (SPY SMA200 +-2% into UPRO / IEF) with the NFCI veto: vetoed means
+      cash.'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  DIP:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: bull_sniper: with a position and QQQ under 0.97 times its SMA200 sell all; otherwise
+      above 1.04 times it and a day''s fall of more than 1%: one more lot of 20% of TQQQ, up to five; cash for the rest.'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': CASH
+  BOLL:
+    family: github
+    formula: 'GitHub repository rule (the legacy github-tqqq-repos SPEC 2), the author''s parameters: VOO-TQQQ switch: in SPY until QQQ closes at or under its 100-day lower Bollinger
+      band (2 sample deviations), then TQQQ until SPY loses more than 3% in two days.'
+    series: QQQSIM (signal), TQQQSIM (MED), SPYSIM, VIXCLS, NFCI, TLT leg
+    'off': SPY
+  SPX_TTR:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Trend Target Ribbon [BOSWaves]:
+      ALMA(34, 0.85, 6) of the close, 0.65 x 34-bar deviation, 3-bar slope over ATR(14) above 0.08; on while the state is +1.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_MLNN:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Machine Learning Neural Network
+      Engine: the script''s online 6-5-1 network with RMSprop and sine-seeded weights (deterministic, no seed needed), blended with a structural score, crisis detector and confirmations
+      (presets Balanced / Balanced); on while the model is long.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_FDCT:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Fractal Drift Continuity Trend:
+      hl2, fractal length 24, ATR 14, drift 3, threshold 0.18, protection 0.25, impulse 1.2 ATR; on while the state is +1.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_SO:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): TASC 2026.04 Synthetic Oscillator
+      (Ehlers), band 15 to 25; on while the oscillator is above 0 (blank for 200 bars).'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_WVF:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Overlay on the base: Williams
+      Vix Fix Bottoms and Tops (pd 22, BB 20 x 2, lb 50, ph 0.85, pl 1.01, ltLB 40, mtLB 14, str 3); a top event puts the latch outside, a bottom event inside, every change of the base
+      resets it.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_WVF_EXIT:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Like WVF with the top events
+      only.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_WVF_ENTRY:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Like WVF with the bottom events
+      only.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_TOPG:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Overlay on the base: Top G indicator
+      [BigBeluga] (length 150, ROC(8) over its 200-bar deviation beyond 2), strict top and bottom events as the latch of WVF.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_TOPG_EXIT:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Like TOPG with the top events
+      only.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_TOPG_ENTRY:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Like TOPG with the bottom events
+      only.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_VCP:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Overlay: the base is vetoed
+      while the Vol-Control Fund Positioning percentile (target 10%, max 150%, lag 2, 1,260 values, preset Blend of Four Designs) is 90 or more.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  SPX_DDC:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM): Overlay: the base is vetoed
+      while the Distribution Day Counter (a close down 0.2% or more on higher volume, 25-bar window, a 5% rally clears) is 5 or more.'
+    series: ^GSPC OHLCV (volume of the index), base the SPY SMA200 +-2% of SPYSIM
+    on_off: UPRO / IEF
+    'off': IEF
+  NDX_TTR:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Trend Target
+      Ribbon [BOSWaves]: ALMA(34, 0.85, 6) of the close, 0.65 x 34-bar deviation, 3-bar slope over ATR(14) above 0.08; on while the state is +1.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_MLNN:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Machine Learning
+      Neural Network Engine: the script''s online 6-5-1 network with RMSprop and sine-seeded weights (deterministic, no seed needed), blended with a structural score, crisis detector
+      and confirmations (presets Balanced / Balanced); on while the model is long.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_FDCT:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Fractal Drift
+      Continuity Trend: hl2, fractal length 24, ATR 14, drift 3, threshold 0.18, protection 0.25, impulse 1.2 ATR; on while the state is +1.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_SO:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): TASC 2026.04
+      Synthetic Oscillator (Ehlers), band 15 to 25; on while the oscillator is above 0 (blank for 200 bars).'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_WVF:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Overlay on the
+      base: Williams Vix Fix Bottoms and Tops (pd 22, BB 20 x 2, lb 50, ph 0.85, pl 1.01, ltLB 40, mtLB 14, str 3); a top event puts the latch outside, a bottom event inside, every change
+      of the base resets it.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_WVF_EXIT:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Like WVF with
+      the top events only.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_WVF_ENTRY:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Like WVF with
+      the bottom events only.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_TOPG:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Overlay on the
+      base: Top G indicator [BigBeluga] (length 150, ROC(8) over its 200-bar deviation beyond 2), strict top and bottom events as the latch of WVF.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_TOPG_EXIT:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Like TOPG with
+      the top events only.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_TOPG_ENTRY:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Like TOPG with
+      the bottom events only.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_VCP:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Overlay: the
+      base is vetoed while the Vol-Control Fund Positioning percentile (target 10%, max 150%, lag 2, 1,260 values, preset Blend of Four Designs) is 90 or more.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  NDX_DDC:
+    family: tradingview
+    formula: 'TradingView script at the Pine defaults, signal on the index price (^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM): Overlay: the
+      base is vetoed while the Distribution Day Counter (a close down 0.2% or more on higher volume, 25-bar window, a 5% rally clears) is 5 or more.'
+    series: ^NDX OHLCV (volume of QQQ, only from 1999-03-10), base the QQQ SMA200 +-2% of QQQSIM
+    on_off: TQQQ / IEF
+    'off': IEF
+  GEM_LETF:
+    family: taa
+    formula: 'TAA (the legacy taa-vs-sleeve SPEC 3): Global equity momentum, monthly: with the 12-month return of SPYSIM above CASHX''s, UPRO if it is at least VXUSSIM''s, otherwise
+      EFOX (`EFO?FROM=2009-06-04&PRIOR=(EFA?L=2&FB=(VXUSSIM?L=2))`, a 2x ex-US fund); otherwise IEF.'
+    series: SPYSIM, VXUSSIM, CASHX, EFOX, VWO chain, VBMFX
+    'off': IEF
+  DAA_CANARY:
+    family: taa
+    formula: 'TAA (the legacy taa-vs-sleeve SPEC 3): Keller and Keuning''s canaries VWO (EEM before its launch: `VWO?FROM=2005-03-10&PRIOR=EEM`) and VBMFX: b = how many have 13612W at
+      or below 0; UPRO 1 - b/2, IEF b/2; monthly.'
+    series: SPYSIM, VXUSSIM, CASHX, EFOX, VWO chain, VBMFX
+    'off': IEF
+  EWMAC3:
+    family: taa
+    formula: 'TAA (the legacy taa-vs-sleeve SPEC 3): Carver: EWMAC 16/64, 32/128, 64/256 on SPYSIM over blended volatility, scalars 4.10 / 2.79 / 1.91, cap 20, FDM 1.08, long-only, position
+      min(F/10, 1) with a buffer of 0.10; UPRO the position, IEF the rest.'
+    series: SPYSIM, VXUSSIM, CASHX, EFOX, VWO chain, VBMFX
+    'off': IEF
+  CARVER_VT:
+    family: taa
+    formula: 'TAA (the legacy taa-vs-sleeve SPEC 3): EWMAC3 with N_avg = 0.48 / (3 x 16 x volatility) and the buffer 0.10 x N_avg.'
+    series: SPYSIM, VXUSSIM, CASHX, EFOX, VWO chain, VBMFX
+    'off': IEF
+  CARVER_VA:
+    family: taa
+    formula: 'TAA (the legacy taa-vs-sleeve SPEC 3): CARVER_VT with Carver''s strategy 13 volatility attenuation (EWMA of 2 - 1.5 x the volatility quantile).'
+    series: SPYSIM, VXUSSIM, CASHX, EFOX, VWO chain, VBMFX
+    'off': IEF
+controls: 'not counted: LRS (QQQSIM above its SMA200 into TQQQ, cash off; the legacy''s control of the GitHub study), QQQ, TQQQ and UPRO held, SPY held; the base itself'
+base:
+  rule: 'SPY (SPYSIM, total return) against its SMA200 with a +-2% band: UPRO on, IEF off'
+  slice: 20% of the final portfolio
+  portfolio: 30 RSST / 15 JPFP / 35 GDE / 20 slice (study portfolio/000's FINAL, JPFP = RSST in the backtest), the slice holding the rule under test
+passes:
+  replication: 'each rule in its author''s convention against the number the legacy recorded for the author''s claim (`public_claims`): a vectorised engine, decided at t and held from
+    t + 1 + delay, no tax, the author''s cost, rebalanced daily to the target (the legacy''s simple engine) except Carlson, which goes through the ruler''s monthly rebalance before tax'
+  slice: 'ruler S: the rule at 100%, D+1, 5 bps a side, the 15% tax with the final liquidation, on MAIN, on the rule''s window and on the family''s long window; secondary, decides nothing'
+  portfolio: 'ruler P: the decision, on the rule''s window and on COMMON'
+  legacy: the legacy's own cells (slice alone and the 45 RSST / 35 GDE / 20 slice portfolio M1) beside the rebuilt ones, with no bar
+  robustness: costs 2x and 3x, D+0 and D+2, the eras 2000-09 and 2010-26, the entry dates 2003-01-02, 2010-01-04 and 2015-01-02, in ruler P on the rule's window
+windows:
+  MAIN:
+    from: '1999-12-31'
+    to: end
+    note: the ruler P decides on MAIN, as studies trend-sleeve/003 to trend-sleeve/007
+  rule:
+    definition: max(MAIN start, the first session whose target differs from the rule's pre-signal default); the base is cut to the same window
+    starts:
+      CARLSON: '2002-12-31'
+      CARLSON_EFFRX: '2002-12-31'
+      CARLSON_ZERO: '2002-12-31'
+      FS4_P0: '1999-12-31'
+      FS4_P1: '1999-12-31'
+      FS4_P2: '1999-12-31'
+      FS4_P3: '1999-12-31'
+      FS4_P4: '1999-12-31'
+      FS4_STAG: '1999-12-31'
+      FS4_DAILY: '1999-12-31'
+      TREND_W: '1999-12-31'
+      S12: '1999-12-31'
+      NOVIX: '1999-12-31'
+      NOCREDIT: '1999-12-31'
+      DEF_CASH: '1999-12-31'
+      DEF_IEF: '1999-12-31'
+      CAA_STD: '2007-02-28'
+      CAA_FULL: '2007-02-28'
+      CAA_NOCANARY: '2007-02-28'
+      CAA_NOCORR: '2007-02-28'
+      CAA_TOP3: '2007-02-28'
+      CAA_TOP5: '2007-02-28'
+      CAA_TR_ONLY: '2007-02-28'
+      CAA_UNLEV: '2007-02-28'
+      CAA_AUTHOR_STD: '2007-02-28'
+      GATE: '1999-12-31'
+      GATE_TLT: '1999-12-31'
+      GATE_VT: '1999-12-31'
+      BOT: '1999-12-31'
+      BOT_CB: '1999-12-31'
+      MED41: '1999-12-31'
+      MED44: '1999-12-31'
+      LRS_NFCI: '1999-12-31'
+      OURS_NFCI: '1999-12-31'
+      DIP: '1999-12-31'
+      BOLL: '1999-12-31'
+      SPX_TTR: '1999-12-31'
+      SPX_MLNN: '1999-12-31'
+      SPX_FDCT: '1999-12-31'
+      SPX_SO: '1999-12-31'
+      SPX_WVF: '1999-12-31'
+      SPX_WVF_EXIT: '1999-12-31'
+      SPX_WVF_ENTRY: '1999-12-31'
+      SPX_TOPG: '1999-12-31'
+      SPX_TOPG_EXIT: '1999-12-31'
+      SPX_TOPG_ENTRY: '1999-12-31'
+      SPX_VCP: '1999-12-31'
+      SPX_DDC: '1999-12-31'
+      NDX_TTR: '1999-12-31'
+      NDX_MLNN: '1999-12-31'
+      NDX_FDCT: '1999-12-31'
+      NDX_SO: '1999-12-31'
+      NDX_WVF: '1999-12-31'
+      NDX_WVF_EXIT: '1999-12-31'
+      NDX_WVF_ENTRY: '1999-12-31'
+      NDX_TOPG: '1999-12-31'
+      NDX_TOPG_EXIT: '1999-12-31'
+      NDX_TOPG_ENTRY: '1999-12-31'
+      NDX_VCP: '1999-12-31'
+      NDX_DDC: '1999-12-31'
+      GEM_LETF: '1999-12-31'
+      DAA_CANARY: '2004-05-28'
+      EWMAC3: '1999-12-31'
+      CARVER_VT: '1999-12-31'
+      CARVER_VA: '1999-12-31'
+  COMMON:
+    from: '2007-02-28'
+    to: end
+    note: the first session on which all 65 rules have decided (the chimeric rules, from their first month end); used for the single table, the PBO, the SPA and the ranking
+  long:
+    SPX_*: 1968-04-02 (the legacy's M3)
+    NDX_*: '1986-01-02'
+    GitHub rules: 1990-01-02 (the VIX series starts 1990-01-02)
+    GEM_LETF: '1971-01-29'
+    TAA rules: 1968-04-02 (GEM from its own start)
+  ERAS:
+    2000-09:
+    - '2000-01-01'
+    - '2009-12-31'
+    2010-26:
+    - '2010-01-01'
+    - null
+  entry_dates:
+  - '2003-01-02'
+  - '2010-01-04'
+  - '2015-01-02'
+  H5:
+    slice:
+    - '1971-01-29'
+    - '1987-12-31'
+    portfolio_from: '2015-01-02'
+  H6:
+    from_1968: '1968-04-02'
+    from_1988: '1988-01-04'
+  end: the last session the series share (2026-11-27)
+  ready_dates_measured:
+    CARLSON: '2002-12-31'
+    CARLSON_EFFRX: '2002-12-31'
+    CARLSON_ZERO: '2002-12-31'
+    FS4_P0: '1886-04-02'
+    FS4_P1: '1886-04-05'
+    FS4_P2: '1886-04-06'
+    FS4_P3: '1886-03-31'
+    FS4_P4: '1886-04-01'
+    FS4_STAG: '1886-03-31'
+    FS4_DAILY: '1886-03-31'
+    TREND_W: '1885-12-30'
+    S12: '1885-12-30'
+    NOVIX: '1886-03-31'
+    NOCREDIT: '1885-12-30'
+    DEF_CASH: '1886-03-31'
+    DEF_IEF: '1885-03-23'
+    CAA_STD: '2007-02-28'
+    CAA_FULL: '2007-02-28'
+    CAA_NOCANARY: '2007-02-28'
+    CAA_NOCORR: '2007-02-28'
+    CAA_TOP3: '2007-02-28'
+    CAA_TOP5: '2007-02-28'
+    CAA_TR_ONLY: '2007-02-28'
+    CAA_UNLEV: '2007-02-28'
+    CAA_AUTHOR_STD: '2007-02-28'
+    GATE: '1986-12-30'
+    GATE_TLT: '1986-01-02'
+    GATE_VT: '1986-12-30'
+    BOT: '1986-12-02'
+    BOT_CB: '1986-12-02'
+    MED41: '1987-03-30'
+    MED44: '1987-03-30'
+    LRS_NFCI: '1986-12-02'
+    OURS_NFCI: '1986-01-02'
+    DIP: '1987-01-21'
+    BOLL: '1986-08-05'
+    SPX_TTR: '1960-03-23'
+    SPX_MLNN: '1960-01-22'
+    SPX_FDCT: '1960-02-19'
+    SPX_SO: '1960-10-17'
+    SPX_WVF: '1885-12-30'
+    SPX_WVF_EXIT: '1885-12-30'
+    SPX_WVF_ENTRY: '1885-12-30'
+    SPX_TOPG: '1885-12-30'
+    SPX_TOPG_EXIT: '1885-12-30'
+    SPX_TOPG_ENTRY: '1885-12-30'
+    SPX_VCP: '1885-12-30'
+    SPX_DDC: '1885-12-30'
+    NDX_TTR: '1985-11-21'
+    NDX_MLNN: '1985-10-21'
+    NDX_FDCT: '1985-11-12'
+    NDX_SO: '1986-07-18'
+    NDX_WVF: '1986-09-17'
+    NDX_WVF_EXIT: '1987-01-07'
+    NDX_WVF_ENTRY: '1986-09-17'
+    NDX_TOPG: '1986-09-17'
+    NDX_TOPG_EXIT: '1987-01-07'
+    NDX_TOPG_ENTRY: '1986-09-17'
+    NDX_VCP: '1987-01-07'
+    NDX_DDC: '1987-01-07'
+    GEM_LETF: '1971-01-29'
+    DAA_CANARY: '2004-05-28'
+    EWMAC3: '1895-07-03'
+    CARVER_VT: '1895-07-03'
+    CARVER_VA: '1895-07-03'
+  ready_note: the first session whose target differs from the first row of the rule's own output (its pre-signal default); the four-signal rules and the overlays start to differ long
+    before 1999 because their trend votes need only 200 sessions of SPYSIM (from 1885); the credit vote of the four-signal rules is computable from 1987-01-05 and the VIX3M vote counts
+    as bullish before 2007-12-04 (as the author's code)
+execution:
+  base: decided at the close of t, the whole position switches at the close of t+1 (D+1), earning from t+2
+  robustness:
+  - D+0 (switch at the close of t)
+  - D+2
+  replication: 'the author''s own: same close or one session, per `public_claims`'
+costs:
+  base_bps: 5
+  stress:
+  - 2
+  - 3
+  per: side, on traded value
+  er: 'the stated expense ratio of each fund before its launch is taken off the simulation (the legs of study trend-sleeve/005''s `leg_levels`: UPRO 0.91, TQQQ 0.84, QLD 0.95, IEF 0.15,
+    ZROZ 0.15)'
+tax:
+  rate: 0.15
+  convention: Brazilian Law 14,754 as studies trend-sleeve/003 to trend-sleeve/011 model it, in USD, with the final liquidation (the deferred-sale convention of trend-sleeve/003)
+  replication: 'no tax (the authors''): the replication pass is before tax'
+decision_rule:
+  swap_only_if: A rule replaces the base slice only if, in ruler P from the first session it decides, after tax with the final liquidation, (i) P(CAGR above the base's) is at least 0.95
+    (paired stationary bootstrap of the monthly log-return difference), (ii) the gates pbo, walk_forward, bootstrap and cost_stress pass on the curve of the daily log-return difference
+    against the base before tax (the DSR is reported and is not required), and (iii) its maximum drawdown is not more than 2 points deeper than the base's. Otherwise the base stays.
+  thresholds:
+    p_cagr_min: 0.95
+    mdd_worse_max: 0.02
+    gates:
+    - pbo
+    - walk_forward
+    - bootstrap
+    - cost_stress
+  recommended_if_none: base
+  gates_computed_for: 'clauses (i) and (iii) are cheap and decide first: the seven gates are computed for every rule that passes both (it can swap only if the four required ones pass)
+    and for the rule with the best gap in each of the rule''s window and COMMON, whatever happens to (i) and (iii); a rule that fails (i) or (iii) cannot swap whatever its gates say,
+    which the summary records'
+  gates: the seven gates of `oq_tools.validation.gates.run_gates` with this study's `validation` block, on the daily log-return difference against the base before tax (5 bps); the PBO
+    over the base and the 65 rules on COMMON (CSCV, 16 blocks)
+tests:
+  difference: monthly log-return of the rule's after-tax curve less the base's; the gap in CAGR is exp(12 x the mean) - 1
+  bootstrap:
+    paths: 5000
+    mean_block_months: 12
+    kind: paired stationary bootstrap of the monthly difference, probability that the rule ends ahead
+  spa:
+    paths: 5000
+    mean_block_days: 21
+    kind: Hansen SPA, `oq_tools.validation.spa.reality_check`, on the 65 daily differences of the pre-tax curves in P on COMMON
+  pbo:
+    blocks: 16
+    kind: CSCV over the daily returns before tax, the base and the 65 rules on COMMON
+integrity:
+  FINAL_base_is_015:
+    study: portfolio/000-return-stacking-final-portfolio
+    cagr_key: portfolio.FINAL.headline_net.cagr
+    mdd_key: portfolio.FINAL.headline_net.max_drawdown
+    tolerance: 1.0e-06
+    note: the base in P on MAIN equals the final portfolio of study portfolio/000
+  S_base_is_017:
+    study: trend-sleeve/001-sleeve-verification
+    cagr_key: slice.SLICE_IEF.net.cagr
+    tolerance: 1.0e-06
+    note: the base alone on ruler S, MAIN, UPRO / IEF equals study trend-sleeve/001's slice
+  weights_sum: every target row of every rule sums to 1, to 1e-12 (asserted when the weights are built)
+  no_look_ahead: the target of every rule at t does not change when the inputs are cut at t (tests/test_rules.py on synthetic data; run.py repeats it on the market data for 20 random
+    cuts of 8 representative rules)
+  counts: 65 rules and the family counts of `rules.FAMILY_COUNTS`, asserted in `cells()`
+public_claims:
+  cells:
+  - id: carlson_gross
+    rule: CARLSON
+    engine: ruler
+    window:
+    - '2003-01-02'
+    - '2026-06-29'
+    delay: 1
+    cost_bps: 5
+    tax: false
+    published:
+      cagr: 0.1632
+      mdd: -0.252
+    source: carlson_orthogonal_alpha/REPORT.md:20 (Carlson primary gross)
+    legs: BTALSIM, QLDSIM, CASHX as the legacy
+  - id: fs4_phase_median
+    rule: FS4_P0..P4
+    engine: daily
+    window:
+    - '2010-02-11'
+    - '2026-05-18'
+    delay: 1
+    cost_bps: 5
+    tax: false
+    published:
+      cagr: 0.2939
+      note: median of the five phases' CAGR; the author's own numbers 32.96, 30.72, 23.87, 26.74, 29.39
+    source: four-signal-letf/SPEC.md:10-11 (the set of phases is compared, not phase 0)
+  - id: fs4_phase_best
+    rule: FS4_P0..P4
+    engine: daily
+    window:
+    - '2010-02-11'
+    - '2026-05-18'
+    delay: 1
+    cost_bps: 5
+    tax: false
+    published:
+      cagr: 0.3296
+      mdd: -0.4583
+      note: best phase's CAGR; the drawdown of that phase
+    source: four-signal-letf/SPEC.md:10-11 and :28-30
+  - id: upro_buy_hold
+    rule: UPRO held
+    engine: daily
+    window:
+    - '2010-02-11'
+    - '2026-05-18'
+    delay: 0
+    cost_bps: 0
+    tax: false
+    published:
+      cagr: 0.3078
+      mdd: -0.7682
+    source: four-signal-letf/SPEC.md:10
+  - id: caa_author_std
+    rule: CAA_AUTHOR_STD
+    engine: daily
+    window:
+    - '2007-02-28'
+    - '2026-06-30'
+    delay: 0
+    cost_bps: 0
+    tax: false
+    published:
+      cagr: 0.2595
+      mdd: -0.3284
+    source: chimeric-asset-allocation/SPEC.md:16 (the author's universe, same close, no cost)
+  - id: gate_long
+    rule: GATE
+    engine: daily
+    window:
+    - '1987-01-02'
+    - '2026-08-31'
+    delay: 0
+    cost_bps: 5
+    tax: false
+    cash: CASHX
+    published:
+      cagr: 0.3659
+      mdd: -0.4675
+    source: github-tqqq-repos/SPEC.md:85; RELATORIO.md:63 (only fits the same close, not the declared one-day lag)
+  - id: gate_real
+    rule: GATE
+    engine: daily
+    window:
+    - '2010-02-11'
+    - '2026-08-31'
+    delay: 0
+    cost_bps: 5
+    tax: false
+    cash: CASHX
+    published:
+      cagr: 0.432
+      mdd: -0.385
+    source: github-tqqq-repos/SPEC.md:86; RELATORIO.md:64
+  - id: gate_tlt
+    rule: GATE_TLT
+    engine: daily
+    window:
+    - '1987-01-02'
+    - '2026-08-31'
+    delay: 1
+    cost_bps: 5
+    tax: false
+    cash: CASHX
+    published:
+      cagr: 0.4095
+      mdd: -0.482
+    source: github-tqqq-repos/SPEC.md:87; RELATORIO.md:65 (the author rebuilds the Treasury from the 10-year yield)
+  - id: gate_vt
+    rule: GATE_VT
+    engine: daily
+    window:
+    - '1987-01-02'
+    - '2026-08-31'
+    delay: 1
+    cost_bps: 5
+    tax: false
+    cash: CASHX
+    published:
+      cagr: 0.1784
+      mdd: -0.2873
+    source: github-tqqq-repos/SPEC.md:88; RELATORIO.md:66
+  - id: lrs_networthcast
+    rule: LRS (QQQ above SMA200 into TQQQ / cash)
+    engine: daily
+    window:
+    - '2010-02-11'
+    - '2026-07-10'
+    delay: 0
+    cost_bps: 0
+    tax: false
+    cash_rate: 0.0
+    published:
+      cagr: 0.328
+      mdd: -0.559
+    source: github-tqqq-repos/SPEC.md:89; RELATORIO.md:59
+  - id: dip_davidwang
+    rule: DIP 1.04 / 0.97
+    engine: daily
+    window:
+    - '2000-01-03'
+    - '2025-12-31'
+    delay: 0
+    cost_bps: 10
+    tax: false
+    cash_rate: 0.0
+    published:
+      cagr: 0.1839
+      mdd: -0.6421
+    source: github-tqqq-repos/SPEC.md:90; RELATORIO.md:62 (the SMA recomputed on the author's slice from 2000-01-03)
+  - id: med41_original
+    rule: MED41 as published (over parks in SQQQ)
+    engine: daily
+    window:
+    - '2010-02-11'
+    - '2025-12-31'
+    delay: 0
+    cost_bps: 2
+    tax: false
+    cash_rate: 0.04
+    published:
+      cagr: 0.838
+      mdd: -0.6
+      note: the author's wealth of US$ 158.7 million from US$ 10 thousand, 83.8% a year
+    source: github-tqqq-repos/SPEC.md:91; RELATORIO.md:60
+  not_claimed: 'GEM and DAA have no published number the legacy recorded; the TradingView scripts publish none (the legacy ran no replication for them): the replication of those rules
+    is the test of their ports, in tests/test_rules.py'
+  tolerance:
+    cagr: 0.015
+    mdd: 0.03
+inventory:
+  studies:
+    faber_gtaa_benchmark:
+      rule: 'Faber''s GTAA: five assets (SPY, EFA, IEF, DBC, VNQ) each in its 1/5 sleeve while above its 10-month SMA, otherwise SHV; monthly, one-day lag'
+      source: Meb Faber, simple GTAA rule (title, year and SSRN id not recorded in the legacy)
+      window: 2007-01-31 to 2026-06-30
+      legacy:
+        cagr: 0.054024878549985944
+        mdd: -0.15004796055276357
+        sharpe: 0.6917291288561561
+        benchmark: 'equal-weight buy and hold: CAGR 0.06710320328511066, MDD -0.45744916263622776, Sharpe 0.5227585308833568'
+      killed_by: no gate of its own (benchmark_only, promotion_eligible false); the earlier 5-asset PBO 0.91 and the DSR p 0.0835 are cited, not rerun
+      n: 1
+      n_count: one configuration, faber_gtaa_5asset_sma10_cash
+      file: _archive/faber_gtaa_benchmark/results/summary.json:2-13,17-35; REPORT.md:14-18; SPEC.md:11-12
+    haa_hybrid_asset_allocation:
+      rule: 'HAA: rank the offensive assets by 13612U momentum; with TIP momentum at or below 0 hold the stronger of BIL or IEF, otherwise the top 4 at 1/4 each with non-positive ones
+        replaced by the stronger defensive'
+      source: Keller and Keuning, Hybrid Asset Allocation, SSRN 4346906
+      window: 2004-12-31 to 2026-06-12 (yfinance)
+      legacy:
+        cagr: 0.0939
+        mdd: -0.1519
+        sharpe: 0.858
+        benchmark: none recorded in the legacy report; the best CAGR of the screen is 15.58% with MDD -51.01%
+      killed_by: PBO 0.6309523809523809 against a gate under 0.5; every row also promotion_eligible false (yfinance-only data)
+      n: 11
+      n_count: the 11 rows of the results table (run.py sets n_trials = len(configs); a 12th configuration errored and is not counted)
+      file: _archive/haa_hybrid_asset_allocation/REPORT.md:17-39; SPEC.md:20-40; run.py:615
+    long_only_multi_asset_momentum:
+      rule: Nine momentum signals over 13 risk-on ETFs, top 5 at equal weight, negative-momentum slots to SHV or IEF, an optional protection cap
+      source: 'Zambrano and Rizzolo, Long-only multi-asset momentum: searching for absolute returns, SSRN 4199648, September 2022'
+      window: 2008-04-30 to 2026-06-29
+      legacy:
+        cagr: 0.07549679819930155
+        mdd: -0.10602790817513685
+        sharpe: 0.896845460328494
+        benchmark: 'SPY after tax: CAGR 0.10853510600680694, MDD -0.5148, Sharpe 0.616; 60/40: 7.86% / -33.24%'
+      killed_by: PBO 0.7341269841269841 against a gate under 0.5 (and a CAGR under SPY's)
+      n: 27
+      n_count: 3 correlation modes x (score with 2 thresholds + ensemble) x 3 protection levels = 27
+      file: _archive/long_only_multi_asset_momentum/SPEC.md:134-149; REPORT.md:22-53; results/summary.json:5,35-73
+    etf_dual_momentum:
+      rule: 'Antonacci''s dual momentum on B3 ETFs (BOVA11, SMAL11, IVVB11, IMAB11, B5P211, GOLD11): top 3 by 12-month return with CDI as the absolute hurdle'
+      source: Antonacci, Dual Momentum Investing, 2014
+      window: 2010-01-01 to 2025-12-31
+      legacy:
+        cagr: 0.1124
+        cagr_after_tax: 0.09757217359238446
+        mdd: -0.2632
+        sharpe: 0.191
+        benchmark: ^BVSP CAGR 0.05438568325960902, MDD -0.4863143185927996; CDI 9.91% a year
+      killed_by: '2 of 5 gates: walk-forward out-of-sample CAGR 9.72% against CDI 9.73%, timing MCPT p 0.0939 and the 3x cost stress below CDI'
+      n: 24
+      n_count: lookback {3, 6, 12} x top_k {2, 3} x hold {1, 3} x band {0, 1} = 24
+      file: _archive/etf-dual-momentum/REPORT.md:25-31,104-115; results/wf_battery.json:4,486-538
+    macro_momentum:
+      rule: Monthly volatility-targeted (10%) positions in SPY and IEF or TLT from the sign of the one-year change of five macro themes (growth, inflation, USD, 2-year yield, equity
+        sentiment)
+      source: Jordan Brooks, A Half Century of Macro Momentum, AQR, August 2017
+      window: 2007-04 to 2026-06
+      legacy:
+        cagr: 0.0174
+        mdd: -0.425
+        sharpe: 0.23
+        benchmark: SPY buy and hold 10.75% / -55.2% / 0.62; 60/40 8.36% / -31.4% / 0.76
+      killed_by: bootstrap 99.9% CI-low Sharpe above 0 fails for all 4 variants; the pre-registered one also fails the DSR
+      n: 4
+      n_count: long-short and long-flat on IEF and on TLT
+      file: _archive/macro_momentum/REPORT.md:6-32,52; README.md:33-123
+    trigger_strategy_hunt:
+      rule: 'Monthly 10y-3m Treasury spread: hold SPYSIM above +50 bps, cash or IEFSIM when it falls under the exit threshold after 1, 3 or 6 confirming months'
+      source: Estrella and Mishkin 1996
+      window: 1962-01-02 to 2026-05-08
+      legacy:
+        cagr: 0.10548684384582385
+        mdd: -0.5526786408264412
+        sharpe: 0.7312800618734779
+        benchmark: 'SPY after tax: CAGR 0.10352915081491054, MDD -0.5514127407707092, Sharpe 0.673415607892481'
+      killed_by: PBO 0.5079365079365079 against a gate under 0.5
+      n: 18
+      n_count: 1 entry x 3 exits x 3 confirmations x 2 defensives = 18
+      file: _archive/trigger_strategy_hunt/SPEC.md:39-79; REPORT.md:25-59; results/summary.json:4,13-69
+  families:
+  - family: Trend on the slice (average, band, confirmation)
+    status: no (anti-pattern 20)
+    n: 762,960 cells
+    source: rotation-band-overfit; taa-vs-sleeve/INVENTARIO.md:15
+  - family: Trend on the slice, 44 alternatives
+    status: only with new data
+    n: '44'
+    source: sleeve-final-verification; INVENTARIO.md:16
+  - family: Trend on the slice, overnight hunt
+    status: 'no'
+    n: 104 portfolios (174 rows)
+    source: the legacy overnight clone hunt; INVENTARIO.md:17
+  - family: Trend on Nasdaq and sector LETFs
+    status: only with a real out-of-sample
+    n: 23 alternatives and others
+    source: binary_signal_rotation_check and others; INVENTARIO.md:18
+  - family: QLD / TQQQ rules as the slice
+    status: 'no'
+    n: 4 rules
+    source: sleeve-vs-letf-rotation; INVENTARIO.md:19
+  - family: GitHub repositories
+    status: no (anti-pattern 21)
+    n: '11'
+    source: github-tqqq-repos (rebuilt here); INVENTARIO.md:20
+  - family: BTAL / QLD satellite
+    status: no (anti-pattern 22)
+    n: '1'
+    source: carlson-as-sleeve (rebuilt here); INVENTARIO.md:21
+  - family: LRS and old sweeps
+    status: 'no'
+    n: 1,552 LRS; 7,008; 122 to 136 million
+    source: lrs, lrs_robust, market-lab-lrs and others; INVENTARIO.md:22
+  - family: Keller HAA (TIP canary)
+    status: as a whole allocation, no
+    n: 8 variants + 11 configurations
+    source: chimeric-asset-allocation (rebuilt here), haa_hybrid_asset_allocation (PBO 0.63); INVENTARIO.md:23
+  - family: Keller BAA / VAA / double canary
+    status: as a whole allocation, no
+    n: BAA 1 configuration
+    source: return_stacked_core; INVENTARIO.md:24
+  - family: Keller DAA
+    status: open (never implemented)
+    n: '0'
+    source: cited only in docs; INVENTARIO.md:25 (rebuilt here as DAA_CANARY)
+  - family: Cross-asset momentum
+    status: 'no'
+    n: 27 configurations (Zambrano)
+    source: momentum_13612_universes (top 4 ETFs 9.94% against SPY 14.22%, PBO 0.504), long_only_multi_asset_momentum, faber_gtaa_benchmark; INVENTARIO.md:26
+  - family: GEM / dual momentum
+    status: 'GEM with LETFs on the slice: open (rebuilt here as GEM_LETF)'
+    n: 30 dual + 160 absolute = 944 rules
+    source: return_stacked_core, market-lab iteration 078, br/etf-dual-momentum (2 of 5 and 1 of 5 gates); INVENTARIO.md:27
+  - family: Dynamic leverage by volatility
+    status: no, as a binary signal x volatility
+    n: not stated
+    source: sleeve-final-verification and others; INVENTARIO.md:28
+  - family: Credit and macro
+    status: 'no'
+    n: yield curve 18 configurations
+    source: trigger_strategy_hunt (PBO 0.508), HYG / IEF PBO 0.90, macro_momentum (Sharpe 0.23); INVENTARIO.md:29
+  - family: VIX
+    status: none passes
+    n: VIXY 8 of 8 fail
+    source: nasdaq100 and others; INVENTARIO.md:30
+  - family: Seasonality
+    status: 'no'
+    n: not stated
+    source: letf_rotation_hunt iteration 003 and others; INVENTARIO.md:31
+  - family: Others
+    status: all dead ends
+    n: not stated
+    source: FINDINGS 13 to 19; INVENTARIO.md:32
+  note: 'The six studies are cited with the numbers the legacy recorded and are not rebuilt (their ledger row is below); the families are the table of the legacy INVENTARIO.md. The `binary_signal_rotation_check`
+    of study trend-sleeve/011 enters as a note: its 235 rows are already in the ledger through study trend-sleeve/011''s row of the legacy qld-tqqq rotation studies and are not counted
+    again.'
+credit_proxy: The store has no HY OAS before 2023-12-11 (the ICE withdrew the history; FRED serves about three years) and the legacy assembled it from third-party copies of the FRED
+  file, which is not done here. The four-signal credit vote reads Moody's Baa minus the 10-year Treasury (`BAA10Y`, FRED, daily since 1986-01-02), with the same rolling percentile. On
+  the stretch where both exist (2023-12-11 on) the run reports the day-by-day agreement of the vote between the proxy and the real HY OAS, with no bar. The proxy is declared in Caveats
+  and in What changed.
+bars:
+  h1:
+    cells_share_min: 0.75
+    cagr_tol: 0.015
+    mdd_tol: 0.03
+  h2:
+    ruler: P
+    window: rule
+    rules: 65
+  h3:
+    ruler: P
+    window: COMMON
+    median_gap_max: 0.0
+  h4:
+    ruler: P
+    window: COMMON
+    p_min: 0.05
+  h5:
+    slice_gap_min: 0.05
+    portfolio_gap_max: 0.0
+  h6:
+    gain_1968_min: 0.02
+    gain_1988_max: 0.02
+  h7:
+    mdd_worse_min: 0.1
+  h8:
+    cagr_gap_min: 0.005
+  tolerance_identity: 1.0e-06
+legacy_numbers:
+  h5:
+    gem_slice_1971_87_pp: 11.6
+    gem_portfolio_2015_pp: -1.9
+    source: taa-vs-sleeve/REPORT.md:86,93,126
+  h6:
+    topg_exit_drawdown_1987: -0.075
+    base_drawdown_1987_88: -0.78
+    source: tradingview-letf/REPORT.md:87-89
+  h7:
+    std_mdd: -0.385
+    nocanary_mdd: -0.543
+    source: chimeric-asset-allocation/REPORT.md:48,77
+  h8:
+    weekly_cost_pp: 1.02
+    source: four-signal-letf/REPORT.md:77,94
+validation:
+  pbo: {}
+  dsr:
+    family: leveraged-sleeve-signal
+    ledger_rows: 58
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  rulers:
+  - P
+  dsr_also_at_n:
+  - 65
+  series: the daily difference curve against the base before tax with 5 bps, as studies trend-sleeve/004 to trend-sleeve/011
+seed: 0
+benchmark: the base slice (SMA200 +-2% of SPY into UPRO / IEF) in the final portfolio; SPY and QQQ buy and hold in the relative lens
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception) and store.bars (^GSPC, ^NDX, QQQ with volume); the FRED series NFCI, BAA10Y
+    and BAMLH0A0HYM2 were synced for this study (`oq-data sync fred --symbols NFCI`, then BAA10Y and BAMLH0A0HYM2) and are read as `indicator`
+  tickers:
+  - SPYSIM
+  - QQQSIM
+  - TQQQSIM
+  - UPROSIM
+  - QLDSIM
+  - CASHX
+  - EFFRX
+  - BTALSIM
+  - TLTSIM
+  - VXUSSIM
+  - IEFSIM
+  - ZROZSIM
+  - VBMFX
+  chains:
+    note: a fund after its launch, the proxy before it, in the ticker syntax of oq_tools.core.tickers (`L` charges the financing EFFRX + 0.4% and 0.5% a year per point of leverage);
+      the store leaves the launch day itself empty and it is carried forward (a zero return that day)
+    caa:
+      UPRO: UPRO?FROM=2009-06-25&PRIOR=(SPY?L=3)
+      TQQQ: TQQQ?FROM=2010-02-11&PRIOR=(QQQ?L=3)
+      EURL: EURL?FROM=2014-01-22&PRIOR=(VGK?L=3)
+      EDC: EDC?FROM=2008-12-30&PRIOR=(EEM?L=3)
+      TNA: TNA?FROM=2008-11-19&PRIOR=(IWM?L=3)
+      ERX: ERX?FROM=2008-11-19&PRIOR=(XLE?L=3)
+      DIG: DIG?FROM=2007-02-01&PRIOR=(XLE?L=2)
+      UGL: UGL?FROM=2008-12-03&PRIOR=(GLD?L=2)
+      TMF: TMF?FROM=2009-04-16&PRIOR=(TLT?L=3)
+      EDV: EDV?FROM=2008-01-29&PRIOR=ZROZSIM
+      PDBC: PDBC?FROM=2014-11-07&PRIOR=DBC
+      BIL: BIL?FROM=2007-05-30&PRIOR=CASHX
+      SGOV: SGOV?FROM=2020-06-01&PRIOR=(BIL?FROM=2007-05-30&PRIOR=CASHX)
+    efox: EFO?FROM=2009-06-04&PRIOR=(EFA?L=2&FB=(VXUSSIM?L=2))
+    vwo: VWO?FROM=2005-03-10&PRIOR=EEM
+    underlyings_checked: VGK, EEM, IWM, DBC, XLE (IYE as the alternative for ERX), GLD, TLT, EFA, SPY, QQQ read through `load_prices`
+  synced:
+    NFCI:
+    - '1971-01-08'
+    - '2026-12-04'
+    BAA10Y:
+    - '1986-01-02'
+    - '2026-12-09'
+    BAMLH0A0HYM2:
+    - '2023-12-11'
+    - '2026-12-09'
+  series_dates:
+    SPYSIM:
+      first: '1885-03-20'
+      last: '2026-11-27'
+    QQQSIM:
+      first: '1986-01-02'
+      last: '2026-11-27'
+    TQQQSIM:
+      first: '1986-01-02'
+      last: '2026-11-27'
+    BTALSIM:
+      first: '2001-12-31'
+      last: '2026-11-27'
+    CASHX:
+      first: '1885-03-20'
+      last: '2026-11-27'
+    EFFRX:
+      first: '1885-03-20'
+      last: '2026-11-27'
+    TLTSIM:
+      first: '1962-01-02'
+      last: '2026-11-27'
+    VXUSSIM:
+      first: '1969-12-31'
+      last: '2026-11-27'
+    VBMFX:
+      first: '1986-12-11'
+      last: '2026-11-17'
+    VIXCLS:
+      first: '1990-01-02'
+      last: '2026-11-19'
+    VIX3M:
+      first: '2007-12-04'
+      last: '2026-11-27'
+    BAA10Y:
+      first: '1986-01-02'
+      last: '2026-12-09'
+    BAMLH0A0HYM2:
+      first: '2023-12-11'
+      last: '2026-12-09'
+    NFCI:
+      first: '1971-01-08'
+      last: '2026-12-04'
+    DGS30:
+      first: '1977-02-15'
+      last: '2026-11-27'
+    DGS20:
+      first: '1962-01-02'
+      last: '2026-11-27'
+    EFOX:
+      first: '1969-12-31'
+      last: '2026-11-30'
+    VWO:
+      first: '2003-04-14'
+      last: '2026-11-09'
+    ^GSPC:
+      first: '1960-01-04'
+      last: '2026-12-08'
+      volume_from: '1960-01-04'
+    ^NDX:
+      first: '1985-10-01'
+      last: '2026-12-08'
+      volume_from: '1999-03-10'
+  history: 'ETFs with bars: BTAL 2011-09-13, TIP 2003-12-05, VWO 2005-03-10, VBMFX 1986-12-11, EFA 2001-08-17, EFO 2009-06-04, VNQ 2004-09-29, DBC 2006-02-03, PDBC 2014-11-07, EEM 2003-04-14,
+    VGK 2005-03-10, BIL 2007-05-30, SGOV 2020-06-01, UGL 2008-12-03, EDV 2008-01-29, EURL 2014-01-22, EDC 2008-12-30, TNA 2008-11-19, ERX 2008-11-19, DIG 2007-02-01; simulations: SPYSIM,
+    UPROSIM, CASHX, EFFRX since 1885-03-20, QQQSIM, QLDSIM, TQQQSIM since 1986-01-02, IEFSIM, TLTSIM, ZROZSIM since 1962-01-02, BTALSIM since 2001-12-31, VXUSSIM since 1969-12-31, RSSTSIM
+    since 1999-12-31'
+  end: '2026-11-27'
+  slice_comes_from: studies return-stacking/004, portfolio/000, trend-sleeve/001 to trend-sleeve/007, loaded from their files, never copied and never edited
+origin_post: none
+legacy_paths:
+- quantlab studies/etf/carlson_orthogonal_alpha (SPEC.md, REPORT.md, run.py) and carlson-as-sleeve (SPEC.md, RELATORIO.md, src/carlson.py, src/as_sleeve.py)
+- quantlab studies/etf/four-signal-letf (SPEC.md, REPORT.md, src/four.py, src/macro.py, src/replicate.py)
+- quantlab studies/etf/chimeric-asset-allocation (SPEC.md, REPORT.md, src/caa.py, src/replicate.py)
+- quantlab studies/etf/github-tqqq-repos (SPEC.md, RELATORIO.md, REPORT.md, src/repo_rules.py, src/replicate.py, src/posthoc.py)
+- quantlab studies/etf/tradingview-letf (SPEC.md, REPORT.md, src/indicators.py, src/rules.py)
+- quantlab studies/etf/taa-vs-sleeve (SPEC.md, REPORT.md, RELATORIO.md, INVENTARIO.md, src/candidates.py)
+- quantlab studies/_archive/{faber_gtaa_benchmark, haa_hybrid_asset_allocation, long_only_multi_asset_momentum, etf-dual-momentum, macro_momentum, trigger_strategy_hunt} (read for the
+  inventory only)
+not_rebuilt:
+- 'The six dead TAA benchmarks: cited in `inventory` with the legacy''s numbers and a ledger row; no rebuild'
+- 'The legacy''s 5x5 neighbourhoods of the TradingView rules (SPX_TOPG, SPX_TOPG_EXIT), the 675-cell neighbourhood of MED41 and the GEM_SIG3X diagnostic: in the ledger as their own row,
+  not redone'
+- 'The HY OAS history assembled from third-party copies: the BAA10Y proxy replaces it (see `credit_proxy`)'
+- 'The TradingView readings of the indicators on the live charts (the legacy could not log in either): the ports are checked by hand-computed tests and causality, as the legacy''s amendment
+  of 2026-11-19'
+- 'The Carlson real-ETF overlap check and the stress years of the legacy''s own gates: the legacy''s gates are replaced by this study''s seven'
+- 'The binary_signal_rotation_check of study trend-sleeve/011: a note, its n already counted there'
+series: trend-sleeve

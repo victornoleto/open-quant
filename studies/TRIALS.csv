@@ -54,3 +54,6 @@ date,family,study,n_configs,source
 2026-12-10,leveraged-sleeve-signal,trend-sleeve/011-qld-tqqq-rotation,78,meta.yaml
 2026-12-10,leveraged-sleeve-signal,legacy technical_signal_vote_hunt (votes of technical signals; stages 1-3 GA and repairs),136784569,quantlab studies/_archive/technical_signal_vote_hunt REPORT.md (not rebuilt)
 2026-12-10,leveraged-sleeve-signal,legacy qld-tqqq rotation studies not rebuilt (post-close loop long horizon risk-off ath gate binary check sector),532,quantlab studies (not rebuilt)
+2026-12-10,leveraged-sleeve-signal,trend-sleeve/012-public-rules-vs-sleeve,65,meta.yaml
+2026-12-10,leveraged-sleeve-signal,legacy dead TAA benchmarks not rebuilt (Faber GTAA HAA long-only multi-asset momentum dual momentum macro momentum trigger hunt),85,quantlab studies/_archive (not rebuilt)
+2026-12-10,leveraged-sleeve-signal,legacy public-rule grids not rebuilt (GitHub MED41 neighbourhood TradingView TOPG neighbourhood GEM_SIG3X diagnostic),726,quantlab studies (not rebuilt)
