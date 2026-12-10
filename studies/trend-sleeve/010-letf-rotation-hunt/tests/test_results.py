@@ -54,6 +54,12 @@ def test_the_overfit_battery_and_the_deflated_sharpe():
     p = S["dsr"]["p_by_n"]
     assert p["n_hunt"] == pytest.approx(0.0603, abs=2e-3) and p["post_426"] == pytest.approx(0.0546, abs=2e-3) and p["n_family"] == pytest.approx(0.632, abs=0.01)
     assert p["n_rebuilt"] < 0.05 < p["n_hunt"] < p["n_trials"] < p["n_family"]
+    e = S["dsr"]["p_by_n_excess"]  # the registered metric (Sharpe in excess of CASHX): fails at every n
+    assert e["n_rebuilt"] == pytest.approx(0.117, abs=0.005) and e["n_family"] == pytest.approx(0.787, abs=0.01) and min(e.values()) > 0.05
+    t3b = S["search"]["t3b"]
+    assert t3b["rank"] == [33] and t3b["share_days_before_2010"] == pytest.approx(0.577, abs=0.005)
+    path = S["robustness"]["rows"]["t3d_ext_b_k2"]["path"]
+    assert path["d0_no_cost"] == pytest.approx(1.023, abs=2e-3) and path["d1_no_cost"] == pytest.approx(1.059, abs=2e-3) and path["d1_cost"] == pytest.approx(1.035, abs=2e-3)
 
 
 def test_the_relative_equity_and_the_qqq_benchmark():

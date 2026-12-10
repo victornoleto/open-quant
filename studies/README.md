@@ -78,7 +78,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### rotation
 
-- [trend-sleeve/010 · Five leveraged-ETF rotation families in one search: the winner of the post stays near the top and is not overfit by PBO, but the deflated Sharpe fails at the honest n, the 95% relative-equity bar misses by 0.003 points, and QQQ is a harder benchmark than SPY](trend-sleeve/010-letf-rotation-hunt/REPORT.md) — draft
+- [trend-sleeve/010 · Five leveraged-ETF rotation families in one search: the winner of the post stays near the top and is not overfit by PBO, but the deflated Sharpe fails at the honest n, the 95% relative-equity bar misses by 0.003 points, and QQQ is a harder benchmark than SPY only in CAGR, not in Sortino](trend-sleeve/010-letf-rotation-hunt/REPORT.md) — draft
 
 ## composer
 

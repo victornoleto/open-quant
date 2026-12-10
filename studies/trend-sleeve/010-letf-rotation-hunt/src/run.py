@@ -187,6 +187,9 @@ def search_block(cells: pd.DataFrame, Rm: np.ndarray, cfgs: list[R.Cfg], rc: np.
     out["anchors"] = {name: {"id": cid, "rank_sortino": rank(cid), "rank_sharpe": int((cells["S_main"] > row_of(cells, cid)["S_main"]).sum() + 1),
                              **pick(cells, cid, "main")} for name, cid in ANCH.items()}
     out["winner_rank_share"] = out["anchors"]["winner"]["rank_sortino"] / n
+    t3b = cells[cells["id"].str.startswith("t3b")]  # the VIX-managed one: ZROZ-only before VXX exists (2009-01-30 plus its warm-up)
+    out["t3b"] = {"ids": list(t3b["id"]), "SORTINO": [float(x) for x in t3b[col]], "rank": [rank(i) for i in t3b["id"]],
+                  "share_days_before_2010": float((pd.DatetimeIndex(w.dates) < pd.Timestamp("2010-02-01")).mean())}
     out["top10"] = [{"id": r["id"], "family": r["family"], **{k: _f(r[f"{k}_main"]) for k in ("CAGR", "S", "SORTINO", "MDD")}}
                     for _, r in cells.sort_values(col, ascending=False).head(10).iterrows()]
     out["family_stats"] = {f: {"n": int((cells.family == f).sum()), "best": _f(part[col].max()), "median": _f(part[col].median()), "worst": _f(part[col].min()),
@@ -223,10 +226,14 @@ def overfit_block(cells: pd.DataFrame, Rm: np.ndarray) -> tuple[dict, dict]:
     return out, p
 
 
-def dsr_block(rw: np.ndarray, dates: pd.DatetimeIndex, n_family: int) -> dict:
+def dsr_block(rw: np.ndarray, dates: pd.DatetimeIndex, n_family: int, rc: np.ndarray) -> dict:
+    # `p_by_n` is the DSR of the raw daily returns (what `run_gates` also reads: it takes an equity curve); `p_by_n_excess` is the
+    # registered metric (`meta.yaml` metrics.S: Sharpe in excess of CASHX), added after the first run (see the REPORT's Caveats).
     s = pd.Series(rw[1:], dates[1:])
+    se = pd.Series((rw - rc)[1:], dates[1:])
     ns = {"n_hunt": META["n_hunt"], "post_426": POST_N["gates"]["n_trials"], "n_trials": META["n_trials"], "n_rebuilt": 366, "n_family": n_family}
-    return {"p_by_n": {k: dsr(s, v)["p_value"] for k, v in ns.items()}, "n": ns, "sr_periodic": dsr(s, 2)["sr"], "post_p": POST_N["gates"]["dsr_p"]}
+    return {"p_by_n": {k: dsr(s, v)["p_value"] for k, v in ns.items()}, "p_by_n_excess": {k: dsr(se, v)["p_value"] for k, v in ns.items()}, "n": ns,
+            "sr_periodic": dsr(s, 2)["sr"], "sr_periodic_excess": dsr(se, 2)["sr"], "post_p": POST_N["gates"]["dsr_p"]}
 
 
 # ---- block: relative equity ---------------------------------------------------------------------------------------
@@ -337,6 +344,8 @@ def robustness_block(m: R.Market, cfgs: list[R.Cfg], cells: pd.DataFrame, w: R.W
                 row["turnover_per_year"] = E.turnover_per_year(W, Rm, w.i0, w.T, delay=1)
                 row["eras"] = {"e1": {"S": float(E.sharpe_excess(r[:b], rc[:b])), "SORTINO": float(E.sortino(r[:b])), "CAGR": float(E.cagr(r[:b], E.years_between(w.dates[:b])))},
                                "e2": {"S": float(E.sharpe_excess(r[b:], rc[b:])), "SORTINO": float(E.sortino(r[b:])), "CAGR": float(E.cagr(r[b:], E.years_between(w.dates[b:])))}}
+        if cid == WINNER:
+            row["path"] = {lab: float(E.sortino(E.net_returns(W, Rm, w.i0, w.T, delay=d, cost=c))) for lab, d, c in (("d0_no_cost", 0, 0.0), ("d1_no_cost", 1, 0.0), ("d1_cost", 1, COST))}
         out["rows"][cid] = row
     out["spy_eras"] = {"e1": {"S": float(E.sharpe_excess(spy[:b], rc[:b])), "SORTINO": float(E.sortino(spy[:b]))}, "e2": {"S": float(E.sharpe_excess(spy[b:], rc[b:])), "SORTINO": float(E.sortino(spy[b:]))}}
     out["qqq_eras"] = {"e1": {"S": float(E.sharpe_excess(qqq[:b], rc[:b])), "SORTINO": float(E.sortino(qqq[:b]))}, "e2": {"S": float(E.sharpe_excess(qqq[b:], rc[b:])), "SORTINO": float(E.sortino(qqq[b:]))}}
@@ -434,7 +443,7 @@ def run() -> tuple[dict, dict]:
     s["overfit"], p = overfit_block(cells, Rm)
     t0 = tick("overfit (PBO)", t0)
     rw = Rm[:, ids[WINNER]]
-    s["dsr"] = dsr_block(rw, wm.dates, n_family)
+    s["dsr"] = dsr_block(rw, wm.dates, n_family, rcm)
     rets = {name: Rm[:, ids[cid]] for name, cid in ANCH.items()}
     s["relative"] = relative_block(rets, spym, qqqm, wm.dates, rcm)
     t0 = tick("dsr and relative equity", t0)
