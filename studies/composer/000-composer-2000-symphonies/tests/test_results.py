@@ -47,7 +47,7 @@ def test_n_trials_family_and_ledger_are_the_registered_ones():
     rows = META["validation"]["dsr"]["ledger_rows"]
     assert trials.family_n("composer-catalog-decay", rows=rows) == 2699
     with open(trials.LEDGER, newline="") as fh:
-        mine = [r for r in csv.DictReader(fh) if r["family"] == "composer-catalog-decay"]
+        mine = [r for r in csv.DictReader(fh) if r["family"] == "composer-catalog-decay" and r["study"] == META["slug"]]  # later studies of the family add their own rows
     assert len(mine) == 1 and mine[0]["study"] == "composer/000-composer-2000-symphonies" and mine[0]["n_configs"] == "2699"
     g = SUMMARY["h8"]["best_before"]["gates"]["dsr"]
     assert g["n_trials_family"] == 2699 and g["family"] == "composer-catalog-decay"
