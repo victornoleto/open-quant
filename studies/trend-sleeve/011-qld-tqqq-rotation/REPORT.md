@@ -1,5 +1,5 @@
 ---
-title: "Post #49's 13 QLD/TQQQ rotation rules rebuilt: the table reproduces (14 of 15 rows), but a one-day delay costs 2 to 14 points a year, the next open is worse than either close, T-bills are the worst exit for every rule, and no rule passes the gates at the honest n"
+title: "Post #49's 13 QLD/TQQQ rotation rules rebuilt: the table reproduces (14 of 15 rows), but a one-day delay costs the rules that flip 2 to 14 points a year, the next open is worse than the same close for 11 of 13 rules, T-bills are the worst exit for every rule, and no rule passes the gates at the honest n"
 slug: trend-sleeve/011-qld-tqqq-rotation
 date: 2026-12-10
 status: draft
@@ -14,13 +14,13 @@ topics: [rotation, moving-average, vote, execution, next-open, exit-asset, weekl
 related: [trend-sleeve/010-letf-rotation-hunt, trend-sleeve/002-sleeve-exit-asset, trend-sleeve/009-lrs-fees-and-taxes]
 ---
 
-# Post #49's 13 QLD/TQQQ rotation rules rebuilt: the table reproduces (14 of 15 rows), but a one-day delay costs 2 to 14 points a year, the next open is worse than either close, T-bills are the worst exit for every rule, and no rule passes the gates at the honest n
+# Post #49's 13 QLD/TQQQ rotation rules rebuilt: the table reproduces (14 of 15 rows), but a one-day delay costs the rules that flip 2 to 14 points a year, the next open is worse than the same close for 11 of 13 rules, T-bills are the worst exit for every rule, and no rule passes the gates at the honest n
 
 **TL;DR**
 
 - **The post's table reproduces.** With the post's own formula (the signal of t-1 earns the return of t, no cost, the LRS1.20 scalar, 1986-01-03 to 2026-04-17) 14 of the 15 rows are within 1.5 points of CAGR and 0.05 of Sharpe (H1 passes; bar 13). The one outside is Rearm T35D60 (35.11% against 36.66%, -1.55 points). Octa Price K6 QLD matches to the third decimal of its Sortino (1.375).
 - **The order is not tradeable at the close of the same day, and a one-day delay is not free.** Decided at the close and traded at the next close with 5 bps a side (`main`, 1988 to 2026, the investable LRS1.20), Quad Risk K2 makes 23.30% a year against 25.31% at the same close (-2.01 points), the three Rearm 2.9 to 3.6, Octa K6 QLD 8.6 and Octa K6 TQQQ 14.1 (it trades 21.6 times a year). The median loss over the 13 rules is 2.014 points against a bar of 2.0 (H2 fails by 0.014); the LRS rules gain 0.2 to 1.0 from the delay.
-- **The next open is worse than the same close and, for 11 of 13 rules, than the next close.** On the real funds (2010-02-11 to 2026-11-27) Quad Risk K2 makes 24.34% at the same close, 19.21% at the next open and 21.65% at the next close; the gap of -5.12 points misses the 1.0 bar (H3 fails; the open beats the next close for 2 rules, bar 7). The real QLD earned 21.5% a year overnight and 7.5% inside the session over those years.
+- **The next open is worse than the same close and than the next close for 11 of 13 rules** (the exceptions are the two Quint rules for the same close and LRS SSO and UPRO for the next close). On the real funds (2010-02-11 to 2026-11-27) Quad Risk K2 makes 24.34% at the same close, 19.21% at the next open and 21.65% at the next close; the gap of -5.12 points misses the 1.0 bar (H3 fails; the open beats the next close for 2 rules, bar 7). The real QLD earned 21.5% a year overnight and 7.5% inside the session over those years (a diagnostic added after the run).
 - **T-bills are the worst exit for all 7 on/off rules, ZROZ is not the best for most.** ZROZ has the best Sortino for 2 of 7 rules (bar 5), QQQ itself without leverage for 5; IEF beats T-bills for 7 of 7 (H4b passes); managed futures (KMLM) are below IEF for only 2 of 7 (bar 5): H4 fails on (a) and (c). For Quad Risk K2 the order of the exits across the eras 1988-2009 and 2010-2026 is slightly inverted (Spearman -0.25; bar 0.5: H5 fails).
 - **No rule passes the five required gates at the honest n.** The deflated Sharpe p is 0.855 for Quad Risk K2 at the family's 138,394,334 trials (0.0124 on raw returns and 0.0405 on the excess Sharpe at the 78 configurations of this study); PBO is 0.298 over the 78 columns and walk-forward, bootstrap and cost stress pass, but DSR fails for all four series (H8 passes as registered). Quint K3 TQQQ is a regime rule: Sortino 0.33 in 1988-2009 and 1.34 in 2010-2026 (H7 passes). A weekly check loses 3.75 points of CAGR for Quad Risk K2 (H9 fails).
 
@@ -30,7 +30,7 @@ Post #49 (2026-05-13) is the author's third LETF post and the one he most wanted
 
 ## Data & method
 
-- **Data.** `oq_data.store` through `load_prices` (total return): the simulated series `QQQSIM`, `QLDSIM`, `TQQQSIM`, `SPYSIM`, `SSOSIM`, `UPROSIM`, `ZROZSIM`, `TLTSIM`, `IEFSIM`, `GLDSIM`, `KMLMSIM` and `CASHX`; the real `QLD`, `TQQQ`, `ZROZ`, `SSO` and `UPRO` for the pass `real`; the PTAX for the tax. Every real fund has a bar with an open from 2009-06-25 to 2026-11-27 or earlier (QLD and SSO from 2006-06-21, UPRO 2009-06-25, ZROZ 2009-11-04, TQQQ 2010-02-11). Nothing was synced.
+- **Data.** `oq_data.store` through `load_prices` (total return): the simulated series `QQQSIM`, `QLDSIM`, `TQQQSIM`, `SPYSIM`, `SSOSIM`, `UPROSIM`, `ZROZSIM`, `TLTSIM`, `IEFSIM`, `GLDSIM`, `KMLMSIM` and `CASHX`; the real `QLD`, `TQQQ`, `ZROZ`, `SSO` and `UPRO` for the pass `real`; the PTAX for the tax. Bars with an open start on 2006-06-21 (QLD, SSO), 2009-06-25 (UPRO), 2009-11-04 (ZROZ) and 2010-02-11 (TQQQ), and end on 2026-11-27. Nothing was synced.
 - **The 13 rules.** Quad Risk K2 (QLD in, ZROZ out): 2 of 4 votes on the QLD (price above SMA250, above SMA100, 21-day volatility below 40%, AR(1) of 30 returns above 0). Octa Price K6 (QLD or TQQQ in): 6 of 8 votes on QQQ (price above SMA10, EMA200, SMA250, EMA250, ROC20, ROC60 and ROC120 above 0, RSI14 above 50). Quint TrendMomVol K3 (QLD or TQQQ in): 3 of 5 votes on QQQ (SMA100 above SMA250, ROC10 and ROC120 above 0, stochastic RSI14 above 50, the percentile of the 21-day volatility below 0.70). Rearm T{t}D{d} (T35D60, T20D90, T20D120): the Quad K2 shell, and after at least t sessions off the turn to on opens a window of d sessions in TQQQ in place of QLD. Quint Overlay: Rearm T35D60 where the Quint vote also swaps QLD for TQQQ. LRS SSO, UPRO, QLD and TQQQ: the fund while SPY (or QQQ) is above its SMA200, T-bills otherwise. A vote still warming up keeps the rule off.
 - **LRS1.20 and the override** (the formula the commenters asked for). In the post's code the on leg of every Rearm rule is multiplied by 1.20 on every on day, not only in the window, so the exposure is 120% of QLD (or of TQQQ in the window). When the 60-day volatility of ZROZ is above its 70th percentile of the last 1260 sessions the off leg goes to T-bills instead of ZROZ and, with the rule on, 25% of the on leg also goes to T-bills (90% of QLD or TQQQ and 25% of T-bills in the code's weights, summing to 1.15). `core.sim` allows no weight sum above 1 (no margin), so `main` and `real` hold an investable version: a QLD day is 60% QLD + 40% TQQQ (2.4x, close to 1.2 x 2x), a day of the TQQQ window is 100% TQQQ (3.6x does not exist in a fund), and with the hot volatility 25% T-bills and 75% of that mix. Only the pass `parity` uses the scalar 1.20, by the formula `ret_t = sum of w(t-1) r(t)` (checked against `core.sim` to 4e-16 on the binary rules).
 - **Three passes.** `parity`: the post's formula, no cost, 1986-01-03 to 2026-04-17, the indicators computed on the frame the post's panel uses (it starts 1986-01-02; the registration says so). `main`: decide at the close of t and trade at the close of t+1 (D+1), 5 bps a side, 1988-01-04 to 2026-11-27 (9,800 sessions; every signal is ready and `KMLMSIM` exists), the indicators computed on the whole history, the investable LRS1.20. `real`: the real funds with the signals on the simulated series, 2010-02-11 to 2026-11-27 (4,225 sessions).
@@ -97,7 +97,7 @@ The two benchmarks, LRS UPRO and Octa K6 QLD reproduce to within 0.3 points of C
 | SPY B&H | | 11.25% | | | 0.873 | -55.14% | |
 | QQQ B&H | | 14.53% | | | 0.880 | -82.97% | |
 
-Quad Risk K2, the Rearm rules and the Quint Overlay lose 2 to 3.6 points to the delay; Octa K6 loses 8.6 (QLD) and 14.1 (TQQQ), the rules that flip most (21.6 trades a year), and an additional session (D+2) takes the TQQQ version to 14.30%. The Quint rules lose only 0.9 to 1.0 to the delay, and one more session (D+2) gives them 1.3 to 1.6 back over D+1; the LRS rules gain 0.2 to 1.0 from D+1. The five-basis-point cost is a minor part for Quad K2 (24.48% at D+1 without cost against 23.30%); at 2 and 3 times the cost Quad K2 makes 22.13% and 20.96%. Part of the post-to-main gap is the window and not the delay: Quad Risk K2 at the same close and without cost makes 30.25% in the post's window and 26.52% from 1988 (the 1986-87 start of the post's window is gone).
+Quad Risk K2, the Rearm rules and the Quint Overlay lose 2 to 3.6 points to the delay; Octa K6 loses 8.6 (QLD) and 14.1 (TQQQ) and trades 21.6 times a year (only the Quint Overlay trades more, 22.2, and loses 3.5), and an additional session (D+2) takes the TQQQ version to 14.30%. The Quint rules lose only 0.9 to 1.0 to the delay, and one more session (D+2) gives them 1.3 to 1.6 back over D+1; the LRS rules gain 0.2 to 1.0 from D+1. The five-basis-point cost is a minor part for Quad K2 (24.48% at D+1 without cost against 23.30%); at 2 and 3 times the cost Quad K2 makes 22.13% and 20.96%. Part of the post-to-main gap is the window and not the delay: Quad Risk K2 at the same close and without cost makes 30.25% in the post's window and 26.52% from 1988; the two windows differ at both ends (the 1986-87 start is gone and the last 7 months, including the last 3 at -20.5%, are in) and use different indicator frames, so the 3.7 points are not split between them.
 
 The rule that comes out ahead in `main` is not the post's: by Sortino at D+1 the order is Quad Risk K2 (1.015), the Rearm T20D90, T20D120 and T35D60, the Quint Overlay and Octa K6 QLD (0.870), with the buy-and-hold of QQQ at 0.880 and SPY 0.873. Octa K6 QLD, first in the post (1.375), is sixth of 13 (H6: Spearman 0.751 with the post's Sortino, bar 0.8; the post's order in the parity pass has a Spearman of 0.999).
 
@@ -125,7 +125,7 @@ The rule that comes out ahead in `main` is not the post's: by Sortino at D+1 the
 
 The next open is below the same close for 11 of the 13 rules (the exceptions are the two Quint rules, +0.4 and +0.7) and below the next close for 11 (the exceptions: LRS SSO and UPRO, by 0.5 and 0.7). H3 fails on both parts: Quad Risk K2 is 5.12 points away from its D+0 and the open beats the next close for 2 rules, not 7.
 
-The funds' own returns are concentrated in the night. Over the real window QLD earned 21.5% a year between the close and the next open and 7.5% inside the session (total 30.6%); TQQQ 33.2% and 4.1%; SSO 15.4% and 6.2%; UPRO 21.3% and 6.2%; ZROZ 0.2% and 2.0%. A rule that switches on at the next open misses the night that a close order would have caught, and one that switches off at the open sits through the night: this is consistent with the pattern above and was not tested separately. The Quint rules are the opposite case: they do better at the next close than at the next open, by 7.6 points (QLD) and 12.0 (TQQQ), and better at either than at the same close in the real window.
+The funds' own returns are concentrated in the night. Over the real window QLD earned 21.5% a year between the close and the next open and 7.5% inside the session (total 30.6%); TQQQ 33.2% and 4.1%; SSO 15.4% and 6.2%; UPRO 21.3% and 6.2%; ZROZ 0.2% and 2.0%. A rule that switches on at the next open misses the night that a close order would have caught, and one that switches off at the open sits through the night: this fits the gap between the open and the same close, not the gap between the open and the next close, and it was not tested separately (the overnight block was added after the run). The Quint rules are the opposite case: they do better at the next close than at the next open, by 7.6 points (QLD) and 12.0 (TQQQ), and better at either than at the same close in the real window.
 
 ![CAGR by execution mode](assets/fig02-execution-gap.png)
 
@@ -144,7 +144,7 @@ Sortino of the 7 on/off rules over the 7 exits (pass `main`, D+1, 5 bps, 1988 to
 | LRS TQQQ | 0.799 | 0.769 | 0.768 | 0.711 | 0.775 | 0.830 | 0.789 | QQQ 1x | CASHX |
 
 - **T-bills are the worst exit for all 7 rules** (7 of 7 in last place), as in `trend-sleeve/002`, where T-bills were the worst exit of the 20% slice. IEF is at or above T-bills for all 7 (H4b passes). The post tested only ZROZ: it holds for Quad K2 and Octa K6 QLD, where ZROZ is first, and not for the other five rules, where the unlevered QQQ is first.
-- **ZROZ is first for 2 of the 7 rules** (bar 5: H4a fails). **KMLM is not above IEF for only 2 of 7** (bar 5: H4c fails): where `trend-sleeve/002` found that managed futures do not take the seat of IEF on the sleeve, here (the store's simulated KMLM, 1988 on, on a rule that is in equities half the time or less) the KMLM beats IEF in Sortino for 5 of 7 rules, by 0.015 to 0.024 (the two where it does not are Quad Risk K2, 0.930 against 0.933, and Octa K6 QLD, 0.759 against 0.764). The two studies ask different things: `002` is a 20% slice in a portfolio with an SPA bar, this is a rule that holds 100% of one asset or the other.
+- **ZROZ is first for 2 of the 7 rules** (bar 5: H4a fails). **KMLM is not above IEF for only 2 of 7** (bar 5: H4c fails): where `trend-sleeve/002` found that managed futures do not take the seat of IEF on the sleeve, here (the store's simulated KMLM, 1988 on) the KMLM beats IEF in Sortino for 5 of 7 rules, by 0.006 to 0.024 (the two where it does not are Quad Risk K2, 0.930 against 0.933, and Octa K6 QLD, 0.759 against 0.764). The two studies ask different things: `002` is a 20% slice in a portfolio with an SPA bar, this is a rule that holds 100% of one asset or the other.
 - **The order is not stable across eras** (H5): for Quad Risk K2 the best exit is ZROZ in 1988-2009 (Sortino 1.060) and QQQ 1x in 2010-2026 (1.143, with GLD 1.085 second); the Spearman of the two orders is -0.25. None of the 7 rules reaches 0.5 (Spearman between -0.46 and 0.46): ZROZ is first in the first era for 5 of 7 and gold or QQQ 1x in the second for all 7, the legacy's line that "ZROZ leads the long history, gold the recent". For Quad K2 the cash exit is the worst in both eras (0.762 and 0.930).
 
 | exit (Quad Risk K2) | Sortino 1988-2009 | Sortino 2010-2026 | CAGR 1988-2009 | CAGR 2010-2026 |
@@ -179,7 +179,7 @@ Sortino of the 7 on/off rules over the 7 exits (pass `main`, D+1, 5 bps, 1988 to
 | LRS QLD | 17.94% | 17.59% | 0.35 | 6.8 | 3.1 |
 | LRS TQQQ | 20.18% | 19.40% | 0.78 | 6.8 | 3.1 |
 
-Checking once a week halves the trades (Quad K2 0.42 of the daily, so the trades half of H9 passes) but costs 3.75 points of CAGR for Quad K2 (bar 1.0: H9 fails), 2.6 to 3.1 for the Rearm rules and the Overlay, and about nothing for LRS. The Quint rules improve by 2.7 to 2.8 points, in line with their better result with a delay. The trades a year the comment [16] asked for: 9.6 (Quad K2), 13.7 to 13.9 (Rearm), 21.6 (Octa K6), 22.2 (Overlay), 18.7 (Quint K3), 6.1 to 6.8 (LRS), measured as sessions on which the target moved.
+Checking once a week halves the trades (Quad K2 0.42 of the daily, so the trades half of H9 passes) but costs 3.75 points of CAGR for Quad K2 (bar 1.0: H9 fails), 2.6 to 3.1 for the Rearm rules and the Overlay, and 0.8 or less for LRS (LRS SSO and UPRO about nothing). The Quint rules improve by 2.7 to 2.8 points, the opposite sign; in `main` they lose 0.9 to 1.0 to a one-day delay, so the weekly gain is not the delay's. The trades a year the comment [16] asked for: 9.6 (Quad K2), 13.7 to 13.9 (Rearm), 21.6 (Octa K6), 22.2 (Overlay), 18.7 (Quint K3), 6.1 to 6.8 (LRS), measured as sessions on which the target moved.
 
 ![CAGR with the daily and the weekly check](assets/fig05-weekly-vs-daily.png)
 
@@ -236,7 +236,7 @@ Against QQQ buy-and-hold and SPY (pass `main`, D+1, 1988-2026, days after the fi
 | LRS TQQQ | 71.94% | 89.63% | 6.59 | 75.41% | 94.24% | 20.31 |
 | 46-week high gate | 96.95% | 99.42% | 21.11 | 95.32% | 100.00% | 65.07 |
 
-The rules that beat QQQ by a margin that lasts are Quad Risk K2 (above QQQ on 99.16% of the days and in 96.83% of the 10-year windows) and the three Rearm rules (about 97% of the days, 86% to 92% of the windows). Octa K6 beats QQQ on about 69% of the days only; Quint K3 QLD and LRS SSO end below QQQ (final ratio 0.83 and 0.53), and Quint K3 TQQQ ends 1.64 times ahead while being above QQQ on only 10.78% of the days. The comment [8] (a -55% drawdown, the same as SPY): Quad K2's maximum drawdown is -58.7% and the Rearm rules' -57.2% (SPY -55.1%, QQQ -83.0%); the longest time under water is 3.9 years for Quad K2, 5.7 for Rearm T35D60, 6.6 for SPY and 14.9 for QQQ.
+The rules that beat QQQ by a margin that lasts are Quad Risk K2 (above QQQ on 99.16% of the days and in 96.83% of the 10-year windows), the three Rearm rules (about 97% of the days, 86% to 92% of the windows), the Quint Overlay (96.39%, 89.91%) and the 46-week high gate (96.95%, 99.42%). Octa K6 beats QQQ on about 69% of the days only; Quint K3 QLD and LRS SSO end below QQQ (final ratio 0.83 and 0.53), and Quint K3 TQQQ ends 1.64 times ahead while being above QQQ on only 10.78% of the days. The comment [8] (a -55% drawdown, the same as SPY): Quad K2's maximum drawdown is -58.7% and the Rearm rules' -57.2% (SPY -55.1%, QQQ -83.0%); the longest time under water is 3.9 years for Quad K2, 5.7 for Rearm T35D60, 6.6 for SPY and 14.9 for QQQ.
 
 ![Drawdown from the running high](assets/fig06-drawdowns.png)
 
@@ -266,7 +266,7 @@ The 13 rules and the two benchmarks through `core.sim` with Law 14,754 (15%, the
 | SPY B&H | 11.25% | 10.79% | 0 |
 | QQQ B&H | 14.53% | 14.05% | 0 |
 
-Tax takes 1.8 to 3.3 points a year from the rotations and 0.5 from the buy-and-holds, which keeps the order: Quad Risk K2 (20.32%) and the Rearm rules (21.7% to 22.6%) stay ahead of QQQ (14.05%). The tax of the LRS family and the regimes of the US are in `trend-sleeve/009`.
+Tax takes 1.8 to 3.3 points a year from the rotations and 0.5 from the buy-and-holds, which keeps the rotations that led ahead of QQQ: Quad Risk K2 (20.32%) and the Rearm rules (21.7% to 22.6%) against QQQ (14.05%). It does change one pair: LRS SSO falls just below SPY after tax (10.74% against 10.79%). The tax of the LRS family and the regimes of the US are in `trend-sleeve/009`.
 
 ## Gates and the deflated Sharpe
 
@@ -278,6 +278,15 @@ The five required gates for the four series of the decision (pass `main`, D+1, b
 | Rearm T35D60 | 0.298, pass | p 0.859, fail | pass | pass | pass | fail |
 | Rearm T20D120 | 0.298, pass | p 0.852, fail | pass | pass | pass | fail |
 | Octa Price K6 TQQQ | 0.298, pass | p 0.969, fail | pass | pass | pass | fail |
+
+The deflated Sharpe p-values (smaller is better; the gate wants 0.05 or less):
+
+| series | p raw, n = 78 | p raw, family n | p raw, vote-hunt n | p excess, n = 78 | p excess, family n | p excess, vote-hunt n |
+|---|---:|---:|---:|---:|---:|---:|
+| Quad Risk K2 | 0.0124 | 0.8554 | 0.8549 | 0.0405 | 0.9408 | 0.9406 |
+| Rearm T35D60 | 0.0133 | 0.8594 | 0.8590 | 0.0387 | 0.9373 | 0.9370 |
+| Rearm T20D120 | 0.0122 | 0.8524 | 0.8519 | 0.0347 | 0.9311 | 0.9308 |
+| Octa Price K6 TQQQ | 0.0731 | 0.9686 | 0.9684 | 0.1436 | 0.9878 | 0.9877 |
 
 Everything passes except the deflated Sharpe, and it fails by a wide margin: the p of the raw daily returns of Quad Risk K2 is 0.0124 at the 78 configurations of this study, 0.855 at the 136,784,569 combinations of the vote hunt and 0.855 at the n of the family. The registered metric (the Sharpe in excess of T-bills) gives 0.0405 at 78, 0.9406 at the vote hunt's n and 0.9408 at the family's n. The post said DSR and PBO failed; here PBO passes (0.298, over the 78 columns of this study and not over the 136 million) and DSR fails when the vote hunt is counted. The expected power of the gates at that n is about 0 (the table's floor, not an exact zero). The monitoring gates, which are not required: the last 12 months are -17.2% and the last 3 months -20.5% for Quad Risk K2.
 
@@ -298,27 +307,15 @@ Everything passes except the deflated Sharpe, and it fails by a wide margin: the
 | LRS UPRO | 15.25% | 15.95% | 14.56% | 13.86% | 0.657 | 0.689 | 6.0 |
 | LRS QLD | 17.94% | 18.74% | 17.14% | 16.35% | 0.703 | 0.797 | 10.9 |
 | LRS TQQQ | 20.18% | 20.99% | 19.36% | 18.56% | 0.671 | 0.786 | 14.4 |
-| series | pbo | dsr | walk_forward | bootstrap | cost_stress | all five |
-| --- | --- | --- | --- | --- | --- | --- |
-| Quad Risk K2 | pass | fail | pass | pass | pass | fail |
-| Rearm T35D60 | pass | fail | pass | pass | pass | fail |
-| Rearm T20D120 | pass | fail | pass | pass | pass | fail |
-| Octa Price K6 TQQQ | pass | fail | pass | pass | pass | fail |
-| series | p raw n_78 | p raw n_family | p raw n_vote_hunt | p excess n_78 | p excess n_family | p excess n_vote_hunt |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Quad Risk K2 | 0.0124 | 0.8554 | 0.8549 | 0.0405 | 0.9408 | 0.9406 |
-| Rearm T35D60 | 0.0133 | 0.8594 | 0.8590 | 0.0387 | 0.9373 | 0.9370 |
-| Rearm T20D120 | 0.0122 | 0.8524 | 0.8519 | 0.0347 | 0.9311 | 0.9308 |
-| Octa Price K6 TQQQ | 0.0731 | 0.9686 | 0.9684 | 0.1436 | 0.9878 | 0.9877 |
 
-At 3 times the cost, five rules fall below QQQ's 14.53%: Octa K6 QLD, both Quint rules, LRS SSO and LRS UPRO. The eras and the extra session (D+2) are in the tables above.
+At 3 times the cost, five rules are below QQQ's 14.53%: Quint K3 QLD and LRS SSO already were at the base cost, and Octa K6 QLD, Quint K3 TQQQ and LRS UPRO join them. The eras and the extra session (D+2) are in the tables above.
 
 ## What changed vs the original post
 
 | | Post #49 | Here | Why |
 |---|---|---|---|
-| Execution | the signal of t-1 earns the return of t, same close, no cost | D+1 with 5 bps a side in `main`; the same close, the next open and the next close in `real` | the post's convention needs a closing-auction order; a delay costs 2.0 to 14.1 points a year for the rules that flip |
-| Window | 1986-01-03 to 2026-04-17 | 1988-01-04 to 2026-11-27 for `main`; the post's window in `parity`; 2010-02-11 for `real` | every signal is ready and `KMLMSIM` exists from 1988; the 1986-87 start was worth 3.7 points for Quad K2 |
+| Execution | the signal of t-1 earns the return of t, same close, no cost | D+1 with 5 bps a side in `main`; the same close, the next open and the next close in `real` | the post's convention needs a closing-auction order; a delay costs 2.0 to 14.1 points a year for Quad K2, Octa K6 and the Rearm rules, 0.9 to 1.0 for Quint, and nothing for LRS |
+| Window | 1986-01-03 to 2026-04-17 | 1988-01-04 to 2026-11-27 for `main`; the post's window in `parity`; 2010-02-11 for `real` | every signal is ready and `KMLMSIM` exists from 1988; Quad K2 at the same close without cost is 3.7 points lower from 1988 (the windows differ at both ends) |
 | LRS1.20 | the on leg x 1.20 on every on day, summing to 1.20 (or 1.15 with the override) | 60% QLD + 40% TQQQ (a QLD day), 100% TQQQ in the window, with the same override | `core.sim` allows no weight sum above 1; a 3.6x fund does not exist |
 | Signal source | Quad K2 and the Rearm rules read the QLD (40% volatility cap); the Octa and Quint votes read QQQ | the same, plus a check with QQQ and a 20% cap (the legacy long-horizon study's choice): 0.04 to 0.09 of Sortino lower | the rules as registered; the check is a robustness cell |
 | Exit | ZROZ only | 7 exits; T-bills worst for all 7 rules, QQQ 1x best for 5 | comment 2 asked for T-bills |
@@ -333,7 +330,7 @@ The commenters' points: [2] (only ZROZ, test T-bills first) is the exit section,
 
 ## Conclusion / what I'd run
 
-The post's table reproduces and its ranking of the rules does not survive a trade you could place: the order of the post (Octa K6 first) becomes Quad Risk K2 first, then the Rearm rules, at D+1 with 5 bps a side, with a CAGR 8 to 20 points lower for the top rows of the post. The rules that flip often (Octa K6, 21.6 trades a year) lose the most to a one-day delay, the next open does worse than either close, and checking once a week costs 3 points for the best rule. Of the exits, T-bills are the worst for every rule and the ZROZ of the post is the best only for the two rules the post built it for; its lead over IEF, QQQ and gold reverses with the era. Quad Risk K2 (23.30%, Sortino 1.015, -58.7%, 3.9 years under water, against QQQ's 14.53%, 0.880, -83.0%, 14.9 years) and the Rearm rules still beat QQQ on 97% to 99% of the days, but no rule passes the deflated Sharpe at the honest n, the last 12 months are -17.2% for Quad K2, and the rules were picked after the whole sample by the author and again here. This is research, not a recommendation: nothing here says a rule is safe to run.
+The post's table reproduces and its ranking of the rules does not survive a trade you could place: the order of the post (Octa K6 first) becomes Quad Risk K2 first, then the Rearm rules, at D+1 with 5 bps a side, with a CAGR 8 to 20 points lower for the top rows of the post. Octa K6, which trades 21.6 times a year, loses the most to a one-day delay (8.6 and 14.1 points); the next open does worse than the same close for 11 of 13 rules and than the next close for 11 of 13; and checking once a week costs 3.75 points for the best rule. Of the exits, T-bills are the worst for every rule and ZROZ, which the post used in 5 of its 7 on/off rules and in every Rearm, is the best for only 2 of those 7; its lead over IEF, QQQ and gold reverses with the era. Quad Risk K2 (23.30%, Sortino 1.015, -58.7%, 3.9 years under water, against QQQ's 14.53%, 0.880, -83.0%, 14.9 years) and the Rearm rules still beat QQQ on 97% to 99% of the days, but no rule passes the deflated Sharpe at the honest n, the last 12 months are -17.2% for Quad K2, and the rules were picked after the whole sample by the author and again here. This is research, not a recommendation: nothing here says a rule is safe to run.
 
 ## Caveats
 
@@ -344,7 +341,7 @@ The post's table reproduces and its ranking of the rules does not survive a trad
 - **Not rebuilt.** `sector_letf_risk_off` is a note: the legacy found TECL/XLK ahead in 90 of 90 ten-year entries and SOXL with ZROZ ahead of the SMH in 1 of 41; the store has no XLK, SMH or semiconductor series before 2001. `binary_signal_rotation_check` (235 rows) goes to the ledger and its comparison of public rules to study 029. The legacy trials (136,784,569 and 532) are two ledger rows, not rebuilt.
 - **Added after the pre-registration.** The overnight split of the real funds (the `overnight` block of `summary.json`, a diagnostic and not a hypothesis) was added after the first run; `meta.yaml` did not change. The ledger counts it as nothing (no configuration).
 - **Part of the sensitivity is by construction.** The cost grid at 2x and 3x rests on the same set of days; the eras are read on the returns of one run (the position at the era boundary carries over).
-- **DSR and the metric.** The p-values on raw returns (the gates') and on the excess Sharpe are both reported.
+- **DSR and the metric.** `meta.yaml` names the Sharpe in excess of T-bills as the gates' metric, but the gate reads the raw returns (p 0.855 for Quad Risk K2, against 0.941 on the excess Sharpe); this is a departure from the registration, reported in the DSR table, and no verdict changes.
 - **Overlap in the ledger.** The legacy vote hunt's 136.8 million may overlap with the 192 of the post-close loop and with the family's earlier rows; counting both is conservative.
 - **Not explained.** The 1.55-point gap of Rearm T35D60 in the parity (and 0.7 to 0.8 of the other Rearm rules and Quad K2), and the post's Quint 2010+ numbers, are not reproduced; no explanation was tested.
 - **One history.** One path since 1988 (and the post's since 1986), simulated before the funds existed; the drawdowns and the last 12 months (-17.2% for Quad K2) are the model's.
