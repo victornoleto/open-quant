@@ -301,3 +301,5 @@ uv run pytest studies/trend-sleeve/010-letf-rotation-hunt/tests
 - Carver, R. (2015). *Systematic Trading*; Clenow, A. (2015). *Stocks on the Move*; Lopez de Prado, M. (2016). Building diversified portfolios that outperform out of sample (HRP). *Journal of Portfolio Management* 42(4).
 - Brazil, Law 14,754/2023, art. 9 (capital gains of offshore investments, 15%, loss carried forward).
 - Studies `trend-sleeve/008-lrs-sweep-and-overfit`, `trend-sleeve/009-lrs-fees-and-taxes`, `foundation/002-relative-equity-vs-benchmark`.
+
+<!-- validation: keep-draft. Two Opus rounds (fixes ff6b71f and 11cb8dd). Round 1: the DSR ran on raw returns, not the registered excess metric; the 1.122 to 1.035 step was mostly the window; several prose claims unsupported. Round 2: eight text errors (DSR wording, PBO 0.18 source, volatility-target wording, rounding, a misquoted comment, two undeclared additions), all applied after round 2 and not re-validated. Run, tests, numbers, pre-registration and ledger checked clean in both rounds. Publish only after one more read of the changed lines. -->
