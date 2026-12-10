@@ -76,6 +76,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [trend-sleeve/007 · The TQQQ SMA200 dip-buy and volatility shield replicates, beats QQQ in every overlapping 20-year Nasdaq window, and still does not replace the base slice: the QQQ exit and IEF help, a 4% band is picked by every criterion, and the drawdown fails the swap rule](trend-sleeve/007-tqqq-dipbuy-shield/REPORT.md) — published
 
+### rotation
+
+- [trend-sleeve/010 · Five leveraged-ETF rotation families in one search: the winner of the post stays near the top and is not overfit by PBO, but the deflated Sharpe fails at the honest n, the 95% relative-equity bar misses by 0.003 points, and QQQ is a harder benchmark than SPY](trend-sleeve/010-letf-rotation-hunt/REPORT.md) — draft
+
 ## composer
 
 ### overfit
