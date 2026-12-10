@@ -1,0 +1,195 @@
+slug: composer/001-blend4-to-m4ux
+kind: study
+registered: 2026-12-10          # written and committed before any simulation of the rules, the configurations, the tests or the gates on market data (only the dates and counts of the series were read)
+question: >
+  The "Blend 4" is four public rule trees of the symphony catalog (store ids R1 to R4 below), each given 25% of the account; its leveraged version (M4X) buys QLD where a tree says QQQ, TQQQ where it says QLD and SSO where it says SPY.
+  Its legacy study ran 194 configurations (and 56 more for a unified version) looking for an improvement and found none that held, then simplified the assembly into M4UX: the four trees' net Nasdaq exposure held only in TQQQ, a short
+  Nasdaq (PSQ) on the rare days the net exposure is negative, and the idle part in ZROZ while ZROZ is above its 200-day average, else in BIL. Rebuilt on the market store and `oq_tools`, with every configuration counted:
+  (A) does any change to the weights between the rules, the degree of leverage, the turnover and the tax rules, the defense asset and the PSQ leg, the composition of the four trees or a risk layer improve the Blend 4 under a protocol written
+  before the run (acceptance with a materiality floor, a paired bootstrap, the neighbours of a parameter, the period before 2011, a risk-dial frontier); (B) the unified version and the path from the M4X to the M4UX (defense assets, sector ETFs,
+  constant-exposure bases, the TQQQ-only assembly and its variants); (C) the robustness of the tool 8 (`oq_tools.tactical.symphony_robust`): perturbed windows and thresholds of the four trees, ablated branches and synthetic markets that
+  re-run the rules on every path, with the 7 gates, costs 2x and 3x, one more session of delay, the same close, entry dates and the window after the trees' last edit, at the honest n of every configuration tried.
+hypotheses:
+  H1: >
+    The rules are worth their complexity: against a constant-exposure book at the M4X's own mean weights (rebalanced monthly), the M4X has a Sharpe after tax at least 0.15 higher and a maximum drawdown at least 15 points shallower,
+    on the real-ETF panel and on the long simulated panel (the legacy: +0.25 and -36.8% against -66.9%; long 0.752 against 0.468).
+  H2: >
+    The optimization finds no improvement: no configuration of the families F1 to F7 of the leveraged version gets the verdict `accepted` (the legacy: 0 of 194).
+  H3: >
+    Leverage is a clean dial: across the 7 degrees of F2 (lambda 0 to 1) the range of the Sharpe after tax is at most 0.05 and the maximum drawdown is deeper at every higher lambda (tolerance 0.5 points) (the legacy: 0.99 to 1.00).
+  H4: >
+    R2 carries the result: without R2 the Sharpe after tax of the M4X falls by at least 0.08 and that is the largest fall of the four "without Rk" (the legacy: -0.12).
+  H5: >
+    Unifying changes nothing: the consolidated-exposure version of the M4X (F7, leveraged, BIL remainder, "M4U") against the M4X: |delta Sharpe| at most 0.02 and |delta maximum drawdown| at most 2 points (the legacy: +0.001; -0.1 points).
+  H6: >
+    The ZROZ/BIL defense helps: the M4U with the defense in ZROZ above its SMA200, else BIL, against the M4U with BIL: delta Sharpe at least +0.02 on the real panel and on the long panel, and at least -0.02 in each of the four eras (the legacy: +0.044
+    real, +0.048 long; eras +0.01, +0.07, +0.14, +0.03).
+  H7: >
+    TQQQ only is equivalent: the final M4UX (TQQQ only) against the M4U with ZROZ/BIL (QLD + TQQQ): |delta Sharpe| at most 0.03 and |delta maximum drawdown| at most 3 points, on the real panel and on the long panel.
+  H8: >
+    PSQ is a small insurance: the M4UX without the hedge (net-short days go to the defense) against the final M4UX: |delta CAGR after tax| at most 1.0 point a year on the real and on the long panel, and the return in the 2021-2022 bear market at
+    least 5 points worse without PSQ (the legacy: -0.6 and -0.2 points; -3.9% against -11.3%).
+  H9: >
+    The gates: the final M4UX (net curve, real panel) passes fewer than 5 of the 5 required gates at the n of its trial family (the legacy: DSR 0.00).
+  H10: >
+    Perturbation (tool 8): over 200 samples of the four trees' windows (20%), thresholds (25%) and RSI thresholds (5 points), each rebuilt into the M4UX, the share whose Sharpe after tax is at least the original's is at most 0.25 and the median
+    delta is negative (the rules sit on a peak; the legacy `00-summary`).
+  H11: >
+    Synthetic markets (tool 8): on 200 paths of 2,520 sessions (moving blocks of 20 sessions of the real panel's rows, opens carried along, seed 0) where the four trees are run again and the M4X and the M4UX rebuilt, P(Sharpe of the M4UX above the M4X's)
+    is at least 0.50 (adopting the M4UX assumes a structural gain).
+family: composer-catalog-decay
+n_trials: 242
+n_trials_note: >
+  Every configuration simulated is counted: the two references (M4 and M4X are lambda 0 and lambda 1 of F2) and 240 more, 242 in all, once each on the base execution; the table `configs` gives the grid of each family. The four trees were chosen
+  among the 2,699 trees of the catalog the family `composer-catalog-decay` already counts, so the 242 enter that family: the cumulative n of the family at the snapshot of this study's ledger row is 2,699 + 242 = 2,941, and the gates deflate by it (the
+  deflated Sharpe at n = 242, this study's own configurations, is read as a description only, with no bar, and does not change H9). Not trials (nothing is chosen from them): the perturbed variants (200 sampled, 70 of the grid), the 19 ablated
+  branches, the synthetic paths, costs 2x and 3x, one session of delay, the same close, the entry dates and the window after the last edit, the walk-forward of a parametric family and the finalists' synthetic markets. The legacy count was 194 + 56 = 250;
+  here the families are rebuilt on one panel and the legacy's H7 (sleeve band in the 55/45 core), the intraday fill and DBMF are out of scope, so the counts differ.
+power:                          # oq_tools.validation.power.p_pass(years=15.7, sharpe=1.0, trials=2941)
+  p_pass_required_gates: 0.008  # table cell: 10 years, Sharpe 1.0, n 100,000 (the lookup clamps years down and n up to the table)
+  expected_sharpe: 1.0          # the Sharpe after tax the legacy measured for the M4X and the M4UX on the real panel (0.99 to 1.05)
+rules:                          # store ids of the catalog's symphonies (read through `oq_data.store`); nothing else about them is written in any tracked file
+  R1: LLhJx8LRrg0HkU7B70ce
+  R2: 2cuimtTihBBpJgf7FSis
+  R3: Jz4pndF9A7Ytw28L6N5M
+  R4: XcqkOgXtgLUVKnCtzmMi
+  AC: U4MDrI1Gf5YZWOmcDWB2      # the variant of R4 the legacy tried in F5
+assembly:
+  M4: "the four trees at 25% each, as the catalog's `wt-cash-equal` over them, traded as they are (QQQ, QLD, SPY, PSQ, SHY, BIL); the unleveraged reference (version u)"
+  M4X: "the M4 with one leverage step on the traded ticker: QQQ becomes QLD, QLD becomes TQQQ, SPY becomes SSO (PSQ, SHY, BIL stay); the leveraged reference (version l)"
+  M4U: "the net Nasdaq exposure B = 2 (QQQ + SPY) + 3 QLD - PSQ of the four trees (version l; for u, B = QQQ + SPY + 2 QLD - PSQ) built with the fewest ETFs: B > 2 -> TQQQ = B - 2 and QLD = 3 - B; 0 <= B <= 2 -> QLD = B / 2; B < 0 -> PSQ = -B; the rest in BIL"
+  M4UX: "the M4U with the QLD leg moved to TQQQ (QLD w becomes TQQQ 2w/3 and w/3 goes to the defense, the same exposure) and the defense (SHY + BIL) in ZROZ while ZROZ > SMA200(ZROZ) at the close, else BIL; four ETFs: TQQQ, PSQ, ZROZ, BIL; an order at the next open only when a weight moves by more than 5 points"
+  signals: "always the original tickers (SPY, QQQ, BND, IEF, TLT); only the ticker bought changes"
+benchmark: QQQ buy-and-hold after the 15% tax through the same engine (weight 1), and TQQQ held as context
+protocol:                       # the acceptance protocol; in the legacy the materiality floor was a deviation made after seeing a result, here it is registered first
+  reference: "a configuration of version u is judged against the M4, of version l against the M4X; F2's lambda and partial-remap configurations (counted once) and F8 against the M4X"
+  delta: "delta Sharpe = Sharpe after tax (c - ref); delta DD = maximum drawdown of the net curve (c - ref, positive means it falls less)"
+  improves: "(delta Sharpe > 0.02 and delta DD >= -0.01) or (delta DD > 0.01 and delta Sharpe >= -0.05)"
+  windows_ok: "`full_ok`, `oos_ok` and `pre_ok` are `improves` on the full, out-of-sample and pre-2011 windows; `pre_ok` is true for a configuration with no long series; the in-sample window only chooses a parameter"
+  bootstrap: {resamples: 2000, kind: stationary, block_mean: 20, seed: 0, same_indices_for_c_and_ref: true, series: "daily net returns and daily T-bill returns of the full window", statistic: "bs_p_accept = the share of resamples in which `improves` holds on the resampled Sharpe and drawdown"}
+  parametric: "families marked `parametric`: the candidate is the parameter with the highest in-sample Sharpe after tax; the neighbours are the grid points at -1 and +1; `neighbors_ok` = every neighbour has `full_ok`"
+  verdict: "`rejected` if not `full_ok` or not `oos_ok`; `accepted` if `bs_p_accept` >= 0.70, `neighbors_ok` and `pre_ok`; else `inconclusive`. Then an `accepted` or `inconclusive` configuration whose mean exposure B is more than 5% below the reference's and whose drawdown is not at least 1 point shallower than the frontier's at the same CAGR after tax (linear interpolation of the drawdown on the CAGR over F2's lambda points, F2's cash points of the same version and the reference, clamped at the ends) becomes `risk choice`"
+  walk_forward: "descriptive, on the parametric families: every 2 years from 2015 the parameter with the highest Sharpe after tax in the past (since the start) for the next 2 years; delta Sharpe and delta DD of the stitched curve against the reference"
+  dsr_gain: "descriptive: the deflated Sharpe of the best candidate's gain (daily net return c - ref) per version at n = n_trials of the family"
+configs:                        # 242 in all; `u` and `l` are versions, each row of a family below exists in both unless marked
+  F1_weights_between_rules:     # 48 = (9 + 9 + 1 + 5) x 2
+    inv_vol: {parametric: true, windows: [63, 76, 91, 109, 131, 157, 188, 226, 271], note: "inverse of the annual volatility (floor 5%) of each tree's own close-to-close return, window L; weights recomputed on the last session of the month"}
+    erc: {parametric: true, windows: [63, 76, 91, 109, 131, 157, 188, 226, 271], note: "equal risk contribution on the covariance of the four trees' returns (floor 5% on the variances), monthly"}
+    inv_maxdd_expanding: {parametric: false, count: 1, note: "inverse of the maximum drawdown of each tree's curve since the start, floor 2%"}
+    inv_maxdd_window: {parametric: true, windows: [504, 605, 726, 871, 1045], note: "inverse of the worst drawdown inside a rolling window"}
+  F2_leverage_degree:           # 20 = 7 + 3 (version independent, judged against the M4X) + 5 x 2
+    remap_lambda: {values: [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0], note: "a fraction lambda of each weight goes one leverage step up; lambda 0 is the M4 and lambda 1 is the M4X (the references are counted here)"}
+    partial: {labels: ["QQQ->QLD and SPY->SSO only", "QQQ->QLD only", "QLD->TQQQ only"]}
+    cash: {values: [0.5, 0.6, 0.7, 0.8, 0.9], note: "s x the strategy of the version + (1 - s) in BIL (risk assets scaled, the cut to BIL), version u and version l"}
+  F3_turnover_and_tax:          # 26 = 13 x 2
+    min_change: [0.01, 0.05, 0.10, 0.20, 0.30, 0.55]
+    confirm_days: [2, 3, 5]
+    drift_band: [0.05, 0.10, 0.15]
+    carry_loss: {count: 1, note: "the tax with loss offsetting (the engine's `carry_loss=True`)"}
+  F4_defense_and_psq:           # 12 = 6 x 2
+    defense_all_in: [SHY, BIL, SGOV, IEF]   # SGOV is BIL before it exists
+    psq: ["PSQ -> BIL", "PSQ removed (bull: QQQ; bear: SHY)"]
+  F5_composition:               # 28 = 14 x 2
+    without_rule: [R1, R2, R3, R4]          # the other three at 1/3 each
+    ac_in_place_of: [R1, R2, R3, R4]
+    ac_as_fifth: {count: 1, note: "20% each"}
+    alone: [R1, R2, R3, R4, AC]
+  F6_risk_layer:                # 26 = 13 x 2
+    vol_target: {parametric: true, window: 20, tau: "0.10 * m * 1.2^i, i = 0..6, m = 1 for u and 2 for l", note: "risk assets scaled by min(1, tau / volatility of the theoretical close-to-close curve), the cut to BIL"}
+    dd_cut: {parametric: true, x: "0.07 * m * 1.2^i, i = 0..5", note: "half of the risk assets to BIL while the theoretical curve's drawdown is below -X, back when it is above -X/2"}
+  F7_unified_defense:           # 56 = 28 x 2
+    fixed: [BIL, SHY, IEF, TLT, GLD]
+    mix: ["50 BIL / 25 IEF / 25 GLD"]
+    trend: {parametric: true, assets: [IEF, TLT], sma: [167, 200, 240], note: "the asset while above its SMA, else BIL"}
+    corr: {parametric: true, windows: [50, 60, 72], note: "IEF while the correlation of SPY and TLT over the window is negative, else BIL"}
+    momentum: {parametric: true, windows_short: [50, 60, 72], windows_long: [105, 126, 151], sets: ["BIL/IEF/GLD", "BIL/IEF/TLT/GLD/UUP"], note: "the candidate with the highest return over the window; short (< 100) and long are parametric families of their own"}
+    consolidated: {count: 1, note: "the M4U: net exposure built with the fewest ETFs, BIL remainder"}
+  F8_path_to_m4ux:              # 26, version l only (against the M4X)
+    m4x_with_defense: ["idle cash", "ZROZ", "TMF", "KMLM", "50 GLD / 50 KMLM", "50 BIL / 50 KMLM"]
+    sector: ["TQQQ->TECL", "TQQQ->SOXL", "QLD->ROM", "QLD->ROM and TQQQ->TECL", "QLD->USD"]
+    bases: ["constant exposure at the M4X's mean weights, rebalanced monthly", "QLD held", "QLD while SPY > SMA200, else BIL"]
+    m4u_zroz: ["the M4U (QLD + TQQQ) with the ZROZ/BIL SMA200 defense"]
+    m4ux_sma: {parametric: true, sma: [167, 200, 240], note: "TQQQ only with the ZROZ/BIL defense; 200 is the final M4UX"}
+    m4ux_variants: ["QLD only (2x cap)", "inverse in QID, same exposure", "inverse in SQQQ, same exposure", "2x hedge (QID at PSQ's weight)", "3x hedge (SQQQ at PSQ's weight)", "no hedge (net short goes to the defense)", "TQQQ + ZROZ always", "TQQQ + BIL always"]
+  counts: {F1: 48, F2: 20, F3: 26, F4: 12, F5: 28, F6: 26, F7: 56, F8: 26, total: 242}
+bars:
+  h1: {sharpe_min: 0.15, dd_points_min: 15, panels: [real, long]}
+  h2: {accepted_max: 0, families: [F1, F2, F3, F4, F5, F6, F7], version: l}
+  h3: {sharpe_range_max: 0.05, dd_deeper_tolerance: 0.005, lambdas: 7}
+  h4: {sharpe_fall_min: 0.08, largest_of_four: true}
+  h5: {sharpe_abs_max: 0.02, dd_abs_max: 0.02}
+  h6: {sharpe_min: 0.02, panels: [real, long], era_sharpe_min: -0.02, eras: 4}
+  h7: {sharpe_abs_max: 0.03, dd_abs_max: 0.03, panels: [real, long]}
+  h8: {cagr_abs_max: 0.01, panels: [real, long], bear22_worse_min: 0.05}
+  h9: {max_passed_required: 4}
+  h10: {share_ge_max: 0.25, median_delta_max: 0.0, n: 200, window: 0.20, threshold: 0.25, rsi_points: 5, seed: 0}
+  h11: {p_min: 0.50, paths: 200, length: 2520, block: 20, scheme: moving, seed: 0}
+windows:
+  start: 2011-02-23             # the 261st session after TQQQ (the last ETF of the reference) exists; the legacy's start
+  end: 2026-11-06               # the last session every ETF of the real panel shares (BIL and SHY stop there); nothing is synced, so the run does not move when a later sync adds sessions
+  is_end: 2018-12-31
+  oos_start: 2019-01-02
+  long_start: 1988-01-04        # the long simulated panel
+  pre_2011: [1988-01-04, 2011-02-22]
+  eras: {"1988-99": [1988-01-04, 1999-12-31], "2000-10": [2000-01-03, 2010-12-31], "2011-18": [2011-02-23, 2018-12-31], "2019-end": [2019-01-02, 2026-11-06]}
+  crashes: {covid: [2020-02-19, 2020-03-23], bear22: [2021-11-19, 2022-12-28], tariffs25: [2025-02-19, 2025-04-08]}
+  post_edit_start: 2023-10-10   # the session after the last edit of the four trees (R4, 2023-10-09)
+  entry_dates: "the first session of each year from 2011 to 2021, to the end"
+  each_window_is_its_own_simulation: "the tax restarts in each window, as in the legacy"
+panels:
+  real: "the real ETFs through `oq_tools.tactical.symphony.prices` (the trees' tickers at the level of their latest raw close) and `.opens` (the close times the day's open/close ratio); columns QQQ, SPY, SHY, BIL, BND, IEF, TLT, QLD, TQQQ, SSO, PSQ, ZROZ, GLD, TMF, UUP, TECL, SOXL, ROM, USD, QID, SQQQ; SGOV = `SGOV?FB=BIL` and KMLM = `KMLM?FB=KMLMSIM` (the fallback's returns before the ticker starts) through `oq_tools.core.tickers.series`; the T-bill leg of every Sharpe is CASHX's daily return"
+  long: "simulated series through `oq_tools.core.tickers.series`: QQQ=QQQSIM, SPY=SPYSIM, QLD=QLDSIM, TQQQ=TQQQSIM, SSO=SSOSIM, PSQ=QQQSIM?L=-1, QID=QQQSIM?L=-2, SQQQ=QQQSIM?L=-3, SHY=SHYSIM, BIL=CASHX, SGOV=CASHX, IEF=IEFSIM, TLT=TLTSIM, BND=BNDSIM, ZROZ=ZROZSIM, TMF=TMFSIM, GLD=GLDSIM, KMLM=KMLMSIM; no long series for UUP, TECL, SOXL, ROM, USD (those configurations have no long window); the simulated series have no open, so the order of the next open is the previous close, i.e. the close of the signal day (optimistic, the same for every configuration)"
+  rules_run_on: "each tree is run by `oq_tools.tactical.symphony.Symphony` on its tickers' whole history of the panel (indicators on the whole history), the target of each close traded at the next open"
+engine:
+  simulator: "oq_tools.core.sim.simulate(exec=next_open, cost=5 bps a side, rebalance=on_change, min_change=0.05, tax_rate=0.15, no loss carried)"
+  metrics: "CAGR gross; CAGR after tax = the liquidated capital (`liquidation_after_tax`) annualised on 252 sessions; Sharpe after tax = `oq_tools.validation.sharpe.sharpe` of the net daily return less CASHX's; maximum drawdown of the net curve; turnover a year (traded value over mean equity) and trades a year; mean Nasdaq exposure B = sum of weight x leverage (QQQ, SPY 1; QLD, SSO, ROM, USD 2; TQQQ, TECL, SOXL 3; PSQ -1; QID -2; SQQQ -3)"
+  relative: "`oq_tools.core.relative` (relative equity, 5-year windows, telltale) of the M4UX over QQQ, both after tax"
+robustness:
+  gates: "the 7 gates (`run_gates`; the five required and `oos_block`, `forward_stress`) on the final M4UX's net curve, and for reference on the M4X's; `rerun(mult)` is the same configuration at cost x mult; the PBO matrix is the 242 configurations' daily net returns on the real window"
+  costs: {multipliers: [2, 3], strategies: [M4, M4X, M4UX]}
+  d_plus_1: "the target weights of the previous session (shift 1), next open"
+  same_close: "exec=close, the 1% band as the catalog's own model"
+  entry_dates: {strategies: [M4X, M4UX, QQQ], metrics: [cagr_after_tax, sharpe, max_drawdown]}
+  post_edit: {from: 2023-10-10, strategies: [M4, M4X, M4UX, QQQ], read: descriptive}
+  perturbation: {tool: "symphony_robust.variants", tree: "the composite `wt-cash-equal` over R1 to R4", sample: {mode: sample, n: 200, window: 0.20, threshold: 0.25, rsi_points: 5, seed: 0}, grid: {mode: grid, read: "descriptive, delta Sharpe by parameter"}, metric: "Sharpe after tax of the M4UX built from each variant's weights, real window"}
+  ablation: {tool: "symphony_robust.ablations", replace: else, metric: "Sharpe after tax of the M4UX built from each ablated composite", read: "descriptive: dead branches (|delta| < 1e-9) and the largest |delta|"}
+  synthetic: {tool: "symphony_robust.synthetic_prices", paths: 200, length: 2520, block: 20, scheme: moving, seed: 0, opens: carried, metric: "Sharpe after tax in excess of the path's BIL return, from the 261st session of the path, the rules run again on every path", strategies: [M4, M4X, M4UX, QQQ], finalists: "up to 6 configurations of the version l (accepted, inconclusive or risk choice, by the highest bs_p_accept) against the M4X, descriptive", descriptive_reads: "P(M4UX > QQQ) and P(M4X > M4)"}
+validation:
+  pbo: {}
+  dsr: {family: composer-catalog-decay, ledger_rows: 45}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per side, on traded value
+  stress: [2, 3]                # 10 and 15 bps
+tax:
+  rate: 0.15                    # the headline is after the 15% annual tax, the liquidated capital, no loss carried (carry_loss only as F3's configuration)
+  carry_loss: false
+execution:
+  base: "signal at the close of t, order at the open of t+1 (`next_open`)"
+  comparison: "the same close (`close`)"
+  robustness: "one more session of delay (D+1)"
+  not_rebuilt: "the 15:45 market-on-close fill (the store holds no intraday weights of the trees)"
+out_of_scope:
+  - "the legacy's H7 (the sleeve band in the 55 GDE / 45 RSST core): study 038 of the queue, with tools 9 and 10"
+  - "the 15:45 market-on-close fill"
+  - "DBMF as a defense (no simulated series before 2019)"
+  - "the legacy's walk-forward of the risk layer beyond the descriptive one of the protocol"
+datasets:
+  source: "`oq_data.store` for the four trees (a private provider, not in the repository), `oq_tools.tactical.symphony.prices` / `.opens` for the real ETFs and `oq_tools.core.tickers.series` for the simulated and spliced ones; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates only)
+    real: {QQQ: [1999-03-10, 2026-11-27], TQQQ: [2010-02-11, 2026-11-27], ZROZ: [2009-11-04, 2026-11-27], PSQ: [2006-06-21, 2026-11-27], BIL: [2007-05-30, 2026-11-06], SHY: [2002-07-26, 2026-11-06], SOXL: [2010-03-11, 2026-11-27]}
+    long: {QQQSIM: [1986-01-02, 2026-11-27], BNDSIM: [1986-12-11, 2026-11-27], KMLMSIM: [1987-12-31, 2026-11-30], ZROZSIM: [1962-01-02, 2026-11-27]}
+    trees_last_edit: {R1: 2022-10-13, R2: 2022-11-09, R3: 2022-12-20, R4: 2023-10-09, AC: 2023-03-11}
+origin_post: null               # no post: the legacy study only
+origin_study: composer/000-composer-2000-symphonies
+legacy_paths:
+  - tactical-backtester reports/02-blend4-optimization.md
+  - tactical-backtester scripts/blend4 (optimize_blend4.py, optimize_blend4_unified.py, optimize_blend4_long.py, optimize_blend4_final.py, m4ux.py, m4ux_variants.py)
+content_policy: >
+  The catalog is a third party's content and its terms forbid public use of it. The four trees appear only by their store ids (R1 to R4, AC); no name, description, author, tree or transcribed rule is in any tracked file. The assembly of the M4X, M4U and
+  M4UX (net exposure, TQQQ only, the PSQ leg, the ZROZ/BIL defense) is this repository's own and is described in full; the signals' tickers and the numbers are ours.
