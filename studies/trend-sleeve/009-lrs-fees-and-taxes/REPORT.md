@@ -2,7 +2,7 @@
 title: "Do fees and taxes kill the leveraged rotation? Not the 3x SPY rotation: the tax costs 1.6 to 1.7 points a year, the US bracket matters less than the post's drag suggests, and the evidence stays thin"
 slug: trend-sleeve/009-lrs-fees-and-taxes
 date: 2026-12-10
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1p776r6/do_fees_kill_lrs/

@@ -55,7 +55,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [trend-sleeve/000 · The SPY 200-day +4%/−3% TQQQ rule against 762,960 alternatives: a point on a plateau, and a search that does not survive re-optimising](trend-sleeve/000-sma200-band-overfit/REPORT.md) — published
 - [trend-sleeve/008 · Leveraged rotation, swept and counted: the SPY average is the better signal mostly before 2000, the best of 5,280 is a lucky pick, and the five-leg portfolio dies in the deflated Sharpe](trend-sleeve/008-lrs-sweep-and-overfit/REPORT.md) — draft
-- [trend-sleeve/009 · Do fees and taxes kill the leveraged rotation? Not the 3x SPY rotation: the tax costs 1.6 to 1.7 points a year, the US bracket matters less than the post's drag suggests, and the evidence stays thin](trend-sleeve/009-lrs-fees-and-taxes/REPORT.md) — draft
+- [trend-sleeve/009 · Do fees and taxes kill the leveraged rotation? Not the 3x SPY rotation: the tax costs 1.6 to 1.7 points a year, the US bracket matters less than the post's drag suggests, and the evidence stays thin](trend-sleeve/009-lrs-fees-and-taxes/REPORT.md) — published
 
 ### sleeve
 
