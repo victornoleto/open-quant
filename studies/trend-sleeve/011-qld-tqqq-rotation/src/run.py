@@ -51,6 +51,7 @@ REAL_LEGS = R.LEGS["real"]
 LEDGER_ROWS = META["validation"]["dsr"]["ledger_rows"]
 GATE_CFG = {k: v for k, v in META["validation"].items() if k in ("pbo", "dsr", "walk_forward", "bootstrap", "cost_stress", "oos_block", "forward_stress")}
 INITIAL = 10_000.0
+TRADING_DAYS_Y = 252
 RULE_IDS = [r.id for r in R.RULES]
 LABEL = {r.id: r.label for r in R.RULES} | {"spy_bh": "SPY B&H", "qqq_bh": "QQQ B&H"}
 
@@ -242,6 +243,22 @@ def real_block(c: Ctx, art: dict) -> dict:
     return out
 
 
+def overnight_block(c: Ctx) -> dict:
+    """Added after the first run (a diagnostic, not a hypothesis): the annualised return of each real fund split into the night (open of t over
+    the close of t-1) and the session (close of t over the open of t), over the real window."""
+    out = {}
+    cl, op = c.real.loc[REAL0:REAL1], c.opens_real.loc[REAL0:REAL1]
+    for t in cl.columns:
+        if t == "CASHX":
+            continue
+        night = (op[t] / cl[t].shift(1) - 1).dropna()
+        day = (cl[t] / op[t] - 1).loc[night.index]
+        n = len(night)
+        out[t] = {"night_cagr": float((1 + night).prod() ** (TRADING_DAYS_Y / n) - 1), "session_cagr": float((1 + day).prod() ** (TRADING_DAYS_Y / n) - 1),
+                  "total_cagr": float(((1 + night) * (1 + day)).prod() ** (TRADING_DAYS_Y / n) - 1), "sessions": int(n)}
+    return out
+
+
 def exit_block(c: Ctx, main: dict, art: dict) -> dict:
     """The 7 on/off rules over the 7 exit assets: the 42 new cells plus the 7 that are the post's own rules."""
     window_cash = c.cash_ret
@@ -401,6 +418,7 @@ def run() -> tuple[dict, dict]:
     s["cells"] = main["cells"]
     s["real"] = real_block(c, art)
     t0 = tick("real window: 13 rules x 3 modes", t0)
+    s["overnight"] = overnight_block(c)
     s["exit"] = exit_block(c, main, art)
     s["weekly"] = weekly_block(main)
     s["qqq_signal"] = qqq_signal_block(main)
@@ -552,7 +570,12 @@ def t_dsr(s):
     return markdown_table(rows, list(rows[0]), {c: "{:.4f}" for c in rows[0] if c.startswith("p ")})
 
 
-TABLES = [t_hypotheses, t_parity, t_execution, t_real, t_exit, t_exit_cagr, t_exit_eras, t_weekly, t_qqq, t_ranking, t_regime, t_relative, t_tax, t_robustness, t_gates, t_dsr]
+def t_overnight(s):
+    rows = [{"fund": t, "night CAGR": pct(v["night_cagr"]), "session CAGR": pct(v["session_cagr"]), "total CAGR": pct(v["total_cagr"])} for t, v in s["overnight"].items()]
+    return markdown_table(rows, list(rows[0]))
+
+
+TABLES = [t_hypotheses, t_parity, t_execution, t_real, t_overnight, t_exit, t_exit_cagr, t_exit_eras, t_weekly, t_qqq, t_ranking, t_regime, t_relative, t_tax, t_robustness, t_gates, t_dsr]
 
 
 # ---- figures ----------------------------------------------------------------------------------------------------------------

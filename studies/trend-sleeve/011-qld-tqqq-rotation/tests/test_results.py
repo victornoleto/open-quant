@@ -88,3 +88,10 @@ def test_gates_and_the_deflated_sharpe():
     p = S["dsr"]["series"]["quad_k2"]
     assert p["p_raw"]["n_78"] == pytest.approx(0.0124, abs=1e-3) and p["p_excess"]["n_78"] == pytest.approx(0.0405, abs=2e-3)
     assert p["p_raw"]["n_family"] == pytest.approx(0.855, abs=0.01) and p["p_raw"]["n_vote_hunt"] == pytest.approx(0.855, abs=0.01)
+
+
+def test_the_overnight_split_added_after_the_run():
+    o = S["overnight"]
+    assert set(o) == {"QLD", "TQQQ", "ZROZ", "SSO", "UPRO"} and o["QLD"]["sessions"] == 4224
+    assert o["QLD"]["night_cagr"] == pytest.approx(0.215, abs=2e-3) and o["QLD"]["session_cagr"] == pytest.approx(0.0746, abs=2e-3)
+    assert o["TQQQ"]["night_cagr"] > 4 * o["TQQQ"]["session_cagr"] and o["ZROZ"]["night_cagr"] < o["ZROZ"]["session_cagr"]

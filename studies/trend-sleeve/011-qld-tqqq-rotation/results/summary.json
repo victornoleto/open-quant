@@ -4906,6 +4906,38 @@
   ],
   "sessions": 4225
  },
+ "overnight": {
+  "QLD": {
+   "night_cagr": 0.21503721589603386,
+   "session_cagr": 0.07461093013877385,
+   "total_cagr": 0.3056922727272633,
+   "sessions": 4224
+  },
+  "TQQQ": {
+   "night_cagr": 0.3315963392786965,
+   "session_cagr": 0.040979452412214235,
+   "total_cagr": 0.38616442809644647,
+   "sessions": 4224
+  },
+  "ZROZ": {
+   "night_cagr": 0.0023201034200683868,
+   "session_cagr": 0.02035147231073897,
+   "total_cagr": 0.022718793251318425,
+   "sessions": 4224
+  },
+  "SSO": {
+   "night_cagr": 0.15410131074457456,
+   "session_cagr": 0.06225858341606494,
+   "total_cagr": 0.2259540234701558,
+   "sessions": 4224
+  },
+  "UPRO": {
+   "night_cagr": 0.21296624110756657,
+   "session_cagr": 0.061716667921281276,
+   "total_cagr": 0.2878264758097273,
+   "sessions": 4224
+  }
+ },
  "exit": {
   "rows": {
    "quad_k2": {
