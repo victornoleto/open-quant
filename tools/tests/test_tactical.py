@@ -430,3 +430,15 @@ def test_ranked_allocations_are_not_simulated():
     opt = snapshot.request("tactical/optimize_cagr")
     with pytest.raises(NotImplementedError, match="not supported"):
         run({**opt, "tax_rate": 15})
+
+
+def test_simulate_forwards_the_simulator_options(monkeypatch):
+    prices = {"X": [100.0, 100.0, 100.0, 100.0], "Y": [1.0] * 4}
+    _mock(monkeypatch, prices, {"s": [1, 1, 1, 1]}, None, "2020-12-28")
+    body = {"allocations": SWITCH, "start_date": "2020-12-28", "end_date": "2030-01-01", "execution": "close"}
+    plain = tactical.simulate(body)
+    opt = tactical.simulate(body, commission={"min": 1.0}, whole_shares=True)
+    assert plain.net.commissions == 0 and opt.net.commissions == 1.0 and opt.net.ledger.qty.tolist() == [99]
+    fx = pd.Series([5.0, 6.0, 6.0, 6.0], index=pd.bdate_range("2020-12-28", periods=4))
+    assert tactical.simulate({**body, "tax_rate": 15}, fx=fx).net.liquidation_after_tax == pytest.approx(
+        10_000 - 0.15 * 10_000 * (6.0 / 5.0 - 1) * 5.0 / 6.0)

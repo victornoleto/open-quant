@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from oq_tools.core.sim import simulate
+from oq_tools.core.sim import IBKR_FIXED, IBKR_TIERED, simulate
 
 
 def frame(vals, cols=("A",), start="2021-03-01"):
@@ -228,3 +228,237 @@ def test_an_empty_mtm_is_the_simulator_as_it_was():
     b = simulate(w, c, c, exec="close", tax_rate=0.15, cost=0.001, mtm=())
     assert a.net.equity.equals(b.net.equity) and a.net.taxes.equals(b.net.taxes)
     assert a.net.liquidation_after_tax == b.net.liquidation_after_tax
+
+
+# --- the tax in BRL (`fx`) -------------------------------------------------------------------------------------------
+
+
+def test_a_zero_gain_in_usd_pays_tax_in_brl_when_the_exchange_rate_rises():
+    # 100 shares bought at 100 with the dollar at 5.0 (cost 50,000 BRL) and sold at 100 with it at 6.0 (60,000 BRL):
+    # +10,000 BRL, tax 1,500 BRL, paid on 2021-01-04 at 6.0 = 250 USD
+    c = dated(["2020-12-28", "2020-12-29", "2020-12-30", "2021-01-04"], A=[100] * 4)
+    w = dated(c.index, A=[1, 1, 0, 0])
+    fx = pd.Series([5.0, 5.5, 6.0, 6.0], index=c.index)
+    r = simulate(w, c, c, exec="close", tax_rate=0.15, fx=fx)
+    y = r.net.taxes.set_index("year").loc[2020]
+    assert y.realized == pytest.approx(10_000) and y.tax == pytest.approx(250)
+    assert r.net.ledger[r.net.ledger.side == "SELL"].pnl.iloc[0] == pytest.approx(10_000)
+    assert r.net.equity.iloc[-1] == pytest.approx(9_750)
+    assert r.gross.equity.iloc[-1] == pytest.approx(10_000)
+    plain = simulate(w, c, c, exec="close", tax_rate=0.15)  # without `fx`: no gain, no tax
+    assert plain.net.taxes.tax.sum() == 0 and plain.net.equity.iloc[-1] == pytest.approx(10_000)
+
+
+def brl_loss_then_gain():
+    """2020: buys at 6.0 and sells at 5.0 (-10,000 BRL). 2021: buys at 5.0 and sells at 6.2 (+12,000 BRL); the 2021 tax
+    is paid on 2022-01-03 with the dollar at 6.0. The price stays at 100."""
+    c = dated(["2020-12-28", "2020-12-29", "2021-01-04", "2021-01-05", "2022-01-03"], A=[100] * 5)
+    return dated(c.index, A=[1, 0, 1, 0, 0]), c, pd.Series([6.0, 5.0, 5.0, 6.2, 6.0], index=c.index)
+
+
+def test_a_loss_in_brl_offsets_the_next_year_with_carry_loss():
+    w, c, fx = brl_loss_then_gain()
+    carried = simulate(w, c, c, exec="close", tax_rate=0.15, fx=fx, carry_loss=True).net.taxes.set_index("year")
+    plain = simulate(w, c, c, exec="close", tax_rate=0.15, fx=fx).net.taxes.set_index("year")
+    assert plain.loc[2020, "realized"] == pytest.approx(-10_000) and carried.loc[2020, "tax"] == 0
+    assert carried.loc[2021, "tax"] == pytest.approx(0.15 * 2_000 / 6.0)  # 50 USD
+    assert plain.loc[2021, "tax"] == pytest.approx(0.15 * 12_000 / 6.0)   # 300 USD
+
+
+def test_the_liquidation_value_and_the_pending_year_are_in_brl_at_the_last_rate():
+    c = dated(["2020-03-02", "2020-03-03", "2020-03-04"], A=[100] * 3)
+    held = simulate(dated(c.index, A=[1, 1, 1]), c, c, exec="close", tax_rate=0.15,
+                    fx=pd.Series([5.0, 6.0, 6.0], index=c.index)).net
+    assert held.liquidation_after_tax == pytest.approx(10_000 - 0.15 * 10_000 / 6.0)  # 9,750
+    sold = simulate(dated(c.index, A=[1, 0, 0]), c, c, exec="close", tax_rate=0.15,
+                    fx=pd.Series([5.0, 6.0, 6.0], index=c.index)).net
+    row = sold.taxes.iloc[0]
+    assert row.pending and row.realized == pytest.approx(10_000) and row.tax == pytest.approx(250)
+
+
+def test_mtm_realises_the_exchange_gain_at_the_last_close_of_the_year():
+    # 100 shares at 100 with the dollar at 5.0; at the last close of 2020 it is 6.0: +100 × 100 × 1.0 = 10,000 BRL
+    c = yearly([100] * 7)
+    fx = pd.Series([5.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0], index=c.index)
+    tx = simulate(dated(c.index, A=[1.0] * 7), c, c, exec="close", tax_rate=0.15, fx=fx, mtm=("A",)).net.taxes
+    tx = tx.set_index("year")
+    assert tx.loc[2020, "realized"] == pytest.approx(10_000) and tx.loc[2020, "tax"] == pytest.approx(250)
+    assert tx.loc[2021, "realized"] == pytest.approx(0, abs=1e-9)  # the average cost became 600: nothing more to pay
+
+
+def test_fx_is_aligned_to_the_sessions_and_must_be_positive():
+    c = dated(["2020-12-28", "2020-12-29", "2020-12-30"], A=[100] * 3)
+    w = dated(c.index, A=[1, 1, 0])
+    ok = simulate(w, c, c, exec="close", tax_rate=0.15,  # a rate on a day that is not a session and a missing first day
+                  fx=pd.Series([5.0, 6.0], index=pd.to_datetime(["2020-12-29", "2020-12-30"])))
+    assert ok.net.taxes.realized.iloc[0] == pytest.approx(10_000)  # sold at 6.0, bought at the next rate, 5.0 (backfilled)
+    for bad in (pd.Series(dtype=float), pd.Series([5.0, 0.0, 6.0], index=c.index),
+                pd.Series([np.nan] * 3, index=c.index)):
+        with pytest.raises(ValueError, match="load_ptax"):
+            simulate(w, c, c, exec="close", tax_rate=0.15, fx=bad)
+
+
+def test_the_last_ptax_before_the_session_is_used_when_a_session_has_none():
+    c = dated(["2020-12-28", "2020-12-29", "2020-12-30"], A=[100] * 3)
+    fx = pd.Series([5.0, 6.0], index=pd.to_datetime(["2020-12-27", "2020-12-29"]))  # none on the 28th and the 30th
+    r = simulate(dated(c.index, A=[1, 1, 0]), c, c, exec="close", tax_rate=0.15, fx=fx)
+    assert r.net.taxes.realized.iloc[0] == pytest.approx(10_000)  # bought at 5.0 (the 27th), sold at 6.0 (the 29th)
+
+
+def test_defaults_of_the_new_options_change_nothing():
+    c = dated(["2020-12-28", "2020-12-29", "2020-12-30", "2021-01-04", "2021-01-05", "2021-01-06"],
+              A=[100, 150, 150, 120, 100, 100])
+    o = dated(c.index, A=[100, 140, 150, 118, 101, 100])
+    w = dated(c.index, A=[1, 0.5, 1, 1, 0, 0])
+    kw = dict(exec="next_open", tax_rate=0.15, cost=0.001)
+    a = simulate(w, o, c, **kw)
+    b = simulate(w, o, c, fx=None, commission=None, whole_shares=False, dividends=None, dividend_tax=0.0, **kw)
+    for x, y in ((a.net, b.net), (a.gross, b.gross)):
+        assert x.equity.equals(y.equity) and x.ledger.equals(y.ledger) and x.taxes.equals(y.taxes)
+        assert x.liquidation_after_tax == y.liquidation_after_tax
+        assert (x.commissions, x.dividends, x.dividends_withheld) == (0.0, 0.0, 0.0)
+    assert len(a.net.ledger) > 3 and a.net.taxes.tax.sum() > 0
+
+
+# --- whole shares -----------------------------------------------------------------------------------------------------
+
+
+def test_whole_shares_leave_the_rest_in_cash():
+    c = frame([30, 30])
+    r = simulate(frame([1.0, 1.0]), c, c, exec="close", whole_shares=True).gross
+    assert r.ledger.qty.tolist() == [333] and r.weights["CASH"].iloc[-1] == pytest.approx(10 / 10_000)
+    assert r.equity.iloc[-1] == pytest.approx(10_000)
+    with_cost = simulate(frame([1.0, 1.0]), c, c, exec="close", whole_shares=True, cost=0.001).gross
+    assert with_cost.ledger.qty.tolist() == [333] and with_cost.weights["CASH"].iloc[-1] == pytest.approx(0.01 / 9_990.01)
+
+
+def test_the_fee_can_take_a_whole_share_off_the_order():
+    # 0.1% fee: the target is 9,990, that is 99.9 shares at 100: 99 are bought
+    c = frame([100, 100])
+    r = simulate(frame([1.0, 1.0]), c, c, exec="close", whole_shares=True, cost=0.001).gross
+    assert r.ledger.qty.tolist() == [99] and r.ledger.fee.tolist() == [pytest.approx(9.9)]
+    assert r.weights["CASH"].iloc[-1] == pytest.approx((10_000 - 9_900 - 9.9) / 9_990.1)
+
+
+def test_whole_shares_sell_first_then_buy_what_the_cash_allows():
+    c = frame([[100, 50]] * 3, cols=("A", "B"))
+    w = frame([[1.0, 0.0], [0.0, 1.0], [0.0, 1.0]], cols=("A", "B"))
+    led = simulate(w, c, c, exec="close", whole_shares=True).gross.ledger
+    assert led[["ticker", "side", "qty"]].values.tolist() == [["A", "BUY", 100], ["A", "SELL", 100], ["B", "BUY", 200]]
+
+
+def unpriced_switch():
+    """A has no price on the second session: its position stays and B is bought only with the cash left."""
+    c = frame([[100, 50], [np.nan, 50]], cols=("A", "B"))
+    return c
+
+
+def test_a_buy_never_passes_the_cash_when_a_position_cannot_be_sold():
+    c = unpriced_switch()
+    full = simulate(frame([[1.0, 0.0], [0.0, 1.0]], cols=("A", "B")), c, c, exec="close", whole_shares=True).gross
+    assert full.ledger.ticker.tolist() == ["A"] and full.ledger.qty.tolist() == [100]  # no cash: B is not bought
+    half = simulate(frame([[0.5, 0.0], [0.0, 1.0]], cols=("A", "B")), c, c, exec="close", whole_shares=True).gross
+    assert half.ledger.ticker.tolist() == ["A", "B"] and half.ledger.qty.tolist() == [50, 100]  # 5,000 of cash = 100 × 50
+    frac = simulate(frame([[0.5, 0.0], [0.0, 1.0]], cols=("A", "B")), c, c, exec="close", commission={"min": 1.0}).gross
+    assert frac.ledger.qty.tolist() == [pytest.approx(49.995), pytest.approx((4_999.5 - 1) / 50)]
+    none = simulate(frame([[1.0, 0.0], [0.0, 1.0]], cols=("A", "B")), c, c, exec="close", commission={"min": 1.0}).gross
+    assert none.ledger.ticker.tolist() == ["A"]  # nothing left to buy with
+
+
+# --- commission per order -----------------------------------------------------------------------------------------------
+
+
+def test_the_minimum_commission_is_charged_per_order():
+    c = frame([100, 100, 100])
+    r = simulate(frame([1.0, 0.0, 0.0]), c, c, exec="close", commission=IBKR_FIXED).gross
+    assert r.ledger.qty.tolist() == [pytest.approx(99.99)] * 2 and r.ledger.fee.tolist() == [1.0, 1.0]
+    assert r.commissions == 2.0 and r.equity.iloc[-1] == pytest.approx(9_998)
+
+
+def test_the_commission_per_share():
+    # 9,950 shares at 1.00: 0.005 per share = 49.75, and the cash left is 0.25
+    c = frame([1.0, 1.0])
+    r = simulate(frame([1.0, 1.0]), c, c, exec="close", commission={"per_share": 0.005}).gross
+    assert r.ledger.qty.tolist() == [pytest.approx(9_950)] and r.commissions == pytest.approx(49.75)
+    assert r.weights["CASH"].iloc[-1] == pytest.approx(0.25 / 9_950.25)
+
+
+def test_the_commission_is_capped_at_a_share_of_the_order_value():
+    # 100,000 shares at 0.10 would pay 500; the cap is 1% of the order: 99,000 shares × 0.10 → 99
+    c = frame([0.1, 0.1])
+    r = simulate(frame([1.0, 1.0]), c, c, exec="close", commission=IBKR_FIXED).gross
+    assert r.ledger.qty.tolist() == [pytest.approx(99_000)] and r.commissions == pytest.approx(99)
+    assert r.weights["CASH"].iloc[-1] == pytest.approx(1.0 / 9_901)
+    assert IBKR_TIERED["min"] == 0.35  # the tiered preset is the same shape
+
+
+def test_the_commission_adds_to_the_cost_and_to_the_average_cost():
+    c = frame([100, 110, 110])
+    led = simulate(frame([1.0, 0.0, 0.0]), c, c, exec="close", cost=0.001, commission={"min": 1.0}, tax_rate=0.15).net.ledger
+    buy, sell = led.iloc[0], led.iloc[1]
+    assert buy.fee == pytest.approx(buy.value * 0.001 + 1.0) and sell.fee == pytest.approx(sell.value * 0.001 + 1.0)
+    assert sell.pnl == pytest.approx(sell.qty * 110 - sell.fee - (buy.value + buy.fee))
+
+
+def test_whole_shares_with_a_commission():
+    # est. commission 1.00 -> target 9,999 -> 99 shares at 100, paying 1.00: cash 99
+    c = frame([100, 100])
+    r = simulate(frame([1.0, 1.0]), c, c, exec="close", whole_shares=True, commission=IBKR_FIXED).gross
+    assert r.ledger.qty.tolist() == [99] and r.commissions == 1.0
+    assert r.weights["CASH"].iloc[-1] == pytest.approx(99 / 9_999)
+
+
+def tax_bill_without_cash():
+    """99.99 or 99 shares bought at 100 and sold all at 200 (2020), bought back; the tax of 2020 is due on 2021-01-04
+    with no cash."""
+    c = dated(["2020-12-28", "2020-12-29", "2020-12-30", "2021-01-04"], A=[100, 200, 200, 200])
+    return dated(c.index, A=[1, 0, 1, 1]), c
+
+
+def test_a_tax_bill_without_cash_sells_the_order_minimum_too():
+    # sale 1: 99.99 × 200 - 1 = 19,997 against a cost of 10,000 -> 9,997, tax 1,499.55; no cash, so it sells
+    # (1,499.55 + 1.00 of commission) / 200 = 7.50275 shares
+    w, c = tax_bill_without_cash()
+    r = simulate(w, c, c, exec="close", tax_rate=0.15, commission={"min": 1.0}).net
+    assert r.taxes.set_index("year").loc[2020, "tax"] == pytest.approx(1_499.55)
+    last = r.ledger.iloc[-1]
+    assert last.side == "SELL" and last.qty == pytest.approx(7.50275)
+
+
+def test_a_tax_bill_without_cash_sells_whole_shares_rounded_up():
+    # 99 shares: 9,898 of result, tax 1,484.70, cash 97 -> (1,387.70 + 1.00) / 200 = 6.94 -> 7 shares
+    w, c = tax_bill_without_cash()
+    r = simulate(w, c, c, exec="close", tax_rate=0.15, commission={"min": 1.0}, whole_shares=True).net
+    assert r.taxes.set_index("year").loc[2020, "tax"] == pytest.approx(1_484.70)
+    assert r.ledger.iloc[-1].qty == 7
+    no_fee = simulate(w, c, c, exec="close", tax_rate=0.15, whole_shares=True).net  # without commission: ceil as well
+    assert no_fee.ledger.iloc[-1].qty == float(np.ceil(no_fee.ledger.iloc[-1].qty))
+
+
+def test_commission_keys_are_checked():
+    c = frame([100, 100])
+    with pytest.raises(ValueError, match="commission keys"):
+        simulate(frame([1.0, 1.0]), c, c, commission={"per_shares": 0.005})
+
+
+# --- cash dividends -------------------------------------------------------------------------------------------------------
+
+
+def test_a_dividend_goes_to_cash_net_of_the_withholding():
+    c = frame([100, 100, 100])
+    div = frame([0.0, 1.0, 0.0])
+    div["B"] = 5.0  # a ticker outside the portfolio: ignored
+    r = simulate(frame([1.0, 1.0, 1.0]), c, c, exec="close", dividends=div, dividend_tax=0.30).gross
+    assert r.equity.tolist() == pytest.approx([10_000, 10_070, 10_070])
+    assert r.weights["CASH"].iloc[1] == pytest.approx(70 / 10_070)
+    assert r.dividends == pytest.approx(100) and r.dividends_withheld == pytest.approx(30)
+
+
+def test_dividends_without_withholding_and_only_on_the_shares_held():
+    c = frame([100, 100, 100])
+    div = frame([1.0, 1.0, 1.0])
+    r = simulate(frame([0.0, 1.0, 1.0]), c, c, exec="close", dividends=div).gross
+    # bought at the close of day 1, so only the dividend of day 2 is received
+    assert r.dividends == pytest.approx(100) and r.dividends_withheld == 0 and r.equity.iloc[-1] == pytest.approx(10_100)
+    with pytest.raises(ValueError, match="dividend_tax"):
+        simulate(frame([1.0] * 3), c, c, dividends=div, dividend_tax=1.5)

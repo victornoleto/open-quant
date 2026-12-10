@@ -55,6 +55,15 @@ def load_fred(code: str) -> pd.Series:
     return store.read("rate", code)
 
 
+def load_ptax() -> pd.Series:
+    """PTAX sell rate (BCB SGS series 1), BRL per USD, indexed by date, for the BRL tax of `core.sim` (`fx=`). Before the
+    Real of 1994-07-01 the series is in cruzeiros (10,560 in 1986), so those days take the first Real value: the rate is
+    flat there and the tax in BRL equals the tax in USD."""
+    ptax = store.read("price", "SGS1", provider="bcb")
+    first = ptax.index.searchsorted(pd.Timestamp("1994-07-01"))
+    return ptax.where(ptax.index >= "1994-07-01", ptax.iloc[first])
+
+
 def load_ff3() -> pd.DataFrame:
     """Daily Fama-French 3 factors in %, indexed by session."""
     return pd.concat({c: store.read("factor", c) for c in FF3_COLUMNS}, axis=1)

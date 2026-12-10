@@ -24,11 +24,13 @@ Realistic execution (opt-in; without it the vectorized path above runs untouched
   `execution: "close"` is the default and, alone, changes nothing. Any of these (or `min_change`/`tax_rate`) hands the
   daily target to `core.sim` (shares, average cost, tax paid on the first session of the next year) and the strategy
   curve becomes its net equity; the response adds `taxes`, `liquidation_value`, `cagr_liquidated` and
-  `trade_days_per_year` (as in `symphony`). `simulate(body)` is the same simulation, always through the simulator.
+  `trade_days_per_year` (as in `symphony`). `simulate(body)` is the same simulation, always through the simulator;
+  `simulate(body, fx=..., commission=..., whole_shares=...)` forwards them to `core.sim.simulate` (`dividends` needs raw
+  prices, which the tactical does not use).
 - D+1 at the close is not an execution mode: put `delay: 1` on the indicators of the signals.
 - Left out: ranked allocations and `mode: OPTIMIZE` in this mode, and the other consumers of `path` (grid search,
   what-if, turnover report), which raise when given these options; `include_turnover_taxes` (the simulator charges every
-  order); tax in BRL, per-order commission and whole shares. `attribution` puts execution, cost and tax in its
+  order); request keys for the BRL tax, per-order commission and whole shares (only `simulate` takes them). `attribution` puts execution, cost and tax in its
   adjustment row.
 """
 
@@ -503,7 +505,7 @@ def _realistic(body: dict, always: bool = False) -> dict | None:
             "tax_rate": tax, "carry_loss": bool(body.get("tax_carry_loss"))}
 
 
-def _sim(body: dict, p: dict, opts: dict) -> sim.SimResult:
+def _sim(body: dict, p: dict, opts: dict, **sim_options) -> sim.SimResult:
     """The daily target of `path` (the allocation decided at each close) traded by `core.sim`."""
     if p["ranked"]:
         raise NotImplementedError("tactical: ranked allocations are not supported with the simulated execution "
@@ -513,14 +515,15 @@ def _sim(body: dict, p: dict, opts: dict) -> sim.SimResult:
     # without `min_change` every session rebalances to the target, as the vectorized path does
     kw = {"min_change": 0.0, "schedule": idx} if opts["min_change"] is None else {"min_change": opts["min_change"]}
     return sim.simulate(W, symphony.opens(closes), closes, exec=opts["exec"], cost=opts["cost"],
-                        tax_rate=opts["tax_rate"], carry_loss=opts["carry_loss"], initial=body.get("start_val", 10_000), **kw)
+                        tax_rate=opts["tax_rate"], carry_loss=opts["carry_loss"], initial=body.get("start_val", 10_000), **kw, **sim_options)
 
 
-def simulate(body: dict) -> sim.SimResult:
+def simulate(body: dict, **sim_options) -> sim.SimResult:
     """The strategy of `body` through `core.sim`, whatever options it carries (`close` with no cost and no tax equals
-    the vectorized path)."""
+    the vectorized path). `sim_options` (`fx`, `commission`, `whole_shares`) go to `core.sim.simulate` as they are;
+    `dividends` needs raw prices, which the tactical does not use."""
     opts = _realistic(body, always=True)
-    return _sim(body, path(body, realistic=True), opts)
+    return _sim(body, path(body, realistic=True), opts, **sim_options)
 
 
 def _returns(equity: pd.Series) -> np.ndarray:

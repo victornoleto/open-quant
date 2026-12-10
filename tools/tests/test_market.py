@@ -51,3 +51,12 @@ def test_open_ratio_is_the_open_over_the_close_of_the_same_bar(db):
     assert list(ratio.index) == list(DAYS)
     assert np.allclose(ratio.to_numpy(), [10 / 10.5, 11 / 11.5, 12 / 12.5], rtol=0, atol=1e-15)
     assert market.open_ratio("AAA") is None  # no bars: no open
+
+
+def test_ptax_is_flat_before_the_real(db):
+    # the series is in cruzeiros before 1994-07-01 (2,750 the day before): those days take the first Real value
+    with store.writer() as con:
+        store.put_series(con, "bcb", "price", "SGS1",
+                         pd.Series([2750.0, 1.0, 0.94], index=pd.to_datetime(["1994-06-30", "1994-07-01", "1994-07-04"])))
+    store.reset()
+    assert market.load_ptax().tolist() == [1.0, 1.0, 0.94]
