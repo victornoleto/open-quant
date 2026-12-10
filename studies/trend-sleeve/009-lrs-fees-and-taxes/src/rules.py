@@ -62,7 +62,7 @@ def with_tax(body: dict, regime: str) -> dict:
 
 
 def is_us(regime: str) -> bool:
-    return REGIMES[regime]["tool"] == "turnover_tax"
+    return REGIMES[regime].get("tool") == "turnover_tax"      # `none` (gross) names no tool
 
 
 def uses_fx(regime: str) -> bool:

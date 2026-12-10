@@ -102,7 +102,7 @@ def test_regimes_set_the_keys_of_their_engine(world):
     assert us["trading_cost"] == pytest.approx(0.10)       # the US report charges the one-way turnover: twice the base
     assert R.with_tax(body, "us_high")["long_term_tax_rate"] == 23.8
     assert R.with_tax(body, "br_old")["tax_carry_loss"] is False and R.with_tax(body, "br30")["tax_rate"] == 30
-    assert [R.is_us(r) for r in ("br", "us_base")] == [False, True] and [R.uses_fx(r) for r in ("br", "br_usd", "us_base")] == [True, False, False]
+    assert [R.is_us(r) for r in ("none", "br", "us_base")] == [False, False, True] and [R.uses_fx(r) for r in ("none", "br", "br_usd", "us_base")] == [False, True, False, False]
 
 
 def test_the_ptax_only_goes_to_the_regimes_that_take_it(world):
