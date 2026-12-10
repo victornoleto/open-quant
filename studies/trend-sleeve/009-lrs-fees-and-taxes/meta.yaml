@@ -1,0 +1,207 @@
+slug: trend-sleeve/009-lrs-fees-and-taxes
+kind: study
+registered: 2026-12-10          # written and committed before the first run of any hypothesis, cell or test on market data (see registered_note)
+registered_note: >
+  One timing probe ran before this file was committed: the base LRS rule (EMA125 5%, D+1, UPROSIM / CASHX, 1968-04-01 to 2025-11-25) through
+  the BR tax (15%, carry on) with and without the PTAX and through the US lot report with the liquidation, to see that the tools run and
+  how long they take (about 0.25 s a run). The LRS numbers of that probe (gross about 16.5%, BR about 14.9% to 15.0% a year) were looked at;
+  nothing else was, and every hypothesis and bar below was written in the plan before it, from the post's own numbers and the legacy's.
+question: >
+  The author's post #79 asked whether the capital-gains tax kills the leveraged rotation (LRS: SPY above its 125-day EMA by 5% -> 3x SPY, else
+  cash). He took 15% a year off the 3x line (his country's rate), compared it with SPY and with SSO/ZROZ/GLD 50/25/25 untaxed, saw that
+  the taxed LRS was still ahead (15.68% against 10.73% and 12.58% over 58 years; 21.06% against 11.11% and 13.97% over 30), and said the
+  ranking of the settings does not change once the drag is counted. Redone on the tools with the tax as the tax actually is: the Brazilian
+  regime in reais (Law 14,754: 15% of the year's realized result in BRL, loss carried forward, the tax paid back in dollars) against the
+  US regime lot by lot (short term below a year, long term above), liquidation at the end of every window so the buy-and-hold
+  comparators pay too, spread and a per-order commission on top, and execution at the next open on the real fund. Does LRS stay ahead
+  of SPY and of SSO/ZROZ/GLD once all of them are taxed alike, how far does the US short-term rate move the answer, does the drag
+  match the post's and the legacy's, does the ranking of 132 settings survive the tax, and do fees and spread matter after it?
+hypotheses:
+  H1: >
+    Parity of the post's drag. LRS (SPYSIM EMA125 5% -> UPROSIM / CASHX), same-close execution (D+0), no trading cost, regime `br_usd`
+    (15% a year in dollars, loss carried forward, no liquidation, the net curve): the drag (gross CAGR minus taxed CAGR) is within 0.5
+    percentage points of the post's 2.28 on `post58` and within 0.5 of the post's 2.07 on `post30`; and the median of the "total drag"
+    (1 minus taxed final value over gross final value) over the 14 rolling windows of 31 years that start in 1982 to 1995 is within 0.05
+    of the post's 0.470. The gross level against the post is reported without a bar (study trend-sleeve/008 already failed that parity).
+  H2: >
+    Parity of the tool with the legacy's tax engine. TAT (SPYSIM SMA200 2% band -> UPROSIM / IEFSIM), 2000-01-03 to 2026-11-20, D+1,
+    5 bps: the drag in regime `br` with liquidation is within 0.3 percentage points of the legacy's 2.14 (law_liq), and the drag in regime
+    `br_old` (15%, dollars, a loss only offsets within its year, no liquidation) is within 0.3 of the legacy's 2.34.
+  H3: >
+    The post's conclusion, redone. Base execution (D+1, 5 bps a side), regime `br` with liquidation: the CAGR of LRS is above the CAGR of
+    SPY buy and hold and of SSO/ZROZ/GLD 50/25/25 (taxed alike and liquidated alike) on `post58`, `post30` and `main`, and the final value
+    of LRS passes SPY's in at least 75% of the 26 rolling windows of 31 years.
+  H4: >
+    Short term against long term. `main`, D+1, 5 bps: the drag of regime `us_base` minus the drag of regime `br` is at least 0.5
+    percentage points on LRS; and on the Gayed rule (SPYSIM SMA200 0% -> UPROSIM / CASHX, many switches) the short-term share of the
+    gross realized gain (short / (short + long)) is at least 80% and its (`us_base` drag minus `br` drag) is larger than LRS's.
+  H5: >
+    The top US bracket. `main`, regime `us_high` (short term 40.8%, long term 23.8%) with liquidation: the CAGR of LRS is above the CAGR of
+    SPY buy and hold taxed at 23.8% on liquidation.
+  H6: >
+    The ranking does not change (the post's sentence). The 132 settings (SMA or EMA x lookback 50 to 300 in steps of 25 x tolerance 0 to
+    5%) on `post58`, D+1, 5 bps: the Spearman correlation between the gross CAGR and the taxed, liquidated CAGR in regime `br` is at least
+    0.9. The same correlation with regime `us_base` is reported against the same bar and judged apart (H6b).
+  H7: >
+    Fees and spread after the tax. `main`, regime `br` with liquidation: going from 5 bps to 15 bps a side (3x) plus the US$ 1 minimum
+    commission per order takes less than 0.3 percentage points of CAGR off LRS and at least 0.5 off the Gayed rule.
+  H8: >
+    Realistic execution (tool 5). Window `real` (UPRO, the real fund, bars with an open since 2009-06-25), regime `br` with liquidation,
+    5 bps a side plus the US$ 1 commission: executing at the next open (`next_open`) leaves the CAGR within 1.0 percentage point (either
+    way) of D+0 at the close. D+1 at the close is reported.
+  H9: >
+    Gates. LRS on `main` at the base case in regime `br` (the net curve) does not pass the five required gates with the family's n
+    (the expected power at that n is about 0, as in study trend-sleeve/008: read "does not pass" as "no evidence", not as proof of no edge).
+family: leveraged-sleeve-signal
+n_trials: 133
+n_trials_note: >
+  Every setting looked at, counted once: the 132 settings of the ranking test (SPYSIM -> UPROSIM / CASHX, 3x, {SMA, EMA} x lookbacks
+  {50, 75, ..., 300} x tolerances {0, 1, 2, 3, 4, 5}%; the code asserts it) plus TAT (the legacy rule of H2) = 133. These 132 are re-runs of cells
+  that study trend-sleeve/008 already counted in the same family (its grid had the SPY signal on a 3x SPY fund with the exit in T-bills as the
+  gold-0 slice); they are counted again on purpose, and the double count only makes the deflated Sharpe harder to pass. Not counted
+  because they are benchmarks or robustness of settings already in the count: the comparators (SPY buy and hold, SSO/ZROZ/GLD 50/25/25),
+  the Gayed rule and the anchors, the tax regimes, the cost multiples, the delays, the windows and the 26 rolling windows. The bars of H1 and
+  H2 were fixed from the post's and the legacy's numbers, not fitted.
+n_trials_family: 1608285        # family_n('leveraged-sleeve-signal', rows=50): 1,608,152 before this study + 133
+power:                          # oq_tools.validation.power.p_pass(years=58.7, sharpe=0.5, trials=1608285)
+  p_pass_required_gates: 0.0    # the table has no cell at or above 1,608,285 trials (its largest is 100000, itself 0.0 at 20 years and Sharpe 0.5): a floor, not an exact zero
+  expected_sharpe: 0.5          # in excess of T-bills
+anchors:
+  lrs: {signal: SPYSIM, kind: ema, n: 125, tol: 5, on: UPROSIM, off: CASHX}     # the post's rule; tolerance in percent (the tactical tool's unit)
+  gayed: {signal: SPYSIM, kind: sma, n: 200, tol: 0, on: UPROSIM, off: CASHX}   # many switches: the short-term contrast
+  tat: {signal: SPYSIM, kind: sma, n: 200, tol: 2, on: UPROSIM, off: IEFSIM}    # the legacy's part A rule (H2)
+comparators:
+  spy: {tickers: {SPYSIM: 1.0}, rebalance: none}
+  sso_zroz_gld: {tickers: {SSOSIM: 0.5, ZROZSIM: 0.25, GLDSIM: 0.25}, rebalance: yearly}   # the post does not say; the site's default is yearly
+  note: benchmarks, not trials; taxed and liquidated like the rule they are compared with
+funds:
+  UPROSIM: "the reference site's 3x formula on the SPY total return with financing (UPRO's fee and the cost of cash are inside); `oq_tools.core.tickers` carries the exact fee and spread, read it when the report is written"
+  CASHX: T-bill series; in `core.sim` what the target leaves out sits in cash without return, so the exit is the ticker CASHX and not an empty target
+  real: UPRO (the real fund), only in H8
+windows:
+  post58: {start: 1968-04-01, end: 2025-11-25}      # the post's 58 years (GLDSIM starts 1968-04-01); the post came out on 2025-11-26 before the open
+  post30: {start: 1995-01-01, end: 2025-11-25}
+  main: {start: 1968-04-01, end: 2026-11-27}        # to the last session of the store
+  rolling: {years: 31, first_start_year: 1970, last_start_year: 1995, windows: 26, note: "first session of January of Y to the last session of December of Y+30, Y = 1970 to 1995; the post's table shows the rows 13 to 26 (Y = 1982 to 1995)"}
+  real: {start: 2009-06-26, end: 2026-11-27}
+  legacy_a: {start: 2000-01-03, end: 2026-11-20}
+semantics: >
+  The rule is the tactical tool's (`oq_tools.tactical`): the allocation On (100% fund) holds while Price(SPYSIM) is above the SMA or EMA of
+  SPYSIM by the tolerance band (on above average x (1 + tol), off below average x (1 - tol), held in between, a plain comparison when
+  tol is 0), otherwise Off (100% of the exit asset). The average is computed on the whole history of the signal (SPYSIM runs from 1885),
+  so it is warm before 1968. `delay: 1` on both indicators is D+1 (decide on the close of t, the position of t+1 is the decision of
+  t-1 as the tool defines it) and is the base, like study trend-sleeve/008; no delay is D+0 (the site's default, used for the post
+  parity). Differences from the signal of study 008 that are the tool's: the first session of a window starts with a plain comparison, not off;
+  at an exact tie the tool compares with >. `min_change` does not apply (the target is 100% in one asset). Costs: `trading_cost` of 0.05 is
+  5 bps on every order of `core.sim` (the simulator charges both legs of a switch, so a full switch costs 10 bps); the US lot report charges
+  `trading_cost` on the one-way turnover of a trade (a full switch is turnover 1), so the US runs use twice the base (0.10 for the base case)
+  and a full switch costs the same 10 bps in both regimes; stress multiples scale both. The commission (the minimum US$ 1 per order of IBKR
+  Fixed on an initial capital of US$ 10,000) is modelled only in the BR runs, which are the ones through `core.sim`; the per-share part is not
+  modelled because adjusted prices do not give real share counts. No state income tax, and no wash-sale rule (the lot report does not model
+  it; a count of the candidate losses is reported). T-bill interest in CASHX is taxed like any other realized gain in both regimes.
+tax_regimes:                    # all with liquidation at the end of the window when the text says so
+  none: {description: gross, no tax}
+  br_usd: {tool: "tactical.simulate", tax_rate: 15, tax_carry_loss: true, fx: none, liquidation: false, note: "what the post plausibly did: 15% a year in dollars; judges H1"}
+  br: {tool: "tactical.simulate", tax_rate: 15, tax_carry_loss: true, fx: "market.load_ptax()", liquidation: true, note: "Law 14,754 in BRL, the main regime; the tax is paid on the first session of the next year; the law is applied to the whole history as a counterfactual; before 1994-07-01 the PTAX is flat at its first Real value, so BRL tax equals USD tax there"}
+  br_old: {tool: "tactical.simulate", tax_rate: 15, tax_carry_loss: false, fx: none, liquidation: false, note: "the legacy's old rule, a loss only offsets within its year; H2 only"}
+  us_base: {tool: "turnover_tax", short_term_tax_rate: 24, long_term_tax_rate: 15, tax_lot_method: FIFO, liquidate_at_end: true, note: "US federal, the middle bracket; long term is more than 365 days; cross offsetting and the loss carried forward are the tool's"}
+  us_high: {tool: "turnover_tax", short_term_tax_rate: 40.8, long_term_tax_rate: 23.8, tax_lot_method: FIFO, liquidate_at_end: true, note: "top bracket plus the 3.8% net investment income tax"}
+  br30: {tool: "tactical.simulate", tax_rate: 30, tax_carry_loss: true, fx: "market.load_ptax()", liquidation: true, note: "sensitivity without a bar (a reader asked for 30%)"}
+metrics:
+  cagr: "(final value / initial) ** (1 / years) - 1, years = calendar days / 365.25"
+  cagr_liquidated: "BR: the net run's `liquidation_after_tax` (the value if everything were sold at the last close, net of the tax still due); US: `after_tax_overlay.after_tax_ending_value` with `liquidate_at_end`"
+  drag: "gross CAGR minus taxed CAGR, in percentage points"
+  total_drag: "1 minus taxed final value over gross final value (the post's `total_drag` column)"
+  sharpe: "Sharpe of the daily return in excess of CASHX, x sqrt(252)"
+  rule_of_thumb: "the reader u/grogi81's 'two trades a year or more: the tax eats 15% of the CAGR' = 0.85 x gross CAGR, compared with the measured taxed CAGR, no bar"
+post_numbers:                   # from the post's text and its two images (post-01.png, post-02.png)
+  post58: {lrs: {cagr: 0.1796, mdd: -0.5788, mdd_in_table: -0.5588, ending: 13633815}, lrs_tax: {cagr: 0.1568, ending: 4668492}, spy: {cagr: 0.1073, mdd: -0.5515, ending: 356848}, sso_zroz_gld: {cagr: 0.1258, mdd: -0.4626, ending: 926763}, drag_pp: 2.28}
+  post30: {lrs: {cagr: 0.2313, mdd: -0.5134, ending: 618228}, lrs_tax: {cagr: 0.2106, ending: 309101}, spy: {cagr: 0.1111, mdd: -0.5515, ending: 25933}, sso_zroz_gld: {cagr: 0.1397, mdd: -0.4626, ending: 56874}, drag_pp: 2.07}
+  mdd_note: the table says -55.88% for the 58-year LRS and the image says -57.88%; the image is the site's output, the table is a typo
+  claim_rolling: "on average, over 30-year periods, the final value is 50% lower than without the tax"
+  rolling_31y:                  # the post's second image, rows 13 to 26: [start year, cagr, max_drawdown, cagr_with_drag, total_drag]
+    - [1982, 21.0036, -52.9234, 18.7094, 0.448]
+    - [1983, 22.0103, -52.9234, 19.5365, 0.470]
+    - [1984, 21.8289, -52.9234, 19.3636, 0.469]
+    - [1985, 21.8375, -52.9234, 19.3680, 0.470]
+    - [1986, 19.9912, -52.9234, 17.6444, 0.458]
+    - [1987, 20.7162, -52.9234, 18.2713, 0.470]
+    - [1988, 19.3149, -51.3368, 17.0668, 0.445]
+    - [1989, 20.7546, -51.3368, 18.2956, 0.472]
+    - [1990, 19.4295, -51.3368, 17.0014, 0.471]
+    - [1991, 23.4901, -51.3368, 20.8106, 0.493]
+    - [1992, 20.1088, -51.3368, 17.8004, 0.452]
+    - [1993, 20.8801, -51.3368, 18.4411, 0.468]
+    - [1994, 22.1543, -51.3368, 19.5120, 0.492]
+    - [1995, 22.7414, -51.3368, 20.0643, 0.484]
+  median_total_drag: 0.470
+legacy_reference:               # quantlab studies/etf/tat-sma200-diversifier, part A, results/verify.json, the slice alone, 2000-01-03 to 2026-11-20, delay 1, 5 bps
+  cagr_gross: 0.1693
+  old: 0.1459                   # drag 2.34
+  law: 0.1486
+  law_liq: 0.1479               # drag 2.14
+bars:
+  h1: {post58_drag_pp: 2.28, post30_drag_pp: 2.07, drag_gap_max_pp: 0.5, median_total_drag: 0.470, median_gap_max: 0.05, rolling_start_years: [1982, 1995]}
+  h2: {law_liq_drag_pp: 2.14, old_drag_pp: 2.34, gap_max_pp: 0.3}
+  h3: {windows: [post58, post30, main], rolling_share_min: 0.75, rolling_windows: 26}
+  h4: {us_minus_br_drag_min_pp: 0.5, gayed_short_share_min: 0.8, gayed_gap_above_lrs: true}
+  h5: {window: main, regime: us_high, comparator: spy}
+  h6: {window: post58, cells: 132, spearman_min: 0.9, regimes: [br, us_base]}
+  h7: {window: main, regime: br, lrs_drop_max_pp: 0.3, gayed_drop_min_pp: 0.5, stress_multiplier: 3, commission_min_usd: 1.0}
+  h8: {window: real, regime: br, next_open_gap_max_pp: 1.0}
+  h9: {series: lrs, window: main, regime: br, required_gates_pass: false}
+grid:                           # the ranking test of H6, asserted in the code
+  signal: SPYSIM
+  on: UPROSIM
+  off: CASHX
+  kinds: [sma, ema]
+  lookbacks: [50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300]
+  tolerance_pct: [0, 1, 2, 3, 4, 5]
+  cells: 132
+costs:
+  base_bps: 5                   # per order in the BR runs; the US runs use 2x so that a full switch costs the same
+  stress: [2, 3]
+  commission: {min: 1.0, initial_capital: 10000}   # H7 and H8, BR runs only
+execution:
+  base: "D+1 at the close (`delay: 1` on both indicators, `execution: close`)"
+  parity: "D+0 at the close (no delay, no cost: the site's default)"
+  realistic: "`execution: next_open` with no delay, the real fund UPRO, window `real` only (the SIM series have no open: next_open on them would be D+0 in disguise)"
+  robustness: [D+0, D+1, D+2, costs 2x and 3x]
+validation:                     # oq_tools.validation.gates on LRS (main window, base case, regime br, the net curve); the pbo gate uses the 132 settings on the same window and regime
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 50}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: [lrs (br, net curve)]
+seed: 0
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception); the PTAX through oq_tools.core.market.load_ptax()
+  tickers: [SPYSIM, UPROSIM, CASHX, SSOSIM, ZROZSIM, GLDSIM, IEFSIM, UPRO]
+  history:                      # measured before the first run (load_prices): first and last date
+    SPYSIM: [1885-03-20, 2026-11-27]
+    UPROSIM: [1885-03-20, 2026-11-27]
+    CASHX: [1885-03-20, 2026-11-27]
+    SSOSIM: [1885-03-20, 2026-11-27]
+    ZROZSIM: [1962-01-02, 2026-11-27]
+    GLDSIM: [1968-04-01, 2026-11-27]
+    IEFSIM: [1962-01-02, 2026-11-27]
+    UPRO: [2009-06-25, 2026-11-27]
+    PTAX: [1986-01-02, 2026-11-30]   # flat at its first Real value before 1994-07-01
+    UPRO_open_ratio: [2009-06-25, 2026-11-27]
+  note: no sync was needed; everything is in the store
+origin_post:
+  id: 1p776r6
+  date: 2025-11-26
+  url: "https://www.reddit.com/r/LETFs/comments/1p776r6/do_fees_kill_lrs/"
+  note: "Post #79: Do fees kill LRS? (images post-01 and post-02; comments by u/bestsalmon, u/BAMred, u/grogi81)"
+legacy_paths:
+  - quantlab studies/_shared/tax_engine.py
+  - quantlab studies/etf/tat-sma200-diversifier (SPEC part A, RELATORIO section 1, results/verify.json)
+  - tactical-backtester turnover_tax (ported as oq_tools.tactical.turnover_tax)
+not_rebuilt:
+  - "The post's `cagr_with_drag` formula: it lives in a query that is in no repository, so the drag is measured here with the tools' tax engines and compared with the post's numbers, not replayed."
+  - "The 220,000-result search the post says it ranked with the drag: the 132 settings here are a slice of it, and the whole search is the legacy row of the family in the ledger."
+  - "State taxes, the wash-sale rule, the broker's per-share commission, the withholding tax on the fund's dividends and the day the Brazilian tax is really due (May, not January): caveats in the report."
