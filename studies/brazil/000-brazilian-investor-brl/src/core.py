@@ -65,6 +65,16 @@ def on_sessions(s: pd.Series, index: pd.DatetimeIndex, name: str = "the series")
     return out
 
 
+def check_gaps(s: pd.Series, name: str, start, end, max_days: int = 10) -> None:
+    """Raises with the dates when a daily series has a hole of more than `max_days` calendar days inside the window (a forward-fill would hide it)."""
+    w = s.loc[:pd.Timestamp(end)]
+    w = pd.concat([w.loc[:pd.Timestamp(start)].tail(1), w.loc[pd.Timestamp(start):]])
+    gap = w.index.to_series().diff().dt.days
+    if (gap > max_days).any():
+        at = gap.idxmax()
+        raise ValueError(f"{name} has a hole of {int(gap.max())} days ending on {at:%Y-%m-%d}: re-sync it (`oq-data sync`) before the run")
+
+
 def to_brl(opens: pd.DataFrame, closes: pd.DataFrame, ptax: pd.Series) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Dollar (opens, closes) in reais: every price times the PTAX of its session (the last rate up to it)."""
     rate = on_sessions(ptax, closes.index, "PTAX")
@@ -180,7 +190,7 @@ def run_account(prices: tuple[pd.DataFrame, pd.DataFrame], W: pd.DataFrame, star
 
 def identity_gaps(usd_fx, brl, ptax: pd.Series) -> dict:
     """Two `core.sim` runs against each other: the dollar prices with `fx=ptax` (`usd_fx`) and the same prices already in reais with the initial capital scaled
-    by the first rate (`brl`). The largest relative gap of the yearly realized result (in reais in both) and the relative gap of the final equity (dollars times
+    by the rate of the day the capital is first invested (`brl`; the caller picks the day). The largest relative gap of the yearly realized result (in reais in both) and the relative gap of the final equity (dollars times
     the last rate against reais)."""
     ra, rb = usd_fx.net.taxes["realized"], brl.net.taxes["realized"]
     live = rb.abs() > 0

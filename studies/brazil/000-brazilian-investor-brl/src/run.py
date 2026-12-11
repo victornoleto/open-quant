@@ -106,6 +106,8 @@ def load() -> None:
     funds = rs.build_funds(px, er_pre, rsst="long")[list(C.CORE)]
     r1.load()                                   # composer/001's panels and trees (it closes the store when done)
     ptax, br = load_ptax(), brazilian_series()
+    for name, series in {"PTAX": ptax, **br}.items():
+        C.check_gaps(series, name, C.START, C.END)
     G["ptax"], G["br"], G["ipca"] = ptax, br, C.ipca_index(store.read("indicator", "SGS433", provider="bcb"))
     G["funds"] = funds
     fee = {k: C.with_fee(br[k].dropna(), f["fee"]) for k, f in zip(("IMA-B 5", "IMA-B"), (META["fixed_income"]["etf_fees"]["B5P211"], META["fixed_income"]["etf_fees"]["IMAB11"]))}

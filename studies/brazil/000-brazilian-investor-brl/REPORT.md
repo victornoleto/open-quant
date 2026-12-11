@@ -14,10 +14,10 @@ related: [portfolio/002-core-plus-m4ux, composer/001-blend4-to-m4ux, return-stac
 
 **TL;DR**
 
-- **The exchange rate cushions the fall (H1 holds).** One account, R$ 10,000 at the start and R$ 1,000 on the first session of each month, each dollar asset bought at its dollar price times the day's PTAX, the 15% tax on the gain in reais, May 2004 to November 2026. The core alone (55 GDE / 45 RSST) has a maximum drawdown of -28.0% in reais and -47.0% in dollars (19.0 points shallower); the 70/30 account has -25.7% against -31.9% (6.2 points). The real went from 2.96 to 5.50 per dollar (2.8% a year), so the same contributions also earn more: core IRR 21.7% in reais against 16.2% in dollars, 70/30 29.6% against 23.9%.
-- **In reais the sleeve raises the return and barely touches the drawdown (H2 holds).** 70/30 against the core alone: IRR 29.6% against 21.7% (+7.9 points), Sharpe over the CDI 0.74 against 0.50, drawdown -25.7% against -28.0% (2.3 points shallower, inside the registered 3.0). On the real ETFs from 2011-02-23 the 70/30 drawdown is deeper than the core's (-28.0% against -24.7%), and in the 2025 sell-off the sleeve lost more (-23% against -19%).
-- **Treasuries in reais do not serve (H4 holds); IMA-B 5 and IMA-B are a tie (H3 holds).** With 40% in the bucket C the drawdown is -19.0% with IMA-B 5, -19.3% with IMA-B, -18.7% with the CDI, -28.0% with IEF and -32.0% with ZROZ; the IRR is 25.4%, 25.3%, 24.5%, 24.0% and 24.1%. IMA-B 5 is within 0.10 points of IRR and 0.37 points of drawdown of the best of the others at 20% and at 40%, which is a tie with IMA-B and the CDI, not a win. IEF and ZROZ are deeper at 40% than at 20% (-25.6% to -28.0%, -28.5% to -32.0%).
-- **The price of IMA-B 5 is steady (H5 holds).** From 0% to 50% of the account (the rest 70/30) the IRR falls by 1.8 points and the drawdown becomes 2.5 points shallower for every 10 points (29.6% to 20.6%; -25.7% to -13.2%). At 20% it is 25.8% and -20.7%; the Sharpe stays at 0.74 to 0.76 up to 30%.
+- **The exchange rate cushions the fall (H1 holds).** One account, R$ 10,000 at the start and R$ 1,000 on the first session of each month, each dollar asset bought at its dollar price times the day's PTAX, the 15% tax on the gain in reais, May 2004 to November 2026. The core alone (55 GDE / 45 RSST) has a maximum drawdown of -28.0% in reais and -47.0% in dollars (19.0 points shallower); the 70/30 account has -25.7% against -31.9% (6.2 points). The real went from 2.96 to 5.50 per dollar (2.8% a year), and the IRR in reais is higher: core IRR 21.7% in reais against 16.2% in dollars, 70/30 29.6% against 23.9%.
+- **In reais the sleeve raises the return and barely touches the drawdown (H2 holds).** 70/30 against the core alone: IRR 29.6% against 21.7% (+7.9 points), Sharpe over the CDI 0.69 against 0.44, drawdown -25.7% against -28.0% (2.3 points shallower, inside the registered 3.0). On the real ETFs from 2011-02-23 the 70/30 drawdown is deeper than the core's (-28.0% against -24.7%), and on the main window the 70/30 account lost more than the core alone in the 2025 sell-off (-23% against -19%; -22% against -19% on the real ETFs).
+- **Treasuries in reais do not serve (H4 holds); IMA-B 5 and IMA-B are a tie (H3 holds).** With 40% in the bucket C the drawdown is -19.0% with IMA-B 5, -19.3% with IMA-B, -18.7% with the CDI, -28.0% with IEF and -32.0% with ZROZ; the IRR is 25.4%, 25.3%, 24.7%, 24.0% and 24.1%. IMA-B 5 is within 0.10 points of IRR and 0.37 points of drawdown of the best of the others at 20% and at 40%, which is a tie with IMA-B and the CDI, not a win. IEF and ZROZ are deeper at 40% than at 20% (-25.6% to -28.0%, -28.5% to -32.0%).
+- **The price of IMA-B 5 is steady (H5 holds).** From 0% to 50% of the account (the rest 70/30) the IRR falls by 1.8 points and the drawdown becomes 2.5 points shallower for every 10 points (29.6% to 20.6%; -25.7% to -13.2%). At 20% it is 25.8% and -20.7%; the Sharpe stays at 0.68 to 0.69 up to 40%.
 - **Gates: 4 of 5 required pass at n = 3,021 (H6 holds, as registered).** On the F|IMA-B 5|0.2 account's return in excess of the CDI (real ETFs, 2011-2026) the deflated Sharpe fails (p = 0.461); the PBO (0.46), the walk-forward (8 of 8 windows), the bootstrap and the cost stress pass. The two non-required checks fail: the last 12 months are -1.6% and the last 3 months -5.2% against the CDI.
 
 ## Why
@@ -41,15 +41,15 @@ Main window, after the single tax, 62 accounts; the S family in reais and in dol
 
 | Sleeve | IRR (R$) | Real IRR | Sharpe | Max DD (R$) | Worst year | 2008 | 2022 | IRR (US$) | Max DD (US$) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0% (core alone) | 21.7% | 15.3% | 0.50 | -28.0% | -16.2% | -22% | -17% | 16.2% | -47.0% |
+| 0% (core alone) | 21.7% | 15.3% | 0.44 | -28.0% | -16.2% | -22% | -17% | 16.2% | -47.0% |
 | 10% | 24.6% | 18.0% | 0.59 | -24.5% | -14.2% | -12% | -15% | 19.0% | -39.7% |
 | 20% | 27.0% | 20.3% | 0.67 | -25.0% | -12.3% | -3% | -13% | 21.3% | -33.0% |
-| **30%** | **29.6%** | 22.8% | 0.74 | **-25.7%** | -10.1% | 8% | -10% | 23.9% | -31.9% |
-| 50% | 34.5% | 27.4% | 0.84 | -29.8% | -7.9% | 32% | -8% | 28.8% | -30.7% |
-| 70% | 39.6% | 32.3% | 0.90 | -34.5% | -10.0% | 60% | -6% | 34.0% | -30.9% |
-| 100% | 47.0% | 39.2% | 0.95 | -44.2% | -13.6% | 107% | -3% | 41.2% | -34.9% |
+| **30%** | **29.6%** | 22.8% | 0.69 | **-25.7%** | -10.1% | 8% | -10% | 23.9% | -31.9% |
+| 50% | 34.5% | 27.4% | 0.79 | -29.8% | -7.9% | 32% | -8% | 28.8% | -30.7% |
+| 70% | 39.6% | 32.3% | 0.86 | -34.5% | -10.0% | 60% | -6% | 34.0% | -30.9% |
+| 100% | 47.0% | 39.2% | 0.91 | -44.2% | -13.6% | 107% | -3% | 41.2% | -34.9% |
 
-- **H1 holds.** The core alone is 19.0 points shallower in reais (-28.0% against -47.0%), the 70/30 account 6.2 points (-25.7% against -31.9%). The cushion is the dollar's rise in the sell-offs: in the 2008 window the core's unit curve in reais loses 22%, and the 70/30 account gains 8%. It reverses as the sleeve grows: at 100% the drawdown is -44.2% in reais against -34.9% in dollars (the legacy puts this on 2018 and 2025, when stocks and the dollar fell together; not re-checked here).
+- **H1 holds.** The core alone is 19.0 points shallower in reais (-28.0% against -47.0%), the 70/30 account 6.2 points (-25.7% against -31.9%). The cushion is read, not decomposed (the PTAX path inside each window was not measured; the legacy attributes it to the dollar rising in the sell-offs): in the 2008 window the core's unit curve in reais loses 22%, and the 70/30 account gains 8%. It reverses as the sleeve grows: at 100% the drawdown is -44.2% in reais against -34.9% in dollars (the legacy puts this on 2018 and 2025, when stocks and the dollar fell together; not re-checked here).
 - **H2 holds, with an asterisk.** The 30% sleeve adds 7.9 points of IRR and 0.24 of Sharpe and moves the drawdown by +2.3 points (shallower). The legacy's reading, "in reais the sleeve does not reduce the drawdown", is only half repeated: it does not protect much (the drawdown is flat from 10% to 30%: -24.5%, -25.0%, -25.7%), but it is not deeper on this window. On the real ETFs from 2011 (S|0.0 and S|0.3, descriptive) it is deeper: -24.7% to -28.0%, with an IRR of 24.9% and 31.0%.
 - **Entry dates (descriptive).** From 2008 the core alone has 24.1% / -26.2% and the 70/30 account 32.5% / -26.0%; from 2011, 24.9% / -24.7% and 31.0% / -28.0%; from 2015, 24.1% / -24.7% and 29.3% / -28.2%. From 1995 (the sweep alone): 20.7% / -28.6% and 28.7% / -25.8%, in dollars -47.3% and -39.9%.
 - **The IRR in reais is higher than in dollars**, 5.5 points for the core and 5.7 for the 70/30 account: the real lost 2.8% a year against the dollar (the legacy adds that fixed contributions in reais bought more dollars in the early years; not separated here).
@@ -69,7 +69,7 @@ Sleeve fixed at 30%, bucket C at 20% and 40% of the account (the rest of the cor
 | IEF (in reais) | 26.8% | -25.6% | -11.2% | -11% | 24.0% | -28.0% | -12.6% | -12% |
 | ZROZ (in reais) | 26.9% | -28.5% | -18.2% | -18% | 24.1% | -32.0% | -23.3% | -23% |
 
-- **H3 holds, as a tie.** At 20% the IRR of IMA-B 5 is 0.10 points below IMA-B's and its drawdown 0.01 points deeper than the CDI's; at 40% it is 0.14 points above the best of the others and 0.37 points deeper than the CDI's. The registered bars (0.3 points of IRR, 1.0 point of drawdown) were written to allow ties, and that is what the data show: the three Brazilian choices are indistinguishable on IRR and drawdown, IMA-B 5 has the better worst year (-0.5% at 40%) and the better Sharpe at 40% (0.87 against 0.86 and 0.80). The legacy found IMA-B 5 slightly ahead in the same way (25.8% and -23% at 20%).
+- **H3 holds, as a tie.** At 20% the IRR of IMA-B 5 is 0.10 points below IMA-B's and its drawdown 0.01 points deeper than the CDI's; at 40% it is 0.14 points above the best of the others and 0.37 points deeper than the CDI's. The registered bars (0.3 points of IRR, 1.0 point of drawdown) were written to allow ties, and that is what the data show: the three Brazilian choices are indistinguishable on IRR and drawdown, IMA-B 5 has the better Sharpe at 40% (0.79 against 0.78 and 0.76) but the CDI has the better worst year (-0.2% against IMA-B 5's -0.5% and IMA-B's -2.9%). The legacy found IMA-B 5 slightly ahead in the same way (25.8% and -23% at 20%).
 - **H4 holds, clearly.** At 40% IEF is 8.9 points deeper than IMA-B 5 and 1.45 points lower in IRR, ZROZ 13.0 points deeper and 1.30 lower; both are deeper at 40% than at 20% (by 2.3 and 3.5 points), which means more Treasuries in reais make the portfolio worse: they add currency risk without adding return, and in the 2022 window they lose 11% to 23% while the Brazilian choices lose 0% to 7%. In the 2008 window they gain more (IEF +24%, ZROZ +31% at 20%, against IMA-B 5's +18%), the one place Treasuries help.
 - **The fee is small.** Taking the ETF's expense ratio off the index (B5P211 0.20% a year, IMAB11 0.25%) moves F|IMA-B 5|0.2 from 27.4% to 27.3% and F|IMA-B 5|0.4 from 25.4% to 25.3%.
 
@@ -81,22 +81,22 @@ The rest stays 70/30 between the core's funds and the sleeve (63 / 27 / 10 at 10
 
 | IMA-B 5 | Final | IRR | Real IRR | Sharpe | Max DD | Worst year |
 |---|---:|---:|---:|---:|---:|---:|
-| 0% | 19.1M | 29.6% | 22.8% | 0.74 | -25.7% | -10.1% |
-| 10% | 14.1M | 27.6% | 20.8% | 0.74 | -23.2% | -9.6% |
-| 20% | 10.7M | 25.8% | 19.1% | 0.74 | -20.7% | -7.8% |
-| 30% | 8.7M | 24.4% | 17.8% | 0.76 | -18.0% | -4.0% |
-| 40% | 6.3M | 22.3% | 15.8% | 0.77 | -16.3% | -3.7% |
-| 50% | 4.9M | 20.6% | 14.3% | 0.80 | -13.2% | -2.1% |
-| 100% | 1.1M | 10.7% | 4.9% | 0.88 | -5.4% | 2.8% |
+| 0% | 19.1M | 29.6% | 22.8% | 0.69 | -25.7% | -10.1% |
+| 10% | 14.1M | 27.6% | 20.8% | 0.68 | -23.2% | -9.6% |
+| 20% | 10.7M | 25.8% | 19.1% | 0.68 | -20.7% | -7.8% |
+| 30% | 8.7M | 24.4% | 17.8% | 0.69 | -18.0% | -4.0% |
+| 40% | 6.3M | 22.3% | 15.8% | 0.68 | -16.3% | -3.7% |
+| 50% | 4.9M | 20.6% | 14.3% | 0.69 | -13.2% | -2.1% |
+| 100% | 1.1M | 10.7% | 4.9% | 0.44 | -5.4% | 2.8% |
 
-Total contributed: R$ 10,000 and R$ 1,000 a month (R$ 280,000 contributed over the window, nominal). **H5 holds:** the IRR falls and the drawdown becomes shallower at every 10 point step to 50%; each step costs 1.80 points of IRR on average (the bar: 1.0 to 2.5) and removes 2.51 points of drawdown (the bar: at least 2.0). The legacy's were 1.6 and 3.0. The CDI and IMA-B give the same shape (`results/tables.md`); at 100% the CDI account earns 9.1% and IMA-B 5 10.7%.
+Total contributed: R$ 10,000 and R$ 1,000 a month (R$ 280,000 contributed over the window, nominal). **H5 holds:** the IRR falls and the drawdown becomes shallower at every 10 point step to 50%; each step costs 1.80 points of IRR on average (the bar: 1.0 to 2.5) and removes 2.51 points of drawdown (the bar: at least 2.0). The legacy's were 1.6 and 3.0. The CDI and IMA-B give the same shape (`results/tables.md`); at 100% the CDI account earns 9.5% and IMA-B 5 10.7%.
 
 ![The bucket C](assets/fig02-bucket-c.png)
 
 ## References and the account against the alternatives
 
-- In reais, same contribution and tax: 100% CDI 9.1% a year, 100% IMA-B 10.5% with a drawdown of -14.2%, 100% IMA-B 5 10.7% with -5.4%, QQQ alone 21.3% with -46.7%, SPY alone 17.2% with -50.4%. (The Sharpe of the CDI account over the CDI is not meaningful.)
-- F|IMA-B 5|0.2 (20% IMA-B 5, 50 / 30 / 20) ends at 20.2 times the 100% CDI account (relative equity, long window) and is ahead of it in 99.2% of the 5-year holding windows (the relative drawdown is -30.4%, the low 0.77 on 2008-08-04). Against the 70/30 account it ends at 0.76 (-1.2 points a year) and is ahead in 20.5% of the 5-year windows: the bucket buys safety and costs return.
+- In reais, same contribution and tax: 100% CDI 9.5% a year, 100% IMA-B 10.5% with a drawdown of -14.2%, 100% IMA-B 5 10.7% with -5.4%, QQQ alone 21.3% with -46.7%, SPY alone 17.2% with -50.4%. (The Sharpe of the CDI account over the CDI is not meaningful; the CDI figure is after the hole in the store's CDI series was fixed, see Caveats.)
+- F|IMA-B 5|0.2 (20% IMA-B 5, 50 / 30 / 20) ends at 15.3 times the 100% CDI account (relative equity, main window) and is ahead of it in 96.0% of the 5-year holding windows (the relative drawdown is -45.0%, the low 0.59 on 2008-08-04). Against the 70/30 account it ends at 0.76 (-1.2 points a year) and is ahead in 20.5% of the 5-year windows: the bucket buys safety and costs return.
 - Portfolio/002's own rule (no core band) at 30% gives 29.5% / -26.0% and 1.7M of tax; the core band of this study gives 29.6% / -25.7% and 2.1M.
 
 ![Value of one real after tax](assets/fig04-curves.png)
@@ -106,7 +106,7 @@ Total contributed: R$ 10,000 and R$ 1,000 a month (R$ 280,000 contributed over t
 ## Robustness (H6)
 
 - **Gates** on the F|IMA-B 5|0.2 account's excess over the CDI, real ETFs 2011-02-23 to 2026-11-06, the family's n of 3,021 (n of the program 138,471,314): PBO 0.46 (62 configurations; passes), walk-forward 8 of 8 windows positive (passes), bootstrap and cost stress pass; the deflated Sharpe fails (p = 0.461 at the family's n; 0.096 even at this study's own n = 62, descriptive). The out-of-sample block (last 12 months, -1.6% against the CDI) and the forward stress (last 3 months, -5.2%) are not required and fail. H6 predicted the DSR failure, as in portfolio/002.
-- **Costs and delay.** At 2x and 3x the cost the 70/30 account falls from 29.6% to 28.9% and 28.1% (drawdown -26.1%, -26.3%), F|IMA-B 5|0.2 from 27.4% to 26.7% and 26.0%. One more session of delay costs 4.0 points on the 70/30 account (25.6%, drawdown -30.5%) and 3.7 on F|IMA-B 5|0.2 (23.7%, -25.5%). The same close equals the base (the long panel has no opens, the order of the next open is the signal close). The core alone has no sleeve order, so no case moves it.
+- **Costs and delay.** At 2x and 3x the cost the 70/30 account falls from 29.6% to 28.9% and 28.1% (drawdown -26.1%, -26.3%), F|IMA-B 5|0.2 from 27.4% to 26.7% and 26.0%. One more session of delay costs 4.0 points on the 70/30 account (25.6%, drawdown -30.5%) and 3.7 on F|IMA-B 5|0.2 (23.7%, -25.5%). The same close is within 0.01 points of the base on S|0.3 (29.61% against 29.60%): the long panel has no opens, so this case says little about the real fills and was not run on the real panel. The core alone has no sleeve order, so no case moves it.
 - **ETF fee.** B5P211 (0.20%) and IMAB11 (0.25%) taken off the index cost 0.04 to 0.14 points of IRR (see above).
 - **Crashes** (the unit curve over each S&P 500 peak-to-trough window): the core alone -22% / -23% / -17% / -19% (2008, covid, 2022, 2025); 70/30 +8% / -11% / -10% / -23%; F|IMA-B 5|0.2 +18% / -8% / -6% / -19%.
 
@@ -127,26 +127,27 @@ The original is report 04 of the tactical-backtester (there is no post). Its num
 
 | | Report 04 | Rebuilt | Why |
 |---|---|---|---|
-| 70/30, after tax: IRR / drawdown | 27.7% / -29% | 29.6% / -25.7% | The sleeve is composer/001's M4UX as it stands (the report's tables are from the previous QLD + TQQQ version, its own note says up to 0.3 points; the legacy CSVs, already on the new version, give 25.6% / -24.0% for 20% IMA-B 5 against 25.8% / -23% in the text), the core is return-stacking/000's and the tax is the repository's engine |
-| Core alone: IRR / drawdown in reais; in dollars | 21.3% / -28%; 15.8% / -47% | 21.7% / -28.0%; 16.2% / -47.0% | Same core up to its re-estimate |
-| Sleeve sweep, IRR | 23.6% (10%) to 41.8% (100%) | 24.6% to 47.0% | The gap grows with the share (+0.4 points at 0%, +1.0 at 10%, +5.2 at 100%): the current sleeve earns more on the same window |
-| IMA-B 5 at 20% / 40% (sleeve 30%) | 25.8% and -23% / 24.0% and -18% | 27.4% and -22.0% / 25.4% and -19.0% | Same cause; same ordering |
+| 70/30, after tax: IRR / drawdown | 27.7% / -29% | 29.6% / -25.7% | The sleeve is composer/001's M4UX as it stands (the report's tables are from the previous QLD + TQQQ version, its own note says up to 0.3 points; the legacy CSVs, already on the current version, give 27.5% / -28.9% for the 30% sleeve, so the version note explains at most 0.3 points); the 2.1 points of IRR and 3.2 of drawdown that remain are in the sleeve and were not isolated (the core alone reproduces the legacy drawdown to the eighth decimal) |
+| Core alone: IRR / drawdown in reais; in dollars | 21.3% / -28%; 15.8% / -47% | 21.7% / -28.0%; 16.2% / -47.0% | Same core: the drawdown agrees to the eighth decimal; the 0.4 points of IRR were not isolated |
+| Sleeve sweep, IRR | 23.6% (10%) to 41.8% (100%) | 24.6% to 47.0% | The gap grows with the share (+0.4 points at 0%, +1.0 at 10%, +5.2 at 100%): the gap is in the sleeve and was not isolated (the legacy CSV gives 41.0% at 100%) |
+| IMA-B 5 at 20% / 40% (sleeve 30%) | 25.8% and -23% / 24.0% and -18% | 27.4% and -22.0% / 25.4% and -19.0% | Not isolated; same ordering |
 | IEF at 40%; ZROZ at 40% | 22.5% and -28%; 22.6% and -32% | 24.0% and -28.0%; 24.1% and -32.0% | Same drawdowns, IRR +1.5 points |
 | IMA-B 5 from 0% to 100% | 27.7% to 10.8%, -29% to -5% | 29.6% to 10.7%, -25.7% to -5.4% | The 100% row agrees to 0.1 point; the gap is the sleeve |
-| 100% CDI; QQQ; SPY alone | 9.5%; 21.3% / -47%; 16.9% / -51% | 9.1%; 21.3% / -46.7%; 17.2% / -50.4% | The CDI reference differs by 0.4 points and its cause was not isolated |
+| 100% CDI; QQQ; SPY alone | 9.5%; 21.3% / -47%; 16.9% / -51% | 9.5%; 21.3% / -46.7%; 17.2% / -50.4% | The CDI agrees (9.46%) only after the hole in the store's CDI series was fixed; the first run had 9.1% (see Caveats) |
 | 1995 window, 70/30 | 28.0% / -29% | 28.7% / -25.8% | As above |
 | Dollar and IPCA over the window | 2.96 to 5.54 (2.8% a year); 5.5% | 2.96 to 5.50 (2.8%); 5.6% | The window ends on 2026-11-06 here |
 | IMA after May 2023 | ANBIMA weekly, interpolated | ANBIMA daily (895 points per index) | The store has the daily series since the data task |
 | Tax in reais | PTAX on each price | the same, proven equal to `core.sim`'s `fx` (identity i) | Now a tested identity |
 | Configurations counted | none | 62, in the family `composer-catalog-decay` (n = 3,021) | portfolio/002's method; the gates deflate by it |
 | Gates, costs 2x and 3x, D+1, same close, entry dates | none | all, in reais | Added by the procedure |
+| Sleeve and drawdown in reais (H2) | the 30% sleeve does not reduce the drawdown (-29% against -28%) | it reduces it (-25.7% against -28.0%), but is deeper on the real ETFs from 2011 (-28.0% against -24.7%) | The legacy's reading is not reproduced on the main window |
 | Unlike the report | the three tables stood alone | the hypotheses were registered with bars before the run | |
 
 ## Conclusion / what I'd run
 
-For someone who contributes in reais, the dollar portfolio looks better than it does to a dollar investor: the exchange rate cushions the drawdown (-25.7% in reais against -31.9% for the 70/30 account) and fixed contributions earned 5 to 6 points more than the same contributions in dollars. Both readings come from one 22-year window in which the real lost about 2.8% a year; a window with a rising real would reverse the sign of the cushion and the extra return. The sleeve adds return in reais and, on the real ETFs since 2011, no protection.
+For someone who contributes in reais, the dollar portfolio looks better than it does to a dollar investor: the exchange rate cushions the drawdown (-25.7% in reais against -31.9% for the 70/30 account) and fixed contributions earned 5 to 6 points more than the same contributions in dollars. Both readings come from one 22-year window in which the real lost about 2.8% a year; a window with a rising real would be expected to reverse the sign of the cushion and the extra return (not tested). The sleeve adds return in reais and, on the real ETFs since 2011, no protection.
 
-For the bucket C the choice is between IMA-B 5, IMA-B and the CDI, and the data do not separate them on IRR and drawdown; Treasuries are worse on both and should not be held in reais as a drawdown fix. If a bucket is wanted, I would hold IMA-B 5 through B5P211 at 10% to 20% of the account: the price is 1.8 points of IRR per 10 points, the drawdown falls from -25.7% to -20.7% at 20%, the worst year from -10.1% to -7.8%, and the bucket is ahead of the CDI in 99% of 5-year windows. That reading rests on the history of the IMA-B 5 index, which has no fee and no premium or discount; the gates on the excess over the CDI do not pass (the deflated Sharpe fails at the family's n, and the last 12 months are behind the CDI), so the bucket is a risk choice, not an edge. The funds of the account and B5P211 have the due diligence below. The study stays a draft until the validation round.
+For the bucket C the choice is between IMA-B 5, IMA-B and the CDI, and the data do not separate them on IRR and drawdown; Treasuries are worse on both and should not be held in reais as a drawdown fix. If a bucket is wanted, I would hold IMA-B 5 through B5P211 at 10% to 20% of the account: the price is 1.8 points of IRR per 10 points, the drawdown of the 56 / 24 / 20 account (C|IMA-B 5|0.2) falls from -25.7% to -20.7% and its worst year from -10.1% to -7.8%; and the 50 / 30 / 20 account (F|IMA-B 5|0.2) is ahead of a 100% CDI account in 96% of 5-year windows (an account against an account, not the bucket against a CDI bucket). That reading rests on the history of the IMA-B 5 index, which has no fee and no premium or discount; the gates on the excess over the CDI do not pass (the deflated Sharpe fails at the family's n, and the last 12 months are behind the CDI), so the bucket is a risk choice, not an edge. The funds of the account and B5P211 have the due diligence below. The study stays a draft until the validation round.
 
 ## Fund due diligence (Rule 6)
 
@@ -154,7 +155,7 @@ B5P211 is the one fund this study adds; it was read on 2026-12-11. The other six
 
 | Fund | Role | Expense ratio | Net assets | Source | Risks and notes |
 |---|---|---|---|---|---|
-| B5P211 | the IMA-B 5 bucket C | 0.20% a year (total and primary) | R$ 4,895.62M, 48,384 holders, average daily volume R$ 33.78M | [ETFs Brasil, B5P211](https://etfsbrasil.com.br/etfs/b5p211), read 2026-12-11 | Itau Asset ETF launched 2020-11-16 that tracks the ANBIMA IMA-B 5 P2, a close relative of the IMA-B 5 used here, not the same index; Brazilian sovereign inflation-linked bonds up to 5 years; may trade at a premium or discount; the 15% tax is paid on sale and is not offset against foreign gains; no notice of closure found |
+| B5P211 | the IMA-B 5 bucket C | 0.20% a year (total and primary) | R$ 4,895.62M, 48,384 holders, average daily volume R$ 33.78M | [ETFs Brasil, B5P211](https://etfsbrasil.com.br/etfs/b5p211), read 2026-12-11 (the Status Invest page returned 403; its 0.20% appeared in a search snippet only) | Itau Asset ETF launched 2020-11-16 that tracks the ANBIMA IMA-B 5 P2, a close relative of the IMA-B 5 used here, not the same index; Brazilian sovereign inflation-linked bonds up to 5 years; may trade at a premium or discount; the 15% tax is paid on sale and is not offset against foreign gains; no notice of closure found |
 | GDE | 55% of the core | 0.20% net | US$357.8M on 2026-12-09 | [WisdomTree GDE page](https://www.wisdomtree.com/investments/etfs/capital-efficient/gde), read 2026-12-10 | US-listed gold futures and US large-cap equities on the same dollar, through a subsidiary; leverage and reliance on quantitative models; live only since 2022-03-17; no notice of closure |
 | RSST | 45% of the core | 0.99% net and gross | US$531.9M on 2026-12-08 | [Return Stacked ETFs](https://returnstackedetfs.com/), read 2026-12-10 | 1 USD of US large-cap equity plus 1 USD of a trend-following managed-futures overlay per 1 USD; live only since 2023-09-06; no notice of closure |
 | TQQQ | 3x leg of the sleeve | 0.94% gross, 0.78% net; the waiver was to run through 2026-09-30, so the net figure is unconfirmed | US$29.87B | [ProShares TQQQ page](https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq), read 2026-12-10 | 3x the daily Nasdaq-100 return; other holding periods differ materially; swaps and futures; no notice of closure |
@@ -170,8 +171,10 @@ B5P211 is the one fund this study adds; it was read on 2026-12-11. The other six
 - **Indices, not ETFs.** IMA-B, IMA-B 5 and the CDI enter gross. B5P211 charges 0.20% and tracks the IMA-B 5 P2; the fee copies cost 0.04 to 0.14 points of IRR. IMAB11 (IMA-B, 0.25%) and IEF are historical series only: no due diligence was done for them, and neither is recommended. QQQ and SPY are references only.
 - **Mostly simulated history.** The real GDE and RSST exist since 2022 and 2023, and the leveraged and inverse funds since 2010 and 2006; before that the core and the sleeve are constructed series, and the long panel's sleeve fills at the signal day's close (optimistic). The real-ETF panel (2011) is the honest reading. The sleeve is rebuilt on the current files; had it failed to load, portfolio/002's published curve would have stood in.
 - **The sleeve was selected** inside a search of thousands of configurations (the family's deflated Sharpe fails), and its rule trees are a third party's private content: `results/` holds this study's statistics only, and the sleeve is "the M4UX of composer/001".
+- **A hole in the CDI series was found and fixed after the first report.** The validation round found that the store's CDI (BCB SGS 12) had no data from 1996-01-01 to 2005-12-31 (a transient failure of one 10-year download, swallowed by the provider), so the CDI index stood still from 2004-05 to 2006-01. The series was re-synced (10,200 rows), the provider now raises on any failure but a 404 (commit 4d28d58), the run stops on any hole of more than 10 days in the Brazilian series of the window, and every number was re-run: the verdicts H1 to H6 are unchanged; the 100% CDI IRR moved from 9.1% to 9.5% and the Sharpe ratios over the CDI fell by 0.05 to 0.06 (the 70/30 account's from 0.74 to 0.69). The `datasets.series_dates` of `meta.yaml` (registered before the run) still shows the CDI's 7,688 rows of the broken series.
+- **Power.** The registered power of the gates is 0.0 (`oq_tools.validation.power` at the family's n), so H6, which predicts a failure, was close to guaranteed.
 - **Calendar.** The accounts trade on American sessions; the Brazilian series (IMA, CDI, PTAX) are forward-filled onto them, so a Brazilian holiday's return is booked on the next American session and an American holiday repeats the last Brazilian value.
-- **Identity i** needs the reais run to start with the dollar capital at the PTAX of the day of the first order (the open of the second session); with the first session's rate the gap is 0.43%, which is the exchange-rate move between the two days, not a difference of rule.
+- **Identity i** starts the reais run with the dollar capital converted at the PTAX of the day of the first order (the open of the second session, 2004-05-04), since that is when the money is invested; `meta.yaml` wrote it as "the first rate". With the first session's rate the gap is 0.43%, which is the exchange-rate move between the two days, not a difference of rule.
 - **Not tested:** IMA-B 5+, Tesouro IPCA+, a rising-real window, IOF.
 
 ## Reproduce

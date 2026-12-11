@@ -47,6 +47,16 @@ def test_on_sessions_forward_fills_a_brazilian_series_onto_the_american_calendar
 
 # ---- the Brazilian series ----------------------------------------------------------------------------
 
+def test_check_gaps_accepts_holidays_and_raises_on_a_hole_inside_the_window():
+    s = pd.Series(1.0, pd.to_datetime(["2020-01-02", "2020-01-03", "2020-01-08", "2020-03-02", "2020-03-03"]))
+    C.check_gaps(s, "CDI", "2020-01-02", "2020-01-08")                                 # gaps of 1 and 5 days
+    C.check_gaps(s, "CDI", "2020-03-02", "2020-03-03")                                 # the hole before the window does not matter
+    with pytest.raises(ValueError, match="CDI has a hole of 54 days ending on 2020-03-02"):
+        C.check_gaps(s, "CDI", "2020-01-02", "2020-03-03")
+    with pytest.raises(ValueError, match="hole of 54 days"):
+        C.check_gaps(s, "CDI", "2020-01-20", "2020-03-03")                             # the last value before the window counts
+
+
 def test_splice_scales_the_new_source_to_the_old_one_on_the_common_date():
     old = pd.Series([100.0, 101.0, 102.0], pd.to_datetime(["2023-05-18", "2023-05-19", "2023-05-22"]))
     new = pd.Series([2.0, 4.0, 6.0], pd.to_datetime(["2023-05-19", "2023-05-22", "2023-05-23"]))

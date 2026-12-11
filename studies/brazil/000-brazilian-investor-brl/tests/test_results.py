@@ -85,7 +85,7 @@ def test_the_three_identities_hold_inside_the_registered_tolerances():
 def test_the_headline_numbers_are_locked():
     a, b, c = cfg("S|0.0"), cfg("S|0.3"), cfg("S|1.0")
     assert (a["irr"], b["irr"], c["irr"]) == pytest.approx((0.217, 0.296, 0.470), abs=ABS)
-    assert (a["sharpe"], b["sharpe"], c["sharpe"]) == pytest.approx((0.498, 0.738, 0.948), abs=ABS)
+    assert (a["sharpe"], b["sharpe"], c["sharpe"]) == pytest.approx((0.444, 0.686, 0.912), abs=ABS)
     assert (a["max_dd"], b["max_dd"], c["max_dd"]) == pytest.approx((-0.280, -0.257, -0.442), abs=ABS)
     assert (cfg("S|0.0", "usd")["max_dd"], cfg("S|0.3", "usd")["max_dd"]) == pytest.approx((-0.470, -0.319), abs=ABS)
     f = cfg("F|IMA-B 5|0.2")
