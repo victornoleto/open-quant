@@ -1,0 +1,159 @@
+slug: brazil/000-brazilian-investor-brl
+kind: study
+registered: 2026-12-11          # written and committed before any simulation of the account; only the dates and counts of the series were read
+question: >
+  The portfolio in use (study portfolio/002: one account, 70% in a return-stacked core of 55% GDE / 45% RSST and 30% in the M4UX sleeve, a 5 point band, a monthly contribution to the side below its target, one 15% tax on the realized result)
+  seen by an investor who contributes in reais. The contribution is R$ 10,000 at the start and R$ 1,000 on the first session of each month, each dollar asset is bought at its dollar price times the day's PTAX, the 15% tax falls on the gain in reais
+  (the exchange rate included) and the bucket of fixed income is Brazilian (IMA-B, IMA-B 5, the CDI) or American (IEF, ZROZ), all measured in reais. Rebuilt on the market store with every configuration counted:
+  (A) does the exchange rate cushion the drawdown, and does the sleeve still add return in reais; (B) how much sleeve, from 0% to 100%, in reais and in dollars; (C) which fixed income earns the bucket C beside the 70/30 (IMA-B, IMA-B 5, CDI, IEF, ZROZ);
+  (D) what each 10 points of IMA-B 5 cost in IRR and remove in drawdown; plus the robustness (the 7 gates on the excess over the CDI, costs 2x and 3x, one more session of delay, the same close, entry dates, crashes, the fee of the Brazilian ETFs).
+  There is no post: the original is the legacy report 04 of the tactical-backtester (reports/04-brazilian-investor.md). The sleeve is the product of the search of the family `composer-catalog-decay`, so the gates deflate by the family.
+hypotheses:
+  H1: >
+    The exchange rate cushions the fall: over the main window, the maximum drawdown of the time-weighted curve after tax is shallower in reais than in dollars by at least 10 points for the core alone (S|0.0) and by more than 0 points for the
+    30% account (S|0.3) (the legacy: -28% against -47%; -29% against -32%).
+  H2: >
+    In reais the sleeve raises the return and does not protect: S|0.3 against S|0.0 in reais has an IRR at least 3.0 points a year higher and a maximum drawdown that differs by at most 3.0 points in absolute value
+    (the legacy: 27.7% against 21.3%; -29% against -28%).
+  H3: >
+    IMA-B 5 is the best fixed income for the bucket C in reais: in family F, at c = 0.2 and at c = 0.4, the IRR of IMA-B 5 is at least the highest IRR of the other four minus 0.3 points, and the maximum drawdown of IMA-B 5 is the shallowest or
+    within 1.0 point of the shallowest (the legacy at 20%: 25.8% and -23%; at 40%: 24.0% and -18% against the CDI's -19%).
+  H4: >
+    Treasuries measured in reais do not serve: at c = 0.4 (family F) IEF and ZROZ each have (a) a maximum drawdown deeper than IMA-B 5's by at least 5 points, (b) an IRR lower than IMA-B 5's by at least 0.5 points and (c) a maximum drawdown
+    deeper at c = 0.4 than at c = 0.2 (the legacy: IEF -28% and 22.5%, ZROZ -32% and 22.6% against -18% and 24.0%; IEF -25% to -28%, ZROZ -26% to -32%).
+  H5: >
+    The price of IMA-B 5 is steady: in family C with IMA-B 5, from c = 0 (S|0.3) to c = 0.5, the IRR falls at every 10 point step and the maximum drawdown becomes shallower at every step; the mean cost per 10 points is between 1.0 and 2.5 points
+    of IRR and the mean drawdown removed per 10 points is at least 2.0 points (the legacy: 1.6 and 3.0).
+  H6: >
+    The gates: the F|IMA-B 5|0.2 account, on the excess over the CDI (the net unit curve's return less the CDI's, real panel), passes fewer than 5 of the 5 required gates at the n of its trial family (the DSR is expected to fail, as in portfolio/002).
+family: composer-catalog-decay
+n_trials: 62
+n_trials_note: >
+  Every account simulated and looked at counts: 11 shares of the sleeve with no bucket C (S), 20 accounts of family F (sleeve 30%, bucket C 10% to 40% in each of five fixed incomes), 30 accounts of family C (bucket C 10% to 100% of the account, the rest
+  split 70/30, in each of IMA-B, IMA-B 5 and the CDI) and the base rule of portfolio/002 at 30% (P002): 62 in all. The sleeve is the M4UX, picked among the 2,699 trees and the 242 + 18 configurations the family `composer-catalog-decay`
+  already counts, so the 62 enter that family and the gates deflate by its cumulative n at the snapshot of this study's ledger row (2,959 + 62 = 3,021). The deflated Sharpe at n = 62 is a description only, with no bar, and does not change H6.
+  Not trials (nothing is chosen from them): the dollar lens (the same accounts with prices and contributions in dollars), the 1995 window, the real-panel accounts, the four entry dates, costs 2x and 3x, one more session of delay, the same close,
+  the crashes, the references (100% CDI, IMA-B, IMA-B 5, QQQ and SPY in reais) and the fee of the Brazilian ETFs.
+configs:                        # 62; every one is `simulate_account` in reais with the account parameters below plus `core_band`, except P002
+  S_sleeve_sweep: {count: 11, b: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], c: 0.0, a: "1 - b", rule: "core = {GDE 0.55 a, RSST 0.45 a}, target b"}
+  F_fixed_income_choice: {count: 20, b: 0.3, c: [0.1, 0.2, 0.3, 0.4], bond: [IMA-B, IMA-B 5, CDI, IEF, ZROZ], a: "0.7 - c"}
+  C_bucket_c_sweep: {count: 30, c: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], bond: [IMA-B, IMA-B 5, CDI], a: "0.7 (1 - c)", b: "0.3 (1 - c)"}
+  P002: {count: 1, b: 0.3, c: 0.0, rule: "portfolio/002's base rule, no core_band"}
+  counts: {S: 11, F: 20, C: 30, P002: 1, total: 62}
+  keys: "S|<b>, F|<bond>|<c>, C|<bond>|<c>, P002"
+power:                          # oq_tools.validation.power.p_pass(years=15.7, sharpe=0.65, trials=3021)
+  p_pass_required_gates: 0.0    # table cell: 10 years, Sharpe 0.5, n 100,000 (the lookup clamps years and Sharpe down and n up to the table)
+  expected_sharpe: 0.65         # the legacy's Sharpe of the F|IMA-B 5|0.2 account (output/portfolio/brazil/fixed_income_choice.csv: 0.654)
+account:
+  core: {GDE: 0.55, RSST: 0.45}   # bought at the close of the first session; the bucket C is a third ticker of the core at weight c, the core's two funds share 1 - b - c
+  target: 0.30
+  transfer: band
+  band: 0.05
+  contrib: 1000                  # reais per month, on the first session of the month
+  contrib_mode: shortfall
+  core_band: 0.05                # the legacy ran core_sell = 0.05 (what keeps the bucket C on target); the configuration P002 runs with null
+  exec: next_open
+  cost: 0.0005
+  min_change: 0.05
+  tax_rate: 0.15
+  initial: 10000                 # reais
+  tool: "oq_tools.tactical.core_sleeve.simulate_account"
+fx:
+  rule: "every dollar price (open and close of GDE, RSST, TQQQ, PSQ, ZROZ, BIL, IEF, QQQ, SPY) is multiplied by the PTAX of the session (the last PTAX up to the session, forward-filled); the whole account runs in reais with no `fx` argument, so each purchase's cost basis and each sale's result are in reais at the PTAX of the purchase and of the sale, which is the rule of `core.sim`'s `fx` (Lei 14.754). A contribution of R$ 1,000 buys the dollar asset at its dollar price times the day's PTAX"
+  brazilian_assets: "IMA-B, IMA-B 5 and the CDI index enter as they are, forward-filled onto the American sessions, open = close"
+  dollar_lens: "the same accounts with the prices and the contributions in dollars (PTAX not applied), for the sweep S and for the comparison of H1"
+sleeve:
+  source: "the M4UX of composer/001 (`m4ux_weights(mix(RW), C)`), loaded through portfolio/002's loaders from the files of composer/001 and return-stacking/000, never copied and never edited; if it cannot be rebuilt the published curve of portfolio/002 stands in and the report says so"
+core:
+  source: "portfolio/002's core: return-stacking/000's `build_funds(px, er_pre, rsst='long')`, GDE and RSST columns"
+fixed_income:
+  base: "no fee: the IMA-B and IMA-B 5 indices and the CDI index gross, as in the legacy; IEF and ZROZ are total returns net of their own expense ratios"
+  indices: "IMA-B (bcb SGS 12466 to 2023-05-22, anbima IMA-B from 2023-05-19, spliced by the ratio on 2023-05-22), IMA-B 5 (SGS 12467 and anbima IMA-B 5, the same splice); the CDI index is the product of 1 + SGS 12 / 100"
+  etf_fees:                      # robustness only; the fee is deducted daily from the index (index return less fee / 252)
+    B5P211: {fee: 0.0020, index: IMA-B 5, source: "Status Invest and ETFs Brasil fund pages, read 2026-12-11"}
+    IMAB11: {fee: 0.0025, index: IMA-B, source: "Status Invest and ETFs Brasil fund pages, read 2026-12-11"}
+benchmark: "S|0.0 in reais (the core alone), 100% CDI, and QQQ and SPY held as the core of the same account in reais with the same contribution and tax (target 0)"
+bars:
+  h1: {core_dd_gap_min: 0.10, base_dd_gap_min: 0.0, lens: "reais against dollars, S|0.0 and S|0.3, main window"}
+  h2: {delta_irr_min: 0.03, abs_delta_dd_max: 0.03}
+  h3: {c: [0.2, 0.4], irr_tol: 0.003, dd_tol: 0.01}
+  h4: {c: 0.4, dd_deeper_min: 0.05, irr_lower_min: 0.005, dd_deeper_than_c02: true, bonds: [IEF, ZROZ]}
+  h5: {c_max: 0.5, strictly_irr_down: true, strictly_dd_shallower: true, cost_per_10pp_range: [0.010, 0.025], dd_removed_per_10pp_min: 0.02}
+  h6: {max_passed_required: 4}
+windows:
+  start: 2004-05-03             # the IMA-B starts on 2004-04-30
+  end: 2026-11-06               # the last session BIL and SHY share (composer/001's end); nothing is synced
+  start_1995: 1995-01-02        # descriptive: the sweep S only, no bucket C
+  start_real: 2011-02-23        # the real panel's start (portfolio/002's), descriptive: S|0.0, S|0.3 and F|IMA-B 5|0.2
+  starts: {2004: 2004-05-03, 2008: 2008-01-02, 2011: 2011-02-23, 2015: 2015-01-02}   # descriptive
+  crashes: {"2008": [2007-10-09, 2009-03-09], "covid": [2020-02-19, 2020-03-23], "2022": [2021-11-19, 2022-12-28], "2025": [2025-02-19, 2025-04-08]}   # the legacy's
+  each_window_is_its_own_simulation: "the account and the tax restart in each window"
+metrics:
+  unit: "`AccountRun.unit` (time-weighted: contributions are not returns), net of the single tax, in reais"
+  irr: "`AccountRun.irr()`, the yearly internal rate of the investor's cash flows in reais, liquidated at the end after the tax on the unrealized gain"
+  irr_real: "(1 + irr) / (1 + IPCA annualised over the window) - 1; the IPCA index is the product of 1 + SGS 433 / 100, each month dated on the first day of the next month and forward-filled"
+  sharpe: "`oq_tools.validation.sharpe.sharpe` of the unit's daily return less the CDI's daily return (reais) or CASHX's (the dollar lens)"
+  max_drawdown: "of the unit curve"
+  worst_year: "the worst calendar-year return of the unit curve among the years with at least 200 sessions"
+  crashes: "the unit curve's return over each crash window"
+  tax_total: "the sum of the yearly taxes of the run"
+robustness:
+  gates: "the 7 gates (`run_gates`) on the curve cumprod(1 + r_unit - r_CDI) of the F|IMA-B 5|0.2 account, real panel; `rerun(mult)` is the same excess at cost x mult; the PBO matrix is the 62 configurations' excess daily returns on the real window. `run_gates` reads the raw return with no risk-free rate, and the CDI (about 10% a year) would inflate the Sharpe, hence the excess"
+  costs: {multipliers: [2, 3], accounts: ["S|0.0", "S|0.3", "F|IMA-B 5|0.2"]}
+  d_plus_1: "the sleeve's target weights of the previous session (shift 1), next open"
+  same_close: "exec=close"
+  fees: "IMA-B 5 less the fee of B5P211 and IMA-B less the fee of IMAB11 in F and C (a robustness copy of the accounts that use them: F|IMA-B 5|0.2, F|IMA-B|0.2, F|IMA-B 5|0.4, F|IMA-B|0.4)"
+  relative: "`oq_tools.core.relative` of F|IMA-B 5|0.2 over 100% CDI and over S|0.3, in reais"
+  identities:
+    i: "S|0.3's M4UX alone, no contribution: `core.sim.simulate(W, O_usd, C_usd, fx=ptax, tax_rate=0.15, cost=0)` against `simulate(W, O_usd x ptax, C_usd x ptax, tax_rate=0.15, cost=0)`: the yearly `taxes.realized` and the final equity (USD x PTAX against reais) agree to a relative 1e-6"
+    ii: "S|0.3 in dollars under portfolio/002's base rule (no core_band) on the long panel from 1988 reproduces portfolio/002's published net IRR to a relative 1e-9"
+    iii: "the account with c = 100% IMA-B 5, no cost and no tax, is the IMA-B 5 index with the contributions (the final equity agrees with a direct computation to a relative 1e-9)"
+validation:
+  pbo: {}
+  dsr: {family: composer-catalog-decay, ledger_rows: 64}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "the F|IMA-B 5|0.2 account's net unit curve less the CDI (real panel)"
+seed: 0
+costs:
+  base_bps: 5
+  stress: [2, 3]
+  currency: "IOF and the remittance spread are left out, as in the legacy (a Caveat gives the typical size)"
+tax:
+  rate: 0.15
+  base: "the gain in reais, the exchange rate included; one tax on the net realized result of the whole account, paid on the first session of the next year, no loss carried"
+  carry_loss: false
+  one_tax_on_the_sum: true
+execution:
+  base: "the sleeve: signal at the close of t, order at the open of t+1 (`next_open`), only when a weight moves by more than 5 points; the long panel has no opens, so the order of the next open is the previous close (optimistic, as in composer/001); the core and the bucket C trade at the close"
+  robustness: "one more session of delay (D+1) and the same close"
+datasets:
+  source: "`oq_data.store` through `oq_tools.core.market.load_ptax` and `store.read` for the Brazilian series, through portfolio/002's loaders for the American panel, the core and the sleeve; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    ptax: {SGS1: [1986-01-02, 2026-12-10, 10261]}
+    cdi: {SGS12: [1986-03-06, 2026-12-10, 7688]}
+    ipca: {SGS433: [1986-01-01, 2026-11-01, 491]}
+    ima_b: {bcb_SGS12466: [2004-04-30, 2023-05-22, 4777], anbima: [2023-05-19, 2026-12-10, 895]}
+    ima_b_5: {bcb_SGS12467: [2004-04-30, 2023-05-22, 4777], anbima: [2023-05-19, 2026-12-10, 895]}
+    american_panel: "IEF and ZROZ, QQQ and SPY from composer/001's long panel; IEF real since 2002-07-26"
+    windows_checked: "2004-05-03 to 2026-11-06 (5,666 sessions, long panel) has no missing close or open in any account column (TQQQ, PSQ, ZROZ, BIL, IEF, QQQ, SPY, GDE, RSST) and PTAX covers every session"
+  splice: "IMA-B and IMA-B 5: the ratio on 2023-05-22, where the two sources are identical to the last digit (dados.md)"
+  core_beyond_the_window: "the account ends at the sleeve's end, 2026-11-06"
+origin_post: null               # no post
+origin_report: "tactical-backtester reports/04-brazilian-investor.md"
+origin_studies: [portfolio/002-core-plus-m4ux, composer/001-blend4-to-m4ux, return-stacking/000-return-stacked-core]
+legacy_paths:
+  - tactical-backtester reports/04-brazilian-investor.md
+  - tactical-backtester scripts/portfolio/portfolio_brazil.py
+  - tactical-backtester scripts/portfolio/portfolio_m4ux.py (run, abc)
+content_policy: >
+  The sleeve is built from third-party rule trees whose terms forbid public use. Here the sleeve is only "the M4UX of composer/001" (TQQQ, PSQ, ZROZ and BIL, our own assembly); no tree, rule, name, author or parameter of the trees is in any tracked file
+  of this study. The trees are read inside composer/001's code by that study's store ids, and only this study's own account statistics are written.
+out_of_scope:
+  - "IOF and the remittance spread on the contributions and the transfers"
+  - "the fixed-income ETF's own tax rule (15% on the sale, no offset against foreign gains): one tax on the sum is kept"
+  - "IMA-B 5+, Tesouro IPCA+ and Selic-linked bonds as the bucket C"
+  - "the sleeve as a curve and the optional bucket's other bonds (TLT, BND)"
