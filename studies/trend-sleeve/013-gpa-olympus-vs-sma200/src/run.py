@@ -926,8 +926,8 @@ def t_whole(s: dict) -> str:
     for base, blk in (("final portfolio", s["whole"]["vs_final"]), ("ROT100", s["whole"]["vs_rot100"])):
         for n, r in blk.items():
             rows.append({"candidate": n, "against": base, "CAGR after tax": pc(r["cagr"]), "base CAGR": pc(r["base_cagr"]), "gap (pts)": pp(r["vs_base"]["gap"], 2), "P(beats)": f2(r["vs_base"]["p"]), "max DD": pc(r["max_drawdown"], 1),
-                         "base max DD": pc(r["base_mdd"], 1), "DD vs base (pts)": pp(r["delta_mdd"], 1), "gap 2000-09 (pts)": pp(r["eras"]["2000-09"]["rule"] - r["eras"]["2000-09"]["base"], 1), "gap 2010-26 (pts)": pp(r["eras"]["2010-26"]["rule"] - r["eras"]["2010-26"]["base"], 1)})
-    return tb(rows, ["candidate", "against", "CAGR after tax", "base CAGR", "gap (pts)", "P(beats)", "max DD", "base max DD", "DD vs base (pts)", "gap 2000-09 (pts)", "gap 2010-26 (pts)"])
+                         "base max DD": pc(r["base_mdd"], 1), "DD vs base (pts)": pp(r["delta_mdd"], 1), "CAGR difference 2000-09 (pts)": pp(r["eras"]["2000-09"]["rule"] - r["eras"]["2000-09"]["base"], 1), "CAGR difference 2010-26 (pts)": pp(r["eras"]["2010-26"]["rule"] - r["eras"]["2010-26"]["base"], 1)})
+    return tb(rows, ["candidate", "against", "CAGR after tax", "base CAGR", "gap (pts)", "P(beats)", "max DD", "base max DD", "DD vs base (pts)", "CAGR difference 2000-09 (pts)", "CAGR difference 2010-26 (pts)"])
 
 
 def t_robust(s: dict) -> str:
@@ -937,8 +937,8 @@ def t_robust(s: dict) -> str:
             if tag == "P" and n not in ("OLYMPUS", "GPA_OG", "H3_ROTV", "H4_ROTVR", "RSI5", s["decision_a"]["best_gap"]):
                 continue
             rows.append({"ruler": tag, "rule": n, "gap 2x cost (pts)": pp(r["cost_2x"], 2), "gap 3x cost (pts)": pp(r["cost_3x"], 2), "gap D+0 (pts)": pp(r["d0"]["gap"], 2), "gap D+2 (pts)": pp(r["d2"]["gap"], 2),
-                         "gap 2000-09 (pts)": pp(r["eras"].get("2000-09"), 1), "gap 2010-26 (pts)": pp(r["eras"].get("2010-26"), 1), **{f"gap from {d} (pts)": pp(v["gap"], 2) for d, v in r["entries"].items()}})
-    return tb(rows, ["ruler", "rule", "gap 2x cost (pts)", "gap 3x cost (pts)", "gap D+0 (pts)", "gap D+2 (pts)", "gap 2000-09 (pts)", "gap 2010-26 (pts)", *[f"gap from {d} (pts)" for d in WIN["entry_dates"]]])
+                         "CAGR difference 2000-09 (pts)": pp(r["eras"].get("2000-09"), 1), "CAGR difference 2010-26 (pts)": pp(r["eras"].get("2010-26"), 1), **{f"gap from {d} (pts)": pp(v["gap"], 2) for d, v in r["entries"].items()}})
+    return tb(rows, ["ruler", "rule", "gap 2x cost (pts)", "gap 3x cost (pts)", "gap D+0 (pts)", "gap D+2 (pts)", "CAGR difference 2000-09 (pts)", "CAGR difference 2010-26 (pts)", *[f"gap from {d} (pts)" for d in WIN["entry_dates"]]])
 
 
 def t_slice(s: dict) -> str:

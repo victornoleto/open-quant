@@ -123,7 +123,7 @@
 | W | OLYMPUS vs ROT100 | pass | fail | fail | pass | 1.000 | 0.00 | 4 of 8 | no | p_cagr, gates |
 
 <!-- t_whole -->
-| candidate | against | CAGR after tax | base CAGR | gap (pts) | P(beats) | max DD | base max DD | DD vs base (pts) | gap 2000-09 (pts) | gap 2010-26 (pts) |
+| candidate | against | CAGR after tax | base CAGR | gap (pts) | P(beats) | max DD | base max DD | DD vs base (pts) | CAGR difference 2000-09 (pts) | CAGR difference 2010-26 (pts) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | OLYMPUS | final portfolio | 14.7% | 13.2% | +1.34 | 0.80 | -31.5% | -40.5% | +9.0 | +5.5 | -1.0 |
 | GPA_OG | final portfolio | 14.3% | 13.2% | +1.00 | 0.74 | -34.7% | -40.5% | +5.7 | +5.4 | -1.5 |
@@ -131,7 +131,7 @@
 | OLYMPUS | ROT100 | 14.7% | 14.9% | -0.13 | 0.48 | -31.5% | -58.5% | +27.0 | +4.8 | -3.3 |
 
 <!-- t_robust -->
-| ruler | rule | gap 2x cost (pts) | gap 3x cost (pts) | gap D+0 (pts) | gap D+2 (pts) | gap 2000-09 (pts) | gap 2010-26 (pts) | gap from 2003-01-02 (pts) | gap from 2010-01-04 (pts) | gap from 2015-01-02 (pts) |
+| ruler | rule | gap 2x cost (pts) | gap 3x cost (pts) | gap D+0 (pts) | gap D+2 (pts) | CAGR difference 2000-09 (pts) | CAGR difference 2010-26 (pts) | gap from 2003-01-02 (pts) | gap from 2010-01-04 (pts) | gap from 2015-01-02 (pts) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | P | OLYMPUS | -0.38 | -0.36 | -0.00 | -0.07 | +0.6 | -1.2 | -0.73 | -1.00 | -0.17 |
 | P | RSI5 | +0.35 | +0.29 | +2.28 | -0.14 | +1.3 | -0.1 | -0.13 | -0.07 | +0.58 |
