@@ -80,6 +80,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [trend-sleeve/010 · Five leveraged-ETF rotation families in one search: the winner of the post stays near the top and is not overfit by PBO, but the deflated Sharpe fails at the honest n, the 95% relative-equity bar misses by 0.003 points, and QQQ is a harder benchmark than SPY in CAGR but not in Sortino over the whole window](trend-sleeve/010-letf-rotation-hunt/REPORT.md) — draft
 - [trend-sleeve/011 · Post #49's 13 QLD/TQQQ rotation rules rebuilt: the table reproduces (14 of 15 rows), but a one-day delay costs Quad K2, Octa K6 and the Rearm rules 2 to 14 points a year, the next open is worse than the same close for 11 of 13 rules, T-bills are the worst exit for all 7 on/off rules, and no rule passes the gates at the honest n](trend-sleeve/011-qld-tqqq-rotation/REPORT.md) — draft
+- [trend-sleeve/012 · Sixty-five public leveraged-rotation and tactical-allocation rules against the SMA200 slice: none replaces it, because the two that win (MED41 and MED44, +2.9 and +3.2 points a year at P 0.99) pay for it with a drawdown 10 and 5 points deeper, and the family's best is not luck (SPA p 0.004)](trend-sleeve/012-public-rules-vs-sleeve/REPORT.md) — draft
 
 ## composer
 
