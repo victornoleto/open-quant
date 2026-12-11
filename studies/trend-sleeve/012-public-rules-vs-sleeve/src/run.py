@@ -413,6 +413,61 @@ def decisions_block(w: W.World, rl: Rulers, p: dict, starts: dict, mat: np.ndarr
     return out
 
 
+# ---- the registered controls, the relative lens and the GEM diagnostic (outside the 65) ------------------------------------
+
+CTRL = ("CTRL_LRS", "CTRL_QQQ", "CTRL_TQQQ", "CTRL_UPRO", "CTRL_SPY")
+RIVALS = ("MED44", "MED41")
+
+
+def add_controls(w: W.World) -> None:
+    """The controls of meta.yaml (`controls`, not counted) as weight frames on the slice: LRS (QQQ above its SMA200 into TQQQ, cash off) and QQQ, TQQQ, UPRO, SPY held; and the GEM
+    diagnostic, GEM_LETF with the 2x ex-US fund replaced by UPRO (what is left of the gain once the ex-US leg is never chosen)."""
+    cal = w.cal
+    on = ma_signal(w.qqq, 200).astype(float).reindex(cal).fillna(0.0)
+    held1 = lambda leg: pd.DataFrame({leg: 1.0}, index=cal)   # noqa: E731
+    w.weights.update({"CTRL_LRS": pd.DataFrame({"TQQQ": on, "CASH": 1.0 - on}), "CTRL_QQQ": held1("QQQ"), "CTRL_TQQQ": held1("TQQQ"), "CTRL_UPRO": held1("UPRO"), "CTRL_SPY": held1("SPY")})
+    w.off.update({k: "CASH" for k in CTRL})
+    g = w.weights["GEM_LETF"].copy()
+    g["UPRO"] = g["UPRO"] + g.pop("EFOX") if "EFOX" in g else g["UPRO"]
+    w.weights["DIAG_GEM_NOEXUS"] = g
+    w.off["DIAG_GEM_NOEXUS"] = w.off["GEM_LETF"]
+
+
+def controls_block(w: W.World, rl: Rulers) -> dict:
+    """The base, MED44, MED41 and the five controls on the ruler S and the ruler P, in MAIN and COMMON: CAGR, drawdown, the gap to the base, the gap of MED44 and MED41 over each
+    control (paired bootstrap, P(ahead)) and the CAGR of each curve by era. After tax with the final liquidation, D+1, 5 bps."""
+    out: dict = {}
+    for tag in ("S", "P"):
+        for win, start in (("MAIN", MAIN_FROM), ("COMMON", COMMON_FROM)):
+            Rr = rl.s(start) if tag == "S" else rl.p(start)
+            wt = (lambda n, Rr=Rr: held(Rr, w, n)) if tag == "S" else (lambda n, Rr=Rr: p_weights(Rr, w, n))
+            cur = {n: Rr.curves(f"{n}|1", wt(n)).after_tax for n in ("BASE", *RIVALS, *CTRL)}
+            rows = {}
+            for n, c in cur.items():
+                h = head(c, Rr.cash)
+                rows[n] = {"cagr": h["cagr"], "max_drawdown": h["max_drawdown"], "growth_10k": float(c.iloc[-1]), "vs_base": None if n == "BASE" else gap_stats(c, cur["BASE"]),
+                           "eras": {k: C21.era_cagr(c, max(ts(a), Rr.idx[0]), z) for k, (a, z) in ERAS.items()}}
+                if n in RIVALS:
+                    rows[n]["over"] = {k: gap_stats(c, cur[k]) for k in CTRL}
+            out.setdefault(tag, {})[win] = {"window": [str(Rr.idx[0].date()), str(Rr.idx[-1].date())], "rows": rows}
+    return out
+
+
+def relative_block(s: dict, w: W.World, rl: Rulers) -> dict:
+    """The relative lens of `oq_tools.core.relative`: the base, the best rule of each family on COMMON and the controls TQQQ and QQQ held (ruler P, after tax) against SPY and QQQ held
+    (the buy-and-hold levels, before tax): the relative equity, and the telltale (the final ratio of every holding period of 5 and of 10 years)."""
+    from oq_tools.core.relative import relative_equity, relative_summary, telltale, windows
+    Rr = rl.p(COMMON_FROM)
+    best = {fam: max((n for n in NAMES if family_of(n) == fam), key=lambda n: s["portfolio"]["common"][n]["vs_base"]["gap"]) for fam in R.FAMILY_COUNTS}
+    names = ["BASE", *best.values(), "CTRL_TQQQ", "CTRL_QQQ"]
+    bench = {"SPY": Rr.f["SPY"], "QQQ": Rr.f["QQQ"]}
+    out: dict = {"window": [str(Rr.idx[0].date()), str(Rr.idx[-1].date())], "best_by_family": best, "horizons": [5, 10], "curves": {}}
+    for n in names:
+        eq = Rr.curves(f"{n}|1", p_weights(Rr, w, n)).after_tax
+        out["curves"][n] = {b: {"relative": relative_summary(relative_equity(eq, bm)), "telltale": {str(y): telltale(windows(eq, bm, y), y) for y in out["horizons"]}} for b, bm in bench.items()}
+    return out
+
+
 # ---- integrity -----------------------------------------------------------------------------------------------------
 
 def identities(w: W.World, rl: Rulers) -> dict:
@@ -520,12 +575,14 @@ def run() -> tuple[dict, dict]:
                 if key in v and v[key]["abs_diff"] > TOL:
                     raise ValueError(f"integrity {k}.{key}: this {v[key]['this']:.10f}, cited {v[key]['cited']:.10f} ({v[key]['source']}): stop and investigate before the run proceeds")
     t0 = tick("identities", t0)
+    add_controls(w)
     s["replication"] = replication_block(w, rl)
     s["credit_proxy"] = credit_proxy_block(w)
     t0 = tick("replication", t0)
     s["slice"] = slice_block(w, rl, starts, s["ready"])
     t0 = tick("slice", t0)
     s["h5_slice"] = s_row(w, rl, "GEM_LETF", "1971-01-29", "1987-12-31")
+    s["h5_diag_no_exus"] = s_row(w, rl, "DIAG_GEM_NOEXUS", "1971-01-29", "1987-12-31")
     s["h6"] = {"from_1968": s_row(w, rl, "SPX_TOPG_EXIT", WIN["H6"]["from_1968"]), "from_1988": s_row(w, rl, "SPX_TOPG_EXIT", WIN["H6"]["from_1988"])}
     s["portfolio"], aux = portfolio_block(w, rl, starts, t0)
     t0 = aux["t0"]
@@ -534,6 +591,9 @@ def run() -> tuple[dict, dict]:
     t0 = tick("spa", t0)
     s["pbo_columns"] = cols
     s["decision"] = decisions_block(w, rl, s["portfolio"], starts, mat, t0)
+    s["controls"] = controls_block(w, rl)
+    s["relative"] = relative_block(s, w, rl)
+    t0 = tick("controls and relative", t0)
     s["no_look_ahead"] = look_ahead_block(w)
     s["identities"]["no_look_ahead"] = s["no_look_ahead"]
     t0 = tick("look-ahead", t0)
@@ -698,7 +758,40 @@ def t_hyp(s: dict) -> str:
     return tb(rows, ["hypothesis", "bar", "result", "verdict"])
 
 
-TABLES = (t_replication, t_credit, t_slice_main, t_slice_rule, t_slice_long, t_portfolio_rule, t_portfolio_common, t_family, t_robust, t_gates, t_spa, t_identities, t_inventory, t_inventory_families, t_hyp)
+def t_controls(s: dict) -> str:
+    rows = []
+    for tag in ("S", "P"):
+        for win in ("MAIN", "COMMON"):
+            blk = s["controls"][tag][win]
+            for n, r in blk["rows"].items():
+                rows.append({"ruler": tag, "window": f"{win} {blk['window'][0]}", "curve": n, "CAGR": pc(r["cagr"], 2), "max DD": pc(r["max_drawdown"], 1),
+                             "gap to base (pts)": pp(r["vs_base"]["gap"], 2) if r["vs_base"] else None, "P(ahead of base)": f2(r["vs_base"]["p"], 3) if r["vs_base"] else None,
+                             "era 2000-09": pc(r["eras"]["2000-09"], 1), "era 2010-26": pc(r["eras"]["2010-26"], 1)})
+    return tb(rows, ["ruler", "window", "curve", "CAGR", "max DD", "gap to base (pts)", "P(ahead of base)", "era 2000-09", "era 2010-26"])
+
+
+def t_controls_over(s: dict) -> str:
+    rows = []
+    for tag in ("S", "P"):
+        for win in ("MAIN", "COMMON"):
+            blk = s["controls"][tag][win]
+            for n in RIVALS:
+                rows.append({"ruler": tag, "window": f"{win} {blk['window'][0]}", "rule": n, **{f"over {k[5:]}": f"{pp(blk['rows'][n]['over'][k]['gap'], 2)} (P {f2(blk['rows'][n]['over'][k]['p'], 2)})" for k in CTRL}})
+    return tb(rows, ["ruler", "window", "rule", *[f"over {k[5:]}" for k in CTRL]])
+
+
+def t_relative(s: dict) -> str:
+    r = s["relative"]
+    rows = []
+    for n, d in r["curves"].items():
+        for b, x in d.items():
+            t = x["telltale"]["10"]
+            rows.append({"curve": n, "against": b, "end ratio": f2(x["relative"]["end"], 2), "excess CAGR (pts)": pp(x["relative"]["excess_cagr"], 2), "% of days above 1": pc(x["relative"]["pct_above"], 0),
+                         "max relative DD": pc(x["relative"]["max_relative_drawdown"], 0), "10y P(ratio > 1)": f2(t["p_gt1"], 2), "10y median ratio": f2(t["median"], 2), "10y independent windows": t["independent"]})
+    return tb(rows, ["curve", "against", "end ratio", "excess CAGR (pts)", "% of days above 1", "max relative DD", "10y P(ratio > 1)", "10y median ratio", "10y independent windows"])
+
+
+TABLES = (t_replication, t_credit, t_slice_main, t_slice_rule, t_slice_long, t_portfolio_rule, t_portfolio_common, t_family, t_robust, t_gates, t_spa, t_identities, t_inventory, t_inventory_families, t_hyp, t_controls, t_controls_over, t_relative)
 
 
 def write_tables(summary: dict) -> None:

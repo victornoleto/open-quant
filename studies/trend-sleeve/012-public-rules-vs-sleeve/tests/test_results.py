@@ -86,3 +86,32 @@ def test_the_long_windows_start_where_registered():
     assert sl["NDX_TTR"]["LONG"]["window"][0] == "1986-01-02" and sl["MED44"]["LONG"]["window"][0] == "1990-01-02"
     assert sl["CARLSON"]["LONG"] is None and sl["CAA_STD"]["LONG"] is None
     assert S["hypotheses"]["H5"]["long_window_gap"] == pytest.approx(0.0710, abs=5e-4)
+
+
+def test_the_registered_controls_are_run_outside_the_count():
+    c = S["controls"]
+    assert len(P["rule"]) == 65 and set(c) == {"S", "P"} and c["P"]["MAIN"]["window"][0] == "1999-12-31" and c["P"]["COMMON"]["window"][0] == "2007-02-28"
+    r = c["P"]["MAIN"]["rows"]
+    assert r["BASE"]["cagr"] == pytest.approx(0.1319, abs=5e-4) and r["CTRL_TQQQ"]["vs_base"]["gap"] == pytest.approx(-0.0154, abs=5e-4) and r["CTRL_TQQQ"]["max_drawdown"] == pytest.approx(-0.766, abs=2e-3)
+    assert r["MED44"]["over"]["CTRL_TQQQ"]["gap"] == pytest.approx(0.0484, abs=5e-4) and r["MED44"]["over"]["CTRL_TQQQ"]["p"] >= 0.95
+    assert all(r[k]["vs_base"]["p"] < 0.5 for k in ("CTRL_LRS", "CTRL_QQQ", "CTRL_TQQQ", "CTRL_UPRO", "CTRL_SPY"))
+    k = c["P"]["COMMON"]["rows"]
+    assert k["CTRL_TQQQ"]["vs_base"]["gap"] == pytest.approx(0.0197, abs=5e-4) and k["CTRL_TQQQ"]["vs_base"]["p"] < 0.95
+    assert k["MED44"]["over"]["CTRL_TQQQ"]["gap"] == pytest.approx(0.0258, abs=5e-4) and k["MED41"]["over"]["CTRL_TQQQ"]["gap"] == pytest.approx(0.0208, abs=5e-4)
+    assert r["MED44"]["eras"]["2010-26"] - r["CTRL_TQQQ"]["eras"]["2010-26"] == pytest.approx(0.0217, abs=5e-4) and r["CTRL_TQQQ"]["eras"]["2000-09"] < 0 < r["MED44"]["eras"]["2000-09"]
+    assert c["S"]["MAIN"]["rows"]["MED44"]["cagr"] == pytest.approx(0.3034, abs=5e-4) and c["S"]["MAIN"]["rows"]["CTRL_TQQQ"]["max_drawdown"] <= -0.99
+
+
+def test_the_relative_lens():
+    r = S["relative"]
+    assert r["window"] == ["2007-02-28", "2026-11-27"] and r["best_by_family"]["github"] == "MED44" and len(r["curves"]) == 9
+    b = r["curves"]["BASE"]
+    assert b["SPY"]["relative"]["end"] == pytest.approx(2.2136, abs=5e-3) and b["QQQ"]["relative"]["end"] == pytest.approx(0.9533, abs=5e-3)
+    assert b["QQQ"]["telltale"]["10"]["p_gt1"] == pytest.approx(0.1429, abs=5e-3) and b["QQQ"]["telltale"]["10"]["independent"] == 2.0
+    assert r["curves"]["MED44"]["QQQ"]["relative"]["end"] == pytest.approx(2.3173, abs=5e-3) and r["curves"]["CTRL_TQQQ"]["QQQ"]["telltale"]["10"]["p_gt1"] > 0.99
+
+
+def test_gem_without_its_ex_us_leg():
+    d = S["h5_diag_no_exus"]
+    assert d["window"] == ["1971-01-29", "1987-12-31"] and d["cagr_gap"] == pytest.approx(-0.0357, abs=5e-4)
+    assert S["h5_slice"]["GEM_LETF"]["after_tax"]["cagr"] == pytest.approx(0.3598, abs=5e-4)
