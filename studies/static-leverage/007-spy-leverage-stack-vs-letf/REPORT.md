@@ -72,8 +72,7 @@ The stack is ahead of the split in every cell, as the draft says, and by almost 
 
 Portfolios in 2000-2026 (pre-tax, monthly restore; `results/tables.md` has the other windows):
 
-| | CAGR | Vol | Sharpe | Max DD | Start of the main window | 2000-2026 with SPY at 8.2% a year | 2000-01-03 as the base day (SPY 8.1%) | The registered window keeps the return of 2000-01-04 (a large fall for every portfolio); the draft's SPY CAGR (8.2%) and its portfolio table match a base one session later, which is why the 2000-2026 table and decomposition cells miss more here (44 of 54 and 14 of 18) than in the first run (49 and 18) |
-| Longest underwater | Worst 10y |
+| | CAGR | Vol | Sharpe | Max DD | Longest underwater | Worst 10y |
 |---|---:|---:|---:|---:|---:|---:|
 | SPY | 8.1% | 19.3% | 0.40 | -55% | 6.6 yr | -1.8% |
 | SSO | 8.6% | 38.1% | 0.36 | -89% | 14.6 yr | -11.9% |
@@ -223,6 +222,7 @@ The registered criterion (P >= 0.95 from 2000 **and** a non-negative median from
 | End of data | 2026-10-26 | 2026-11-27 | The store has a month more |
 | Bitcoin window | 2011-2026 with BTCSIM | 2015-09-17 to 2026-11-27 with BTC-USD (store starts 2014-09-17) | BTCSIM is not in the store. RSSX against the levered S&P: +12.7 (+2.8 to +23.4) against the draft's +13.8 (+3.8 to +24.3); against the split +13.1 against +16.2; break-even 7.0% against 7.8%; earned 19.0% against 20.6%. The 2011-2014 bitcoin years are missing, and the direction is the same |
 | Trend before 2000 | A published-data proxy from an earlier study | The S&P plus KMLMSIM less cash, gross | The proxy's code is not in this repository. L1988 reproduces: RSST +2.3 (-1.7 to +6.4) against +2.3 (-1.6 to +6.5); the 50/50 +1.9 against +2.0; GDE -0.2 against 0.0 |
+| Start of the main window | 2000-2026 with SPY at 8.2% a year | 2000-01-03 as the base day (SPY 8.1%) | The registered window keeps the return of 2000-01-04 (a large fall for every portfolio); the draft's SPY CAGR (8.2%) and its portfolio table match a base one session later, which is why the 2000-2026 table and decomposition cells miss more here (44 of 54 and 14 of 18) than in the first run (49 and 18) |
 | Longest underwater | SPY 4.9 yr, GDE 1.7, 50/50 1.9, 50 SPY / 50 gold 1.7 | 6.6, 3.9, 3.7, 3.8 (daily equity, longest stretch below the previous peak) | The draft does not document its measure; four of the nine underwater cells of the 2000-2026 table miss the 0.5-year tolerance and are **not reconciled** |
 | GDE CAGR (2000-2026) | 14.8% | 14.4% | Not reconciled (GDE is rebuilt, not the draft's series); with the 0.70% spread the rebuild gives 14.6% |
 | Part B bootstrap | Daily-rebalanced mixes | Daily restore with no cost, as the draft; Part C restores monthly at 5 bps | A deviation from the registered portfolios (monthly, 5 bps), kept because it is the draft's method and the registered Part B bars do not depend on it; 7 of 34 cells miss (SSO median 8.6% against 9.2% and 5th percentile -4.9% against -4.2%; UPRO median 5.8% against 6.8%, 5th percentile -13.9% against -13.1% and P(beats SPY) 40% against 43%; the 50/50's median 12.1% against 12.8% and its P(DD < -40%) 57% against 52%); the cause is not isolated |
