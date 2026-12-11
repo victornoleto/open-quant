@@ -118,4 +118,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### geography
 
-- [brazil/002 · Adding 20% of Brazil to the United States lowers the chance of a losing five-year stretch from 5.9% to 0.2% in dollars and adds 0.5 points a year over 2000-2026, but it wins only 35% of the ten-year races, the gain is the yearly rebalance, in reais the best mix is 50% EWZ and since 2015 it costs 0.9 points a year](brazil/002-us-vs-ewz/REPORT.md) — draft
+- [brazil/002 · Adding 20% of Brazil to the United States lowers the chance of a losing five-year stretch from 5.9% to 0.2% in dollars and adds 0.4 to 0.5 points a year over 2000-2026, but it wins only 35% of the ten-year races, the gain depends on the yearly rebalance, in reais the best mix is 50% EWZ and since 2015 it costs 0.9 points a year](brazil/002-us-vs-ewz/REPORT.md) — draft

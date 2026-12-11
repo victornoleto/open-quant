@@ -130,3 +130,16 @@ def test_the_figures_the_tables_and_the_csvs_exist():
         assert (STUDY / "results" / f).exists()
     assert (STUDY / "results/tables.md").read_text() == run.tables(SUMMARY)
     assert len(pd.read_csv(STUDY / "results/grid.csv")) == 42 and len(pd.read_csv(STUDY / "results/windows.csv")) == 8
+
+
+def test_the_checks_added_after_the_validation_round_are_recorded():
+    rb = SUMMARY["post"]["rebalance_variants"]
+    assert sorted(rb) == ["Monthly", "None", "Quarterly", "Yearly"]
+    assert [rb[f]["cagr"] for f in ("Yearly", "Quarterly", "Monthly", "None")] == pytest.approx([0.1014, 0.0999, 0.0987, 0.0917], abs=ABS)
+    assert min(rb, key=lambda f: abs(rb[f]["cagr"] - 0.1010)) == "Yearly" and rb["None"]["best_year"] == pytest.approx(0.714, abs=0.001)
+    v = SUMMARY["video"]["rebalance_variants"]
+    assert (v["Monthly"]["min_weight"], v["None"]["min_weight"]) == (0.2, 0.1) and (v["Monthly"]["neg5_mix"], v["None"]["neg5_mix"]) == pytest.approx((0.0103, 0.1072), abs=ABS)
+    j, g = SUMMARY["jump_effect"], SUMMARY["grid"]
+    assert j["end"] == "2026-11-25" and j["gap_usd"] == pytest.approx(0.0042, abs=ABS) and j["gap_brl"] == pytest.approx(0.0044, abs=ABS)
+    full_gap = g["VTISIM_20"]["usd"]["cagr"] - g["VTISIM_0"]["usd"]["cagr"]
+    assert full_gap == pytest.approx(0.0048, abs=ABS) and full_gap > j["gap_usd"]

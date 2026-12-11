@@ -2,7 +2,7 @@
 
 `uv run python studies/brazil/002-us-vs-ewz/src/run.py` writes results/ and assets/ and prints the verdicts; `--tables` rebuilds results/tables.md from
 the written summary with no run. Windows, bars, costs and the family come from meta.yaml, written before the first run. Nothing here writes to the
-database; the whole run takes a few minutes and a few hundred megabytes.
+database; the whole run takes about 15 seconds.
 """
 
 from __future__ import annotations
@@ -109,7 +109,7 @@ def block(curve: pd.Series, rf: pd.Series | None = None) -> dict:
     if rf is not None:
         ex = r - rf.reindex(r.index).fillna(0.0)
         out["sharpe"] = float(ex.mean() / ex.std() * np.sqrt(252))
-    out["neg"] = {str(h): float((growth(curve, h) < 1).mean()) for h in HORIZONS if len(curve) - 1 >= h * 252}
+    out["neg"] = {str(h): C.loss_share(curve, h) for h in HORIZONS if len(curve) - 1 >= h * 252}
     out["median_cagr"] = {str(h): float(np.median(growth(curve, h)) ** (1 / h) - 1) for h in HORIZONS if len(curve) - 1 >= h * 252}
     return out
 
@@ -136,20 +136,30 @@ def post_block() -> tuple[dict, dict]:
         mine = {x: s[x] for x in ("final_usd", "cagr", "stdev", "best_year", "worst_year", "max_dd", "sharpe", "sortino", "market_corr")}
         rows[k] = {"rebuilt": mine, "post": {"final_usd": post[k]["final"], **{x: post[k][x] for x in ("cagr", "stdev", "best_year", "worst_year", "max_dd", "sharpe", "sortino", "market_corr")}}}
         rows[k]["diff"] = {x: mine[x] - rows[k]["post"][x] for x in mine}
-    return {"start": str(a.date()), "end": str(b.date()), "portfolios": rows, "annual": {k: {str(int(y)): float(r) for y, r in v.items()} for k, v in ann.items()},
+    # Added after the validation round (not registered): the 80/20 of the post window under other rebalance frequencies, to see which one the post's table matches.
+    rebal = {}
+    for f in ("Yearly", "Quarterly", "Monthly", "None"):
+        st = C.monthly_stats(build("VTISIM", HEAD_W, "post", cost=0.0, freq=f), rf)
+        rebal[f] = {k: st[k] for k in ("cagr", "best_year", "worst_year", "max_dd", "stdev")}
+    return {"start": str(a.date()), "end": str(b.date()), "portfolios": rows, "rebalance_variants": rebal, "annual": {k: {str(int(y)): float(r) for y, r in v.items()} for k, v in ann.items()},
             "years": C.monthly_stats(cur["US"], rf)["years"]}, cur
 
 
 # ---------------------------------------------------------------- the video
 def video_block() -> dict:
     cur = {w: build("SPYSIM", w, "video", cost=0.0) for w in WEIGHTS}
-    neg = {w: float((growth(c, 5) < 1).mean()) for w, c in cur.items()}
+    neg = {w: C.loss_share(c, 5) for w, c in cur.items()}
     mix = growth(cur[HEAD_W], 5)
     a, b = WIN["video"]
     # Added after H2 was read (not in the registered robustness list): both legs as bare prices, the way a price-only data source would show the two ETFs.
     po = {w: C.mix(G["spy_price"].loc[a:b].dropna(), G["ewz_price"].loc[a:b].dropna(), w, cost=0.0) for w in WEIGHTS}
-    po_neg = {w: float((growth(c, 5) < 1).mean()) for w, c in po.items()}
-    return {"price_only": {"acc": {str(w): float(c.iloc[-1] / c.iloc[0] - 1) for w, c in po.items()}, "neg5": {str(w): v for w, v in po_neg.items()}, "min_weight": C.min_loss_weight(po_neg)},
+    po_neg = {w: C.loss_share(c, 5) for w, c in po.items()}
+    # Also added after the validation round: the total-return video window under other rebalance frequencies.
+    rebal = {}
+    for f in ("Monthly", "None"):
+        nf = {w: C.loss_share(build("SPYSIM", w, "video", cost=0.0, freq=f), 5) for w in WEIGHTS}
+        rebal[f] = {"neg5_mix": nf[HEAD_W], "min_weight": C.min_loss_weight(nf)}
+    return {"rebalance_variants": rebal, "price_only": {"acc": {str(w): float(c.iloc[-1] / c.iloc[0] - 1) for w, c in po.items()}, "neg5": {str(w): v for w, v in po_neg.items()}, "min_weight": C.min_loss_weight(po_neg)},
             **{"start": str(WIN["video"][0].date()), "end": str(WIN["video"][1].date()), "acc": {str(w): float(c.iloc[-1] / c.iloc[0] - 1) for w, c in cur.items()},
             "neg5": {str(w): v for w, v in neg.items()}, "min_weight": C.min_loss_weight(neg), "windows_5y": int(len(mix)), "negative_5y_mix": int((mix < 1).sum()),
             "positive_5y_mix": int((mix >= 1).sum())}}
@@ -218,6 +228,17 @@ def last_days() -> dict:
     return out
 
 
+def jump_effect() -> dict:
+    """The full-window growth rates with the window cut before the jump of the last sessions (added after the validation round): how much of the headline the last two sessions carry."""
+    ew = G["px"]["EWZ"].dropna()
+    d0 = ew.index[ew.index.get_loc(WIN["full"][1]) - 1]
+    us, e = G["px"]["VTISIM"].loc[WIN["full"][0]:d0].dropna(), ew.loc[WIN["full"][0]:d0]
+    c = {w: C.mix(us, e, w, cost=COST) for w in (0.0, HEAD_W)}
+    out = {"end": str(d0.date()), "usd": {"us": cagr(c[0.0]), "mix": cagr(c[HEAD_W])}, "brl": {"us": cagr(lens(c[0.0])), "mix": cagr(lens(c[HEAD_W]))}}
+    out["gap_usd"], out["gap_brl"] = out["usd"]["mix"] - out["usd"]["us"], out["brl"]["mix"] - out["brl"]["us"]
+    return out
+
+
 def breakpoints() -> list:
     rows = []
     for y in (2000, 2005, 2010, 2015, 2020):
@@ -226,7 +247,7 @@ def breakpoints() -> list:
         us, ew = G["px"]["VTISIM"].loc[start:WIN["full"][1]].dropna(), G["px"]["EWZ"].loc[start:WIN["full"][1]].dropna()
         c = {w: C.mix(us, ew, w, cost=COST) for w in (0.0, HEAD_W, 1.0)}
         rows.append({"entry": str(start.date()), "cagr_us": cagr(c[0.0]), "cagr_80_20": cagr(c[HEAD_W]), "cagr_ewz": cagr(c[1.0]), "gap_80_20": cagr(c[HEAD_W]) - cagr(c[0.0]),
-                     "neg5_us": float((growth(c[0.0], 5) < 1).mean()), "neg5_80_20": float((growth(c[HEAD_W], 5) < 1).mean())})
+                     "neg5_us": C.loss_share(c[0.0], 5), "neg5_80_20": C.loss_share(c[HEAD_W], 5)})
     return rows
 
 
@@ -258,7 +279,7 @@ def robustness() -> list:
             a, u = build(us, HEAD_W, "full", cost, **kw), build(us, 0.0, "full", cost, **kw)
             a15, u15 = build(us, HEAD_W, "since_2015", cost, **kw), build(us, 0.0, "since_2015", cost, **kw)
             p10 = relative.telltale(relative.windows(a, u, 10), 10)["p_gt1"]
-            neg_gap = float((growth(a, 5) < 1).mean() - (growth(u, 5) < 1).mean())
+            neg_gap = C.loss_share(a, 5) - C.loss_share(u, 5)
             gap15 = cagr(a15) - cagr(u15)
             rows.append({"leg": us, "variant": name, "cagr_80_20": cagr(a), "cagr_us": cagr(u), "gap_full": cagr(a) - cagr(u), "p_gt1_10y": p10, "neg5_gap": neg_gap, "gap_2015": gap15,
                          "H3": bool(p10 >= BARS["h3"]["p_gt1_min"]), "H4": bool(neg_gap <= BARS["h4"]["neg5_share_gap_max"]), "H6": bool(gap15 < BARS["h6"]["cagr_gap_max"])})
@@ -296,6 +317,7 @@ def build_summary() -> tuple[dict, dict]:
     s15 = since_2015_block()
     ext = extended_block()
     ld = last_days()
+    jump = jump_effect()
     bp = breakpoints()
     tick("relative, correlation, 2015, extended")
     gate = gates(curves)
@@ -316,7 +338,7 @@ def build_summary() -> tuple[dict, dict]:
     s = {"slug": META["slug"], "n_trials": META["n_trials"], "family": META["family"], "seed": SEED, "bars": META["bars"], "head_weight": HEAD_W,
          "family_n": {"family_snapshot": fam, "program_snapshot": trials.totals(rows=rows)["program"], "this_study": META["n_trials"]},
          "power": power.p_pass(years=G["data"]["full_years"], sharpe=META["power"]["expected_sharpe"], trials=fam), "data": G["data"], "windows": {k: [str(a.date()), str(b.date())] for k, (a, b) in WIN.items()},
-         "post": post, "video": video, "grid": grid, "relative": rel, "correlation": corr, "since_2015": s15, "extended": ext, "last_days": ld, "breakpoints": bp, "gates": gate,
+         "post": post, "video": video, "grid": grid, "relative": rel, "correlation": corr, "since_2015": s15, "extended": ext, "last_days": ld, "jump_effect": jump, "breakpoints": bp, "gates": gate,
          "robustness": rob, "identities": ident, "parts": parts, "verdicts": {h: v["pass"] for h, v in V.items()}, "hypotheses": V}
     G["series"] = {"post": post_cur, "curves": curves, "rolling": (ru, rb)}
     return plain(s), G["series"]
