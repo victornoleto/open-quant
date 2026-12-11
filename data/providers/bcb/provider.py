@@ -19,6 +19,7 @@ Series are named `SGS<code>`:
 from __future__ import annotations
 
 import json
+import urllib.error
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -76,7 +77,7 @@ def import_local(root: Path, con) -> dict[str, int]:
 
 
 def fetch(code: int, start: date = date(1986, 1, 1), end: date | None = None) -> pd.Series:
-    """The API caps daily series at 10 years per query; a window without data answers 404."""
+    """The API caps daily series at 10 years per query; a window without data answers 404 (skipped); any other error raises."""
     end = end or date.today()
     parts, s = [], start
     while s <= end:
@@ -84,8 +85,9 @@ def fetch(code: int, start: date = date(1986, 1, 1), end: date | None = None) ->
         url = URL.format(code=code, start=s.strftime("%d/%m/%Y"), end=min(nxt - timedelta(days=1), end).strftime("%d/%m/%Y"))
         try:
             parts.append(parse_json(http_get(url, headers={"accept": "application/json"}, timeout=60).decode()))
-        except OSError:
-            pass
+        except urllib.error.HTTPError as e:
+            if e.code != 404:              # only "no data in this window" is skipped; any other failure must not leave a silent gap
+                raise
         s = nxt
     return _dedupe(pd.concat(parts)) if parts else pd.Series(dtype=float)
 

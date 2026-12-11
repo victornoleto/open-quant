@@ -4,6 +4,7 @@ import io
 import json
 import zipfile
 from datetime import date
+from urllib.error import HTTPError
 
 import pandas as pd
 import pytest
@@ -140,7 +141,7 @@ def test_bcb_sync_selic_and_eur_ptax(db, monkeypatch):
 
     def fake_get(url, **kwargs):
         if "dataInicial=01/01/1986" not in url:
-            raise OSError("404")
+            raise HTTPError(url, 404, "not found", None, None)
         return sgs_payload(rows[int(url.split("sgs.")[1].split("/")[0])])
 
     monkeypatch.setattr(P["bcb"], "http_get", fake_get)
@@ -154,9 +155,19 @@ def test_bcb_sync_selic_and_eur_ptax(db, monkeypatch):
 
 def test_bcb_fetch_without_any_data_is_empty(monkeypatch):
     def down(url, **kwargs):
-        raise OSError("404")
+        raise HTTPError(url, 404, "not found", None, None)
     monkeypatch.setattr(P["bcb"], "http_get", down)
     assert P["bcb"].fetch(11, date(2020, 1, 1), date(2020, 2, 1)).empty
+
+
+@pytest.mark.parametrize("error", [HTTPError("u", 500, "server error", None, None), TimeoutError("timed out")])
+def test_bcb_fetch_raises_on_any_failure_but_404(monkeypatch, error):
+    """A transient failure used to leave a silent 10-year hole (the CDI, 1996-2005); now it stops the sync."""
+    def down(url, **kwargs):
+        raise error
+    monkeypatch.setattr(P["bcb"], "http_get", down)
+    with pytest.raises(type(error)):
+        P["bcb"].fetch(11, date(2020, 1, 1), date(2020, 2, 1))
 
 
 def test_anbima_sync_asks_every_business_day_and_skips_holidays(db, monkeypatch):
