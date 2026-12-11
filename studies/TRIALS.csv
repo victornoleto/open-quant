@@ -58,3 +58,5 @@ date,family,study,n_configs,source
 2026-12-10,leveraged-sleeve-signal,legacy dead TAA benchmarks not rebuilt (Faber GTAA HAA long-only multi-asset momentum dual momentum macro momentum trigger hunt),85,quantlab studies/_archive (not rebuilt)
 2026-12-10,leveraged-sleeve-signal,legacy public-rule grids not rebuilt (GitHub MED41 neighbourhood TradingView TOPG neighbourhood GEM_SIG3X diagnostic),726,quantlab studies (not rebuilt)
 2026-12-10,leveraged-sleeve-signal,trend-sleeve/013-gpa-olympus-vs-sma200,152,meta.yaml
+2026-12-11,contributions-vs-returns,static-leverage/006-contributions-vs-returns,6,meta.yaml
+2026-12-11,contributions-vs-returns,legacy contribution simulation not rebuilt (V0 pure 90/60/30 free and with margin drag V2 2x LETF V3 3x LETF),4,quantlab studies/_archive (not rebuilt)

@@ -116,3 +116,11 @@ composer-catalog-decay:
     for most symphonies, and the best backtest does not pass the five required gates at the family's n, with perturbed windows and thresholds and synthetic markets that re-run the rule agreeing.
   differs_from: none of the earlier families; a public catalog of third-party rule trees judged before and after their last edit, with every tree of the catalog counted, not a rule or a signal of the repository's own (a separate family keeps the counts of the sleeve and return-stacking families unchanged)
   power: 0.008 (five required gates, table cell 10 years, Sharpe 1.0, n 100000)
+contributions-vs-returns:
+  opened: 2026-12-11
+  hypothesis: >
+    For someone who saves every month, the contribution weighs more than the return: with real return sequences and monthly contributions that keep their purchasing power, doubling the
+    contribution beats moving to a higher-return vehicle (QQQ, the S&P 500 at 2x and 3x, NTSX+GDE, small-cap value) in most 20-year windows, the contribution needed to tie with a vehicle
+    grows with the horizon, and a lump-sum head start loses to a larger monthly contribution; the calculator of post #181 reproduces.
+  differs_from: leveraged-index-hold (savings plans judged on final real wealth with monthly contributions, not a return stream against SPY; a separate family keeps the counts of earlier studies unchanged)
+  power: 0.369 (five required gates, table cell 40 years, Sharpe 0.5, 20 trials, n 1000)

@@ -1,0 +1,170 @@
+slug: static-leverage/006-contributions-vs-returns
+kind: study
+registered: 2026-12-11          # written and committed before the first run on market data
+question: >
+  Post #181 (2024-04-18, r/ETFs, "Do you really need all this profitability?", the author's own) argues that for someone who saves every month the saving rate matters more than
+  the return: 10,000 plus 1,000 a month at 2 points more return a year never overtakes 10,000 plus 2,000 a month in 20 years, the return that would be needed is "practically
+  twice" as high, and 0 plus 1,000 a month overtakes 50,000 plus 500 a month in the 12th year. The post does the arithmetic with a constant-rate calculator. Three questions.
+  (a) Does the calculator reproduce (every cell of the three tables, the three claims, and the real return of the US market that the post cites as 6.45%)? (b) On real history,
+  with real return sequences and monthly contributions that keep their purchasing power, does the saver who doubles the contribution beat the saver who finds a higher-return
+  vehicle (QQQ, the S&P 500 at 2x and 3x, NTSX+GDE, small-cap value)? (c) Is the answer the same at 10, 20, 30 and 40 years, and does the head start of a lump sum beat a larger monthly contribution?
+  Since the series is static-leverage, the question that matters is whether leveraging compensates for saving less.
+hypotheses:
+  # H1 to H5 were fixed after reading post #181 and the legacy contribution simulation (which has no code to port: a JSON of five Brazilian-investor lines); the post's first half (recency bias, QQQ against SCHG and FAANG) enters only as parity and has no hypothesis.
+  H1: >
+    The post's calculator reproduces (calculator only, no market data): the 120 cells of its three tables (8.45% against 6.45%; 12% against 6.45%; 0 plus 1,000 a month against 50,000
+    plus 500 a month at 6.45%) agree to within US$ 0.01 with the year-by-year recurrence V = round((V + 12 x monthly) x (1 + r), 2), which is how the sheet works (it rounds to the cent every
+    year; the recurrence was found by checking the transcription against the calculator, before any market data run), and to within US$ 0.10 with the unrounded closed-form future value
+    of `tvm.future_value` (annual compounding, the contribution of 12 months at the start of each year; the cents of rounding accumulate to at most 8 cents), and its three
+    claims hold: at 8.45% the first saver is never ahead in years 1 to 20; at 12% the first saver passes the second for the first time in year 19; 0 plus 1,000 a month passes
+    50,000 plus 500 a month for the first time in year 12.
+  H2: >
+    "Practically twice" holds (calculator): the constant real return r* that makes 10,000 plus 1,000 a month tie with 10,000 plus 2,000 a month at 6.45% over 20 years (annual
+    compounding, contribution at the start of the year, the post's convention) is at least 1.75 times 6.45%, that is at least 11.29%. r* at 10, 30 and 40 years is reported.
+  H3: >
+    The contribution beats the leverage over 20 years (real history, monthly rolling windows): for each of the five vehicles X other than SPY, the saver who puts 10,000 plus 2,000 a month
+    in SPY (B) ends ahead of the saver who puts 10,000 plus 1,000 a month in X (A) in at least 75% of the monthly 20-year windows. The window is the vehicle's: LONG for SPY2X, SPY3X
+    and SCV, MODERN for QQQ and NTSX_GDE; the MODERN window of the first three is reported too.
+  H4: >
+    Return matters more the longer the plan (LONG window): the median multiplier M of the contribution that a SPY saver needs to tie with the saver of X (M = 1 means the same contribution)
+    grows strictly with the horizon, 10 < 20 < 30 < 40 years, for both SPY2X and SPY3X.
+  H5: >
+    The head start loses (real SPY, LONG window, 20 years): the saver who starts from zero and puts 1,000 a month (C) ends ahead of the saver who starts with 50,000 and puts 500 a month (D)
+    in at least 75% of the monthly windows.
+family: contributions-vs-returns
+n_trials: 6                     # the six vehicles, SPY counted for conservatism (as studies static-leverage/005 does); the list is in `vehicles`
+n_trials_family: 10             # plus 4 legacy lines (V0 pure, V0 with margin drag, V2 and V3), not rebuilt
+n_trials_note: >
+  The configurations looked at: the six vehicles (SPY, SPY2X, SPY3X, SCV, QQQ, NTSX_GDE). The savers (A, B, C, D), the horizons (10, 20, 30, 40 years), the eras, D+1, the 2x and 3x
+  costs, the series of the parity (VTISIM, VOO, SCHG, QQQ on the post's windows), which reproduce published numbers and are not candidates, and the rebuild of the legacy
+  (SPY and V1) are robustness or parity of the same vehicles, not trials. The legacy simulation had five lines (V0 twice, V1, V2, V3) and a benchmark; V0 (twice), V2 and V3 have no
+  weights in any legacy file and are not rebuilt, so they count in the family (4) and not in this study. The six vehicles are not searched for a best: the question is the saver's
+  trade-off, and the gates are reported as robustness of each vehicle's own curve.
+power:                          # oq_tools.validation.power.p_pass(years=40, sharpe=0.5, trials=10), table 6dda3df
+  p_pass_required_gates: 0.369  # the table's cell: 40 years, Sharpe 0.5, 20 trials (10 rounds up to the 20 column), 1000 simulations; the LONG window is 98.9 years, MODERN 40.9
+  expected_sharpe: 0.5
+vehicles:                       # every vehicle enters the savings engine as one daily series, its time-weighted curve; chains are `load_prices` chains of the market store
+  SPY: {chain: "SPYSIM", note: "total return, no expense ratio (the program's convention for the benchmark); the 2x saver's vehicle", window: LONG}
+  SPY2X: {chain: "SSO?FROM=2006-06-21&PRIOR=(SSOSIM)", note: "SSO from its launch on SSOSIM before it; SSOSIM uses EFFRX as the financing rate", window: LONG}
+  SPY3X: {chain: "UPRO?FROM=2009-06-25&PRIOR=(UPROSIM)", note: "UPRO from its launch on UPROSIM before it", window: LONG}
+  SCV: {chain: "AVUV?FROM=2019-09-26&PRIOR=(DFSVX?FROM=1993-03-01&PRIOR=(VBRSIM?E=0.25))", note: "the chain of study trend-sleeve/013's datasets", window: LONG}
+  QQQ: {chain: "QQQ?FROM=1999-03-10&PRIOR=(QQQSIM)", note: "QQQSIM starts 1986-01-02", window: MODERN}
+  NTSX_GDE: {chain: "NTSX 66 / GDE 34, yearly rebalance", note: "the funds and the rules of study static-leverage/000 (portfolios.build_funds, target_weights), loaded from its file; the curve comes from core.sim as its run.py does", window: MODERN}
+savers:                         # real terms: the monthly amount is constant in start-of-plan dollars, the final wealth is deflated by INFLATION
+  A: {initial: 10000, monthly: 1000, vehicle: X}
+  B: {initial: 10000, monthly: 2000, vehicle: SPY}
+  C: {initial: 0, monthly: 1000, vehicle: SPY}
+  D: {initial: 50000, monthly: 500, vehicle: SPY}
+  multiplier: "M_X = final wealth of a unit monthly contribution (no initial deposit) in SPY divided by the same in X: how many times the SPY saver's contribution must exceed X's to tie. M = 2 is 'double the contribution'"
+engine:
+  module: oq_tools.retirement.lifecycle (not lumpsum_dca)
+  why: >
+    lumpsum_dca splits a fixed sum between contributions and has no contribution that follows inflation; the question here is a savings plan, which lifecycle runs
+    (CONTRIBUTE_FIXED_AMOUNT, Monthly = every 21 sessions, adjust_cashflows_for_inflation, one asset, yearly rebalance, which a single asset makes irrelevant)
+  linearity: with one asset the final wealth is sv x A + c x B; simulate is run twice per vehicle, horizon and variant (sv=1, c=0 and sv=0, c=1) and every saver is a linear combination; a test checks it against a direct call to 1e-9
+  irr: oq_tools.retirement.sequence_risk.mwrr on the real flows
+  calculator: oq_tools.calculators.tvm.future_value (start, cagr, contribution = 12 x monthly, years, f = 1, begin = True)
+windows:
+  LONG: [1928-01-03, 2026-11-27]          # SPY, SPY2X, SPY3X, SCV; the first session of SPYSIM on 1928 and the last session common to every series
+  MODERN: [1986-01-02, 2026-11-27]        # all six vehicles
+  rolling: "a window starts at the first session of each month and runs n = 252 x horizon sessions; the contribution is paid every 21 sessions and the initial deposit sits at the close of day 0"
+  eras: {before_1950: [1928-01-03, 1949-12-31], "1950_to_1985": [1950-01-01, 1985-12-31], since_1986: [1986-01-01, 2026-11-27]}   # by the window's start date
+horizons:
+  LONG: [10, 20, 30, 40]
+  MODERN: [10, 20, 30]
+benchmark: SPYSIM buy-and-hold, no expense ratio
+bars:
+  h1: {cells: 120, tolerance_usd: 0.01, closed_form_tolerance_usd: 0.10, claims: {at_8_45_a_never_ahead_years: [1, 20], at_12_a_first_ahead_year: 19, zero_plus_1000_first_ahead_year: 12}}
+  h2: {years: 20, base_rate: 0.0645, ratio_min: 1.75, report_years: [10, 20, 30, 40]}
+  h3: {horizon_years: 20, share_b_ahead_min: 0.75, vehicles: [SPY2X, SPY3X, SCV, QQQ, NTSX_GDE], also_modern: [SPY2X, SPY3X, SCV]}
+  h4: {window: LONG, vehicles: [SPY2X, SPY3X], horizons: [10, 20, 30, 40], statistic: median_of_M, strictly_increasing: true}
+  h5: {window: LONG, vehicle: SPY, horizon_years: 20, share_c_ahead_min: 0.75}
+  rolling_windows_years: [10, 20]
+  warmup: 252
+  integrity: {linearity_rel_error_max: 1.0e-9}
+  parity_tolerance: {calculator_usd: 0.01, calculator_closed_form_usd: 0.10, cagr: 0.003, max_drawdown: 0.03}      # the cagr is a fraction (0.3 points); labels the What changed table
+validation:                     # oq_tools.validation.gates, on each vehicle's own daily curve over its window (LONG or MODERN)
+  pbo: {}                       # on the daily returns of the six vehicles in MODERN
+  dsr: {family: contributions-vs-returns, ledger_rows: 61}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+seed: 0
+costs:
+  base_bps: 5                   # per deposit, on the amount paid in (the initial deposit and each monthly contribution are invested net of it); the funds charge their expense ratio inside their price
+  stress: [2, 3]                # the extra drag is (mult - 1) x the vehicle's expense ratio a year, and the deposit cost is 5 bps x mult
+  tax_rate: 0.0                 # post #181 is an American investor's arithmetic: no tax; the legacy's Brazilian tax goes in the caveats
+  er: {SPY: 0.0, SPY2X: 0.89, SPY3X: 0.91, SCV: 0.25, QQQ: 0.20, NTSX_GDE: 0.20}      # % a year, as registered (the report's note on each fund names any difference)
+  robustness: [D+1, 2x and 3x costs, eras, the vehicle's window against the common one]
+execution:
+  base: the initial deposit at the close of the window's first session, a contribution at the close of every 21st session, 5 bps per deposit
+  robustness: "D+1 (the money arrives on the decision session and is invested at the next close: each window starts one session later, the second session of the month)"
+post_parity:
+  note: >
+    Post #181 (2024-04-18). The calculator is rebuilt from `tvm.future_value`; the market numbers are those of the images (post-02, post-03 and post-05). The 6.45% "annual return of the
+    US stock market, discounting inflation" is a link to the reference site whose period the link does not show; the window of the image post-03 (1972-01 to 2024-03) is assumed.
+  windows:
+    post_03: [1972-01-03, 2024-03-28]       # assumed, see the note
+    post_02: [2011-01-03, 2024-03-28]
+    post_05: [2013-01-02, 2024-03-28]
+  convention: "the unit is the month: CAGR and maximum drawdown are measured on month-end levels, the first level being the close of the window's first session"
+  market_claims:
+    post_03: {VTISIM: {cagr_nominal: 0.1066, max_drawdown: -0.5089, cagr_real: 0.0645}, tolerance: {cagr: 0.003, max_drawdown: 0.03}}
+    post_02: {QQQ: {cagr: 0.1824, max_drawdown: -0.3258}, VOO: {cagr: 0.1348, max_drawdown: -0.2391}, SCHG: {cagr: 0.1578, max_drawdown: -0.3180}, tolerance: {cagr: 0.003, max_drawdown: 0.03}}
+    post_05: {QQQ: {cagr: 0.1966, max_drawdown: -0.3258}, SCHG: {cagr: 0.1727, max_drawdown: -0.3180}, tolerance: {cagr: 0.003, max_drawdown: 0.03}}
+  not_reproducible: [FAANG (31.73% in post-05: the five shares exist in the store only from 2016-01-04), "US Large Cap Growth 10.72% and US 60/30/10 Value 11.97% (post-03: the asset-class series of the reference site are not in the store)"]
+  post_claims:                  # every cell of the three tables, in US dollars; in the images the comma is the decimal separator. Each table: config1 and config2, 20 years
+    calculator_tolerance_usd: 0.01          # against the year-by-year recurrence rounded to the cent (the sheet's own arithmetic); 0.10 against the closed form
+    tables:
+      post-06:
+        image: post-06.png
+        config1: {initial: 10000, monthly: 1000, years: 20, rate: 0.0845, values: [23859.00, 38889.09, 55189.22, 72866.71, 92037.95, 112829.16, 135377.22, 159830.60, 186350.29, 215110.89, 246301.76, 280128.26, 316813.10, 356597.81, 399744.32, 446536.72, 497283.07, 552317.49, 612002.32, 676730.52]}
+        config2: {initial: 10000, monthly: 2000, years: 20, rate: 0.0645, values: [36193.00, 64075.45, 93756.32, 125351.60, 158984.78, 194787.30, 232899.08, 273469.07, 316655.83, 362628.13, 411565.64, 463659.62, 519113.67, 578144.50, 640982.82, 707874.21, 779080.10, 854878.77, 935566.45, 1021458.49]}
+      post-01:
+        image: post-01.png
+        config1: {initial: 10000, monthly: 1000, years: 20, rate: 0.12, values: [24640.00, 41036.80, 59401.22, 79969.37, 103005.69, 128806.37, 157703.13, 190067.51, 226315.61, 266913.48, 312383.10, 363309.07, 420346.16, 484227.70, 555775.02, 635908.02, 725656.98, 826175.82, 938756.92, 1064847.75]}
+        config2: {initial: 10000, monthly: 2000, years: 20, rate: 0.0645, values: [36193.00, 64075.45, 93756.32, 125351.60, 158984.78, 194787.30, 232899.08, 273469.07, 316655.83, 362628.13, 411565.64, 463659.62, 519113.67, 578144.50, 640982.82, 707874.21, 779080.10, 854878.77, 935566.45, 1021458.49]}
+      post-04:
+        image: post-04.png
+        config1: {initial: 0, monthly: 1000, years: 20, rate: 0.0645, values: [12774.00, 26371.92, 40846.91, 56255.54, 72658.02, 90118.46, 108705.10, 128490.58, 149552.22, 171972.34, 195838.56, 221244.15, 248288.40, 277077.00, 307722.47, 340344.57, 375070.79, 412036.86, 451387.24, 493275.72]}
+        config2: {initial: 50000, monthly: 500, years: 20, rate: 0.0645, values: [59612.00, 69843.97, 80735.91, 92330.38, 104672.69, 117811.08, 131796.89, 146684.79, 162532.96, 179403.34, 197361.86, 216478.70, 236828.58, 258491.02, 281550.69, 306097.71, 332228.01, 360043.72, 389653.54, 421173.19]}
+legacy:
+  note: >
+    The legacy simulation (quantlab studies/_archive, aporte_simulation) is a JSON of one run, with no code: a Brazilian investor, 50,000 BRL initial and 7,500 BRL every 21 sessions, 484 contributions
+    from 1986-01-03 to 2026-04-17 (40.28 years), a fixed rate of 5.0 BRL per USD, the broker's FX cost (Inter: spread 1.25%, IOF 0.38%) on each BRL converted, nominal, no tax. Only SPY
+    (BENCH_SPYSIM_buyhold) and V1 (NTSX 67 / GDE 33) have a known definition; V0 (a pure 90/60/30 with free leverage, and with a 4% margin drag), V2 (2x LETFs: SSO, UBT, UGL, BIL) and V3
+    (3x LETFs: UPRO, TMF, GLD, BIL) have no weights in any legacy file and are quoted, not rebuilt.
+  rebuild: {initial_brl: 50000, monthly_brl: 7500, every_sessions: 21, start: 1986-01-03, end: 2026-04-17, n_contributions: 484, usd_brl: 5.0, fx_cost: [0.0125, 0.0038], v1_weights: {NTSX: 0.67, GDE: 0.33}, v1_rebalance: Y}
+  json:                         # final_usd, multiplier_brl (final over the total invested in BRL), irr_approx (a year)
+    BENCH_SPYSIM_buyhold: {final_usd: 11841171.25, multiplier_brl: 16.1214, irr_approx: 0.0901}
+    V1_NTSX_GDE_67_33: {final_usd: 36892156.07, multiplier_brl: 50.2276, irr_approx: 0.1213}
+  quoted_not_rebuilt: {V0_PURE_no_margin_cost: [111790860.40, 152.1999, 0.1525], V0_PURE_with_4pct_margin_drag: [27832257.41, 37.8928, 0.1134], V2_LETF_2x_SSO_UBT_UGL_BIL: [48297409.79, 65.7555, 0.1288], V3_LETF_3x_UPRO_TMF_GLD_BIL: [56836136.69, 77.3807, 0.1333]}
+  tolerance: {final_usd_rel: 0.10, irr: 0.003}
+  ptax_variant: the same BRL contributions converted at the PTAX of the day (oq_tools.core.market.load_ptax), final wealth in BRL at the last PTAX; the multiplier and the IRR in BRL are reported
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, SSO, SSOSIM, UPRO, UPROSIM, AVUV, DFSVX, VBRSIM, QQQ, QQQSIM, NTSX, GDE, GDESIM, IEFSIM, CASHX, EFFRX, VTISIM, VOO, SCHG, INFLATION, SGS1]
+  first_dates:                  # measured by the data check before the first run
+    SPYSIM: 1885-03-20
+    SSOSIM: 1885-03-20
+    UPROSIM: 1885-03-20
+    VBRSIM: 1926-07-01
+    DFSVX: 1993-02-26
+    QQQSIM: 1986-01-02
+    NTSX: 2018-08-02
+    GDE: 2022-03-17
+    GDESIM: 1968-04-01
+    IEFSIM: 1962-01-02
+    VTISIM: 1926-06-30
+    VOO: 2010-09-09
+    SCHG: 2010-01-04
+    INFLATION: 1885-03-20
+    CASHX: 1885-03-20
+    EFFRX: 1885-03-20
+    PTAX: 1986-01-02
+  last_session: 2026-11-27      # the last session common to the chains and INFLATION (VOO's store history ends 2026-11-06, after every window that uses it)
+origin_post: {url: "https://www.reddit.com/r/ETFs/comments/1c7f18k/do_you_really_need_all_this_profitability/", id: 1c7f18k, date: 2024-04-18}
+legacy_paths:
+  - quantlab studies/_archive/market-lab/strategy_hunt_loop/deploy_studies/aporte_simulation/APORTE_SIMULATION.json (read as context only; there is no code)
