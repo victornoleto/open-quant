@@ -1,0 +1,142 @@
+slug: brazil/002-us-vs-ewz
+kind: study
+registered: 2026-12-11          # written and committed before any run on market data; only dates, counts and the series' first and last sessions were read (see honesty below)
+honesty: >
+  Before this file the planner of the study read one thing in market data: the compound annual growth rate from 2001-12-31 to 2024-03-31 (month ends) of SPYSIM (9.21%), VTISIM (9.43%) and EWZ (7.95%),
+  only to tell which series is the post's "United States" (VTISIM, the total market: the post's market correlation of 1.00) and that the store's EWZ already carries its dividends. No mix, no rolling window,
+  no reais, no gate and no bar below was run or looked at. Every bar is therefore a number written from the post's own table and from the video's summary, not from the rebuilt series.
+question: >
+  The post of 2024-04-16 (r/investimentos, #182) asked whether a Brazilian investor who holds United States equities should add Brazil, after a video that compared IVV with EWZ, both in dollars, over 2003-2024:
+  "the 80/20 mix of IVV and EWZ minimizes the losses (218 negative five-year windows against 3,632 positive, 5.66% of 3,850) and returns 711% accumulated, above each ETF alone". The post's own backtest
+  (a portfolio-backtest site, monthly, 2002-01 to 2024-03, US$ 10,000, an annual rebalance presumed) gave Brazil (EWZ) 7.96% a year with a 73.67% drawdown, the United States 9.38% with 50.84%
+  and 80% United States / 20% Brazil 10.10% with 51.67%. In the comments the author wrote that from 2015 the result is less optimistic and that a contribution plan does not pay. Rebuilt on the market store:
+  (A) the post's three portfolios over its own window (parity), and the video's window and numbers; (B) the grid of mixes from 0% to 100% EWZ over two United States legs (the total market VTISIM and the S&P 500 SPYSIM),
+  yearly rebalanced, in dollars over the whole life of EWZ; (C) the same mixes in reais at the PTAX, the lens of the investor who spends in reais; (D) the relative equity and the telltale
+  (every holding period of 1, 3, 5 and 10 years) of the 80/20 and of EWZ against the United States alone; (E) the share of negative five-year windows by weight of EWZ, in dollars and in reais, the claim the video makes;
+  (F) since 2015, the 7 gates on the daily excess of the 80/20 over the United States alone, costs 2x and 3x, one more session of delay, the monthly and the no rebalance. Born of the Brazilian-investor lens of brazil/000
+  (the PTAX of the day) and sister of static-leverage/004 (the same question for VXUS, not for one country).
+hypotheses:
+  H1: >
+    Parity with the post. Window `post` (2001-12-31 to 2024-03-28, US$ 10,000, month-end statistics, VTISIM as the United States, 80/20 rebalanced yearly, no cost): the compound annual growth rate of EWZ, of the United States and
+    of the 80/20 is each within 0.30 points of the post's (7.96%, 9.38%, 10.10%), and the maximum month-end drawdown of each is within 3.0 points of the post's (-73.67%, -50.84%, -51.67%).
+    The standard deviation, the best and worst calendar year, Sharpe, Sortino, the correlation to the market and the annual returns go in the parity table with no bar.
+  H2: >
+    The video resolved. Window `video` (2003-02-03 to 2024-04-15, daily, SPYSIM as IVV, 80/20 rebalanced yearly, no cost): (a) the accumulated return of the 80/20 is above that of 100% United States and above that of 100% EWZ
+    (the video: 711%, above each alone); (b) the share of negative five-year windows of the 80/20 is between 2.66% and 8.66% (the video: 5.66%, 218 of 3,850, plus or minus 3 points);
+    (c) over the grid of 11 weights, the weight of EWZ with the lowest share of negative five-year windows (the lowest weight on a tie) is between 10% and 30% (the video: 20%).
+  H3: >
+    The mix wins the ten-year races. Window `full` (2000-07-14 to 2026-11-27), dollars, VTISIM, 80/20 with the base cost: the share of ten-year holding periods (entering on each session) in which the 80/20 ends above 100% United States,
+    `telltale` p_gt1, is at least 0.50.
+  H4: >
+    The mix loses less. Window `full`, dollars, VTISIM: the share of negative five-year holding periods of the 80/20 is at most that of 100% United States.
+  H5: >
+    The reais lens. Window `full`, VTISIM: (a) the correlation of the monthly returns of the United States and of EWZ in reais is at most the correlation in dollars less 0.20; (b) the weight of EWZ that minimizes
+    the share of negative five-year windows in reais (the lowest on a tie) is at most the one in dollars.
+  H6: >
+    Since 2015 it is worse. Window `since_2015` (2015-01-02 to 2026-11-27), dollars, VTISIM, base cost: the compound annual growth rate of the 80/20 less that of 100% United States is negative (the author's own remark in the comments).
+  H7: >
+    The gates. The daily excess `cumprod(1 + r_80/20 - r_VTISIM)` over the window `full` passes at most 4 of the 5 required gates at the n of its family (an edge of a few tenths of a point a year under 15 points of volatility).
+family: us-vs-ex-us-equity       # opened by static-leverage/004 ("unlevered geography and fixed VTI/VXUS mixes"): this is geography, one country against the United States, in fixed mixes, unlevered
+n_trials: 21
+n_trials_note: >
+  The weight of EWZ in {0%, 10%, ..., 100%} over two United States legs (VTISIM, SPYSIM) is 22 mixes, and the 100% EWZ is one series under both names, so 21 configurations: the 11 VTISIM mixes and the 10 SPYSIM mixes
+  with some United States in them, all rebalanced yearly on the last session of the year. The verdicts, the grid and the gates read them. Not trials (a description or a stress of those 21, nothing is chosen from them): the lens
+  in reais (the same dollar curve times the PTAX), the post's window and the video's window (their own arithmetic), the rolling windows, the monthly and the no rebalance, costs 2x and 3x, one more session of delay, the window since 2015, the
+  extension before 2000 with the Ibovespa and the exchange rate. The family stands at 22 rows of configurations in the ledger before this study (14 + 8), so its n is 43 with these 21.
+configs:
+  weights_ewz: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  us_legs: [VTISIM, SPYSIM]
+  headline: {us_leg: VTISIM, weight_ewz: 0.2, name: "80/20"}
+  rebalance: "yearly, on the last session of each calendar year (`oq_tools.core.backtest.period_ends(index, 'Yearly')`), through `oq_tools.core.sim.simulate(exec='close', min_change=0.0, schedule=...)`; the post does not state its rebalance (the site's default is assumed): recorded as an assumption, with the monthly and the no rebalance as robustness"
+windows:
+  post: {start: 2001-12-31, end: 2024-03-28, stat: "month ends (the last session of each month), no cost, VTISIM", note: "the post's 2002-01 to 2024-03 (22.25 years: US$ 10,000 to US$ 73,581 is 9.38% a year); the last session of March 2024 is the 28th"}
+  video: {start: 2003-02-03, end: 2024-04-15, stat: "daily sessions, no cost, SPYSIM for IVV", note: "the video's 2003-02-03 to April 2024; ends the day before the post; holding periods of 252 x years returns"}
+  full: {start: 2000-07-14, end: 2026-11-27, stat: "daily sessions, base cost", note: "the first and last session SPYSIM, VTISIM and EWZ share (6,633 sessions, 26.4 years)"}
+  since_2015: {start: 2015-01-02, end: 2026-11-27, stat: "daily sessions, base cost"}
+  extended: {start: 1994-07-01, end: 2026-11-27, note: "descriptive: Brazil is the Ibovespa (price only) over the PTAX until 2000-07-13 and EWZ afterwards, spliced by returns; the first full month of the Real (1994-07-01) is the first PTAX that means a dollar price of Brazilian assets"}
+  rolling: {horizons_years: [1, 3, 5, 10], rule: "every holding period of 252 x years returns, entering on each session (`oq_tools.core.relative.windows`); overlapping, so the independent n is the telltale's `independent`"}
+fx:
+  lens: "reais = the dollar value times the PTAX (BCB SGS 1, sell rate) of the last day up to the session (asof); the dollar curve is simulated once and the lens only multiplies it, so the ratio of two curves in reais is the ratio in dollars (identity i)"
+  caveat: "the PTAX is a fixing of about 13:00 in Brasilia and the American close is later; the lens is the investor's value at the day's fixing, not a tradable price"
+costs:
+  base_bps: 5                   # 0.05% of the traded value at each rebalance (one way) and on the initial purchase; the ETFs are liquid, the commissions of the US brokers are zero or tiny, so this is a spread and fee allowance
+  stress: [2, 3]
+  not_modeled: "the Brazilian tax on the gain, the IOF and the exchange spread of a remittance, the 30% American withholding on EWZ's dividends (EWZ's store series is the adjusted close, which assumes the dividends reinvested gross); all of them belong to brazil/000 and brazil/001, this study asks the question of the post, in the post's terms, plus the reais lens"
+  er: "EWZ's fee (0.59%) is inside its price; SPYSIM and VTISIM carry no fee (Caveat: the asymmetry favours the United States leg by the fee of IVV or VTI, 0.03%, in the reality of the video)"
+  dd:                           # read 2026-12-11 (iShares, BlackRock and Vanguard pages through search; the pages themselves were not opened)
+    EWZ: {fee: 0.0059, aum: "about US$ 8.1 billion (iShares, 2026-08-25; US$ 9.3 billion on 2026-07-31)", index: "MSCI Brazil 25/50 Index (Net), a capped index that is not the Ibovespa", manager: "BlackRock iShares, NYSE Arca", risk_3y_stdev: "24.08% (2026-10-31)", closure_risk: "none to speak of at this size", note: "a United States fund: a Brazilian resident who buys it pays the 30% withholding on its dividends and the Law 14,754 tax; none of that is in this study"}
+    IVV: {fee: 0.0003, aum: "about US$ 890 billion (iShares UK page, 2026-10-21)", index: "S&P 500", closure_risk: "none to speak of", note: "the video's United States fund; SPYSIM is the study's series for it"}
+    VTI: {fee: 0.0003, aum: "about US$ 2.3 trillion for the fund (all share classes; Vanguard fact sheet 2026-06-30 lists US$ 663 billion for the ETF class)", index: "CRSP US Total Market Index (the pages show a rename to a Morningstar index from July 2026)", closure_risk: "none to speak of", note: "the post's United States leg is the total market; VTISIM is the study's series for it"}
+execution:
+  base: "the rebalance at the close of the last session of the year (`exec='close'`), the first purchase at the close of the first session of the window"
+  robustness: "one more session of delay: the rebalance on the session after the last of the year (D+1)"
+bars:
+  h1: {cagr_abs_max: 0.0030, max_dd_abs_max: 0.030}
+  h2: {neg5_share_low: 0.0266, neg5_share_high: 0.0866, min_weight_low: 0.10, min_weight_high: 0.30}
+  h3: {p_gt1_min: 0.50, horizon_years: 10}
+  h4: {neg5_share_gap_max: 0.0}
+  h5: {corr_gap_max: -0.20, min_weight_reais_at_most_dollars: true}
+  h6: {cagr_gap_max: 0.0}
+  h7: {max_passed_required: 4}
+benchmark: US_ONLY              # the gap of every mix is read against 100% United States (VTISIM, or SPYSIM for the SPYSIM leg); the gates run on cumprod(1 + r_mix - r_US)
+post_parity:                    # the post's table (reddit-posts #182, posts/investir-nos-eua-brasil, images post-01 and post-02) and the video as summarised in the comments; the images are read by eye for the annual returns
+  start: 2002-01
+  end: 2024-03
+  initial_usd: 10000
+  rebalance_presumed: yearly
+  portfolios:
+    EWZ: {final: 54920, cagr: 0.0796, stdev: 0.3499, best_year: 1.2186, worst_year: -0.5430, max_dd: -0.7367, sharpe: 0.36, sortino: 0.54, market_corr: 0.59}
+    US: {final: 73581, cagr: 0.0938, stdev: 0.1548, best_year: 0.3345, worst_year: -0.3698, max_dd: -0.5084, sharpe: 0.57, sortino: 0.83, market_corr: 1.00}
+    MIX_80_20: {final: 84989, cagr: 0.1010, stdev: 0.1746, best_year: 0.4798, worst_year: -0.4044, max_dd: -0.5167, sharpe: 0.56, sortino: 0.83, market_corr: 0.94}
+  annual_returns_read_by_eye: {2002: {EWZ: -0.36, US: -0.20, MIX_80_20: -0.23}, 2008: {EWZ: -0.54, US: -0.37, MIX_80_20: -0.40}, 2015: {EWZ: -0.41}}
+  video: {source: "YouTube bqETUIl-yE0 as summarised by a commenter (comment 2.2); Economatica", start: 2003-02-03, end: 2024-04, funds: "IVV and EWZ, in dollars", windows_5y: {negative: 218, positive: 3632, total: 3850, negative_share: 0.0566}, mix_80_20_accumulated_return: 7.11, optimal_weight_ewz: 0.20}
+  comments: ["with contributions it makes little sense: the S&P 500 is 80% of the portfolio", "from 2015 the results are less optimistic", "diversify to emerging countries, not only Brazil"]
+identities:
+  i: "the ratio of the 80/20 to 100% United States in reais equals the ratio in dollars, relative gap at most 1e-12"
+  ii: "the 0% EWZ mix with no cost equals the United States leg's curve and the 100% EWZ mix with no cost equals EWZ's, relative gap at most 1e-12"
+  iii: "EWZ of the alpaca provider (the one the readers get) against yfinance's `adj_c`: the gap of the compound annual growth rate over `full` at most 0.0005; the largest daily gap is recorded (a data check, not a result)"
+  tolerance: {i: 1.0e-12, ii: 1.0e-12, iii: 0.0005}
+robustness:
+  costs: {multipliers: [2, 3], what: "the cost times the multiplier at every rebalance and at the first purchase; the 80/20 and the nine other mixes of the VTISIM leg"}
+  d_plus_1: "the yearly rebalance one session after the last of the year"
+  rebalance: "monthly and no rebalance (buy and hold from the first session), in place of yearly"
+  us_leg: "SPYSIM instead of VTISIM for H3, H4 and H6"
+  entry: "the telltale at 1, 3, 5 and 10 years for the 80/20 and for 100% EWZ against 100% United States, in dollars and in reais"
+  correlation: "the rolling 36-month correlation of the United States and EWZ, dollars and reais"
+  extended: "the 80/20 and EWZ over 1994-07 to 2026-11 with the Ibovespa over the PTAX before 2000 (descriptive)"
+  breakpoints: "the share of negative five-year windows and the compound annual growth rate by decade of entry (1 January 2000, 2005, 2010, 2015, 2020), descriptive"
+validation:                     # `oq_tools.validation.gates`, on the daily excess of the 80/20 over 100% VTISIM in dollars over `full`; `rerun(mult)` is the same with the costs times mult
+  pbo: {}                       # the matrix of the 21 configurations' daily returns in dollars over `full`
+  dsr: {family: us-vs-ex-us-equity, ledger_rows: 66}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "cumprod(1 + r_80/20 - r_VTISIM) with the base cost on both legs; the gates of the other mixes and of the SPYSIM leg are descriptive"
+power:                          # oq_tools.validation.power.p_pass(years=26.4, sharpe=0.1, trials=43)
+  p_pass_required_gates: 0.0    # table cell: 20 years, Sharpe 0.0, n 1000 (years and Sharpe clamp down, 43 trials round up to the 1000 column), 1000 simulations
+  expected_sharpe: 0.1          # no Sharpe of the excess exists in the post; a mix that adds 0.5 point a year over 15 points of tracking volatility is far below this
+seed: 0
+datasets:
+  source: "`oq_data.store` through `oq_tools.core.backtest.load_prices`, `store.bars` and `oq_tools.core.market.load_ptax`; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    SPYSIM: {provider: reference, first: 1885-03-20, last: 2026-11-27, rows: 35489}
+    VTISIM: {provider: reference, first: 1926-06-30, last: 2026-11-27, rows: 25222}
+    EWZ: {provider: alpaca, first: 2000-07-14, last: 2026-11-27, rows: 6633, note: "the close is adjusted for dividends"}
+    EWZ_yfinance: {provider: yfinance, first: 2000-07-14, last: 2026-12-11, rows: 6643, note: "`adj_c` is the adjusted close, `c` the price only"}
+    BVSP: {provider: yfinance, first: 1993-04-27, last: 2026-12-11, rows: 8330, note: "price only (adj_c equals c)"}
+    PTAX: {provider: bcb, series: SGS1, first: 1986-01-02, last: 2026-12-10, rows: 10261}
+    common: {first: 2000-07-14, last: 2026-11-27, rows: 6633}
+  gaps: "the only hole over 5 calendar days in the common sessions is 2001-09-17 (the September 2001 closure of the American markets, 7 days)"
+  risk_free: "CASHX (the daily 3-month bill return) for the Sharpe and Sortino of the parity table"
+origin_post: {number: 182, date: 2024-04-16, slug: investir-nos-eua-brasil, images: 3}
+origin_studies: [brazil/000-brazilian-investor-brl]
+sister_studies: [static-leverage/004-ex-us-rolling-windows]
+legacy_paths:
+  - "none (no legacy code)"
+out_of_scope:
+  - "contributions (the comment's plan with deposits): a rebalance of the mix with monthly money is a different question"
+  - "the Brazilian tax, the IOF and the exchange spread of buying EWZ or IVV from Brazil (brazil/001 prices the access)"
+  - "other emerging markets, a world index, the Ibovespa total return (the store has no such series) and the B3 funds of Brazil (BOVA11, DIVO11)"
+  - "the post's portfolio site itself (not replicated: its rebalance and its Sharpe convention are assumptions here)"

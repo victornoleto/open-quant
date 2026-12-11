@@ -64,3 +64,4 @@ date,family,study,n_configs,source
 2026-12-11,spy-leverage-stack,legacy portfolios not rebuilt (TAT-SMA200 reference and two portfolio slots the legacy count of 24 names but its list of 22 does not),3,quantlab studies/portfolio/spy-leverage (not rebuilt)
 2026-12-11,composer-catalog-decay,brazil/000-brazilian-investor-brl,62,meta.yaml
 2026-12-11,brazil-access-path,brazil/001-ivvb11-vs-voo,8,meta.yaml
+2026-12-11,us-vs-ex-us-equity,brazil/002-us-vs-ewz,21,meta.yaml
