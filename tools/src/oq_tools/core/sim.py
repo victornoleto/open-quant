@@ -52,7 +52,12 @@ Options, all off by default (with none of them the numbers are those of the plai
   credited to cash at the start of the session, net of the withholding, over the shares held then, in both runs.
   `SimRun.dividends` and `dividends_withheld` are the gross and the withheld. Limit: the dividend is not part of the
   year's result (the 30% US withholding exceeds the 15% of Law 14,754, so no extra Brazilian tax is modelled); upgrade:
-  count it in the result with a foreign-tax credit.
+  count it in the result with a foreign-tax credit;
+- `contributions` (dates, account currency): cash added on top of `initial`, e.g. a monthly deposit. A date without a
+  session joins the next one (several add up); one after the last session raises. The cash arrives at the start of its
+  session and forces a rebalance like `schedule` does (at that close, or at the next open with `exec="next_open"`), so
+  it is bought at the average cost of that order, in reais with `fx`, and taxed with the rest. With `whole_shares` the
+  cash piles up until a share fits. `SimRun.contributions` is the flow per session (zero outside).
 
 `Book` is the share ledger of one account (shares, average cost, cash, realized result per year); `_run` drives one, and
 `oq_tools.tactical.core_sleeve` runs two of them in a single account.
@@ -61,7 +66,7 @@ Options, all off by default (with none of them the numbers are those of the plai
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -87,6 +92,7 @@ class SimRun:
     commissions: float = 0.0     # per-order commission paid (already in the ledger's `fee`)
     dividends: float = 0.0       # gross cash dividends received
     dividends_withheld: float = 0.0  # what the withholding took out of them
+    contributions: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))  # cash added per session, 0 outside
 
 
 @dataclass
@@ -242,7 +248,8 @@ class Book:
 def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, tickers: list[str], *, exec_mode: str,
          cost: float, rebalance: str, threshold: float, tax_rate: float, initial: float, min_change: float,
          carry_loss: bool, schedule: np.ndarray | None, mtm_idx: list[int], fx: np.ndarray | None,
-         commission: dict | None, whole: bool, div: np.ndarray | None, div_tax: float) -> SimRun:
+         commission: dict | None, whole: bool, div: np.ndarray | None, div_tax: float,
+         contrib: np.ndarray | None = None) -> SimRun:
     n, k = W.shape
     years = dates.year.to_numpy()
     Cv0 = np.nan_to_num(pd.DataFrame(C).ffill().to_numpy()) if np.isnan(C).any() else C  # last valid close
@@ -293,6 +300,9 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
             div_gross += float(dv.sum())
             div_withheld += float(dv.sum()) * div_tax
             book.cash += float((dv * (1 - div_tax)).sum())
+        deposit = contrib is not None and contrib[i] > 0
+        if deposit:
+            book.cash += contrib[i]
         if i > 0 and years[i] != years[i - 1]:
             y = int(years[i - 1])
             for j in mtm_idx:    # marked to market: the year's gain is realised at its last close, no order and no fee
@@ -305,7 +315,7 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
         if exec_mode == "next_open":
             tgt, do = pending if pending is not None else (None, False)
         else:
-            tgt, do = W[i], mark(i) or bool(schedule is not None and schedule[i])
+            tgt, do = W[i], mark(i) or bool(schedule is not None and schedule[i]) or deposit
         if tgt is not None:
             band = False
             if not do and rebalance == "threshold" and k:
@@ -317,7 +327,7 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
                 if band:
                     last = tgt
         if exec_mode == "next_open":
-            pending = (W[i], mark(i) or bool(schedule is not None and schedule[i]))
+            pending = (W[i], mark(i) or bool(schedule is not None and schedule[i]) or deposit)
         EQ[i] = book.cash + (book.sh * Cv0[i]).sum()
         H[i] = book.sh * Cv0[i] / EQ[i] if EQ[i] > 0 else 0.0
 
@@ -336,7 +346,9 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
                         "tax": tax_rate * max(0.0, realized.get(y, 0.0)) / last_rate, "pending": True}
                        for y in sorted(set(years.tolist())) if y not in paid]
     taxes = pd.DataFrame(rows, columns=["year", "realized", "tax", "pending"]).sort_values("year").reset_index(drop=True)
-    return SimRun(pd.Series(EQ, dates), weights, led, taxes, liq, trade_days, book.commissions, div_gross, div_withheld)
+    flow = pd.Series(np.zeros(n) if contrib is None else contrib, dates)
+    return SimRun(pd.Series(EQ, dates), weights, led, taxes, liq, trade_days, book.commissions, div_gross, div_withheld,
+                  flow)
 
 
 def _prepare(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, start, end,
@@ -363,11 +375,11 @@ def simulate(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, *
              min_change: float = 0.05, tax_rate: float = 0.0, carry_loss: bool = False, schedule=None,
              initial: float = 10_000.0, mtm: Sequence[str] = (), fx: pd.Series | None = None,
              commission: dict | None = None, whole_shares: bool = False, dividends: pd.DataFrame | None = None,
-             dividend_tax: float = 0.0) -> SimResult:
+             dividend_tax: float = 0.0, contributions: pd.Series | None = None) -> SimResult:
     """Simulates the target `weights` (dates × tickers, rows adding up to at most 1) over `opens`/`closes` (same
     tickers, adjusted prices) between `start` and `end`. `cost` and `tax_rate` are fractions (0.0005 = 5 bps). `mtm`
     names the tickers taxed marked to market (futures, options). `fx`, `commission`, `whole_shares`, `dividends` and
-    `dividend_tax` are described in the module docstring; `fx` is aligned to the sessions (the last rate up to each
+    `dividend_tax`, `contributions` are described in the module docstring; `fx` is aligned to the sessions (the last rate up to each
     one) and must be positive across them."""
     if exec not in EXECUTIONS or rebalance not in REBALANCES:
         raise ValueError(f"exec must be one of {EXECUTIONS} and rebalance one of {REBALANCES}: got {exec!r} and "
@@ -377,6 +389,15 @@ def simulate(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, *
     if not 0 <= dividend_tax <= 1:
         raise ValueError(f"dividend_tax is a fraction between 0 and 1: got {dividend_tax}")
     tickers, Wn, On, Cn, idx = _prepare(weights, opens, closes, start, end)
+    deposits = None
+    if contributions is not None:
+        if (contributions < 0).any():
+            raise ValueError("contributions must not be negative: the simulator has no withdrawals")
+        pos = idx.searchsorted(pd.DatetimeIndex(contributions.index), side="left")
+        if (pos >= len(idx)).any():
+            raise ValueError(f"a contribution falls after the last session ({idx[-1].date()}): drop it or extend `end`")
+        deposits = np.zeros(len(idx))
+        np.add.at(deposits, pos, contributions.to_numpy(float))
     rates = None
     if fx is not None:
         rate = fx.reindex(fx.index.union(idx)).ffill().reindex(idx).bfill()  # the last PTAX up to each session
@@ -388,7 +409,7 @@ def simulate(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, *
               min_change=min_change, carry_loss=carry_loss,
               schedule=None if schedule is None else idx.isin(pd.DatetimeIndex(schedule)),
               mtm_idx=[tickers.index(t) for t in mtm if t in tickers], fx=rates, commission=commission,
-              whole=whole_shares, div_tax=dividend_tax,
+              whole=whole_shares, div_tax=dividend_tax, contrib=deposits,
               div=None if dividends is None else dividends.reindex(index=idx, columns=tickers).fillna(0.0).to_numpy(float))
     args = (Wn, On, Cn, idx, tickers)
     gross = _run(*args, tax_rate=0.0, **kw)

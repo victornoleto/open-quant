@@ -312,10 +312,12 @@ def test_defaults_of_the_new_options_change_nothing():
     w = dated(c.index, A=[1, 0.5, 1, 1, 0, 0])
     kw = dict(exec="next_open", tax_rate=0.15, cost=0.001)
     a = simulate(w, o, c, **kw)
-    b = simulate(w, o, c, fx=None, commission=None, whole_shares=False, dividends=None, dividend_tax=0.0, **kw)
+    b = simulate(w, o, c, fx=None, commission=None, whole_shares=False, dividends=None, dividend_tax=0.0,
+                 contributions=None, **kw)
     for x, y in ((a.net, b.net), (a.gross, b.gross)):
         assert x.equity.equals(y.equity) and x.ledger.equals(y.ledger) and x.taxes.equals(y.taxes)
         assert x.liquidation_after_tax == y.liquidation_after_tax
+        assert (x.contributions == 0).all() and x.contributions.equals(y.contributions)
         assert (x.commissions, x.dividends, x.dividends_withheld) == (0.0, 0.0, 0.0)
     assert len(a.net.ledger) > 3 and a.net.taxes.tax.sum() > 0
 
@@ -462,3 +464,66 @@ def test_dividends_without_withholding_and_only_on_the_shares_held():
     assert r.dividends == pytest.approx(100) and r.dividends_withheld == 0 and r.equity.iloc[-1] == pytest.approx(10_100)
     with pytest.raises(ValueError, match="dividend_tax"):
         simulate(frame([1.0] * 3), c, c, dividends=div, dividend_tax=1.5)
+
+
+# --- contributions ------------------------------------------------------------------------------------------------------
+
+
+def test_a_contribution_goes_to_cash_and_buys_at_the_close_of_its_session():
+    c = frame([100, 100, 100, 100])
+    contrib = pd.Series([1_000.0], index=[c.index[2]])
+    r = simulate(frame([1.0] * 4), c, c, exec="close", contributions=contrib).gross
+    assert r.equity.tolist() == pytest.approx([10_000, 10_000, 11_000, 11_000])
+    assert r.contributions.tolist() == [0, 0, 1_000, 0] and r.contributions.index.equals(c.index)
+    assert r.ledger.qty.tolist() == pytest.approx([100, 10]) and r.weights["CASH"].iloc[-1] == pytest.approx(0, abs=1e-12)
+
+
+def test_a_contribution_with_next_open_buys_at_the_next_open():
+    c, o = frame([100, 100, 100, 120]), frame([100, 100, 100, 110])
+    contrib = pd.Series([1_100.0], index=[c.index[2]])
+    r = simulate(frame([1.0] * 4), o, c, exec="next_open", contributions=contrib).gross
+    assert r.ledger.date.tolist() == [c.index[1], c.index[3]] and r.ledger.qty.iloc[1] == pytest.approx(10)
+    assert r.equity.iloc[-1] == pytest.approx(110 * 120)
+
+
+def test_contributions_enter_the_average_cost_in_reais_at_the_rate_of_each_order():
+    # 10,000 USD at 5.0 (50,000 BRL) + 1,000 USD at 6.0 (6,000 BRL): the gain at 6.0 is 66,000 - 56,000 = 10,000 BRL,
+    # tax 1,500 BRL = 250 USD at 6.0
+    c = frame([100] * 4)
+    fx = pd.Series([5.0, 5.0, 6.0, 6.0], index=c.index)
+    contrib = pd.Series([1_000.0], index=[c.index[2]])
+    r = simulate(frame([1.0] * 4), c, c, exec="close", tax_rate=0.15, fx=fx, contributions=contrib, carry_loss=True)
+    assert r.net.liquidation_after_tax == pytest.approx(11_000 - 250)
+    assert r.gross.liquidation_after_tax == pytest.approx(11_000)
+
+
+def test_contributions_on_dates_without_a_session_go_to_the_next_session_and_add_up():
+    c = frame([100, 100, 100, 100], start="2021-03-04")  # Thu, Fri, Mon, Tue
+    contrib = pd.Series([300.0, 200.0, 100.0], index=pd.to_datetime(["2021-03-06", "2021-03-07", "2021-03-08"]))
+    r = simulate(frame([1.0] * 4, start="2021-03-04"), c, c, exec="close", contributions=contrib).gross
+    assert r.contributions.tolist() == [0, 0, 600, 0] and r.equity.iloc[-1] == pytest.approx(10_600)
+
+
+def test_a_contribution_before_the_first_session_joins_the_first_one():
+    c = frame([100, 100])
+    r = simulate(frame([1.0] * 2), c, c, exec="close",
+                 contributions=pd.Series([500.0], index=[pd.Timestamp("2021-01-01")])).gross
+    assert r.contributions.tolist() == [500, 0] and r.equity.iloc[-1] == pytest.approx(10_500)
+
+
+def test_whole_shares_accumulate_the_contributions_in_cash_until_a_share_fits():
+    c = frame([30] * 5)
+    contrib = pd.Series([15.0, 15.0], index=[c.index[1], c.index[3]])
+    r = simulate(frame([1.0] * 5), c, c, exec="close", whole_shares=True, contributions=contrib).gross
+    # 333 shares and 10 of cash; +15 = 25 (no share); +15 = 40 buys one share, 10 stay in cash
+    assert r.ledger.qty.tolist() == [333, 1] and r.ledger.date.iloc[1] == c.index[3]
+    assert r.weights["CASH"].iloc[-1] * r.equity.iloc[-1] == pytest.approx(10)
+
+
+def test_contributions_are_checked():
+    c = frame([100, 100, 100])
+    w = frame([1.0] * 3)
+    with pytest.raises(ValueError, match="contributions must not be negative"):
+        simulate(w, c, c, contributions=pd.Series([-1.0], index=[c.index[1]]))
+    with pytest.raises(ValueError, match="after the last session"):
+        simulate(w, c, c, contributions=pd.Series([1.0], index=[c.index[-1] + pd.Timedelta(days=5)]))
