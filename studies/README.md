@@ -113,4 +113,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### currency
 
-- [brazil/000 · Measured in reais, the 70/30 portfolio's worst drawdown is -25.7% against -31.9% in dollars and its IRR 29.6% against 23.9%; a bucket of IMA-B 5 costs 1.8 points of IRR and removes 2.5 points of drawdown per 10 points, ties with IMA-B and beats Treasuries (IEF, ZROZ) by 1.3 to 1.5 points of IRR and 9 to 13 points of drawdown, but it fails the deflated-Sharpe gate at the family's n of 3,021](brazil/000-brazilian-investor-brl/REPORT.md) — draft
+- [brazil/000 · Measured in reais, the 70/30 portfolio's worst drawdown is -25.7% against -31.9% in dollars and its IRR 29.6% against 23.9%; a bucket of IMA-B 5 costs 1.8 points of IRR and removes 2.5 points of drawdown per 10 points, ties with IMA-B and beats Treasuries (IEF, ZROZ) by 1.3 to 1.5 points of IRR and 9 to 13 points of drawdown, but it fails the deflated-Sharpe gate at the family's n of 3,021](brazil/000-brazilian-investor-brl/REPORT.md) — published
