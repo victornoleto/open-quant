@@ -21,8 +21,8 @@ related: [static-leverage/000-ntsx-gde-shootout, static-leverage/001-leveraged-v
 - **The post's calculator reproduces to the cent.** All 120 cells of the three tables agree with the sheet's own arithmetic (it rounds to the cent every year), and with the unrounded closed form to within $0.08. The three claims hold: at 8.45% the saver with half the contribution is never ahead in 20 years, at 12% it first passes in year 19, and 0 plus 1,000 a month passes 50,000 plus 500 a month in year 12 (H1 passes).
 - **"Practically twice" is right at 20 years and wrong at the other horizons.** The constant return that ties 1,000 a month with 2,000 a month at 6.45% is **11.68%, 1.81 times 6.45%** (H2 passes), but 17.0% (2.64 times) at 10 years, 9.80% (1.52 times) at 30 and 8.86% (1.37 times) at 40: the longer the plan, the less extra return it takes to offset half the contribution.
 - **On real history, doubling the contribution beats a better vehicle in most 20-year windows, but not by the registered 75% for the leveraged ones (H3 fails).** Putting 10,000 plus 1,000 a month in SPY at 2x ends behind 10,000 plus 2,000 a month in SPY in **67.5%** of the 1,928-2026 windows, SPY at 3x in **56.1%**, small-cap value in **81.3%**; QQQ and NTSX+GDE (1986-2026, 251 windows, about two independent 20-year periods) in **100%**. A leveraged vehicle is worth far less than a doubled contribution, but it is not dominated.
-- **The contribution a SPY saver would need to match a better vehicle grows with the horizon for SPY at 2x (1.18, 1.35, 1.41, 1.61 times at 10, 20, 30 and 40 years) and not for SPY at 3x (1.29, 1.47, 1.35, 1.32)** (H4 fails on the 3x row). Return matters more the longer the plan only when the vehicle's edge is steady; the 3x vehicle's is not.
-- **A head start loses, as the post says (H5 passes), but only after a decade.** Starting from zero with 1,000 a month finishes ahead of 50,000 plus 500 a month in **81.3%** of the 20-year windows (35.4% at 10 years, 92.7% at 30), and passes it in the 10th to 11th year at the median. The answer for leverage moves with the starting era: SPY at 2x loses to doubling the contribution in 13.3% of the 20-year windows that start before 1950, in 91.2% of those that start in 1950-1985 and in 83.7% of those since 1986.
+- **The contribution a SPY saver would need to match a better vehicle grows with the horizon for SPY at 2x (1.18, 1.35, 1.41, 1.61 times at 10, 20, 30 and 40 years) and not for SPY at 3x (1.29, 1.47, 1.35, 1.32)** (H4 fails on the 3x row). The 3x row peaks at 20 years and falls after; this study does not isolate why.
+- **A head start loses, as the post says (H5 passes), but only after a decade.** Starting from zero with 1,000 a month finishes ahead of 50,000 plus 500 a month in **81.3%** of the 20-year windows (35.4% at 10 years, 92.7% at 30), and passes it after 10.5 years at the median (among the windows in which it passes at all). The answer for leverage moves with the starting era: SPY at 2x loses to doubling the contribution in 13.3% of the 20-year windows that start before 1950, in 91.2% of those that start in 1950-1985 and in 83.7% of those since 1986.
 
 ## Why
 
@@ -86,9 +86,33 @@ The break-even return r* (the constant return that makes 10,000 plus 1,000 a mon
 
 ![Break-even return](assets/fig02-breakeven.png)
 
+## The market numbers of the post
+
+The post's 6.45% (the real return of the US market, a link whose period is not shown) is assumed to span 1972-01-03 to 2024-03-28; the other cells are the 2011 and 2013 windows of its images (CAGR and maximum drawdown on month-end levels, tolerance 0.3 and 3 points):
+
+| image | series | metric | post value (%) | rebuilt (%) | diff (pp) | pass |
+|---|---|---|---:|---:|---:|---|
+| post_03 | VTISIM | cagr_nominal | 10.66 | 10.91 | +0.25 | yes |
+| post_03 | VTISIM | max_drawdown | -50.89 | -50.82 | +0.07 | yes |
+| post_03 | VTISIM | cagr_real | 6.45 | 6.69 | +0.24 | yes |
+| post_02 | QQQ | cagr | 18.24 | 18.11 | -0.13 | yes |
+| post_02 | QQQ | max_drawdown | -32.58 | -32.58 | +0.00 | yes |
+| post_02 | VOO | cagr | 13.48 | 13.43 | -0.05 | yes |
+| post_02 | VOO | max_drawdown | -23.91 | -23.91 | -0.00 | yes |
+| post_02 | SCHG | cagr | 15.78 | 15.69 | -0.09 | yes |
+| post_02 | SCHG | max_drawdown | -31.80 | -31.80 | -0.00 | yes |
+| post_05 | QQQ | cagr | 19.66 | 19.34 | -0.32 | no |
+| post_05 | QQQ | max_drawdown | -32.58 | -32.58 | +0.00 | yes |
+| post_05 | SCHG | cagr | 17.27 | 17.00 | -0.27 | yes |
+| post_05 | SCHG | max_drawdown | -31.80 | -31.80 | -0.00 | yes |
+
+FAANG (31.73%) and the two asset-class rows (10.72%, 11.97%) are not reproducible with the store.
+
 ## 20 years on real history
 
 Savers A and B at 20 years, base case, real terms:
+
+**LONG window, 20 years.**
 
 | vehicle | windows | B ahead | A never ahead | A/B p5 | A/B median | A/B p95 | M p5 | M median | M p95 | TWR gap (pp) | IRR gap (pp) |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -96,6 +120,8 @@ Savers A and B at 20 years, base case, real terms:
 | SPY2X | 947 | 67.5% | 45.1% | 0.35 | 0.70 | 2.22 | 0.68 | 1.35 | 4.24 | 1.14 | 2.54 |
 | SPY3X | 947 | 56.1% | 20.5% | 0.21 | 0.74 | 9.48 | 0.40 | 1.47 | 17.73 | -0.82 | 2.98 |
 | SCV | 947 | 81.3% | 42.0% | 0.42 | 0.81 | 1.25 | 0.80 | 1.54 | 2.36 | 3.25 | 3.83 |
+
+**MODERN window, 20 years.**
 
 | vehicle | windows | B ahead | A never ahead | A/B p5 | A/B median | A/B p95 | M p5 | M median | M p95 | TWR gap (pp) | IRR gap (pp) |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -112,14 +138,16 @@ How to read it: "B ahead" is the share of windows in which the saver with 2,000 
 
 Findings (all from the tables above):
 
-- **The post's number holds for QQQ and NTSX+GDE in 1986-2026, but that is one era.** A median real return advantage of 2.8 and 2.6 points a year over SPY (the post assumed 2) leaves A at 73% and 71% of B's wealth at the median, and B ahead in every one of the 251 windows. The calculator says the same: 12% against 6.45% is 5.5 points and needs 19 years.
+- **The post's number holds for QQQ and NTSX+GDE in 1986-2026, but that is one era, and the post's "at no time" holds for NTSX+GDE only.** A median real return advantage of 2.8 and 2.6 points a year over SPY (the post assumed 2) leaves A at 73% and 71% of B's wealth at the median, and B ahead in every one of the 251 windows. A never leads at any month end in all of the NTSX+GDE windows and in only 29.5% of the QQQ windows. The calculator says the same: 12% against 6.45% is 5.5 points and needs 19 years.
 - **Leverage is a different animal.** SPY at 2x has a median real TWR advantage of only 1.1 points over 20 years in the LONG window and SPY at 3x a *negative* median gap of 0.8 points (consistent with volatility drag, which this study does not isolate), with wide tails: the 3x A/B has a p95 of 9.5 and a p5 of 0.21. B is ahead in 67.5% of the LONG windows for 2x and 56.1% for 3x, and A never leads at any month end in only 45.1% and 20.5%.
-- **The money-weighted return is higher for A in every leveraged row, and A still loses most of the time.** The median IRR of A is 2.5 points above B's for SPY at 2x and 3.0 for 3x: the saver in the better vehicle earns more per dollar and ends behind because there are half as many dollars.
-- **Small-cap value is in between.** B is ahead in 81.3% of the 20-year LONG windows and 92.8% of the MODERN ones; its median TWR gap is +3.3 points, but it was not steady enough to put A ahead of doubling the contribution in 19% of the windows.
+- **The money-weighted return is higher for A in every leveraged row, and A still loses most of the time.** The median over windows of the IRR difference (A minus B) is +2.5 points for SPY at 2x and +3.0 for 3x: the saver in the better vehicle earns more per dollar and ends behind because there are half as many dollars.
+- **Small-cap value is in between.** B is ahead in 81.3% of the 20-year LONG windows and 92.8% of the MODERN ones; its median TWR gap is +3.3 points, and A finished ahead of the doubled contribution in 18.7% of the windows.
 
 ## The horizon
 
 H3 asks about 20 years; H4 asks how the answer moves. The same table for the other horizons (LONG window):
+
+**LONG window, 10 years.**
 
 | vehicle | windows | B ahead | A never ahead | A/B p5 | A/B median | A/B p95 | M p5 | M median | M p95 | TWR gap (pp) | IRR gap (pp) |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -128,12 +156,16 @@ H3 asks about 20 years; H4 asks how the answer moves. The same table for the oth
 | SPY3X | 1067 | 66.4% | 28.1% | 0.24 | 0.67 | 2.97 | 0.48 | 1.29 | 4.74 | 0.79 | 4.18 |
 | SCV | 1067 | 98.1% | 92.7% | 0.43 | 0.60 | 0.95 | 0.82 | 1.11 | 1.76 | 3.46 | 2.41 |
 
+**LONG window, 30 years.**
+
 | vehicle | windows | B ahead | A never ahead | A/B p5 | A/B median | A/B p95 | M p5 | M median | M p95 | TWR gap (pp) | IRR gap (pp) |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | SPY | 827 | 100.0% | 100.0% | 0.51 | 0.52 | 0.52 | 1.00 | 1.00 | 1.00 | 0.00 | -0.00 |
 | SPY2X | 827 | 68.8% | 21.9% | 0.39 | 0.75 | 3.14 | 0.73 | 1.41 | 6.02 | 1.14 | 1.91 |
 | SPY3X | 827 | 59.1% | 11.6% | 0.19 | 0.73 | 16.88 | 0.37 | 1.35 | 33.33 | -0.78 | 1.76 |
 | SCV | 827 | 46.9% | 5.4% | 0.58 | 1.03 | 1.89 | 1.10 | 1.94 | 3.57 | 3.64 | 3.51 |
+
+**LONG window, 40 years.**
 
 | vehicle | windows | B ahead | A never ahead | A/B p5 | A/B median | A/B p95 | M p5 | M median | M p95 | TWR gap (pp) | IRR gap (pp) |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -144,6 +176,8 @@ H3 asks about 20 years; H4 asks how the answer moves. The same table for the oth
 
 MODERN window, 10 and 30 years:
 
+**MODERN window, 10 years.**
+
 | vehicle | windows | B ahead | A never ahead | A/B p5 | A/B median | A/B p95 | M p5 | M median | M p95 | TWR gap (pp) | IRR gap (pp) |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | SPY | 371 | 100.0% | 100.0% | 0.52 | 0.53 | 0.54 | 1.00 | 1.00 | 1.00 | 0.00 | -0.03 |
@@ -152,6 +186,8 @@ MODERN window, 10 and 30 years:
 | SCV | 371 | 99.2% | 88.9% | 0.39 | 0.54 | 0.95 | 0.74 | 1.02 | 1.77 | 0.11 | 0.15 |
 | QQQ | 371 | 94.9% | 64.7% | 0.48 | 0.66 | 1.00 | 0.92 | 1.24 | 1.86 | 3.83 | 3.93 |
 | NTSX_GDE | 371 | 100.0% | 100.0% | 0.45 | 0.57 | 0.78 | 0.84 | 1.07 | 1.45 | 1.24 | 1.34 |
+
+**MODERN window, 30 years.**
 
 | vehicle | windows | B ahead | A never ahead | A/B p5 | A/B median | A/B p95 | M p5 | M median | M p95 | TWR gap (pp) | IRR gap (pp) |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -166,7 +202,7 @@ MODERN window, 10 and 30 years:
 
 ![Median multiplier](assets/fig05-multiplier.png)
 
-- **SPY at 2x: the contribution multiple that matches it rises with the horizon** (median M 1.18, 1.35, 1.41, 1.61 at 10, 20, 30 and 40 years), the pattern H4 expected. **SPY at 3x does not follow it** (1.29, 1.47, 1.35, 1.32), so H4 fails on the 3x row: its edge depends on which decade the window catches.
+- **SPY at 2x: the contribution multiple that matches it rises with the horizon** (median M 1.18, 1.35, 1.41, 1.61 at 10, 20, 30 and 40 years), the pattern H4 expected. **SPY at 3x does not follow it** (1.29, 1.47, 1.35, 1.32), so H4 fails on the 3x row: its median peaks at 20 years and falls at 30 and 40; the study does not isolate the cause.
 - **Small-cap value is the clearest case of return mattering more with time.** Its median M is 1.11, 1.54, 1.94 and 3.09 at 10 to 40 years (that is, a SPY saver would need three times the contribution at 40 years), and B is ahead in 98.1%, 81.3%, 46.9% and 14.9% of the windows. It is not part of H4's registered rows.
 - **QQQ at 30 years (MODERN, 131 windows, about 1.4 independent periods) is the one place where doubling the contribution stops winning**: B is ahead in 42.0% and the median M is 1.91, close to 2.
 - **At 10 years, doubling the contribution wins by a wide margin everywhere** (86.1% for SPY at 2x, 66.4% for 3x, 98.1% for small-cap value, 94.9% for QQQ and 100% for NTSX+GDE).
@@ -187,7 +223,7 @@ C (0 plus 1,000 a month) against D (50,000 plus 500 a month), both in SPY:
 
 ![Head start](assets/fig06-head-start.png)
 
-The post's year 12 is at the calculator's constant 6.45%; on real SPY paths C passes D in the 10th to 11th year at the median at the 20-year horizon (8.1 years in the 10-year windows that end with C ahead). At 20 years C is ahead in 81.3% of the LONG windows (H5 passes at 75%) and in 98.8% of the MODERN ones; at 10 years it is ahead in only about a third.
+The post's year 12 is at the calculator's constant 6.45%; on real SPY paths C passes D after 10.5 years at the median at the 20-year horizon (8.1 years at the 10-year horizon), the median taken over the windows in which C is above D at some month end. At 20 years C is ahead in 81.3% of the LONG windows (H5 passes at 75%) and in 98.8% of the MODERN ones; at 10 years it is ahead in only about a third.
 
 ## The era the plan starts in
 
@@ -242,7 +278,7 @@ Each vehicle against buy-and-hold SPY (equity ratio, `oq_tools.core.relative`, w
 
 ![Relative equity](assets/fig07-relative.png)
 
-SPY at 3x finishes the LONG window at 0.31 of SPY, with its relative equity above 1 on 2.0% of the days: its path from 1928 is dominated by the 1929-32 crash.
+SPY at 3x finishes the LONG window at 0.31 of SPY, with its relative equity above 1 on 2.0% of the days: its relative low is on 1942-04-28.
 
 ## Robustness
 
@@ -259,7 +295,7 @@ SPY at 3x finishes the LONG window at 0.31 of SPY, with its relative equity abov
 | MODERN | QQQ | 100.0% | 100.0% | 100.0% | 100.0% |
 | MODERN | NTSX_GDE | 100.0% | 100.0% | 100.0% | 100.0% |
 
-D+1 moves the share by 0.8 points at most. The extra costs push the share up in every row: SPY at 2x goes from 67.5% to 73.2% and 78.4% in LONG, and from 83.7% to 93.2% and 99.6% in MODERN; SPY at 3x from 56.1% to 58.9% and 61.8% in LONG. H3 would still fail on the two leveraged rows at 2x costs in LONG.
+D+1 moves the share by 0.8 points at most. The extra costs push the share up in every row that carries an expense ratio beyond SPY's (QQQ and NTSX+GDE stay at 100%): SPY at 2x goes from 67.5% to 73.2% and 78.4% in LONG, and from 83.7% to 93.2% and 99.6% in MODERN; SPY at 3x from 56.1% to 58.9% and 61.8% in LONG. H3 would still fail on the two leveraged rows at 2x costs in LONG.
 
 **Gates.** The five required gates of `oq_tools.validation.gates` run on each vehicle's own daily curve over its window (the sixth and seventh, the last 12 and 3 months, are monitoring only). PBO is computed on the daily returns of the six vehicles in 1986-2026 (0.222), and the DSR uses the family's n of 10 (ledger rows 61).
 
@@ -272,7 +308,7 @@ D+1 moves the share by 0.8 points at most. The extra costs push the share up in 
 | QQQ | 1986-01-02 to 2026-11-27 | yes | yes | yes | yes | yes | yes |
 | NTSX_GDE | 1986-01-02 to 2026-11-27 | yes | yes | yes | yes | yes | yes |
 
-All six pass all five gates. That is a robustness reading of each curve, not a ranking or a recommendation: the study did not search for a vehicle, it asked what a better vehicle is worth in contributions. The cost-stress Sharpe is the gate's own (daily returns, not in excess of cash): 0.78 at the base for NTSX+GDE and 0.755 at 3x costs; 0.475 for SPY at 2x and 0.427 at 3x costs; 0.436 for SPY at 3x and 0.403. The last 12 months were positive for every vehicle (monitoring gate) and the last 3 months negative for all six.
+All six pass all five gates. That is a robustness reading of each curve, not a ranking or a recommendation: the study did not search for a vehicle, it asked what a better vehicle is worth in contributions. The cost-stress Sharpe is the gate's own (daily returns, not in excess of cash): 0.78 at the base for NTSX+GDE and 0.755 at 3x costs; 0.475 for SPY at 2x and 0.427 at 3x costs; 0.436 for SPY at 3x and 0.403. The last 12 months were positive for every vehicle (monitoring gate) and the last 3 months negative for all six. At the program's n (138,470,954 trials in the ledger at the time) the DSR p-values are 0.15 (SCV), 0.37 (SPY), 0.78 (NTSX+GDE), 0.85 (SPY at 2x), 0.92 (SPY at 3x) and 0.95 (QQQ), so none passes there; the registered reading is the family's n of 10. The cost-stress gate passes SPY trivially because its expense ratio is zero.
 
 ## What changed vs the original post
 
@@ -282,13 +318,14 @@ All six pass all five gates. That is a robustness reading of each curve, not a r
 | Contributions | 12 contributions at the start of each year, annual compounding | One contribution every 21 sessions at the close, 5 bps per deposit, constant in start-of-plan dollars | Closer to how people save; the calculator is reproduced separately with the post's convention |
 | Calculator | A sheet that rounds to the cent every year | The same recurrence, and the closed form | Cells match exactly; the closed form differs by up to $0.08 |
 | 6.45% "US stock market" | A link to the reference site; the period is not shown | Assumed 1972-01-03 to 2024-03-28 (the image post-03's window): VTISIM gives 10.91% nominal against 10.66%, a month-end drawdown of -50.82% against -50.89% and 6.69% real against 6.45% | The window is an assumption; all three are within the tolerance (0.3 and 3 points) but the real CAGR is 0.24 points higher |
-| QQQ, VOO, SCHG (2011 and 2013 windows) | CAGR and drawdown from the reference site | Rebuilt on month-end levels: 12 of 13 cells within tolerance; QQQ from 2013 gives 19.34% against 19.66% (-0.32 points, outside the 0.3 point tolerance by 0.02) | A tie of rounding and series definition; reported as a miss, not adjusted |
+| QQQ, VOO, SCHG (2011 and 2013 windows) | CAGR and drawdown from the reference site | Rebuilt on month-end levels: 9 of these 10 cells are within tolerance (12 of 13 with the VTISIM row); QQQ from 2013 gives 19.34% against 19.66% (-0.32 points, outside the 0.3 point tolerance by 0.02) | The cause is not isolated (the month-end base, the series definition and the data source are candidates); reported as a miss, not adjusted |
 | FAANG (31.73%) and the asset-class series (10.72%, 11.97%) | Reference site | Not reproducible | The five shares exist in the store from 2016-01-04 and the asset-class series are not in it |
 | What the extra return is | "2% more" | Measured: QQQ +2.8, NTSX+GDE +2.6, small-cap value +3.3, SPY at 2x +1.1, SPY at 3x -0.8 points a year (median real TWR gap, 20 years) | History gives a spread, and for leverage it is not 2 points |
+| Scenarios | A commenter (ramitdamnit) asked for the spreadsheet to test more scenarios and the author offered it | The same question on real return sequences, six vehicles, four horizons | The study is that test |
 | Wording | "profitability" | Real return (time-weighted) and the saver's IRR | The comment by littlebobbytables9 is right that "profitability" is a factor in its own right; the post conceded it |
 | The conclusion | Saving rate matters more than return | Holds for QQQ, NTSX+GDE and small-cap value over 10 to 20 years, and for 2x leverage in most eras but not before 1950; for 3x it is closer to a coin flip over 20 to 40 years | The post's numbers are a constant-return case |
 
-The post's second half (QQQ against SCHG, FAANG, growth against value, recency bias) enters only as parity and context; it has no hypothesis.
+The post's first half (QQQ against SCHG, FAANG, growth against value, recency bias) enters only as parity and context; it has no hypothesis.
 
 **Legacy simulation.** The legacy has no code, only the JSON of one run: a Brazilian investor putting 50,000 BRL plus 7,500 BRL every 21 sessions into five lines at a fixed rate of 5.0 BRL per USD, with the broker's FX cost, over 484 deposits from 1986-01-03 to 2026-04-17. Only SPY and V1 (NTSX 67 / GDE 33) have a definition; V0 (a pure 90/60/30 with free leverage, and with a 4% margin drag), V2 (2x LETFs: SSO, UBT, UGL, BIL) and V3 (3x LETFs: UPRO, TMF, GLD, BIL) have no weights in any legacy file and are quoted, not rebuilt (their multipliers are 152.2, 37.9, 65.8 and 77.4 against SPY's 16.1).
 
@@ -309,14 +346,14 @@ The post's second half (QQQ against SCHG, FAANG, growth against value, recency b
 
 - **SPY reproduces on the multiplier and the final value** (16.17 against 16.12, +0.3% on the final USD) **but not on the IRR**: the JSON's `irr_approx` is 9.01% and the IRR of the same flows is 10.96%; the JSON does not document how `irr_approx` is computed, so the comparison fails the 0.3 point tolerance and stays unexplained.
 - **V1 does not reproduce**: the final USD is 42.5% below the JSON's (21.2 million against 36.9 million). The difference is not reconciled; the legacy's NTSX and GDE series for this run are not in the files.
-- **The PTAX variants** convert the same BRL deposits at the PTAX of the day and report the final in BRL at the last PTAX. `load_ptax` holds the rate flat before the Real (1994-07-01), which makes the 1986-1994 deposits buy unrealistically many dollars, so the full-window PTAX rows are not meaningful; the since-1994 rows are (added after the first run, no bar): SPY multiplies the BRL by 25.2 with the PTAX against 7.8 at a fixed 5.0, and V1 by 45.5 against 13.6, which is the real depreciation of the Real.
+- **The PTAX variants** convert the same BRL deposits at the PTAX of the day and report the final in BRL at the last PTAX. `load_ptax` holds the rate flat before the Real (1994-07-01), which makes the 1986-1994 deposits buy unrealistically many dollars, so the full-window PTAX rows are not meaningful; the since-1994 rows are (added after the first run, no bar): SPY multiplies the BRL by 25.2 with the PTAX against 7.8 at a fixed 5.0, and V1 by 45.5 against 13.6, which is the nominal depreciation of the Real against the dollar.
 
 ## Conclusion / what I'd run
 
-- The post's central claim is **right as arithmetic and about right as history for vehicles with a steady edge**: for QQQ, NTSX+GDE and small-cap value, a saver who doubles the contribution beats the saver in the better vehicle in about 80 to 100% of 20-year windows, and the return needed to offset half the contribution ("practically twice") is 1.8 times the base return at 20 years.
+- The post's central claim is **right as arithmetic and about right as history over 20 years for QQQ, NTSX+GDE and small-cap value**: for these, a saver who doubles the contribution beats the saver in the better vehicle in about 80 to 100% of 20-year windows, and the return needed to offset half the contribution ("practically twice") is 1.8 times the base return at 20 years.
 - **It is not true of leverage as a rule.** SPY at 2x and 3x were worth a contribution 1.35 and 1.47 times larger at the median over 20 years, not twice, and the leveraged saver was ahead in a third (2x) to 44% (3x) of the 20-year windows. Moving to 2x was a bet worth about a third more contribution, with a wide range (the 5th to 95th percentile of M at 20 years is 0.68 to 4.24 for 2x).
-- **The horizon matters less than the era in which the plan starts.** The 2x result flips for plans that began before 1950, and the 3x edge is not monotonic with the horizon.
-- What I'd run, as a savings rule and not as a fund pick: raise the contribution first; treat a leveraged or factor vehicle as worth a fraction of the same dollars (the median multiplier at 20 years is 1.18 to 1.54 across the five vehicles other than SPY and both windows, never close to the doubling the post's calculator would need at 6.45%); and take a head start seriously only over 10 years or less.
+- **For leverage the era in which the plan starts matters more than the horizon.** The 2x result flips for plans that began before 1950 (13.3% against 91.2% of 20-year windows), and the 3x median multiplier is not monotonic with the horizon. For small-cap value the horizon matters a lot (B ahead in 98.1% of 10-year windows and 14.9% of 40-year ones), but the horizons also cover different start dates (the 40-year windows start between 1928 and 1986, the 10-year ones up to 2016), so horizon and era are confounded.
+- What I'd run, as a savings rule and not as a fund pick: raise the contribution first; treat a leveraged or factor vehicle as worth a contribution about 1.2 to 1.5 times larger, not double (the median multiplier at 20 years is 1.18 to 1.54 across the five vehicles other than SPY and both windows); and take a head start seriously only over 10 years or less.
 
 ## Caveats
 
@@ -324,10 +361,11 @@ The post's second half (QQQ against SCHG, FAANG, growth against value, recency b
 - **Simulated history.** SPY at 2x and 3x before 2006 and 2009 are SSOSIM and UPROSIM (EFFRX as financing, with an old splice before the Fed Funds series), small-cap value before 1993 is VBRSIM less 0.25% a year, QQQ before 1999 is QQQSIM, and the registered expense ratios (0.89, 0.91, 0.25, 0.20, 0.20) are not re-checked against the funds' current documents.
 - **One series per vehicle.** The time-weighted curve stands for the fund; fund-level flows, bid-ask and tracking are not modelled. Contributions pay 5 bps; no tax (the post is an American investor's arithmetic) and no FX.
 - **The deflator** is the store's daily `INFLATION` series.
+- **Horizon against era.** Each horizon has its own set of start dates (the longer the horizon, the earlier the last start), so a change across horizons mixes the horizon with the era; the era table separates the two for SPY at 2x and 3x only in part.
 - **Gates.** The cost-stress gate uses the Sharpe of daily returns, not in excess of cash. The six vehicles are not searched for a best, and the gates are a reading of each curve.
-- **Registered details that changed before the first run.** The H1 tolerance was set at $0.01 against the sheet's recurrence and $0.10 against the closed form after checking the transcription of the post's cells (no market data), when it showed that the sheet rounds every year. The registered formula for M was written inverted; the description and the code use `B_X / B_SPY`.
-- **Additions after the first run, without bars:** the PTAX variant since 1994-07-01, and the carried splice session. The legacy IRR is `irr_approx` of the JSON, not recomputable.
-- **Due diligence.** The study recommends no fund. SSO, UPRO, QQQ, NTSX, GDE, AVUV, VOO and SCHG appear as historical examples, with no due diligence.
+- **Settled before the pre-registration commit (nothing in `meta.yaml` changed after it).** The H1 tolerance was set at $0.01 against the sheet's recurrence and $0.10 against the closed form after checking the transcription of the post's cells (no market data), when it showed that the sheet rounds every year. The registered formula for M was written inverted; the description and the code use `B_X / B_SPY`.
+- **Additions and corrections found while running, before the rules commit or after the run, without bars:** the PTAX variant since 1994-07-01 (after the first run); the carried splice session (the first attempt stopped on the missing level before producing a number); and the multiplier, first coded as `B_SPY / B_X`, whose first tables showed M below 1 for the leveraged vehicles against the registered description, so it was inverted to `B_X / B_SPY` before the rules commit (the inverted medians of SPY at 2x fell with the horizon, 0.85 to 0.62, so H4 fails under either reading). Fig. 8 still draws the full-window PTAX bars, which the text above calls not meaningful; the since-1994 rows are in the table. The legacy IRR is `irr_approx` of the JSON, not recomputable.
+- **Due diligence.** The study recommends no fund. SPY, SSO, UPRO, QQQ, NTSX, GDE, AVUV, DFSVX, VOO and SCHG appear as historical examples, and UBT, UGL, BIL, TMF and GLD only as the legacy's lines that are quoted and not rebuilt; none has due diligence.
 - **Not verified.** The V1 gap to the legacy is not reconciled; the QQQ post-05 cell misses by 0.02 points; the window of the 6.45% is assumed.
 
 ## Reproduce
