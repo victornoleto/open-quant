@@ -64,7 +64,7 @@ def splice(old: pd.Series, new: pd.Series) -> pd.Series:
 
 def month_ends(curve: pd.Series) -> pd.Series:
     """The curve at the last session of each calendar month (the first point is the month the base day belongs to: the base day itself when it is a month end)."""
-    return curve.groupby(curve.index.to_period("M")).last()
+    return curve[~pd.Series(curve.index.to_period("M")).duplicated(keep="last").to_numpy()]
 
 
 def monthly_returns(curve: pd.Series) -> pd.Series:
