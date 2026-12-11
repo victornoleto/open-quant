@@ -36,6 +36,13 @@ def test_invalid_kind(db):
         store.write("bogus", "X", series([1.0]), provider="alpha")
 
 
+def test_dividend_and_split_kinds(db):
+    store.write("dividend", "BBAS3", series([0.25, 0.5]), provider="b3")
+    store.write("split", "BBAS3", series([2.0]), provider="b3")
+    assert store.read("dividend", "BBAS3").tolist() == [0.25, 0.5]
+    assert store.read("split", "BBAS3").tolist() == [2.0]
+
+
 def test_unknown_series_message(db):
     with pytest.raises(ValueError, match="unknown ticker 'NOPE': no total series in the market database"):
         store.read("total", "NOPE")

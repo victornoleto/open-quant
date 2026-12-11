@@ -10,6 +10,8 @@ Daily series (`series` + `series_point`) keep the contract the backtester has al
 | `rate`      | FRED code (`DGS10`…)         | rate in % a year                                          |
 | `factor`    | `MKT-RF`, `SMB`, `HML`, `RF`… | factor return in %                                       |
 | `yield`     | curve point (`DGS10EXT`…)    | yield in % a year, long history                           |
+| `dividend`  | ticker                       | cash paid per share on the ex date, gross, as paid (not split-adjusted) |
+| `split`     | ticker                       | share-count multiplier on the ex date (2.0 = 1:2 split, 0.1 = 10:1 reverse split) |
 
 The same series or symbol can come from several providers. Readers that do not name one get the first provider
 in `priority.toml` (next to the database, else `priority.default.toml`), then the rest alphabetically.
@@ -50,7 +52,7 @@ def _config() -> dict:
     return {"TimeZone": "UTC", "memory_limit": MEMORY_LIMIT, "threads": 8, "preserve_insertion_order": False,
             "temp_directory": str(Path(DB).parent / ".duckdb_tmp")}
 
-KINDS = ("total", "price", "indicator", "rate", "factor", "yield")
+KINDS = ("total", "price", "indicator", "rate", "factor", "yield", "dividend", "split")
 HERE = Path(__file__).parent
 SORT_KEYS = {
     "series_point": "series_id, d",

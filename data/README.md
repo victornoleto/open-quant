@@ -66,7 +66,8 @@ No indexes; every table is rewritten sorted by its read key, so DuckDB zonemaps 
 | `sync_log` | — | one row per import/sync run |
 
 Kinds: `total` (total-return index), `price`, `indicator`, `rate` (percent), `factor` (percent returns),
-`yield` (percent, per tenor).
+`yield` (percent, per tenor), `dividend` (gross cash per share on the ex date, as paid), `split` (share-count
+multiplier on the ex date).
 
 ## Providers
 
@@ -86,7 +87,7 @@ Kinds: `total` (total-return index), `price`, `indicator`, `rate` (percent), `fa
 | histdata | 12 FX pairs, XAU/XAG, SPX/NSX/BCO CFDs | bar_1m | HistData.com; free, no redistribution |
 | kaggle | FX/metals before 2020, BTC, SPY options, Brazil stocks | bar_1m, option_eod, bar_1d | Kaggle datasets; each dataset's license |
 | cboe | PUT, BXM, PPUT, CNDR, SKEW, VIX family; VX futures | bar_1d, future_eod | Cboe public CDN; Cboe terms |
-| b3 | COTAHIST daily | bar_1d | B3 historical quotes; public |
+| b3 | COTAHIST daily; cash dividends and splits per ticker | bar_1d, dividend, split | B3 historical quotes and listed-companies API; public |
 | sp500_membership | SPX constituents 1996– | membership | github.com/fja05680/sp500; public repository |
 
 `data/providers/private/` (untracked) holds vendors that need private access or forbid redistribution; see its
