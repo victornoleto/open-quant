@@ -1,0 +1,10 @@
+id,rule,start,end,fill,cost_bps,author_cagr,rebuilt_cagr,author_mdd,rebuilt_mdd,reproduces
+gpa_post1_ugl,GPA,1995-01-03,2026-07-10,close,0,0.2057,0.20219779,-0.453,-0.43831273,True
+rsi_vol_next_open,RSI5,1999-03-10,2026-11-27,open,10,0.277,0.27679459,-0.275,-0.27638541,True
+rsi_vol_next_close,RSI5,1999-03-10,2026-11-27,close,10,0.207,0.21270923,,-0.38461782,True
+rsi_vol_no_sqqq,RSI5_NOSQQQ,1999-03-10,2026-11-27,open,10,0.252,0.25271047,,-0.27638541,True
+rsi_vol_full_dip,RSI5_FULLDIP,1999-03-10,2026-11-27,open,10,0.294,0.28389331,-0.45,-0.45429844,True
+gpa_og,GPA_OG,1988-01-04,2026-11-27,close,0,0.1775,0.16716298,-0.361,-0.34666563,True
+gpa_og_no_v2,HMEA,1988-01-04,2026-11-27,close,0,0.184,0.17228603,-0.466,-0.40549051,False
+olympus_minus_gpa_og,OLYMPUS,1988-01-04,2026-11-27,close,5,0.009,0.0069960055,,-0.3133919,True
+gpa_repo_preset,GPA_REPO,1988-01-04,2024-03-28,close,0,0.193,0.18911391,-0.38,-0.37675579,True
