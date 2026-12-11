@@ -6,6 +6,7 @@ from its files by `earlier()`, never copied and never edited. Nothing here write
 
 from __future__ import annotations
 
+import copy
 import importlib.util
 import sys
 from functools import cache
@@ -130,34 +131,65 @@ class World:
         cols = list(dict.fromkeys(u["off"] + u["def"] + ["TIP"]))
         return pd.DataFrame({c: self.legs[f"CAA:{c}"] for c in cols}).loc[CAA_START:]
 
-    def build(self) -> dict[str, pd.DataFrame]:
-        """The target weights of the 65 rules, decided at the close of each session of SPYSIM."""
+    def cut(self, t) -> "World":
+        """The same world with every input cut at `t` (the closes up to and including it): the look-ahead check rebuilds the rules on it."""
+        t = pd.Timestamp(t)
+        c = copy.copy(self)
+        c.cal = self.cal[self.cal <= t]
+        for a in ("spy", "qqq", "tqqq", "cash", "vix", "vix3m", "baa", "hy_oas", "nfci", "dgs30", "dgs20"):
+            setattr(c, a, getattr(self, a).loc[:t])
+        c.px, c.levels = self.px.loc[:t], self.levels.loc[:t]
+        c.legs = {k: v.loc[:t] for k, v in self.legs.items()}
+        c.ohlcv = {k: v.loc[:t] for k, v in self.ohlcv.items()}
+        c.weights, c.off = {}, {}
+        return c
+
+    def build(self, only: set[str] | None = None) -> dict[str, pd.DataFrame]:
+        """The target weights of the 65 rules (of `only`, when given), decided at the close of each session of SPYSIM."""
         idx, W = self.cal, {}
-        W["CARLSON"] = R.carlson(self.px["BTALSIM"], self.cash, idx)
-        W["CARLSON_EFFRX"] = R.carlson(self.px["BTALSIM"], self.px["EFFRX"].dropna(), idx)
-        W["CARLSON_ZERO"] = R.carlson(self.px["BTALSIM"], None, idx)
-        sig = self.fs4_signal_frame()
-        for v in R.FS4_VARIANTS:
-            W[v] = R.four_signal(sig, v)
+
+        def want(*names: str) -> bool:
+            return only is None or any(n in only for n in names)
+
+        if want("CARLSON"):
+            W["CARLSON"] = R.carlson(self.px["BTALSIM"], self.cash, idx)
+        if want("CARLSON_EFFRX"):
+            W["CARLSON_EFFRX"] = R.carlson(self.px["BTALSIM"], self.px["EFFRX"].dropna(), idx)
+        if want("CARLSON_ZERO"):
+            W["CARLSON_ZERO"] = R.carlson(self.px["BTALSIM"], None, idx)
+        if want(*R.FS4_VARIANTS):
+            sig = self.fs4_signal_frame()
+            for v in R.FS4_VARIANTS:
+                if want(v):
+                    W[v] = R.four_signal(sig, v)
         for var in R.CAA_VARIANTS:
-            uni = "UNLEV" if var == "UNLEV" else "LISTED"
-            W["CAA_STD" if var == "STD" else f"CAA_{var}"] = R.caa(self.caa_panel(uni), idx, universe=uni, variant="STD" if var == "UNLEV" else var)
-        W["CAA_AUTHOR_STD"] = R.caa(self.caa_panel("AUTHOR"), idx, universe="AUTHOR", variant="STD")
+            name = "CAA_STD" if var == "STD" else f"CAA_{var}"
+            if want(name):
+                uni = "UNLEV" if var == "UNLEV" else "LISTED"
+                W[name] = R.caa(self.caa_panel(uni), idx, universe=uni, variant="STD" if var == "UNLEV" else var)
+        if want("CAA_AUTHOR_STD"):
+            W["CAA_AUTHOR_STD"] = R.caa(self.caa_panel("AUTHOR"), idx, universe="AUTHOR", variant="STD")
         qi = self.qqq.index
         for r in R.GITHUB_RULES:
-            w = R.github(r, qqq=self.qqq, tqqq=self.tqqq.reindex(qi), spy=self.spy.reindex(qi), nfci=self.nfci, vix=self.vix)
-            W[r] = pad(w, idx, "SPY" if r == "BOLL" else "CASH")        # before the Nasdaq series starts the rule holds its pre-signal asset
+            if want(r):
+                w = R.github(r, qqq=self.qqq, tqqq=self.tqqq.reindex(qi), spy=self.spy.reindex(qi), nfci=self.nfci, vix=self.vix)
+                W[r] = pad(w, idx, "SPY" if r == "BOLL" else "CASH")        # before the Nasdaq series starts the rule holds its pre-signal asset
         for u in S.TV_UNIVERSES:
-            df = self.ohlcv[u]
-            outputs = S.indicator_outputs(df, self.legs["IEF"])
-            base = S.tv_base(self.spy if u == "SPX" else self.qqq).reindex(idx).fillna(False)
-            for name, st in S.tv_states(u, outputs, base, idx).items():
-                W[name] = S.tv_weights(u, st)
+            if want(*[f"{u}_{r}" for r in S.TV_RULES]):
+                df = self.ohlcv[u]
+                outputs = S.indicator_outputs(df, self.legs["IEF"])
+                base = S.tv_base(self.spy if u == "SPX" else self.qqq).reindex(idx).fillna(False)
+                for name, st in S.tv_states(u, outputs, base, idx).items():
+                    if want(name):
+                        W[name] = S.tv_weights(u, st)
         exus = self.px["VXUSSIM"].dropna()
-        W["GEM_LETF"] = R.taa("GEM_LETF", spy=self.spy, index=idx, vxus=exus, cash=self.cash, efox=self.legs["EFOX"])
-        W["DAA_CANARY"] = R.taa("DAA_CANARY", spy=self.spy, index=idx, vwo=chain(self.px, VWO), bnd=self.px["VBMFX"].dropna())
+        if want("GEM_LETF"):
+            W["GEM_LETF"] = R.taa("GEM_LETF", spy=self.spy, index=idx, vxus=exus, cash=self.cash, efox=self.legs["EFOX"])
+        if want("DAA_CANARY"):
+            W["DAA_CANARY"] = R.taa("DAA_CANARY", spy=self.spy, index=idx, vwo=chain(self.px, VWO), bnd=self.px["VBMFX"].dropna())
         for r in ("EWMAC3", "CARVER_VT", "CARVER_VA"):
-            W[r] = R.taa(r, spy=self.spy, index=idx)
+            if want(r):
+                W[r] = R.taa(r, spy=self.spy, index=idx)
         # names and tidy-up: CAA legs carry a prefix, every frame lives on the calendar, rows sum to 1
         for k, w in list(W.items()):
             if k.startswith("CAA_"):

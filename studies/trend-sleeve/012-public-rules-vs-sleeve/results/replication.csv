@@ -1,0 +1,13 @@
+id,rule,delay,cost_bps,source,cagr_diff,mdd_diff,reproduces,rebuilt_cagr,published_cagr
+carlson_gross,CARLSON,1,5,carlson_orthogonal_alpha/REPORT.md:20 (Carlson primary gross),-0.0073530048,-0.019311685,True,0.155847,0.1632
+fs4_phase_median,FS4_P0..P4,1,5,"four-signal-letf/SPEC.md:10-11 (the set of phases is compared, not phase 0)",-0.0073084049,,True,0.2865916,0.2939
+fs4_phase_best,FS4_P0..P4,1,5,four-signal-letf/SPEC.md:10-11 and :28-30,-0.034955999,-0.093520709,False,0.294644,0.3296
+upro_buy_hold,UPRO held,0,0,four-signal-letf/SPEC.md:10,0.0024060739,3.1663141e-05,True,0.31020607,0.3078
+caa_author_std,CAA_AUTHOR_STD,0,0,"chimeric-asset-allocation/SPEC.md:16 (the author's universe, same close, no cost)",0.012540842,-0.0095982767,True,0.27204084,0.2595
+gate_long,GATE,0,5,"github-tqqq-repos/SPEC.md:85; RELATORIO.md:63 (only fits the same close, not the declared one-day lag)",-0.01435527,-0.050516982,False,0.35154473,0.3659
+gate_real,GATE,0,5,github-tqqq-repos/SPEC.md:86; RELATORIO.md:64,-0.0040947925,-0.00036711518,True,0.42790521,0.432
+gate_tlt,GATE_TLT,1,5,github-tqqq-repos/SPEC.md:87; RELATORIO.md:65 (the author rebuilds the Treasury from the 10-year yield),-0.043404353,-0.02062492,False,0.36609565,0.4095
+gate_vt,GATE_VT,1,5,github-tqqq-repos/SPEC.md:88; RELATORIO.md:66,-0.0078754322,-0.020225988,True,0.17052457,0.1784
+lrs_networthcast,LRS (QQQ above SMA200 into TQQQ / cash),0,0,github-tqqq-repos/SPEC.md:89; RELATORIO.md:59,0.0012247993,-0.00013662259,True,0.3292248,0.328
+dip_davidwang,DIP 1.04 / 0.97,0,10,github-tqqq-repos/SPEC.md:90; RELATORIO.md:62 (the SMA recomputed on the author's slice from 2000-01-03),-0.0028256647,-0.010917427,True,0.18107434,0.1839
+med41_original,MED41 as published (over parks in SQQQ),0,2,github-tqqq-repos/SPEC.md:91; RELATORIO.md:60,0.0003933554,-0.029028576,True,0.83839336,0.838
