@@ -157,3 +157,38 @@ def test_bcb_fetch_without_any_data_is_empty(monkeypatch):
         raise OSError("404")
     monkeypatch.setattr(P["bcb"], "http_get", down)
     assert P["bcb"].fetch(11, date(2020, 1, 1), date(2020, 2, 1)).empty
+
+
+def test_anbima_sync_asks_every_business_day_and_skips_holidays(db, monkeypatch):
+    asked = []
+    levels = {"2024-03-11": 100.0, "2024-03-12": 101.0, "2024-03-14": 103.0, "2024-03-15": 104.0}   # 13th: holiday
+
+    def fake_day(d):
+        asked.append(d.strftime("%Y-%m-%d"))
+        key = d.strftime("%Y-%m-%d")
+        return {"IMA-B": (d.to_pydatetime(), levels[key])} if key in levels else {}
+
+    monkeypatch.setattr(P["anbima"], "fetch_day", fake_day)
+    with store.writer() as con:
+        store.put_series(con, "anbima", "total", "IMA-B", pd.Series([90.0], index=pd.to_datetime(["2024-03-08"])))
+        assert P["anbima"].sync(con, since="2024-03-11") == {"series/total": 5}
+    assert asked[:5] == ["2024-03-11", "2024-03-12", "2024-03-13", "2024-03-14", "2024-03-15"]
+    assert store.read("total", "IMA-B").tolist() == [90.0, 100.0, 101.0, 103.0, 104.0]
+
+
+def test_anbima_fetch_day_posts_the_reference_date(monkeypatch):
+    sent = {}
+
+    def fake_get(url, data=None, timeout=0):
+        sent.update(url=url, body=data.decode())
+        return "Titulo;ignored\nIMA-B;19/05/2023;9.213,47;x\nIMA-S;19/05/2023;1,0;x\n".encode("latin1")
+
+    monkeypatch.setattr(P["anbima"], "http_get", fake_get)
+    day = P["anbima"].fetch_day(pd.Timestamp("2023-05-19"))
+    assert list(day) == ["IMA-B"] and day["IMA-B"][1] == 9213.47
+    assert "Dt_Ref=19%2F05%2F2023" in sent["body"] and "Dt_Ref_Ver=20230519" in sent["body"]
+
+
+def test_bcb_import_without_a_ptax_csv(db, tmp_path):
+    put(tmp_path / "tactical-backtester/data/bcb/sgs_12.csv", "date,v\n2020-01-02,0.017\n")
+    assert run("bcb", tmp_path)["series/rate"] == 1

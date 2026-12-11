@@ -1,7 +1,8 @@
 """ANBIMA: IMA-B, IMA-B 5 and IMA-B 5+ index levels (kind `total`), from the public IMA summary table.
 
-The table answers one reference date per request; the local archive samples every Friday since 2023-05-19, when
-the central bank stopped republishing the IMA (see the `bcb` provider for the history before that). Keyless.
+The table answers one reference date per request. The local archive from the legacy repository samples every
+Friday since 2023-05-19, when the central bank stopped republishing the IMA (see the `bcb` provider for the history
+before that); `sync` asks for every business day. Keyless.
 """
 
 from __future__ import annotations
@@ -55,11 +56,14 @@ def fetch_day(d: pd.Timestamp) -> dict[str, tuple[datetime, float]]:
 
 
 def sync(con, since=None, symbols=None) -> dict[str, int]:
-    """Fridays from `since` (default: the last stored date) to today, merged into the stored series."""
+    """Business days from `since` (default: the last stored date) to today, merged into the stored series.
+
+    A holiday answers an empty table and writes nothing for that day.
+    """
     old = {idx: store.series_in(con, name, "total", idx) for idx in INDEXES}
     last = max((s.index[-1] for s in old.values() if len(s)), default=pd.Timestamp("2023-05-19"))
     days = [fetch_day(d) for d in pd.date_range(pd.Timestamp(since) if since else last, pd.Timestamp.today(),
-                                                freq="W-FRI")]
+                                                freq="B")]
     n = 0
     for idx in INDEXES:
         new = pd.Series({d: v for day in days for k, (d, v) in day.items() if k == idx}, dtype=float)
