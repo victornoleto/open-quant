@@ -14,10 +14,10 @@ related: [return-stacking/001-rssx-vs-gde, return-stacking/003-rsst-vs-rssy, sta
 
 **TL;DR**
 
-- **There was no published post: the "original post" here is an unpublished draft** (`quantlab/studies/portfolio/spy-leverage/post/reddit-full.md`, written 2026-11-19, the merge of its two halves). Its numbers are the parity targets, not the bars. Of 279 comparable cells, **244 (87%) agree within the registered tolerances**; the misses are listed in "What changed".
+- **There was no published post: the "original post" here is an unpublished draft** (`quantlab/studies/portfolio/spy-leverage/post/reddit-full.md`, written 2026-11-19, the merge of its two halves). Its numbers are the parity targets, not the bars. Of 279 comparable cells, **252 (90%) agree within the registered tolerances**; the misses are listed in "What changed".
 - **At the same volatility, the 50/50 of RSST and GDE beat the levered S&P by +3.7 points a year in 2000-2026 (90% interval 0.0 to +7.4, P(better) 0.95), but the lower bound is 0.002 points and it falls below zero at 2x costs (-0.4).** H2 passes by that margin and no more. In 1988-2026 it is a tie (+1.9, -1.1 to +4.9). **No stack loses in any window (H3 passes)**, and only GDE (2000-2026), the 50/50 (by 0.002 points) and RSSX (2015-2026) clear zero on their own.
-- **Where stacking wins clearly is the tail, not the average.** At the same volatility the 50/50 has a maximum drawdown of -47% against -61% for SPY/SSO (every stack at least 12.9 points shallower, H4 passes). In 20-year Monte Carlo paths the chance of a drawdown worse than -40% is lower for the stack in all ten variants (H8 passes), though in the Student-t variant both are about 100%.
-- **The return side is a bet on the premium.** The break-even premium against the levered S&P is **1.2% a year for trend (1.8% from 1988) and 2.4% for gold (2.8%)**, closed form within 0.1 point (H5 passes); carry's is about -0.2%. With the trend and gold premia set to zero the stack ends ahead in only **31% of 20-year paths** (H9 passes); at the break-even, 63%.
+- **Where stacking wins clearly is the tail, not the average.** At the same volatility the 50/50 has a maximum drawdown of -47% against -61% for SPY/SSO (every stack at least 12.9 points shallower, H4 passes). In 20-year Monte Carlo paths the chance of a drawdown worse than -40% is lower for the stack in all ten variants (H8 passes), though it is thin where everything crashes together (94% against 96% in the doubled-crash model).
+- **The return side is a bet on the premium.** The break-even premium against the levered S&P is **1.2% a year for trend (1.8% from 1988) and 2.4% for gold (2.8%)**, closed form within 0.1 point (H5 passes); carry's is about -0.1%. With the trend and gold premia set to zero the stack ends ahead in only **31% of 20-year paths** (H9 passes); at the break-even, 63%.
 - **CART-F5 does not change (H7 passes).** Swapping its 65% stack slice for SPY/SSO at the same volatility loses 2.4 points of CAGR after tax from 2000 (P(better) 0.05) and 1.4 points from 1988. **Two hypotheses fail:** H1 (the RSST stack does not beat the 50/50 split with trend at the 90% level: lower bound -0.2 points) and H10 (in the Covid crash the stack is 3.1 points ahead of the levered S&P, over the 3.0 bar).
 
 ## Why
@@ -48,11 +48,11 @@ Hypotheses (registered in `meta.yaml` before the first run, after reading the dr
 
 **Break-even.** Each diversifier leg (excess over cash net of fund costs: trend = RSST - SPY, gold = GLDSIM - cash - 1.10%, gold plus bitcoin = RSSX - SPY, carry = the synthetic leg) is shifted to a mean premium from -5% to +10% in 31 steps; everything rebalances daily, so `g = m - sigma^2/2` holds and the crossing against the split and against LEV(k\*) is found on the grid. Reported: the historical path, the median and the 95th percentile of 1,000 bootstrap paths (the premium needed for P = 0.95), and the closed form.
 
-**Monte Carlo.** Part B: stationary bootstrap of L2000 (block 21), 5,000 paths of 10 and 20 years, eleven portfolios. Part C: ten variants times eleven portfolios, each path built from four primitives (S&P gross, cash, the trend leg, gold gross) from which every fund is rebuilt, so the leveraged funds stay consistent with the S&P: bootstraps of L1988 and L2000 with block 21 and 63; the trend and gold premia set to zero and to the break-even; a multivariate Student-t (3.04 degrees of freedom, the median of three fits) and a three-state Gaussian HMM fitted on L1988, both with the means halved toward cash; the HMM with the chance of entering the crash state doubled; and random financing (spread U(0.5%, 1.5%), the implicit cost of SSO and UPRO scaled U(0.5, 1.5)). The HMM (Baum-Welch, 5 starts, log-likelihood -37,786) is a new tool, `oq_tools.retirement.regimes`, written for this study (hmmlearn is not installed). SSO and UPRO costs are implied from the SIMs: 1.97% and 3.11% a year, correlation 0.997 with SSOSIM.
+**Monte Carlo.** Part B: stationary bootstrap of L2000 (block 21), 5,000 paths of 10 and 20 years, eleven portfolios. Part C: ten variants times eleven portfolios, each path built from four primitives (S&P gross, cash, the trend leg, gold gross) from which every fund is rebuilt, so the leveraged funds stay consistent with the S&P: bootstraps of L1988 and L2000 with block 21 and 63; the trend and gold premia set to zero and to the break-even; a multivariate Student-t (3.04 degrees of freedom, the median of three fits, scaled to the sample covariance) and a three-state Gaussian HMM fitted on L1988, both with the means halved toward cash; the HMM with the chance of entering the crash state doubled; and random financing (spread U(0.5%, 1.5%), the implicit cost of SSO and UPRO scaled U(0.5, 1.5)). The HMM (Baum-Welch, 5 starts, log-likelihood -37,786) is a new tool, `oq_tools.retirement.regimes`, written for this study (hmmlearn is not installed). SSO and UPRO costs are implied from the SIMs: 1.97% and 3.11% a year, correlation 0.997 with SSOSIM.
 
 **CART-F5.** 35 RSST / 30 GDE / 20 SPMO / 15 AVUV, rebalanced yearly with one session of delay, 5 bps a side, 15% tax in dollars on realised gains (study portfolio/001's setup), against CART-F5-LEV, the same with the 65% slice in SPY and SSO at the volatility of the 35/30 slice in L2000 (k = 1.128: 56.7 SPY, 8.3 SSO). The k is frozen in L1988. The same two portfolios are run through `oq_tools.core.sim` with the tax computed in reais (PTAX, loss carried forward) as a sensitivity.
 
-**Checks on the sources.** The simulated SSO and UPRO match the real funds: weekly correlation 0.99999 and 0.9999999, CAGR gap 0.03 and 0.01 points a year (since each launch). The tool and the study's rules have their own tests; the results are the same byte for byte across two runs.
+**Checks on the sources.** The simulated SSO and UPRO match the real funds: weekly correlation 0.99999 and 0.9999999, CAGR gap 0.014 and 0.001 points a year (since each launch). The tool and the study's rules have their own tests; the results are the same byte for byte across two runs.
 
 ## Stack against splitting the dollar
 
@@ -97,11 +97,11 @@ Stack minus LEV(k\*) with SPY/SSO at the same volatility, points a year (90% int
 | RSST + GDE + RSSX | | | +5.7 (0.0 to +11.6) |
 
 - **H2 passes, barely.** The 50/50's lower bound is +0.002 points. It stays above zero with D+1 execution (+0.0005), with the spread at 0.70% (+0.08) and with no RSST discount (+1.0), and it **falls below zero at 2x costs (-0.4) and 3x (-0.8)**; the point estimate stays at +3.3 and +2.9. Read it as "likely better, not established".
-- **H3 passes: no cell's upper bound is below zero** (the lowest upper bounds are +2.9 for carry at the AQR 2000+ premium, which is the 95th percentile over the seeds and not an interval, and +3.8 for GDE in 1988-2026).
+- **H3 passes: no cell's upper bound is below zero** (the lowest upper bounds are +2.8 for carry at the AQR 2000+ premium, which is the 95th percentile over the seeds and not an interval, and +3.8 for GDE in 1988-2026).
 - **Matching the drawdown instead of the volatility is brutal for the S&P.** To fall only as much as the 50/50 (-47%), SPY/SSO needs k = 0.80, less S&P than plain SPY; the 50/50 then wins by +5.0 points a year (P 0.99, and +3.7 from 1988, interval +0.9 to +6.6).
 - **The window matters more than the stack.** From 1988 gold earned 2.4% over cash against 7.9% from 2000, and GDE's edge over the levered S&P goes to -0.2 points. It is a tie in every 1988 cell except the drawdown matching.
-- **The real funds since launch are short and mixed.** RSST (2023-09-08 to 2026-11-25) trails LEV at the same volatility by -4.0 points (-14.9 to +8.6; the draft said -6.0), GDE leads by +10.4 (-3.9 to +26.9), RSSY by +2.8 (-12.0 to +22.4) and RSSX trails by -15.7 (-36.8 to +9.9) in 1.5 years; every interval contains zero.
-- **Carry (RSSY, synthetic, 2000-2026).** Its break-even is about -0.2% net of the 0.99% fee, because the carry leg has a negative beta to the S&P (-0.22). Against the levered S&P at the same volatility (k 0.97) it wins by +2.8 points at the AQR 2000+ premium in all 1,000 seeds, and loses by -0.7 at zero premium and -1.4 at the AQR 2016-11+ premium in all of them: the premium decides, not the drag. The real RSSY since 2024-05-31 is +2.8 against LEV (-12.0 to +22.4).
+- **The real funds since launch are short and mixed.** RSST (2023-09-08 to 2026-11-27, 809 sessions) trails LEV at the same volatility by -5.6 points (-15.1 to +5.0; the draft said -6.0), GDE leads by +4.9 (-8.8 to +20.4), RSSY trails by -5.5 (-16.8 to +9.9) and RSSX by -20.4 (-41.9 to +8.0) in 1.5 years; every interval contains zero.
+- **Carry (RSSY, synthetic, 2000-2026).** Its break-even is about -0.1% net of the 0.99% fee, because the carry leg has a negative beta to the S&P (-0.21). Against the levered S&P at the same volatility (k 0.98) it wins by +2.7 points at the AQR 2000+ premium in all 1,000 seeds, and loses by -0.8 at zero premium and -1.6 at the AQR 2016-11+ premium in all of them: the premium decides, not the drag. The real RSSY since 2024-05-31 trails LEV by -5.5 (-16.8 to +9.9).
 
 ## Where the extra growth comes from
 
@@ -129,9 +129,9 @@ Stack minus LEV(k\*) with SPY/SSO at the same volatility, points a year (90% int
 | gold (100/100) | 2000-2026 | **2.4%** | 7.7% | 7.9% | 2.4% |
 | gold (100/100) | 1988-2026 | **2.8%** | 7.0% | 2.4% | 2.8% |
 | gold + bitcoin | 2015-2026 | **7.0%** | not reached by 10% | 19.0% | 7.0% |
-| carry | 2000-2026 | -0.2% | -0.0% | scenario | -0.2% |
+| carry | 2000-2026 | -0.1% | -0.0% | scenario | -0.1% |
 
-All values are percent a year over cash after the fund's costs and financing. **H5 passes**: trend at most 1.8% and gold at most 2.8% on the historical path, and the closed form is within 0.1 point everywhere. Trend barely clears the bar in 2000-2026 (it earned 2.1% after the 2-point haircut against a 1.2% need), and gold in 1988-2026 does not (2.4% earned against 2.8% needed), which is the tie in that window. Against the split the break-even is below zero everywhere (-5.0% to -2.2%).
+All values are percent a year over cash after the fund's costs and financing. **H5 passes**: trend at most 1.8% and gold at most 2.8% on the historical path, and the closed form is within 0.1 point everywhere. Trend clears the bar in 2000-2026 by 0.9 points (it earned 2.1% after the 2-point haircut against a 1.2% need), and gold in 1988-2026 does not (2.4% earned against 2.8% needed), which is the tie in that window. Against the split the break-even is below zero everywhere (-4.8% to -2.2%, and below the grid's -5% in two cells).
 
 ## Monte Carlo
 
@@ -159,14 +159,14 @@ Part C, 20 years, 50/50 RSST/GDE against LEV-RSST/GDE (k 1.13 frozen, not refitt
 | bootstrap 2000+, block 63 | 12.3 / 8.4 / 8.1% | 55 / 76% | 93% | +4.0 |
 | at the break-even premium | 12.8 / 11.9 / 11.4% | 38 / 52% | 63% | +1.0 |
 | **zero premium** | **10.4 / 11.9 / 11.4%** | **47 / 52%** | **31%** | **-1.4** |
-| Student-t, means halved | 9.5 / 6.5 / 7.0% | 100 / 100% | 73% | +2.9 |
+| Student-t, means halved | 8.3 / 7.0 / 7.0% | 70 / 77% | 68% | +1.3 |
 | HMM, means halved | 8.2 / 7.1 / 7.1% | 82 / 84% | 67% | +1.3 |
 | HMM, crash 2x as likely | 8.5 / 7.0 / 7.0% | 94 / 96% | 70% | +1.6 |
 | random financing | 13.6 / 11.8 / 11.3% | 36 / 52% | 75% | +1.9 |
 
-- **The tail benefit survives all ten variants (H8 passes)**, but it shrinks to nothing where everything crashes together: 94% against 96% in the doubled-crash model, and in the Student-t variant both are above 99.7% (stack 99.8%, levered 99.9%), so that variant passes by 0.1 point and does not discriminate.
+- **The tail benefit survives all ten variants (H8 passes)**, but it narrows where everything crashes together: 94% against 96% in the doubled-crash model and 82% against 84% in the HMM, against 70% and 77% in the Student-t variant.
 - **The return benefit is a bet on the premium (H9 passes).** With zero premium the levered S&P wins in 69% of the paths; at the break-even the stack wins 63%; with the main bootstrap windows it wins 75% to 93%.
-- **A lower equity premium helps the stack**: halving every expected return leaves it ahead in 67% to 73% of paths; when stocks pay less, levering them buys less.
+- **Halving the expected returns does not change who is ahead**: the stack ends ahead in 67% to 70% of paths in the three parametric variants, a little below the 75% to 76% of the 1988 bootstraps, with a median gap of +1.3 to +1.6 points.
 - **The regime model says what it says about fast crashes.** Its crash state (7.7% of days, 72% chance of staying a day) has annualised mean log returns of -60% for the S&P, -34% for gold and -64% for trend: gold and trend fall with the S&P there, and the stack's protection comes from the slow states.
 - SSO alone has a median of 8.6% in the 2000 bootstrap and an 86% chance of a drawdown worse than -60% over 20 years.
 
@@ -192,9 +192,9 @@ Part C, 20 years, 50/50 RSST/GDE against LEV-RSST/GDE (k 1.13 frozen, not refitt
 | after 15% tax | CART-F5 | CART-F5-LEV | difference | P(LEV better) |
 |---|---|---|---:|---:|
 | 2000-2026 | 11.9% CAGR, -47% max DD | 9.5%, -57% | -2.4 points of CAGR; bootstrap excess -2.1 (-4.3 to 0.0) | 0.05 |
-| 1988-2026 (k frozen) | 14.1%, -48% | 12.7%, -57% | -1.4 points of CAGR; bootstrap excess -1.3 (-3.1 to +0.6) | 0.13 |
+| 1988-2026 (k frozen) | 14.1%, -47.5% | 12.7%, -57.5% | -1.4 points of CAGR; bootstrap excess -1.3 (-3.1 to +0.6) | 0.13 |
 
-The registered criterion (P >= 0.95 from 2000 **and** a non-negative median from 1988) is met in neither window, so **the portfolio does not change (H7 passes)**. With the tax computed in reais on the same two portfolios the CAGR difference is -2.4 points as well (11.3% against 8.9% after liquidation). The draft's levels are about one point lower (10.9% and 8.4% in 2000-2026; it used Brazilian Law 14,754 in reais) with the same gap (-2.5 points, P 0.04).
+The registered criterion (P >= 0.95 from 2000 **and** a non-negative median from 1988) is met in neither window, so **the portfolio does not change (H7 passes)**. With the tax computed in reais on the same two portfolios the CAGR difference is -2.4 points as well (11.3% against 8.9% after liquidation). The draft's levels are about one point lower (10.9% and 8.4% in 2000-2026) with the same gap (-2.5 points, P 0.04). The levels are **not reconciled**: the tax currency moves the CAGR by about 0.1 point here (11.4% in dollars against 11.3% in reais, both after liquidation), the final liquidation by about 0.5 point (the 11.9% above is the curve before it), and the remaining 0.4 point is unexplained.
 
 ## Robustness
 
@@ -222,22 +222,22 @@ The registered criterion (P >= 0.95 from 2000 **and** a non-negative median from
 | End of data | 2026-10-26 | 2026-11-27 (real funds to 2026-11-25) | The store has a month more |
 | Bitcoin window | 2011-2026 with BTCSIM | 2015-09-17 to 2026-11-27 with BTC-USD (store starts 2014-09-17) | BTCSIM is not in the store. RSSX against the levered S&P: +12.7 (+2.8 to +23.4) against the draft's +13.8 (+3.8 to +24.3); against the split +13.1 against +16.2; break-even 7.0% against 7.8%; earned 19.0% against 20.6%. The 2011-2014 bitcoin years are missing, and the direction is the same |
 | Trend before 2000 | A published-data proxy from an earlier study | The S&P plus KMLMSIM less cash, gross | The proxy's code is not in this repository. L1988 reproduces: RSST +2.3 (-1.7 to +6.4) against +2.3 (-1.6 to +6.5); the 50/50 +1.9 against +2.0; GDE -0.2 against 0.0 |
-| Longest underwater | SPY 4.9 yr, GDE 1.7, 50/50 1.9, 50 SPY / 50 gold 1.7 | 6.6, 3.9, 3.7, 3.8 (daily equity, longest stretch below the previous peak) | The draft does not document its measure; four of five cells miss the 0.5-year tolerance and are **not reconciled** |
+| Longest underwater | SPY 4.9 yr, GDE 1.7, 50/50 1.9, 50 SPY / 50 gold 1.7 | 6.6, 3.9, 3.7, 3.8 (daily equity, longest stretch below the previous peak) | The draft does not document its measure; four of the nine underwater cells of the 2000-2026 table miss the 0.5-year tolerance and are **not reconciled** |
 | GDE CAGR (2000-2026) | 14.8% | 14.4% | Not reconciled (GDE is rebuilt, not the draft's series); with the 0.70% spread the rebuild gives 14.6% |
-| Part B bootstrap | Daily-rebalanced mixes | Monthly restore, 5 bps a side | Registered as monthly; 7 of 34 cells miss (SSO median 8.6% against 9.2%, UPRO 5.8% against 6.8%, the 50/50's median 12.1% against 12.8% and its P(DD < -40%) 57% against 52%); the cause is not isolated |
-| Part C | Ten variants | The same ten, 60 of 70 cells within tolerance | The ten misses are mostly the Student-t variant (P(DD < -40%) about 100% against the draft's 68% and 76%, median gap +2.9 against +1.4) and the 2000 bootstrap's P(DD < -40%) for the stack (57% against 52%); the t-sampler's scaling of the covariance is the likely difference but was not isolated. The ordering of the conclusions is unchanged |
+| Part B bootstrap | Daily-rebalanced mixes | Daily restore with no cost, as the draft; Part C restores monthly at 5 bps | A deviation from the registered portfolios (monthly, 5 bps), kept because it is the draft's method and the registered Part B bars do not depend on it; 7 of 34 cells miss (SSO median 8.6% against 9.2%, UPRO 5.8% against 6.8%, the 50/50's median 12.1% against 12.8% and its P(DD < -40%) 57% against 52%); the cause is not isolated |
+| Part C | Ten variants | The same ten, 66 of 70 cells within tolerance | The four misses are the stack's P(DD < -40%) in the 2000 bootstrap (57% against 52%, 55% against 52%), with random financing (36% against 33%), and its median CAGR in the 2000 bootstrap (12.1% against 12.7%). The first run's Student-t sampler did not scale the covariance by (df - 2) / df, which made its volatility far too high (see Caveats); corrected |
 | Regime model | Three-state HMM, 11% of days in the crash state | Own Baum-Welch tool, 7.7% of days; means -60%, -34%, -64% | A new tool, since the draft's library is not installed |
 | CART-F5 tax | Brazilian Law 14,754 in reais | 15% in dollars, plus the reais version as a sensitivity | portfolio/001's setup; levels are about one point higher here and the gap is the same (-2.4 against -2.5 points) |
-| Real RSST against LEV | -6.0 (-15.6 to +4.4) | -4.0 (-14.9 to +8.6) | A longer real window (to 2026-11-25); the interval's upper bound is wider; not reconciled |
-| Same-risk table, 2000-2026 | 22 of 26 cells | 22 of 26 within tolerance | The misses are the 2015-2026 cells for GDE (-0.4 against +3.4), the 50/50 (0.0 against +1.6) and RSSX (see above) |
+| Real RSST against LEV | -6.0 (-15.6 to +4.4) | -5.6 (-15.1 to +5.0) | Within tolerance; the real window runs a month longer (to 2026-11-27) |
+| Same-risk and stack-against-split cells (all windows) | 29 cells | 24 within tolerance (22 of 26 and 2 of 3) | The misses are the 2015-2026 cells for GDE (-0.4 against +3.4), the 50/50 (0.0 against +1.6), RSSX (see above) and its split |
 | Not in the draft | | H1 to H11 with bars fixed before the run; the gates and the DSR at n of 298; costs 2x and 3x; the real-funds block; the carry seeds | The draft states its claims without bars; here the two that failed (H1, H10) are reported as failed |
 
-**Parity overall: 244 of 279 cells within tolerance** (episodes 36 of 36, the decomposition 18 of 18, the drawdown matching 3 of 3, the costs of SSO and UPRO 3 of 3, the 2000-2026 portfolio table 49 of 54, Part C 60 of 70, Part B 27 of 34, break-even 16 of 18, CART-F5 7 of 11, the real RSST block 1 of 3). The tolerances are in `meta.yaml`; the per-cell values are in `results/parity_cells.csv`.
+**Parity overall: 252 of 279 cells within tolerance** (episodes 36 of 36, the decomposition 18 of 18, the drawdown matching 3 of 3, the costs of SSO and UPRO 3 of 3, the real RSST block 3 of 3, the 2000-2026 portfolio table 49 of 54, same-risk 22 of 26, stack against split 2 of 3, Part C 66 of 70, Part B 27 of 34, break-even 16 of 18, CART-F5 7 of 11). The tolerances are in `meta.yaml`; the per-cell values are in `results/parity_cells.csv`.
 
 ## Conclusion / what I'd run
 
 - **For someone who holds the S&P and wants more than 1x**, the evidence supports a *conditional* version of the draft's claim. A stack that diversifies the S&P (gold especially, trend a little less) did not lose to levered S&P at the same volatility in any window, and had much shallower drawdowns (-47% against -61%). It beat the levered S&P clearly only where the diversifier had a great run, and tied elsewhere. Take the tail benefit as the robust part and the return benefit as a bet that trend earns more than about 1.2 to 1.8% and gold more than 2.4 to 2.8% over cash after fees.
-- **The holding I would not make on this evidence**: 100% RSST. Its edge over the levered S&P is a tie in every window and -4.0 points over its 3.2 years of real data; its case rests on the premium and on drawdowns that only help in slow bears.
+- **The holding I would not make on this evidence**: 100% RSST. Its edge over the levered S&P is a tie in every window and -5.6 points over its 3.2 years of real data; its case rests on the premium and on drawdowns that only help in slow bears.
 - **What I'd run**: no change to CART-F5 (the swap loses 2.4 points a year after tax and fails the registered test in both windows). The same-risk test should be re-run when RSST has more than the 3.2 years of real data it has now.
 
 ## Caveats
@@ -249,20 +249,21 @@ The registered criterion (P >= 0.95 from 2000 **and** a non-negative median from
 - **Real funds are short**: RSSX has 1.5 years, RSSY 2.5, RSST 3.2, GDE 4.7; their intervals all contain zero.
 - **The carry cell of H3** uses the spread over 1,000 seeds, not a bootstrap interval, because the leg is synthetic.
 - **The last three months** were negative for every stack tested (-6% to -24%), and GDE's last 12 months were -9%; the gates' monitoring flags are not passed.
-- **Ten parity cells in Part C and seven in Part B miss, and four underwater-time cells are unexplained** (see the table above).
+- **Four parity cells in Part C and seven in Part B miss, and four underwater-time cells are unexplained** (see the table above).
+- **Corrected after the first validation round (the run was repeated, no verdict changed):** (1) the real-fund block and the carry fit dropped every Monday, because the store's calendar carries the weekend rows of BTC-USD and a return across two NaN rows is NaN; the real RSST block had 629 sessions instead of 809, and RSSY's sign against the levered S&P flipped (from +2.8 to -5.5); (2) the Student-t sampler used the sample covariance as the scale matrix, which for 3 degrees of freedom triples the variance; it is now scaled by (df - 2) / df, and its P(DD < -40%) for the stack fell from 100% to 70%. The registered count of 36 levered-S&P configurations is conservative: the run executes 27.
 - **Due diligence (Rule 6)** on the funds the study keeps or compares, read on 2026-12-11 or taken from study portfolio/001's due diligence of 2026-11-12/13 (within a month); a figure older than a month is marked.
 
 | fund | role | expense ratio | net assets | source and date |
 |---|---|---|---|---|
 | RSST | 35% of CART-F5 | 0.99% | US$528.93M on 2026-09-09 (older than a month); US$572.9M on 2026-11-12 (portfolio/001's due diligence) | Yahoo Finance quote, read 2026-12-11; young fund (2023-09), listings disagree on size; trend futures drag in equity rallies |
 | GDE | 30% of CART-F5 | 0.20% | US$454.2M on 2026-10-20 (older than a month); US$383.7M on 2026-11-13 (portfolio/001's due diligence, a different source) | WisdomTree product page, read 2026-12-11; the two figures disagree; gold futures add leverage; real drawdown -30.8% in 2022 |
-| SPMO | 20% of CART-F5 | 0.13% | US$21.4B on 2026-11-12 (portfolio/001's due diligence) | Yahoo Finance quote, read 2026-12-09 (portfolio/001); reconstituted twice a year |
-| AVUV | 15% of CART-F5 | 0.25% | US$32.5B on 2026-11-12 (portfolio/001's due diligence) | Yahoo Finance quote, read 2026-12-09 (portfolio/001) |
+| SPMO | 20% of CART-F5 | 0.13% | US$21.4B on 2026-11-12 (portfolio/001's due diligence) | the legacy's due diligence of 2026-11-12, as cited by portfolio/001, which read the Yahoo Finance quote on 2026-12-09; reconstituted twice a year |
+| AVUV | 15% of CART-F5 | 0.25% | US$32.5B on 2026-11-12 (portfolio/001's due diligence) | the legacy's due diligence of 2026-11-12, as cited by portfolio/001, which read the Yahoo Finance quote on 2026-12-09 |
 | SPY | the benchmark and the core of every LEV | 0.0945% gross | US$818.4B on 2026-10-20 (older than a month) | State Street fund page, read 2026-12-11; expense ratio as of 2026-07-21 |
-| SSO | the levered leg of every LEV | 0.87% net (the waiver is contractual to 2026-09-30; its renewal was not checked) | US$8.81B on 2026-09-18 (older than a month) | Yahoo Finance quote and ProShares fact sheet of 2026-06-30, read 2026-12-11; daily reset, a -89% drawdown in this study's 2000-2026 simulation |
+| SSO | the levered leg of every LEV | 0.87% net (the waiver that makes it net ran to 2026-09-30; I did not find its renewal, so the ratio may be out of date) | US$8.81B on 2026-09-18 (older than a month) | Yahoo Finance quote and ProShares fact sheet of 2026-06-30, read 2026-12-11; daily reset, a -89% drawdown in this study's 2000-2026 simulation |
 
   UPRO, RSSY, RSSX, DBMF, KMLM, GLD, IEF and BIL appear only as historical examples or inputs and have no due diligence here; the study recommends none of them.
-- **Not verified**: the draft's definition of underwater time; the cause of the Part B and Student-t differences; any figure marked older than a month above.
+- **Not verified**: the draft's definition of underwater time; the cause of the Part B differences; any figure marked older than a month above.
 
 ## Reproduce
 

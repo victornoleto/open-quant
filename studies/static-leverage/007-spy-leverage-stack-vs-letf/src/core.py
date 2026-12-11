@@ -456,7 +456,10 @@ def _frame(X: np.ndarray, cash_log: float) -> np.ndarray:
 
 def sample_t(base: dict, n: int, paths: int, rng: np.random.Generator) -> np.ndarray:
     """`paths` x `n` primitives from a multivariate Student t with the base's means, covariance and degrees of freedom (a Normal scaled by sqrt(chi2 / df) on every row)."""
-    z = rng.multivariate_normal(np.zeros(3), base["cov"], size=(paths, n))
+    if base["df"] <= 2:
+        raise ValueError(f"a Student t needs more than 2 degrees of freedom to have a covariance; the fit gave {base['df']:.2f}. Use a thinner-tailed sampler or fix the degrees of freedom.")
+    scale = base["cov"] * (base["df"] - 2) / base["df"]                  # a t with df degrees has covariance scale * df / (df - 2): this scale makes it the sample covariance
+    z = rng.multivariate_normal(np.zeros(3), scale, size=(paths, n))
     w = rng.chisquare(base["df"], size=(paths, n, 1)) / base["df"]
     return _frame(base["mu"] + z / np.sqrt(w), base["cash_log"])
 

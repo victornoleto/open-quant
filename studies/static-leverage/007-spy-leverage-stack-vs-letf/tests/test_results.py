@@ -113,12 +113,29 @@ def test_gates_never_pass_all_required_for_the_50_50():
 
 def test_parity_with_the_draft_counts():
     p = SUMMARY["parity"]
-    assert (p["within"], p["total"]) == (244, 279)
+    assert (p["within"], p["total"]) == (252, 279)
     with open(STUDY / "results/parity_cells.csv", newline="", encoding="utf-8") as fh:
         cells = list(csv.DictReader(fh))
-    assert len(cells) == 279 and sum(c["within"] == "True" for c in cells) == 244
+    assert len(cells) == 279 and sum(c["within"] == "True" for c in cells) == 252
 
 
 @pytest.mark.parametrize("name", FIGURES)
 def test_figures_exist(name):
     assert (STUDY / "assets" / f"{name}.png").stat().st_size > 5_000
+
+
+def test_real_funds_keep_the_mondays():
+    """The store's calendar carries the weekend rows of BTC-USD; the real-fund block must still have a return for every session of the S&P."""
+    import pandas as pd
+    px = pd.DataFrame({"SPYSIM": [1.0, 1.01, None, None, 1.02], "RSST": [1.0, 1.01, None, None, 1.02]}, index=pd.to_datetime(["2026-01-02", "2026-01-05", "2026-01-10", "2026-01-11", "2026-01-12"]))
+    px.loc["2026-01-10":"2026-01-11", ["SPYSIM"]] = None
+    s = run.on_sessions(px)
+    assert list(s.index.strftime("%Y-%m-%d")) == ["2026-01-02", "2026-01-05", "2026-01-12"] and s["RSST"].pct_change().notna().sum() == 2
+
+
+def test_real_funds_use_every_session_and_the_levered_s_and_p_reads_the_same_funds():
+    r = SUMMARY["real"]
+    assert r["stacks"]["RSST"]["sessions"] == 809 and r["stacks"]["RSST"]["end"] == "2026-11-27"      # Mondays included: 629 sessions before the fix
+    assert r["stacks"]["RSST"]["vs"]["LEV"]["excess_ann"] == pytest.approx(-0.0562, abs=5e-4)
+    assert r["stacks"]["RSSY"]["vs"]["LEV"]["excess_ann"] < 0 < r["stacks"]["RSSY"]["vs"]["LEV"]["ci_high"]
+    assert SUMMARY["mc_stress"]["summary"]["C3_t|20y"]["ports"]["RSST/GDE"]["p_mdd_40"] == pytest.approx(0.70, abs=0.01)   # the t scaled to the sample covariance

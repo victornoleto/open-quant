@@ -81,6 +81,11 @@ def long_returns(px: pd.DataFrame, pp: float = HAIRCUT_PP, spread: float = C.SPR
     return df.loc[:LAST]
 
 
+def on_sessions(px: pd.DataFrame) -> pd.DataFrame:
+    """The prices on the S&P's sessions only: the store's union calendar carries the weekend rows of BTC-USD, and a return taken across a Saturday and a Sunday row of NaN would drop every Monday."""
+    return px.reindex(px["SPYSIM"].dropna().index)
+
+
 def window(df: pd.DataFrame, name: str, cols: list[str]) -> pd.DataFrame:
     """The window's rows with every column of `cols` present; the first complete row is the base day. Raises when a gap follows."""
     w = df.loc[C.WINDOWS[name][0]:C.WINDOWS[name][1], cols]
@@ -163,7 +168,7 @@ def run_window(df: pd.DataFrame, win: str, boot: C.Boot) -> tuple[dict, dict[str
 
 def carry_inputs(px: pd.DataFrame, df: pd.DataFrame) -> dict:
     """The fit of the real carry leg and the synthetic base on L2000."""
-    real = px[["RSSY", "RSST", "SPYSIM", "CASHX"]].loc["2024-05-29":].pct_change().iloc[1:].rename(columns={"SPYSIM": "SPY", "CASHX": "CASH"})
+    real = on_sessions(px)[["RSSY", "RSST", "SPYSIM", "CASHX"]].loc["2024-05-29":].pct_change().iloc[1:].rename(columns={"SPYSIM": "SPY", "CASHX": "CASH"})
     fit = C.carry_fit(real)
     w = window(df, "L2000", ["SPYG", "CASH", "RSSTRAW"])
     base = C.carry_base(fit, (w["SPYG"] - w["CASH"]).to_numpy(), (w["RSSTRAW"] - w["SPYG"]).to_numpy(), META["strategies"]["carry_seeds"], BARS["boot_mu"]["seed"])
@@ -258,7 +263,7 @@ def part_c_primitives(df: pd.DataFrame, win: str) -> np.ndarray:
 
 
 def part_c_runs(p88: np.ndarray, p00: np.ndarray, base: dict, hmm: dict) -> list[dict]:
-    be = {"trend": 0.0180, "gold": 0.0281}                      # study return-stacking... the legacy's break-even in L1988, registered in meta.yaml
+    be = {"trend": 0.0180, "gold": 0.0281}                      # the break-even premia of the legacy's L1988 run, as registered in meta.yaml (trend 1.80%, gold 2.81% a year)
     return [{"variant": "C1_L1988_b21", "p": p88, "block": 21}, {"variant": "C1_L1988_b63", "p": p88, "block": 63},
             {"variant": "C1_L2000_b21", "p": p00, "block": 21}, {"variant": "C1_L2000_b63", "p": p00, "block": 63},
             {"variant": "C2_zero", "p": C.recenter(p88, 0.0, 0.0), "block": 21}, {"variant": "C2_breakeven", "p": C.recenter(p88, be["trend"], be["gold"]), "block": 21},
@@ -305,7 +310,7 @@ def part_c_block(df: pd.DataFrame, t0: float) -> dict:
 # ---- the real funds and the episodes ---------------------------------------------------------------
 
 def real_block(px: pd.DataFrame, df: pd.DataFrame, boot_cls) -> dict:
-    r = px[["SPY", "SSO", "UPRO", "RSST", "RSSY", "RSSX", "GDE", "DBMF", "KMLM", "GLD", "CASHX"]].pct_change(fill_method=None).rename(columns={"CASHX": "CASH"})
+    r = on_sessions(px)[["SPY", "SSO", "UPRO", "RSST", "RSSY", "RSSX", "GDE", "DBMF", "KMLM", "GLD", "CASHX"]].pct_change(fill_method=None).rename(columns={"CASHX": "CASH"})
     out = {"sim_check": {}, "stacks": {}}
     sims = df
     for etf in ("SSO", "UPRO"):

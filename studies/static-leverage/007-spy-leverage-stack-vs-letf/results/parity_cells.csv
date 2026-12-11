@@ -117,7 +117,7 @@ break_even,gold_L1988 p95,mu_star_pp,7.2,6.96552,-0.234483,0.5,True
 break_even,gold_L1988 earned,mu_star_pp,2.7,2.41709,-0.28291,0.5,True
 break_even,gold_btc_long break-even,mu_star_pp,7.8,7.02835,-0.771653,0.5,False
 break_even,gold_btc_long earned,mu_star_pp,20.6,19.0248,-1.57522,0.5,False
-break_even,carry_L2000 break-even,mu_star_pp,0,-0.246027,-0.246027,0.5,True
+break_even,carry_L2000 break-even,mu_star_pp,0,-0.131295,-0.131295,0.5,True
 break_even,carry_L2000 p95,mu_star_pp,0.4,-0.025,-0.425,0.5,True
 break_even,trend against the split,mu_star_pp,-3.8,-3.60012,0.199875,0.5,True
 break_even,gold against the split,mu_star_pp,-2.5,-2.2339,0.266095,0.5,True
@@ -197,13 +197,13 @@ part_c_20y,C2_zero P(DD<-40%) stack,probability,0.45,0.4742,0.0242,0.03,True
 part_c_20y,C2_zero P(DD<-40%) levered,probability,0.5,0.5154,0.0154,0.03,True
 part_c_20y,C2_zero P(stack wins),probability,0.29,0.3088,0.0188,0.03,True
 part_c_20y,C2_zero median gap,mc_cagr,-0.015,-0.0143812,0.000618784,0.005,True
-part_c_20y,C3_t median stack,mc_cagr,0.084,0.095098,0.011098,0.005,False
-part_c_20y,C3_t median levered,mc_cagr,0.072,0.0651899,-0.0068101,0.005,False
-part_c_20y,C3_t median SPY,mc_cagr,0.072,0.0699219,-0.00207809,0.005,True
-part_c_20y,C3_t P(DD<-40%) stack,probability,0.68,0.998,0.318,0.03,False
-part_c_20y,C3_t P(DD<-40%) levered,probability,0.76,0.9988,0.2388,0.03,False
-part_c_20y,C3_t P(stack wins),probability,0.69,0.7322,0.0422,0.03,False
-part_c_20y,C3_t median gap,mc_cagr,0.014,0.0291436,0.0151436,0.005,False
+part_c_20y,C3_t median stack,mc_cagr,0.084,0.0831449,-0.000855077,0.005,True
+part_c_20y,C3_t median levered,mc_cagr,0.072,0.0701483,-0.00185172,0.005,True
+part_c_20y,C3_t median SPY,mc_cagr,0.072,0.069974,-0.00202604,0.005,True
+part_c_20y,C3_t P(DD<-40%) stack,probability,0.68,0.7006,0.0206,0.03,True
+part_c_20y,C3_t P(DD<-40%) levered,probability,0.76,0.7664,0.0064,0.03,True
+part_c_20y,C3_t P(stack wins),probability,0.69,0.6836,-0.0064,0.03,True
+part_c_20y,C3_t median gap,mc_cagr,0.014,0.0127735,-0.00122645,0.005,True
 part_c_20y,C3_hmm median stack,mc_cagr,0.084,0.0821969,-0.00180315,0.005,True
 part_c_20y,C3_hmm median levered,mc_cagr,0.071,0.0708817,-0.000118305,0.005,True
 part_c_20y,C3_hmm median SPY,mc_cagr,0.071,0.0705533,-0.000446699,0.005,True
@@ -272,9 +272,9 @@ cart_f5,L1988 cart_f5 max drawdown,max_drawdown,-0.48,-0.474994,0.00500618,0.03,
 cart_f5,L1988 cart_f5_lev cagr,cagr,0.118,0.126869,0.0088687,0.003,False
 cart_f5,L1988 cart_f5_lev max drawdown,max_drawdown,-0.58,-0.574765,0.00523477,0.03,True
 cart_f5,L1988 cagr difference,excess_pp,-1.5,-1.4371,0.0629027,0.5,True
-real,"RSST against LEV, point",excess_pp,-6,-3.99641,2.00359,0.5,False
-real,"RSST against LEV, ci_low",ci_bound_pp,-15.6,-14.9169,0.683112,1,True
-real,"RSST against LEV, ci_high",ci_bound_pp,4.4,8.60537,4.20537,1,False
+real,"RSST against LEV, point",excess_pp,-6,-5.62186,0.378142,0.5,True
+real,"RSST against LEV, ci_low",ci_bound_pp,-15.6,-15.1486,0.451395,1,True
+real,"RSST against LEV, ci_high",ci_bound_pp,4.4,4.99183,0.591826,1,True
 letf_costs,c2,mc_cagr,0.0197,0.0196687,-3.12841e-05,0.005,True
 letf_costs,c3,mc_cagr,0.0312,0.0311459,-5.41351e-05,0.005,True
 letf_costs,corr with SSOSIM,probability,0.997,0.997354,0.000353501,0.03,True

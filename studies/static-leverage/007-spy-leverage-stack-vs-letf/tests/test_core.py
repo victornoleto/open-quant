@@ -281,6 +281,11 @@ def test_parametric_samplers_follow_their_models():
     assert t.shape == (40, 500, 4) and np.allclose(t[..., 1], np.expm1(base["cash_log"]))
     from scipy.stats import kurtosis
     assert kurtosis(np.log1p(t[..., 0]).ravel()) > 0.5                                # fat tails: df is small
+    big = C.sample_t({**base, "df": 5.0}, 2000, 60, np.random.default_rng(73))                # the t keeps the sample's variance, not df / (df - 2) times it
+    lg = np.log1p(big[..., [0, 3, 2]]).reshape(-1, 3)
+    assert np.allclose(lg.std(axis=0), np.sqrt(np.diag(base["cov"])), rtol=0.1)
+    with pytest.raises(ValueError, match="more than 2 degrees"):
+        C.sample_t({**base, "df": 2.0}, 10, 2, rng)
     boot = C.bootstrap_primitives(p, 300, 8, 21, np.random.default_rng(72))
     assert boot.shape == (8, 300, 4)
 
