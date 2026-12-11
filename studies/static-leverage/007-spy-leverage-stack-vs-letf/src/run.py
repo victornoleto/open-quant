@@ -87,12 +87,11 @@ def on_sessions(px: pd.DataFrame) -> pd.DataFrame:
 
 
 def window(df: pd.DataFrame, name: str, cols: list[str]) -> pd.DataFrame:
-    """The window's rows with every column of `cols` present; the first complete row is the base day. Raises when a gap follows."""
+    """The registered window's rows: the first row is the base day (its return is ignored, so it may be empty, as DBMFSIM's on its first day) and every later row must have every column of `cols`."""
     w = df.loc[C.WINDOWS[name][0]:C.WINDOWS[name][1], cols]
-    w = w.loc[w.notna().all(axis=1).idxmax():]
-    if w.isna().any().any():
-        raise ValueError(f"missing returns inside window {name}: {w.columns[w.isna().any()].tolist()}")
-    return w
+    if w.iloc[1:].isna().any().any():
+        raise ValueError(f"missing returns inside window {name} after its base day {w.index[0].date()}: {w.columns[w.iloc[1:].isna().any()].tolist()}")
+    return w.fillna({c: 0.0 for c in cols}) if w.iloc[0].isna().any() else w
 
 
 def portfolios(win: str) -> dict[str, dict]:
@@ -589,7 +588,7 @@ def hypotheses(s: dict) -> dict:
     rssy = s["carry"]["scenarios"]["aqr_2000"]["d_vs_lev"]
     h3["RSSY aqr_2000 L2000 (p95 over seeds)"] = rssy["p95"]
     h["H3"] = {"upper_bounds": h3, "losing_cells": [k for k, u in h3.items() if u < b["h3"]["upper_not_below"]], "pass": bool(all(u >= b["h3"]["upper_not_below"] for u in h3.values()))}
-    gaps = {x: wl["L2000"]["lev"][x]["MDD"] and wl["L2000"]["metrics"][x]["max_drawdown"] - wl["L2000"]["lev"][x]["SPY/SSO"]["max_drawdown"] for x in b["h4"]["portfolios"]}
+    gaps = {x: wl["L2000"]["metrics"][x]["max_drawdown"] - wl["L2000"]["lev"][x]["SPY/SSO"]["max_drawdown"] for x in b["h4"]["portfolios"]}
     h["H4"] = {"mdd_advantage": gaps, "bar": b["h4"]["shallower_by_min"], "pass": bool(all(g >= b["h4"]["shallower_by_min"] for g in gaps.values()))}
     legs = s["breakeven"]["legs"]
     h5 = {}
@@ -657,6 +656,8 @@ def run() -> tuple[dict, dict]:
     sens = {}
     sens["rsst_no_discount"] = run_window(long_returns(px, 0.0), "L2000", boot)[0]
     sens["spread_0_70"] = run_window(long_returns(px, HAIRCUT_PP, META["costs"]["spread"]["sensitivity"]), "L2000", boot)[0]
+    C.WINDOWS["L2000_next"] = ("2000-01-04", C.WINDOWS["L2000"][1])         # the base day one session later: the registered L2000 drops the first session's return, this keeps it out (the first run's window)
+    sens["base_day_2000_01_04"] = run_window(df, "L2000_next", boot)[0]
     out["sensitivity"] = {k: {"metrics": {n: v for n, v in r["metrics"].items() if n in C.STACKS}, "lev": {x: {m: {"k": d["k"], "vs": d["vs"]} for m, d in lv.items()} for x, lv in r["lev"].items()}} for k, r in sens.items()}
     t0 = tick("sensitivities", t0)
     out["n_trials"], out["n_trials_family"], out["seed"] = META["n_trials"], trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"]), SEED

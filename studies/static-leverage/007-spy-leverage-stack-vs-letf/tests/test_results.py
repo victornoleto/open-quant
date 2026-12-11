@@ -15,7 +15,7 @@ import run  # noqa: E402
 META = yaml.safe_load((STUDY / "meta.yaml").read_text())
 SUMMARY = json.loads((STUDY / "results/summary.json").read_text())
 FIGURES = ("fig01-growth", "fig02-same-risk", "fig03-breakeven", "fig04-decomposition", "fig05-monte-carlo", "fig06-episodes", "fig07-cart-f5")
-VERDICTS = {"H1": False, "H2": True, "H3": True, "H4": True, "H5": True, "H6": True, "H7": True, "H8": True, "H9": True, "H10": False, "H11": True}
+VERDICTS = {"H1": False, "H2": False, "H3": True, "H4": True, "H5": True, "H6": True, "H7": True, "H8": True, "H9": True, "H10": False, "H11": True}
 
 
 def test_verdicts_match_summary_and_meta():
@@ -48,8 +48,8 @@ def test_registered_trials_match_the_ledger():
 
 def test_the_windows_and_the_data_check():
     w = SUMMARY["windows"]
-    assert (w["L2000"]["start"], w["L1988"]["start"], w["long"]["start"], w["L2000"]["end"]) == ("2000-01-04", "1988-01-04", "2015-09-17", "2026-11-27")
-    assert (w["L2000"]["n_days"], w["L1988"]["n_days"], w["long"]["n_days"]) == (6766, 9800, 2816)
+    assert (w["L2000"]["start"], w["L1988"]["start"], w["long"]["start"], w["L2000"]["end"]) == ("2000-01-03", "1988-01-04", "2015-09-17", "2026-11-27")
+    assert (w["L2000"]["n_days"], w["L1988"]["n_days"], w["long"]["n_days"]) == (6767, 9800, 2816)
     for name, first in SUMMARY["first_dates"].items():
         if name in META["datasets"]["first_dates"]:
             assert first == str(META["datasets"]["first_dates"][name])
@@ -63,8 +63,10 @@ def test_the_levered_sp500_replicates_the_real_funds():
 
 def test_same_risk_headline_numbers():
     v = SUMMARY["windows"]["L2000"]["lev"]["RSST/GDE"]["SPY/SSO"]
-    assert v["k"] == pytest.approx(1.1307, abs=1e-3)
-    assert v["vs"]["excess_ann"] == pytest.approx(0.0372, abs=5e-4) and v["vs"]["ci_low"] == pytest.approx(0.0, abs=5e-4) and v["vs"]["p_win"] == pytest.approx(0.95, abs=0.01)
+    assert v["k"] == pytest.approx(1.1318, abs=1e-3)
+    assert v["vs"]["excess_ann"] == pytest.approx(0.0364, abs=5e-4) and v["vs"]["ci_low"] == pytest.approx(-0.0010, abs=3e-4) and v["vs"]["p_win"] == pytest.approx(0.945, abs=0.01)     # H2 fails by 0.10 points
+    later = SUMMARY["sensitivity"]["base_day_2000_01_04"]["lev"]["RSST/GDE"]["SPY/SSO"]["vs"]
+    assert 0 < later["ci_low"] < 1e-4                                              # one session later it passes by 0.002 points: the window start decides H2
     rsst = SUMMARY["windows"]["L2000"]["lev"]["RSST"]["SPY/SSO"]["vs"]
     assert rsst["ci_low"] < 0 < rsst["ci_high"]                                    # a tie, not a win
     gde = SUMMARY["windows"]["L2000"]["lev"]["GDE"]["SPY/SSO"]["vs"]
@@ -113,10 +115,10 @@ def test_gates_never_pass_all_required_for_the_50_50():
 
 def test_parity_with_the_draft_counts():
     p = SUMMARY["parity"]
-    assert (p["within"], p["total"]) == (252, 279)
+    assert (p["within"], p["total"]) == (243, 279)
     with open(STUDY / "results/parity_cells.csv", newline="", encoding="utf-8") as fh:
         cells = list(csv.DictReader(fh))
-    assert len(cells) == 279 and sum(c["within"] == "True" for c in cells) == 252
+    assert len(cells) == 279 and sum(c["within"] == "True" for c in cells) == 243
 
 
 @pytest.mark.parametrize("name", FIGURES)
@@ -139,3 +141,15 @@ def test_real_funds_use_every_session_and_the_levered_s_and_p_reads_the_same_fun
     assert r["stacks"]["RSST"]["vs"]["LEV"]["excess_ann"] == pytest.approx(-0.0562, abs=5e-4)
     assert r["stacks"]["RSSY"]["vs"]["LEV"]["excess_ann"] < 0 < r["stacks"]["RSSY"]["vs"]["LEV"]["ci_high"]
     assert SUMMARY["mc_stress"]["summary"]["C3_t|20y"]["ports"]["RSST/GDE"]["p_mdd_40"] == pytest.approx(0.70, abs=0.01)   # the t scaled to the sample covariance
+
+
+def test_a_window_keeps_its_registered_base_day_when_one_column_starts_a_day_late():
+    """DBMFSIM has no return on 2000-01-03: that row is the base day (its return is ignored), and the window must not start a session later."""
+    import pandas as pd
+    idx = pd.date_range("2000-01-03", periods=4, freq="B")
+    df = pd.DataFrame({"A": [0.01, 0.02, 0.03, 0.04], "B": [None, 0.01, 0.02, 0.03]}, index=idx)
+    w = run.window(df, "L2000", ["A", "B"])
+    assert w.index[0] == idx[0] and w.iloc[0].tolist() == [0.01, 0.0] and len(w) == 4
+    df.iloc[2, 1] = None
+    with pytest.raises(ValueError, match="after its base day"):
+        run.window(df, "L2000", ["A", "B"])

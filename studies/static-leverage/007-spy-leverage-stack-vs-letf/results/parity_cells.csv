@@ -1,77 +1,77 @@
 group,label,tolerance_key,post,rebuilt,diff,tolerance,within
-table_2000,SPY cagr,cagr,0.082,0.0822374,0.000237395,0.003,True
-table_2000,SPY vol,vol,0.192,0.192601,0.000601379,0.003,True
-table_2000,SPY sharpe,sharpe,0.41,0.405476,-0.00452419,0.03,True
+table_2000,SPY cagr,cagr,0.082,0.080618,-0.00138197,0.003,True
+table_2000,SPY vol,vol,0.192,0.192738,0.000737905,0.003,True
+table_2000,SPY sharpe,sharpe,0.41,0.39753,-0.0124702,0.03,True
 table_2000,SPY max_drawdown,max_drawdown,-0.55,-0.552011,-0.00201105,0.03,True
 table_2000,SPY underwater_years,underwater_years,4.9,6.57143,1.67143,0.5,False
 table_2000,SPY worst_10y,worst_10y,-0.018,-0.0179098,9.0226e-05,0.01,True
-table_2000,SSO cagr,cagr,0.09,0.0897402,-0.000259806,0.003,True
-table_2000,SSO vol,vol,0.38,0.380464,0.000464253,0.003,True
-table_2000,SSO sharpe,sharpe,0.37,0.365714,-0.0042864,0.03,True
+table_2000,SSO cagr,cagr,0.09,0.086414,-0.00358601,0.003,False
+table_2000,SSO vol,vol,0.38,0.380742,0.000742391,0.003,True
+table_2000,SSO sharpe,sharpe,0.37,0.357694,-0.0123062,0.03,True
 table_2000,SSO max_drawdown,max_drawdown,-0.89,-0.88733,0.00266986,0.03,True
 table_2000,SSO underwater_years,underwater_years,14.6,14.5913,-0.00873016,0.5,True
 table_2000,SSO worst_10y,worst_10y,-0.119,-0.118787,0.000212689,0.01,True
-table_2000,UPRO cagr,cagr,0.065,0.0637844,-0.0012156,0.003,True
-table_2000,UPRO vol,vol,0.576,0.577208,0.00120786,0.003,True
-table_2000,UPRO sharpe,sharpe,0.37,0.364294,-0.00570588,0.03,True
+table_2000,UPRO cagr,cagr,0.065,0.0588178,-0.00618222,0.003,False
+table_2000,UPRO vol,vol,0.576,0.57762,0.00162016,0.003,True
+table_2000,UPRO sharpe,sharpe,0.37,0.356367,-0.0136331,0.03,True
 table_2000,UPRO max_drawdown,max_drawdown,-0.98,-0.983227,-0.00322668,0.03,True
 table_2000,UPRO underwater_years,underwater_years,19.6,19.5754,-0.0246032,0.5,True
 table_2000,UPRO worst_10y,worst_10y,-0.242,-0.242131,-0.00013088,0.01,True
-table_2000,SSO60 cagr,cagr,0.074,0.0735903,-0.000409744,0.003,True
-table_2000,SSO60 vol,vol,0.221,0.221093,9.25734e-05,0.003,True
-table_2000,SSO60 sharpe,sharpe,0.35,0.343918,-0.00608174,0.03,True
+table_2000,SSO60 cagr,cagr,0.074,0.0716695,-0.00233055,0.003,True
+table_2000,SSO60 vol,vol,0.221,0.221207,0.000207465,0.003,True
+table_2000,SSO60 sharpe,sharpe,0.35,0.33574,-0.0142599,0.03,True
 table_2000,SSO60 max_drawdown,max_drawdown,-0.66,-0.662728,-0.0027281,0.03,True
 table_2000,SSO60 underwater_years,underwater_years,13.1,13.1032,0.0031746,0.5,True
 table_2000,SSO60 worst_10y,worst_10y,-0.051,-0.050963,3.69986e-05,0.01,True
-table_2000,RSST cagr,cagr,0.098,0.0974732,-0.000526805,0.003,True
-table_2000,RSST vol,vol,0.231,0.230764,-0.000235949,0.003,True
-table_2000,RSST sharpe,sharpe,0.44,0.434409,-0.00559053,0.03,True
+table_2000,RSST cagr,cagr,0.098,0.0946704,-0.00332958,0.003,False
+table_2000,RSST vol,vol,0.231,0.231103,0.000103436,0.003,True
+table_2000,RSST sharpe,sharpe,0.44,0.423034,-0.0169661,0.03,True
 table_2000,RSST max_drawdown,max_drawdown,-0.49,-0.487495,0.00250457,0.03,True
 table_2000,RSST underwater_years,underwater_years,3.5,3.5,0,0.5,True
 table_2000,RSST worst_10y,worst_10y,0.017,0.0174529,0.000452934,0.01,True
-table_2000,GDE cagr,cagr,0.148,0.14433,-0.00366959,0.003,False
-table_2000,GDE vol,vol,0.239,0.240598,0.00159833,0.003,True
-table_2000,GDE sharpe,sharpe,0.61,0.599986,-0.0100142,0.03,True
+table_2000,GDE cagr,cagr,0.148,0.141559,-0.00644094,0.003,False
+table_2000,GDE vol,vol,0.239,0.240889,0.00188931,0.003,True
+table_2000,GDE sharpe,sharpe,0.61,0.58947,-0.0205305,0.03,True
 table_2000,GDE max_drawdown,max_drawdown,-0.53,-0.529514,0.000486287,0.03,True
 table_2000,GDE underwater_years,underwater_years,1.7,3.88889,2.18889,0.5,False
 table_2000,GDE worst_10y,worst_10y,0.082,0.0823891,0.000389134,0.01,True
-table_2000,RSST/GDE cagr,cagr,0.127,0.125134,-0.00186637,0.003,True
-table_2000,RSST/GDE vol,vol,0.216,0.216171,0.000171089,0.003,True
-table_2000,RSST/GDE sharpe,sharpe,0.57,0.563639,-0.00636085,0.03,True
+table_2000,RSST/GDE cagr,cagr,0.127,0.122332,-0.00466769,0.003,False
+table_2000,RSST/GDE vol,vol,0.216,0.216517,0.000516766,0.003,True
+table_2000,RSST/GDE sharpe,sharpe,0.57,0.551555,-0.018445,0.03,True
 table_2000,RSST/GDE max_drawdown,max_drawdown,-0.47,-0.467321,0.00267944,0.03,True
 table_2000,RSST/GDE underwater_years,underwater_years,1.9,3.6746,1.7746,0.5,False
-table_2000,RSST/GDE worst_10y,worst_10y,0.056,0.055544,-0.00045598,0.01,True
-table_2000,SPLIT-TREND cagr,cagr,0.063,0.0632726,0.000272624,0.003,True
-table_2000,SPLIT-TREND vol,vol,0.114,0.113834,-0.000165697,0.003,True
-table_2000,SPLIT-TREND sharpe,sharpe,0.43,0.424758,-0.00524185,0.03,True
+table_2000,RSST/GDE worst_10y,worst_10y,0.056,0.0555427,-0.000457264,0.01,True
+table_2000,SPLIT-TREND cagr,cagr,0.063,0.0619451,-0.00105488,0.003,True
+table_2000,SPLIT-TREND vol,vol,0.114,0.114003,3.00052e-06,0.003,True
+table_2000,SPLIT-TREND sharpe,sharpe,0.43,0.413294,-0.0167062,0.03,True
 table_2000,SPLIT-TREND max_drawdown,max_drawdown,-0.27,-0.2655,0.00450042,0.03,True
 table_2000,SPLIT-TREND underwater_years,underwater_years,3.3,3.28175,-0.018254,0.5,True
-table_2000,SPLIT-TREND worst_10y,worst_10y,0.027,0.0271344,0.000134444,0.01,True
-table_2000,SPLIT-GOLD cagr,cagr,0.097,0.0951126,-0.00188744,0.003,True
-table_2000,SPLIT-GOLD vol,vol,0.132,0.132804,0.000804147,0.003,True
-table_2000,SPLIT-GOLD sharpe,sharpe,0.62,0.603945,-0.0160555,0.03,True
+table_2000,SPLIT-TREND worst_10y,worst_10y,0.027,0.0271468,0.000146782,0.01,True
+table_2000,SPLIT-GOLD cagr,cagr,0.097,0.0936617,-0.00333826,0.003,False
+table_2000,SPLIT-GOLD vol,vol,0.132,0.132964,0.00096409,0.003,True
+table_2000,SPLIT-GOLD sharpe,sharpe,0.62,0.593365,-0.026635,0.03,True
 table_2000,SPLIT-GOLD max_drawdown,max_drawdown,-0.33,-0.333971,-0.00397144,0.03,True
 table_2000,SPLIT-GOLD underwater_years,underwater_years,1.7,3.75,2.05,0.5,False
 table_2000,SPLIT-GOLD worst_10y,worst_10y,0.055,0.0550307,3.07245e-05,0.01,True
-same_risk,RSST L2000 point,excess_pp,1,1.0475,0.0475028,0.5,True
-same_risk,RSST L2000 ci_low,ci_bound_pp,-3.5,-3.54241,-0.0424128,1,True
-same_risk,RSST L2000 ci_high,ci_bound_pp,5.9,5.83225,-0.0677546,1,True
+same_risk,RSST L2000 point,excess_pp,1,0.971568,-0.0284322,0.5,True
+same_risk,RSST L2000 ci_low,ci_bound_pp,-3.5,-3.5077,-0.00769592,1,True
+same_risk,RSST L2000 ci_high,ci_bound_pp,5.9,5.74328,-0.15672,1,True
 same_risk,RSST L1988 point,excess_pp,2.3,2.26521,-0.034795,0.5,True
 same_risk,RSST L1988 ci_low,ci_bound_pp,-1.6,-1.70988,-0.109877,1,True
 same_risk,RSST L1988 ci_high,ci_bound_pp,6.5,6.36351,-0.136487,1,True
 same_risk,RSST long point,excess_pp,-2.1,-2.33926,-0.239255,0.5,True
 same_risk,RSST long ci_low,ci_bound_pp,-7,-7.95069,-0.950687,1,True
 same_risk,RSST long ci_high,ci_bound_pp,2.8,3.77694,0.976935,1,True
-same_risk,GDE L2000 point,excess_pp,5.5,5.28481,-0.215186,0.5,True
-same_risk,GDE L2000 ci_low,ci_bound_pp,0.3,0.147802,-0.152198,1,True
-same_risk,GDE L2000 ci_high,ci_bound_pp,10.9,10.6536,-0.246368,1,True
+same_risk,GDE L2000 point,excess_pp,5.5,5.22878,-0.271219,0.5,True
+same_risk,GDE L2000 ci_low,ci_bound_pp,0.3,0.0355153,-0.264485,1,True
+same_risk,GDE L2000 ci_high,ci_bound_pp,10.9,10.5681,-0.331918,1,True
 same_risk,GDE L1988 point,excess_pp,0,-0.233609,-0.233609,0.5,True
 same_risk,GDE L1988 ci_low,ci_bound_pp,-4,-4.01599,-0.0159885,1,True
 same_risk,GDE L1988 ci_high,ci_bound_pp,4.1,3.79019,-0.309814,1,True
 same_risk,GDE long point,excess_pp,-0.4,3.43481,3.83481,0.5,False
-same_risk,RSST/GDE L2000 point,excess_pp,3.8,3.72114,-0.0788611,0.5,True
-same_risk,RSST/GDE L2000 ci_low,ci_bound_pp,0.1,0.00158091,-0.0984191,1,True
-same_risk,RSST/GDE L2000 ci_high,ci_bound_pp,7.7,7.44433,-0.25567,1,True
+same_risk,RSST/GDE L2000 point,excess_pp,3.8,3.63683,-0.163167,0.5,True
+same_risk,RSST/GDE L2000 ci_low,ci_bound_pp,0.1,-0.100292,-0.200292,1,True
+same_risk,RSST/GDE L2000 ci_high,ci_bound_pp,7.7,7.48344,-0.216562,1,True
 same_risk,RSST/GDE L1988 point,excess_pp,2,1.8553,-0.144696,0.5,True
 same_risk,RSST/GDE L1988 ci_low,ci_bound_pp,-0.9,-1.07328,-0.173283,1,True
 same_risk,RSST/GDE L1988 ci_high,ci_bound_pp,5,4.89944,-0.10056,1,True
@@ -79,30 +79,30 @@ same_risk,RSST/GDE long point,excess_pp,0,1.57939,1.57939,0.5,False
 same_risk,RSSX long point,excess_pp,13.8,12.6541,-1.14592,0.5,False
 same_risk,RSSX long ci_low,ci_bound_pp,3.8,2.75361,-1.04639,1,False
 same_risk,RSSX long ci_high,ci_bound_pp,24.3,23.3856,-0.914355,1,True
-stack_vs_split,RSST,excess_pp,3.3,3.21654,-0.0834618,0.5,True
-stack_vs_split,GDE,excess_pp,4.6,4.49432,-0.105681,0.5,True
+stack_vs_split,RSST,excess_pp,3.3,3.08164,-0.218362,0.5,True
+stack_vs_split,GDE,excess_pp,4.6,4.37954,-0.220463,0.5,True
 stack_vs_split,RSSX,excess_pp,16.2,13.0727,-3.12733,0.5,False
 mdd_matching,k,k,0.8,0.799034,-0.000965874,0.02,True
-mdd_matching,excess,excess_pp,5.2,5.0249,-0.175096,0.5,True
+mdd_matching,excess,excess_pp,5.2,4.88815,-0.311848,0.5,True
 mdd_matching,p_win,probability,0.99,0.987,-0.003,0.03,True
-decomposition,SSO premium,decomp_pp,6.2,6.10461,-0.095386,0.3,True
-decomposition,SSO drag,decomp_pp,-5.4,-5.38289,0.0171122,0.3,True
-decomposition,SSO growth,decomp_pp,0.8,0.690875,-0.109125,0.3,True
-decomposition,UPRO premium,decomp_pp,13.3,13.2179,-0.0821013,0.3,True
-decomposition,UPRO drag,decomp_pp,-14.8,-14.8037,-0.00368113,0.3,True
-decomposition,UPRO growth,decomp_pp,-1.6,-1.71978,-0.119782,0.3,True
-decomposition,LEV_RSST_GDE premium,decomp_pp,0.7,0.716988,0.0169883,0.3,True
-decomposition,LEV_RSST_GDE drag,decomp_pp,-0.5,-0.481732,0.0182676,0.3,True
-decomposition,LEV_RSST_GDE growth,decomp_pp,0.2,0.23355,0.0335498,0.3,True
-decomposition,RSST premium,decomp_pp,2.2,2.21523,0.015231,0.3,True
-decomposition,RSST drag,decomp_pp,-0.8,-0.807838,-0.0078378,0.3,True
-decomposition,RSST growth,decomp_pp,1.4,1.39799,-0.00201186,0.3,True
-decomposition,GDE premium,decomp_pp,6.9,6.62574,-0.274263,0.3,True
-decomposition,GDE drag,decomp_pp,-1,-1.03961,-0.0396134,0.3,True
-decomposition,GDE growth,decomp_pp,5.8,5.57891,-0.221089,0.3,True
-decomposition,RSST/GDE premium,decomp_pp,4.5,4.37477,-0.12523,0.3,True
-decomposition,RSST/GDE drag,decomp_pp,-0.5,-0.481732,0.0182676,0.3,True
-decomposition,RSST/GDE growth,decomp_pp,4,3.88713,-0.112875,0.3,True
+decomposition,SSO premium,decomp_pp,6.2,5.95705,-0.242954,0.3,True
+decomposition,SSO drag,decomp_pp,-5.4,-5.39084,0.00915657,0.3,True
+decomposition,SSO growth,decomp_pp,0.8,0.534923,-0.265077,0.3,True
+decomposition,UPRO premium,decomp_pp,13.3,12.9226,-0.377367,0.3,False
+decomposition,UPRO drag,decomp_pp,-14.8,-14.8249,-0.0248577,0.3,True
+decomposition,UPRO growth,decomp_pp,-1.6,-2.03801,-0.438015,0.3,False
+decomposition,LEV_RSST_GDE premium,decomp_pp,0.7,0.70365,0.00364961,0.3,True
+decomposition,LEV_RSST_GDE drag,decomp_pp,-0.5,-0.48658,0.0134195,0.3,True
+decomposition,LEV_RSST_GDE growth,decomp_pp,0.2,0.215321,0.0153209,0.3,True
+decomposition,RSST premium,decomp_pp,2.2,2.11471,-0.0852918,0.3,True
+decomposition,RSST drag,decomp_pp,-0.8,-0.813045,-0.0130449,0.3,True
+decomposition,RSST growth,decomp_pp,1.4,1.29202,-0.107979,0.3,True
+decomposition,GDE premium,decomp_pp,6.9,6.53753,-0.362474,0.3,False
+decomposition,GDE drag,decomp_pp,-1,-1.04399,-0.0439881,0.3,True
+decomposition,GDE growth,decomp_pp,5.8,5.48618,-0.31382,0.3,False
+decomposition,RSST/GDE premium,decomp_pp,4.5,4.28026,-0.219735,0.3,True
+decomposition,RSST/GDE drag,decomp_pp,-0.5,-0.48658,0.0134195,0.3,True
+decomposition,RSST/GDE growth,decomp_pp,4,3.78758,-0.212418,0.3,True
 break_even,trend_L2000 break-even,mu_star_pp,1.3,1.22042,-0.0795765,0.5,True
 break_even,trend_L2000 p95,mu_star_pp,5.8,5.7037,-0.0962963,0.5,True
 break_even,trend_L2000 earned,mu_star_pp,2.2,2.10284,-0.0971564,0.5,True
@@ -135,11 +135,11 @@ mc_20y,UPRO p5,mc_cagr,-0.131,-0.138903,-0.00790252,0.005,False
 mc_20y,UPRO P(beats SPY),probability,0.43,0.399,-0.031,0.03,False
 mc_20y,UPRO P(DD<-40%),probability,1,1,0,0.03,True
 mc_20y,UPRO P(DD<-60%),probability,1,0.998,-0.002,0.03,True
-mc_20y,LEV=RSST/GDE median,mc_cagr,0.086,0.0829508,-0.00304923,0.005,True
-mc_20y,LEV=RSST/GDE p5,mc_cagr,0.012,0.00818802,-0.00381198,0.005,True
-mc_20y,LEV=RSST/GDE P(beats SPY),probability,0.73,0.7108,-0.0192,0.03,True
-mc_20y,LEV=RSST/GDE P(DD<-40%),probability,0.74,0.7528,0.0128,0.03,True
-mc_20y,LEV=RSST/GDE P(DD<-60%),probability,0.14,0.1562,0.0162,0.03,True
+mc_20y,LEV=RSST/GDE median,mc_cagr,0.086,0.0829718,-0.00302822,0.005,True
+mc_20y,LEV=RSST/GDE p5,mc_cagr,0.012,0.00813693,-0.00386307,0.005,True
+mc_20y,LEV=RSST/GDE P(beats SPY),probability,0.73,0.7104,-0.0196,0.03,True
+mc_20y,LEV=RSST/GDE P(DD<-40%),probability,0.74,0.7544,0.0144,0.03,True
+mc_20y,LEV=RSST/GDE P(DD<-60%),probability,0.14,0.1574,0.0174,0.03,True
 mc_20y,RSST median,mc_cagr,0.098,0.0946852,-0.00331481,0.005,True
 mc_20y,RSST p5,mc_cagr,0.019,0.0167882,-0.00221178,0.005,True
 mc_20y,RSST P(beats SPY),probability,0.69,0.6646,-0.0254,0.03,True
@@ -227,37 +227,37 @@ part_c_20y,C4_fin P(stack wins),probability,0.76,0.7494,-0.0106,0.03,True
 part_c_20y,C4_fin median gap,mc_cagr,0.019,0.0191371,0.00013713,0.005,True
 episodes,dot_com SPY,episode,-0.48,-0.475026,0.00497429,0.03,True
 episodes,dot_com SSO,episode,-0.79,-0.791363,-0.00136297,0.03,True
-episodes,dot_com SPY/SSO same vol,episode,-0.53,-0.532187,-0.00218733,0.03,True
+episodes,dot_com SPY/SSO same vol,episode,-0.53,-0.532637,-0.00263667,0.03,True
 episodes,dot_com RSST,episode,-0.28,-0.280368,-0.0003684,0.03,True
 episodes,dot_com GDE,episode,-0.42,-0.424879,-0.00487885,0.03,True
 episodes,dot_com RSST/GDE,episode,-0.35,-0.345578,0.00442168,0.03,True
 episodes,gfc_2008 SPY,episode,-0.55,-0.552011,-0.00201105,0.03,True
 episodes,gfc_2008 SSO,episode,-0.85,-0.846728,0.00327169,0.03,True
-episodes,gfc_2008 SPY/SSO same vol,episode,-0.61,-0.60765,0.00234979,0.03,True
+episodes,gfc_2008 SPY/SSO same vol,episode,-0.61,-0.608084,0.00191579,0.03,True
 episodes,gfc_2008 RSST,episode,-0.43,-0.425239,0.00476107,0.03,True
 episodes,gfc_2008 GDE,episode,-0.42,-0.416057,0.00394303,0.03,True
 episodes,gfc_2008 RSST/GDE,episode,-0.42,-0.415293,0.00470658,0.03,True
 episodes,covid SPY,episode,-0.34,-0.336999,0.0030006,0.03,True
 episodes,covid SSO,episode,-0.59,-0.593411,-0.00341057,0.03,True
-episodes,covid SPY/SSO same vol,episode,-0.37,-0.373783,-0.00378258,0.03,True
+episodes,covid SPY/SSO same vol,episode,-0.37,-0.374083,-0.00408288,0.03,True
 episodes,covid RSST,episode,-0.35,-0.354152,-0.0041523,0.03,True
 episodes,covid GDE,episode,-0.33,-0.330821,-0.000820552,0.03,True
 episodes,covid RSST/GDE,episode,-0.34,-0.342681,-0.00268109,0.03,True
 episodes,y2022 SPY,episode,-0.18,-0.181717,-0.00171685,0.03,True
 episodes,y2022 SSO,episode,-0.39,-0.389752,0.000247915,0.03,True
-episodes,y2022 SPY/SSO same vol,episode,-0.21,-0.210072,-7.19088e-05,0.03,True
+episodes,y2022 SPY/SSO same vol,episode,-0.21,-0.210306,-0.000305519,0.03,True
 episodes,y2022 RSST,episode,0.01,0.0106639,0.000663877,0.03,True
 episodes,y2022 GDE,episode,-0.19,-0.189827,0.000172577,0.03,True
 episodes,y2022 RSST/GDE,episode,-0.09,-0.0902317,-0.000231719,0.03,True
 episodes,tariffs_2025 SPY,episode,-0.19,-0.187554,0.00244612,0.03,True
 episodes,tariffs_2025 SSO,episode,-0.35,-0.352109,-0.00210905,0.03,True
-episodes,tariffs_2025 SPY/SSO same vol,episode,-0.21,-0.210359,-0.000358746,0.03,True
+episodes,tariffs_2025 SPY/SSO same vol,episode,-0.21,-0.210546,-0.000545914,0.03,True
 episodes,tariffs_2025 RSST,episode,-0.29,-0.291604,-0.00160445,0.03,True
 episodes,tariffs_2025 GDE,episode,-0.16,-0.163363,-0.0033627,0.03,True
 episodes,tariffs_2025 RSST/GDE,episode,-0.23,-0.228738,0.00126239,0.03,True
 episodes,q1_2026 SPY,episode,-0.04,-0.043668,-0.00366802,0.03,True
 episodes,q1_2026 SSO,episode,-0.1,-0.10236,-0.00235984,0.03,True
-episodes,q1_2026 SPY/SSO same vol,episode,-0.05,-0.0513632,-0.00136319,0.03,True
+episodes,q1_2026 SPY/SSO same vol,episode,-0.05,-0.0514269,-0.00142688,0.03,True
 episodes,q1_2026 RSST,episode,-0.01,-0.00728681,0.00271319,0.03,True
 episodes,q1_2026 GDE,episode,0.03,0.0252613,-0.00473869,0.03,True
 episodes,q1_2026 RSST/GDE,episode,0.01,0.0102555,0.000255523,0.03,True
