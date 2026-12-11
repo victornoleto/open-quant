@@ -229,7 +229,7 @@ def last_days() -> dict:
 
 
 def jump_effect() -> dict:
-    """The full-window growth rates with the window cut before the jump of the last sessions (added after the validation round): how much of the headline the last two sessions carry."""
+    """The full-window growth rates with the window cut before the jump of the last sessions (added after the validation round): how much of the headline the last session carries (EWZ has no session on 2026-11-26, a US holiday)."""
     ew = G["px"]["EWZ"].dropna()
     d0 = ew.index[ew.index.get_loc(WIN["full"][1]) - 1]
     us, e = G["px"]["VTISIM"].loc[WIN["full"][0]:d0].dropna(), ew.loc[WIN["full"][0]:d0]
