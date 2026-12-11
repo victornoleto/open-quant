@@ -132,3 +132,11 @@ spy-leverage-stack:
     the author's portfolio does not change when the stack slice is swapped for SPY/SSO at the same volatility, and the 50/50 of RSST and GDE does not pass the five required gates at the family's n.
   differs_from: stack-weight-search and trend-carry-overlay (they judge the weights of the assembled portfolio and the RSST/RSSY premium; this one compares the stack with levered S&P at the same risk, the break-even premium of four legs and a ten-variant Monte Carlo, so a separate family keeps their counts unchanged)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
+brazil-access-path:
+  opened: 2026-12-11
+  hypothesis: >
+    A Brazilian resident who wants the S&P 500 in reais gets nearly the same wealth from the B3 fund (IVVB11) as from the American fund bought abroad (VOO) once exchange spread, IOF, commissions, the 30% dividend
+    withholding and the 15% tax in reais are charged; the Irish accumulating fund (CSPX, 15% withholding) is the only access path that beats the B3 fund by a visible margin, the expensive channel (Inter) loses, a monthly
+    contribution repeats the toll and widens the gaps, and the daily excess of the best foreign path over the B3 fund does not pass the five required gates, because a small deterministic friction edge sits under the tracking noise.
+  differs_from: composer-catalog-decay (no strategy selection and no signal; one index bought through four access paths, with the gates run on the excess of each path over the B3 fund, so a separate family keeps the counts of the sleeve studies unchanged)
+  power: 0.001 (five required gates, table cell 10 years, Sharpe 0.0, n 20)

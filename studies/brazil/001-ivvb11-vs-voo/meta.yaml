@@ -1,0 +1,196 @@
+slug: brazil/001-ivvb11-vs-voo
+kind: study
+registered: 2026-12-11          # written and committed before any simulation of the four paths; only the dates, counts and the raw prices of the post's two days were read
+question: >
+  The S&P 500 bought from Brazil, in reais, through four access paths: the B3 fund IVVB11 (reais, no exchange), VOO through an American broker reached by the expensive channel (the Inter global account),
+  VOO through Interactive Brokers reached by a cheap channel, and the Irish accumulating fund CSPX (London, in dollars) through the same cheap channel. Each path pays what it really pays: exchange spread and IOF on the way in
+  and out, the IOF by the date of the remittance, commissions, the B3 fees, the 30% American withholding on VOO's dividends (15% inside CSPX, 30% inside IVV and so inside IVVB11's price) and the 15% tax on the gain in reais
+  (Law 14,754 abroad, the exchange rate included; the 15% of a variable-income ETF at the B3). The post of 2023-04-04 compared IVVB11 and VOO from 2016-05-13 with no dividends, no spread, no IOF and no tax and found that
+  IVVB11 won; its commenters said the VOO's dividends were missing, that the withholding is 30% and that CSPX is the fix. Rebuilt on the market store with every path counted:
+  (A) the post's own arithmetic and what the missing dividends and the PTAX change; (B) the four paths over the longest window the three funds share, one lump sum of R$ 10,000; (C) where the money goes (spread, IOF, commission, withholding, tax, and the
+  fund's own fee and withholding), (D) the entry dates; (E) the same with R$ 1,000 a month, plus the robustness (the 7 gates on the daily excess of each foreign path over the B3 fund, costs 2x and 3x, one more session of delay, today's IOF, whole shares, a custody fee, a dearer cheap channel).
+  Born of brazil/000 (the conventions of the account in reais: the PTAX of the day, the tax on the gain in reais, the contribution on the first business day of the month).
+hypotheses:
+  H1: >
+    The post resolved. Over the post's window (2016-05-13 to 2023-04-04, R$ 10,000, closes, no costs and no tax): (a) VOO's price alone, in reais at the PTAX, ends below IVVB11's price (the post's sign) and (b) VOO with its
+    gross dividends reinvested, in reais at the PTAX, ends above IVVB11 by at least 5.0 points of cumulative return (the post: IVVB11 +207.6% against VOO +202.4%, ER taken out of both).
+  H2: >
+    The Irish fund wins. Main window, one lump sum, after every cost and tax: the IRR of IBKR_CSPX exceeds the B3_IVVB11's by at least 0.15 points a year, and IBKR_CSPX ends above B3_IVVB11 in at least 70% of the
+    monthly entry dates (the legacy: +0.34 points a year, over a synthetic 2004 window).
+  H3: >
+    VOO through the cheap channel ties with the B3 fund. Main window, one lump sum: the absolute gap of IBKR_VOO to B3_IVVB11 in IRR is at most 0.25 points a year (the legacy: +0.10).
+  H4: >
+    The expensive channel loses. Main window, one lump sum: the gap of INTER_VOO to B3_IVVB11 is negative and lower than IBKR_VOO's gap (the legacy: -0.02 against +0.10).
+  H5: >
+    The withholding weighs more than the exchange. In IBKR_VOO (main window, one lump sum, the decomposition of the final value in reais), what the 30% withholding costs exceeds the spread plus the IOF, in and out, taken together
+    (the legacy: R$ 155,761 against R$ 26,929).
+  H6: >
+    The toll repeats. With R$ 10,000 at the start and R$ 1,000 a month over the main window, the gap of IBKR_CSPX to B3_IVVB11 is at least 0.0 points a year, and the gaps of INTER_VOO and of IBKR_VOO are each lower than
+    the same path's gap with one lump sum (the legacy DCA: +0.32, -0.11, +0.07).
+  H7: >
+    The gates. The daily excess in reais of IBKR_CSPX over B3_IVVB11 (one lump sum, main window) passes fewer than 5 of the 5 required gates at the n of its family (the edge is a small deterministic friction under the
+    tracking noise of two funds quoted at different closes).
+family: brazil-access-path
+n_trials: 8
+n_trials_note: >
+  Four access paths (B3_IVVB11, INTER_VOO, IBKR_VOO, IBKR_CSPX) times two ways to enter (one lump sum of R$ 10,000; R$ 10,000 and R$ 1,000 a month) over the main window: 8 simulations the verdicts and the gates read.
+  Not trials (nothing is chosen from them, every one is a description or a stress of those eight): the post's window (its own arithmetic and the four paths), the 91 monthly entry dates, today's IOF over the whole window,
+  the custody fee, whole shares, costs 2x and 3x, one more session of delay, the dearer cheap channel, the minimum commission of the London order, the decomposition (one simulation per component), the line with no tax
+  before 2024, and the IVV reference. The family opens with this study (ledger row of 2026-12-11), so its n is 8.
+paths:                          # the four paths; every parameter is the DD of 2026-12-11 below or a legacy assumption named as such
+  B3_IVVB11:
+    asset: {ticker: IVVB11, provider: b3, currency: BRL, prices: "raw closes and opens in reais; the fund accumulates, so the price is the total return (the 30% withholding of IVV's dividends and the fee are already in it)"}
+    fx: false
+    spread: 0.0
+    iof: false
+    cost: 0.00032               # B3 emoluments and settlement, about 0.03% of the order (the legacy's value; the B3 tariff page was not read in full: Caveat); brokerage zero (Inter, Rico, Clear, BTG Pactual Digital advertise it)
+    commission: null
+    dividends: null
+    dividend_tax: 0.0
+    tax: {rate: 0.15, carry_loss: true, fx: false, note: "15% on the gain of a variable-income ETF at the B3, no R$ 20 thousand exemption; MP 1,303/2025 (17.5%) lapsed in October 2025; the tax falls on the sale and is computed on the average cost in reais"}
+    custody: 0.0                # the B3 charges a percentage of the position by CPF above R$ 26,471.77 since 2025-08-01; brokers advertised as zero absorb it (robustness: 0.10% a year)
+  INTER_VOO:
+    asset: {ticker: VOO, provider: tiingo, currency: USD, prices: "raw opens and closes in dollars; `div` is the gross dividend per share on the ex-date"}
+    fx: true
+    spread: 0.015               # Inter's global account, regular client: 0.99% (WIN) to 1.50% (regular), the legacy used 1.50%; Seu Dinheiro 2023
+    iof: true
+    cost: 0.0
+    commission: null            # no brokerage on the Inter global account (Seu Dinheiro 2023)
+    dividends: gross_reinvested
+    dividend_tax: 0.30          # the American withholding on a non-resident without a treaty; credited in cash net of it and reinvested
+    tax: {rate: 0.15, carry_loss: true, fx: true, note: "Law 14,754/2023: 15% on the annual gain in reais (the exchange rate included), a loss carried forward"}
+    custody: 0.0
+  IBKR_VOO:
+    asset: {ticker: VOO, provider: tiingo, currency: USD, prices: "as INTER_VOO"}
+    fx: true
+    spread: 0.003               # the cheap channel (the legacy's Transfer Bank, 0.3%); NOT verified: IBKR does not take reais as a deposit, so the reais go through a transfer service (Wise is quoted at about 0.8% by a secondary source) - robustness runs 0.8%
+    iof: true
+    cost: 0.0
+    commission: IBKR_TIERED     # USD 0.0035 a share, minimum USD 0.35, at most 1% of the order (the module's preset; IBKR's page lists the tiered cap as 0.5%; exchange and clearing pass-through fees are left out: Caveat)
+    dividends: gross_reinvested
+    dividend_tax: 0.30
+    tax: {rate: 0.15, carry_loss: true, fx: true, note: "as INTER_VOO"}
+    custody: 0.0                # no custody or inactivity fee on IBKR Pro
+  IBKR_CSPX:
+    asset: {ticker: CSPX.L, provider: yfinance, currency: USD, prices: "raw opens and closes in dollars on the London Stock Exchange; the fund accumulates, so the price is the total return (15% withholding on the dividends of the American holdings, the 0.07% fee, already in it)"}
+    fx: true
+    spread: 0.003
+    iof: true
+    cost: 0.0005                # London order on IBKR: 0.05% of the trade value (IBKR's UK page of 2019, tiered; the UK pages now quote a flat GBP 3 for small orders: robustness runs a USD 3 minimum); the LSE fee of 0.0045% is left out
+    commission: null
+    dividends: null
+    dividend_tax: 0.0
+    tax: {rate: 0.15, carry_loss: true, fx: true, note: "as INTER_VOO"}
+    custody: 0.0
+iof_schedule:                   # IOF on the remittance abroad to invest (the day of the exchange order), from the date, in the order below; the return is 0.38% throughout
+  - {from: 2014-01-01, rate: 0.0038, source: "Decree 6,306/2007 (the IOF regulation), art. 15-B: 0.38% on exchange operations, the rate in force before May 2025 (Safra, Seu Dinheiro, Money Times; the primary text was read only as a search snippet)"}
+  - {from: 2025-05-23, rate: 0.011, source: "Decrees 12,466 and 12,467 of 2025-05-22/23 and Decree 12,499 of 2025-06-11 (art. 15-B, item XXI-A): 1.10% on the exchange order to invest abroad as a resident; the general remittance went to 3.5%. Between 2025-05-23 and 2025-06-11 the decrees changed twice, and the STF suspended and restored parts (Legislative Decree 176/2025, ADC 96): the study uses 1.10% from the first day"}
+iof_return: 0.0038              # the inflow on the way back; Inter's executive quoted 1.1% out and 0.38% back (Money Times) and Santander says the 0.38% inflow stays
+contributions:
+  initial: 10000                # reais
+  monthly: 1000                 # reais, on the first Brazilian business day (a PTAX date) of each month after the entry month
+  start_month: 2014-05
+  end: 2026-11-03               # the last first-business-day before the end of the window
+windows:
+  post: {start: 2016-05-13, end: 2023-04-04, note: "the post's two dates; R$ 10,000 once"}
+  main: {start: 2014-04-29, end: 2026-11-06, note: "IVVB11's first session to the last session VOO has in the store; every series covers it"}
+  entry_dates: {first: 2014-05, last: 2021-11, rule: "the first Brazilian business day (PTAX date) of each month, one lump sum of R$ 10,000 held to the end of the main window (at least 5 years)", count: 91}
+tax:
+  rate: 0.15
+  rule: "`core.sim.simulate(fx=ptax, tax_rate=0.15, carry_loss=True)` for the three foreign paths: average cost and result in reais at the PTAX of each order; IVVB11 with no `fx`, its prices already in reais. The value in reais at the end is liquidation_after_tax of the run (USD) times the last PTAX less the exit spread and the IOF of the way back; the tax in reais is not exposed to the exit exchange (it is paid in reais)"
+  dividends: "no Brazilian tax on top of the withholding: the 30% American withholding exceeds the 15% of Law 14,754 and is credited under the reciprocity (the legacy kept the same rule); before 2024 the carne-leao rate (up to 27.5%) also sits below 30%"
+  before_2024: "until 2023 a sale abroad of up to R$ 35 thousand a month was exempt and an ETF at the B3 was not: described by a line with no tax on the foreign paths in the post's window (the same run's gross result), not a trial"
+metrics:
+  irr: "`oq_tools.core.backtest.xirr` on the investor's flows in reais (R$ 10,000 at the entry date, each contribution on its date, the value in reais after every cost and tax on the last day), in points a year; the gap is the path's IRR less B3_IVVB11's"
+  final_brl: "the value in reais at the end of the window, after the exit spread, the IOF of the way back and the tax"
+  cumulative_return: "final over what was paid in, less one"
+  cagr: "(final / R$ 10,000) ** (1 / years) - 1, one lump sum"
+  max_drawdown: "of the path's curve in reais on the PTAX calendar: the dollar equity of the last session up to each business day times that day's PTAX"
+  tracking_error_monthly: "the standard deviation of the monthly return difference between a foreign path's curve and B3_IVVB11's, times the square root of 12, descriptive"
+  curve: "the curve fed to the gates and to the relative metric starts with the reais paid in (so the entry exchange and IOF are a day-one return), follows the equity in reais, and ends on the value after the exit costs and the tax (so they are a last-day return)"
+bars:
+  h1: {voo_price_below_ivvb11: true, tr_gap_min_points: 5.0}
+  h2: {gap_min: 0.0015, share_of_entry_dates_min: 0.70}
+  h3: {abs_gap_max: 0.0025}
+  h4: {gap_max: 0.0, below: IBKR_VOO}
+  h5: {retention_over: spread_plus_iof}
+  h6: {cspx_gap_min: 0.0, voo_paths_lower_than_lump: true}
+  h7: {max_passed_required: 4}
+benchmark: B3_IVVB11            # the gap of every path is read against it; the gates run on cumprod(1 + r_path - r_B3_IVVB11)
+post_parity:                    # the post's numbers (reddit-posts #252, posts/nos-ultimos-7-anos-ivvb11-superou-voo), for the parity table; the post counts no spread, no IOF and no tax
+  start: 2016-05-13
+  end: 2023-04-04
+  invested_brl: 10000
+  voo: {price_start: 187.76, price_end: 375.76, shares: 15.81620247, final_brl: 30250.36, er_brl: 6.07, return: 2.0244}
+  ivvb11: {price_start: 74.52, price_end: 229.59, shares: 134.1921632, final_brl: 30809.18, er_brl: 47.86, return: 2.0761}
+  dollar: {start: 3.36, end: 5.09, change: 0.511}
+  ptax_note: "the post uses 3.36 for 2016-05-13 and 5.09 for 2023-04-04; the PTAX sell rate of those days is read from the store and the study reports the gap, it does not adjust to the post"
+  commenters: ["VOO has no dividends in the arithmetic, IVVB11 is total return", "the withholding for a non-resident is 30%", "CSPX (Irish, 15%) is the fix", "compare with IVV"]
+robustness:
+  costs: {multipliers: [2, 3], what: "the exchange spread, the IOF (both ways), the commission and the B3 emoluments times the multiplier, one lump sum, the four paths"}
+  d_plus_1: "the order one session later (t+2 instead of t+1), one lump sum"
+  iof_today: "1.10% in and 0.38% out over the whole window (the legacy's constant)"
+  whole_shares: "orders in whole shares of the fund (a broker that does not sell fractions), the four paths, one lump sum and the monthly contribution"
+  custody: "0.10% a year on IVVB11's value, charged at the end as value x (1 - 0.001) ** years (an approximation: no fee in the run), one lump sum"
+  cheap_channel: "the spread of the cheap channel at 0.8% (Wise's quoted cost), IBKR_VOO and IBKR_CSPX"
+  cspx_minimum_commission: "IBKR_CSPX with a commission of USD 3 a order (min and per_share), one lump sum and the monthly contribution"
+  entry_dates: "the 91 monthly entry dates (share of dates above B3_IVVB11, the median gap)"
+  reference: "IVV (tiingo) with 100%, 85% and 70% of its dividends reinvested, no costs, times the PTAX, to separate the fund's own fee and withholding (descriptive, in the decomposition)"
+decomposition:
+  paths: [IBKR_VOO, INTER_VOO, IBKR_CSPX]
+  rule: "one lump sum, main window: the final value in reais of the base run less the final value with one component taken out - the spread (in and out), the IOF (in and out), the commission and the cost, the dividend withholding, the tax. For the costs inside the fund (fee and withholding), the gap between B3_IVVB11 and IVV with 70% of its dividends times the PTAX, and between IBKR_CSPX and IVV with 85%"
+identities:
+  i: "B3_IVVB11 with no cost and no tax, `exec=close`, one lump sum equals R$ 10,000 x close(end) / close(entry), relative gap at most 1e-9"
+  ii: "IBKR_VOO with spread, IOF, commission, cost, withholding and tax all zero, `exec=close`, one lump sum equals R$ 10,000 x VOO's adjusted close (tiingo `adj_c`) ratio x the PTAX ratio, relative gap at most 1e-3 (the dividend is reinvested at the close of its ex-date against the adjusted close's convention; the value is recorded)"
+  iii: "the monthly run with a contribution only on the first session equals the lump-sum run (gap 0)"
+  tolerance: {i: 1.0e-9, ii: 1.0e-3, iii: 1.0e-12}
+validation:                     # `oq_tools.validation.gates`, on the daily excess in reais of each foreign path over B3_IVVB11 (one lump sum, main window); `rerun(mult)` is the same with the costs times mult
+  pbo: {}                       # the matrix of the 8 trials' daily returns in reais (the monthly contribution runs by their time-weighted return)
+  dsr: {family: brazil-access-path, ledger_rows: 65}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "cumprod(1 + r_path - r_B3_IVVB11) of each foreign path, the gates of IBKR_CSPX read by H7; the gates on the other two paths and on each path's curve in reais are descriptive"
+power:                          # oq_tools.validation.power.p_pass(years=12.5, sharpe=0.1, trials=8)
+  p_pass_required_gates: 0.001  # table cell: 10 years, Sharpe 0.0, n 20 (years clamp down, Sharpe 0.1 clamps down to 0.0 and 8 trials round up to the 20 column), 1000 simulations
+  expected_sharpe: 0.1          # no legacy Sharpe of the excess exists; a friction edge of a few tenths of a point over a tracking error of several points a year is far below this, so 0.1 is generous
+seed: 0
+costs:
+  base: "the DD below, today's values over the whole window (no history of the exchange spread exists)"
+  stress: [2, 3]
+  dd:                           # read 2026-12-11; the IBKR, Safra and B3 pages answered 403 to the fetcher, so those values come from search snippets and the legacy and are marked
+    iof: "Planalto pages for Decrees 12,499/2025 and 12,467/2025 (search snippets); Safra, Seu Dinheiro, Santander blog and Money Times for the rates"
+    inter: "Seu Dinheiro (2023): spread 0.99% (WIN) to 1.50% (regular), no brokerage or custody on the global account, limit US$ 12 thousand a year per client; Inter blog (portability of assets)"
+    ibkr: "IBKR commissions pages (search snippets, 2026-12): US stocks and ETFs fixed USD 0.005 a share (min USD 1.00, max 1%), tiered USD 0.0035 a share at the lowest tier (min USD 0.35); UK/LSE: tiered 0.05% (2019 page), flat GBP 3 for small orders (current UK page); IBKR does not take reais as a deposit (IBKR FAQ), so the reais go through a transfer service"
+    b3: "B3 ETF tariff page: emoluments and fees carry PIS and COFINS (9.25% in all); the B3 custody fee is a percentage of the position by CPF, with positions up to R$ 26,471.77 exempt, since 2025-08-01 (B3 tariff table); zero-brokerage brokers: Rico, Clear, Inter, BTG Pactual Digital"
+    tax: "InfoMoney, Istoe Dinheiro and B3 Bora Investir (2025-10): MP 1,303/2025 lapsed, variable-income ETFs and funds stay at 15%; Law 14,754/2023 (Planalto) for the investments abroad"
+  funds:                        # Rule 6 (read 2026-12-11)
+    IVVB11: {fee: 0.0023, aum: "about R$ 7.2 billion (ETFs Brasil panel; Bloomberg Linea market cap R$ 7.17 billion on 2026-07-14)", index: "S&P 500 through the IVV (invests at least 95% in IVV shares)", manager: "BlackRock Brasil, administrator BNP Paribas", cnpj: "19.909.560/0001-91", closure_risk: "low: the oldest and one of the largest ETFs at the B3; SPXI11 (Itau, 0.21%) is the other"}
+    VOO: {fee: 0.0003, aum: "US$ 1,032 billion of ETF share class (Vanguard fact sheet of 2026-09-30)", index: "S&P 500", closure_risk: "none to speak of"}
+    CSPX: {fee: 0.0007, aum: "US$ 151.6 billion (iShares UK page, 2026-11-23)", index: "S&P 500, physical replication, accumulating, Irish domicile, traded in USD on the LSE (ISIN IE00B5BMR087)", closure_risk: "none to speak of at this size; whether IBKR sells UCITS ETFs to a Brazilian resident without a KID block was not checked"}
+execution:
+  base: "the order the session after the entry date and after every contribution or dividend ex-date, at the open (`next_open`), each fund in the calendar of its exchange; the money is converted at the PTAX of the entry date; the entry date is the first session of the run"
+  robustness: "one more session of delay (t+2)"
+datasets:
+  source: "`oq_data.store` through `store.bars` and `oq_tools.core.market.load_ptax`; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    IVVB11: {provider: b3, first: 2014-04-29, last: 2026-12-10, rows: 3127, main_window_rows: 3104}
+    VOO: {provider: tiingo, first: 2010-09-09, last: 2026-11-06, rows: 4066, main_window_rows: 3152, dividends_main_window: 50}
+    CSPX.L: {provider: yfinance, first: 2010-09-15, last: 2026-11-27, rows: 4093, main_window_rows: 3165}
+    IVV: {provider: tiingo, first: 2000-05-19, last: 2026-11-06, rows: 6657, main_window_rows: 3152, dividends_main_window: 52}
+    PTAX: {provider: bcb, series: SGS1, first: 1986-01-02, last: 2026-12-10, rows: 10261, main_window_rows: 3146}
+  quirks: "tiingo's VOO has a spurious split of 0.5 on 2013-10-24 (before every window: the run does not read the `split` column); yfinance's `split` column carries zeros on the last sessions (not read)"
+  no_holes: "the main window has no missing open or close in any of the four funds and no hole in the PTAX longer than 5 calendar days"
+origin_post: {number: 252, date: 2023-04-04, slug: nos-ultimos-7-anos-ivvb11-superou-voo, images: none}
+origin_studies: [brazil/000-brazilian-investor-brl]
+legacy_paths:
+  - quantlab studies/br/investir_exterior (config/base.yaml, costs.py, outputs/relatorio.md)
+out_of_scope:
+  - "a world index (VT, WRLD11, ACWI11, VWRA11/VWRA): the post and the task are about the S&P 500, and the B3 world funds start in 2021 or later"
+  - "a synthetic window since 2004 (the legacy ran SPY x BRL=X): the real window is 2014 on"
+  - "the American estate tax on the account abroad (qualitative, in the report)"
+  - "Wise, Remessa Online and other channels beyond the two (the cheap one is only varied in a robustness line)"
+  - "the minimum-income tax of Law 15,270/2025 (IRPFM)"
+  - "SPXI11 and other S&P 500 funds at the B3"
