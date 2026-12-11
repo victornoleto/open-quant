@@ -8,6 +8,9 @@ Series are named `SGS<code>`:
 | 10813 | PTAX buy, BRL per USD         | price     | BRL             |
 | 12    | CDI                           | rate      | % a **day**     |
 | 433   | IPCA                          | indicator | % a month       |
+| 11    | Selic, daily                  | rate      | % a **day**     |
+| 432   | Selic target (Copom)          | rate      | % a year        |
+| 21620 | EUR PTAX sell, BRL per EUR    | price     | BRL             |
 | 12466 | IMA-B (until 2023-05-22)      | total     | index level     |
 | 12467 | IMA-B 5 (until 2023-05-22)    | total     | index level     |
 | 12468 | IMA-B 5+ (until 2023-05-22)   | total     | index level     |
@@ -25,7 +28,8 @@ from oq_data import store
 from oq_data.provider import gunzip, http_get, raw_versions, write_merged
 
 name = "bcb"
-CODES = {1: "price", 10813: "price", 12: "rate", 433: "indicator", 12466: "total", 12467: "total", 12468: "total"}
+CODES = {1: "price", 10813: "price", 12: "rate", 433: "indicator", 11: "rate", 432: "rate", 21620: "price",
+         12466: "total", 12467: "total", 12468: "total"}
 URL = ("https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json"
        "&dataInicial={start}&dataFinal={end}")
 

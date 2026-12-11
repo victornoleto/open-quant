@@ -77,7 +77,7 @@ Kinds: `total` (total-return index), `price`, `indicator`, `rate` (percent), `fa
 | aqr | `AQR_<col>` century of factor premia | factor (×100) | AQR data sets; personal research use |
 | shiller | SHILLER_SPX, _DIV, _CAPE | price, indicator | Robert Shiller data; free with citation |
 | worldbank | WB_GOLD | price | World Bank Pink Sheet; CC BY 4.0 |
-| bcb | `SGS<code>` (PTAX, CDI, IPCA, IMA) | price, rate, indicator, total | Banco Central do Brasil SGS; open data |
+| bcb | `SGS<code>` (PTAX, EUR PTAX, CDI, Selic, Selic target, IPCA, IMA) | price, rate, indicator, total | Banco Central do Brasil SGS; open data |
 | anbima | IMA-B, IMA-B 5, IMA-B 5+ | total | ANBIMA public downloads; attribution |
 | tesouro | `BRPRE_<tenor>`, `BRREAL_<tenor>` | yield | Tesouro Transparente; open data |
 | alpaca | US daily panel, 30m, session 1h, SPY 1m, spliced OHLC | bar_1d, bar_intraday, bar_1m | Alpaca Market Data; account terms, no redistribution |

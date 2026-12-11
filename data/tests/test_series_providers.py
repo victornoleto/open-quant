@@ -3,6 +3,7 @@ import gzip
 import io
 import json
 import zipfile
+from datetime import date
 
 import pandas as pd
 import pytest
@@ -126,3 +127,33 @@ def test_aqr(db, tmp_path):
     put(tmp_path / "quantlab/data/factors/external/aqr/century_factor_premia_monthly.xlsx", buf.getvalue())
     assert run("aqr", tmp_path) == {"series/factor": 2}
     assert store.read("factor", "AQR_All_Macro_Carry").tolist() == pytest.approx([1.0, -2.0])
+
+
+def sgs_payload(rows):
+    return json.dumps([{"data": d, "valor": v} for d, v in rows]).encode()
+
+
+def test_bcb_sync_selic_and_eur_ptax(db, monkeypatch):
+    """Selic (11, 432) and EUR PTAX (21620) come from the SGS API; a 10-year window without data answers 404."""
+    rows = {11: [("02/01/1986", "0.0300"), ("03/01/1986", "")], 432: [("02/01/1986", "1.50")],
+            21620: [("02/01/1986", "0.5")]}
+
+    def fake_get(url, **kwargs):
+        if "dataInicial=01/01/1986" not in url:
+            raise OSError("404")
+        return sgs_payload(rows[int(url.split("sgs.")[1].split("/")[0])])
+
+    monkeypatch.setattr(P["bcb"], "http_get", fake_get)
+    with store.writer() as con:
+        counts = P["bcb"].sync(con, symbols=["SGS11", "432", 21620])
+    assert counts["series/rate"] == 2 and counts["series/price"] == 1
+    assert store.read("rate", "SGS11").tolist() == [0.03]
+    assert store.read("rate", "SGS432").tolist() == [1.5]
+    assert store.read("price", "SGS21620").tolist() == [0.5]
+
+
+def test_bcb_fetch_without_any_data_is_empty(monkeypatch):
+    def down(url, **kwargs):
+        raise OSError("404")
+    monkeypatch.setattr(P["bcb"], "http_get", down)
+    assert P["bcb"].fetch(11, date(2020, 1, 1), date(2020, 2, 1)).empty
