@@ -99,10 +99,11 @@ def _commission(spec, mult: float) -> dict | None:
 
 
 def run_path(name: str, bars: pd.DataFrame, ptax: pd.Series, start, end, *, monthly: pd.DatetimeIndex | None = None, initial: float = INITIAL,
-             monthly_brl: float = MONTHLY, mult: float = 1.0, delay: int = 0, whole: bool = False, **over) -> Run:
+             monthly_brl: float = MONTHLY, mult: float = 1.0, delay: int = 0, whole: bool = False, exec_mode: str = "next_open", **over) -> Run:
     """One lump sum (and, with `monthly`, a contribution on each of those dates) held in the fund `name` from `start` to `end`.
 
-    `mult` multiplies the exchange spread, the IOF (in and out), the commission and the cost; `delay` is more sessions before the order; `whole` buys whole shares.
+    `mult` multiplies the exchange spread, the IOF (in and out), the commission and the cost; `delay` is more sessions before the order; `whole` buys whole shares;
+    `exec_mode` is the simulator's `exec` (`close` is only for the identities that compare with a close-to-close ratio).
     `over` replaces a parameter of the path (spread, cost, commission, dividend_tax, tax_rate, iof ('schedule', a rate or None), iof_return)."""
     cfg = {**PATHS[name], **{k: v for k, v in over.items() if k not in ("tax_rate", "iof", "iof_return")}}
     foreign = bool(cfg["fx"])
@@ -124,7 +125,7 @@ def run_path(name: str, bars: pd.DataFrame, ptax: pd.Series, start, end, *, mont
     div = None
     if cfg["dividends"]:
         div = pd.DataFrame({name: bars["div"].fillna(0.0)})
-    kw = dict(exec="next_open", cost=cfg["cost"] * mult, tax_rate=over.get("tax_rate", cfg["tax"]["rate"]), carry_loss=cfg["tax"]["carry_loss"], initial=usd[0],
+    kw = dict(exec=exec_mode, cost=cfg["cost"] * mult, tax_rate=over.get("tax_rate", cfg["tax"]["rate"]), carry_loss=cfg["tax"]["carry_loss"], initial=usd[0],
               fx=ptax if cfg["tax"]["fx"] else None, commission=_commission(cfg["commission"], mult), whole_shares=whole, dividends=div,
               dividend_tax=cfg["dividend_tax"], schedule=None if div is None else bars.index[bars["div"].fillna(0.0) > 0])
     contrib = None if len(dates) == 1 else pd.Series(usd[1:], index=dates[1:])

@@ -138,6 +138,14 @@ def test_the_cost_of_the_order_and_the_commission_come_out_of_the_value():
     assert cm.res.gross.commissions == pytest.approx(5.0) and C.final_brl(cm, net=False) == pytest.approx(10_000 - 5.0 * 5.0)
 
 
+def test_the_close_mode_buys_at_the_close_of_the_entry_session():
+    b = bars([100, 110, 121], opens=[90, 100, 110])
+    p = ptax([5.0] * 3)
+    close = C.run_path("B3_IVVB11", b, p, b.index[0], b.index[-1], tax_rate=0.0, cost=0.0, exec_mode="close")
+    nxt = C.run_path("B3_IVVB11", b, p, b.index[0], b.index[-1], tax_rate=0.0, cost=0.0)
+    assert C.final_brl(close) == pytest.approx(12_100) and C.final_brl(nxt) == pytest.approx(10_000 / 100 * 121)
+
+
 def test_delay_buys_one_session_later():
     b = bars([100, 100, 100, 200, 200, 200], opens=[100, 100, 100, 200, 200, 200])
     p = ptax([5.0] * 6)
