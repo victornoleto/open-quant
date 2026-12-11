@@ -2,7 +2,7 @@
 title: "I hold the S&P 500 and want more than $1 of exposure per $1: stack a diversifier or lever the S&P itself? The same-risk comparison, the break-even premium, ten Monte Carlo stress tests and the CART-F5 swap"
 slug: static-leverage/007-spy-leverage-stack-vs-letf
 date: 2026-12-11
-status: draft
+status: published
 language: en
 series: static-leverage
 asset_class: [us-etf, letf]
