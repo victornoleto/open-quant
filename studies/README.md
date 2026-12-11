@@ -36,6 +36,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [static-leverage/004 · US against ex-US stocks in rolling windows, 1970-2026: the premium as noise, and the global 60/30/10 as an applied test](static-leverage/004-ex-us-rolling-windows/REPORT.md) — published
 
+### savings-rate
+
+- [static-leverage/006 · Do you really need that much return? Contributions against returns on real history, with 2x, 3x, small-cap value, QQQ and NTSX+GDE](static-leverage/006-contributions-vs-returns/REPORT.md) — draft
+
 ## return-stacking
 
 ### return-stacking
