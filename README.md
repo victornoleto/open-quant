@@ -36,7 +36,7 @@ One module per tool, each with a `run(body)`, grouped in packages of `tools/src/
   netted exposure, traded by `sim`)
 - **optimization**: `optimizer`, `efficient_frontier`, `backtest_optimizer`, `interactive_frontier`, `walk_forward`,
   `mc_optimizer`
-- **retirement**: `montecarlo`, `lifecycle`, `withdrawal_policies`, `swr_calculator`, `sequence_risk`,
+- **retirement**: `montecarlo`, `lifecycle`, `withdrawal_policies`, `swr_calculator`, `sequence_risk`, `regimes`,
   `dynamic_withdrawal`, `dynamic_allocation_goal`, `retirement_savings`
 - **letf**: `letf_analysis`, `letf_slippage`, `letf_calculator`
 - **calculators**: `calculators`, `fund_portfolio`, `investment_fee`, `tvm`, `bond_etf`
