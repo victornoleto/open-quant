@@ -1,0 +1,1171 @@
+slug: trend-sleeve/013-gpa-olympus-vs-sma200
+kind: study
+registered: '2026-12-10'
+question: 'Does the GPA OG / Olympus of u/hillionman (a 70% GPA OG book of TQQQ, gold, AVUV, AVDV and KMLM with a volatility filter, trimmed at 40% TQQQ, plus a 30% RSI/volatility tactical
+  book) replace the published slice (SMA200 +-2% of SPY into UPRO, IEF while off; validated in studies trend-sleeve/000 to trend-sleeve/007), or any piece of it? (a) Each configuration
+  of the family, in the slice''s place in study portfolio/000''s final portfolio, under the swap rule frozen in study trend-sleeve/004; (b) the whole Olympus against the whole final
+  portfolio, which is the comparison of the draft post (45 RSST / 35 GDE / 20 slice). The post that this study answers is a DRAFT that was never published (the legacy''s `post/reddit.md`);
+  the rules come from the three public posts of u/hillionman (GPA, RSI/volatility, Olympus). The draft is the ''original post'' of the replication: its numbers are rebuilt cell by cell.'
+hypotheses:
+  H1: 'Replication of the author: at least 75% of the 9 cells of `author_claims` (the numbers u/hillionman published, each rule rebuilt in the author''s convention: no tax, the author''s
+    cost) reproduce within 1.5 percentage points of CAGR and, where the author published a drawdown, 3 points of maximum drawdown. The window is the store''s (from 1988-01-04, the first
+    session of KMLMSIM, where the author''s starts in 1986 for three cells).'
+  H2: 'Parity with the draft: at least 75% of the cells of `post_claims` (the numbers of the draft''s sections 1 to 8, rebuilt after tax with the draft''s convention) fall inside the
+    tolerances of `bars.h2` (CAGR 1.0 point, maximum drawdown 3 points, monthly Sharpe 0.05, shares of windows 10 points, calendar years 3 points, the count of gates exact).'
+  H3: 'Decision (a): none of the 16 candidates of the ruler P (the 14 rules of the family plus H3_ROTV and H4_ROTVR) replaces the base slice (SMA200 +-2% of SPY into UPRO / IEF) under
+    the swap rule frozen in study trend-sleeve/004 (P of at least 0.95 that the CAGR is above the base''s, the gates pbo, walk_forward, bootstrap and cost_stress on the daily difference
+    before tax, a maximum drawdown at most 2 points deeper), on MAIN (from 1999-12-31), after tax with the final liquidation.'
+  H4: 'Decision (b): the whole Olympus does not replace the whole final portfolio (the ruler W, MAIN, the same swap rule applied to the whole portfolio) and does not replace the 100%
+    rotation either (the legacy: P 0.76 and 0.41).'
+  H5: 'The drawdown is the robust part: the maximum drawdown of Olympus after tax on MAIN is at least 5 points shallower than the final portfolio''s, and shallower in at least 90% of
+    the rolling 10-year windows since 1988 (the legacy: 8.1 points and 94%).'
+  H6: 'One decade: the after-tax CAGR gap of Olympus minus the final portfolio is at least +3 points a year in 2000-2009 and at most 0 from 2010-01-04 to the end (the legacy: +5.8, -0.8
+    and -2.1).'
+  H7: 'The V2 filter cuts the drawdown and not the return: in the placebo (the same durations out of the market on random dates, 1,000 draws, GPA OG from 1988-01-04, the author''s convention)
+    p(max drawdown) < 0.05 and p(CAGR) >= 0.05 (the legacy: 0.045 and 0.11).'
+  H8: 'The RSI is a fit to the sample: the Spearman rank correlation of the monthly Sharpe of the 125 RSI5 cells between 1988-1999 and 1999-to-the-end is at most 0 (the legacy, the author''s
+    panel from 1986: -0.24).'
+  H9: 'Execution weighs: on RSI5 from 1999-03-10 the same-close fill earns at least 5 points a year of CAGR more than the next close (the legacy, the author''s panel: 33.4 against 23.2).'
+  H10: 'The V2 does not serve the SPY: H3_ROTV on the ruler S from 1988-01-04 to 1999-12-31 has a CAGR at least 5 points below the base''s, and its maximum drawdown from 1988 to the
+    end is deeper than the base''s (the legacy: 10.9 against 21.9; -71.1 against -59.4).'
+family: leveraged-sleeve-signal
+n_trials: 152
+n_trials_family: 138395362
+n_trials_note: '152 = 14 + 124 + 8 + 2 + 4. The family of the legacy''s `evaluate.FAMILY` (14): GPA (post 1, UGL), HMEA (no V2), GPA_REPO (25 / 18.75 x4, trim at 50%), R4, OLYMPUS, RSI5
+  (D+1) and GPA_OG at the eight calendar phases {2, 5, 8, 11, 14, 17, 20, 23} (the author''s is 11). The RSI grid (125 cells: period {10, 12, 14, 16, 18} x oversold {25, 27.5, 30, 32.5,
+  35} x overbought {75, 77.5, 80, 82.5, 85}), whose centre 14/30/80 is the family''s RSI5, adds 124. The V2 grid (9 cells: exit {0.30, 0.35, 0.40} x re-entry {0.20, 0.25, 0.30}), whose
+  centre 0.35/0.25 is GPA_OG, adds 8. The two variants of post 2 (RSI5_NOSQQQ, RSI5_FULLDIP) add 2 and the four hybrids of the legacy''s SPEC_HYBRID (H1_MIX, H2_P45V, H3_ROTV, H4_ROTVR)
+  add 4. The legacy counted 152 (family and grids) and 153 (with the hybrids); the author declares about 300 trials, so the DSR is also reported at 152, 149, 153 and 300. Not trials
+  (the convention of studies trend-sleeve/008 to trend-sleeve/012): the base; the controls (the final portfolio, ROT100 = the base on the ruler S, P40 = 40 RSST / 40 GDE / 20 slice,
+  P45X with RSSX, SPY and QQQ held); the fills (same close, next open, next close, which are execution); D+0 and D+2; costs of 2x and 3x; the windows, eras and entry dates; the rulers
+  S, P and W; the tax; the 1,000 draws of the placebo (a null, not candidates); the replication and parity passes. H2_P45V is identical to H3_ROTV on the ruler P: it is reported and
+  counts once in the ledger. No `legacy_trials` row: the runs on the author''s panel are the same configurations on other data. The author picked the rules after seeing the history,
+  so every deflated number is a floor of the honest n.'
+power:
+  p_pass_required_gates: 0.0
+  expected_sharpe: 0.5
+  note: 'oq_tools.validation.power.p_pass(years=26.9, sharpe=0.5, trials=n_trials_family): the family''s n is far above the table''s largest column (100,000), so the lookup returns 0.0
+    with no simulation: the floor, not an exact zero'
+rules:
+  GPA:
+    family: gpa
+    formula: 'Post 1 (the GPA): 20% each of TQQQ, UGL (the 2x gold), AVUV, AVDV and KMLM; trim to the target when TQQQ reaches 40% of the book, a band of +-20 points on the diversifiers,
+      a full rebalance every 24 months (phase 11); no volatility filter'
+    series: TQQQ leg, UGL chain, AVUV, AVDV, KMLM chains
+    holds_on: the five
+    holds_off: n/a (no filter)
+  HMEA:
+    family: gpa
+    formula: 'The GPA with the 1x gold (GLD) in place of UGL and no V2 filter: the author''s ''GPA OG without V2'''
+    series: TQQQ leg, GOLD chain, AVUV, AVDV, KMLM chains
+  GPA_REPO:
+    family: gpa
+    formula: 'The preset of the author''s repository: 25% TQQQ and 18.75% for each of the other four, trim at 50%, with the V2 filter'
+    series: as GPA_OG
+  R4:
+    family: tactical
+    formula: 'Post 3''s R4 book on its own: base thirds TQQQ / KMLM / gold; RSI(14) < 30 buys the dip only above the SMA200 of the QQQ and at half size (TQQQ half, KMLM and gold a quarter
+      each); the V2 refuge (KMLM / gold / IEF thirds) takes priority below; a 10-point band'
+    series: TQQQ, KMLM, GOLD, IEF legs
+  OLYMPUS:
+    family: olympus
+    formula: 70% GPA OG + 30% R4, each book with its own rule and its own columns; the mix goes back to 70 / 30 every 24 months (December of an even year)
+    series: GPA OG and R4 legs
+  RSI5:
+    family: tactical
+    formula: 'Post 2''s RSI/volatility book at 14 / 30 / 80, executed D+1 at the close in the ruler (the draft''s own fill, the next open, is the replication pass): RSI > 80 SQQQ; RSI
+      < 30 TQQQ (half size when the 20-day volatility of the QQQ is at least 35%); the V2 refuge; else the base thirds; a 10-point band'
+    series: TQQQ, SQQQ, KMLM, GOLD, IEF legs
+  GPA_OG:
+    family: gpa
+    formula: 'Post 3''s GPA OG: the GPA of GLD with the V2 filter (20-day volatility of the QQQ, annualised on 252, above 35% moves the TQQQ slice half to KMLM and half to gold until
+      it falls below 25%); the switch moves only the TQQQ slice; the trim, the band and the calendar as GPA. Registered as GPA_OG@11 (the author''s phase) and at the seven other phases
+      of the 24-month cycle'
+    series: TQQQ leg, GOLD, AVUV, AVDV, KMLM chains, the QQQSIM volatility
+  GPA_OG@{2,5,8,14,17,20,23}:
+    family: gpa
+    formula: GPA_OG with the calendar rebalance in the other seven phases of the 24-month cycle (the absolute month modulo 24)
+    n: 7
+  RSI_GRID:
+    family: grid
+    n: 124
+    formula: 'RSI5 at every period {10, 12, 14, 16, 18} x oversold {25, 27.5, 30, 32.5, 35} x overbought {75, 77.5, 80, 82.5, 85}; the centre 14/30/80 is the family''s RSI5 and counts
+      once. Two windows: 1988-01-04 to 1999-03-09 at the same close, and 1999-03-10 to the end at the next open, 10 bps, no tax (the legacy''s `replicate.rsi_grid`)'
+    series: as RSI5
+  V2_GRID:
+    family: grid
+    n: 8
+    formula: GPA_OG at exit {0.30, 0.35, 0.40} x re-entry {0.20, 0.25, 0.30}, from 1988-01-04 in the author's convention; the centre 0.35/0.25 is GPA_OG and counts once
+    series: as GPA_OG
+  RSI5_NOSQQQ:
+    family: post2
+    formula: RSI5 without the SQQQ leg (RSI > 80 holds the base)
+    n: 1
+  RSI5_FULLDIP:
+    family: post2
+    formula: RSI5 with the dip bought at full size even when the volatility is high (no half size)
+    n: 1
+  H1_MIX:
+    family: hybrid
+    formula: 50% Olympus and 50% the final portfolio in separate accounts, the mean of the two after-tax curves rebased to 1, no rebalance between them (ruler W only)
+    n: 1
+  H2_P45V:
+    family: hybrid
+    formula: 'The final portfolio with the H3 slice: on the ruler P it is the H3_ROTV and counts once in the ledger; reported'
+    n: 1
+  H3_ROTV:
+    family: hybrid
+    formula: UPRO only while the SMA200 +-2% state of SPY is on AND the V2 filter is in, else IEF; monthly rebalance
+    series: UPRO, IEF legs; SPYSIM; the QQQSIM volatility
+    n: 1
+  H4_ROTVR:
+    family: hybrid
+    formula: H3_ROTV with the refuge 50% KMLM / 50% gold in place of IEF while out
+    series: UPRO, KMLM, GOLD legs
+    n: 1
+controls: 'not counted: the base itself (SPYSIM against its SMA200 +-2%: UPRO on, IEF off; on the ruler S it is the draft''s ''100% rotation''), the final portfolio (30 RSST / 15 JPFP
+  / 35 GDE / 20 slice; the draft''s 45/35/20), ROT100 (= the base on S), P40 (40 RSST / 40 GDE / 20 slice), P45X (45 RSST / 35 RSSX / 20 slice, from RSSX), SPY and QQQ held'
+base:
+  rule: 'SPY (SPYSIM, total return) against its SMA200 with a +-2% band: UPRO on, IEF off'
+  slice: 20% of the final portfolio
+  portfolio: '30 RSST / 15 JPFP / 35 GDE / 20 slice (study portfolio/000''s FINAL, JPFP = RSST in the backtest: the draft''s 45/35/20), the slice holding the rule under test'
+passes:
+  replication: the nine claims of u/hillionman (`author_claims`) in the author's convention (no tax; GPA and GPA OG at no cost, RSI5 at 10 bps with a 10-point band, R4 and Olympus at
+    5 bps), through `core.sim` on the pre-pass target; the legacy's numbers on the store's data (QL) beside them, with no bar
+  post_parity: the draft's cells (`post_claims`, sections 1 to 8) rebuilt on the draft's windows (ending 2026-09-30) after tax with the draft's convention (the net curve less the tax
+    due for the last year, no liquidation of the unrealised gain); the Sharpe is monthly in excess of CASHX
+  slice: 'ruler S: each configuration at 100%, D+1, 5 bps, the 15% tax with the final liquidation, on MAIN and from 1988-01-04; secondary, decides nothing'
+  portfolio: 'ruler P: decision (a), the 16 candidates on MAIN'
+  whole: 'ruler W: decision (b), Olympus, GPA OG and H1_MIX (the candidate at 100%, ruler S) against the final portfolio (the base on ruler P), and Olympus against ROT100, on MAIN'
+  robustness: 'ruler P and ruler W, for Olympus, GPA OG and the candidate of the best gap: costs 2x and 3x, D+0 and D+2, the eras 2000-09 and 2010-26, the entry dates 2003-01-02, 2010-01-04
+    and 2015-01-02'
+  placebo: GPA OG from 1988-01-04 in the author's convention, the real V2 durations on 1,000 random placements (`seed`), the NAV of the pre-pass, no cost and no tax
+  phases: 'the eight calendar phases of GPA OG: minimum, median and maximum CAGR'
+  relative: '`oq_tools.core.relative` of Olympus and of the base on ruler P against SPY and against the final portfolio, with the relative summary and the telltale of 5 and 10 years'
+  legacy: 'the legacy''s own numbers (`evaluate.json`, `hybrid.json`, `replication.json`: Olympus against the F5, 3 of 6 gates, +2.82 points) cited, with no rebuild: the F5 belongs to
+    study portfolio/001'
+windows:
+  MAIN:
+    from: '1999-12-31'
+    to: end
+    note: the ruler P and the ruler W decide on MAIN, as studies trend-sleeve/003 to trend-sleeve/012
+  LONG:
+    from: '1988-01-04'
+    note: the first session of KMLMSIM (1987-12-31); the author's panel starts in 1986, the store cannot
+  E2:
+    from: '2016-11-04'
+    note: the draft's window of the RSSX version and the legacy's E2 ruler
+  DRAFT:
+    to: '2026-09-30'
+    from:
+      '1988': '1988-01-04'
+      '2000': '2000-01-03'
+      '2016': '2016-11-04'
+    note: the draft's windows end on 2026-09-30; the study's own end is the minimum of the last dates of the legs
+  rule: 'every configuration is ready on the first session of each window: the signals read the QQQSIM from 1986-01-02 (warm-up 200 sessions), the legs exist from 1987-12-31, so no window
+    starts before 1988-01-04; the book starts allocated at the first close of the window'
+  ERAS:
+    2000-09:
+    - '2000-01-01'
+    - '2009-12-31'
+    2010-26:
+    - '2010-01-01'
+    - null
+  entry_dates:
+  - '2003-01-02'
+  - '2010-01-04'
+  - '2015-01-02'
+  decades:
+    1988-89:
+    - '1988-01-04'
+    - '1989-12-31'
+    1990s:
+    - '1990-01-01'
+    - '1999-12-31'
+    2000s:
+    - '2000-01-01'
+    - '2009-12-31'
+    2010s:
+    - '2010-01-01'
+    - '2019-12-31'
+    2020-:
+    - '2020-01-01'
+    - null
+  last3: '2023-10-01'
+execution:
+  base: decided at the close of t, the book acts at the close of t+1 (D+1), earning from t+2; the path rules (trim, band, calendar) act at the close of the day they trigger, as the legacy
+  robustness:
+  - D+0 (act at the close of t)
+  - D+2
+  replication: 'the author''s own: GPA and GPA OG at the same close with the V2 state of the day before, RSI5 at the next open (the open of the LETF = the previous close x (1 + L x the
+    QQQ''s overnight gap); the diversifiers open at the previous close; before 1999-03-10 the QQQ has no real open: same close)'
+  fills: same close, next open and next close of RSI5 are execution, not trials
+costs:
+  base_bps: 5
+  stress:
+  - 2
+  - 3
+  per: side, on traded value; the replication uses the author's (0 for GPA and GPA OG, 10 bps for RSI5, 5 for R4 and Olympus)
+  er: 'the stated expense ratio of each fund before its launch is taken off the simulation: UPRO 0.91, TQQQ 0.84, IEF 0.15 (the legs of study trend-sleeve/005''s `leg_levels`); GLDSIM
+    at 0.40, UGL''s GLDSIM at L=2 E=0.95, KMLMSIM at 0.90, SQQQ''s QQQSIM at L=-3 E=0.95, AVUV''s VBRSIM at 0.25 and AVDV''s VXUSSIM at 0.36 (the chains of `datasets`)'
+tax:
+  rate: 0.15
+  convention: Brazilian Law 14,754 as studies trend-sleeve/003 to trend-sleeve/011 model it, in USD, with the final liquidation (the deferred-sale convention of trend-sleeve/003)
+  replication: no tax (the author's)
+  post_parity: 'the draft''s convention: the net curve less the tax due on the last year''s realised gain, with no liquidation of the unrealised gain'
+decision_rule:
+  swap_only_if: A rule replaces the base slice only if, in ruler P from the first session it decides, after tax with the final liquidation, (i) P(CAGR above the base's) is at least 0.95
+    (paired stationary bootstrap of the monthly log-return difference), (ii) the gates pbo, walk_forward, bootstrap and cost_stress pass on the curve of the daily log-return difference
+    against the base before tax (the DSR is reported and is not required), and (iii) its maximum drawdown is not more than 2 points deeper than the base's. Otherwise the base stays.
+  thresholds:
+    p_cagr_min: 0.95
+    mdd_worse_max: 0.02
+    gates:
+    - pbo
+    - walk_forward
+    - bootstrap
+    - cost_stress
+  recommended_if_none: base
+  gates_computed_for: clauses (i) and (iii) decide first; the seven gates are computed for every candidate that passes both and for the candidate with the best gap on ruler P, whatever
+    happens to (i) and (iii); on ruler W they are computed for Olympus, GPA OG and H1_MIX
+  gates: the seven gates of `oq_tools.validation.gates.run_gates` with this study's `validation` block, on the daily log-return difference against the base before tax (5 bps); the PBO
+    over the base and the 16 candidates on MAIN (CSCV, 16 blocks)
+  applied_on: 'ruler P (decision a: the 16 candidates against the base, MAIN) and ruler W (decision b: the candidate at 100% on ruler S against the final portfolio, MAIN); the same three
+    clauses, the same order of computation'
+tests:
+  difference: monthly log-return of the rule's after-tax curve less the base's; the gap in CAGR is exp(12 x the mean) - 1
+  bootstrap:
+    paths: 5000
+    mean_block_months: 12
+    kind: paired stationary bootstrap of the monthly difference, probability that the rule ends ahead
+  spa:
+    paths: 5000
+    mean_block_days: 21
+    kind: Hansen SPA, `oq_tools.validation.spa.reality_check`, on the 16 daily differences of the pre-tax curves in P on MAIN
+  pbo:
+    blocks: 16
+    kind: CSCV over the daily returns before tax, the base and the 16 candidates on MAIN
+  placebo:
+    draws: 1000
+    kind: the real V2 durations out of the market, permuted and placed at random in the window (the legacy's `replicate.placebo`); p = the share of draws at least as good as the real
+      filter
+  rsi_rank: Spearman correlation of the monthly Sharpe of the 125 cells between the two windows of the grid
+integrity:
+  FINAL_base_is_015:
+    study: portfolio/000-return-stacking-final-portfolio
+    cagr_key: portfolio.FINAL.headline_net.cagr
+    mdd_key: portfolio.FINAL.headline_net.max_drawdown
+    tolerance: 1.0e-06
+    note: the base in P on MAIN equals the final portfolio of study portfolio/000
+  S_base_is_017:
+    study: trend-sleeve/001-sleeve-verification
+    cagr_key: slice.SLICE_IEF.net.cagr
+    tolerance: 1.0e-06
+    note: the base alone on ruler S, MAIN, UPRO / IEF equals study trend-sleeve/001's slice
+  prepass_is_sim:
+    tolerance: 1.0e-09
+    rules:
+    - OLYMPUS
+    - GPA_OG
+    - R4
+    note: '`core.sim` with no cost and no tax on the sampled target reproduces the NAV of the price-only pre-pass (relative error), on MAIN; tests/test_rules.py checks it on synthetic
+      data for six rules'
+  weights_sum: every target row of every rule sums to 1, to 1e-9
+  no_look_ahead: the target of a book at t does not change when the inputs are cut at t (tests/test_rules.py on synthetic data; run.py repeats it on the market data for 12 random cuts
+    of OLYMPUS, GPA_OG and RSI5)
+  counts: 152 configurations and the group counts of `rules.COUNTS`, asserted in `cells()`
+author_claims:
+  tolerance:
+    cagr: 0.015
+    mdd: 0.03
+  posts:
+    post1_gpa: https://www.reddit.com/r/LETFs/comments/1uvpq3z/final_sortino_ratio_of_122_strategy_portfolio/
+    post2_rsi_vol: https://www.reddit.com/r/LETFs/comments/1xqq0ok/27_cagr_27_max_dd_tqqqsqqq_based_strategy_please/
+    post3_og_olympus: https://www.reddit.com/r/LETFs/comments/1xtmzc8/1775_cagr_since_1986_strategy_that_combines_both/
+  cells:
+  - id: gpa_post1_ugl
+    rule: GPA
+    window:
+    - '1995-01-03'
+    - '2026-07-10'
+    fill: close
+    cost_bps: 0
+    published:
+      cagr: 0.2057
+      mdd: -0.453
+    legacy_ql:
+      cagr: 0.2046
+      mdd: -0.439
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:20; sources/posts/1uvpq3z
+  - id: rsi_vol_next_open
+    rule: RSI5
+    window:
+    - '1999-03-10'
+    - null
+    fill: open
+    cost_bps: 10
+    published:
+      cagr: 0.277
+      mdd: -0.275
+    legacy_ql:
+      cagr: 0.284
+      mdd: -0.276
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:21; sources/posts/1xqq0ok
+  - id: rsi_vol_next_close
+    rule: RSI5
+    window:
+    - '1999-03-10'
+    - null
+    fill: close
+    cost_bps: 10
+    published:
+      cagr: 0.207
+    legacy_ql:
+      cagr: 0.2168
+      mdd: -0.383
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:22; sources/posts/1xqq0ok
+  - id: rsi_vol_no_sqqq
+    rule: RSI5_NOSQQQ
+    window:
+    - '1999-03-10'
+    - null
+    fill: open
+    cost_bps: 10
+    published:
+      cagr: 0.252
+    legacy_ql:
+      cagr: 0.2592
+      mdd: -0.276
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:23; sources/posts/1xqq0ok
+  - id: rsi_vol_full_dip
+    rule: RSI5_FULLDIP
+    window:
+    - '1999-03-10'
+    - null
+    fill: open
+    cost_bps: 10
+    published:
+      cagr: 0.294
+      mdd: -0.45
+    legacy_ql:
+      cagr: 0.2943
+      mdd: -0.454
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:24; sources/posts/1xqq0ok
+  - id: gpa_og
+    rule: GPA_OG
+    window:
+    - '1988-01-04'
+    - null
+    fill: close
+    cost_bps: 0
+    published:
+      cagr: 0.1775
+      mdd: -0.361
+    legacy_ql:
+      cagr: 0.1703
+      mdd: -0.347
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:25; sources/posts/1xtmzc8 (the author's window starts in 1986)
+  - id: gpa_og_no_v2
+    rule: HMEA
+    window:
+    - '1988-01-04'
+    - null
+    fill: close
+    cost_bps: 0
+    published:
+      cagr: 0.184
+      mdd: -0.466
+    legacy_ql:
+      cagr: 0.1772
+      mdd: -0.406
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:26; sources/posts/1xtmzc8
+  - id: olympus_minus_gpa_og
+    rule: OLYMPUS
+    window:
+    - '1988-01-04'
+    - null
+    fill: close
+    cost_bps: 5
+    published:
+      cagr_minus_gpa_og: 0.009
+    legacy_ql:
+      cagr_minus_gpa_og: 0.0064
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:27; sources/posts/1xtmzc8
+  - id: gpa_repo_preset
+    rule: GPA_REPO
+    window:
+    - '1988-01-04'
+    - '2024-03-28'
+    fill: close
+    cost_bps: 0
+    published:
+      cagr: 0.193
+      mdd: -0.38
+    legacy_ql:
+      cagr: 0.1893
+      mdd: -0.377
+    source: quantlab studies/etf/hillionman-gpa-olympus/src/replicate.py:28; the author's repository, commit 2c18476
+  panel_note: 'the legacy''s AUT column (the author''s own data panel) is cited, not rebuilt: the panel is a loose file of a third party and does not enter the store'
+post_claims:
+  tolerance:
+    cagr: 0.01
+    mdd: 0.03
+    sharpe: 0.05
+    share_pp: 10
+    calendar_year_pp: 3
+    gates: 0
+  draft: quantlab studies/etf/hillionman-gpa-olympus/post/reddit.md
+  draft_published: false
+  convention: after tax = the net curve less the tax due on the last year's realised gain (no liquidation of the unrealised gain), the draft's legacy convention; Sharpe = monthly in
+    excess of CASHX; the windows end on 2026-09-30; decades, trailing windows and calendar years are cuts of the single path that starts on 1988-01-04; the final portfolio of 1988 is
+    `long_funds(px, '1987-12-31', None, 1.0)` of study portfolio/000 (RSST = SPY + KMLM / DBMF - cash), the one of 2000 and 2016 the fund frame of the ruler P
+  s1_full_period:
+    line: 37-45
+    windows:
+      '1988': '1988-01-04'
+      '2000': '2000-01-03'
+      '2016': '2016-11-04'
+    cells:
+      OLYMPUS:
+        '1988':
+          after: 0.161
+          pre: 0.178
+          mdd: -0.32
+          sharpe: 0.79
+        '2000':
+          after: 0.154
+          pre: 0.17
+          mdd: -0.32
+          sharpe: 0.86
+        '2016':
+          after: 0.201
+          pre: 0.221
+          mdd: -0.21
+          sharpe: 1.04
+      ROT100:
+        '1988':
+          after: 0.177
+          pre: 0.2
+          mdd: -0.59
+          sharpe: 0.57
+        '2000':
+          after: 0.161
+          pre: 0.185
+          mdd: -0.58
+          sharpe: 0.59
+        '2016':
+          after: 0.241
+          pre: 0.269
+          mdd: -0.58
+          sharpe: 0.67
+      FINAL:
+        '1988':
+          after: 0.157
+          pre: 0.17
+          mdd: -0.41
+          sharpe: 0.74
+        '2000':
+          after: 0.143
+          pre: 0.155
+          mdd: -0.4
+          sharpe: 0.72
+        '2016':
+          after: 0.22
+          pre: 0.235
+          mdd: -0.34
+          sharpe: 0.96
+      P40:
+        '1988':
+          after: 0.155
+          pre: 0.168
+          mdd: -0.41
+          sharpe: 0.73
+        '2000':
+          after: 0.144
+          pre: 0.156
+          mdd: -0.41
+          sharpe: 0.73
+        '2016':
+          after: 0.222
+          pre: 0.237
+          mdd: -0.34
+          sharpe: 0.97
+      P45X:
+        '2016':
+          after: 0.261
+          pre: 0.279
+          mdd: -0.37
+          sharpe: 1.01
+      GPA_OG:
+        '1988':
+          after: 0.157
+          pre: 0.172
+          mdd: -0.35
+          sharpe: 0.77
+        '2000':
+          after: 0.151
+          pre: 0.164
+          mdd: -0.35
+          sharpe: 0.84
+      SPY:
+        '1988':
+          after: 0.113
+          mdd: -0.55
+          sharpe: 0.61
+        '2000':
+          after: 0.083
+          mdd: -0.55
+          sharpe: 0.49
+        '2016':
+          after: 0.158
+          mdd: -0.34
+          sharpe: 0.85
+    note: cell = after-tax CAGR, pre-tax CAGR, maximum drawdown, monthly Sharpe; SPY untaxed
+  s2_decades:
+    line: 64-68
+    cells:
+      OLYMPUS:
+        1988-89:
+          cagr: 0.161
+          mdd: -0.13
+        1990s:
+          cagr: 0.18
+          mdd: -0.22
+        2000s:
+          cagr: 0.127
+          mdd: -0.32
+        2010s:
+          cagr: 0.15
+          mdd: -0.2
+        2020-:
+          cagr: 0.202
+          mdd: -0.21
+      ROT100:
+        1988-89:
+          cagr: 0.332
+          mdd: -0.23
+        1990s:
+          cagr: 0.197
+          mdd: -0.5
+        2000s:
+          cagr: 0.082
+          mdd: -0.48
+        2010s:
+          cagr: 0.215
+          mdd: -0.53
+        2020-:
+          cagr: 0.198
+          mdd: -0.58
+      FINAL:
+        1988-89:
+          cagr: 0.245
+          mdd: -0.11
+        1990s:
+          cagr: 0.186
+          mdd: -0.24
+        2000s:
+          cagr: 0.07
+          mdd: -0.41
+        2010s:
+          cagr: 0.158
+          mdd: -0.27
+        2020-:
+          cagr: 0.223
+          mdd: -0.34
+    gap_pp:
+      1988-89:
+        olympus_minus_final: -8.3
+        olympus_minus_rot100: -17.1
+      1990s:
+        olympus_minus_final: -0.6
+        olympus_minus_rot100: -1.7
+      2000s:
+        olympus_minus_final: 5.8
+        olympus_minus_rot100: 4.5
+      2010s:
+        olympus_minus_final: -0.8
+        olympus_minus_rot100: -6.5
+      2020-:
+        olympus_minus_final: -2.1
+        olympus_minus_rot100: 0.4
+  s3_trailing:
+    line: 78-85
+    cells:
+      '1':
+        OLYMPUS:
+          cagr: 0.228
+          mdd: -0.12
+        ROT100:
+          cagr: 0.015
+          mdd: -0.29
+        FINAL:
+          cagr: 0.203
+          mdd: -0.18
+      '3':
+        OLYMPUS:
+          cagr: 0.246
+          mdd: -0.2
+        ROT100:
+          cagr: 0.326
+          mdd: -0.29
+        FINAL:
+          cagr: 0.319
+          mdd: -0.24
+      '5':
+        OLYMPUS:
+          cagr: 0.177
+          mdd: -0.21
+        ROT100:
+          cagr: 0.112
+          mdd: -0.58
+        FINAL:
+          cagr: 0.19
+          mdd: -0.24
+      '10':
+        OLYMPUS:
+          cagr: 0.189
+          mdd: -0.21
+        ROT100:
+          cagr: 0.224
+          mdd: -0.58
+        FINAL:
+          cagr: 0.205
+          mdd: -0.34
+      '15':
+        OLYMPUS:
+          cagr: 0.179
+          mdd: -0.21
+        ROT100:
+          cagr: 0.223
+          mdd: -0.58
+        FINAL:
+          cagr: 0.19
+          mdd: -0.34
+      '20':
+        OLYMPUS:
+          cagr: 0.163
+          mdd: -0.32
+        ROT100:
+          cagr: 0.193
+          mdd: -0.58
+        FINAL:
+          cagr: 0.167
+          mdd: -0.41
+      '25':
+        OLYMPUS:
+          cagr: 0.165
+          mdd: -0.32
+        ROT100:
+          cagr: 0.183
+          mdd: -0.58
+        FINAL:
+          cagr: 0.163
+          mdd: -0.41
+      '30':
+        OLYMPUS:
+          cagr: 0.165
+          mdd: -0.32
+        ROT100:
+          cagr: 0.173
+          mdd: -0.59
+        FINAL:
+          cagr: 0.153
+          mdd: -0.41
+  s4_rolling:
+    line: 97-102
+    cells:
+      '1':
+        olympus_beats_final_cagr_pct: 48
+        olympus_smaller_dd_vs_final_pct: 64
+        olympus_beats_rot100_cagr_pct: 45
+        olympus_smaller_dd_vs_rot100_pct: 96
+      '3':
+        olympus_beats_final_cagr_pct: 55
+        olympus_smaller_dd_vs_final_pct: 69
+        olympus_beats_rot100_cagr_pct: 50
+        olympus_smaller_dd_vs_rot100_pct: 100
+      '5':
+        olympus_beats_final_cagr_pct: 54
+        olympus_smaller_dd_vs_final_pct: 79
+        olympus_beats_rot100_cagr_pct: 50
+        olympus_smaller_dd_vs_rot100_pct: 100
+      '10':
+        olympus_beats_final_cagr_pct: 69
+        olympus_smaller_dd_vs_final_pct: 94
+        olympus_beats_rot100_cagr_pct: 31
+        olympus_smaller_dd_vs_rot100_pct: 100
+      '15':
+        olympus_beats_final_cagr_pct: 81
+        olympus_smaller_dd_vs_final_pct: 100
+        olympus_beats_rot100_cagr_pct: 29
+        olympus_smaller_dd_vs_rot100_pct: 100
+      '20':
+        olympus_beats_final_cagr_pct: 89
+        olympus_smaller_dd_vs_final_pct: 100
+        olympus_beats_rot100_cagr_pct: 33
+        olympus_smaller_dd_vs_rot100_pct: 100
+    start_date_5y_vs_final_pct:
+      line: 108
+      1988-89: 58
+      1990s: 52
+      2000s: 76
+      2010s: 42
+      2020-21: 0
+  s5_calendar:
+    line: '116'
+    olympus_beats_final_years: 21
+    olympus_beats_rot100_years: 19
+    years: 39
+    appendix: 170-210
+    appendix_years:
+      line: 170-210
+      columns:
+      - OLYMPUS
+      - ROT100
+      - FINAL
+      - SPY
+      years:
+        '1988':
+        - 0.079
+        - 0.031
+        - 0.076
+        - 0.12300000000000001
+        '1989':
+        - 0.247
+        - 0.7140000000000001
+        - 0.435
+        - 0.314
+        '1990':
+        - -0.068
+        - -0.431
+        - -0.091
+        - -0.033
+        '1991':
+        - 0.507
+        - 0.74
+        - 0.289
+        - 0.302
+        '1992':
+        - -0.02
+        - 0.08800000000000001
+        - 0.015
+        - 0.075
+        '1993':
+        - 0.198
+        - 0.182
+        - 0.21899999999999997
+        - 0.096
+        '1994':
+        - 0.011000000000000001
+        - -0.207
+        - -0.005
+        - 0.004
+        '1995':
+        - 0.361
+        - 1.046
+        - 0.531
+        - 0.38
+        '1996':
+        - 0.21
+        - 0.525
+        - 0.29600000000000004
+        - 0.226
+        '1997':
+        - 0.12300000000000001
+        - 0.8290000000000001
+        - 0.317
+        - 0.335
+        '1998':
+        - 0.28800000000000003
+        - 0.17800000000000002
+        - 0.341
+        - 0.287
+        '1999':
+        - 0.321
+        - -0.10800000000000001
+        - 0.092
+        - 0.204
+        '2000':
+        - 0.026000000000000002
+        - -0.275
+        - -0.139
+        - -0.09699999999999999
+        '2001':
+        - 0.002
+        - 0.065
+        - -0.095
+        - -0.11800000000000001
+        '2002':
+        - 0.047
+        - -0.028999999999999998
+        - -0.013999999999999999
+        - -0.21600000000000003
+        '2003':
+        - 0.62
+        - 0.9520000000000001
+        - 0.531
+        - 0.282
+        '2004':
+        - 0.152
+        - 0.036000000000000004
+        - 0.105
+        - 0.107
+        '2005':
+        - 0.076
+        - -0.032
+        - 0.057999999999999996
+        - 0.048
+        '2006':
+        - 0.132
+        - 0.20600000000000002
+        - 0.235
+        - 0.158
+        '2007':
+        - 0.163
+        - -0.16699999999999998
+        - 0.08800000000000001
+        - 0.051
+        '2008':
+        - -0.152
+        - 0.009000000000000001
+        - -0.21600000000000003
+        - -0.368
+        '2009':
+        - 0.375
+        - 0.483
+        - 0.35700000000000004
+        - 0.264
+        '2010':
+        - 0.325
+        - 0.354
+        - 0.348
+        - 0.151
+        '2011':
+        - -0.071
+        - -0.132
+        - -0.018000000000000002
+        - 0.019
+        '2012':
+        - 0.147
+        - 0.35600000000000004
+        - 0.183
+        - 0.16
+        '2013':
+        - 0.32299999999999995
+        - 1.173
+        - 0.315
+        - 0.32299999999999995
+        '2014':
+        - 0.201
+        - 0.38
+        - 0.251
+        - 0.135
+        '2015':
+        - 0.022000000000000002
+        - -0.285
+        - -0.085
+        - 0.013000000000000001
+        '2016':
+        - 0.042
+        - 0.021
+        - 0.094
+        - 0.12
+        '2017':
+        - 0.312
+        - 0.7140000000000001
+        - 0.345
+        - 0.217
+        '2018':
+        - 0.026000000000000002
+        - -0.16699999999999998
+        - -0.121
+        - -0.046
+        '2019':
+        - 0.258
+        - 0.40299999999999997
+        - 0.42100000000000004
+        - 0.312
+        '2020':
+        - 0.375
+        - 0.355
+        - 0.337
+        - 0.184
+        '2021':
+        - 0.231
+        - 0.9670000000000001
+        - 0.41100000000000003
+        - 0.287
+        '2022':
+        - -0.163
+        - -0.49200000000000005
+        - -0.179
+        - -0.182
+        '2023':
+        - 0.48100000000000004
+        - 0.278
+        - 0.23800000000000002
+        - 0.262
+        '2024':
+        - 0.212
+        - 0.634
+        - 0.349
+        - 0.249
+        '2025':
+        - 0.175
+        - 0.225
+        - 0.36200000000000004
+        - 0.177
+        '2026':
+        - 0.16
+        - -0.025
+        - 0.105
+        - 0.127
+      note: 2026 runs to 2026-09-30; 1988 starts on 1988-01-04; SPY is buy and hold, untaxed
+  s7_gates:
+    line: 132-139
+    window: 2000-01-03 to 2026-09-30, after tax, against the 45/35/20 and the 100% rotation
+    vs_final:
+      avg_gap_pp: 1.1
+      bootstrap_ahead_pct: 76
+      pbo: 0.16
+      dsr_p_n149: 0.98
+      walk_forward_positive_of_8: 5
+      ci999_low_pp: -3.3
+      cost_2x_pp: 1.1
+      cost_3x_pp: 1.0
+      e2_gap_pp: -1.3
+      last3_pct: -15.7
+      gates_passed: 2
+    vs_rot100:
+      avg_gap_pp: -0.9
+      bootstrap_ahead_pct: 41
+      pbo: 0.41
+      dsr_p_n149: 1.0
+      walk_forward_positive_of_8: 5
+      ci999_low_pp: -14.5
+      cost_2x_pp: -0.8
+      cost_3x_pp: -0.7
+      e2_gap_pp: -1.8
+      last3_pct: -17.0
+      gates_passed: 1
+    gate_parameters: 'the legacy''s evaluate.py: monthly log difference, 5,000 stationary-bootstrap paths of mean block 12, CSCV in 16 blocks over 15 variants, walk-forward in 8 blocks,
+      99.9% interval, costs 10 and 15 bps, the E2 window and the last 3 years from 2023-10-01'
+  s8_my_data:
+    line: 145-150
+    cells:
+      gpa_post1_ugl:
+        cagr: 0.205
+        mdd: -0.439
+      rsi_vol_next_open:
+        cagr: 0.284
+        mdd: -0.276
+      gpa_og:
+        cagr: 0.17
+        mdd: -0.347
+        sharpe: 0.85
+      gpa_og_no_v2:
+        cagr: 0.177
+        mdd: -0.406
+bars:
+  h1:
+    cells_share_min: 0.75
+    cagr_tol: 0.015
+    mdd_tol: 0.03
+  h2:
+    cells_share_min: 0.75
+    cagr_tol: 0.01
+    mdd_tol: 0.03
+    sharpe_tol: 0.05
+    share_tol_pp: 10
+    calendar_year_tol_pp: 3
+    gates_exact: true
+  h3:
+    ruler: P
+    window: MAIN
+    candidates: 16
+    swaps_max: 0
+  h4:
+    ruler: W
+    window: MAIN
+    swaps_max: 0
+    against:
+    - FINAL
+    - ROT100
+  h5:
+    mdd_gain_min: 0.05
+    rolling10_share_min: 0.9
+  h6:
+    gap_2000s_min: 0.03
+    gap_2010_end_max: 0.0
+  h7:
+    p_mdd_max: 0.05
+    p_cagr_min: 0.05
+  h8:
+    rank_corr_max: 0.0
+  h9:
+    same_close_minus_next_close_min: 0.05
+  h10:
+    cagr_gap_max: -0.05
+    mdd_deeper: true
+  tolerance_identity: 1.0e-06
+legacy_numbers:
+  h1:
+    source: quantlab studies/etf/hillionman-gpa-olympus/results/replication.json (q1.*.QL) and src/replicate.py:19-29
+    note: see author_claims.cells[].legacy_ql
+  h3_h4:
+    olympus_vs_f5_pp: 2.82
+    olympus_vs_f5_gates: 3 of 6
+    h3_rotv_vs_p45: 2 of 6 (+3.99)
+    h4_rotvr_vs_p45: 4 of 6 (+4.71, P 0.93, walk-forward 7 of 8)
+    p_vs_final: 0.76
+    p_vs_rot100: 0.41
+    source: quantlab studies/etf/hillionman-gpa-olympus/REPORT.md:170-171; post/reddit.md:132
+  h5:
+    mdd_gain_pp: 8.1
+    rolling10_smaller_dd: 0.94
+    source: quantlab studies/etf/hillionman-gpa-olympus/post/reddit.md:39,41,100
+  h6:
+    gap_2000s: 5.8
+    gap_2010s: -0.8
+    gap_2020_: -2.1
+    source: quantlab studies/etf/hillionman-gpa-olympus/post/reddit.md:66-68
+  h7:
+    p_mdd: 0.045
+    p_cagr: 0.113
+    source: 'quantlab studies/etf/hillionman-gpa-olympus/results/replication.json: q2.v2_placebo.QL'
+  h8:
+    rank_corr: -0.242
+    n: 125
+    source: 'quantlab studies/etf/hillionman-gpa-olympus/results/replication.json: q2.rsi_grid (the author''s panel from 1986)'
+  h9:
+    same_close: 0.3345
+    open: 0.2989
+    next_close: 0.2324
+    source: 'quantlab studies/etf/hillionman-gpa-olympus/results/replication.json: bestfolio.AUT.rsi5_fills'
+  h10:
+    h3_rotv_cagr_1988_99: 0.109
+    rot100_cagr_1988_99: 0.219
+    h3_rotv_mdd: -0.711
+    rot100_mdd: -0.594
+    source: quantlab studies/etf/hillionman-gpa-olympus/REPORT.md:170,174
+validation:
+  pbo: {}
+  dsr:
+    family: leveraged-sleeve-signal
+    ledger_rows: 59
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  rulers:
+  - P
+  - W
+  dsr_also_at_n:
+  - 152
+  - 149
+  - 153
+  - 300
+  series: the daily difference curve against the base before tax with 5 bps, as studies trend-sleeve/004 to trend-sleeve/012
+seed: 0
+placebo_seed: 11
+benchmark: the base slice (SMA200 +-2% of SPY into UPRO / IEF) in the final portfolio for decision (a); the final portfolio for decision (b); SPY and QQQ held in the relative lens
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception) and store.bars (QQQ from yfinance for the overnight gap); DFSVX and DISVX
+    were synced for this study with `oq-data sync yfinance --symbols DFSVX` and then DISVX (no key)
+  chains:
+    TQQQ, UPRO, IEF: '`leg_levels` of study trend-sleeve/005 (the real fund from its launch on its simulation less the stated expense ratio before it), as studies trend-sleeve/005 to
+      trend-sleeve/012'
+    GOLD: GLD?FROM=2004-11-18&PRIOR=(GLDSIM?E=0.4)
+    UGL: UGL?FROM=2008-12-03&PRIOR=(GLDSIM?L=2&E=0.95)
+    KMLM: KMLM?FROM=2020-12-02&PRIOR=(KMLMSIM?E=0.9)
+    SQQQ: SQQQ?FROM=2010-02-11&PRIOR=(QQQSIM?L=-3&E=0.95)
+    AVUV: AVUV?FROM=2019-09-26&PRIOR=(DFSVX?FROM=1993-03-01&PRIOR=(VBRSIM?E=0.25))
+    AVDV: AVDV?FROM=2019-09-26&PRIOR=(DISVX?FROM=1995-01-03&PRIOR=(VXUSSIM?E=0.36))
+    SPY, QQQ: SPYSIM and QQQSIM, bought and held, no tax in the draft's rows
+  veasim_replaced: 'the legacy''s VEASIM (developed ex-US before DISVX, 1995) does not exist in the store: the VXUSSIM (all ex-US, with the emerging markets and Canada, from 1969) takes
+    its place before 1995-01-03'
+  history:
+    DFSVX:
+      first: '1993-02-26'
+      last: '2026-12-09'
+      rows: 8505
+    DISVX:
+      first: '1994-12-29'
+      last: '2026-12-09'
+      rows: 8040
+    GOLD chain:
+      first: '1968-04-01'
+      last: '2026-11-27'
+    UGL chain:
+      first: '1968-04-01'
+      last: '2026-11-27'
+    KMLM chain:
+      first: '1987-12-31'
+      last: '2026-11-27'
+    SQQQ chain:
+      first: '1986-01-02'
+      last: '2026-11-27'
+    AVUV chain:
+      first: '1926-07-01'
+      last: '2026-11-27'
+    AVDV chain:
+      first: '1969-12-31'
+      last: '2026-11-27'
+    QQQSIM:
+      first: '1986-01-02'
+      last: '2026-11-27'
+    QQQ real bars (open):
+      first: '1999-03-10'
+      last: '2026-11-27'
+    DBMFSIM:
+      first: '2000-01-03'
+      last: '2026-11-27'
+    KMLMSIM:
+      first: '1987-12-31'
+      last: '2026-11-30'
+  end: '2026-11-27'
+  end_rule: the study's end is the minimum of the last dates of the legs; a leg that ends up to 30 days earlier is carried forward flat and declared (study trend-sleeve/012's rule)
+  slice_comes_from: studies return-stacking/004, portfolio/000, trend-sleeve/001 to trend-sleeve/007, loaded from their files, never copied and never edited
+  tickers:
+  - SPYSIM
+  - QQQSIM
+  - TQQQSIM
+  - UPROSIM
+  - CASHX
+  - IEFSIM
+  - KMLMSIM
+  - DBMFSIM
+  - GLDSIM
+  - VBRSIM
+  - VXUSSIM
+  - GDE
+  - GDESIM
+  - DFSVX
+  - DISVX
+  - GLD?FROM=2004-11-18&PRIOR=(GLDSIM?E=0.4)
+  - UGL?FROM=2008-12-03&PRIOR=(GLDSIM?L=2&E=0.95)
+  - KMLM?FROM=2020-12-02&PRIOR=(KMLMSIM?E=0.9)
+  - SQQQ?FROM=2010-02-11&PRIOR=(QQQSIM?L=-3&E=0.95)
+  - AVUV?FROM=2019-09-26&PRIOR=(DFSVX?FROM=1993-03-01&PRIOR=(VBRSIM?E=0.25))
+  - AVDV?FROM=2019-09-26&PRIOR=(DISVX?FROM=1995-01-03&PRIOR=(VXUSSIM?E=0.36))
+  tickers_of_the_ruler: plus the tickers of the metas of trend-sleeve/004, /005 and /007 (what `leg_levels` and the funds of portfolio/000 read), as study trend-sleeve/012
+origin_post:
+  kind: draft
+  draft: true
+  published: false
+  path: quantlab studies/etf/hillionman-gpa-olympus/post/reddit.md
+  note: a draft that the study's owner never published; its images do not exist in the legacy (only post/reddit.md). It is the 'original post' of the replication
+  sources:
+    post1_gpa: https://www.reddit.com/r/LETFs/comments/1uvpq3z/final_sortino_ratio_of_122_strategy_portfolio/
+    post2_rsi_vol: https://www.reddit.com/r/LETFs/comments/1xqq0ok/27_cagr_27_max_dd_tqqqsqqq_based_strategy_please/
+    post3_og_olympus: https://www.reddit.com/r/LETFs/comments/1xtmzc8/1775_cagr_since_1986_strategy_that_combines_both/
+legacy_paths:
+- quantlab studies/etf/hillionman-gpa-olympus (SPEC.md, SPEC_HYBRID.md, REPORT.md, RELATORIO.md, post/reddit.md, sources/posts.md, src/{rules,strategies,replicate,evaluate,periods,hybrid,data,fees,sim}.py,
+  results/*.json)
+not_rebuilt:
+- 'The author''s own data panel (AUT): a loose file of a third party; its columns are cited from the legacy, not rebuilt'
+- 'The F5 comparison of the legacy''s Q3 (Olympus against the F5, +2.82 points, 3 of 6 gates): cited; the F5 belongs to study portfolio/001'
+- 'The BestFolio checks of the legacy (the 1987-10-19 day, the 1987-1994 split, the GLD variant of post 1): not rebuilt'
+- 'The author''s 0.1% fee on each V2 switch of the GPA: ignored in the replication (46 switches on 20% of the book, under 0.01 point a year)'
+series: trend-sleeve
