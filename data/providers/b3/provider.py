@@ -50,7 +50,7 @@ def datasets() -> list[str]:
 def read_year(payload: bytes) -> pd.DataFrame:
     """One COTAHIST zip → cash-market daily bars (`symbol, d, o, h, l, c, v`)."""
     with ZipFile(io.BytesIO(payload)) as zf:
-        text = zf.read(next(n for n in zf.namelist() if n.upper().endswith((".TXT", ".CSV"))))
+        text = zf.read(next(n for n in zf.namelist() if n.upper().startswith("COTAHIST")))   # COTAHIST.A1998, _A2001…
     df = pd.read_fwf(io.BytesIO(text), colspecs=COLSPECS, names=NAMES, dtype=str, encoding="latin1")
     df = df[(df["record_type"] == "01") & (df["market_type"] == "010")].copy()
     df["symbol"] = df["symbol"].str.strip()

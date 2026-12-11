@@ -23,10 +23,10 @@ def cotahist_line(symbol, close, quote_factor="0000001", market="010"):
     return "".join(rec)
 
 
-def cotahist_zip(lines):
+def cotahist_zip(lines, member="COTAHIST_A2024.TXT"):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("COTAHIST_A2024.TXT", "\n".join(lines))
+        z.writestr(member, "\n".join(lines))
     return buf.getvalue()
 
 
@@ -34,6 +34,11 @@ def test_read_year_divides_the_quote_factor_out():
     frame = b3.read_year(cotahist_zip([cotahist_line("OLD3", 723, "0001000"), cotahist_line("NEW3", 723),
                                        cotahist_line("BLK3", 723, "       ")]))
     assert frame.set_index("symbol").c.to_dict() == pytest.approx({"OLD3": 0.00723, "NEW3": 7.23, "BLK3": 7.23})
+
+
+@pytest.mark.parametrize("member", ["COTAHIST.A1998", "COTAHIST_A2001", "COTAHIST_A2024.TXT"])
+def test_read_year_accepts_every_member_name_of_the_archive(member):
+    assert len(b3.read_year(cotahist_zip([cotahist_line("OLD3", 723)], member))) == 1
 
 
 def company(code, name):
