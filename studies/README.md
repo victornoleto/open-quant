@@ -115,3 +115,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [brazil/000 · Measured in reais, the 70/30 portfolio's worst drawdown is -25.7% against -31.9% in dollars and its IRR 29.6% against 23.9%; a bucket of IMA-B 5 costs 1.8 points of IRR and removes 2.5 points of drawdown per 10 points, ties with IMA-B and beats Treasuries (IEF, ZROZ) by 1.3 to 1.5 points of IRR and 9 to 13 points of drawdown, but it fails the deflated-Sharpe gate at the family's n of 3,021](brazil/000-brazilian-investor-brl/REPORT.md) — published
 - [brazil/001 · From Brazil, the S&P 500 in reais returns 19.6% a year through IVVB11, 19.7% through VOO on the Inter global account, 19.9% through VOO on Interactive Brokers and 20.2% through the Irish CSPX; the post's IVVB11 win was VOO's missing dividends, the 30% withholding costs R$ 6,671 against R$ 1,427 for spread and IOF, and the edge of the cheap paths passes only 2 of 5 gates](brazil/001-ivvb11-vs-voo/REPORT.md) — draft
+
+### geography
+
+- [brazil/002 · Adding 20% of Brazil to the United States lowers the chance of a losing five-year stretch from 5.9% to 0.2% in dollars and adds 0.5 points a year over 2000-2026, but it wins only 35% of the ten-year races, the gain is the yearly rebalance, in reais the best mix is 50% EWZ and since 2015 it costs 0.9 points a year](brazil/002-us-vs-ewz/REPORT.md) — draft
