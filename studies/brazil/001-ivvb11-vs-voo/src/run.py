@@ -29,7 +29,7 @@ from oq_tools.core.market import load_ptax  # noqa: E402
 from oq_tools.report import charts  # noqa: E402
 from oq_tools.report.tables import markdown_table  # noqa: E402
 from oq_tools.validation import power, trials  # noqa: E402
-from oq_tools.validation.gates import REQUIRED, run_gates  # noqa: E402
+from oq_tools.validation.gates import REQUIRED, run_gates, walk_forward_positive  # noqa: E402
 
 warnings.filterwarnings("ignore")
 META, STUDY = C.META, C.STUDY
@@ -227,6 +227,17 @@ def pbo_matrix(runs: dict) -> np.ndarray:
     return pd.DataFrame(cols).dropna().to_numpy()
 
 
+def ratio_reading(name: str, g: dict) -> dict:
+    """Descriptive, not a verdict: the registered excess curve is cumprod(1 + r_path - r_B3), whose compounding of a noisy daily difference drifts down by about
+    half the difference's variance a day, so the walk-forward gate reads it with a bias. The same 8 windows on the ratio of the two curves in reais, and the size of
+    the daily difference, are written beside it."""
+    cp, cb = C.curve(run(name)), C.curve(run(C.BASE))
+    d = (cp.pct_change() - cb.pct_change()).dropna()
+    w = walk_forward_positive(cp / cb, n_windows=8)
+    return {"ratio_walk_forward": {"positive_windows": w["positive_windows"], "n_windows": w["n_windows"], "window_returns": w["window_returns"]},
+            "daily_difference": {"mean": float(d.mean()), "std": float(d.std()), "drift_of_the_cumprod_per_day": float(-d.var() / 2), "days": len(d)}}
+
+
 def gates(runs: dict) -> dict:
     cfg = {k: v for k, v in META["validation"].items() if isinstance(v, dict)}
     mat = pbo_matrix(runs)
@@ -237,7 +248,7 @@ def gates(runs: dict) -> dict:
 
     for name in C.FOREIGN:
         g = run_gates(excess(name), config=cfg, rerun=lambda m, n=name: excess(n, m), pbo_returns=mat, seed=SEED)
-        out[name] = {"passed_required": int(sum(g["passes"].get(x, False) for x in REQUIRED)), **g}
+        out[name] = {"passed_required": int(sum(g["passes"].get(x, False) for x in REQUIRED)), **g, **ratio_reading(name, g)}
     return out
 
 
@@ -348,6 +359,9 @@ def tables(s: dict) -> str:
     out.append("\n## Gates on the daily excess over B3_IVVB11 (one lump sum)\n")
     t = [{"gate": g, **{n: ("yes" if s["gates"][n]["passes"].get(g) else "no") for n in C.FOREIGN}} for g in s["gates"]["IBKR_CSPX"]["passes"]]
     t.append({"gate": "required passed (of 5)", **{n: str(s["gates"][n]["passed_required"]) for n in C.FOREIGN}})
+    t.append({"gate": "walk-forward windows positive, registered curve (of 8)", **{n: str(s["gates"][n]["gates"]["walk_forward"]["positive_windows"]) for n in C.FOREIGN}})
+    t.append({"gate": "walk-forward windows positive, ratio curve (of 8, descriptive)", **{n: str(s["gates"][n]["ratio_walk_forward"]["positive_windows"]) for n in C.FOREIGN}})
+    t.append({"gate": "daily difference to B3_IVVB11: std (drift of the registered curve per day)", **{n: f"{s['gates'][n]['daily_difference']['std'] * 100:.2f}% ({s['gates'][n]['daily_difference']['drift_of_the_cumprod_per_day'] * 100:.4f}%)" for n in C.FOREIGN}})
     out.append(markdown_table(t, list(t[0])))
     out.append("\n## Identities\n")
     i, tol = s["identities"], s["identities"]["tolerance"]

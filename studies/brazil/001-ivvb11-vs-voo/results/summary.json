@@ -1871,6 +1871,12 @@
  },
  "gates": {
   "IBKR_CSPX": {
+   "daily_difference": {
+    "days": 3145,
+    "drift_of_the_cumprod_per_day": -5.761519690127174e-05,
+    "mean": 6.7454869526690715e-06,
+    "std": 0.010734542086299885
+   },
    "gates": {
     "bootstrap": {
      "block_mean": 21,
@@ -1953,9 +1959,29 @@
     "oos_block": false,
     "pbo": true,
     "walk_forward": false
+   },
+   "ratio_walk_forward": {
+    "n_windows": 8,
+    "positive_windows": 6,
+    "window_returns": [
+     0.010400979647980257,
+     0.011675110927077625,
+     0.007380514612222111,
+     -0.00015493422066414908,
+     0.025944158486625346,
+     -0.009642366397926927,
+     0.01344146157353876,
+     0.0032545472960261446
+    ]
    }
   },
   "IBKR_VOO": {
+   "daily_difference": {
+    "days": 3145,
+    "drift_of_the_cumprod_per_day": -4.4278156233660685e-05,
+    "mean": 1.6534276373873712e-05,
+    "std": 0.009410436359028277
+   },
    "gates": {
     "bootstrap": {
      "block_mean": 21,
@@ -2038,9 +2064,29 @@
     "oos_block": true,
     "pbo": true,
     "walk_forward": false
+   },
+   "ratio_walk_forward": {
+    "n_windows": 8,
+    "positive_windows": 7,
+    "window_returns": [
+     0.015217616853984373,
+     0.0028372757912569213,
+     -0.0005790823500989584,
+     0.004149404026489778,
+     0.001158562323386736,
+     0.003791267810178356,
+     0.004192645649591764,
+     0.0057798082044482335
+    ]
    }
   },
   "INTER_VOO": {
+   "daily_difference": {
+    "days": 3145,
+    "drift_of_the_cumprod_per_day": -4.428752002070737e-05,
+    "mean": 9.328891047415312e-06,
+    "std": 0.00941143134923773
+   },
    "gates": {
     "bootstrap": {
      "block_mean": 21,
@@ -2123,6 +2169,20 @@
     "oos_block": false,
     "pbo": true,
     "walk_forward": false
+   },
+   "ratio_walk_forward": {
+    "n_windows": 8,
+    "positive_windows": 6,
+    "window_returns": [
+     0.003283728826099175,
+     0.0030567057825601207,
+     -0.00034762959454182063,
+     0.004358048929636427,
+     0.0013116188759991765,
+     0.003961342052420269,
+     0.0043583114360477015,
+     -0.008037620114398458
+    ]
    }
   }
  },

@@ -93,6 +93,16 @@ def test_the_gates_are_locked():
     assert g["IBKR_CSPX"]["passes"] == {"pbo": True, "dsr": False, "walk_forward": False, "bootstrap": False, "cost_stress": True, "oos_block": False, "forward_stress": False}
 
 
+def test_the_registered_excess_curve_drifts_down_with_the_daily_noise_and_the_ratio_curve_does_not():
+    g = SUMMARY["gates"]
+    assert {n: g[n]["gates"]["walk_forward"]["positive_windows"] for n in C.FOREIGN} == {"INTER_VOO": 1, "IBKR_VOO": 2, "IBKR_CSPX": 0}
+    assert {n: g[n]["ratio_walk_forward"]["positive_windows"] for n in C.FOREIGN} == {"INTER_VOO": 6, "IBKR_VOO": 7, "IBKR_CSPX": 6}
+    for n in C.FOREIGN:
+        d = g[n]["daily_difference"]
+        assert d["std"] > 0.009 and d["drift_of_the_cumprod_per_day"] == pytest.approx(-d["std"] ** 2 / 2, rel=0.01) and d["days"] == 3145
+        assert d["mean"] + d["drift_of_the_cumprod_per_day"] < 0
+
+
 def test_the_robustness_has_the_registered_cases():
     rob = pd.read_csv(STUDY / "results/robustness.csv")
     assert len(rob) == len(SUMMARY["robustness"]) == 25

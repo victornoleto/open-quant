@@ -146,6 +146,9 @@
 | pbo | yes | yes | yes |
 | walk_forward | no | no | no |
 | required passed (of 5) | 1 | 2 | 2 |
+| walk-forward windows positive, registered curve (of 8) | 1 | 2 | 0 |
+| walk-forward windows positive, ratio curve (of 8, descriptive) | 6 | 7 | 6 |
+| daily difference to B3_IVVB11: std (drift of the registered curve per day) | 0.94% (-0.0044%) | 0.94% (-0.0044%) | 1.07% (-0.0058%) |
 
 
 ## Identities
