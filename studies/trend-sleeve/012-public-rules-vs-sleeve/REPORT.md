@@ -378,7 +378,7 @@ The relative lens of `oq_tools.core.relative` sets the final portfolio, after ta
 
 - **The base is ahead of SPY and level with QQQ.** It ends 2.21 times SPY (+4.11 points a year, above 1 on every session after the first year) and 0.95 times QQQ (-0.24 points, above 1 on 71% of the sessions); in the 10-year windows it finishes ahead of QQQ in 14% of them (median ratio 0.85).
 - **MED44 and TQQQ held are ahead of both.** MED44 ends 5.38 times SPY and 2.32 times QQQ, ahead of QQQ in every 10-year window; TQQQ held ends 3.25 and 1.40 times (ahead of QQQ in 99.8% of the windows) with a deeper drawdown.
-- **Two of the other best rules end ahead of both, four do not.** NDX_TOPG_ENTRY (3.32 times SPY, 1.43 times QQQ, 10-year P against QQQ 0.69) and NOCREDIT (2.54 and 1.09, P 0.32) end ahead of both; CARLSON_EFFRX (0.82), CAA_TOP3 (0.97) and DAA_CANARY (0.89) end behind it, as QQQ held in the slice's place does (0.79).
+- **Two of the other best rules end ahead of both, three do not.** NDX_TOPG_ENTRY (3.32 times SPY, 1.43 times QQQ, 10-year P against QQQ 0.69) and NOCREDIT (2.54 and 1.09, P 0.32) end ahead of both; CARLSON_EFFRX (0.82), CAA_TOP3 (0.97) and DAA_CANARY (0.89) end ahead of SPY but behind QQQ, as QQQ held in the slice's place does (0.79).
 - **The 10-year probabilities are two samples.** The 19.8 years hold about 2 independent 10-year windows (the `independent` column), so a P of 1.00 means one path that was ahead in every overlap, not a probability about the future.
 
 ## TAA inventory: the dead benchmarks
