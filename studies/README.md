@@ -108,3 +108,9 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### core-sleeve
 
 - [portfolio/002 · A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year on the long panel, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass](portfolio/002-core-plus-m4ux/REPORT.md) — published
+
+## brazil
+
+### currency
+
+- [brazil/000 · Measured in reais, the 70/30 portfolio's worst drawdown is -25.7% against -31.9% in dollars and its IRR 29.6% against 23.9%; a bucket of IMA-B 5 costs 1.8 points of IRR and removes 2.5 points of drawdown per 10 points, ties with IMA-B and beats Treasuries (IEF, ZROZ) by 1.3 to 1.5 points of IRR and 9 to 13 points of drawdown, but it fails the deflated-Sharpe gate at the family's n of 3,021](brazil/000-brazilian-investor-brl/REPORT.md) — draft
