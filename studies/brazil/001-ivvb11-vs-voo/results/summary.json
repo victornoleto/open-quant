@@ -109,6 +109,21 @@
   "p_program": 0.9999999949792477,
   "sharpe_periodic": 0.0006093053752024291
  },
+ "end_dates": {
+  "first": "2026-10-20",
+  "gap_max": {
+   "IBKR_CSPX": 0.0070635434711361356,
+   "IBKR_VOO": 0.00526814407225773,
+   "INTER_VOO": 0.002908153928858015
+  },
+  "gap_min": {
+   "IBKR_CSPX": 0.005095124606798951,
+   "IBKR_VOO": 0.0031557568952558235,
+   "INTER_VOO": 0.0008039651095206324
+  },
+  "last": "2026-11-06",
+  "n": 13
+ },
  "entry_dates": {
   "count": 91,
   "max_gap": {
@@ -2852,7 +2867,7 @@
   {
    "b3_irr": 0.1956046106215571,
    "base_gap": 0.005903177422198036,
-   "case": "London order with a USD 3 minimum",
+   "case": "London order with USD 3 on top of the 0.05%",
    "final": 99568.83954418385,
    "gap": 0.005839769821566421,
    "irr": 0.20144438044312352,
@@ -2861,7 +2876,7 @@
   {
    "b3_irr": 0.1781687951374985,
    "base_gap": 0.004876217827540552,
-   "case": "London order with a USD 3 minimum, R$ 1,000 a month",
+   "case": "London order with USD 3 on top of the 0.05%, R$ 1,000 a month",
    "final": 594615.622934761,
    "gap": 0.0036605640282838525,
    "irr": 0.18182935916578236,

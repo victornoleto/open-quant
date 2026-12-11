@@ -103,6 +103,14 @@ def test_the_registered_excess_curve_drifts_down_with_the_daily_noise_and_the_ra
         assert d["mean"] + d["drift_of_the_cumprod_per_day"] < 0
 
 
+def test_the_gaps_move_with_the_end_date_but_keep_their_order():
+    e = SUMMARY["end_dates"]
+    assert e["n"] == 13 and e["last"] == "2026-11-06"
+    lo, hi = e["gap_min"], e["gap_max"]
+    assert hi["INTER_VOO"] < lo["IBKR_VOO"] and lo["INTER_VOO"] < lo["IBKR_VOO"] < lo["IBKR_CSPX"] and hi["INTER_VOO"] < hi["IBKR_VOO"] < hi["IBKR_CSPX"] and min(lo.values()) > 0
+    assert [lo[p] for p in C.FOREIGN] == pytest.approx([0.0008, 0.0032, 0.0051], abs=0.0005) and [hi[p] for p in C.FOREIGN] == pytest.approx([0.0029, 0.0053, 0.0071], abs=0.0005)
+
+
 def test_the_robustness_has_the_registered_cases():
     rob = pd.read_csv(STUDY / "results/robustness.csv")
     assert len(rob) == len(SUMMARY["robustness"]) == 25

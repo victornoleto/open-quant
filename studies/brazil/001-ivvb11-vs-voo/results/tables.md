@@ -91,6 +91,16 @@
 | IBKR_CSPX | 100% | +0.43 | +0.03 | +0.84 |
 
 
+## The window ends on each of the last 13 PTAX dates (2026-10-20 to 2026-11-06), one lump sum: range of the gap to B3_IVVB11 (points a year)
+
+
+| path | min gap | max gap |
+|---|---|---|
+| INTER_VOO | +0.08 | +0.29 |
+| IBKR_VOO | +0.32 | +0.53 |
+| IBKR_CSPX | +0.51 | +0.71 |
+
+
 ## Robustness (gap to B3_IVVB11 under the same condition, points a year)
 
 
@@ -119,8 +129,8 @@
 | B3 custody fee 0.10% a year (approximated at the end) | IBKR_CSPX | 20.15% | +0.71 | +0.59 |
 | dearer cheap channel (spread 0.8%) | IBKR_VOO | 19.80% | +0.24 | +0.35 |
 | dearer cheap channel (spread 0.8%) | IBKR_CSPX | 20.05% | +0.49 | +0.59 |
-| London order with a USD 3 minimum | IBKR_CSPX | 20.14% | +0.58 | +0.59 |
-| London order with a USD 3 minimum, R$ 1,000 a month | IBKR_CSPX | 18.18% | +0.37 | +0.49 |
+| London order with USD 3 on top of the 0.05% | IBKR_CSPX | 20.14% | +0.58 | +0.59 |
+| London order with USD 3 on top of the 0.05%, R$ 1,000 a month | IBKR_CSPX | 18.18% | +0.37 | +0.49 |
 
 
 ## Relative to B3_IVVB11 (curves in reais)

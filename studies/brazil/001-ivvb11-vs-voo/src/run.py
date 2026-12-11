@@ -203,11 +203,23 @@ def robustness(main: dict) -> list[dict]:
     yrs = (r_b3.ptax.index[-1] - r_b3.paid[0][0]).days / 365.25
     case("B3 custody fee 0.10% a year (approximated at the end)", {}, {}, b3_irr=irr_with_final(r_b3, C.final_brl(r_b3) * (1 - custody) ** yrs))
     case("dearer cheap channel (spread 0.8%)", {"spread": 0.008}, {}, paths=("IBKR_VOO", "IBKR_CSPX"))
-    case("London order with a USD 3 minimum", {"commission": {"per_share": 0.0, "min": 3.0}}, {}, paths=("IBKR_CSPX",))
-    case("London order with a USD 3 minimum, R$ 1,000 a month", {"commission": {"per_share": 0.0, "min": 3.0}}, {}, monthly=G["months"], paths=("IBKR_CSPX",), b3_irr=dca_base[C.BASE])
+    case("London order with USD 3 on top of the 0.05%", {"commission": {"per_share": 0.0, "min": 3.0}}, {}, paths=("IBKR_CSPX",))
+    case("London order with USD 3 on top of the 0.05%, R$ 1,000 a month", {"commission": {"per_share": 0.0, "min": 3.0}}, {}, monthly=G["months"], paths=("IBKR_CSPX",), b3_irr=dca_base[C.BASE])
     for r in rows:
         r["base_gap"] = (dca_base if "1,000 a month" in r["case"] else base)[r["path"]] - (dca_base if "1,000 a month" in r["case"] else base)[C.BASE]
     return rows
+
+
+def end_dates(n: int = 13) -> dict:
+    """Descriptive: the window ends on each of the last `n` PTAX dates instead of 2026-11-06 (the closes of the B3, of the United States and of London and the PTAX of
+    one day are not simultaneous, so each end date gives a slightly different gap). One lump sum from the main window's start."""
+    days = G["ptax"].index[G["ptax"].index <= END][-n:]
+    gaps = {p: [] for p in C.FOREIGN}
+    for d in days:
+        b = C.irr(run(C.BASE, end=d))
+        for p in C.FOREIGN:
+            gaps[p].append(C.irr(run(p, end=d)) - b)
+    return {"first": days[0], "last": days[-1], "n": len(days), "gap_min": {p: min(g) for p, g in gaps.items()}, "gap_max": {p: max(g) for p, g in gaps.items()}}
 
 
 def d_plus_note() -> None:  # kept for the README of the run: the delay is `delay=1` in `core.run_path` (order at t+2)
@@ -278,13 +290,13 @@ def identities() -> dict:
 
 
 # ---------------------------------------------------------------- summary
-def build_summary(post, main, ent, dec, rob, gate, rel, ident) -> dict:
+def build_summary(post, main, ent, dec, rob, gate, rel, ident, ends) -> dict:
     fam = trials.family_n(META["family"], rows=META["validation"]["dsr"]["ledger_rows"])
     s = {"slug": META["slug"], "n_trials": META["n_trials"], "family": META["family"], "seed": SEED, "bars": META["bars"], "invested": C.INITIAL,
          "family_n": {"family_snapshot": fam, "program_snapshot": trials.totals(rows=META["validation"]["dsr"]["ledger_rows"])["program"], "this_study": META["n_trials"]},
          "power": power.p_pass(years=12.5, sharpe=META["power"]["expected_sharpe"], trials=fam),
          "windows": {"start": str(START.date()), "end": str(END.date()), "post_start": str(C.POST_START.date()), "post_end": str(C.POST_END.date())}, "data": G["data"],
-         "post": post, "main": main, "entry_dates": ent, "decomposition": dec, "robustness": rob, "gates": gate, "relative": rel, "identities": ident, "legacy": LEGACY}
+         "post": post, "main": main, "entry_dates": ent, "end_dates": ends, "decomposition": dec, "robustness": rob, "gates": gate, "relative": rel, "identities": ident, "legacy": LEGACY}
     V = C.verdicts(s)
     s["verdicts"] = {h: v["pass"] for h, v in V.items()}
     s["hypotheses"] = V
@@ -348,6 +360,10 @@ def tables(s: dict) -> str:
     out.append("\n## Entry dates (91 months, one lump sum held to the end)\n")
     e = s["entry_dates"]
     t = [{"path": n, "share of dates above B3_IVVB11": _pct(e["share_above"][n], 0), "median gap (points)": _pp(e["median_gap"][n]), "min gap": _pp(e["min_gap"][n]), "max gap": _pp(e["max_gap"][n])} for n in C.FOREIGN]
+    out.append(markdown_table(t, list(t[0])))
+    en = s["end_dates"]
+    out.append(f"\n## The window ends on each of the last {en['n']} PTAX dates ({en['first']} to {en['last']}), one lump sum: range of the gap to B3_IVVB11 (points a year)\n")
+    t = [{"path": n, "min gap": _pp(en["gap_min"][n]), "max gap": _pp(en["gap_max"][n])} for n in C.FOREIGN]
     out.append(markdown_table(t, list(t[0])))
     out.append("\n## Robustness (gap to B3_IVVB11 under the same condition, points a year)\n")
     t = [{"case": r["case"], "path": r["path"], "IRR": _pct(r["irr"]), "gap": _pp(r["gap"]), "base gap": _pp(r["base_gap"])} for r in s["robustness"]]
@@ -439,7 +455,7 @@ def main() -> None:
     rel = relative_block(cv)
     ident = identities()
     tick("gates, relative metric, identities")
-    s = build_summary(post, main, ent, dec, rob, gate, rel, ident)
+    s = build_summary(post, main, ent, dec, rob, gate, rel, ident, end_dates())
     write_results(s)
     figures(s, cv)
     tick("written")

@@ -22,5 +22,5 @@ B3 custody fee 0.10% a year (approximated at the end),IBKR_VOO,0.199084,0.004675
 B3 custody fee 0.10% a year (approximated at the end),IBKR_CSPX,0.201508,0.007099,0.194409,99634.665790,0.005903
 dearer cheap channel (spread 0.8%),IBKR_VOO,0.198050,0.002445,0.195605,96102.423484,0.003479
 dearer cheap channel (spread 0.8%),IBKR_CSPX,0.200466,0.004861,0.195605,98558.205362,0.005903
-London order with a USD 3 minimum,IBKR_CSPX,0.201444,0.005840,0.195605,99568.839544,0.005903
-"London order with a USD 3 minimum, R$ 1,000 a month",IBKR_CSPX,0.181829,0.003661,0.178169,594615.622935,0.004876
+London order with USD 3 on top of the 0.05%,IBKR_CSPX,0.201444,0.005840,0.195605,99568.839544,0.005903
+"London order with USD 3 on top of the 0.05%, R$ 1,000 a month",IBKR_CSPX,0.181829,0.003661,0.178169,594615.622935,0.004876
