@@ -1,0 +1,275 @@
+slug: static-leverage/007-spy-leverage-stack-vs-letf
+kind: study
+registered: 2026-12-11          # written and committed before the first run on market data
+question: >
+  There was no published post: the original is an unpublished draft in the quantlab (`studies/portfolio/spy-leverage/post/reddit-full.md`, the merge of the Part A and B draft and the Part C Monte Carlo draft),
+  written by the author on 2026-11-19. Whoever holds the S&P 500 and wants more than US$ 1 of exposure per US$ 1: should the second dollar of exposure be another diversifier stacked on top of the S&P
+  (RSST = S&P + trend, GDE = S&P + gold, RSSY = S&P + carry, RSSX = S&P + gold and bitcoin) or more S&P (SSO, UPRO, or a SPY/SSO mix)? Three comparisons. (1) Stack against splitting the dollar: 100 S&P + 100 of
+  a diversifier against 50 S&P + 50 of the same diversifier with no leverage. (2) Stack against levered S&P at the same risk (the central question): the same volatility, found by solving for the
+  exposure k of a SPY/SSO mix. (3) The break-even premium: what each diversifier must earn over cash, after fund costs, for the stack to tie (a) the split and (b) the levered S&P at the same risk.
+  Then a Monte Carlo of 10 and 20 years (a plain bootstrap, and a reinforced one with ten variants: bootstraps, premium removed, fat tails, a three-regime model with a likelier crash, random financing),
+  the six fixed episodes, and the swap of the stack slice of the author's portfolio (CART-F5) for SPY/SSO at the same volatility, after tax.
+hypotheses:
+  # Every bar is fixed from the legacy SPEC (sections 8, 12) and from the draft's own claims, before any number of this rebuild. The draft's numbers are the parity targets, not the bars.
+  H1: >
+    Stack beats splitting the dollar, for trend and for gold. In L2000, the 90% bootstrap interval of the CAGR difference (RSST minus SPLIT-TREND, GDE minus SPLIT-GOLD) has its lower bound above zero,
+    and in L1988 the point difference has the same sign (positive). Both diversifiers must pass.
+  H2: >
+    At the same volatility the 50/50 of RSST and GDE beats the levered S&P in L2000: the 90% interval of the CAGR difference against LEV(k*) (SPY/SSO, k* solving the volatility) has its lower bound above zero
+    (the draft: +3.8 points a year, interval +0.1 to +7.7).
+  H3: >
+    No stack loses to the levered S&P at the same volatility in any window: for every stack and window cell (RSST, GDE, RSSY at the AQR 2000+ premium, 50/50 RSST/GDE and STACK-F5 in L2000 and L1988; RSSX, TRIO
+    and the 50/50 RSST/GDE in the long BTC window) the upper bound of the 90% interval is not below zero.
+  H4: >
+    The tail is shallower: in L2000 the maximum drawdown of each of RSST, GDE, the 50/50 RSST/GDE and STACK-F5 is at least 10 points shallower than the one of LEV(k*) at the same volatility
+    (the draft: -47% against -61% for the 50/50).
+  H5: >
+    The break-even premium against the levered S&P at the same volatility is low: the trend premium needed (the historical-path crossing, net of fund costs) is at most 2.0% a year and the gold premium
+    at most 3.0% a year, in L2000 and in L1988, and the closed form g = m - sigma^2/2 lands within 0.5 points of the simulated crossing in each of those four cells (the draft: trend 1.3% and 1.8%, gold 2.4% and 2.8%).
+  H6: >
+    The decomposition g = m - sigma^2/2 explains the gain over SPY: in L2000, for every portfolio of the decomposition table (SSO, UPRO, SSO60, LEV(k*) of each stack, the stacks and the splits), the approximation
+    (extra average return minus half the extra variance) matches the realised difference of log growth within 0.5 points a year.
+  H7: >
+    CART-F5 does not change. CART-F5-LEV (20 SPMO / 15 AVUV / 65 in SPY and SSO with the volatility of the STACK slice in L2000), after the 15% tax and with RSST less 2 points a year, does not beat CART-F5 with
+    P >= 0.95 in L2000 (excess of the daily log, block 63, 5,000 resamples, seed 7), or its median excess in L1988 with the k frozen is below zero. The criterion changes the portfolio only when both hold;
+    H7 passes when the portfolio does not change (the draft: P 0.04 and -1.3 points).
+  H8: >
+    The tail survives every stress (Part C): in all ten variants, the chance of a 20-year maximum drawdown worse than -40% is lower for the 50/50 RSST/GDE than for LEV-RSST/GDE.
+  H9: >
+    The return depends on the premium: in the variant `zero` (trend and gold premia recentred to zero net of fund costs), P(50/50 RSST/GDE ends a 20-year path with a higher CAGR than LEV-RSST/GDE) is below 0.5
+    (the draft: the stack loses in 71% of the paths).
+  H10: >
+    Stacking helps in slow bears and not in fast crashes: the 50/50 RSST/GDE has a higher return than LEV(k*) at the same volatility in the dot-com bust, the 2008 crisis and 2022, and in the Covid and the 2025
+    tariff crashes its return is at most 3 points above the LEV's (no protection).
+  H11: >
+    The 50/50 RSST/GDE does not pass the five required gates at the family's n (the deflated Sharpe fails, whatever the number of the others), as a fund that was picked among 298 configurations should.
+family: spy-leverage-stack
+n_trials: 295                   # the configurations of this rebuild, counted below; the list is closed
+n_trials_family: 298            # plus 3 legacy trials not rebuilt (TAT-SMA200 and two portfolio slots the legacy counted)
+n_trials_note: >
+  Counted as the legacy SPEC does, section 11 and its Part C addendum. Portfolios (21): SPY, SSO, UPRO, SSO60, RSST, GDE, RSSY at three premium scenarios, RSSX, RSST/GDE, STACK-F5, TRIO, SPLIT-TREND, SPLIT-GOLD,
+  SPLIT-CARRY at three scenarios, SPLIT-GB, SPLIT-DBMF, SPLIT-KMLM. Levered S&P at the same risk (36): nine stacks (RSST, GDE, RSSY at three scenarios, RSSX, RSST/GDE, STACK-F5, TRIO, which makes nine) times four
+  matchings (SPY/SSO at the same volatility, SSO with cash, SSO with IEF, SPY/SSO at the same maximum drawdown). Break-even grid (124): four legs (trend, gold, gold plus bitcoin, carry) at 31 premia from -5% to +10%.
+  Sensitivities (3): RSST without the 2-point discount, the window L1988, the real funds since launch (Part A). CART-F5-LEV (1). Part C (110): ten variants times eleven portfolios. Total 21 + 36 + 124 + 3 + 1 + 110 = 295.
+  Not rebuilt (3, in the family): TAT-SMA200, the SMA200 slice's reference line outside the criterion (the slice is the object of the trend-sleeve studies, and nothing here depends on it), and two portfolio slots
+  that the legacy's total of 24 portfolios counts and its own list of 22 does not name. Part B's plain bootstrap of 10 and 20 years reuses the portfolios above, the 5- and 10-year relative lens, the D+1 and
+  2x/3x cost variants, the spread of 0.70% calibrated by study return-stacking/001, the BRL tax of CART-F5, the window of the real funds and the PBO matrix are robustness of the same configurations, not trials.
+  The bars were fixed after reading the legacy study and the draft, so they test the rebuild and do not make a fresh claim; the weights of STACK-F5 (the author's 35/30 slice) and the 0.90% spread come from the
+  author, so the deflated Sharpe is a floor.
+power:                          # oq_tools.validation.power.p_pass(years=26.9, sharpe=0.5, trials=298), table cell 20 years, Sharpe 0.5, n 1000
+  p_pass_required_gates: 0.005
+  expected_sharpe: 0.5
+strategies:
+  base:
+    SPY: "SPYSIM less 0.0945% a year (SPY's expense ratio), total return"
+    CASH: CASHX
+    SSO_UPRO: "SSOSIM and UPROSIM as they are (net of their own costs; checked against the real ETFs in Part A)"
+    GLD: "GLDSIM less 0.40% a year"
+    RSST: "RSSTSIM from 2000-01-03 and SPY + KMLMSIM - cash before it (100/100/-100, no fee, the convention of study portfolio/001), less 2 points a year on the whole series (0 as a sensitivity)"
+    GDE: "rebuilt: 90% SPYSIM + 90% GLDSIM - 80% cash at CASHX + 0.90% a year, fee 0.20%, rebalanced daily (study return-stacking/001's `gde`)"
+    RSSX: "study return-stacking/001's `rssx` (risk-parity weight of bitcoin in the gold and bitcoin leg, 60 sessions, weekly restore, fee 0.67%), the spread 0.90%, from the long BTC window"
+    RSSY: "SPYSIM + a synthetic carry leg (study return-stacking/003's `synthetic_carry`: weekly regression of the real carry leg on the S&P and on trend, bootstrapped residuals, 1,000 seeds), three premium scenarios: 0, +3.22% (AQR 2000+), -0.68% (AQR 2016-11+); the median over the seeds"
+    legs: "excess over the S&P of each stack, net of fund costs: trend = RSST - SPY; gold = GLDSIM - cash - (0.90% + 0.20%); gold plus bitcoin = RSSX - SPY; carry = the synthetic leg"
+  portfolios:                   # target weights, restored on the last session of each month, 5 bps a side, no tax
+    SPY: {SPY: 1.0}
+    SSO: {SSO: 1.0}
+    UPRO: {UPRO: 1.0}
+    SSO60: {SSO: 0.6, CASH: 0.4}
+    RSST: {RSST: 1.0}
+    GDE: {GDE: 1.0}
+    RSSY: {RSSY: 1.0}                 # three premium scenarios
+    RSSX: {RSSX: 1.0}
+    RSST/GDE: {RSST: 0.5, GDE: 0.5}
+    STACK-F5: {RSST: 0.5385, GDE: 0.4615}      # the 35/30 slice of CART-F5 renormalised
+    TRIO: {RSST: 0.3333, GDE: 0.3333, RSSX: 0.3333}
+    SPLIT-TREND: {SPY: 0.5, TREND1X: 0.5}       # TREND1X = cash + the trend leg, the same trend in a 1x fund
+    SPLIT-GOLD: {SPY: 0.5, GLD: 0.5}
+    SPLIT-CARRY: {SPY: 0.5, CARRY1X: 0.5}       # three premium scenarios; CARRY1X = cash + the carry leg
+    SPLIT-GB: {SPY: 0.5, GB1X: 0.5}             # gold plus bitcoin, the RSSX weights, GLD less 0.40% and BTC less 0.25%
+    SPLIT-DBMF: {SPY: 0.5, DBMF: 0.5}           # DBMFSIM
+    SPLIT-KMLM: {SPY: 0.5, KMLM: 0.5}           # KMLMSIM less 0.90% a year
+  levered_sp:
+    LEV(k): "k <= 1: k SPY + (1 - k) cash; 1 < k <= 2: (2 - k) SPY + (k - 1) SSO; 2 < k <= 3: (3 - k) SSO + (k - 2) UPRO. Sensitivities: SSO/cash (k/2 SSO + the rest cash) and SSO/IEF (k/2 SSO + the rest IEFSIM)"
+    same_risk: "k* by bisection so that the volatility (daily, times the square root of 252) of LEV(k*) equals the stack's in the window; the second matching solves the maximum drawdown. In-sample by construction, declared; in CART-F5 the k of L2000 is frozen and applied to L1988"
+  premium_grid: {from: -0.05, to: 0.10, step: 0.005, points: 31}     # break-even: each leg recentred to a mean of mu / 252 a day, everything rebalanced daily so that g = m - sigma^2/2 holds
+  carry_seeds: 1000
+  part_c:
+    primitives: "SPYG (SPYSIM gross), CASH, LT (the trend leg of RSST less 2 points, excess over the net S&P) and GLDG (GLDSIM gross), daily"
+    vehicles: "derived on every path: SPY = SPYG - 0.0945%; GLD = GLDG - 0.40%; RSST = SPY + LT; TREND1X = CASH + LT; GDE = 0.9 SPYG + 0.9 GLDG - 0.8 (CASH + spread) - 0.20%; SSO = 2 SPYG - CASH - c2; UPRO = 3 SPYG - 2 CASH - c3, c2 and c3 the mean of (2 SPYG - CASH - SSOSIM) and (3 SPYG - 2 CASH - UPROSIM) over L1988"
+    portfolios: [SPY, SSO, UPRO, RSST, GDE, "RSST/GDE", STACK-F5, SPLIT-TREND, SPLIT-GOLD, LEV-RSST/GDE (SPY 0.87 / SSO 0.13, k 1.13 frozen), LEV-RSST (SPY 0.79 / SSO 0.21, k 1.21 frozen)]
+    rebalance: "monthly (every 21 sessions from the path's start), 5 bps a side"
+    paths: 5000
+    horizons_years: [10, 20]
+    variants:
+      C1_L1988_b21: "stationary bootstrap of L1988, mean block 21"
+      C1_L1988_b63: "the same, block 63"
+      C1_L2000_b21: "L2000, block 21"
+      C1_L2000_b63: "L2000, block 63"
+      C2_zero: "LT and GLDG - CASH recentred to a zero premium (arithmetic mean, net of fund costs), the rest as C1 L1988 b21"
+      C2_breakeven: "trend 1.80% and gold 2.81% a year net (the break-even against the levered S&P in L1988, the legacy values), the rest as C1 L1988 b21"
+      C3_t: "multivariate Student t on the log returns of (SPYG, GLDG, LT) with the means halved toward cash (trend toward zero), the degrees of freedom the median of the per-asset fits"
+      C3_hmm: "a three-state Gaussian HMM on (SPYG, GLDG, LT) fitted on L1988 (oq_tools.retirement.regimes), the means shifted so the unconditional mean is the halved one"
+      C3_hmm_crash2x: "the same with the chance of entering the crash state (the lowest mean of SPYG) doubled"
+      C4_fin: "the stack financing spread of each path drawn from U(0.5%, 1.5%), the implicit cost of SSO and UPRO scaled by U(0.5, 1.5)"
+  episodes:
+    dot_com: [2000-03-24, 2002-10-09]
+    gfc_2008: [2007-10-09, 2009-03-09]
+    covid: [2020-02-19, 2020-03-23]
+    y2022: [2021-12-31, 2022-12-30]
+    tariffs_2025: [2025-02-19, 2025-04-08]
+    q1_2026: [2025-12-31, 2026-03-31]
+  cart_f5:
+    portfolios: {CART-F5: "35 RSST / 30 GDE / 20 SPMO / 15 AVUV, rebalanced yearly", CART-F5-LEV: "20 SPMO / 15 AVUV / 65 in SPY (less 0.0945%) and SSO, the SPY/SSO proportion such that the daily-rebalanced mix has the volatility of the 35/30 slice in L2000"}
+    engine: "study return-stacking/004's `portfolio_curve` through study portfolio/001's setup: yearly rebalance, one session of delay, 5 bps a side, 15% tax in USD on realised gains (the convention of portfolio/001, in place of the legacy's Law 14,754 in BRL), RSST less 2 points a year"
+    brl_sensitivity: "the same two portfolios through oq_tools.core.sim with `fx` (PTAX) and `carry_loss`, tax 15% computed in reais, yearly schedule; reported next to the USD-tax result"
+    criterion: {c1: "P(CART-F5-LEV > CART-F5) >= 0.95 in L2000", c2: "median bootstrap excess >= 0 in L1988 with the k frozen", change_only_if: "both"}
+windows:
+  L2000: [2000-01-03, 2026-11-27]       # the main window: every SIM exists
+  L1988: [1988-01-04, 2026-11-27]       # trend before 2000 is SPY + KMLMSIM - cash; no carry, no gold plus bitcoin
+  long: [2015-09-17, 2026-11-27]        # the legacy's L2011 with BTCSIM; the database's BTC-USD starts 2014-09-17, so the first session with 252 daily BTC returns on the S&P calendar (study return-stacking/001's `long` window)
+  real: "each fund from its first complete session after launch (RSST 2023-09-06, GDE 2022-03-17, RSSY 2024-05-29, RSSX 2025-05-30) to 2026-11-27, against SPY, SSO, LEV at the same volatility and the real split (50 SPY + 50 of DBMF, KMLM or GLD)"
+  note: "the last session is the last common to every SIM, 2026-11-27 (the legacy ended 2026-10-26)"
+benchmark: SPY (SPYSIM less 0.0945%) with the same monthly restore and 5 bps; the stacks' excess is measured on daily log returns
+bars:
+  h1: {ci_level: 0.90, pairs: {RSST: SPLIT-TREND, GDE: SPLIT-GOLD}, window: L2000, same_sign_in: L1988}
+  h2: {portfolio: RSST/GDE, against: "LEV(k*) SPY/SSO same volatility", window: L2000, ci_low_min: 0.0}
+  h3: {matching: "SPY/SSO same volatility", cells: "every stack x window of the same-risk table", upper_not_below: 0.0}
+  h4: {window: L2000, portfolios: [RSST, GDE, RSST/GDE, STACK-F5], shallower_by_min: 0.10}
+  h5: {trend_max: 0.020, gold_max: 0.030, windows: [L2000, L1988], closed_form_tolerance: 0.005}
+  h6: {window: L2000, tolerance_per_year: 0.005}
+  h7: {p_win_min: 0.95, l1988_median_min: 0.0, change_only_if_both: true, bootstrap: {block: 63, resamples: 5000, seed: 7}}
+  h8: {horizon_years: 20, variants: 10, stack: RSST/GDE, against: LEV-RSST/GDE, measure: "P(maximum drawdown < -40%)"}
+  h9: {variant: C2_zero, horizon_years: 20, p_stack_wins_below: 0.5}
+  h10: {slow: [dot_com, gfc_2008, y2022], fast: [covid, tariffs_2025], fast_advantage_max: 0.03, stack: RSST/GDE, against: "LEV(k*) same volatility"}
+  h11: {portfolio: RSST/GDE, required_gates_must_not_all_pass: true, dsr_must_fail: true}
+  bootstrap: {block: 21, resamples: 5000, seed: 7, ci_level: 0.90}
+  boot_mu: {block: 21, paths: 1000, seed: 7}
+  mc: {paths: 5000, block: 21, seed: 7, horizons_years: [10, 20]}
+  warmup: 252
+  rolling_windows_years: [5, 10]
+  telltale_vs: SPY
+  parity_tolerance: {cagr: 0.003, max_drawdown: 0.03, vol: 0.003, sharpe: 0.03, underwater_years: 0.5, worst_10y: 0.01, excess_pp: 0.5, ci_bound_pp: 1.0, k: 0.02, decomp_pp: 0.3, mu_star_pp: 0.5, probability: 0.03, mc_cagr: 0.005, episode: 0.03}     # labels for the What changed table
+validation:                     # oq_tools.validation.gates on the daily curve of each portfolio of the test
+  pbo: {}                       # on the daily returns of the L2000 portfolios
+  dsr: {family: spy-leverage-stack, ledger_rows: 63}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  tested: [RSST/GDE, RSST, GDE, STACK-F5, LEV(k*) of the 50/50]
+seed: 7
+costs:
+  base_bps: 5                   # per side, on the traded value, in every restored mix; the funds charge their expense ratio inside their series
+  stress: [2, 3]                # the mix cost times the multiple and an extra drag of (multiple - 1) x each fund's expense ratio a year
+  er: {SPY: 0.0945, SSO: 0.87, UPRO: 0.89, RSST: 0.99, GDE: 0.20, RSSY: 0.99, RSSX: 0.67, GLD: 0.40, KMLM: 0.90, DBMF: 0.85}      # % a year, as in the draft; SSO and UPRO are already net inside the SIMs, so the extra drag is the only way they change
+  spread: {base: 0.0090, sensitivity: 0.0070}      # financing above CASHX of the stacked funds; 0.70% is what study return-stacking/001 calibrated on the real GDE
+  tax_rate: 0.0                 # every mix is pre-tax, as the draft; CART-F5 is after the 15% tax
+execution:
+  base: target weights restored at the close of the last session of the month (yearly for CART-F5)
+  robustness: "D+1: each restore one session later"
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return, simulated before inception)
+  tickers: [SPYSIM, SSOSIM, UPROSIM, CASHX, GLDSIM, IEFSIM, KMLMSIM, DBMFSIM, RSSTSIM, BTC-USD, SPY, SSO, UPRO, RSST, RSSY, RSSX, GDE, DBMF, KMLM, GLD, IEF, BIL, SPMO, AVUV, VBRSIM]
+  cart_f5_funds: "built by study portfolio/001's setup (its own ticker list and the MOM factor); SSO and the net SPY are added here"
+  first_dates:                  # measured by the data check before the first run
+    SPYSIM: 1885-03-20
+    SSOSIM: 1885-03-20
+    UPROSIM: 1885-03-20
+    CASHX: 1885-03-20
+    GLDSIM: 1968-04-01
+    IEFSIM: 1962-01-02
+    KMLMSIM: 1987-12-31
+    DBMFSIM: 2000-01-03
+    RSSTSIM: 1999-12-31
+    BTC-USD: 2014-09-17
+    SPY: 1993-01-29
+    SSO: 2006-06-21
+    UPRO: 2009-06-25
+    RSST: 2023-09-06
+    RSSY: 2024-05-29
+    RSSX: 2025-05-30
+    GDE: 2022-03-17
+    DBMF: 2019-05-08
+    KMLM: 2020-12-02
+    GLD: 2004-11-18
+    IEF: 2002-07-26
+    BIL: 2007-05-30
+    SPMO: 2015-10-12
+    AVUV: 2019-09-26
+  last_session: 2026-11-27      # the last session common to the SIMs (BIL ends 2026-11-06, after no window that uses it)
+  not_in_the_database: [BTCSIM (the long window starts 2015-09-17 in place of 2011-07-19), the legacy's mf-long-proxy (RSST before 2000 is SPY + KMLMSIM - cash), the reference site panel files]
+origin_post:
+  draft: "quantlab studies/portfolio/spy-leverage/post/reddit-full.md"
+  published: false
+  note: "no post was published; the draft (merged Parts A, B and C, written 2026-11-19) is the 'original post' of this study, reddit.md and reddit-montecarlo.md being its two halves"
+legacy_paths:
+  - quantlab studies/portfolio/spy-leverage/ (SPEC.md with the section 12 addendum, REPORT.md, results/summary.json, post/*.md, src/sl*.py; read as context only, nothing is imported)
+post_parity:
+  note: >
+    The draft's numbers (reddit-full.md). Every cell is a label, not a bar. The windows that differ from the legacy's (the long BTC window against L2011; the end date 2026-11-27 against 2026-10-26; RSST before 2000;
+    no panel of the reference site; a rebuilt Monte Carlo that does not consume the random stream the same way) are explained in What changed. Percentages are fractions here except where the unit is named.
+  table_2000:                   # section "Stack vs levered S&P at the same risk", L2000
+    SPY: {cagr: 0.082, vol: 0.192, sharpe: 0.41, max_drawdown: -0.55, underwater_years: 4.9, worst_10y: -0.018}
+    SSO: {cagr: 0.090, vol: 0.380, sharpe: 0.37, max_drawdown: -0.89, underwater_years: 14.6, worst_10y: -0.119}
+    UPRO: {cagr: 0.065, vol: 0.576, sharpe: 0.37, max_drawdown: -0.98, underwater_years: 19.6, worst_10y: -0.242}
+    SSO60: {cagr: 0.074, vol: 0.221, sharpe: 0.35, max_drawdown: -0.66, underwater_years: 13.1, worst_10y: -0.051}
+    LEV_RSST_GDE: {cagr: 0.085, vol: 0.216, max_drawdown: -0.61, k: 1.13}
+    RSST: {cagr: 0.098, vol: 0.231, sharpe: 0.44, max_drawdown: -0.49, underwater_years: 3.5, worst_10y: 0.017}
+    GDE: {cagr: 0.148, vol: 0.239, sharpe: 0.61, max_drawdown: -0.53, underwater_years: 1.7, worst_10y: 0.082}
+    RSST/GDE: {cagr: 0.127, vol: 0.216, sharpe: 0.57, max_drawdown: -0.47, underwater_years: 1.9, worst_10y: 0.056}
+    SPLIT-TREND: {cagr: 0.063, vol: 0.114, sharpe: 0.43, max_drawdown: -0.27, underwater_years: 3.3, worst_10y: 0.027}
+    SPLIT-GOLD: {cagr: 0.097, vol: 0.132, sharpe: 0.62, max_drawdown: -0.33, underwater_years: 1.7, worst_10y: 0.055}
+  same_risk_pp:                 # excess CAGR of the stack over LEV(k*), points a year: [point, ci_low, ci_high] (null: not given)
+    RSST: {L2000: [1.0, -3.5, 5.9], L1988: [2.3, -1.6, 6.5], long: [-2.1, -7.0, 2.8]}
+    GDE: {L2000: [5.5, 0.3, 10.9], L1988: [0.0, -4.0, 4.1], long: [-0.4, null, null]}
+    RSST/GDE: {L2000: [3.8, 0.1, 7.7], L1988: [2.0, -0.9, 5.0], long: [0.0, null, null]}
+    RSSX: {long: [13.8, 3.8, 24.3]}
+  stack_minus_split_pp: {RSST: 3.3, GDE: 4.6, RSSX: 16.2}
+  break_even_vs_split_pct: {trend: -3.8, gold: -2.5}
+  mdd_matching: {k: 0.80, rsst_gde_excess_pp: 5.2, p_win: 0.99}
+  decomposition_pp:             # L2000 vs SPY: [extra average return, extra volatility drag, extra growth]
+    SSO: [6.2, -5.4, 0.8]
+    UPRO: [13.3, -14.8, -1.6]
+    LEV_RSST_GDE: [0.7, -0.5, 0.2]
+    RSST: [2.2, -0.8, 1.4]
+    GDE: [6.9, -1.0, 5.8]
+    RSST/GDE: [4.5, -0.5, 4.0]
+  break_even_pct:               # [break-even premium against LEV, premium for P >= 0.95, premium earned], percent a year
+    trend_L2000: [1.3, 5.8, 2.2]
+    trend_L1988: [1.8, 5.6, 4.0]
+    gold_L2000: [2.4, 7.6, 8.3]
+    gold_L1988: [2.8, 7.2, 2.7]
+    gold_btc_long: [7.8, null, 20.6]
+    carry_L2000: [0.0, 0.4, null]
+  mc_20y:                       # Part B, L2000 bootstrap, 20 years: [median CAGR, p5 CAGR, P(beats SPY), P(DD < -40%), P(DD < -60%)]
+    SPY: [0.083, 0.017, null, 0.56, 0.06]
+    SSO: [0.092, -0.042, 0.58, 1.00, 0.85]
+    UPRO: [0.068, -0.131, 0.43, 1.00, 1.00]
+    LEV=RSST/GDE: [0.086, 0.012, 0.73, 0.74, 0.14]
+    RSST: [0.098, 0.019, 0.69, 0.75, 0.13]
+    RSST/GDE: [0.128, 0.053, 0.95, 0.52, 0.04]
+    SPLIT-GOLD: [0.100, 0.054, 0.72, 0.04, 0.0]
+  part_c_20y:                   # the ten variants: [median CAGR stack, levered, SPY, P(DD < -40%) stack, levered, P(stack wins), median gap]
+    C1_L1988_b21: [0.141, 0.121, 0.115, 0.33, 0.50, 0.77, 0.020]
+    C1_L1988_b63: [0.142, 0.122, 0.116, 0.34, 0.56, 0.78, 0.020]
+    C1_L2000_b21: [0.127, 0.086, 0.083, 0.52, 0.73, 0.93, 0.042]
+    C1_L2000_b63: [0.127, 0.085, 0.082, 0.52, 0.75, 0.95, 0.042]
+    C2_breakeven: [0.130, 0.121, 0.115, 0.36, 0.50, 0.63, 0.009]
+    C2_zero: [0.106, 0.121, 0.115, 0.45, 0.50, 0.29, -0.015]
+    C3_t: [0.084, 0.072, 0.072, 0.68, 0.76, 0.69, 0.014]
+    C3_hmm: [0.084, 0.071, 0.071, 0.80, 0.83, 0.68, 0.014]
+    C3_hmm_crash2x: [0.085, 0.070, 0.071, 0.92, 0.95, 0.69, 0.016]
+    C4_fin: [0.141, 0.121, 0.115, 0.33, 0.50, 0.76, 0.019]
+  episodes_pct:                 # return, [SPY, SSO, SPY/SSO same vol, RSST, GDE, RSST/GDE]
+    dot_com: [-48, -79, -53, -28, -42, -35]
+    gfc_2008: [-55, -85, -61, -43, -42, -42]
+    covid: [-34, -59, -37, -35, -33, -34]
+    y2022: [-18, -39, -21, 1, -19, -9]
+    tariffs_2025: [-19, -35, -21, -29, -16, -23]
+    q1_2026: [-4, -10, -5, -1, 3, 1]
+  cart_f5:                      # after tax; [CAGR, maximum drawdown] of CART-F5 and CART-F5-LEV, the CAGR difference in points and P(win)
+    L2000: {cart_f5: [0.109, -0.48], cart_f5_lev: [0.084, -0.57], d_cagr_pp: -2.5, p_win: 0.04}
+    L1988: {cart_f5: [0.133, -0.48], cart_f5_lev: [0.118, -0.58], d_cagr_pp: -1.5}
+  real_pp: {RSST_vs_lev: [-6.0, -15.6, 4.4]}     # real RSST against SPY/SSO at the same volatility since launch: [point, ci_low, ci_high], points a year
+  t_costs: {sso_implied_pct: 1.97, upro_implied_pct: 3.12, sso_corr: 0.997}      # the draft's c2 and c3 and the correlation with SSOSIM, L1988

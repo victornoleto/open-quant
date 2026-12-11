@@ -124,3 +124,11 @@ contributions-vs-returns:
     grows with the horizon, and a lump-sum head start loses to a larger monthly contribution; the calculator of post #181 reproduces.
   differs_from: leveraged-index-hold (savings plans judged on final real wealth with monthly contributions, not a return stream against SPY; a separate family keeps the counts of earlier studies unchanged)
   power: 0.369 (five required gates, table cell 40 years, Sharpe 0.5, 20 trials, n 1000)
+spy-leverage-stack:
+  opened: 2026-12-11
+  hypothesis: >
+    For someone who holds the S&P 500 and wants more than US$ 1 of exposure per US$ 1, stacking a diversifier on top of it (RSST, GDE, RSSY, RSSX) beats splitting the dollar and, at the same volatility,
+    matches or beats levering the S&P itself (SPY/SSO), with a shallower tail in every stress, and the return edge depends on the diversifier's premium (a low break-even, gone when the premium is removed);
+    the author's portfolio does not change when the stack slice is swapped for SPY/SSO at the same volatility, and the 50/50 of RSST and GDE does not pass the five required gates at the family's n.
+  differs_from: stack-weight-search and trend-carry-overlay (they judge the weights of the assembled portfolio and the RSST/RSSY premium; this one compares the stack with levered S&P at the same risk, the break-even premium of four legs and a ten-variant Monte Carlo, so a separate family keeps their counts unchanged)
+  power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
