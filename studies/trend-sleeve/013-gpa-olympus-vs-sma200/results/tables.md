@@ -53,7 +53,7 @@
 | 20 years | 225 | 70% | 100% | 40% | 100% |
 
 <!-- t_slice -->
-| rule | window | CAGR after tax | max DD | base CAGR | base max DD | gap (pts) | P(beats) |
+| rule | window | CAGR after tax | max DD | base CAGR | base max DD | CAGR difference (pts) | P(beats) |
 |---|---|---|---|---|---|---|---|
 | GPA | 1999-12-31 to 2026-11-27 | 14.4% | -44% | 14.9% | -58% | -0.41 | 0.46 |
 | GPA | 1988-01-04 to 2026-11-27 | 15.9% | -44% | 16.6% | -60% | -0.67 | 0.44 |

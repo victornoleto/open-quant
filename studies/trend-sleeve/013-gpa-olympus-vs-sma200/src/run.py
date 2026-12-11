@@ -556,13 +556,15 @@ def whole_block(lab: Lab, best: str, t0: float) -> dict:
         rets[n] = w_pair(lab, n, "FINAL").a_gross.pct_change().fillna(0.0)
     idx = rets["FINAL"].index
     mat = np.column_stack([rets[c].reindex(idx).fillna(0.0).to_numpy() for c in cols])
+    rot = w_pair(lab, "OLYMPUS", "ROT100").b_gross.pct_change().fillna(0.0).reindex(idx).fillna(0.0).to_numpy()
+    mat_rot = np.column_stack([rot, mat[:, 1]])   # the PBO of Olympus against ROT100 is read on [ROT100, Olympus], not on the final portfolio's matrix
     for base, rows in (("FINAL", out["vs_final"]), ("ROT100", out["vs_rot100"])):
         for n, r in rows.items():
             def rerun(m, n=n, base=base):
                 pr = w_pair(lab, n, base, cost=COST * m)
                 return C17.diff_equity(pr.a_gross, pr.b_gross)
             pr = w_pair(lab, n, base)
-            g = gates_of(C17.diff_equity(pr.a_gross, pr.b_gross), rerun, mat if base == "FINAL" else np.column_stack([mat[:, 1], mat[:, 0]]))
+            g = gates_of(C17.diff_equity(pr.a_gross, pr.b_gross), rerun, mat if base == "FINAL" else mat_rot)
             out["rows"][f"{n} vs {base}"] = {"gates": g, "decision": decision_row(r, g)}
     base_rows = {n: out["vs_final"][n] if n in out["vs_final"] else w_row(lab, n) for n in dict.fromkeys(["OLYMPUS", "GPA_OG", best])}
     for n in base_rows:
@@ -945,8 +947,8 @@ def t_slice(s: dict) -> str:
         for k in ("MAIN", "LONG"):
             r = s["slice"][n][k]
             rows.append({"rule": n, "window": f"{r['window'][0]} to {r['window'][1]}", "CAGR after tax": pc(r[n]["after_tax"]["cagr"]), "max DD": pc(r[n]["after_tax"]["max_drawdown"], 0), "base CAGR": pc(r["BASE"]["after_tax"]["cagr"]),
-                         "base max DD": pc(r["BASE"]["after_tax"]["max_drawdown"], 0), "gap (pts)": pp(r["cagr_gap"], 2), "P(beats)": f2(r["vs_base"]["p"])})
-    return tb(rows, ["rule", "window", "CAGR after tax", "max DD", "base CAGR", "base max DD", "gap (pts)", "P(beats)"])
+                         "base max DD": pc(r["BASE"]["after_tax"]["max_drawdown"], 0), "CAGR difference (pts)": pp(r["cagr_gap"], 2), "P(beats)": f2(r["vs_base"]["p"])})
+    return tb(rows, ["rule", "window", "CAGR after tax", "max DD", "base CAGR", "base max DD", "CAGR difference (pts)", "P(beats)"])
 
 
 def t_misc(s: dict) -> str:
