@@ -1,5 +1,5 @@
 ---
-title: "Sixty-five public leveraged-rotation and tactical-allocation rules against the SMA200 slice: none replaces it, because the two that win (MED41 and MED44, +2.9 and +3.2 points a year at P 0.99) pay for it with a drawdown 10 and 5 points deeper, and the family's best is not luck (SPA p 0.004)"
+title: "Sixty-five public leveraged-rotation and tactical-allocation rules against the SMA200 slice: none replaces it, because the two that win (MED41 and MED44, +2.9 and +3.2 points a year at P 0.99) pay for it with a drawdown 10 and 5 points deeper, and the family's best clears the SPA test (p 0.004) but not the deflated Sharpe at the honest n"
 slug: trend-sleeve/012-public-rules-vs-sleeve
 date: 2026-12-10
 status: draft
@@ -10,15 +10,15 @@ topics: [rotation, trend, tactical-asset-allocation, replication, moving-average
 related: [trend-sleeve/001-sleeve-verification, trend-sleeve/004-sleeve-signal-upgrades, trend-sleeve/007-tqqq-dipbuy-shield, trend-sleeve/011-qld-tqqq-rotation, portfolio/000-return-stacking-final-portfolio]
 ---
 
-# Sixty-five public leveraged-rotation and tactical-allocation rules against the SMA200 slice: none replaces it, because the two that win (MED41 and MED44, +2.9 and +3.2 points a year at P 0.99) pay for it with a drawdown 10 and 5 points deeper, and the family's best is not luck (SPA p 0.004)
+# Sixty-five public leveraged-rotation and tactical-allocation rules against the SMA200 slice: none replaces it, because the two that win (MED41 and MED44, +2.9 and +3.2 points a year at P 0.99) pay for it with a drawdown 10 and 5 points deeper, and the family's best clears the SPA test (p 0.004) but not the deflated Sharpe at the honest n
 
 **TL;DR**
 
 - **No rule replaces the base slice** (SPY against its SMA200 with a 2% band, UPRO on, IEF off, 20% of the final portfolio of `portfolio/000`): 0 of 65 pass the swap rule frozen in `trend-sleeve/004` (H2 holds). Two reach P(CAGR above the base) of 0.95: MED44 (+3.23 points a year, P 0.998) and MED41 (+2.87, P 0.991); both fail the drawdown clause, 5.3 and 10.1 points deeper than the base's maximum drawdown against a limit of 2. Of the 65, 23 are ahead of the base in their own window, 28 are more than 2 points deeper, and 16 have P at or under 0.10.
-- **MED44 is the one result that is not noise.** It is networthcast #44: TQQQ in the "normal" state of a band around its own 250-day median (cash when the close is more than 1.55 times the median, or in a crash state under 0.72 times it), vetoed by the NFCI above 0.4. It passes the four required gates (PBO 0.17, walk-forward 6 of 8, bootstrap, cost stress), keeps +3.3 to +3.5 points of headline CAGR at 2x and 3x the cost (+3.7 at 1x) and a gap of +3.1 at D+2, is ahead from all three later entry dates (P 1.00) and has the best Hansen SPA test of the family: p 0.004 over the 65 (H4 falls). But the gain is all in 2010-2026 (+5.8 points a year; +0.4 in 2000-2009), the stretch the author's own backtest covers, its deflated Sharpe at the family's honest n (138,395,210) is 0.9993 (not significant), and the study cannot exclude that the NFCI it reads is a later revision of the series.
-- **The replication is at the bar, not above it** (H1 holds at exactly 9 of 12 cells within 1.5 points of CAGR and 3 of drawdown). The author's numbers come back for UPRO held (31.02% against 30.78%), LRS (32.92% against 32.8%), the GATE on the real funds (42.79% against 43.2%) and MED41 as published, which reproduces to the second decimal (83.84% a year against 83.8%, with SQQQ in the "over" state). Three cells do not: the four-signal rule's best phase (29.46% against 32.96%, 9.4 points deeper), the GATE since 1987 (35.15% against 36.59%) and the GATE with TLT (36.61% against 40.95%).
-- **The family has no edge in the median** (H3 falls by a hair: median gap +0.008 points a year on the window the 65 share, 2007-02-28 to 2026-11-27; 34 of 65 positive), and the four-signal rules, the chimeric allocation, Carlson's BTAL switch, the TradingView scripts and global equity momentum add nothing the base lacks: the best of each family other than the GitHub one is +0.65 points or less at P 0.73 or less.
-- **The four checks of the legacy hold.** GEM with 2x funds gains 27.3 points a year on the slice alone in 1971-1987 and loses 1.7 in the portfolio from 2015 (H5); the top detector's drawdown gain is 21.4 points from 1968 and 1.7 from 1988 (H6); the chimeric rule without the canary has a maximum drawdown 17.1 points deeper (-54.7% against -37.6%, H7); and reviewing the four-signal rule every day instead of every five sessions earns 0.71 points (H8).
+- **MED44 is the one rule that survives most of the checks.** It is networthcast #44: TQQQ in the "normal" state of a band around its own 250-day median (cash when the close is more than 1.55 times the median, or in a crash state under 0.72 times it), vetoed by the NFCI above 0.4. It passes the four required gates (PBO 0.17, walk-forward 6 of 8, bootstrap, cost stress), keeps +3.3 to +3.5 points of headline CAGR at 2x and 3x the cost (+3.7 at 1x) and a gap of +3.1 at D+2, is ahead from all three later entry dates (P 1.00) and is the best of the family on the Hansen SPA test: p 0.004 over the 65 (H4 falls). The NFCI veto only acts before 2010 (MED44 and MED41 give the same result from 2010 on), so the vintage question below touches the 2000-2009 stretch only. But the gain is all in 2010-2026 (+5.8 points a year; +0.4 in 2000-2009), the stretch the author's own backtest covers, its deflated-Sharpe p-value is 0.9993 at the family's honest n (138,395,210) and 0.43 even at the 65 configurations of this study (not significant either way), and no control without the timing (TQQQ held) was run, so the study cannot say how much of the gain is the Nasdaq bet and how much the timing.
+- **The replication is at the bar, not above it** (H1 holds at exactly 9 of 12 cells within 1.5 points of CAGR and 3 of drawdown; one of the 12, Carlson's, is the legacy's own backtest of the post's text, not a number the author published, and without it the count is 8 of 11, below the bar). The author's numbers come back for UPRO held (31.02% against 30.78%), LRS (32.92% against 32.8%), the GATE on the real funds (42.79% against 43.2%) and MED41 as published (83.84% a year against 83.8%, with SQQQ in the "over" state; its drawdown is 2.9 points deeper, the bar is 3). Three cells do not: the four-signal rule's best phase (29.46% against 32.96%, 9.4 points deeper), the GATE since 1987 (35.15% against 36.59%) and the GATE with TLT (36.61% against 40.95%).
+- **The median rule is indistinguishable from the base, but registered H3 falls.** The bar was a median gap of zero or less; the median on the window the 65 share (2007-02-28 to 2026-11-27) is +0.008 points a year, 34 of 65 positive: zero for any practical purpose, and above the bar. Beyond that, the four-signal rules, the chimeric allocation, Carlson's BTAL switch, the TradingView scripts and global equity momentum add nothing the base lacks: the best of each family other than the GitHub one is +0.65 points or less at P 0.78 or less.
+- **The four checks of the legacy hold in sign.** GEM with 2x funds gains 27.3 points a year on the slice alone in 1971-1987 (the legacy: 11.6; not reconciled) and loses 1.7 in the portfolio from 2015 (H5; the legacy's 11.6 is not reconciled with the 27.3 here); the top detector's drawdown gain is 21.4 points from 1968 and 1.7 from 1988 (H6); the chimeric rule without the canary has a maximum drawdown 17.1 points deeper (-54.7% against -37.6%, H7); and reviewing the four-signal rule every day instead of every five sessions earns 0.71 points (H8; the legacy's 1.02 is a different comparison, the weekly trend vote alone against the daily base, which is -1.19 points here).
 
 ## Why
 
@@ -51,7 +51,7 @@ There is no post. The question is the registered one: does any public rule repla
 
 ## Replication: the author's own convention
 
-Twelve cells carry a published number (GEM, the DAA canary and the TradingView scripts publish none the legacy recorded, so their ports are checked by hand-computed tests and by causality, not against a figure). Each rule is rebuilt in the author's window, delay and cost; the legs are the store's simulations before a fund exists and the real fund after it.
+Twelve cells carry a number the legacy recorded (eleven are the authors' own published figures; `carlson_gross` is the legacy's backtest of the post's text, because the post's tables are images the legacy could not read: `carlson_orthogonal_alpha/SPEC.md:82-84`). GEM, the DAA canary and the TradingView scripts publish none the legacy recorded, so their ports are checked by hand-computed tests and by causality, not against a figure). Each rule is rebuilt in the author's window, delay and cost; the legs are the store's simulations before a fund exists and the real fund after it.
 
 | cell | rule | window | delay | cost (bps) | published CAGR | rebuilt CAGR | diff (pts) | published max DD | rebuilt max DD | diff DD (pts) | reproduces |
 |---|---|---|---:|---:|---|---|---|---|---|---|---|
@@ -68,11 +68,16 @@ Twelve cells carry a published number (GEM, the DAA canary and the TradingView s
 | dip_davidwang | DIP 1.04 / 0.97 | 2000-01-03 to 2025-12-31 | 0 | 10 | 18.39% | 18.11% | -0.28 | -64.2% | -65.3% | -1.1 | yes |
 | med41_original | MED41 as published (over parks in SQQQ) | 2010-02-11 to 2025-12-31 | 0 | 2 | 83.80% | 83.84% | +0.04 | -60.0% | -62.9% | -2.9 | yes |
 
-Nine of 12 reproduce, which is exactly the bar of 75% (H1 holds without margin). The cells that reproduce closely are the ones with the least machinery between the port and the number: UPRO held, LRS, the GATE on the real funds, DIP, MED41 as published (the "over" state parks in SQQQ, `QQQSIM?L=-3&E=0.95`, 2010-2025, 2 bps, cash at 4%: 83.84% against 83.8%) and Carlson's switch (15.58% against 16.32%, inside the bar). Three fail:
+![Replication: the author's CAGR against the rebuilt rule](assets/fig04-replication.png)
 
-- **The four-signal rule's best phase** is 3.5 points below the author's (29.46% against 32.96%, drawdown 9.4 points deeper); the median of the five phases is inside the bar (28.66% against 29.39%). The author's phase 0 is the lucky one: the five rebuilt phases are 29.46, 28.32, 28.96, 27.50 and 28.66, so the spread among phases is smaller here than the author's (23.9 to 33.0) and the credit vote differs. The credit vote reads Baa minus the 10-year Treasury, not the HY OAS (below), and agrees day by day with the real HY OAS on 90.7% of the 508 sessions where both exist; that explains some of the gap and I did not test how much.
-- **The GATE since 1987** is 1.44 points low and 5.1 deeper at the same close (35.15% against 36.59%); on the real funds from 2010 it matches (42.79% against 43.2%). I did not test which part of the 1987-2010 window carries the gap (the simulated TQQQ before 2010 is the first suspect); the delay of this cell is the author's same close.
-- **GATE_TLT** is 4.3 points low (36.61% against 40.95%): the author rebuilds a 20-year Treasury series from the 10-year yield, and the store's `TLTSIM` is a different construction. This is the registered expected failure.
+*Figure: the author's CAGR and the rebuilt one for each of the 12 cells, in the author's own window, delay and cost, no tax; the values are printed on the bars.*
+
+
+Nine of 12 reproduce, which is exactly the bar of 75% (H1 holds without margin, and only as registered: without the Carlson cell it is 8 of 11). The cells that reproduce closely are the ones with the least machinery between the port and the number: UPRO held, LRS, the GATE on the real funds, DIP, MED41 as published (the "over" state parks in SQQQ, `QQQSIM?L=-3&E=0.95`, 2010-2025, 2 bps, cash at 4%: 83.84% against 83.8%, with a drawdown 2.9 points deeper) and Carlson's switch (15.58% against 16.32%, inside the bar). Three fail:
+
+- **The four-signal rule's best phase** is 3.5 points below the author's (29.46% against 32.96%, drawdown 9.4 points deeper); the median of the five phases is inside the bar (28.66% against 29.39%). The five rebuilt phases are 29.46, 28.32, 28.96, 27.50 and 28.66 against the author's 32.96, 30.72, 23.87, 26.74 and 29.39. The credit vote is the likely cause: a third party's replication of the same post, with Baa minus the 10-year Treasury in place of the HY OAS, got 29.0% and -55% for phase 0 (`four-signal-letf/SPEC.md:12` of the legacy), and this rebuild, with the same proxy, gets 29.46%. The proxy agrees with the real HY OAS on 90.7% of the 508 sessions where both exist (below). I did not test the rebuild with the real series, which the store does not have before 2023-12-11.
+- **The GATE since 1987** is 1.44 points low and 5.1 deeper (35.15% against 36.59%); on the real funds from 2010 it matches (42.79% against 43.2%). The author declared a one-day lag; the legacy found that only the same close reproduces the published numbers (`github-tqqq-repos/RELATORIO.md:63-64`: 35.1% and -51.8% at delay 0 against 33.8% at delay 1, the legacy's own table), so the cell runs at the same close, as registered. The remaining 1.4 points come from the 1987-2010 window, where TQQQ is a simulation; I did not test that.
+- **GATE_TLT** is 4.3 points low (36.61% against 40.95%): the author rebuilds a 20-year Treasury series from the 10-year yield, and the store's `TLTSIM` is a different construction (`RELATORIO.md:65` of the legacy). This cell runs at delay 1 while the GATE cell runs at delay 0, following the legacy's reading of each; I did not test either choice or the series as the cause, and the failure was not registered as expected.
 
 | item | value |
 |---|---:|
@@ -171,8 +176,24 @@ Seven rules are worth a sentence each.
 - **The four-signal family** is the base with noise: every variant is within 0.25 points of it (best FS4_DAILY +0.25, P 0.73; worst TREND_W -0.18), 12 of 13 are slightly ahead on COMMON, and none comes near P 0.95.
 - **The chimeric allocation** equals the base on the window it shares (CAA_STD +0.00 points); its universe and ranking add nothing here, and the unlevered version (CAA_UNLEV) loses 1.59 points.
 - **Carlson's BTAL and QLD switch** loses 1.1 to 1.5 points a year in all three hurdles (P 0.06 to 0.11), with a maximum drawdown 1.4 to 2.2 points shallower than the base's.
-- **TradingView:** in its own window the best script is NDX_TOPG (+0.65 points, P 0.63); on COMMON 12 of 24 are ahead and the two best are the Nasdaq TOPG variants (+1.6 and +2.1 points) with 13.5 points more drawdown. The WVF and TOPG overlays that take entries have drawdowns of -54% to -76% in the portfolio; the exit-only versions (`_EXIT`) are the only overlays that keep the drawdown at the base's (within 1.1 points) and their gaps run from -1.6 to +0.5.
-- **TAA:** GEM with 2x funds (-1.04 points, P 0.10), the DAA canary (+0.03, P 0.51, from 2004) and the three Carver rules (-1.7 to -0.5) do not help.
+- **TradingView:** in its own window the best script is NDX_TOPG (+0.65 points, P 0.63); on COMMON 12 of 24 are ahead and the two best are the Nasdaq TOPG variants (+1.6 and +2.1 points) with 13.5 points more drawdown. The WVF and TOPG overlays that take entries have drawdowns of -54% to -76% in the portfolio; the exit-only versions (`_EXIT`) and the VCP and DDC vetoes keep the drawdown at the base's (within 1.1 points; DDC 2.9 shallower) and their gaps run from -1.6 to +0.5.
+- **TAA:** GEM with 2x funds (-1.04 points, P 0.10), the DAA canary (+0.03, P 0.51, from 2004) and the three Carver rules (-1.11 to -0.89) do not help.
+
+![Every rule in the final portfolio against the base slice](assets/fig01-portfolio-gap-by-rule.png)
+
+*Figure: the gap to the base of every rule in its own window, final portfolio, after tax (the monthly-log gap, in points a year); the family is in each label and the value printed on each bar.*
+
+![Growth of US$ 10,000](assets/fig02-growth-best-per-family.png)
+
+*Figure: the best rule of each family against the base on COMMON (from 2007-02-28), final portfolio, after tax, log scale; each curve has its own dash pattern.*
+
+![Drawdowns of the same curves](assets/fig03-drawdowns.png)
+
+*Figure: the drawdowns of the same curves.*
+
+![Relative to SPY held](assets/fig06-relative-to-spy.png)
+
+*Figure: the same curves as a ratio to SPY held (above 1 is ahead of SPY), log scale.*
 
 ## The slice alone (ruler S)
 
@@ -249,9 +270,9 @@ The same rules at 100%, from MAIN: 18 of 65 are ahead of the base after tax. The
 ## The four checks of the legacy
 
 - **H5, GEM.** With a 2x ex-US fund and UPRO, GEM gains 27.3 points a year over the base on the slice alone from 1971-01-29 to 1987-12-31 (the legacy's number was 11.6; the difference is not reconciled), +7.1 over 1971-2026, and loses 1.7 points in the portfolio from 2015 (the legacy: -1.9). The claim of the legacy, that the gain belongs to a regime of the slice alone, reproduces.
-- **H6, the top detector.** The maximum drawdown of SPX_TOPG_EXIT on the slice alone is 21.4 points shallower than the base's from 1968-04-02 (-58.5% against -79.9%) and 1.7 from 1988-01-04 (-58.5% against -60.2%). The legacy attributes the gain to one event, the 1987 top; the bar is the drop below 2 points when the window starts in 1988, and the drawdown of the rule itself does not move (-58.5% in both windows), so the base's deepest episode is what the 1968 window includes and the 1988 window does not. I did not locate the date.
+- **H6, the top detector.** The maximum drawdown of SPX_TOPG_EXIT on the slice alone is 21.4 points shallower than the base's from 1968-04-02 (-58.5% against -79.9%) and 1.7 from 1988-01-04 (-58.5% against -60.2%). The legacy attributes the gain to one event, the top of 1987-01-13, which took the slice out of UPRO before the October crash (the base at -78.0% from August 1987 to June 1988; `tradingview-letf/REPORT.md:87-88`). The bar is the drop below 2 points when the window starts in 1988, and the drawdown of the rule itself does not move (-58.5% in both windows), so the base's deepest episode is what the 1968 window includes and the 1988 window does not. I did not locate the date in this rebuild's own signals.
 - **H7, the canary.** CAA_NOCANARY has a maximum drawdown of -54.7% on the slice alone against -37.6% for CAA_STD, 17.1 points deeper (the legacy: -54.3% against -38.5%). The canary is the whole drawdown protection of the chimeric rule.
-- **H8, the review frequency.** FS4_DAILY makes 16.40% on the slice alone against 15.70% for the five phases staggered (+0.71 points; the legacy: 1.02). Each single phase makes 15.2% to 16.0%.
+- **H8, the review frequency.** FS4_DAILY makes 16.40% on the slice alone against 15.70% for the five phases staggered (+0.71 points). Each single phase makes 15.2% to 16.0%. The legacy's 1.02 (`four-signal-letf/REPORT.md:77`) compares the weekly trend vote alone with the daily base; the equivalent here, TREND_W against the base on the slice alone, is -1.19 points.
 
 ## The family as a whole
 
@@ -263,13 +284,49 @@ The same rules at 100%, from MAIN: 18 of 65 are ahead of the base after tax. The
 | Reality Check p | 0.007 |
 | best rule (largest mean) | MED44 |
 
-The 65 daily differences to the base (final portfolio, COMMON, before tax) have a Hansen SPA p of 0.0036 and a Reality Check p of 0.0074, with MED44 the best. That is the registered test of whether the best of the family is explained by picking the best of 65, and it is not: H4 falls. The median rule has a gap of +0.008 points on COMMON, so the family as a whole is flat (H3 falls only because the median is 0.00008 above the bar, which is nothing), and the SPA is carried by two rules, MED44 and MED41 (the next by P on COMMON are NOCREDIT and GATE_TLT, both 0.93). Whether the two are an edge or an in-sample fit is the next section.
+The 65 daily differences to the base (final portfolio, COMMON, before tax) have a Hansen SPA p of 0.0036 and a Reality Check p of 0.0074, with MED44 the best. That is the registered test of whether the best of the family is explained by picking the best of 65, and it is not explained by that alone: H4 falls. It does not make the gain an edge out of sample (see the deflated Sharpe below). The median rule has a gap of +0.008 points on COMMON, so the family as a whole is flat (H3 falls only because the median is 0.00008 above the bar, which is nothing), and the best rule by the SPA statistic is MED44 (the SPA was not rerun without MED44 and MED41; the next by P on COMMON are NOCREDIT and GATE_TLT, both 0.93). Whether the two are an edge or an in-sample fit is the next section.
 
 | rule | pbo | walk_forward | bootstrap | cost_stress | DSR p (family n) | PBO | walk-forward | swap | fails |
 |---|---|---|---|---|---|---|---|---|---|
 | MED44 | pass | pass | pass | pass | 0.999 | 0.17 | 6 of 8 | no | drawdown |
 
-MED44's four required gates pass, but its DSR at the family's honest n of 138,395,210 is 0.9993 and its forward-stress gate fails; neither is required by the swap rule, and neither is a good sign.
+MED44's four required gates pass, but its forward-stress gate fails and its DSR p-value is 0.9993 at the family's honest n of 138,395,210 (0.43 at the 65 configurations of this study); neither is required by the swap rule, and neither is a good sign.
+
+## TAA inventory: the dead benchmarks
+
+The legacy killed six tactical-allocation benchmarks before this study; none is rebuilt here, each is cited with the numbers the legacy recorded and a ledger row of 85 configurations. Each failed a test of its own, except Faber, which is a benchmark and has none: a PBO above 0.5 (HAA, long-only multi-asset momentum, the yield-curve trigger), a CAGR below the equal-weight comparator (Faber), two of five gates (dual momentum) or the bootstrap on the Sharpe (macro momentum). The families of the legacy's `INVENTARIO.md` follow.
+
+| study | rule | source | window | legacy CAGR | legacy max DD | benchmark | killed by | n |
+|---|---|---|---|---|---|---|---|---:|
+| faber_gtaa_benchmark | Faber's GTAA: five assets (SPY, EFA, IEF, DBC, VNQ) each in its 1/5 sleeve while above its 10-month SMA, otherwise SHV; monthly, one-day lag | Meb Faber, simple GTAA rule (title, year and SSRN id not recorded in the legacy) | 2007-01-31 to 2026-06-30 | 5.40% | -15.0% | equal-weight buy and hold: CAGR 0.0671, MDD -0.4574, Sharpe 0.5227 | no gate of its own (benchmark_only, promotion_eligible false); the earlier 5-asset PBO 0.91 and the DSR p 0.0835 are cited, not rerun | 1 |
+| haa_hybrid_asset_allocation | HAA: rank the offensive assets by 13612U momentum; with TIP momentum at or below 0 hold the stronger of BIL or IEF, otherwise the top 4 at 1/4 each with non-positive ones replaced by the stronger defensive | Keller and Keuning, Hybrid Asset Allocation, SSRN 4346906 | 2004-12-31 to 2026-06-12 (yfinance) | 9.39% | -15.2% | none recorded in the legacy report; the best CAGR of the screen is 15.58% with MDD -51.01% | PBO 0.6309 against a gate under 0.5; every row also promotion_eligible false (yfinance-only data) | 11 |
+| long_only_multi_asset_momentum | Nine momentum signals over 13 risk-on ETFs, top 5 at equal weight, negative-momentum slots to SHV or IEF, an optional protection cap | Zambrano and Rizzolo, Long-only multi-asset momentum: searching for absolute returns, SSRN 4199648, September 2022 | 2008-04-30 to 2026-06-29 | 7.55% | -10.6% | SPY after tax: CAGR 0.1085, MDD -0.5148, Sharpe 0.616; 60/40: 7.86% / -33.24% | PBO 0.7341 against a gate under 0.5 (and a CAGR under SPY's) | 27 |
+| etf_dual_momentum | Antonacci's dual momentum on B3 ETFs (BOVA11, SMAL11, IVVB11, IMAB11, B5P211, GOLD11): top 3 by 12-month return with CDI as the absolute hurdle | Antonacci, Dual Momentum Investing, 2014 | 2010-01-01 to 2025-12-31 | 11.24% | -26.3% | ^BVSP CAGR 0.0543, MDD -0.4863; CDI 9.91% a year | 2 of 5 gates: walk-forward out-of-sample CAGR 9.72% against CDI 9.73%, timing MCPT p 0.0939 and the 3x cost stress below CDI | 24 |
+| macro_momentum | Monthly volatility-targeted (10%) positions in SPY and IEF or TLT from the sign of the one-year change of five macro themes (growth, inflation, USD, 2-year yield, equity sentiment) | Jordan Brooks, A Half Century of Macro Momentum, AQR, August 2017 | 2007-04 to 2026-06 | 1.74% | -42.5% | SPY buy and hold 10.75% / -55.2% / 0.62; 60/40 8.36% / -31.4% / 0.76 | bootstrap 99.9% CI-low Sharpe above 0 fails for all 4 variants; the pre-registered one also fails the DSR | 4 |
+| trigger_strategy_hunt | Monthly 10y-3m Treasury spread: hold SPYSIM above +50 bps, cash or IEFSIM when it falls under the exit threshold after 1, 3 or 6 confirming months | Estrella and Mishkin 1996 | 1962-01-02 to 2026-05-08 | 10.55% | -55.3% | SPY after tax: CAGR 0.1035, MDD -0.5514, Sharpe 0.6734 | PBO 0.5079 against a gate under 0.5 | 18 |
+
+| family | status | n | source |
+|---|---|---|---|
+| Trend on the slice (average, band, confirmation) | no (anti-pattern 20) | 762,960 cells | rotation-band-overfit; taa-vs-sleeve/INVENTARIO.md:15 |
+| Trend on the slice, 44 alternatives | only with new data | 44 | sleeve-final-verification; INVENTARIO.md:16 |
+| Trend on the slice, overnight hunt | no | 104 portfolios (174 rows) | the legacy overnight clone hunt; INVENTARIO.md:17 |
+| Trend on Nasdaq and sector LETFs | only with a real out-of-sample | 23 alternatives and others | binary_signal_rotation_check and others; INVENTARIO.md:18 |
+| QLD / TQQQ rules as the slice | no | 4 rules | sleeve-vs-letf-rotation; INVENTARIO.md:19 |
+| GitHub repositories | no (anti-pattern 21) | 11 | github-tqqq-repos (rebuilt here); INVENTARIO.md:20 |
+| BTAL / QLD satellite | no (anti-pattern 22) | 1 | carlson-as-sleeve (rebuilt here); INVENTARIO.md:21 |
+| LRS and old sweeps | no | 1,552 LRS; 7,008; 122 to 136 million | lrs, lrs_robust, market-lab-lrs and others; INVENTARIO.md:22 |
+| Keller HAA (TIP canary) | as a whole allocation, no | 8 variants + 11 configurations | chimeric-asset-allocation (rebuilt here), haa_hybrid_asset_allocation (PBO 0.63); INVENTARIO.md:23 |
+| Keller BAA / VAA / double canary | as a whole allocation, no | BAA 1 configuration | return_stacked_core; INVENTARIO.md:24 |
+| Keller DAA | open (never implemented) | 0 | cited only in docs; INVENTARIO.md:25 (rebuilt here as DAA_CANARY) |
+| Cross-asset momentum | no | 27 configurations (Zambrano) | momentum_13612_universes (top 4 ETFs 9.94% against SPY 14.22%, PBO 0.504), long_only_multi_asset_momentum, faber_gtaa_benchmark; INVENTARIO.md:26 |
+| GEM / dual momentum | GEM with LETFs on the slice: open (rebuilt here as GEM_LETF) | 30 dual + 160 absolute = 944 rules | return_stacked_core, market-lab iteration 078, br/etf-dual-momentum (2 of 5 and 1 of 5 gates); INVENTARIO.md:27 |
+| Dynamic leverage by volatility | no, as a binary signal x volatility | not stated | sleeve-final-verification and others; INVENTARIO.md:28 |
+| Credit and macro | no | yield curve 18 configurations | trigger_strategy_hunt (PBO 0.508), HYG / IEF PBO 0.90, macro_momentum (Sharpe 0.23); INVENTARIO.md:29 |
+| VIX | none passes | VIXY 8 of 8 fail | nasdaq100 and others; INVENTARIO.md:30 |
+| Seasonality | no | not stated | letf_rotation_hunt iteration 003 and others; INVENTARIO.md:31 |
+| Others | all dead ends | not stated | FINDINGS 13 to 19; INVENTARIO.md:32 |
+
+The six studies' 85 configurations and the 726 cells of the public-rule grids not rebuilt (the MED41 neighbourhood of 675, the TOPG neighbourhoods of 50, the GEM diagnostic of 1) are the two new rows of the trial ledger. Two items are open in the inventory and are rebuilt here: DAA (never implemented in the legacy: DAA_CANARY, +0.03 points) and GEM with leveraged funds (GEM_LETF, -1.04). The `binary_signal_rotation_check` of `trend-sleeve/011` (235 rows, already in the ledger) is a note, not a new count.
 
 ## Robustness
 
@@ -355,47 +412,15 @@ The full table for the 65 rules:
 | CARVER_VT | -1.17 | -1.19 | -0.65 | -0.50 | -1.0 | -1.3 | -1.23 | -1.13 | -0.65 |
 | CARVER_VA | -1.02 | -1.03 | -0.52 | -0.39 | -0.6 | -1.3 | -1.15 | -1.09 | -0.70 |
 
-## TAA inventory: the dead benchmarks
+![Gap to the base by era](assets/fig05-eras.png)
 
-The legacy killed six tactical-allocation benchmarks before this study; none is rebuilt here, each is cited with the numbers the legacy recorded and a ledger row of 85 configurations. Each failed a gate of its own: a PBO above 0.5 (HAA, long-only multi-asset momentum, the yield-curve trigger), a CAGR below the equal-weight comparator (Faber), two of five gates (dual momentum) or the bootstrap on the Sharpe (macro momentum). The families of the legacy's `INVENTARIO.md` follow.
-
-| study | rule | source | window | legacy CAGR | legacy max DD | benchmark | killed by | n |
-|---|---|---|---|---|---|---|---|---:|
-| faber_gtaa_benchmark | Faber's GTAA: five assets (SPY, EFA, IEF, DBC, VNQ) each in its 1/5 sleeve while above its 10-month SMA, otherwise SHV; monthly, one-day lag | Meb Faber, simple GTAA rule (title, year and SSRN id not recorded in the legacy) | 2007-01-31 to 2026-06-30 | 5.40% | -15.0% | equal-weight buy and hold: CAGR 0.06710320328511066, MDD -0.45744916263622776, Sharpe 0.5227585308833568 | no gate of its own (benchmark_only, promotion_eligible false); the earlier 5-asset PBO 0.91 and the DSR p 0.0835 are cited, not rerun | 1 |
-| haa_hybrid_asset_allocation | HAA: rank the offensive assets by 13612U momentum; with TIP momentum at or below 0 hold the stronger of BIL or IEF, otherwise the top 4 at 1/4 each with non-positive ones replaced by the stronger defensive | Keller and Keuning, Hybrid Asset Allocation, SSRN 4346906 | 2004-12-31 to 2026-06-12 (yfinance) | 9.39% | -15.2% | none recorded in the legacy report; the best CAGR of the screen is 15.58% with MDD -51.01% | PBO 0.6309523809523809 against a gate under 0.5; every row also promotion_eligible false (yfinance-only data) | 11 |
-| long_only_multi_asset_momentum | Nine momentum signals over 13 risk-on ETFs, top 5 at equal weight, negative-momentum slots to SHV or IEF, an optional protection cap | Zambrano and Rizzolo, Long-only multi-asset momentum: searching for absolute returns, SSRN 4199648, September 2022 | 2008-04-30 to 2026-06-29 | 7.55% | -10.6% | SPY after tax: CAGR 0.10853510600680694, MDD -0.5148, Sharpe 0.616; 60/40: 7.86% / -33.24% | PBO 0.7341269841269841 against a gate under 0.5 (and a CAGR under SPY's) | 27 |
-| etf_dual_momentum | Antonacci's dual momentum on B3 ETFs (BOVA11, SMAL11, IVVB11, IMAB11, B5P211, GOLD11): top 3 by 12-month return with CDI as the absolute hurdle | Antonacci, Dual Momentum Investing, 2014 | 2010-01-01 to 2025-12-31 | 11.24% | -26.3% | ^BVSP CAGR 0.05438568325960902, MDD -0.4863143185927996; CDI 9.91% a year | 2 of 5 gates: walk-forward out-of-sample CAGR 9.72% against CDI 9.73%, timing MCPT p 0.0939 and the 3x cost stress below CDI | 24 |
-| macro_momentum | Monthly volatility-targeted (10%) positions in SPY and IEF or TLT from the sign of the one-year change of five macro themes (growth, inflation, USD, 2-year yield, equity sentiment) | Jordan Brooks, A Half Century of Macro Momentum, AQR, August 2017 | 2007-04 to 2026-06 | 1.74% | -42.5% | SPY buy and hold 10.75% / -55.2% / 0.62; 60/40 8.36% / -31.4% / 0.76 | bootstrap 99.9% CI-low Sharpe above 0 fails for all 4 variants; the pre-registered one also fails the DSR | 4 |
-| trigger_strategy_hunt | Monthly 10y-3m Treasury spread: hold SPYSIM above +50 bps, cash or IEFSIM when it falls under the exit threshold after 1, 3 or 6 confirming months | Estrella and Mishkin 1996 | 1962-01-02 to 2026-05-08 | 10.55% | -55.3% | SPY after tax: CAGR 0.10352915081491054, MDD -0.5514127407707092, Sharpe 0.673415607892481 | PBO 0.5079365079365079 against a gate under 0.5 | 18 |
-
-| family | status | n | source |
-|---|---|---|---|
-| Trend on the slice (average, band, confirmation) | no (anti-pattern 20) | 762,960 cells | rotation-band-overfit; taa-vs-sleeve/INVENTARIO.md:15 |
-| Trend on the slice, 44 alternatives | only with new data | 44 | sleeve-final-verification; INVENTARIO.md:16 |
-| Trend on the slice, overnight hunt | no | 104 portfolios (174 rows) | the legacy overnight clone hunt; INVENTARIO.md:17 |
-| Trend on Nasdaq and sector LETFs | only with a real out-of-sample | 23 alternatives and others | binary_signal_rotation_check and others; INVENTARIO.md:18 |
-| QLD / TQQQ rules as the slice | no | 4 rules | sleeve-vs-letf-rotation; INVENTARIO.md:19 |
-| GitHub repositories | no (anti-pattern 21) | 11 | github-tqqq-repos (rebuilt here); INVENTARIO.md:20 |
-| BTAL / QLD satellite | no (anti-pattern 22) | 1 | carlson-as-sleeve (rebuilt here); INVENTARIO.md:21 |
-| LRS and old sweeps | no | 1,552 LRS; 7,008; 122 to 136 million | lrs, lrs_robust, market-lab-lrs and others; INVENTARIO.md:22 |
-| Keller HAA (TIP canary) | as a whole allocation, no | 8 variants + 11 configurations | chimeric-asset-allocation (rebuilt here), haa_hybrid_asset_allocation (PBO 0.63); INVENTARIO.md:23 |
-| Keller BAA / VAA / double canary | as a whole allocation, no | BAA 1 configuration | return_stacked_core; INVENTARIO.md:24 |
-| Keller DAA | open (never implemented) | 0 | cited only in docs; INVENTARIO.md:25 (rebuilt here as DAA_CANARY) |
-| Cross-asset momentum | no | 27 configurations (Zambrano) | momentum_13612_universes (top 4 ETFs 9.94% against SPY 14.22%, PBO 0.504), long_only_multi_asset_momentum, faber_gtaa_benchmark; INVENTARIO.md:26 |
-| GEM / dual momentum | GEM with LETFs on the slice: open (rebuilt here as GEM_LETF) | 30 dual + 160 absolute = 944 rules | return_stacked_core, market-lab iteration 078, br/etf-dual-momentum (2 of 5 and 1 of 5 gates); INVENTARIO.md:27 |
-| Dynamic leverage by volatility | no, as a binary signal x volatility | not stated | sleeve-final-verification and others; INVENTARIO.md:28 |
-| Credit and macro | no | yield curve 18 configurations | trigger_strategy_hunt (PBO 0.508), HYG / IEF PBO 0.90, macro_momentum (Sharpe 0.23); INVENTARIO.md:29 |
-| VIX | none passes | VIXY 8 of 8 fail | nasdaq100 and others; INVENTARIO.md:30 |
-| Seasonality | no | not stated | letf_rotation_hunt iteration 003 and others; INVENTARIO.md:31 |
-| Others | all dead ends | not stated | FINDINGS 13 to 19; INVENTARIO.md:32 |
-
-The six studies' 85 configurations and the 726 cells of the public-rule grids not rebuilt (the MED41 neighbourhood of 675, the TOPG neighbourhoods of 50, the GEM diagnostic of 1) are the two new rows of the trial ledger. Two items are open in the inventory and are rebuilt here: DAA (never implemented in the legacy: DAA_CANARY, +0.03 points) and GEM with leveraged funds (GEM_LETF, -1.04). The `binary_signal_rotation_check` of `trend-sleeve/011` (235 rows, already in the ledger) is a note, not a new count.
+*Figure: the gap to the base by era, final portfolio, after tax, points a year; the number is printed in each cell and a blank cell is an era the rule's window does not cover.*
 
 ## What changed vs the authors and the legacy
 
 | | Authors / legacy | Here | Why |
 |---|---|---|---|
-| Portfolio | 45 RSST / 35 GDE / 20 slice (legacy baseline 14.21% / -40.5%, 2000-2026) | the final portfolio of `portfolio/000`: 30 / 15 / 35 / 20 slice | the repository's decision portfolio; the base makes 13.19% in the common window after tax |
+| Portfolio | 45 RSST / 35 GDE / 20 slice (legacy baseline 14.21% / -40.5%, 2000-2026) | the final portfolio of `portfolio/000`: 30 / 15 / 35 / 20 slice | the repository's decision portfolio; the base makes 13.19% after tax in MAIN (15.33% in COMMON) |
 | Engine | the legacy's engines (a vector engine, the `sim` engine) | the repository's simulator with the 15% tax and the final liquidation, D+1, 5 bps | the swap rule of `trend-sleeve/004` is defined on it |
 | Credit vote | the HY OAS assembled from third-party copies of the FRED file | Baa minus the 10-year Treasury (`BAA10Y`) with the same rolling percentile | FRED serves the HY OAS only from 2023-12-11; agreement 90.7% on the 508 sessions where both exist |
 | Replication | each author's window, delay and cost | the same, one cell per published number; 9 of 12 within 1.5 points | the port is checked before it is judged |
@@ -408,19 +433,22 @@ The six studies' 85 configurations and the 726 cells of the public-rule grids no
 
 ## Conclusion / what I'd run
 
-Keep the base slice. Not because the public rules are all worse (23 of 65 are ahead of it in their own window, and the SPA says the best of them is not an accident of choosing among 65), but because the two that are ahead pay for it with a drawdown that the swap rule was written to refuse, and the pieces of them that have no drawdown cost (the exit-only overlays, GATE_TLT, the daily review of the four-signal rule) are inside the noise: their P is 0.73 or less, or 0.93 for GATE_TLT, which fails by 0.025 and is 4.3 points off its author's own number. The checks of the legacy hold, and one of them is worth repeating: the 27-point gain of global equity momentum on the slice alone in 1971-1987 does not survive in the portfolio from 2015.
+Keep the base slice. Not because the public rules are all worse (23 of 65 are ahead of it in their own window, and the SPA says the best of them is not explained by choosing among 65 alone), but because the two that are ahead pay for it with a drawdown that the swap rule was written to refuse, and the pieces of them that have no drawdown cost (the exit-only overlays, the VCP and DDC vetoes, GATE_TLT, the daily review of the four-signal rule) are inside the noise: their P is 0.78 or less, or 0.93 for GATE_TLT, which fails by 0.025 and is 4.3 points off its author's own number. The checks of the legacy hold, and one of them is worth repeating: the gain of global equity momentum on the slice alone in 1971-1987 (27 points here against 11.6 in the legacy, a difference I did not reconcile) does not survive in the portfolio from 2015.
 
 Two things I would run before changing the answer. First, MED44 against the base with the NFCI as it was published (a real-time vintage, ALFRED), because the one rule that clears every clause but the drawdown reads a series that is revised after the fact, and its entire gain is in the sample the author fitted. Second, the drawdown clause itself: it is the registered rule and I keep it, but MED44 would change the portfolio's maximum drawdown from -40.5% to -45.8% for +3.2 points a year, and whether that trade is worth taking is a decision about risk the swap rule does not make for the owner of the portfolio.
 
 ## Caveats
 
-- **Funds are historical series; due diligence of the two the portfolio holds.** UPRO ("on") and IEF ("off") are the base slice's funds: their due diligence of 2026-12-09 is in `trend-sleeve/001` (UPRO expense ratio 0.88% net with a waiver through 2027-09-30, IEF 0.15%; IEF US$ 44.97B on 2026-12-08) and was not re-read here (within a month). TQQQ, QLD, BTAL, EURL, EDC, TNA, ERX, DIG, UGL, EDV, TMF, PDBC, DBC, EFO, VWO, EEM, TIP, BIL, SGOV and TLT appear only as the legs of the rules or as comparators and carry no due diligence; none is recommended.
+- **Funds are historical series; due diligence of the slice's two funds.** UPRO ("on") and IEF ("off") are the base slice's funds: their due diligence of 2026-12-09 is in `trend-sleeve/001` (UPRO expense ratio 0.88% net with a waiver through 2027-09-30, IEF 0.15%; IEF US$ 44.97B on 2026-12-08) and was not re-read here (within a month). TQQQ, QLD, SQQQ, BTAL, EURL, EDC, TNA, ERX, DIG, UGL, EDV, TMF, PDBC, DBC, EFO, EFA, VXUS, VWO, EEM, VGK, IWM, XLE, GLD, TIP, BIL, SGOV, VBMFX and TLT appear only as the legs of the rules or as comparators and carry no due diligence; none is recommended.
 - **Simulated before launch.** Most legs are simulations before their funds exist (UPRO 2009, TQQQ 2010, BTAL 2011, EURL 2014, PDBC 2014, SGOV 2020); 1986 to 2009 for the Nasdaq rules and the TradingView overlays is a formula applied to the index, not a tradable history.
 - **Stale legs at the end of the sample.** The bars of DBC and TIP stop on 2026-11-06, BIL on 2026-11-09 and IWM on 2026-11-20, against the study's end on 2026-11-27 (the store's other legs run to 2026-11-30); the chimeric rules read them flat (a zero return) for the last 5 to 15 sessions. No decision was made in those sessions (the last month end is 2026-10-30); only the return of a held leg is affected: DBC and BIL in the author's universe, IWM in CAA_UNLEV.
 - **The credit vote is a proxy.** The store has no HY OAS before 2023-12-11; the four-signal rules read Baa minus the 10-year Treasury, and the author's own numbers were made with the HY OAS. The agreement is 90.7% on 508 sessions. The first credit vote is computable on 1987-01-05.
-- **NFCI vintage.** The NFCI is revised after publication; the store holds the latest vintage, used 7 days after its observation date. MED44, LRS_NFCI and OURS_NFCI read it, so their results may include information that was not available in real time. This is not tested.
+- **NFCI vintage (before 2010 only).** The veto only acts before 2010. The NFCI is revised after publication; the store holds the latest vintage, used 7 days after its observation date. MED44, LRS_NFCI and OURS_NFCI read it, so their results may include information that was not available in real time. This is not tested.
 - **The TradingView scripts are ports, not readings of the live charts.** The legacy could not log in to compare them either; the ports are checked by hand-computed tests and by causality, and the heavy ones (the neural-network engine) are not independently verified. The results of the 24 scripts carry that uncertainty.
 - **The replication of three cells fails** and is not adjusted: a failed replication is a result.
+- **Controls registered and not run.** `meta.yaml` lists controls outside the trial count (LRS, QQQ, TQQQ, UPRO and SPY held) and a pass with the legacy's own numbers beside the rebuilt ones. The run contains neither (LRS and UPRO held are replication cells; the legacy figures quoted in the text stand in for the second). The missing TQQQ-held control is the one that matters: it would separate the timing of MED44 and MED41 from the bet on the Nasdaq in 2010-2026.
+- **Figure 1 is the monthly-log gap.** Its bars are the average gap of the monthly log returns (the measure the swap rule uses), not the difference of the headline CAGRs.
+- **The MAIN table compares rules that sit out before they decide.** Several rules are in cash or in their pre-signal asset before their first deciding session, so their gap on MAIN is not their gap in their own window (CAA_STD is -0.29 on MAIN and +1.19 in its own).
 - **Added after the pre-registration.** The legs convention of the replication (the store's simulation for windows that start before a fund's launch, the repository's leg frame after it), the choice of the after-tax curve for the S-ruler drawdowns of H6 and H7, and the exclusion of the last row from the look-ahead check of monthly rules (a cut in mid-month would otherwise read the last session as a month end) were fixed while writing the run, before its first result was read; `meta.yaml` did not change. A first run showed the look-ahead check failing for the monthly rules because of that last-row artifact; the check was corrected and the run repeated. The long window of the S ruler was cut at the wrong date in the first complete run and was fixed before any commit.
 - **The DSR.** The gate reads the raw returns of the difference curve; at the family's n the MED44 value is 0.9993, at the 65 configurations of this study alone it is 0.43.
 - **Part of the sensitivity is by construction.** The cost grid at 2x and 3x rests on the same set of days; the eras are read on the returns of one run (the position at the era boundary carries over).
