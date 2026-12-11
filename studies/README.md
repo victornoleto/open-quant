@@ -25,6 +25,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### leverage
 
 - [static-leverage/001 · Leveraged VT (1.5x, 2x, 3x) against VT, SPY and the NTSX+GDE stack](static-leverage/001-leveraged-vt/REPORT.md) — published
+- [static-leverage/007 · I hold the S&P 500 and want more than $1 of exposure per $1: stack a diversifier or lever the S&P itself? The same-risk comparison, the break-even premium, ten Monte Carlo stress tests and the CART-F5 swap](static-leverage/007-spy-leverage-stack-vs-letf/REPORT.md) — draft
 
 ### return-stacking
 
