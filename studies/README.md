@@ -119,3 +119,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### geography
 
 - [brazil/002 · Adding 20% of Brazil to the United States lowers the chance of a losing five-year stretch from 5.9% to 0.2% in dollars and adds 0.4 to 0.5 points a year over 2000-2026, but it wins only 35% of the ten-year races, the gain depends on the yearly rebalance, in reais the best mix is 50% EWZ and since 2015 it costs 0.9 points a year](brazil/002-us-vs-ewz/REPORT.md) — draft
+
+### dividends
+
+- [brazil/003 · Picking B3 stocks by dividend growth returned 5.6% a year over 2014-2026 against 9.4% for the Ibovespa and 10.1% for DIVO11, and the ranking behind it cannot be rebuilt from the exchange's own data](brazil/003-b3-dividend-growth/REPORT.md) — draft
