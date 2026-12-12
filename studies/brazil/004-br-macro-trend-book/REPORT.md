@@ -2,7 +2,7 @@
 title: "A trend book on five Brazilian futures proxies returned 16.2% a year against 10.4% for the CDI over 2006-2026, fails three of the five gates, and none of carry, COPOM or skew passes them on top of it"
 slug: brazil/004-br-macro-trend-book
 date: 2026-12-12
-status: draft
+status: published
 language: en
 series: brazil
 asset_class: [br-futures-proxy, brazilian-fixed-income, br-equity, currency, gold, us-equity]
