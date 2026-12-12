@@ -54,3 +54,11 @@ def test_the_held_jumps_and_the_suspect_event_of_the_longer_window():
     assert {j["ticker"] for j in held} == {"MGLU3", "CYRE3"} and {j["date"] for j in held} == {"2026-10-26"}
     assert held[0]["ibov_same_day"] == pytest.approx(-0.1388, abs=1e-4)
     assert S["robustness"]["long_headline_unmatched_large_ignored"]["cagr"] == pytest.approx(0.0876, abs=1e-4)
+
+
+def test_the_descriptive_checks_of_the_validation_round():
+    r = S["robustness"]
+    assert r["hand_picked_artifacts_replaced"]["cagr"] == pytest.approx(0.0497, abs=1e-4)
+    assert r["universe_ew_with_series"]["cagr"] == pytest.approx(0.0906, abs=1e-4)
+    assert [a["ticker"] for a in S["hand_picked_artifacts"]] == ["BBDC4", "VIVT4", "VIVT4"]
+    assert S["headline_names_without_a_2026_bar"]["PCAR4"]["last_bar"] == "2020-02-28"

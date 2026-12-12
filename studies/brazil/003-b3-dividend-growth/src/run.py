@@ -75,6 +75,10 @@ def block(curve: pd.Series, rf: pd.Series) -> dict:
             "sharpe": float(ex.mean() / ex.std() * np.sqrt(252)), "max_dd": float((curve / curve.cummax() - 1).min())}
 
 
+# Added after the validation round, picked by hand (descriptive, not registered): the three holdings whose signal comes from amounts of the lot-of-1000 era.
+HAND_PICKED = frozenset({(2013, "BBDC4"), (2013, "VIVT4"), (2014, "VIVT4")})
+
+
 # ---------------------------------------------------------------- data
 def load() -> dict:
     share = C.SHARE.pattern
@@ -149,13 +153,13 @@ def universes(D: dict, P: dict) -> dict:
     return out
 
 
-def formations(P: dict, U: dict, start: pd.Timestamp, metric: str, lookback: int, consistency: bool, *, top: int = TOP, key: str = "names") -> dict:
+def formations(P: dict, U: dict, start: pd.Timestamp, metric: str, lookback: int, consistency: bool, *, top: int = TOP, key: str = "names", drop: frozenset = frozenset()) -> dict:
     out = {}
     for year, u in U.items():
         day = u["day"]
         if not start <= day < COMMON[1] or year >= COMMON[1].year:
             continue
-        signals = {t: C.signal(P[t]["dps"](upto=day), year, metric, lookback, consistency) for t in u[key] if P[t]["dps"] is not None}
+        signals = {t: C.signal(P[t]["dps"](upto=day), year, metric, lookback, consistency) for t in u[key] if P[t]["dps"] is not None and (year, t) not in drop}
         out[day] = C.select_top(signals, u[key], top)
     return out
 
@@ -376,6 +380,15 @@ def build_summary() -> tuple[dict, dict]:
             fl = formations(Pv, U, LONG["headline"], **head_p)
             rob[f"long_headline_{k}"] = gap_row(Market(D, Pv, sorted({t for v in fl.values() for t in v})).run(fl), min(fl))
         tick(f"variant {k}")
+    fh = formations(P, U, COMMON[0], drop=HAND_PICKED, **head_p)
+    rob["hand_picked_artifacts_replaced"] = gap_row(Market(D, P, sorted({t for v in fh.values() for t in v})).run(fh))
+    with_series = {day: [t for t in names if t in D["div"]] for day, names in forms_ew.items()}
+    rob["universe_ew_with_series"] = gap_row(M.run(with_series))
+    artifacts = [{"formation": day, "ticker": t, "signal": C.signal(P[t]["dps"](upto=day), day.year, head_p["metric"], head_p["lookback"], head_p["consistency"]),
+                  "first_dps": float(P[t]["dps"](upto=day).get(day.year - head_p["lookback"], 0.0)), "last_dps": float(P[t]["dps"](upto=day).get(day.year, 0.0))}
+                 for day, names in forms[HEAD].items() for t in names if (day.year, t) in HAND_PICKED]
+    gone = {t: {"last_bar": P[t]["clean"].index[-1], "formations": [d.year for d, v in forms[HEAD].items() if t in v]}
+            for t in sorted({t for v in forms[HEAD].values() for t in v} - D["today"])}
     d1 = {n: cagr(M.run(forms[n], exec="next_open")) for n in (HEAD, H4)}
     stress_h4 = {"base": cagr(curves[H4]) - cagr(head), "d_plus_1": d1[H4] - d1[HEAD],
                  **{f"cost_{m}x": cagr(M.run(forms[H4], cost=COST * m)) - cagr(M.run(forms[HEAD], cost=COST * m)) for m in META["costs"]["stress"]}}
@@ -425,7 +438,7 @@ def build_summary() -> tuple[dict, dict]:
          "turnover": {"names_changed_per_year": float(np.mean(changes)), "formations": len(forms[HEAD])},
          "holdings": holdings_table(P, U, forms[HEAD]), "held_jumps": held_residuals(P, forms[HEAD], on_calendar(D["bvsp"], D["calendar"])), "jumps": jstats, "kaggle_check": kag,
          "coverage": coverage(D, U), "robustness": rob, "h4_under_stress": stress_h4, "gates": gates, "identities": ident, "bova_check": bova_check,
-         "fund_jumps": fund_jumps, "suspect_events_held": held_bad, "parts": parts, "verdicts": {h: v["pass"] for h, v in V.items()}, "hypotheses": V}
+         "fund_jumps": fund_jumps, "suspect_events_held": held_bad, "hand_picked_artifacts": artifacts, "headline_names_without_a_2026_bar": gone, "parts": parts, "verdicts": {h: v["pass"] for h, v in V.items()}, "hypotheses": V}
     series = {"curves": curves, "bench": b, "today": today, "jumps": jumps}
     return plain(s), series
 
@@ -448,7 +461,7 @@ def figures(s: dict, ser: dict) -> None:
     sv = lambda fig, name: charts.save(fig, ASSETS / name)  # noqa: E731
     cur, b = ser["curves"], ser["bench"]
     span = f"{s['window']['start']} to {s['window']['end']}"
-    f1 = pd.DataFrame({"Dividend growth (post's rule)": cur[HEAD], "Least squares, paid every year": cur[H4], "Universe, equal weight": b["UNIVERSE_EW"],
+    f1 = pd.DataFrame({"Post's formula, 10 years": cur[HEAD], "Least squares, paid every year": cur[H4], "Universe, equal weight": b["UNIVERSE_EW"],
                        "DIVO11": b["DIVO11"], "Ibovespa": b["IBOV"]})
     sv(charts.line(f1, title="R$ 1 in the dividend-growth portfolios and the benchmarks", subtitle=f"{span}, ten names, rebalanced yearly, log scale",
                    y_title="R$", log=True, benchmark="Ibovespa", dashes=True), "fig01-equity.png")
@@ -458,11 +471,19 @@ def figures(s: dict, ser: dict) -> None:
                    dashes=True), "fig02-relative-equity.png")
     t = s["parity"]["tickers"]
     f3 = pd.DataFrame({"post": {k: v["post"] for k, v in t.items()}, "rebuilt": {k: v["rebuilt"] for k, v in t.items()}})
-    sv(charts.bar(f3.sort_values("post", ascending=False), title="Growth of dividends per share: the post against the exchange's data",
-                  subtitle="The post's ten tickers, its own first year to 2022", orientation="h", value_format="{:.1%}"), "fig03-parity.png")
-    f4 = pd.DataFrame({"CAGR": {**{n: v["cagr"] for n, v in s["grid"].items()}, **{n: v["cagr"] for n, v in s["benchmarks"].items()}}})
-    sv(charts.bar(f4.sort_values("CAGR", ascending=False), title="The 12 selections and the benchmarks", subtitle=f"Compound annual growth rate, {span}",
-                  orientation="h", value_format="{:.1%}"), "fig04-grid.png")
+    fig = charts.bar(f3.sort_values("post", ascending=False), title="Growth of dividends per share: the post against the exchange's data",
+                     subtitle="The post's ten tickers, its own first year to 2022", orientation="h", value_format="{:.1%}")
+    sv(fig.update_xaxes(tickformat=".0%"), "fig03-parity.png")
+
+    def label(v: dict) -> str:
+        return f"{'endpoint' if v['metric'] == 'endpoint' else 'least squares'}, {v['lookback']}y" + (", paid every year" if v["consistency"] else "")
+
+    names = {"IBOV": "BENCHMARK: Ibovespa", "DIVO11": "BENCHMARK: DIVO11", "UNIVERSE_EW": "BENCHMARK: universe, equal weight"}
+    f4 = pd.DataFrame({"CAGR": {**{label(v) + (" (HEADLINE)" if n == HEAD else ""): v["cagr"] for n, v in s["grid"].items()},
+                                **{names[n]: v["cagr"] for n, v in s["benchmarks"].items()}}})
+    fig = charts.bar(f4.sort_values("CAGR", ascending=False), title="The 12 selections and the benchmarks", subtitle=f"Compound annual growth rate, {span}",
+                     orientation="h", value_format="{:.1%}")
+    sv(fig.update_xaxes(tickformat=".0%"), "fig04-grid.png")
     j = ser["jumps"]
     f5 = j.pivot_table(index="year", columns="kind", values="ticker", aggfunc="count").fillna(0).reindex(columns=["registered", "inferred", "bad_print", "residual"]).fillna(0)
     f5.columns = ["recorded event", "inferred split", "quote error", "unexplained"]
