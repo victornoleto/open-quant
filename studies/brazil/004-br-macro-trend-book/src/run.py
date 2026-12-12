@@ -42,7 +42,7 @@ GATES = {k: v for k, v in META["validation"].items() if k != "series"}
 
 
 # Calendar-year returns of the legacy parity book, copied from the legacy equity curve after the first run of this study, only to locate the parity gap.
-LEGACY_YEARLY = {2004: 0.1066, 2005: 0.0966, 2006: 0.2195, 2007: 0.1503, 2008: 0.1560, 2009: 0.1489, 2010: 0.1646, 2011: 0.1932, 2012: 0.2735,
+LEGACY_YEARLY = {2004: 0.1073, 2005: 0.0966, 2006: 0.2195, 2007: 0.1503, 2008: 0.1560, 2009: 0.1489, 2010: 0.1646, 2011: 0.1932, 2012: 0.2735,
                  2013: 0.2504, 2014: 0.0792, 2015: 0.4002, 2016: 0.0815, 2017: 0.0815, 2018: 0.0867, 2019: 0.2091, 2020: 0.3147, 2021: 0.0049,
                  2022: -0.0716, 2023: 0.0768, 2024: 0.5039, 2025: 0.2037}
 
@@ -69,6 +69,13 @@ def bars(name: str, provider: str, field: str = "c") -> pd.Series:
     return s.sort_index().loc[: EVAL[1]].astype(float)
 
 
+def gaps(s: pd.Series) -> list[dict]:
+    """Runs of sessions with no value after the series starts: the leg is closed in them."""
+    missing = s.loc[s.first_valid_index():].isna()
+    run = (missing != missing.shift()).cumsum()[missing]
+    return [{"first": f"{x.index[0]:%Y-%m-%d}", "last": f"{x.index[-1]:%Y-%m-%d}", "sessions": int(len(x))} for _, x in run.groupby(run)]
+
+
 def load() -> dict:
     cdi = read("rate", "SGS12", "bcb").loc[DATA_START:] / 100.0
     calendar = cdi.index
@@ -87,7 +94,8 @@ def load() -> dict:
     target = read("rate", "SGS432", "bcb")
     target = target.reindex(target.index.union(calendar)).ffill().reindex(calendar)
     ibov = C.align({"ibov": series["equity"]}, calendar)["ibov"]
-    coverage = {n: {"first": f"{s.first_valid_index():%Y-%m-%d}", "last": f"{s.last_valid_index():%Y-%m-%d}", "sessions_missing": int(s.loc[s.first_valid_index():].isna().sum())}
+    coverage = {n: {"first": f"{s.first_valid_index():%Y-%m-%d}", "last": f"{s.last_valid_index():%Y-%m-%d}", "sessions_missing": int(s.loc[s.first_valid_index():].isna().sum()),
+                    "gaps": gaps(s)}
                 for n, s in {**{n: legs[n] for n in legs}, "rates_di1_proxy": di1, "carry_slope": raw["rates"]}.items()}
     return {"cdi": cdi, "legs": legs, "di1": di1, "raw": raw, "target": target, "ibov": ibov, "coverage": coverage}
 
@@ -233,7 +241,7 @@ def build() -> tuple[dict, dict]:
         "grid": {n: b.describe() for n, b in grid.items()}, "trend_gates": head_gates,
         "parity": {**parity, "cell": par_name, "gap_cagr": gap_cagr, "gap_max_drawdown": gap_mdd, "legacy": legacy, "yearly": parity_yearly},
         "parity_etf_splice_post_hoc": parity_etf,
-        "di1_proxy": di1.describe(), "layers": layers, "accepted": [a[0] for a in accepted], "final": final.describe(),
+        "di1_proxy": {**di1.describe(), "first_position": f"{di1.pos['rates'][di1.pos['rates'] != 0].index[0]:%Y-%m-%d}"}, "layers": layers, "accepted": [a[0] for a in accepted], "final": final.describe(),
         "compositions": compositions, "telltale": tell, "contributions": contributions, "yearly": yearly, "robustness": robustness,
         "benchmarks": benchmarks, "positive_excess_years": sum(v["final"] > v["cdi"] for v in yearly.values()),
     }

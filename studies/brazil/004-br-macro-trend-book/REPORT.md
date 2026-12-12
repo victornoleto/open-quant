@@ -33,7 +33,7 @@ The hypotheses, bars, 29 own configurations and the 119 legacy ones were registe
 - **Layers**, tested in this order, each on top of the last accepted book: carry (slope of the prefixed curve, 3 years minus 1, on rates; US rate minus CDI on the dollar; weight 0.30), COPOM (the change of the Selic target over 126 sessions, negated, on rates and dollar; weight 0.25), skew (minus the rolling skew over 60, 120 and 240 days, every leg; weight 0.25). A layer enters only if the daily difference between the book with it and the book without it, compounded, passes all five required gates.
 - **Costs** per unit of turnover: rates 7 bps, dollar 2.5, Ibovespa 1.5, gold 20, S&P 8. Positions decided at a close are carried from the next session.
 - **Windows.** Data from 2004-04-30; metrics, gates and hypotheses from 2006-01-02 to 2026-12-10, after the warm-up of the forecasts.
-- Every number below is in `results/summary.json`; tables in `results/*.csv`.
+- Every number of the rebuilt books is in `results/summary.json` (tables in `results/*.csv`). The legacy figures are copied from its result files and the fund figures from the pages linked.
 
 ## The trend book
 
@@ -70,7 +70,7 @@ By leg, mean per year before cost: S&P 500 in reais +3.58 points, dollar +2.09, 
 | COPOM (126 sessions) | 16.27% | +0.12 | 6.2 shallower | +0.018 | -0.00 | 1 of 5 |
 | Skew (60/120/240) | 16.76% | +0.61 | 6.8 shallower | +0.079 | 0.06 | 1 of 5 |
 
-Since carry did not enter, COPOM was measured over the trend book, and so was skew.
+Since carry did not enter, COPOM was measured over the trend book, and so was skew. The one gate they pass, the cost stress, says little here: each layer trades less than the book it is added to, so higher costs favour its increment.
 
 ![What each layer adds](assets/fig03-layers.png)
 
@@ -100,7 +100,7 @@ Over every three-year holding period (4,502 entry dates, about 7 independent one
 | Costs 3x | 13.58% | +3.20 | 0.26 | -27.4% |
 | One more session of delay | 16.37% | +5.99 | 0.41 | -21.0% |
 | From 2009 | 15.76% | +5.83 | 0.41 | -23.0% |
-| Without the gold leg | 16.68% | +6.31 | 0.43 | -18.7% |
+| Without the gold leg (four legs at weight 1/4) | 16.68% | +6.31 | 0.43 | -18.7% |
 
 **Gates on the excess over the CDI** (family n = 148):
 
@@ -144,7 +144,7 @@ The PBO of the layers is computed on 3 or 4 variants, fewer than the 4 the estim
 
 The order of the improvements and their size in Sharpe are close to the legacy's. The verdict is not, and these are the differences that bear on it:
 
-- **The entry rule.** The legacy judged each composed book (its return over the CDI, its drawdown, a permutation test, the deflated Sharpe of the book and a cost stress). Here a layer must pass the gates on its increment.
+- **The entry rule.** The legacy also asked what a layer added, as a point gain (the composed book's Sharpe at least 0.02 or 0.05 above the base, each overlay still adding beside the other, CAGR at matched volatility), next to the deflated Sharpe and a cost stress of the composed book. It ran permutation tests of the timing of each tilt too: the carry tilt did not pass (p = 0.35 in itau-005, 0.48 in itau-006), nor the COPOM tilt on top of carry (0.38) or the skew tilt (0.67), while the COPOM overlay on the trend book did (p = 0.005, itau-002). The test was a gate in itau-002 and itau-005 and not in the last two. Here a layer must pass the five gates on its increment.
 - **The count of trials.** The legacy's largest count was 66. Here it is 148: 29 own configurations and 119 legacy ones, including the rejected ablations (dual momentum, a euro leg, two learned gross governors, a second rates leg).
 - **COPOM.** The legacy scored the minutes with language models. Here the stance is the change in the Selic target, a deterministic proxy; it says nothing about the text.
 - **Order.** The legacy's last version blended skew before carry and COPOM; here it is carry, COPOM, skew.
@@ -173,12 +173,12 @@ None of the pages read mentioned a closure or liquidation. The specifications of
 - **The rates leg is not DI1.** The IMA-B carries inflation and a long duration, and its short side would need DI futures. The DI1 proxy was tested only as H8, without layers: the headline keeps the IMA-B because it is the leg the legacy tested.
 - **Carry on rates is zero before 2011**, when the 3-year prefixed series starts.
 - **COPOM is the Selic target, not the minutes.**
-- **Gaps.** A leg without a quote for more than 5 sessions is closed: the DI1 proxy in 2007-2009, gold for part of September 2025. The IMA-B has a 5-session hole in August 2010, inside the limit.
+- **Gaps.** A leg without a quote for more than 5 sessions is closed: the DI1 proxy in 2007-2009, gold for 17 sessions from 2025-09-22. The DI1 proxy takes its first position in 2006-08-08, after the start of the evaluation window, when its forecast warm-up ends. The IMA-B has a 5-session hole in August 2010, inside the limit.
 - **Timing.** PTAX is set around midday, the B3 and US closes later; the S&P 500 close of a session is not known when B3 closes. The one-more-session run is the check.
 - **Gold after 2026-01-30** is GLD, which carries its expense ratio.
 - **Tax** is an annual approximation; futures gains are taxed monthly in Brazil, and Tesouro Selic follows a regressive table.
 - **After the run.** The IMAB11 check and the year-by-year comparison with the legacy curve were added after the parity gap was seen; they describe it and change no verdict.
-- Legacy ablations are counted in n and not rebuilt.
+- Legacy ablations are counted in n and not rebuilt. The 119 counts distinct configurations; the legacy's own counter also added re-runs of the same arms (in itau-002 it went from 20 to 45, where this ledger counts 14). A larger n would not change a verdict: every deflated Sharpe already fails.
 
 ## Reproduce
 

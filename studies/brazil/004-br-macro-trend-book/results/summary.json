@@ -161,36 +161,116 @@
  "coverage": {
   "carry_slope": {
    "first": "2011-01-03",
+   "gaps": [
+    {
+     "first": "2012-01-09",
+     "last": "2012-01-31",
+     "sessions": 17
+    },
+    {
+     "first": "2013-01-08",
+     "last": "2013-01-11",
+     "sessions": 4
+    },
+    {
+     "first": "2014-01-09",
+     "last": "2014-01-24",
+     "sessions": 12
+    },
+    {
+     "first": "2015-01-09",
+     "last": "2015-03-09",
+     "sessions": 40
+    },
+    {
+     "first": "2023-01-06",
+     "last": "2023-06-30",
+     "sessions": 120
+    }
+   ],
    "last": "2026-12-10",
    "sessions_missing": 193
   },
   "equity": {
    "first": "2004-04-30",
+   "gaps": [],
    "last": "2026-12-10",
    "sessions_missing": 0
   },
   "fx": {
    "first": "2004-04-30",
+   "gaps": [],
    "last": "2026-12-10",
    "sessions_missing": 0
   },
   "gold_brl": {
    "first": "2004-06-11",
+   "gaps": [
+    {
+     "first": "2025-09-22",
+     "last": "2025-10-14",
+     "sessions": 17
+    },
+    {
+     "first": "2026-01-21",
+     "last": "2026-01-21",
+     "sessions": 1
+    }
+   ],
    "last": "2026-12-10",
    "sessions_missing": 18
   },
   "rates": {
    "first": "2004-04-30",
+   "gaps": [],
    "last": "2026-12-10",
    "sessions_missing": 0
   },
   "rates_di1_proxy": {
    "first": "2005-06-07",
+   "gaps": [
+    {
+     "first": "2005-07-08",
+     "last": "2005-07-25",
+     "sessions": 12
+    },
+    {
+     "first": "2007-01-08",
+     "last": "2007-04-20",
+     "sessions": 72
+    },
+    {
+     "first": "2007-07-09",
+     "last": "2007-07-10",
+     "sessions": 2
+    },
+    {
+     "first": "2007-10-09",
+     "last": "2007-10-09",
+     "sessions": 1
+    },
+    {
+     "first": "2008-01-09",
+     "last": "2008-03-12",
+     "sessions": 44
+    },
+    {
+     "first": "2008-07-08",
+     "last": "2008-10-08",
+     "sessions": 67
+    },
+    {
+     "first": "2009-01-09",
+     "last": "2009-02-27",
+     "sessions": 34
+    }
+   ],
    "last": "2026-12-10",
    "sessions_missing": 232
   },
   "spx_brl": {
    "first": "2004-04-30",
+   "gaps": [],
    "last": "2026-12-10",
    "sessions_missing": 0
   }
@@ -200,6 +280,7 @@
   "cagr_post_tax": 0.1265233619,
   "cdi_cagr": 0.1037537725,
   "cost_per_year": 0.0121646138,
+  "first_position": "2006-08-08",
   "gap": 0.0447249455,
   "gross": 2.163332152,
   "max_drawdown": -0.1801612809,
@@ -907,7 +988,7 @@
   "vol": 0.1164526106,
   "yearly": {
    "2004": {
-    "legacy": 0.1066,
+    "legacy": 0.1073,
     "rebuilt": 0.1072779406
    },
    "2005": {
