@@ -279,7 +279,7 @@ def holdings_table(P: dict, U: dict, forms: dict) -> list:
     return rows
 
 
-def held_residuals(P: dict, forms: dict) -> list:
+def held_residuals(P: dict, forms: dict, index: pd.Series) -> list:
     """Unexplained and inferred jumps that fell on a name while the headline held it."""
     days = sorted(forms)
     out = []
@@ -287,7 +287,7 @@ def held_residuals(P: dict, forms: dict) -> list:
         for t in forms[a]:
             j = P[t]["jumps"]
             for r in j[(j.date > a) & (j.date <= b) & j.kind.isin(["residual", "inferred"])].itertuples():
-                out.append({"ticker": t, "date": r.date, "kind": r.kind, "ratio": r.ratio, "factor": r.factor})
+                out.append({"ticker": t, "date": r.date, "kind": r.kind, "ratio": r.ratio, "factor": r.factor, "ibov_same_day": float(index.pct_change().loc[r.date])})
     return out
 
 
@@ -372,6 +372,9 @@ def build_summary() -> tuple[dict, dict]:
         rob[k] = gap_row(Mv.run(fv)) | {"formations_changed": int(sum(set(fv[d]) != set(forms[HEAD][d]) for d in fv))}
         f4 = formations(Pv, U, COMMON[0], **CFG["h4"])
         rob[k]["cagr_h4"] = cagr(Market(D, Pv, sorted({t for v in f4.values() for t in v})).run(f4))
+        if k == "unmatched_large_ignored":   # the one suspect event a portfolio holds is in the longer window
+            fl = formations(Pv, U, LONG["headline"], **head_p)
+            rob[f"long_headline_{k}"] = gap_row(Market(D, Pv, sorted({t for v in fl.values() for t in v})).run(fl), min(fl))
         tick(f"variant {k}")
     d1 = {n: cagr(M.run(forms[n], exec="next_open")) for n in (HEAD, H4)}
     stress_h4 = {"base": cagr(curves[H4]) - cagr(head), "d_plus_1": d1[H4] - d1[HEAD],
@@ -420,7 +423,7 @@ def build_summary() -> tuple[dict, dict]:
                   "dividend_tickers_listed_today": sum(t in D["today"] for t in D["div"]), "panel_tickers": len(needed)},
          "parity": par, "grid": grid, "benchmarks": benches, "relative": rel, "annual": {str(d.year): {k: float(v) for k, v in r.items()} for d, r in annual.iterrows()},
          "turnover": {"names_changed_per_year": float(np.mean(changes)), "formations": len(forms[HEAD])},
-         "holdings": holdings_table(P, U, forms[HEAD]), "held_jumps": held_residuals(P, forms[HEAD]), "jumps": jstats, "kaggle_check": kag,
+         "holdings": holdings_table(P, U, forms[HEAD]), "held_jumps": held_residuals(P, forms[HEAD], on_calendar(D["bvsp"], D["calendar"])), "jumps": jstats, "kaggle_check": kag,
          "coverage": coverage(D, U), "robustness": rob, "h4_under_stress": stress_h4, "gates": gates, "identities": ident, "bova_check": bova_check,
          "fund_jumps": fund_jumps, "suspect_events_held": held_bad, "parts": parts, "verdicts": {h: v["pass"] for h, v in V.items()}, "hypotheses": V}
     series = {"curves": curves, "bench": b, "today": today, "jumps": jumps}

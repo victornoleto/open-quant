@@ -661,6 +661,7 @@
   {
    "date": "2015-04-01",
    "factor": 2.0,
+   "ibov_same_day": 0.02291300097751714,
    "kind": "inferred",
    "ratio": 0.5078616352201257,
    "ticker": "WEGE3"
@@ -668,6 +669,7 @@
   {
    "date": "2019-05-02",
    "factor": 2.0,
+   "ibov_same_day": -0.008562265835002525,
    "kind": "inferred",
    "ratio": 0.48905109489051096,
    "ticker": "SLCE3"
@@ -675,6 +677,7 @@
   {
    "date": "2021-10-21",
    "factor": 2.0,
+   "ibov_same_day": -0.027539580813460196,
    "kind": "inferred",
    "ratio": 0.5050675675675677,
    "ticker": "PSSA3"
@@ -682,6 +685,7 @@
   {
    "date": "2026-10-26",
    "factor": null,
+   "ibov_same_day": -0.1388462232364457,
    "kind": "residual",
    "ratio": 0.4176516942474389,
    "ticker": "MGLU3"
@@ -689,6 +693,7 @@
   {
    "date": "2026-10-26",
    "factor": null,
+   "ibov_same_day": -0.1388462232364457,
    "kind": "residual",
    "ratio": 0.5518695529940961,
    "ticker": "CYRE3"
@@ -2165,6 +2170,14 @@
    "gap_divo": null,
    "gap_ibov": -0.007367182560927166,
    "max_dd": -0.5663375890209831,
+   "start": "2008-12-30"
+  },
+  "long_headline_unmatched_large_ignored": {
+   "cagr": 0.08763672671024403,
+   "cagr_ibov": 0.08620004379796176,
+   "gap_divo": null,
+   "gap_ibov": 0.0014366829122822722,
+   "max_dd": -0.5183961121670282,
    "start": "2008-12-30"
   },
   "long_lookback5": {

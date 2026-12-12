@@ -47,3 +47,10 @@ def test_identities():
 
 def test_the_gates():
     assert S["gates"]["passed_required"] == 1 and S["gates"]["passes"]["pbo"] is True
+
+
+def test_the_held_jumps_and_the_suspect_event_of_the_longer_window():
+    held = [j for j in S["held_jumps"] if j["kind"] == "residual"]
+    assert {j["ticker"] for j in held} == {"MGLU3", "CYRE3"} and {j["date"] for j in held} == {"2026-10-26"}
+    assert held[0]["ibov_same_day"] == pytest.approx(-0.1388, abs=1e-4)
+    assert S["robustness"]["long_headline_unmatched_large_ignored"]["cagr"] == pytest.approx(0.0876, abs=1e-4)
