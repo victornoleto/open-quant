@@ -2,7 +2,7 @@
 title: "Picking B3 stocks by dividend growth returned 5.6% a year over 2014-2026 against 9.4% for the Ibovespa and 10.1% for DIVO11, and the ranking behind it cannot be rebuilt from the exchange's own data"
 slug: brazil/003-b3-dividend-growth
 date: 2026-12-12
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/investimentos/comments/13a0yzd/as_10_maiores_com_maior_cagr_de_dividendos_nos/

@@ -122,4 +122,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### dividends
 
-- [brazil/003 · Picking B3 stocks by dividend growth returned 5.6% a year over 2014-2026 against 9.4% for the Ibovespa and 10.1% for DIVO11, and the ranking behind it cannot be rebuilt from the exchange's own data](brazil/003-b3-dividend-growth/REPORT.md) — draft
+- [brazil/003 · Picking B3 stocks by dividend growth returned 5.6% a year over 2014-2026 against 9.4% for the Ibovespa and 10.1% for DIVO11, and the ranking behind it cannot be rebuilt from the exchange's own data](brazil/003-b3-dividend-growth/REPORT.md) — published
