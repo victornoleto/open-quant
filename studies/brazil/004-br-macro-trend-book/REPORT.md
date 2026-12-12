@@ -144,7 +144,7 @@ The PBO of the layers is computed on 3 or 4 variants, fewer than the 4 the estim
 
 The order of the improvements and their size in Sharpe are close to the legacy's. The verdict is not, and these are the differences that bear on it:
 
-- **The entry rule.** The legacy also asked what a layer added, as a point gain (the composed book's Sharpe at least 0.02 or 0.05 above the base, each overlay still adding beside the other, CAGR at matched volatility), next to the deflated Sharpe and a cost stress of the composed book. It ran permutation tests of the timing of each tilt too: the carry tilt did not pass (p = 0.35 in itau-005, 0.48 in itau-006), nor the COPOM tilt on top of carry (0.38) or the skew tilt (0.67), while the COPOM overlay on the trend book did (p = 0.005, itau-002). The test was a gate in itau-002 and itau-005 and not in the last two. Here a layer must pass the five gates on its increment.
+- **The entry rule.** Besides gates on the level of the composed book (after tax against the CDI, its drawdown), the legacy asked what a layer added, as a point gain (the composed book's Sharpe at least 0.02 or 0.05 above the base, each overlay still adding beside the other, CAGR at matched volatility), next to the deflated Sharpe and a cost stress of the composed book. It ran permutation tests of the timing of each tilt too: the carry tilt did not pass (p = 0.35 in itau-005, 0.48 on top of COPOM in itau-006), nor the COPOM tilt on top of carry (0.38) or the skew tilt (0.67), while the timing of the COPOM overlay's own bets on the meeting dates did (p = 0.005, itau-002). The test was a gate in itau-002 and itau-005 and not in the last two. Here a layer must pass the five gates on its increment.
 - **The count of trials.** The legacy's largest count was 66. Here it is 148: 29 own configurations and 119 legacy ones, including the rejected ablations (dual momentum, a euro leg, two learned gross governors, a second rates leg).
 - **COPOM.** The legacy scored the minutes with language models. Here the stance is the change in the Selic target, a deterministic proxy; it says nothing about the text.
 - **Order.** The legacy's last version blended skew before carry and COPOM; here it is carry, COPOM, skew.
@@ -178,7 +178,7 @@ None of the pages read mentioned a closure or liquidation. The specifications of
 - **Gold after 2026-01-30** is GLD, which carries its expense ratio.
 - **Tax** is an annual approximation; futures gains are taxed monthly in Brazil, and Tesouro Selic follows a regressive table.
 - **After the run.** The IMAB11 check and the year-by-year comparison with the legacy curve were added after the parity gap was seen; they describe it and change no verdict.
-- Legacy ablations are counted in n and not rebuilt. The 119 counts distinct configurations; the legacy's own counter also added re-runs of the same arms (in itau-002 it went from 20 to 45, where this ledger counts 14). A larger n would not change a verdict: every deflated Sharpe already fails.
+- Legacy ablations are counted in n and not rebuilt. The 119 counts distinct configurations; the legacy's own counter also added re-runs of the same arms (for itau-002 it counted 23 where this ledger counts 14). A larger n would not change a verdict: every deflated Sharpe already fails.
 
 ## Reproduce
 
