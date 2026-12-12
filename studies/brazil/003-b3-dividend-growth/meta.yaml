@@ -1,0 +1,177 @@
+slug: brazil/003-b3-dividend-growth
+kind: study
+registered: 2026-12-12          # written and committed before any run on market data; see honesty below
+honesty: >
+  Before this file the planner and the executor of the study read only dates, row and symbol counts, which tickers have bars and dividend or split series, the first three rows of the BBAS3 dividend
+  and split series (amounts and factors, no prices) and the one BBAS3 price move of 2007-06-04 already quoted in the data notes of the queue (a missing 3:1 split, and the roughly 13% against 19% a year
+  it makes on BBAS3 over 1999-2022). No portfolio, no ranking, no dividend growth, no benchmark return and no bar below was computed or looked at. The bars come from the post's own table and from
+  round numbers chosen for the question, not from the rebuilt series.
+question: >
+  The post of 2023-05-06 (r/investimentos, #217) ranked the B3 stocks with at least 20 years of data by the compound annual growth rate of their yearly dividends per share, first year to 2022
+  (CLSC3 27.0%, FESA4 26.4%, CGAS5 26.1%, RAPT4 21.4%, PETR4 and PETR3 21.2%, GGBR3 19.9%, RAPT3 19.6%, BBAS3 19.2%, ITSA3 18.8%), and repeated it for shorter histories. It had no portfolio. The question
+  here is the one the ranking invites: does picking B3 stocks by dividend growth beat the Ibovespa and the dividend fund DIVO11? (A) rebuild the post's table from the exchange's own dividends; (B) turn
+  the ranking into a portfolio formed point in time on the last session of each year, on the universe of that year (delisted stocks included), ten names at equal weight; (C) compare it with the
+  Ibovespa, DIVO11 and the equal-weight universe; (D) test the two corrections the comments asked for (a least-squares growth instead of the endpoint formula, and no year without a payment);
+  (E) measure what survivorship and the missing stock splits do to the answer.
+hypotheses:
+  H1: >
+    Parity of the ranking. The post's rule (endpoint formula, at least 20 years, last year 2022, every ticker with a dividend series, dividends per share on a constant share basis). (a) For at least 7 of the
+    post's 10 tickers, the growth rate over the post's own first and last year is within 2.0 points of the post's; (b) at least 5 of the post's 10 are in the rebuilt top 10. WEGE3 2005 to 2022 (the post's
+    comment: 15.7%) goes in the table with no bar.
+  H2: >
+    The headline portfolio (endpoint formula, lookback 10 years, no consistency filter) has a higher compound annual growth rate than the Ibovespa over the common window.
+  H3: >
+    The headline portfolio has a higher compound annual growth rate than DIVO11 over the common window.
+  H4: >
+    The comments' correction works: the portfolio ranked by the least-squares growth with the consistency filter on (lookback 10) has a higher compound annual growth rate than the headline.
+  H5: >
+    Telltale: over the common window the headline ends above the Ibovespa in at least 50% of the five-year holding periods (entering on each session).
+  H6: >
+    Survivorship: the headline formed on today's list (only tickers with a bar in 2026) has a compound annual growth rate at least 1.0 point a year above the headline formed on the universe of the time.
+  H7: >
+    The split residual is harmless: setting to zero the return of every unexplained jump changes the headline's compound annual growth rate by less than 0.5 point a year in absolute value. The residual is
+    called large when H7 fails or when more than 10% of the jump candidates of eligible tickers stay unexplained. The effect of the inferred splits (headline with recorded events only) is reported with no bar.
+  H8: >
+    The gates: the daily excess `cumprod(1 + r_headline - r_Ibovespa)` over the common window passes at most 4 of the 5 required gates at the n of its family.
+family: b3-dividend-growth-selection
+n_trials: 12
+n_trials_note: >
+  Metric {endpoint, loglinear} x lookback {5, 10, 15} years x consistency {off, on} = 12 configurations, all formed on the same days and compared over the same window. Not trials (description or stress
+  of those 12, nothing is chosen from them): the post's table rebuild, the longer windows of the headline (from 2008) and of the 5-year lookback (from 2003), the top 20, the today's-list universe, the
+  equal-weight universe, the recorded-splits-only and residual-neutralised runs, costs 2x and 3x, one more session of delay.
+configs:
+  metrics: [endpoint, loglinear]
+  lookbacks: [5, 10, 15]
+  consistency: [false, true]
+  top: 10
+  headline: {metric: endpoint, lookback: 10, consistency: false}
+  h4: {metric: loglinear, lookback: 10, consistency: true}
+signal:
+  dps: >
+    Yearly dividends per share: the sum of the gross cash amounts by calendar year of the ex date (dividends, interest on equity and other cash income of the exchange's series), on a constant share basis
+    (each amount divided by the product of every share multiplier after it, recorded or inferred). Only ex dates up to the formation day are used. Data start in 1998 (bars and split events); earlier amounts
+    are ignored.
+  endpoint: "the post's formula: (DPS[Y] / DPS[Y-L]) ** (1/L) - 1; needs a payment in both years"
+  loglinear: "least-squares slope of log(DPS) on the year, over the years Y-L..Y with a payment; needs at least ceil(L/2)+1 of them"
+  consistency: "on: a payment in every year Y-L..Y; off: no filter"
+  ties: "by the liquidity rank of the formation year (more liquid first)"
+  short_list: "fewer than `top` stocks with a signal: equal weight over those that have one"
+  no_series: "a stock of the universe with no dividend series has no signal; the count is reported by year, listed today against delisted"
+universe:
+  formation: "the last session of each calendar year Y, from the tickers of the exchange's cash market with a bar in Y, delisted ones included"
+  classes: "4-character issuer code plus class 3 to 8; class 11 (units) only when the same issuer code also has a class 3 to 8 ticker in the bars (this keeps index funds and real estate funds out)"
+  traded_share_min: 0.80        # of the sessions of Y
+  liquidity: "median over the sessions traded in Y of close x shares traded"
+  one_per_issuer: "the most liquid class of each issuer code in Y, applied before the cut"
+  size: 100
+  today_list: "the same rules restricted to the tickers with a bar in 2026 (H6 only)"
+split_rule:
+  note: "per ticker over consecutive bars; deterministic; applied before any signal or return"
+  candidate: {low: 0.60, high: 1.70, what: "c[t]/c[t-1] at or below `low` or at or above `high`"}
+  bad_print: {low: 0.80, high: 1.25, what: "c[t+1]/c[t-1] inside the band: the close of t is a quote error, the bar is dropped (checked first)"}
+  registered: {business_days: 3, what: "a recorded split event of the ticker dated within 3 business days of the jump bar, or after the previous bar and up to it: its factor is used and moved to the jump day"}
+  inferred:
+    factors: [2, 2.5, 3, 4, 5, 8, 10, 20, 50, 100, 1000, 0.5, 0.25, 0.2, 0.1, 0.05, 0.02, 0.01, 0.001]
+    factor_log_tolerance: 1.10     # implied multiplier k = c[t-1]/c[t]; |log(k/factor)| <= log(1.10)
+    level_bars: 5                  # median of closes t..t+4 over median of t-5..t-1
+    level_min_bars: 3
+    level_log_tolerance: 1.15      # |log(level ratio x factor)| <= log(1.15)
+    volume_bars: 20                # median of shares traded t..t+19 over t-20..t-1
+    volume_min_bars: 5
+    volume_share: 0.5              # log of the volume ratio has the sign of log(factor) and at least this share of its size
+  residual: "every other candidate: kept as a real move in the base case"
+  other_events: "a recorded event with no jump candidate (small bonus issues) is applied on the first bar on or after its date; events before 1998 are ignored"
+  check: "descriptive: the share of the inferred events from 2010 whose jump is absent from the `adj_c` of the kaggle br-equity set (ratio inside the candidate band); not data of the study"
+returns:
+  total_return: "r[t] = m[t] x (c[t] + d[t]) / c[t-1] - 1 between consecutive bars of the ticker, m the share multiplier of the day and d the gross cash per share with an ex date after the previous bar and up to t; adj_open = o/c x adj_close"
+  delisting: "a stock with no more bars keeps its last total-return value until the next formation and is sold there at that value (delisting return zero, an assumption)"
+windows:
+  common: {start: 2013-12-30, end: 2026-12-10, note: "first formation with a 15-year lookback on data from 1998, to the last session the exchange bars and ^BVSP share; the start and end are the sessions of the formation and of the last bar"}
+  headline_long: {start: 2008-12-30, note: "descriptive"}
+  lookback5_long: {start: 2003-12-30, note: "descriptive"}
+  rolling: {horizons_years: [1, 3, 5], rule: "every holding period of 252 x years returns (`oq_tools.core.relative.windows`), overlapping"}
+  formation_rule: "each window starts on the last session of its first year in the calendar of the exchange bars"
+costs:
+  base_bps: 10                  # 0.10% of the traded value per side: exchange fees and spread of liquid stocks, zero brokerage
+  stress: [2, 3]
+  not_modeled: "the 15% withholding on interest on equity, the income tax on sales, the IOF; brokerage and custody fees; market impact"
+execution:
+  base: "formation and trade at the close of the last session of the year (`oq_tools.core.sim.simulate(exec='close', min_change=0.0, schedule=formation days)`)"
+  robustness: "one more session of delay: trade at the next open (`exec='next_open'`)"
+benchmarks:
+  ibovespa: {series: "yfinance:^BVSP", nature: "total return index (the B3 Ibovespa methodology of August 2020, section 2, says so; read 2026-12-12 at https://www.b3.com.br/data/files/9C/15/76/F6/3F6947102255C247AC094EA8/IBOV-Metodologia-pt-br__Novo_.pdf)"}
+  divo11: {series: "b3:DIVO11", nature: "index fund of the IDIV that reinvests the dividends, price only = its total return less fees", dd: {fee: "0.50% a year (total maximum: 0.04 administration, 0.03 custody, 0.43 management)", aum: "R$ 1.28 billion, average of the last 3 years", index: "IDIV (B3)", inception: 2012-01-31, manager: "Itau (It Now)", source: "It Now DIVO11 fact sheet of 2026-11-30, read 2026-12-12"}}
+  bova11: {series: "b3:BOVA11", use: "data check only: its growth rate against ^BVSP over 2009-2026", dd: {fee: "0.10% a year", aum: "R$ 16.5 billion (2026-12-10)", index: "Ibovespa", distributions: "reinvested", inception: 2008-11-28, manager: "BlackRock iShares", source: "BlackRock Brazil product page, data of 2026-12-10, read 2026-12-12"}}
+  universe_ew: "the 100 eligible stocks of each year at equal weight, same machine and cost; a neutral reference, descriptive"
+  cdi: "bcb:SGS12, the risk-free rate of the Sharpe ratios"
+bars:
+  h1: {ticker_tolerance: 0.020, min_tickers_within: 7, min_in_top10: 5, min_years: 20, last_year: 2022}
+  h2: {cagr_gap_min: 0.0}
+  h3: {cagr_gap_min: 0.0}
+  h4: {cagr_gap_min: 0.0}
+  h5: {p_gt1_min: 0.50, horizon_years: 5}
+  h6: {cagr_gap_min: 0.010}
+  h7: {cagr_abs_max: 0.005, residual_share_large: 0.10}
+  h8: {max_passed_required: 4}
+post_parity:                    # reddit-posts #217, images post-06 (table with the totals), post-02/03/04
+  last_year: 2022
+  wege3: {first: 2005, last: 2022, cagr: 0.157}
+  top10:
+    CLSC3: {first: 2000, first_total: 0.01, last_total: 1.91, cagr: 0.26965}
+    FESA4: {first: 1999, first_total: 0.02, last_total: 4.39, cagr: 0.26416}
+    CGAS5: {first: 2002, first_total: 0.14, last_total: 14.40, cagr: 0.26070}
+    RAPT4: {first: 1999, first_total: 0.01, last_total: 0.86, cagr: 0.21369}
+    PETR4: {first: 2000, first_total: 0.10, last_total: 6.90, cagr: 0.21223}
+    PETR3: {first: 2000, first_total: 0.10, last_total: 6.90, cagr: 0.21223}
+    GGBR3: {first: 2001, first_total: 0.08, last_total: 3.63, cagr: 0.19921}
+    RAPT3: {first: 2001, first_total: 0.02, last_total: 0.86, cagr: 0.19615}
+    BBAS3: {first: 1999, first_total: 0.07, last_total: 3.98, cagr: 0.19205}
+    ITSA3: {first: 1999, first_total: 0.01, last_total: 0.53, cagr: 0.18842}
+  rebuilt_top10_rule: "first year = the first calendar year from 1998 with a payment; 2022 - first year >= 20; payment in 2022; every ticker with a dividend series, no liquidity or issuer filter (the post lists PETR3 and PETR4)"
+  shorter_lists: "the post's 5 and 10 year lists (RADL3 41.9%, JBSS3 39.0%, SIMH3 28.8%, CLSC3, FESA4, CGAS5, TAEE11 25.7%, B3SA3 25.5%, MDIA3 24.3%, HYPE3 23.6%) and the 15 year one (the 20 year list) are shown beside the rebuilt ones, no bar; the post's link labels for them look swapped"
+identities:
+  i: "a portfolio of one stock with no cost equals that stock's total-return index, relative gap at most 1e-12"
+  ii: "PETR3: the growth rate of this study's total return against the `adj_c` of the dividend data source (private provider) over their common sessions, gap at most 0.5 point a year; the days whose daily returns differ by more than 5% are recorded (a data check, not a result)"
+  tolerance: {i: 1.0e-12, ii: 0.005}
+robustness:
+  costs: {multipliers: [2, 3], what: "the cost times the multiplier at every trade, the 12 configurations' headline"}
+  d_plus_1: "trade at the open of the session after the formation"
+  top: 20
+  today_list: "H6"
+  splits: "recorded events only; residual neutralised (H7)"
+  windows: "headline from the 2008 formation, lookback 5 from 2003"
+  entry: "telltale at 1, 3 and 5 years against the Ibovespa and DIVO11"
+validation:                     # `oq_tools.validation.gates` on cumprod(1 + r_headline - r_Ibovespa) over the common window; `rerun(mult)` re-simulates the headline with costs times mult
+  pbo: {}                       # the matrix of the 12 configurations' daily returns over the common window
+  dsr: {family: b3-dividend-growth-selection, ledger_rows: 67}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "cumprod(1 + r_headline - r_Ibovespa)"
+power:                          # oq_tools.validation.power.p_pass(years=12.9, sharpe=0.3, trials=12)
+  p_pass_required_gates: 0.004  # table cell: 10 years, Sharpe 0.3, n 20, 1000 simulations
+  expected_sharpe: 0.3          # an assumption: the post has no backtest, so there is no published Sharpe of the excess
+seed: 0
+datasets:
+  source: "`oq_data.store` only; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    bars: {provider: b3, first: 1998-01-02, last: 2026-12-10, symbols: 5541, rows: 3956786, note: "raw, per share; v = shares traded"}
+    dividend: {provider: b3, tickers: 491, note: "gross, as paid; companies listed today only"}
+    split: {provider: b3, tickers: 382, note: "incomplete (see split_rule)"}
+    BVSP: {provider: yfinance, first: 1993-04-27, last: 2026-12-11}
+    DIVO11: {provider: b3, first: 2012-01-31, last: 2026-12-10, rows: 3683}
+    BOVA11: {provider: b3, first: 2008-12-02, last: 2026-12-10, rows: 4467}
+    PETR3_check: {provider: oceans14, first: 1998-03-16, last: 2026-06-12, rows: 6991, note: "the one ticker of the dividend data source in the store"}
+    split_check: {provider: kaggle, first: 2010-01-04, last: 2025-02-17}
+    CDI: {provider: bcb, series: SGS12}
+  missing: "no dividends or splits for RIAA, BIGF, MULT, NEOE, ORVR, SMRT, PSSA; no splits for ARTR, CESP, FLCL, CGOS; a renamed ticker stops as if delisted"
+origin_post: {number: 217, date: 2023-05-06, slug: as-10-maiores-com-maior-cagr-de-dividendos-nos-ultimos-20-anos, images: 6}
+legacy_paths:
+  - "none (no legacy code)"
+out_of_scope:
+  - "dividend yield, payout, fundamentals or sector limits: the post ranks by dividend growth only"
+  - "real estate funds and BDRs"
+  - "a scraper of the dividend data source (the next step if the split residual is large, after reading its terms of use)"
+  - "taxes on the investor"

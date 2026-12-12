@@ -140,3 +140,11 @@ brazil-access-path:
     contribution repeats the toll and widens the gaps, and the daily excess of the best foreign path over the B3 fund does not pass the five required gates, because a small deterministic friction edge sits under the tracking noise.
   differs_from: composer-catalog-decay (no strategy selection and no signal; one index bought through four access paths, with the gates run on the excess of each path over the B3 fund, so a separate family keeps the counts of the sleeve studies unchanged)
   power: 0.001 (five required gates, table cell 10 years, Sharpe 0.0, n 20)
+b3-dividend-growth-selection:
+  opened: 2026-12-12
+  hypothesis: >
+    Ranking the liquid stocks of the B3 by the growth of their dividends per share, formed point in time each year, picks a portfolio that beats the Ibovespa and the dividend fund DIVO11; the growth rate
+    from a least-squares fit over every year, with no year without a payment, does better than the first-to-last-year formula; a list of today's survivors overstates the result, and the daily excess of the
+    ten-name portfolio over the Ibovespa does not pass the five required gates, because thirteen years of a concentrated selection cannot separate it from noise.
+  differs_from: brazil-access-path and us-vs-ex-us-equity (one index through several vehicles, or fixed mixes of two indices; this is a cross-sectional selection of Brazilian stocks, which no earlier family runs)
+  power: 0.004 (five required gates, table cell 10 years, Sharpe 0.3, n 20)
