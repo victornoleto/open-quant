@@ -490,7 +490,7 @@ def figures(s: dict, ser: dict) -> None:
     sv(charts.line(f5, title="Price jumps of the tape by year and class", subtitle="All share tickers; daily closes at or below x0.60 or at or above x1.70",
                    y_title="jumps", dashes=True), "fig05-jumps.png")
     f6 = pd.DataFrame({"universe of the time": cur[HEAD], "today's list": ser["today"]})
-    sv(charts.line(f6, title="Survivorship: the same rule on the two universes", subtitle=f"{span}, log scale", y_title="R$", log=True, dashes=True),
+    sv(charts.line(f6, title="Today's list against the universe of the time", subtitle=f"{span}, log scale", y_title="R$", log=True, dashes=True),
        "fig06-survivorship.png")
 
 

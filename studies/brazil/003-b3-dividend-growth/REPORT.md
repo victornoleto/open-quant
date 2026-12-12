@@ -22,7 +22,7 @@ related: [brazil/002-us-vs-ewz]
 - Of the 12 registered variants, 2 beat the Ibovespa, both with a 5-year lookback (11.11% and 10.97%). Picking one of them now would be picking after the fact.
 - The comments' fix (least-squares growth, a payment every year) helps: 7.14% against 5.55%, still under both benchmarks. In the 10-year endpoint and least-squares runs, the gain comes from the "paid every year" filter.
 - The same rule on **today's list of tickers** returns 11.54% and would look like a win. The 5.98 points a year come from dropping every name that no longer trades, whether it failed, merged, converted or was renamed.
-- The headline portfolio itself holds three picks whose growth is a unit artifact of the data; replacing them lowers it to 4.97%, so the data errors do not explain the loss to the index.
+- The headline portfolio itself holds three picks whose growth is a unit artifact of the data; replacing them lowers it to 4.97%, so these three artifacts do not explain the loss to the index.
 - The exchange's dividend and split data are not enough for the post's table: 4 of its 10 tickers reproduce within 2 points, and none of its 10 is in the rebuilt top 10, which is filled by artifacts of missing share events.
 
 ## Why
@@ -39,7 +39,7 @@ Hypotheses, bars, the 12 configurations and the split rules were committed in `m
 - **Total return per share:** price change times the share multiplier, plus the cash of the ex date.
 - **Universe, point in time:** on the last session of each year, the 100 most liquid issuers (median daily traded value) among tickers traded on at least 80% of the sessions.
 - **Portfolio:** ten names, equal weight, bought at that close and held a year; 10 bps per side. A stock that stops trading is sold at the next formation at its last value.
-- **Grid:** {endpoint formula, least-squares slope of log dividends} x lookback {5, 10, 15 years} x {no filter, paid every year}. The headline is the post's: endpoint, 10 years, no filter.
+- **Grid:** {endpoint formula, least-squares slope of log dividends} x lookback {5, 10, 15 years} x {no filter, paid every year}. The headline uses the post's formula: endpoint, 10 years, no filter.
 - **Benchmarks:** the Ibovespa, a total return index by the B3 methodology (August 2020, section 2), DIVO11 (a fund that reinvests the dividends of the IDIV index) and the 100-stock universe at equal weight (price only for a name with no dividend series). As a data check, BOVA11 returned 8.51% a year against 8.62% for the index from 2008-12-30.
 
 ## Parity with the post
@@ -192,8 +192,8 @@ Closure risk: none is visible at these sizes.
 
 - **The split residual is large** (H7). The next step is better corporate-action data from the dividend data source, after reading its terms of use.
 - **Missing share events bias the signal.** Bonus issues too small to be candidates, and reverse splits older than a ticker's bars, cannot be inferred. They distort the dividend growth of the affected names and therefore which stocks are picked.
-- **Dividend coverage is survivor-biased** (see Survivorship). No dividend series for RIAA, BIGF, MULT, NEOE, ORVR, SMRT and CGOS; no split series for PSSA, ARTR, CESP and FLCL. A renamed ticker stops as if delisted and its old history has no dividends.
-- **Delisting return is zero**: the last value is carried to the next formation. A company that went to nothing after its last bar is flattered, and a converted share sits still until then (PCAR4, held from the 2019 formation, is flat from 2020-02-28 to the end of that year).
+- **Dividend coverage is survivor-biased** (see Today's list against the universe of the time). No dividend series for RIAA, BIGF, MULT, NEOE, ORVR, SMRT and CGOS; no split series for PSSA, ARTR, CESP and FLCL. A renamed ticker stops as if delisted and its old history has no dividends.
+- **Delisting return is zero**: the last value is carried to the next formation. A company that went to nothing after its last bar is flattered, and a share that stopped trading sits still until then (PCAR4, held from the 2019 formation, is flat from 2020-02-28 to the end of that year).
 - **Unit artifacts reach the portfolios** (see above); only the three largest of the headline were replaced, so smaller ones may remain.
 - **The registered list of missing series is partly wrong** (`meta.yaml`): PSSA3 does have dividends (it lacks splits) and CGOS has neither.
 - **Taxes are not modelled**: the 15% withholding on interest on equity and the tax on sales would lower the selection's result.
