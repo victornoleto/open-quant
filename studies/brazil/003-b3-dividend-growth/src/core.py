@@ -28,7 +28,8 @@ EPS = 1e-12
 SHARE = re.compile(r"([A-Z0-9]{4})([3-8]|11)")
 
 
-def _candidate(ratio: float) -> bool:
+def is_candidate(ratio: float) -> bool:
+    """A close over close ratio large enough to be looked at as a possible share event."""
     return ratio <= RULES["candidate"]["low"] + EPS or ratio >= RULES["candidate"]["high"] - EPS
 
 
@@ -44,7 +45,7 @@ def _drop_bad_prints(c: np.ndarray) -> list[int]:
         prev = i - 1
         while prev in dropped:
             prev -= 1
-        if i + 1 < len(c) and _candidate(c[i] / c[prev]) and low <= c[i + 1] / c[prev] <= high:
+        if i + 1 < len(c) and is_candidate(c[i] / c[prev]) and low <= c[i + 1] / c[prev] <= high:
             dropped.append(int(i))
     return dropped
 
@@ -85,7 +86,7 @@ def detect_jumps(bars: pd.DataFrame, splits: pd.Series | None = None) -> tuple[p
             bars = bars[keep]
             c = bars["c"].to_numpy(float)
     v, idx = bars["v"].to_numpy(float), bars.index
-    found = [j for j in range(1, len(c)) if _candidate(c[j] / c[j - 1])]
+    found = [j for j in range(1, len(c)) if is_candidate(c[j] / c[j - 1])]
     matched: dict[int, list[tuple[pd.Timestamp, float]]] = {}
     lag = pd.offsets.BDay(RULES["registered"]["business_days"])
     if splits is not None and found:
@@ -238,6 +239,19 @@ def run_portfolio(weights: pd.DataFrame, closes: pd.DataFrame, opens: pd.DataFra
 
 # ---- parity with the post and the verdicts ----------------------------------------------------------------------
 
+def rank_growth(dps: dict[str, pd.Series], min_years: int, *, last_year: int = 2022) -> list[dict]:
+    """The post's ranking: endpoint growth from the first paying year to `last_year`, for tickers with at least `min_years` between them."""
+    rows = []
+    for t, s in dps.items():
+        paid = s[s > 0]
+        if paid.empty or last_year - paid.index[0] < min_years or not s.get(last_year, 0.0) > 0:
+            continue
+        first = int(paid.index[0])
+        rows.append({"ticker": t, "first": first, "first_total": float(paid.iloc[0]), "last_total": float(s[last_year]),
+                     "cagr": float((s[last_year] / paid.iloc[0]) ** (1.0 / (last_year - first)) - 1.0)})
+    return sorted(rows, key=lambda r: (-r["cagr"], r["ticker"]))
+
+
 def parity(dps: dict[str, pd.Series], post: dict, *, top: int = 10, last_year: int = 2022) -> dict:
     """H1: the post's ten tickers over the post's own years, and the post's rule applied to every ticker with dividends."""
     bar = BARS["h1"]
@@ -248,15 +262,7 @@ def parity(dps: dict[str, pd.Series], post: dict, *, top: int = 10, last_year: i
         mine = float((b / a) ** (1.0 / (last_year - p["first"])) - 1.0) if a > 0 and b > 0 else None
         tickers[t] = {"first": p["first"], "post": p["cagr"], "rebuilt": mine, "diff": None if mine is None else mine - p["cagr"],
                       "first_total": float(a), "last_total": float(b)}
-    rows = []
-    for t, s in dps.items():
-        paid = s[s > 0]
-        if paid.empty or last_year - paid.index[0] < bar["min_years"] or not s.get(last_year, 0.0) > 0:
-            continue
-        first = int(paid.index[0])
-        rows.append({"ticker": t, "first": first, "first_total": float(paid.iloc[0]), "last_total": float(s[last_year]),
-                     "cagr": float((s[last_year] / paid.iloc[0]) ** (1.0 / (last_year - first)) - 1.0)})
-    rows = sorted(rows, key=lambda r: (-r["cagr"], r["ticker"]))
+    rows = rank_growth(dps, bar["min_years"], last_year=last_year)
     within = sum(v["diff"] is not None and abs(v["diff"]) <= bar["ticker_tolerance"] + EPS for v in tickers.values())
     return {"tickers": tickers, "within": int(within), "ranked": len(rows), "rebuilt_top": rows[:top],
             "in_top": len({r["ticker"] for r in rows[:top]} & set(post))}
