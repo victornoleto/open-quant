@@ -1,0 +1,159 @@
+slug: brazil/004-br-macro-trend-book
+kind: study
+registered: 2026-12-12          # written and committed before any run on market data; see honesty below
+honesty: >
+  Before this file the planner and the executor read the legacy code, its reports and its result files (the numbers this study re-tests, so the legacy
+  outcome is known), and only dates and row counts of the series in the market store. No leg, forecast, book, return or bar below was computed on data.
+  The bars are round numbers chosen for the question and the parity values are copied from the legacy result files.
+question: >
+  Does a Carver-style trend book (EWMAC, volatility target per leg, instrument diversification multiplier, position buffering, gross cap) on five Brazilian
+  futures proxies (rates, dollar, Ibovespa, gold in reais, S&P 500 in reais) beat the CDI when the cash earns CDI, as futures margin does? And do three
+  further rule layers, tested in the order carry, COPOM stance, skew, each add something: a layer enters only if the increment of its curve over the last
+  accepted book passes the five required gates.
+hypotheses:
+  H1: >
+    Parity with the legacy book (strategy 026). The cell speed all, tau 0.12, legs IMA-B, dollar, Ibovespa, gold, S&P 500, per-leg costs, over 2004-04-30 to
+    2025-12-31, has a CAGR within 1.0 point and a maximum drawdown within 2.0 points of the legacy values.
+  H2: >
+    The headline trend book (speed all, tau 0.16) has a CAGR at least 2.0 points a year above the CDI over 2006-01-02 to 2026-12-10, before tax.
+  H3: >
+    The daily excess of the headline trend book over the CDI, `cumprod(1 + r_book - r_CDI)`, passes all five required gates.
+  H4: >
+    Carry enters: the increment of the trend-plus-carry book (both legs) over the trend book, `cumprod(1 + r_layer - r_base)`, passes all five gates.
+  H5: >
+    COPOM enters: the increment of the COPOM layer (window 126) over the last accepted book passes all five gates.
+  H6: >
+    Skew enters: the increment of the skew layer (multi-window) over the last accepted book passes all five gates.
+  H7: >
+    Telltale: the final accepted book ends above the CDI in at least 75% of the three-year holding periods (entering on each session). The same against the
+    Ibovespa is reported with no bar.
+  H8: >
+    The DI1 proxy: the headline trend book with the rates leg replaced by a constant-maturity two-year prefixed zero-coupon leg, no layers, has a CAGR at
+    least 2.0 points a year above the CDI over 2006-01-02 to 2026-12-10.
+family: br-macro-futures-book
+n_trials: 148
+n_trials_note: >
+  Own configurations, 29: trend grid speed {fast, medium, slow, all} x tau {0.08, 0.10, 0.12, 0.16} = 16 (the PBO matrix of the trend book; the cell (all,
+  0.12) is the parity cell and counts once); the DI1 proxy book 1; carry {rates, dollar, both} 3 (candidate: both); COPOM window {63, 126, 252} 3
+  (candidate: 126); skew {60, 120, 240, multi} 4 (candidate: multi); the two legacy compositions stacked regardless of the gates, for the legacy
+  comparison table (trend+carry+COPOM, trend+carry+COPOM+skew) 2. Legacy configurations looked at and not rebuilt, 119, one ledger row per battery, a
+  configuration that is an exact copy of another counted one (the base arm repeated inside a later battery) not counted again: macro-trend-battery core3
+  12, breadth5 12, breadth5 with contract costs 12, breadth4 12, tau extension 8; itau-002 14 (6 COPOM arms, 8 new tau-frontier points); itau-003 2 (two
+  governors, rejected); itau-005 4 (3 carry arms, 1 volatility-matched); itau-006 2; itau-007 18 (2 skew arms, 2 blend weights, 1 volatility-matched, 9
+  single-window sweep, 4 secondary levers); itau-008 3 (rejected); itau-001 18 (dual momentum, rejected); itau-004 2 (EUR leg, rejected). Total 148.
+  Not counted (descriptions or stresses, nothing is chosen from them): costs 2x and 3x, one more session of delay, the window from 2009, the book without
+  the gold leg.
+legs:
+  calendar: "the dates of bcb:SGS12 (B3 business days) from 2004-04-30; each leg is reindexed on it, forward-filled at most 5 sessions; a leg with no data yet holds no position"
+  rates: "IMA-B total return: bcb:SGS12466 up to 2023-05-22, continued by anbima:IMA-B scaled to match on that day"
+  rates_di1_proxy: "tesouro:BRPRE2Y (yield, fraction a year): r[t] = y[t-1]/252 - 2 x (y[t] - y[t-1]); starts 2005-06-07, so its forecast warm-up ends inside the evaluation window"
+  fx: "bcb:SGS1 (BRL per USD) compounded with yfinance:^IRX close / 100 / 252 (forward-filled, 0 where missing)"
+  equity: "yfinance:^BVSP close (total return index)"
+  gold_brl: "kaggle:XAUUSD close up to 2026-01-30, then the daily returns of yfinance:GLD adj_c chained on it; times bcb:SGS1"
+  spx_brl: "yfinance:^SP500TR close times bcb:SGS1"
+  floor: "bcb:SGS12, percent a day / 100; also the risk-free rate of every Sharpe ratio"
+signals:
+  trend: "EWMAC pairs (16,64), (32,128), (64,256) (fast, medium, slow are one pair each; all is the three), each scaled to E|f| = 10 with an expanding past-only scalar (min 252 observations) and capped at 20, averaged, times a forecast diversification multiplier of 1.2, capped at 20 (`oq_tools.signals.carver.ewmac_forecast`)"
+  volatility: "70% of the EWM std of daily returns (span 32) plus 30% of the span 256 one, annualised by 252"
+  sizing: "position = 1.5 (instrument diversification multiplier) x 1/5 x forecast/10 x tau/volatility; buffered at 0.10 of the full-forecast position; the row scaled down when the sum of absolute positions exceeds 3.0"
+  carry: "raw = (BRPRE3Y - BRPRE1Y) on the rates leg (zero before 2011-01-03, when the 3-year series starts) and (^IRX/100 - 252 x CDI daily) on the dollar leg, divided by the leg volatility, scaled like a forecast, EWMA span 20, capped at 20; blend weight 0.30"
+  copom: "stance[t] = SGS432[t] - SGS432[t - window sessions] (points of the Selic target), scaled like a forecast (no volatility division, no smoothing), forecast = minus the scaled stance on the rates and dollar legs; blend weight 0.25; window 126 is the candidate"
+  skew: "minus the rolling skewness of daily returns (at least half a window), scaled like a forecast, EWMA span 20, capped at 20, on every leg; multi = equal weight of 60, 120 and 240; blend weight 0.25"
+  blend: "f = FDM x ((1 - w) x f_base + w x f_overlay), FDM = 1/sqrt(v'Cv) with v = (1 - w, w) and correlation 0.5, capped at 20"
+  structure_note: "every number above is structural and fixed here, taken from the legacy defaults; only the 29 own configurations vary"
+layers:
+  order: [carry, copom, skew]
+  carry: {variants: [rates, fx, both], candidate: both}
+  copom: {variants: [63, 126, 252], candidate: 126}
+  skew: {variants: ["60", "120", "240", "multi"], candidate: multi}
+  entry_rule: "a candidate enters when the five required gates all pass on cumprod(1 + r_layer - r_accepted_base); the PBO matrix is the increments of the layer's variants; the accepted book becomes the base of the next layer"
+grid:
+  speeds: [fast, medium, slow, all]
+  taus: [0.08, 0.10, 0.12, 0.16]
+  headline: {speed: all, tau: 0.16}
+  parity: {speed: all, tau: 0.12}
+book:
+  idm: 1.5
+  gross_cap: 3.0
+  buffer: 0.10
+  blend_weights: {carry: 0.30, copom: 0.25, skew: 0.25}
+costs:                           # fraction of traded notional per unit of turnover, per leg
+  base: {rates: 0.0007, fx: 0.00025, equity: 0.00015, gold_brl: 0.0020, spx_brl: 0.0008, rates_di1_proxy: 0.0007}
+  stress: [2, 3]
+  not_modeled: "roll, futures basis, intraday margin, ETF expense ratios, IOF"
+execution:
+  base: "positions decided on the close of t are carried over t+1; the cost is charged on the decision day"
+  robustness: "one more session of delay (positions carried from t+2, cost charged on the trade day)"
+windows:
+  data_start: 2004-04-30
+  evaluation: {start: 2006-01-02, end: 2026-12-10, note: "forecast and volatility warm-up before it; metrics, gates and hypotheses use it"}
+  parity: {start: 2004-04-30, end: 2025-12-31}
+  legacy_span: {start: 2009-01-02, end: 2025-12-31, note: "descriptive: the span of the legacy walk-forward and ablations"}
+benchmarks:
+  cdi: "bcb:SGS12, the floor"
+  ibovespa: "yfinance:^BVSP, descriptive"
+bars:
+  h1: {cagr_tol: 0.010, mdd_tol: 0.020}
+  h2: {cagr_gap_min: 0.020}
+  h7: {p_gt1_min: 0.75, horizon_years: 3}
+  h8: {cagr_gap_min: 0.020}
+legacy_parity:                   # strategy 026 results/metrics.json (all, tau 0.12, contract costs), 2004-04-30 to 2025-12-31
+  cagr: 0.1663820312712485
+  max_drawdown: -0.13303842365272234
+  sharpe_over_cdi: 0.48976192744317204
+legacy_reference:                # descriptive, for the What changed table
+  walk_forward_2009_2025_uniform_5bps: {cagr: 0.17929876807336265, cagr_post_tax: 0.1461946530937781, cdi_cagr: 0.09741696800792199, max_drawdown: -0.15217804675126057}
+  span_2009_2025_tau16:          # itau-005, 006, 007 battery arms: Sharpe over CDI and maximum drawdown
+    trend: {cagr: 0.18766037614930187, sharpe: 0.5671444829906099, max_drawdown: -0.20670966523143897}
+    trend_carry: {cagr: 0.19568894518114544, sharpe: 0.6410935877612876, max_drawdown: -0.15789484721569824}
+    trend_carry_copom: {cagr: 0.19769539241311618, sharpe: 0.6699732270344092, max_drawdown: -0.13783445070920108}
+    trend_carry_copom_skew: {cagr: 0.18996757634383488, sharpe: 0.7130215084647183, max_drawdown: -0.12245183966908568}
+tax:
+  rule: "descriptive, no bar: 15% on each positive calendar-year result of the account, losses carried forward (the legacy `br_futures_annual_mtm`)"
+  rate: 0.15
+validation:                     # `oq_tools.validation.gates`; `rerun(mult)` re-simulates with costs times mult
+  pbo: {}
+  dsr: {family: br-macro-futures-book, ledger_rows: 81}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "cumprod(1 + r_book - r_CDI) for the trend book and the final book; cumprod(1 + r_layer - r_accepted_base) for a layer"
+power:                          # oq_tools.validation.power.p_pass(years=21, sharpe=0.5, trials=148)
+  p_pass_required_gates: 0.005  # table cell: 20 years, Sharpe 0.5, n 1000, 1000 simulations
+  expected_sharpe: 0.5          # the legacy Sharpe over CDI
+seed: 0
+datasets:
+  source: "`oq_data.store` only; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    SGS12466: {provider: bcb, first: 2004-04-30, last: 2023-05-22}
+    IMA-B: {provider: anbima, first: 2023-05-19, last: 2026-12-10}
+    SGS1: {provider: bcb, first: 1986-01-02, last: 2026-12-10}
+    SGS12: {provider: bcb, first: 1986-03-06, last: 2026-12-10}
+    SGS432: {provider: bcb, first: 1999-03-05, last: 2026-12-11}
+    BRPRE1Y: {provider: tesouro, first: 2004-12-31, last: 2026-12-10}
+    BRPRE2Y: {provider: tesouro, first: 2005-06-07, last: 2026-12-10}
+    BRPRE3Y: {provider: tesouro, first: 2011-01-03, last: 2026-12-10}
+    IRX: {provider: yfinance, first: 1960-01-04, last: 2026-12-11}
+    BVSP: {provider: yfinance, first: 1993-04-27, last: 2026-12-11}
+    SP500TR: {provider: yfinance, first: 1988-01-04, last: 2026-12-11}
+    GLD: {provider: yfinance, first: 2004-11-18, last: 2026-12-11}
+    XAUUSD: {provider: kaggle, first: 2004-06-11, last: 2026-01-30}
+  missing: "no DI1, WDO, WIN or OZ1 futures in the store (proxies above); IMA-B has a 5-session hole in 2010-08"
+legacy_paths:
+  - quantlab/studies/br/macro-trend-battery
+  - quantlab/studies/br/itau-challenge
+  - quantlab/strategies/br/026-br-macro-trend
+  - quantlab/strategies/br/itau-002-br-macro-copom-reader
+  - quantlab/strategies/br/itau-003-br-macro-ml-governor
+  - quantlab/strategies/br/itau-005-br-macro-carry
+  - quantlab/strategies/br/itau-006-br-macro-robot
+  - quantlab/strategies/br/itau-007-br-macro-skew
+  - quantlab/strategies/br/itau-008-br-macro-rates-breadth
+  - quantlab/strategies/_archive/itau-001-br-dual-momentum-macro
+  - quantlab/strategies/_archive/itau-004-br-macro-breadth-eurbrl
+out_of_scope:
+  - "the machine-learning governors, the dual-momentum book, the EUR leg and the sixth nominal-rates leg (rejected ablations of the legacy, counted, not rebuilt)"
+  - "the language-model scores of the COPOM minutes"
+  - "integer-contract discretisation"

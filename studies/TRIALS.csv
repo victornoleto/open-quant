@@ -66,3 +66,17 @@ date,family,study,n_configs,source
 2026-12-11,brazil-access-path,brazil/001-ivvb11-vs-voo,8,meta.yaml
 2026-12-11,us-vs-ex-us-equity,brazil/002-us-vs-ewz,21,meta.yaml
 2026-12-12,b3-dividend-growth-selection,brazil/003-b3-dividend-growth,12,meta.yaml
+2026-12-12,br-macro-futures-book,brazil/004-br-macro-trend-book,29,meta.yaml
+2026-12-12,br-macro-futures-book,legacy macro-trend battery core3 grid,12,quantlab studies/br/macro-trend-battery (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy macro-trend battery breadth5 grid,12,quantlab studies/br/macro-trend-battery (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy macro-trend battery breadth5 grid with contract costs,12,quantlab studies/br/macro-trend-battery (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy macro-trend battery breadth4 grid,12,quantlab studies/br/macro-trend-battery (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy macro-trend tau extension,8,quantlab studies/br/macro-trend-battery (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-002 COPOM arms and tau frontier,14,quantlab strategies/br/itau-002 (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-003 learned governors (rejected),2,quantlab strategies/br/itau-003 (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-005 carry arms,4,quantlab strategies/br/itau-005 (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-006 combined book,2,quantlab strategies/br/itau-006 (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-007 skew arms sweep and secondary levers,18,quantlab strategies/br/itau-007 (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-008 nominal rates leg (rejected),3,quantlab strategies/br/itau-008 (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-001 dual momentum grid (rejected),18,quantlab strategies/_archive/itau-001 (not rebuilt)
+2026-12-12,br-macro-futures-book,legacy itau-004 EUR leg (rejected),2,quantlab strategies/_archive/itau-004 (not rebuilt)

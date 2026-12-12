@@ -148,3 +148,10 @@ b3-dividend-growth-selection:
     ten-name portfolio over the Ibovespa does not pass the five required gates, because thirteen years of a concentrated selection cannot separate it from noise.
   differs_from: brazil-access-path and us-vs-ex-us-equity (one index through several vehicles, or fixed mixes of two indices; this is a cross-sectional selection of Brazilian stocks, which no earlier family runs)
   power: 0.004 (five required gates, table cell 10 years, Sharpe 0.3, n 20)
+br-macro-futures-book:
+  opened: 2026-12-12
+  hypothesis: >
+    A vol-targeted trend book on five Brazilian futures proxies (rates, dollar, Ibovespa, gold and S&P 500 in reais) on top of CDI beats the CDI by at
+    least 2 points a year, and carry, the COPOM stance and skew, added in that order, each pass the gates on their increment.
+  differs_from: trend-carry-overlay and brazil-access-path (long-short signals on local rates, currency and equity proxies with the cash at CDI, not the weights of US overlay funds or one index through several vehicles; no earlier family runs a Brazilian futures book)
+  power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
