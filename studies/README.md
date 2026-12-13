@@ -131,3 +131,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### fixed-income
 
 - [brazil/005 · Half in Brazilian inflation-linked bonds matched the S&P 500 in reais from 1996 (8.6% against 8.8% real a year) with half the volatility, but it lost 82% of the ten-year races that started from 2006 and, with monthly deposits, ended with 21% less](brazil/005-brazil-fixed-income-static/REPORT.md) — published
+
+### life-cycle
+
+- [brazil/006 · With a Brazilian real rate of 3.5% to 5%, a 30-year saver's bad futures paid 27% to 71% more with inflation-linked bonds in the glide path than with 100% equity; a cheap Brazil, or history replayed, says the opposite](brazil/006-brazil-lifecycle-glide-path/REPORT.md) — draft
