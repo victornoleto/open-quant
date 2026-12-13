@@ -80,6 +80,13 @@ def signals(raw: dict) -> pd.DataFrame:
     out = pd.DataFrame({**{k: month_end_yield(v) for k, v in raw["yield"].items()},
                         "selic_real12": 100.0 * (year(selic) / year(ipca) - 1.0)})
     out = out.reindex(pd.period_range(out.index.min(), out.index.max(), freq="M"))
+    # The 5-year curve has no quote from 2019-05-14 to 2019-08-16. It feeds one descriptive variant only, so its last
+    # quote is carried over the gap (the 10-year signal of the registered rule never is); the months are flagged.
+    short = raw["yield"]["rate5"].dropna()
+    quoted = short.groupby(short.index.to_period("M")).last().reindex(out.index).ffill(limit=3)
+    filled = quoted.where(out.index <= short.index[-1].to_period("M"))
+    out["rate5_carried"] = out.rate5.isna() & filled.notna()
+    out["rate5"] = out.rate5.fillna(filled)
     switch = raw["yield"]["rate10"].dropna().index[0].to_period("M")
     out["rate10_proxy"] = out.rate10.where(out.index >= switch, out.selic_real12)
     return out

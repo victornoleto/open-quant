@@ -89,6 +89,16 @@ def test_the_signals_switch_to_the_market_yield_when_it_starts():
     assert june.selic_real12 == pytest.approx(100 * (selic / 1.005 ** 12 - 1))
 
 
+def test_the_gap_of_the_5_year_yield_is_carried_and_flagged_but_never_the_10_year_one():
+    raw = raw_series()
+    gap = lambda s: s[(s.index < "2006-06-10") | (s.index >= "2006-09-01")]  # noqa: E731
+    raw["yield"] = {k: gap(v) for k, v in raw["yield"].items()}
+    sig = C.signals(raw)
+    june, july = pd.Period("2006-06", "M"), pd.Period("2006-07", "M")
+    assert sig.rate5.loc[[june, july]].tolist() == [9.0, 9.0] and sig.rate5_carried.loc[[june, july]].all()
+    assert np.isnan(sig.rate10.loc[june]) and not sig.rate5_carried.loc[pd.Period("2006-05", "M")]
+
+
 def test_build_is_in_reais_net_of_fees_and_flags_the_proxies():
     raw = raw_series()
     d = C.build(raw, "2005-08", "2006-06")
