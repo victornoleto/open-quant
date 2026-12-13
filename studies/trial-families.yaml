@@ -155,3 +155,11 @@ br-macro-futures-book:
     least 2 points a year, and carry, the COPOM stance and skew, added in that order, each pass the gates on their increment.
   differs_from: trend-carry-overlay and brazil-access-path (long-short signals on local rates, currency and equity proxies with the cash at CDI, not the weights of US overlay funds or one index through several vehicles; no earlier family runs a Brazilian futures book)
   power: 0.005 (five required gates, table cell 20 years, Sharpe 0.5, n 1000)
+brazil-fixed-income-mix:
+  opened: 2026-12-13
+  hypothesis: >
+    A Brazilian holder of global equity loses little or nothing by holding half in Brazilian fixed income (IMA-B 5) and roughly halves volatility and drawdown, but the return side depends on the start of the window
+    and on the real interest rate at the start (the mix wins the ten-year races that start up to 2005 and loses those after), part of the equity return is the depreciation of the real, and the excess of the 50/50
+    over 100% equity does not pass the five required gates.
+  differs_from: us-vs-ex-us-equity (fixed mixes of two equity geographies) and brazil-access-path (one index through several vehicles); this mixes a local fixed income with foreign equity
+  power: 0.0 (five required gates, table cell 20 years, Sharpe 0.0, n 1000)

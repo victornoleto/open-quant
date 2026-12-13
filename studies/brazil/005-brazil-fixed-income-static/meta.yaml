@@ -1,0 +1,159 @@
+slug: brazil/005-brazil-fixed-income-static
+kind: study
+registered: 2026-12-13          # written and committed before any run on market data; only dates and counts of the series were read
+honesty: >
+  The results of the original study were seen before this file, and the bars of H1 to H5 are numbers written from them. What was seen: from the legacy `data/results.pkl` (window 1996-05..2026-10, lump sum, 5-point band,
+  15% tax on realization, no trading cost; real compound annual growth rate, annualised volatility, maximum drawdown) 100% IMA-B 5 8.017% / 3.571% / -1.848%, 100% S&P 500 in reais 8.824% / 21.059% / -47.387%,
+  50/50 IMA-B 5 + S&P 8.615% / 10.380% / -13.354%, 50/50 Selic + S&P 8.015% / 10.377% / -14.579%, 50/50 IMA-B 5 + VT 7.438% / 9.771% / -15.300%, 100% Selic 6.694% / 1.834% / -0.430%; the window from 2008-07
+  (IMA-B 5 4.69%, S&P 12.04%, 50/50 8.53%); the legacy rolling windows with an annual rebalance (share of windows in which the 50/50 IMA-B 5 + S&P real growth is at least the S&P's: 3y 0.423, 5y 0.427, 10y 0.563,
+  15y 0.588, 20y 0.780; 50/50 IMA-B 5 + VT against the S&P: 0.390, 0.407, 0.494, 0.567, 0.654); section 2 and section 7 of the legacy `REVISAO.md` (the ten-year share is 100% for starts up to 2005 and 18% after; the
+  start table, S&P / 50/50 / IMA-B 5 and first-year real Selic: 1996-07 8.8/8.6/8.0 (15.1%), 2000-01 5.2/6.2/6.6 (10.6%), 2003-10 6.9/6.6/5.7 (9.8%), 2010-01 13.8/9.3/4.2 (3.5%), 2016-01 10.6/7.8/4.0 (6.9%);
+  the replication of the reference site's table, 2004-02..2026-01, gross: site IMA-B 5 11.4971, IVV 15.5944, 50/50 15.6171 accumulated, legacy 11.5206, 15.6153 and for the 50/50 13.568 never, 14.626 monthly,
+  14.566 quarterly, 14.718 semiannual, 15.316 annual, 15.195 band); and the legacy `LEIA-ME.md` headline ("50% IMA-B 5 + 50% S&P 500 returned about as much as 100% S&P 500 with half the volatility").
+  H6 and H7 are priors written before any rebuilt number: the legacy never measured them. Nothing of this study was run on market data before this file.
+question: >
+  Should a Brazilian investor who holds global equity always hold Brazilian fixed income? The original study (static mixes of Brazilian fixed income and foreign equity in reais, 1996 to 2026) found that 50% IMA-B 5 +
+  50% S&P 500 returned about as much as 100% S&P 500 with half the volatility and about a quarter of the maximum drawdown. Rebuilt on the market store: (A) does that hold with the rebuilt engine and data, and with a
+  trading cost; (B) how much of it depends on the start of the window and on the real interest rate at the start; (C) how much of the equity return is the depreciation of the real; (D) is the excess of the mix over
+  100% equity distinguishable from noise.
+hypotheses:
+  H1: >
+    Legacy parity. Main window, lump sum, 5-point band, NO trading cost: the real compound annual growth rate of 100% IMA-B 5, of 100% S&P 500 and of the 50/50 is each within 0.30 points of the legacy's
+    (8.017%, 8.824%, 8.615%) and the maximum drawdown of each within 2.0 points of the legacy's (-1.85%, -47.39%, -13.35%).
+  H2: >
+    The headline. Main window, base cost: the real compound annual growth rate of the 50/50 (IMA-B 5 + S&P 500) is at least that of 100% S&P 500 less 0.50 points.
+  H3: >
+    The risk. The volatility of the 50/50 is at most 0.60 times that of 100% S&P 500 and the size of its maximum drawdown at most 0.40 times, in the main window and in each of the start years 2000-01, 2004-01 and
+    2010-01 (the start year 1996-05 is the main window).
+  H4: >
+    Ten-year races. Among all ten-year windows of the main window (each its own account, lump sum, base cost), the share in which the 50/50 ends above 100% S&P 500 in after-tax real wealth is at least 0.50.
+  H5: >
+    The start matters. (a) that share is at least 0.90 for windows starting up to 2005-12; (b) at most 0.30 for windows starting from 2006-01; (c) from 2010-01 to 2026-10 the real growth rate of 100% S&P 500
+    exceeds the 50/50's by at least 2.0 points.
+  H6: >
+    The real rate. An ordinary least squares fit, over the ten-year windows, of (real growth rate of the 50/50 less that of 100% S&P 500) on the trailing 12-month real Selic at the start of the window has a positive
+    slope and R squared of at least 0.30 (the windows overlap: the R squared describes the fit, no p-value is claimed).
+  H7: >
+    The real. Main window, with the real exchange rate locked at its starting value: (a) the real growth rate of 100% S&P 500 is at least 1.0 point lower than with the actual PTAX, and (b) the 50/50's real growth
+    rate is above 100% S&P 500's.
+  H8: >
+    The gates. The monthly excess `cumprod(1 + r_5050 - r_SP500)` of net-of-tax returns over the main window passes at most 4 of the 5 required gates at the n of the family.
+family: brazil-fixed-income-mix
+n_trials: 115
+n_trials_note: >
+  Four Brazilian fixed income series (Selic, IMA-B 5, IMA-B, IMA-B 5+) times three equity series (S&P 500, world, Nasdaq 100) times the equity weight 0% to 100% in steps of 10 points is 132 cells, less the duplicates
+  (0% equity is one portfolio per fixed income, -8; 100% equity one per equity series, -9): 115 configurations, all with the same rebalancing rule. The verdicts, the grid, the rolling windows and the PBO matrix read
+  them. Not trials (a description or a stress of those, nothing is chosen from them): the start years, the rolling horizons, the dollar lens and the locked real exchange rate, the contribution accounts, costs 2x and 3x,
+  D+1, the legacy and site parity, the window from 2008-07 and the real rate at the start. IRF-M and the legacy's other featured portfolios are out of scope.
+configs:
+  fixed_income: [SELIC, IMAB5, IMAB, IMAB5P]
+  equity: [SP500, VT, NDX]
+  equity_weights_pct: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+  headline: {fixed_income: IMAB5, equity: SP500, equity_weight_pct: 50, name: "50/50"}
+  key_format: "<fixed income>|<equity>|<equity %>; 0% equity is <fixed income>|-|0 and 100% equity is -|<equity>|100"
+  rebalance: "constant targets, monthly steps: a trade only on the first purchase and when a weight drifts more than 5 points from its target (`oq_tools.core.sim.simulate(rebalance='threshold', threshold=0.05, exec='close')`)"
+windows:
+  main: {start: 1996-05, end: 2026-10, months: 366, note: "first and last monthly return; the levels start at the 1996-04 month end. 1996-05 is the first return of the world proxy; 2026-10 is the last month every series closes"}
+  start_years: {values: [1996-05, 2000-01, 2004-01, 2010-01], end: 2026-10, note: "2004-01 is the first January with every fixed income series real (IMA-B family from 2003-10, IMA-S from 2002-01); the world series is still the blend proxy until 2008-06"}
+  all_real: {start: 2008-07, end: 2026-10, note: "descriptive: every asset is its own series"}
+  rolling: {horizons_years: [3, 5, 10, 15, 20], rule: "every window of 12 x years monthly returns inside the main window, each its own account (first purchase and tax restart), lump sum, base cost; overlapping"}
+  site: {start: 2004-02, end: 2026-01, note: "the reference site's table as recorded by the legacy study: gross, no tax, no fee, dividends in full"}
+assets:
+  method: "monthly returns from month-end levels (the last value of each month); a fixed income month comes from the first source below that has both month ends; every series is in reais (dollar series times the month-end PTAX)"
+  SELIC: {real: "anbima IMA-S, returns from 2002-01", proxy: "compounded daily Selic (BCB SGS 11) up to 2001-12"}
+  IMAB5: {real: "anbima IMA-B 5 and BCB SGS 12467 (the same index, concatenated: BCB from 2004-04-30 to 2023-05-18), returns from 2003-10", proxy: "anbima IMA-C 5, 2002-01 to 2003-09; compounded CDI (SGS 12) up to 2001-12"}
+  IMAB: {real: "anbima IMA-B and BCB SGS 12466, returns from 2003-10", proxy: "anbima IMA-C, 2002-01 to 2003-09; CDI up to 2001-12"}
+  IMAB5P: {real: "anbima IMA-B 5+ and BCB SGS 12468, returns from 2003-10", proxy: "anbima IMA-C 5+, 2002-01 to 2003-09; CDI up to 2001-12"}
+  SP500: {real: "yfinance ^GSPC (price) and ^SP500TR (total return), dividends net of 30%"}
+  VT: {real: "yfinance VT (price and adjusted close, dividends net of 30%), returns from 2008-07", proxy: "50/50 of VTSMX and VGTSX, rebalanced monthly, 1996-05 to 2008-06"}
+  NDX: {real: "yfinance QQQ (price and adjusted close, dividends net of 30%), returns from 1999-04", proxy: "yfinance ^NDX price plus a 0.3% a year dividend net of 30%, up to 1999-03"}
+  proxy_share: "every result row carries the share of its months in which some held asset is not its own series"
+fees:
+  annual: {SELIC: 0.0015, IMAB5: 0.0020, IMAB: 0.0025, IMAB5P: 0.0025, SP500: 0.0003, NDX_proxy: 0.0020}
+  rule: "the fee of the real fund (LFTS11, B5P211, IMAB11, IB5M11, IVV, QQQ) is taken off index sources only, monthly as (1 - fee)^(1/12); QQQ, VT, VTSMX and VGTSX carry theirs in the price"
+fx:
+  account: "everything is in reais: a dollar asset is its dollar level times the month-end PTAX (BCB SGS 1, sell), so cost basis and gains are in reais"
+  dollar_lens: "the same reais account divided by the month-end PTAX and deflated by the US CPI (`reference` INFLATION, last value up to each month end); the ratio of two curves is the same in both currencies (identity)"
+  locked_real_rate: "re-simulation with the PTAX replaced by PTAX_anchor x (IPCA_t / IPCA_anchor) / (USCPI_t / USCPI_anchor), anchored at the month end before each window's first return"
+contributions:
+  amount_brl: 1000
+  rule: "R$ 1,000 at the start of each month (the previous month-end close) times the IPCA index (the first one is 1,000); no initial lump sum; a deposit buys what is below target without selling (`contribution_mode='shortfall'`), then the band is checked"
+  lump_sum_brl: 10000
+costs:
+  base_bps: 5                   # 0.05% of the traded value of every order, the first purchase included
+  stress: [2, 3]
+  not_modeled: "IOF and the exchange spread of a remittance (brazil/001 prices them), the Brazilian ETF's own tax rule (15% withheld, no offset of losses): one 15% tax on the account's sum, with losses carried forward"
+tax:
+  rate: 0.15
+  rule: "Law 14,754/2023 as the engine applies it: the realized result of the calendar year, losses carried forward, paid on the first month end of the next year; the last year and the unrealized gain are charged at liquidation"
+execution:
+  base: "trade at the month-end close"
+  robustness: "D+1 on monthly bars: the band trade decided at a month end executes at the next month end (the study iterates the engine's schedule); the first purchase is not delayed"
+bars:
+  h1: {cagr_abs_max: 0.0030, max_dd_abs_max: 0.020, legacy: {IMAB5: {cagr: 0.08017, max_dd: -0.01848}, SP500: {cagr: 0.08824, max_dd: -0.47387}, MIX: {cagr: 0.08615, max_dd: -0.13354}}}
+  h2: {cagr_gap_min: -0.0050}
+  h3: {vol_ratio_max: 0.60, dd_ratio_max: 0.40, starts: [1996-05, 2000-01, 2004-01, 2010-01]}
+  h4: {share_min: 0.50, horizon_years: 10}
+  h5: {early_share_min: 0.90, late_share_max: 0.30, split: 2006-01, since: 2010-01, gap_min: 0.020}
+  h6: {slope_min: 0.0, r2_min: 0.30}
+  h7: {equity_drop_min: 0.010}
+  h8: {max_passed_required: 4}
+benchmark: "100% of the same equity series"
+identities:
+  i: "a one-asset account with no cost and no tax equals its index, relative gap at most 1e-12"
+  ii: "the ratio of the 50/50 to 100% S&P 500 is the same in reais and in the dollar lens, relative gap at most 1e-12"
+  iii: "with no lag, the D+1 iteration reproduces the engine's band, relative gap at most 1e-12"
+  tolerance: {i: 1.0e-12, ii: 1.0e-12, iii: 1.0e-12}
+robustness:
+  costs: "2x and 3x the base cost on the 50/50 and on 100% S&P 500, lump sum and contributions"
+  d_plus_1: "the band trade one month later, on the 50/50, lump sum and contributions, and on the gates' curve"
+  starts: "start years 1996-05, 2000-01, 2004-01, 2010-01 and the all-real window from 2008-07, every configuration"
+  rolling: "3, 5, 10, 15 and 20-year windows, every configuration"
+  currency: "the dollar lens and the locked real exchange rate on IMA-B 5 with each equity series at the 11 weights, and the ten-year races of the 50/50 under the locked rate"
+  contributions: "every configuration with monthly deposits: final real wealth and real internal rate of return"
+  site: "the reference site's table under rebalance never, monthly, quarterly, semiannual, yearly (anniversary), yearly (December), band; then, to explain the 50/50 gap, yearly in each calendar month and the window shifted one month each way"
+validation:                     # `oq_tools.validation.gates`, on cumprod(1 + r_5050 - r_SP500), monthly, main window; `rerun(mult)` is the same with the cost times mult
+  pbo: {}                       # the matrix of the 115 configurations' monthly net returns over the main window
+  dsr: {family: brazil-fixed-income-mix, ledger_rows: 82}
+  walk_forward: {}
+  bootstrap: {block_mean: 3}    # months (the default 21 is in daily sessions)
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "the gates' own Sharpe is annualised with 252, which does not fit monthly data: only its sign is used by cost_stress; the study reports Sharpe as monthly x sqrt(12)"
+power:                          # oq_tools.validation.power.p_pass(years=30.5, sharpe=0.0, trials=115)
+  p_pass_required_gates: 0.0    # table cell: 20 years, Sharpe 0.0, n 1000, 1000 simulations
+  expected_sharpe: 0.0          # the legacy's 50/50 returns slightly less than 100% S&P 500: no positive excess is expected
+seed: 0
+datasets:
+  source: "`oq_data.store` with an explicit provider; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    IMA-S: {provider: anbima, first: 2001-12-31, last: 2026-12-11, rows: 1153}
+    IRF-M: {provider: anbima, first: 2001-12-31, last: 2026-12-11, rows: 1153, note: "out of scope"}
+    IMA-B_family: {provider: anbima, first: 2003-09-30, last: 2026-12-11, rows: 903, note: "IMA-B, IMA-B 5 and IMA-B 5+ each"}
+    SGS12466_7_8: {provider: bcb, first: 2004-04-30, last: 2023-05-22, rows: 4777}
+    IMA-C: {provider: anbima, first: 2001-12-31, last: 2021-03-31, rows: 232}
+    IMA-C_5_and_5+: {provider: anbima, first: 2001-12-31, last: 2011-02-28, rows: 111}
+    PTAX: {provider: bcb, series: SGS1, first: 1986-01-02, last: 2026-12-10, rows: 10261}
+    Selic: {provider: bcb, series: SGS11, first: 1986-06-04, last: 2026-12-10, rows: 10158}
+    CDI: {provider: bcb, series: SGS12, first: 1986-03-06, last: 2026-12-10, rows: 10200}
+    IPCA: {provider: bcb, series: SGS433, first: 1986-01-01, last: 2026-11-01, rows: 491}
+    GSPC: {provider: yfinance, first: 1928-01-03, last: 2026-12-08, rows: 24851}
+    SP500TR: {provider: yfinance, first: 1988-01-04, last: 2026-12-11, rows: 9810}
+    QQQ: {provider: yfinance, first: 1999-03-10, last: 2026-11-27, rows: 6974}
+    NDX: {provider: yfinance, first: 1985-10-01, last: 2026-12-08, rows: 10377}
+    VT: {provider: yfinance, first: 2008-06-26, last: 2026-12-11, rows: 4645}
+    VTSMX: {provider: yfinance, first: 1992-04-27, last: 2026-12-11, rows: 8719}
+    VGTSX: {provider: yfinance, first: 1996-04-29, last: 2026-12-11, rows: 7706}
+    INFLATION: {provider: reference, first: 1885-03-20, last: 2026-11-27, rows: 35489}
+    BRREAL10Y: {provider: tesouro, first: 2005-07-18, last: 2026-12-11, rows: 5342, note: "descriptive"}
+origin_post: none
+origin_studies: [brazil/000-brazilian-investor-brl]
+sister_studies: [brazil/002-us-vs-ewz]
+legacy_paths:
+  - /var/www/victor/financas/estudo-ciclo-de-vida            # bt/run.py, bt/backtest.py, bt/series.py, config.toml, report.html, LEIA-ME.md, REVISAO.md, data/results.pkl (read only)
+out_of_scope:
+  - "IRF-M and the legacy's featured mixed portfolios"
+  - "the legacy's Monte Carlo and its life-cycle study (studies 056 and 057 of the queue)"
+  - "IOF, exchange spread and the access path to the foreign funds (brazil/001)"
+  - "the Brazilian fixed income ETF's own tax rule"
