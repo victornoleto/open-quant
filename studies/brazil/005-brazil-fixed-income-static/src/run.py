@@ -236,8 +236,11 @@ def split_shares(ten: pd.DataFrame) -> dict:
     split = str(BARS["h5"]["split"])[:7]
     t = ten[ten.rf == "IMAB5"]
     early, late = t[t.start < split], t[t.start >= split]
+    real = t[t.proxy_share == 0]          # added after the first run (no bar): the windows with no proxy month
     return {"early": {"n": len(early), "share": float(early.above.mean()), "first": early.start.iloc[0], "last": early.start.iloc[-1]},
             "late": {"n": len(late), "share": float(late.above.mean()), "first": late.start.iloc[0], "last": late.start.iloc[-1]},
+            "no_proxy": {"n": len(real), "share": float(real.above.mean()), "first": real.start.iloc[0], "last": real.start.iloc[-1],
+                         "median_gap": float(real.gap.median())},
             "independent_windows": round(len(C.months_of(*MAIN)) / 120, 2)}
 
 

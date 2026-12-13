@@ -107,6 +107,8 @@ def test_the_headline_numbers_are_locked():
     assert [p["h7"][k] for k in ("sp_locked", "mix_locked")] == pytest.approx([0.0642, 0.0734], abs=ABS)
     assert SUMMARY["hypotheses"]["H3"]["ratios"]["2010-01"]["dd"] == pytest.approx(0.461, abs=0.001)
     assert SUMMARY["data"]["imab_proxy"]["cdi_months"] == 68 and SUMMARY["data"]["imab_proxy"]["imac_months"] == 21
+    real = SUMMARY["split"]["no_proxy"]
+    assert (real["n"], real["first"]) == (158, "2003-10") and real["share"] == pytest.approx(0.3165, abs=ABS)
 
 
 def test_the_gates_and_the_robustness_are_locked():
