@@ -134,4 +134,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### life-cycle
 
-- [brazil/006 · With a Brazilian real rate of 3.5% to 5%, a 30-year saver's bad futures paid 27% to 71% more with inflation-linked bonds in the glide path than with 100% equity; a cheap Brazil, or history replayed, says the opposite](brazil/006-brazil-lifecycle-glide-path/REPORT.md) — draft
+- [brazil/006 · With a Brazilian real rate of 3.5% to 5%, a 30-year saver's bad futures paid 27% to 71% more with inflation-linked bonds in the glide path than with 100% equity; a cheap Brazil, or history replayed, says the opposite](brazil/006-brazil-lifecycle-glide-path/REPORT.md) — published

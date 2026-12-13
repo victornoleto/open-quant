@@ -2,7 +2,7 @@
 title: "With a Brazilian real rate of 3.5% to 5%, a 30-year saver's bad futures paid 27% to 71% more with inflation-linked bonds in the glide path than with 100% equity; a cheap Brazil, or history replayed, says the opposite"
 slug: brazil/006-brazil-lifecycle-glide-path
 date: 2026-12-13
-status: draft
+status: published
 language: en
 origin_post: none
 series: brazil
@@ -24,8 +24,8 @@ what a bad future pays. **M2** is the 10th percentile of the worst single year. 
   5% real rate the best plan with fixed income pays 28.99 ± 0.07 in M1 against 16.99 ± 0.35 for the same equity mix
   at 100% (1.71 times). With 3.5% it pays 21.48 ± 0.32 against 16.93 ± 0.34 (1.27 times).
 - **The turning point is low, but real.** The 5% champion (20% equity) loses to 100% equity below a real rate of
-  2.8%. With 3% real, no bond premium and 7% real S&P returns ("cheap Brazil"), 100% equity pays 29.88 against 16.95
-  for the 5% champion and 23.28 for the 3.5% champion.
+  2.8%. With 3% real, no bond premium and 7% real S&P returns ("cheap Brazil"), 100% equity pays 29.88 ± 0.65 against
+  16.95 ± 0.06 for the 5% champion and 23.28 ± 0.32 for the 3.5% champion.
 - **Replaying history, 100% equity wins.** With no adjustment of the means, the 5% champion pays 0.49 of what 100%
   equity pays, and the best constant allocation with fixed income (80% equity) 0.88, although the real rate of that
   history (7.3% a year) was higher than either premise. The advantage of bonds above comes from the forward premises,
@@ -161,8 +161,8 @@ measured on the 10,000 report paths.
 
 ### If you do not know which rate to plan for
 
-Each champion loses about 7% in the other's scenario: the 3.5% plan pays 26.80 instead of 28.99 at 5%, and the 5%
-plan pays 19.92 instead of 21.48 at 3.5%.
+Each champion loses about 7% in the other's scenario: the 3.5% plan pays 26.80 ± 0.34 instead of 28.99 ± 0.07 at 5%,
+and the 5% plan pays 19.92 ± 0.07 instead of 21.48 ± 0.32 at 3.5%.
 
 ## When fixed income stops paying
 
@@ -177,9 +177,8 @@ M1 over that of the same equity at 100%, the other premises as in the 5% scenari
 
 The ± is the standard deviation of the ratio across seeds. The registered measure (the best allocation, H4) stays
 above 1 down to 2%, by a hair and at 80% equity; at a 3% rate with no bond premium it is 1.03 (H4's second bar: at
-most 1.05). A plan
-fixed today at 20% equity crosses 1 at 2.8% (this row was added after the first run, no bar). Today's Brazilian real
-rates are far above that; 60 years of them is the assumption.
+most 1.05). A plan fixed today at 20% equity crosses 1 at 2.8% (this row was added after the first run, no bar). The
+history's real Selic (7.3% a year) was above all this; a real rate held for 60 years is the assumption.
 
 ![What moves the champion's M1](assets/fig05-sensitivity.png)
 
@@ -244,7 +243,8 @@ The whole selection (screening included) repeated inside each half on its own hi
 | First half's champion over 100% of its equity | 16.5 times | 0.02 times |
 
 Rank correlation over 37,275 plans: -0.35. None of the first half's 50 best is among the second's (H8). The
-annual alpha of every series fitted on the S&P, ex-US, gold, managed futures and Treasuries, in each half:
+annual alpha of every series against the S&P, ex-US, gold, managed futures and Treasuries (from its
+recipe or a regression), in each half:
 
 | Series | 1996-2010 | 2011-2026 | Series | 1996-2010 | 2011-2026 |
 |---|---:|---:|---|---:|---:|
@@ -305,7 +305,7 @@ The registered power of the gates for this design is 0.0.
 
 ## What changed vs the original study
 
-What was done about the original review's 9 high and medium problems, and about three the task added:
+What was done about the original review's 9 high and medium problems, and three more the task added:
 
 1. **One central real rate, and the premise dominates** → two, 5% and 3.5%, and the headline states which.
 2. **"Out of sample" with the same means imposed on both halves** → no shift. The rank correlation goes from 0.70 to
@@ -335,8 +335,9 @@ What was done about the original review's 9 high and medium problems, and about 
 | 20+30: best against 100% equity, M1 | 14.67 / 9.42 | 14.37 ± 0.07 / 8.91 ± 0.13 |
 | Accumulation windows won, 10 / 15 / 20 years | 38% / 30% / 32% | 36% / 24% / 0% |
 
-The rows about the best plan compare different plans; those about 100% equity, the same plan. From the original's own plan (45/55, IMA-B 5+, rule R4), one
-change at a time, 5% scenario:
+The rows about the best plan compare different plans (the 20+30 and accumulation rows too, in their best-plan
+figure); those about 100% equity, the same plan. From the original's own plan (45/55, IMA-B 5+, rule R4), one change
+at a time, 5% scenario:
 
 | M1 by constant equity share | 0% | 20% | 40% | 60% | 100% |
 |---|---:|---:|---:|---:|---:|
@@ -392,7 +393,7 @@ from aggregators. RSST and GDE are young funds; what is tested here is a simulat
   raises the rate and hurts the bonds together is only in the history that was drawn.
 - **Simulated equity.** RSST and GDE, about 90% of their history simulated; RSST's managed futures may not repeat.
 - **Proxy bonds** in 93 of 371 months.
-- **No due diligence for QQQ, the S&P 500, the world fund, VT, VBR, MTUM or any other series** outside the table
+- **No due diligence for QQQ, the S&P 500, the world fund (VT), VBR, MTUM or any other series** outside the table
   above: they are historical series here, not recommendations.
 - **US estate tax** on US-listed ETFs held by a non-resident (above US$ 60,000) is not modelled, nor the exchange
   spread, bid-ask, tracking error or a change of tax law.
