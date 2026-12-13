@@ -2,7 +2,7 @@
 title: "Holding more Brazilian bonds when the real yield is high beat a fixed 40/60 and lost to a fixed 60/40; the yield forecast the bonds, and its slope on stocks in reais was negative"
 slug: brazil/007-brazil-real-yield-tilt
 date: 2026-12-13
-status: draft
+status: published
 language: en
 origin_post: none
 series: brazil
