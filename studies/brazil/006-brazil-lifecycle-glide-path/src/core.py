@@ -335,7 +335,7 @@ def _batch(job: tuple) -> dict:
     R, cdi, ipca, names = _JOB["paths"]
     H = 12 * (plans[0]["acc_years"] + plans[0].get("ret_years", 30))
     if _JOB.get("slice", (None,))[0] != (H, cols):
-        _JOB["slice"] = (H, cols), R[:H][:, :, list(cols)]
+        _JOB["slice"] = (H, cols), R[:H] if len(cols) == R.shape[2] else R[:H][:, :, list(cols)]
     out = brl_lifecycle.simulate(_JOB["slice"][1], cdi[:H], ipca[:H], [names[c] for c in cols], plans, _JOB["params"],
                                  dtype=np.float32)
     m = metrics(out, len(plans), R.shape[1], _JOB["per_path"])
@@ -539,10 +539,9 @@ def verdicts(parts: dict, bars: dict | None = None) -> dict:
 
 
 def cache_root(extra: str = "") -> Path:
-    """Where the batches of this version of the study live, outside the repository: keyed by meta.yaml, the code and
-    the engine."""
+    """Where the batches of this version of the study live, outside the repository: keyed by meta.yaml, these rules,
+    the engine and `extra` (the digest of the data)."""
     base = Path(os.environ.get("OQ_STUDY_CACHE") or Path.home() / ".cache/open-quant")
-    files = [STUDY / "meta.yaml", Path(__file__), STUDY / "src/run.py", Path(brl_lifecycle.__file__),
-             Path(brl_scenarios.__file__)]
-    text = "".join(f.read_text() for f in files if f.exists()) + extra
+    files = [STUDY / "meta.yaml", Path(__file__), Path(brl_lifecycle.__file__), Path(brl_scenarios.__file__)]
+    text = "".join(f.read_text() for f in files) + extra
     return base / "brazil-006" / hashlib.sha1(text.encode()).hexdigest()[:12]
