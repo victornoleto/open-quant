@@ -5,8 +5,8 @@ prints the verdicts; `--tables` rebuilds results/tables.md from the written summ
 run with few paths and plans that writes to results_quick/ and its own cache. Windows, grid, scenarios, seeds, bars and
 the family come from meta.yaml, written before the first run. Nothing here writes to the database. Every simulated batch
 is kept under `$OQ_STUDY_CACHE` (default ~/.cache/open-quant)/brazil-006/<hash of meta, code and engine>/, so a run
-that stops resumes, and a second run only rebuilds the results. The full run takes about an hour and a half on 22
-processes (2.5 GB).
+that stops resumes, and a second run only rebuilds the results. The full run takes about 30 minutes on 22 processes
+(9 GB at the peak).
 """
 
 from __future__ import annotations
@@ -297,6 +297,23 @@ def stage1_cells(grid: list[dict], sel: dict) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
+def cells_block(run: Run, d: pd.DataFrame, scen: dict, grid: list[dict], sel: dict) -> dict:
+    """The heatmaps: the best stage-1 plan of each pair of equity shares (30+30), measured on the report seeds."""
+    out = {}
+    for c, stage in sel.items():
+        m1 = stage["stage1"].m1.to_numpy()
+        best: dict[tuple, int] = {}
+        for i, plan in enumerate(grid):
+            key = plan["equity_acc"], plan["equity_ret"]
+            if plan["acc_years"] == 30 and (key not in best or m1[i] > m1[best[key]]):
+                best[key] = i
+        plans = [grid[i] for _, i in sorted(best.items())]
+        table = measure(run, d, c, scen[c], plans, tag="-cells")
+        out[c] = [{"equity_acc": p["equity_acc"], "equity_ret": p["equity_ret"], "id": C.plan_id(p),
+                   "m1": table[C.plan_id(p)]["m1"], "m1_sd": table[C.plan_id(p)]["m1_sd"]} for p in plans]
+    return out
+
+
 def rule_medians(grid: list[dict], sel: dict) -> dict:
     rules = np.array([p["rebalance"] for p in grid])
     return {c: {r: float(np.median(s["stage1"].m1.to_numpy()[rules == r])) for r in CONFIGS["rules"]}
@@ -547,6 +564,8 @@ def build_summary(run: Run) -> tuple[dict, dict]:
     for c in CENTRALS:
         report[c] |= measure(run, d, c, scen[c], extra[c], tag="-region")
         run.log(f"region of {c}: {len(extra[c])} plans")
+    heat = cells_block(run, d, scen, grid, sel)
+    run.log("heatmap cells")
     extras = extras_block(run, d, scen, roles, extra)
     fans = fans_block(run, d, scen, roles)
     rolling, windows = rolling_block(run, d, roles)
@@ -597,7 +616,7 @@ def build_summary(run: Run) -> tuple[dict, dict]:
                       "this_study": META["n_trials"]},
          "power": power.p_pass(years=len(d) / 12, sharpe=META["power"]["expected_sharpe"], trials=fam),
          "window": list(MAIN), "data": data, "parity": parity, "bridge": bridge, "screening": screen,
-         "grid": {"distinct": distinct, "simulated": len(grid), "rule_median_m1_stage1": rule_medians(grid, sel),
+         "grid": {"distinct": distinct, "simulated": len(grid), "registered": META["n_trials"] - len(screen["table"]), "rule_median_m1_stage1": rule_medians(grid, sel),
                   "stage1_best": stage1_top, "survivors": {c: len(v["plans"]) for c, v in sel.items()}},
          "plans": {C.plan_id(p): C.plan_row(p) for p in unique(core_plans + extra["C5"] + extra["C35"])},
          "roles": ids,
@@ -613,7 +632,7 @@ def build_summary(run: Run) -> tuple[dict, dict]:
                                     "costs_region": region_stats(extras["costs"], region),
                                     "withdrawal_rate": rate_stats(extras["withdrawal_rate"], roles, region),
                                     "fixed_real": extras["fixed_real"], "paired": extras["paired"]},
-         "fans": fans, "rolling": rolling, "oos": oos, "gates": gates, "parts": parts,
+         "cells": heat, "fans": fans, "rolling": rolling, "oos": oos, "gates": gates, "parts": parts,
          "verdicts": {h: v["pass"] for h, v in V.items()}, "hypotheses": V}
     frames = {"stage2": stage2, "stage1_cells": cells, "rolling": windows, "oos": oos_table}
     return plain(s), frames
@@ -704,12 +723,11 @@ def figures(run: Run, s: dict, frames: dict) -> None:
     f1 = pd.DataFrame({k: [rep[v][ids[f"line rv {w:g}"]]["m1"] / 1000 for w in SHARES] for k, v in shown.items()}, index=pct)
     sv(charts.line(f1, title="Retirement income of the bad futures by equity share", subtitle="M1, R$ thousand a year per 1,000 reais saved a month, 30+30, the C5 champion's equity mix, fixed income and rule", y_title="R$ thousand a year", x_title="equity share, constant all life (%)", dashes=True), "fig01-equity-line")
 
-    cells = frames["stage1_cells"]
     for central, name in (("C5", "fig02-grid-c5"), ("C35", "fig03-grid-c35")):
-        t = cells[(cells.central == central) & (cells.acc_years == 30)].groupby(["equity_acc", "equity_ret"]).m1.max().unstack() / 1000
+        t = pd.DataFrame(s["cells"][central]).set_index(["equity_acc", "equity_ret"]).m1.unstack() / 1000
         t.index = [f"saving at {x:.0%}" for x in t.index]
         t.columns = [f"retired {x:.0%}" for x in t.columns]
-        sv(charts.heatmap(t, title=f"{central}: best M1 by equity share while saving and retired", subtitle="R$ thousand a year, 30+30, screening pass with 200 paths: the shape, not the level", text=t.map(lambda x: f"{x:.1f}")), name)
+        sv(charts.heatmap(t, title=f"{central}: best M1 by equity share while saving and retired", subtitle="R$ thousand a year, 30+30, 10,000 paths; the plan in each cell was picked with 200", text=t.map(lambda x: f"{x:.1f}")), name)
 
     sweep = pd.DataFrame({"best allocation with fixed income": s["sweep"]["ratios"],
                           "C5 champion (20% equity)": s["sweep"]["champion_ratios"], "break even": 1.0},

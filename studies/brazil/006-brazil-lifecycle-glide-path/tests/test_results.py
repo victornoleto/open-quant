@@ -52,7 +52,9 @@ def test_the_bars_are_the_registered_ones():
 
 def test_n_trials_family_and_ledger_are_the_registered_ones():
     assert META["n_trials"] == 89_068 == SUMMARY["n_trials"]
-    assert SUMMARY["grid"]["distinct"] == SUMMARY["grid"]["simulated"] == 89_048  # nothing left out of the grid
+    # the registration counted 89,048 life-cycle plans; validation found rules that cannot act differently
+    assert SUMMARY["grid"]["registered"] == 89_048
+    assert SUMMARY["grid"]["distinct"] == SUMMARY["grid"]["simulated"] == 74_550  # nothing left out of the grid
     assert META["family"] == SUMMARY["family"] == "brazil-lifecycle-glide-path"
     rows = META["validation"]["dsr"]["ledger_rows"]
     assert trials.family_n(META["family"], rows=rows) == 89_068 == SUMMARY["family_n"]["family_snapshot"]
@@ -75,6 +77,13 @@ def test_every_reported_m1_comes_with_its_between_seed_deviation():
     for table in SUMMARY["report"].values():
         for v in table.values():
             assert len(v["m1_seeds"]) == 5 and v["m1_sd"] >= 0
+
+
+def test_every_heatmap_cell_is_measured_on_the_report_paths():
+    for c in ("C5", "C35"):
+        cells = SUMMARY["cells"][c]
+        assert len(cells) == 6 * 7 == len({(x["equity_acc"], x["equity_ret"]) for x in cells})
+        assert all(x["m1"] > 0 and x["m1_sd"] >= 0 for x in cells)
 
 
 def test_the_figures_the_tables_and_the_csvs_exist():

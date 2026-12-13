@@ -239,10 +239,18 @@ def historical_paths(d: pd.DataFrame, months: int, *, assets=None) -> tuple:
 # ---- the grid ----------------------------------------------------------------------------------------------
 
 def canonical(plan: dict) -> dict:
-    """`plan` with a fixed `bonds_ret` where it changes no target weight: an all-equity retirement only parks the CDI
-    leftover in it, and the Selic is that parking place."""
+    """`plan` with what cannot change its outcome fixed, so two names of one plan are one plan.
+
+    An all-equity retirement only parks the CDI leftover in `bonds_ret`: the Selic is that parking place. With 0% or
+    100% equity retired the end of the accumulation has already set the equity share, so no rule moves money between
+    equity and fixed income; only R1, which also trades inside the retirement mix, can differ, and only if that mix
+    has two assets. The others become R4."""
     if plan["equity_ret"] == 1.0 and (plan["glide_years"] == 0 or plan["equity_acc"] == 1.0):
-        return {**plan, "bonds_ret": {"SELIC": 1.0}}
+        plan = {**plan, "bonds_ret": {"SELIC": 1.0}}
+    if plan["equity_ret"] in (0.0, 1.0):
+        mix = plan["equity"] if plan["equity_ret"] == 1.0 else plan.get("bonds_ret", plan["bonds_acc"])
+        if plan["rebalance"] != "R1" or len(mix) == 1:
+            plan = {**plan, "rebalance": "R4"}
     return plan
 
 

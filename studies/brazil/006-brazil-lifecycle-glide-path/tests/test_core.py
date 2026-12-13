@@ -143,11 +143,42 @@ def test_two_plans_with_one_signature_give_the_same_output():
     assert np.array_equal(x["income_real"], y["income_real"])
 
 
-def test_the_distinct_plans_are_the_registered_ones():
-    rvs = {f"m{i}": {f"A{i}": 1.0} for i in range(9)}
+def test_the_distinct_plans_of_the_registered_grid():
+    """Eight one-asset mixes and one two-asset mix, the shape the screening selected. The registration counted 89,048:
+    it kept apart rules that cannot act differently."""
+    rvs = {f"m{i}": {f"A{i}": 1.0} for i in range(8)} | {"two": {"B": 0.45, "C": 0.55}}
     plans = C.plan_grid(rvs)
-    assert len(plans) == 89_048 == C.META["n_trials"] - 20
+    assert len(plans) == 74_550
     assert {q["acc_years"] for q in plans} == {20, 30}
+
+
+MIXED = {"SELIC": 0.5, "IMAB5": 0.5}
+
+
+@pytest.mark.parametrize(("case", "distinct"), [
+    (dict(equity_ret=0.0), 1),                                        # nothing left to rebalance
+    (dict(equity_ret=0.0, bonds_ret=MIXED), 2),                       # R1 alone trades inside the fixed income
+    (dict(equity_acc=1.0, equity_ret=1.0), 1),
+    (dict(equity_acc=1.0, equity_ret=1.0, equity=STACK), 2),          # R1 alone trades inside the equity mix
+    (dict(equity_ret=0.2), 4),
+])
+def test_rules_that_cannot_act_differently_are_one_plan(case, distinct):
+    plans = [p(rebalance=rule, **case) for rule in C.CONFIGS["rules"]]
+    assert len({C.signature(q, NAMES) for q in plans}) == distinct
+
+
+@pytest.mark.parametrize("case", [dict(equity_ret=0.0, glide_years=10), dict(equity_ret=0.0, bonds_ret=MIXED),
+                                  dict(equity_acc=1.0, equity_ret=1.0), dict(equity_acc=1.0, equity_ret=1.0, equity=STACK)])
+def test_the_engine_agrees_that_the_merged_rules_are_one_plan(case):
+    base = dict(equity=SP, bonds_acc={"IMAB": 1.0}, bonds_ret={"IMAB": 1.0}, equity_acc=0.4, glide_years=0,
+                acc_years=30)
+    raw_plans = [{**base, **case, "rebalance": rule} for rule in C.CONFIGS["rules"]]
+    R, cdi, ipca, names = engine_paths()
+    out = brl_lifecycle.simulate(R, cdi, ipca, names, raw_plans, C.PARAMS)["income_real"]
+    out = out.reshape(-1, len(raw_plans), R.shape[1])
+    for i, q in enumerate(raw_plans):
+        same = next(j for j, rule in enumerate(C.CONFIGS["rules"]) if rule == C.canonical(q)["rebalance"])
+        assert out[:, i] == pytest.approx(out[:, same], rel=1e-5)
 
 
 def test_comparators_and_allocations():
