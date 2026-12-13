@@ -21,6 +21,10 @@ A plan is a plain dict:
     equity, bonds_acc, bonds_ret   {asset: weight}; equity is foreign, bonds are domestic; bonds_ret = bonds_acc
     equity_acc, equity_ret         equity target while accumulating / retired; equity_ret = equity_acc
     glide_years (0)                years over which the target moves before retirement
+    equity_path                    equity target of each month, (months,) or (months, paths); replaces equity_acc,
+                                   equity_ret and glide_years. The contribution, the retirement rule and the initial
+                                   amount of month t use row t; the yearly rebalance uses row t+1, the next year's
+    acc_rebalance ("both")         yearly rebalance while accumulating: "both" ways or "one_way" (equity->bonds only)
     rebalance                      retirement rule: R1 yearly both ways, R2 yearly equity->bonds only,
                                    R3 band both ways, R4 band equity->bonds only
     acc_years, ret_years (30)
@@ -37,9 +41,10 @@ import numpy as np
 
 RULES = ("R1", "R2", "R3", "R4")
 WITHDRAWALS = ("percent", "fixed_real")
+ACC_REBALANCES = ("both", "one_way")
 _REQUIRED_PLAN = ("equity", "bonds_acc", "equity_acc", "rebalance", "acc_years")
 _PLAN_KEYS = (*_REQUIRED_PLAN, "bonds_ret", "equity_ret", "glide_years", "ret_years", "withdrawal_rate",
-              "withdrawal")
+              "withdrawal", "equity_path", "acc_rebalance")
 _REQUIRED_PARAMS = ("initial", "monthly", "tax_rate", "cdi_tax", "fx_cost_out", "fx_cost_in", "band", "domestic")
 _PARAM_KEYS = (*_REQUIRED_PARAMS, "single_tax_pool", "bond_loss_offset", "reinvest_cdi_leftover")
 
@@ -48,18 +53,29 @@ def _plan(plan: dict) -> dict:
     """`plan` with the defaults filled in, after checking everything that does not depend on the assets."""
     if unknown := sorted(set(plan) - set(_PLAN_KEYS)):
         raise ValueError(f"unknown plan key(s) {unknown}; known keys are {list(_PLAN_KEYS)}")
-    if missing := [k for k in _REQUIRED_PLAN if k not in plan]:
+    has_path = "equity_path" in plan
+    required = [k for k in _REQUIRED_PLAN if not (has_path and k == "equity_acc")]
+    if missing := [k for k in required if k not in plan]:
         raise ValueError(f"missing plan key(s) {missing}")
-    p = {"bonds_ret": plan["bonds_acc"], "equity_ret": plan["equity_acc"], "glide_years": 0, "ret_years": 30,
-         "withdrawal_rate": 0.04, "withdrawal": "percent", **plan}
+    if has_path and (both := [k for k in ("equity_acc", "equity_ret") if k in plan]):
+        raise ValueError(f"equity_path replaces {both}: drop them")
+    p = {"bonds_ret": plan["bonds_acc"], "glide_years": 0, "ret_years": 30, "withdrawal_rate": 0.04,
+         "withdrawal": "percent", "acc_rebalance": "both", **plan}
+    if not has_path:
+        p.setdefault("equity_ret", p["equity_acc"])
     A, Y = p["acc_years"], p["ret_years"]
     if A < 0 or Y < 0 or A + Y == 0:
         raise ValueError(f"horizon needs acc_years >= 0, ret_years >= 0 and at least one year, got {A} + {Y}")
     if not 0 <= p["glide_years"] <= A:
         raise ValueError(f"glide_years must be between 0 and acc_years ({A}), got {p['glide_years']}")
-    for key in ("equity_acc", "equity_ret"):
-        if not 0 <= p[key] <= 1:
-            raise ValueError(f"{key} must be between 0 and 1, got {p[key]}")
+    if has_path:
+        p["equity_path"] = _check_path(p["equity_path"], 12 * (A + Y))
+        if p["glide_years"]:
+            raise ValueError(f"equity_path is the glide path: glide_years must be 0, got {p['glide_years']}")
+    else:
+        for key in ("equity_acc", "equity_ret"):
+            if not 0 <= p[key] <= 1:
+                raise ValueError(f"{key} must be between 0 and 1, got {p[key]}")
     for key in ("equity", "bonds_acc", "bonds_ret"):
         if abs(sum(p[key].values()) - 1) > 1e-9:
             raise ValueError(f"the weights of {key} must sum to 1, got {p[key]}")
@@ -67,7 +83,23 @@ def _plan(plan: dict) -> dict:
         raise ValueError(f"rebalance must be one of {list(RULES)}, got {p['rebalance']!r}")
     if p["withdrawal"] not in WITHDRAWALS:
         raise ValueError(f"withdrawal must be one of {list(WITHDRAWALS)}, got {p['withdrawal']!r}")
+    if p["acc_rebalance"] not in ACC_REBALANCES:
+        raise ValueError(f"acc_rebalance must be one of {list(ACC_REBALANCES)}, got {p['acc_rebalance']!r}")
     return p
+
+
+def _check_path(path, months: int) -> np.ndarray:
+    """`path` as a (months, columns) array of equity targets."""
+    x = np.asarray(path, float)
+    if x.ndim == 1:
+        x = x[:, None]
+    if x.ndim != 2:
+        raise ValueError(f"equity_path must be (months,) or (months, paths), got shape {x.shape}")
+    if len(x) < months:
+        raise ValueError(f"equity_path needs at least {months} months, got {len(x)}")
+    if not ((x >= 0) & (x <= 1)).all():
+        raise ValueError("equity_path values must be between 0 and 1")
+    return x
 
 
 def _mix_label(mix: dict) -> str:
@@ -79,10 +111,13 @@ def _mix_label(mix: dict) -> str:
 def label(plan: dict) -> str:
     """One-line name of a plan."""
     p = _plan(plan)
-    text = (f"{_mix_label(p['equity'])} | {_mix_label(p['bonds_acc'])}->{_mix_label(p['bonds_ret'])} | "
-            f"{p['equity_acc'] * 100:.0f}->{p['equity_ret'] * 100:.0f}/{p['glide_years']}y | {p['rebalance']} | "
-            f"{p['acc_years']}+{p['ret_years']}")
-    return text if p["withdrawal"] == "percent" else f"{text} | {p['withdrawal']}"
+    mixes = f"{_mix_label(p['equity'])} | {_mix_label(p['bonds_acc'])}->{_mix_label(p['bonds_ret'])}"
+    target = "" if "equity_path" in p else (f" | {p['equity_acc'] * 100:.0f}->{p['equity_ret'] * 100:.0f}/"
+                                            f"{p['glide_years']}y")
+    text = f"{mixes}{target} | {p['rebalance']} | {p['acc_years']}+{p['ret_years']}"
+    if p["withdrawal"] != "percent":
+        text = f"{text} | {p['withdrawal']}"
+    return f"{text} | path" if "equity_path" in p else text
 
 
 def _phase(p: dict, year: int) -> float:
@@ -96,25 +131,38 @@ def _phase(p: dict, year: int) -> float:
 
 
 def _equity_in_year(p: dict, year: int) -> float:
+    if "equity_path" in p:  # placeholder: `simulate` takes the target of each month from the path
+        return 0.0
     return p["equity_acc"] + (p["equity_ret"] - p["equity_acc"]) * _phase(p, year)
 
 
-def equity_target(plan: dict, month: int) -> float:
-    """Equity target weight of `plan` in month `month` of the path."""
-    return _equity_in_year(_plan(plan), month // 12)
+def equity_target(plan: dict, month: int) -> float | np.ndarray:
+    """Equity target weight of `plan` in month `month` of the path (one per path with a two-dimensional
+    `equity_path`)."""
+    p = _plan(plan)
+    if "equity_path" not in p:
+        return _equity_in_year(p, month // 12)
+    row = p["equity_path"][month]
+    return float(row[0]) if len(row) == 1 else row
+
+
+def _sides(p: dict, year: int, names: list[str]) -> tuple[np.ndarray, np.ndarray]:
+    """Weight per asset inside the equity side and inside the bond side in `year`."""
+    f = _phase(p, year)
+    equity, bonds = np.zeros(len(names)), np.zeros(len(names))
+    for n, x in p["equity"].items():
+        equity[names.index(n)] += x
+    for mix, k in ((p["bonds_acc"], 1 - f), (p["bonds_ret"], f)):
+        for n, x in mix.items():
+            bonds[names.index(n)] += k * x
+    return equity, bonds
 
 
 def _weights(p: dict, year: int, names: list[str]) -> np.ndarray:
     """Target weight per asset in `year`."""
-    f = _phase(p, year)
-    equity = _equity_in_year(p, year)
-    w = np.zeros(len(names))
-    for n, x in p["equity"].items():
-        w[names.index(n)] += equity * x
-    for mix, k in ((p["bonds_acc"], 1 - f), (p["bonds_ret"], f)):
-        for n, x in mix.items():
-            w[names.index(n)] += (1 - equity) * k * x
-    return w
+    share = _equity_in_year(p, year)
+    equity, bonds = _sides(p, year, names)
+    return share * equity + (1 - share) * bonds
 
 
 class _Book:
@@ -299,6 +347,8 @@ def _check_inputs(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: list[
     if T < 12 * sum(horizon):
         raise ValueError(f"the paths have {T} months and the horizon needs {12 * sum(horizon)} months")
     for p in plans:
+        if "equity_path" in p and p["equity_path"].shape[1] not in (1, S):
+            raise ValueError(f"equity_path has {p['equity_path'].shape[1]} columns for {S} paths")
         for key in ("equity", "bonds_acc", "bonds_ret"):
             if missing := [n for n in p[key] if n not in names]:
                 raise ValueError(f"{key} asset(s) {missing} not in names {names}")
@@ -338,6 +388,19 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
     # weights (P, K) per year and deflator (H, S), expanded to N rows only in the month they are used
     Wp = {y: np.array([_weights(p, y, names) for p in plans], dtype) for y in range(A + Y + 1)}
     W = _Lazy(lambda y: np.repeat(Wp[y], S, axis=0))
+    pathed = [i for i, p in enumerate(plans) if "equity_path" in p]
+
+    def month_weights(t: int, year: int) -> np.ndarray:
+        """Weights (N, K) of month `t` with the bond mix of `year`."""
+        if not pathed:
+            return W[year]
+        w = W[year].copy()
+        for i in pathed:
+            path = plans[i]["equity_path"]
+            share = path[min(t, len(path) - 1)][:, None]
+            equity, bonds = _sides(plans[i], year, names)
+            w[i * S:(i + 1) * S] = share * equity + (1 - share) * bonds
+        return w
     defl = np.cumprod(1 + ipca[:H].astype(np.float64), axis=0).astype(dtype)
     deflN = _Lazy(lambda t: np.tile(defl[t], P))
     out = {"wealth_at_retirement_real": np.zeros(N, dtype), "income_real": np.zeros((Y, N), dtype),
@@ -351,12 +414,13 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
     if keep_weights:
         out["weights"] = np.empty((H, N, K), dtype)
     if A == 0:
-        _invest(book, np.full(N, params["initial"], dtype), W[0], smart=False)
+        _invest(book, np.full(N, params["initial"], dtype), month_weights(0, 0), smart=False)
         out["wealth_at_retirement_real"][:] = book.liq()
 
     rule = np.repeat(np.array([p["rebalance"] for p in plans]), S)
     fixed = np.repeat(np.array([p["withdrawal"] == "fixed_real" for p in plans]), S)
     wr = np.repeat(np.array([p["withdrawal_rate"] for p in plans], dtype), S)
+    acc_one = np.repeat(np.array([p["acc_rebalance"] == "one_way" for p in plans]), S)
     two_way_jan, one_way_jan = rule == "R1", rule == "R2"
     band_two, band_one = rule == "R3", rule == "R4"
     cdi_tax = sorted(params["cdi_tax"])
@@ -392,9 +456,9 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
             cash = np.full(N, params["monthly"], dtype) * (deflN[t - 1] if t > 0 else 1)
             if t == 0:
                 cash = cash + params["initial"]
-            _invest(book, cash, W[year], smart=t > 0)
+            _invest(book, cash, month_weights(t, year), smart=t > 0)
         elif t % 12 == 0:  # January of retirement
-            wy = W[year]
+            wy = month_weights(t, year)
             back = close_account()
             if back.any():
                 bonds = np.where(book.is_ext, 0, wy)
@@ -416,7 +480,10 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
             _one_way(book, wy, one_way_jan)
         book.val *= 1 + np.tile(R[t], (P, 1)).astype(dtype)
         if t < 12 * A and (t + 1) % 12 == 0:
-            _rebalance(book, W[year + 1], np.ones(N, bool))
+            next_w = month_weights(t + 1, year + 1)
+            _rebalance(book, next_w, ~acc_one)
+            if acc_one.any():
+                _one_way(book, next_w, acc_one)
         if t >= 12 * A:  # end of a retired month: the account earns, pays 1/12, and the band is checked
             growth *= 1 + np.tile(cdi[t].astype(dtype), P)
             m = t % 12 + 1
@@ -426,7 +493,7 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
             principal = np.maximum(principal - red, 0)
             cdi_paid += tx
             out["income_real"][year - A] += (w_gross - tx) / deflN[t]
-            wy = W[year]
+            wy = month_weights(t, year)
             tot = book.val.sum(1)
             equity = np.divide(book.val[:, book.is_ext].sum(1), tot, out=np.zeros_like(tot), where=tot > 0)
             target = wy[:, book.is_ext].sum(1)

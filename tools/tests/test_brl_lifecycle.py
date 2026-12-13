@@ -380,3 +380,85 @@ def test_rejects_bad_params(change, message):
 
 def test_rejects_missing_params():
     check("missing params key", params={"initial": 0.0})
+
+
+# --- a monthly equity target per path, one-way rebalance while accumulating --------------------------------------
+
+def path_plan(path, **kw):
+    return {"equity": {"B": 1.0}, "bonds_acc": {"A": 1.0}, "rebalance": "R4", "acc_years": 1, "ret_years": 0,
+            "equity_path": path, **kw}
+
+
+def test_constant_equity_path_is_the_constant_target():
+    R = np.random.default_rng(5).normal(0.008, 0.05, (36, 4, 2))
+    horizon = {"acc_years": 2, "ret_years": 1}
+    fixed = run(R, [plan(equity_acc=0.4, rebalance="R4", **horizon)], PARAMS, cdi=0.008, ipca=0.004,
+                keep_paths=True)
+    path = run(R, [path_plan(np.full(36, 0.4), **horizon)], PARAMS, cdi=0.008, ipca=0.004, keep_paths=True)
+    for key in ("gross_wealth", "net_wealth", "income_real", "final_real", "tax_accumulation", "fx_cost"):
+        assert (path[key] == fixed[key]).all(), key
+    assert path["labels"][0].endswith("| path") and "->0/" not in path["labels"][0]
+
+
+def test_contribution_goes_to_the_side_below_the_path_target_without_selling():
+    path = np.r_[np.full(6, 0.6), np.full(6, 0.2)]
+    out = run([[0.0, 0.0]] * 12, [path_plan(path)], NOFX, keep_paths=True)
+    b = b_value(out)
+    assert b[5] == pytest.approx(3600)
+    assert b[6] == pytest.approx(3600) and out["weights"][6, 0] == pytest.approx([3400 / 7000, 3600 / 7000])
+    assert out["tax_accumulation"][0] == 0
+
+
+def test_one_way_never_sells_bonds_and_trims_equity_at_the_year_end():
+    params = {**NOFX, "initial": 10000.0, "monthly": 0.0, "single_tax_pool": True}
+    up = [[0.0, 0.0]] * 11 + [[1.0, 0.0]] + [[0.0, 0.0]] * 12  # bonds double: a two-way rebalance would sell them
+    both = run(up, [plan(acc_years=2)], params, keep_paths=True)
+    one = run(up, [plan(acc_years=2, acc_rebalance="one_way")], params, keep_paths=True)
+    assert both["tax_accumulation"][0] > 0 and one["tax_accumulation"][0] == 0
+    assert one["gross_wealth"][-1, 0] == pytest.approx(15000)
+    down = [[0.0, 0.0]] * 11 + [[0.0, 1.0]]  # equity doubles: sell 2500 of B, gain 1250, tax 187.50
+    out = run(down, [plan(acc_rebalance="one_way")], params, keep_paths=True)
+    assert out["tax_accumulation"][0] == pytest.approx(187.5)
+    assert out["weights"][-1, 0] == pytest.approx([7312.5 / 14812.5, 7500 / 14812.5])  # the tax leaves the bond side
+
+
+def test_year_end_rebalance_uses_the_next_month_of_the_path():
+    params = {**NOFX, "initial": 10000.0, "monthly": 0.0}
+    path = np.r_[np.full(12, 0.5), np.full(12, 0.2)]
+    out = run([[0.0, 0.0]] * 24, [path_plan(path, acc_years=2, acc_rebalance="one_way")], params, keep_paths=True)
+    assert out["weights"][11, 0] == pytest.approx([0.8, 0.2])
+
+
+def test_each_path_follows_its_own_target():
+    path = np.stack([np.full(12, 0.2), np.full(12, 0.8)], axis=1)
+    out = run(np.zeros((12, 2, 2)), [path_plan(path), plan(equity_acc=0.5)], NOFX, keep_paths=True)
+    assert out["weights"][-1, :, 1] == pytest.approx([0.2, 0.8, 0.5, 0.5])
+    one = run(np.zeros((12, 2, 2)), [path_plan(np.full(12, 0.3))], NOFX, keep_paths=True)
+    assert one["weights"][-1, :, 1] == pytest.approx([0.3, 0.3])
+
+
+def test_retirement_band_uses_the_target_of_the_month():
+    path = np.r_[np.full(6, 0.5), np.full(6, 0.3)]
+    p = path_plan(path, acc_years=0, ret_years=1, withdrawal_rate=0.0)
+    out = run([[0.0, 0.0]] * 12, [p], RET, keep_paths=True)
+    b = b_value(out)
+    assert b[5] == pytest.approx(5000) and b[6] == pytest.approx(3000)
+
+
+def test_equity_target_reads_the_path():
+    path = np.linspace(0.2, 0.6, 12)
+    assert bl.equity_target(path_plan(path), 3) == pytest.approx(path[3])
+
+
+@pytest.mark.parametrize(("change", "message"), [
+    ({"equity_path": np.full(11, 0.5)}, "at least 12 months"),
+    ({"equity_path": np.full((12, 1, 1), 0.5)}, "months, paths"),
+    ({"equity_path": np.full((12, 3), 0.5)}, "columns"),
+    ({"equity_path": np.full(12, 1.1)}, "between 0 and 1"),
+    ({"equity_path": np.full(12, np.nan)}, "between 0 and 1"),
+    ({"glide_years": 1}, "glide_years"),
+    ({"equity_acc": 0.5}, "replaces"),
+    ({"acc_rebalance": "never"}, "acc_rebalance"),
+])
+def test_rejects_bad_equity_paths(change, message):
+    check(message, plans=[path_plan(np.full(12, 0.5)) | change])
