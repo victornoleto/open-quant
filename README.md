@@ -38,9 +38,11 @@ One module per tool, each with a `run(body)`, grouped in packages of `tools/src/
   `mc_optimizer`
 - **retirement**: `montecarlo`, `lifecycle`, `withdrawal_policies`, `swr_calculator`, `sequence_risk`, `regimes`,
   `dynamic_withdrawal`, `dynamic_allocation_goal`, `retirement_savings`
-  Two libraries without a `run(body)`, called by studies: `brl_lifecycle` (monthly life-cycle engine in BRL: glide
-  path or a monthly equity target per path, rules R1-R4, one-way yearly rebalance while accumulating, two tax compartments, FX costs, percent or fixed real withdrawal) and `brl_scenarios` (block
-  bootstrap with common indices and means shifted by assumption)
+  Libraries without a `run(body)`, called by studies: `brl_lifecycle` (monthly life-cycle engine in BRL: glide path
+  or a monthly equity target per path, rules R1-R4, one-way yearly rebalance while accumulating, two tax compartments,
+  FX costs, percent or fixed real withdrawal), `brl_scenarios` (block bootstrap with common indices and means shifted
+  by assumption) and `brl_series` (their monthly inputs: index splices with a proxy flag per month, fees, withholding,
+  the RSST synthetic)
 - **letf**: `letf_analysis`, `letf_slippage`, `letf_calculator`
 - **calculators**: `calculators`, `fund_portfolio`, `investment_fee`, `tvm`, `bond_etf`
 - **valuation**: `sp500_market`, `sp500_fair_value`, `value_investing`
