@@ -57,7 +57,13 @@ Options, all off by default (with none of them the numbers are those of the plai
   session joins the next one (several add up); one after the last session raises. The cash arrives at the start of its
   session and forces a rebalance like `schedule` does (at that close, or at the next open with `exec="next_open"`), so
   it is bought at the average cost of that order, in reais with `fx`, and taxed with the rest. With `whole_shares` the
-  cash piles up until a share fits. `SimRun.contributions` is the flow per session (zero outside).
+  cash piles up until a share fits. `SimRun.contributions` is the flow per session (zero outside);
+- `contribution_mode="shortfall"` (default `"rebalance"`, the behaviour above): a deposit does not force a rebalance. At
+  that session's execution price its cash buys toward the active target, each ticker by how far it is below its target
+  value after the money comes in (`gap × min(1, cash / Σ gap)`), what is left by the target weights, with the fees inside
+  the deposit and no sale. The `threshold` band is then checked as usual. A session that trades anyway (target change,
+  `schedule`, first purchase) rebalances instead, and with `next_open` a deposit on the first session waits for the
+  first order.
 
 `Book` is the share ledger of one account (shares, average cost, cash, realized result per year); `_run` drives one, and
 `oq_tools.tactical.core_sleeve` runs two of them in a single account.
@@ -73,6 +79,7 @@ import pandas as pd
 
 EXECUTIONS = ("close", "next_open")
 REBALANCES = ("on_change", "threshold")
+CONTRIBUTION_MODES = ("rebalance", "shortfall")
 COMMISSION_KEYS = {"per_share", "min", "max_pct"}
 # IBKR Pro US stocks/ETFs, as in the legacy backtester; check the broker's page before citing.
 IBKR_FIXED = {"per_share": 0.005, "min": 1.00, "max_pct": 0.01}
@@ -197,6 +204,30 @@ class Book:
             traded = True
         return traded
 
+    def buy_shortfall(self, day: int, tgt: np.ndarray, px: np.ndarray, mark: np.ndarray, budget: float) -> bool:
+        """Spends at most `budget` of the cash buying what is below the weights `tgt`, the rest of it by `tgt`; never
+        sells (`contribution_mode="shortfall"`). Returns whether any order was placed."""
+        px_ok = np.isfinite(px) & (px > 0)
+        val = self.sh * np.where(px_ok, px, mark)
+        budget = min(budget, self.cash)
+        gap = np.maximum(tgt * (self.cash + val.sum()) - val, 0.0)
+        fill = gap * min(1.0, budget / gap.sum()) if gap.sum() > 0 else gap
+        alloc = fill + (budget - fill.sum()) * tgt
+        traded = False
+        for j in np.where((alloc > 1e-8) & px_ok)[0]:
+            unit = px[j] * (1 + self.cost)
+            q = alloc[j] / unit
+            cm = self.order_fee(q, px[j])
+            if cm:
+                q = max(alloc[j] - cm, 0.0) / unit
+            if self.whole:
+                q = np.floor(q + 1e-9)
+            if q * px[j] < 1e-8:
+                continue
+            self.buy(day, j, q, px[j])
+            traded = True
+        return traded
+
     def _trade_whole(self, day: int, tv: np.ndarray, px: np.ndarray, px_ok: np.ndarray) -> bool:
         """Trades to the target values `tv` in whole shares: sells first, then buys without passing the cash."""
         delta = np.where(px_ok, np.floor(tv / np.where(px_ok, px, 1.0) + 1e-9), self.sh) - self.sh
@@ -249,7 +280,7 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
          cost: float, rebalance: str, threshold: float, tax_rate: float, initial: float, min_change: float,
          carry_loss: bool, schedule: np.ndarray | None, mtm_idx: list[int], fx: np.ndarray | None,
          commission: dict | None, whole: bool, div: np.ndarray | None, div_tax: float,
-         contrib: np.ndarray | None = None) -> SimRun:
+         contrib: np.ndarray | None = None, shortfall: bool = False) -> SimRun:
     n, k = W.shape
     years = dates.year.to_numpy()
     Cv0 = np.nan_to_num(pd.DataFrame(C).ffill().to_numpy()) if np.isnan(C).any() else C  # last valid close
@@ -303,6 +334,7 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
         deposit = contrib is not None and contrib[i] > 0
         if deposit:
             book.cash += contrib[i]
+        forced = deposit and not shortfall
         if i > 0 and years[i] != years[i - 1]:
             y = int(years[i - 1])
             for j in mtm_idx:    # marked to market: the year's gain is realised at its last close, no order and no fee
@@ -315,19 +347,21 @@ def _run(W: np.ndarray, O: np.ndarray, C: np.ndarray, dates: pd.DatetimeIndex, t
         if exec_mode == "next_open":
             tgt, do = pending if pending is not None else (None, False)
         else:
-            tgt, do = W[i], mark(i) or bool(schedule is not None and schedule[i]) or deposit
+            tgt, do = W[i], mark(i) or bool(schedule is not None and schedule[i]) or forced
         if tgt is not None:
-            band = False
+            band = bought = False
+            if shortfall and deposit and not do:
+                bought = book.buy_shortfall(i, tgt, EX[i], Cv0[i], contrib[i])
             if not do and rebalance == "threshold" and k:
                 val = book.sh * EX0[i]
                 eq = book.cash + val.sum()
                 band = do = bool(eq > 0 and np.abs(val / eq - tgt).max() > threshold)
-            if do and book.rebalance_to(i, tgt, EX[i], Cv0[i]):
-                trade_days += 1
-                if band:
-                    last = tgt
+            traded = do and book.rebalance_to(i, tgt, EX[i], Cv0[i])
+            if traded and band:
+                last = tgt
+            trade_days += bool(traded or bought)
         if exec_mode == "next_open":
-            pending = (W[i], mark(i) or bool(schedule is not None and schedule[i]) or deposit)
+            pending = (W[i], mark(i) or bool(schedule is not None and schedule[i]) or forced)
         EQ[i] = book.cash + (book.sh * Cv0[i]).sum()
         H[i] = book.sh * Cv0[i] / EQ[i] if EQ[i] > 0 else 0.0
 
@@ -375,15 +409,18 @@ def simulate(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, *
              min_change: float = 0.05, tax_rate: float = 0.0, carry_loss: bool = False, schedule=None,
              initial: float = 10_000.0, mtm: Sequence[str] = (), fx: pd.Series | None = None,
              commission: dict | None = None, whole_shares: bool = False, dividends: pd.DataFrame | None = None,
-             dividend_tax: float = 0.0, contributions: pd.Series | None = None) -> SimResult:
+             dividend_tax: float = 0.0, contributions: pd.Series | None = None,
+             contribution_mode: str = "rebalance") -> SimResult:
     """Simulates the target `weights` (dates × tickers, rows adding up to at most 1) over `opens`/`closes` (same
     tickers, adjusted prices) between `start` and `end`. `cost` and `tax_rate` are fractions (0.0005 = 5 bps). `mtm`
     names the tickers taxed marked to market (futures, options). `fx`, `commission`, `whole_shares`, `dividends` and
-    `dividend_tax`, `contributions` are described in the module docstring; `fx` is aligned to the sessions (the last rate up to each
-    one) and must be positive across them."""
+    `dividend_tax`, `contributions` and `contribution_mode` are described in the module docstring; `fx` is aligned to the
+    sessions (the last rate up to each one) and must be positive across them."""
     if exec not in EXECUTIONS or rebalance not in REBALANCES:
         raise ValueError(f"exec must be one of {EXECUTIONS} and rebalance one of {REBALANCES}: got {exec!r} and "
                          f"{rebalance!r}")
+    if contribution_mode not in CONTRIBUTION_MODES:
+        raise ValueError(f"contribution_mode must be one of {CONTRIBUTION_MODES}: got {contribution_mode!r}")
     if commission and not set(commission) <= COMMISSION_KEYS:
         raise ValueError(f"commission keys must be among {sorted(COMMISSION_KEYS)}: got {sorted(commission)}")
     if not 0 <= dividend_tax <= 1:
@@ -409,7 +446,7 @@ def simulate(weights: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, *
               min_change=min_change, carry_loss=carry_loss,
               schedule=None if schedule is None else idx.isin(pd.DatetimeIndex(schedule)),
               mtm_idx=[tickers.index(t) for t in mtm if t in tickers], fx=rates, commission=commission,
-              whole=whole_shares, div_tax=dividend_tax, contrib=deposits,
+              whole=whole_shares, div_tax=dividend_tax, contrib=deposits, shortfall=contribution_mode == "shortfall",
               div=None if dividends is None else dividends.reindex(index=idx, columns=tickers).fillna(0.0).to_numpy(float))
     args = (Wn, On, Cn, idx, tickers)
     gross = _run(*args, tax_rate=0.0, **kw)

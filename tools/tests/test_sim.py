@@ -527,3 +527,120 @@ def test_contributions_are_checked():
         simulate(w, c, c, contributions=pd.Series([-1.0], index=[c.index[1]]))
     with pytest.raises(ValueError, match="after the last session"):
         simulate(w, c, c, contributions=pd.Series([1.0], index=[c.index[-1] + pd.Timedelta(days=5)]))
+
+
+# --- contribution_mode="shortfall" --------------------------------------------------------------------------------------
+
+
+def two(a, b=None):
+    """A two-asset price frame: A follows `a`, B stays at 100 unless given."""
+    return frame(list(zip(a, b or [100] * len(a))), cols=("A", "B"))
+
+
+def half(n):
+    return frame([[0.5, 0.5]] * n, cols=("A", "B"))
+
+
+def deposit(prices, *days, amount=1_000.0):
+    return pd.Series([amount] * len(days), index=[prices.index[d] for d in days])
+
+
+def shortfall(w, o, c, contrib, **kw):
+    kw.setdefault("exec", "close")
+    return simulate(w, o, c, contributions=contrib, contribution_mode="shortfall", **kw).gross
+
+
+def test_the_default_contribution_mode_is_the_full_rebalance():
+    c = two([100, 100, 160, 130, 90], [100, 90, 80, 100, 110])
+    kw = dict(exec="close", cost=0.001, rebalance="threshold", threshold=0.05, tax_rate=0.15, contributions=deposit(c, 2, 4))
+    plain, named = simulate(half(5), c, c, **kw).net, simulate(half(5), c, c, contribution_mode="rebalance", **kw).net
+    assert (plain.equity == named.equity).all() and plain.ledger.equals(named.ledger)
+    assert "SELL" in set(plain.ledger.side[plain.ledger.date == c.index[2]])
+
+
+def test_a_shortfall_deposit_never_sells_and_fills_only_what_is_below_target():
+    # A doubles: 10,000 in A, 5,000 in B; with 1,000 more, the target is 8,000 each, B is 3,000 short and takes it all
+    c = two([100, 100, 200])
+    r = shortfall(half(3), c, c, deposit(c, 2))
+    day = r.ledger[r.ledger.date == c.index[2]]
+    assert day.side.tolist() == ["BUY"] and day.ticker.tolist() == ["B"] and day.value.iloc[0] == pytest.approx(1_000)
+    assert r.weights.loc[c.index[2], "A"] == pytest.approx(10_000 / 16_000) and r.trade_days == 2
+
+
+def test_the_leftover_of_a_shortfall_deposit_is_split_by_the_target():
+    # A at 102: 5,100 and 5,000 held; 1,000 more make 11,100, 5,550 each: gaps 450 and 550, both filled
+    c = two([100, 102])
+    r = shortfall(half(2), c, c, deposit(c, 1))
+    assert r.ledger[r.ledger.date == c.index[1]].value.tolist() == pytest.approx([450, 550])
+    # the target keeps 20% in cash: gaps 0.4 x 11,100 - 5,000... the money above the gaps goes by the weights
+    w = frame([[0.4, 0.4]] * 2, cols=("A", "B"))
+    r = shortfall(w, c, c, deposit(c, 1, amount=10_000.0))
+    eq = 4_000 * 1.02 + 4_000 + 2_000 + 10_000
+    gap = [0.4 * eq - 4_080, 0.4 * eq - 4_000]
+    left = 10_000 - sum(gap)
+    assert r.ledger[r.ledger.date == c.index[1]].value.tolist() == pytest.approx([gap[0] + 0.4 * left, gap[1] + 0.4 * left])
+
+
+def test_the_fees_of_a_shortfall_deposit_fit_in_the_deposit():
+    c = two([100, 100])
+    r = shortfall(half(2), c, c, deposit(c, 1), cost=0.01)
+    day = r.ledger[r.ledger.date == c.index[1]]
+    assert (day.value + day.fee).sum() == pytest.approx(1_000)
+    cash = r.weights["CASH"] * r.equity
+    assert cash.iloc[1] == pytest.approx(cash.iloc[0])   # the deposit is spent in full, the fee included
+    cm = {"min": 1.0}
+    r = shortfall(half(2), c, c, deposit(c, 1), commission=cm)
+    day = r.ledger[r.ledger.date == c.index[1]]
+    assert day.value.tolist() == pytest.approx([499, 499]) and r.commissions == pytest.approx(4.0)
+    # a deposit smaller than the minimum commission buys nothing and stays in cash
+    r = shortfall(half(2), c, c, deposit(c, 1, amount=0.5), commission=cm)
+    assert (r.ledger.date == c.index[0]).all() and r.equity.iloc[-1] == pytest.approx(10_000 - 2 + 0.5)
+
+
+def test_the_band_still_sells_after_a_shortfall_deposit():
+    # A triples: 15,000 and 5,000; the 1,000 go to B, A is still at 71%: the band trades back to 50/50
+    c = two([100, 300])
+    r = shortfall(half(2), c, c, deposit(c, 1), rebalance="threshold", threshold=0.05)
+    day = r.ledger[r.ledger.date == c.index[1]]
+    assert day.side.tolist() == ["BUY", "SELL", "BUY"] and r.weights.iloc[-1].tolist() == pytest.approx([0.5, 0.5, 0.0])
+    assert r.trade_days == 2
+
+
+def test_a_shortfall_deposit_waits_for_a_target_with_next_open():
+    c = two([100, 100, 100])
+    r = shortfall(half(3), c, c, deposit(c, 0, 2), exec="next_open", initial=0.0)
+    assert r.ledger.date.tolist() == [c.index[1]] * 2 + [c.index[2]] * 2
+    assert r.ledger.value.tolist() == pytest.approx([500, 500, 500, 500])
+
+
+def test_a_shortfall_deposit_skips_a_ticker_without_a_price():
+    c = two([100, np.nan, 100])
+    r = shortfall(half(3), c, c, deposit(c, 1))
+    assert r.ledger[r.ledger.date == c.index[1]].ticker.tolist() == ["B"]
+    assert r.weights["CASH"].iloc[1] == pytest.approx(500 / 11_000)
+
+
+def test_a_shortfall_deposit_buys_whole_shares():
+    # 600 buys 1 A (300) and 3 B (100); with 1,000 more each target is 800: A is 500 short (1 share), B too (5 shares)
+    c = two([300, 300])
+    r = shortfall(half(2), c, c, deposit(c, 1), whole_shares=True, initial=600.0)
+    assert r.ledger[r.ledger.date == c.index[1]].qty.tolist() == [1.0, 5.0]
+    # with a commission of 1 the 500 of A still buy one share and the 500 of B only four
+    r = shortfall(half(2), c, c, deposit(c, 1), whole_shares=True, initial=602.0, commission={"min": 1.0})
+    assert r.ledger[r.ledger.date == c.index[1]].qty.tolist() == [1.0, 4.0]
+
+
+def test_a_shortfall_deposit_pays_the_tax_bill_first():
+    # 10% of A sold at double the cost realises 1,000, taxed 150 on the first session of 2022 out of the deposit
+    c = frame([[100, 100], [200, 100], [200, 100]], cols=("A", "B"), start="2021-12-30")
+    w = frame([[1.0, 0.0], [0.9, 0.1], [0.9, 0.1]], cols=("A", "B"), start="2021-12-30")
+    r = simulate(w, c, c, exec="close", tax_rate=0.15, contributions=deposit(c, 2), contribution_mode="shortfall").net
+    assert r.taxes.tax.iloc[0] == pytest.approx(150)
+    bought = r.ledger[r.ledger.date == c.index[2]]
+    assert set(bought.side) == {"BUY"} and bought.value.sum() == pytest.approx(850)
+
+
+def test_the_contribution_mode_is_checked():
+    c = frame([100, 100])
+    with pytest.raises(ValueError, match="contribution_mode must be one of"):
+        simulate(frame([1.0] * 2), c, c, contribution_mode="smart")
