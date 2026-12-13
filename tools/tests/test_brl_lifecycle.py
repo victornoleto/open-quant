@@ -180,6 +180,25 @@ def test_cdi_account_leftover_returns_to_bonds_in_january():
     assert out["gross_wealth"][12, 0] == pytest.approx((28800 + left) * 0.96, rel=1e-5)
 
 
+@pytest.mark.parametrize("reinvest, carried", [(True, True), (False, False)])
+def test_cdi_leftover_of_an_all_equity_retirement(reinvest, carried):
+    params = {**RET, "initial": 30000.0, "reinvest_cdi_leftover": reinvest}
+    out = run([[0.0, 0.0]] * 24, [ret_plan(equity=1.0, rebalance="R2", ret_years=2)], params, cdi=0.01,
+              keep_paths=True)
+    principal = 1200 - sum(100 / 1.01 ** m for m in range(1, 13))
+    balance = principal * 1.01 ** 12
+    left = balance - 0.20 * (balance - principal) if carried else 0.0  # False: the legacy engine dropped it
+    assert out["gross_wealth"][12, 0] == pytest.approx((28800 + left) * 0.96, rel=1e-5)
+
+
+def test_cdi_leftover_without_a_bond_target_goes_to_the_retirement_bond_mix():
+    rows = [[0.0, 0.0, -0.99]] + [[0.0, 0.0, 0.0]] * 23  # A, A2, B: equity all but gone, the leftover beats the due
+    out = run(rows, [ret_plan(equity=1.0, rebalance="R2", ret_years=2, bonds_ret={"A2": 1.0})],
+              {**RET, "initial": 30000.0}, names=("A", "A2", "B"), cdi=0.01, keep_paths=True)
+    bonds = out["weights"][12, 0, :2] * out["gross_wealth"][12, 0]
+    assert bonds[0] == 0 and bonds[1] > 0
+
+
 def test_income_is_in_real_terms():
     out = run([[0.0, 0.0]] * 12, [ret_plan(equity=0.0)], RET, ipca=0.01)
     assert out["income_real"][0, 0] == pytest.approx(sum(400 / 12 / 1.01 ** m for m in range(1, 13)), rel=1e-5)

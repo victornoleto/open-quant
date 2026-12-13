@@ -12,6 +12,8 @@ Conventions:
 - the contribution goes in at the start of the month, before the return; rebalancing and tax at the end of it;
 - the yearly rebalance counts months from the start of the path; at the end of year y the target becomes that of
   year y+1, so the glide path steps coincide with the rebalance;
+- each January of retirement what is left in the CDI account goes back to the bonds; a plan with no bond target
+  (all equity) puts it in its `bonds_ret` mix, where that January's withdrawal takes it first;
 - tax on realisation, average cost, losses carried inside the compartment only; "net wealth" is the value if
   everything were sold that month, less the latent tax and the FX cost of bringing the foreign part home.
 
@@ -39,7 +41,7 @@ _REQUIRED_PLAN = ("equity", "bonds_acc", "equity_acc", "rebalance", "acc_years")
 _PLAN_KEYS = (*_REQUIRED_PLAN, "bonds_ret", "equity_ret", "glide_years", "ret_years", "withdrawal_rate",
               "withdrawal")
 _REQUIRED_PARAMS = ("initial", "monthly", "tax_rate", "cdi_tax", "fx_cost_out", "fx_cost_in", "band", "domestic")
-_PARAM_KEYS = (*_REQUIRED_PARAMS, "single_tax_pool", "bond_loss_offset")
+_PARAM_KEYS = (*_REQUIRED_PARAMS, "single_tax_pool", "bond_loss_offset", "reinvest_cdi_leftover")
 
 
 def _plan(plan: dict) -> dict:
@@ -314,7 +316,7 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
     `R` is (months, paths, assets) of monthly BRL returns in the order of `names`; `cdi` and `ipca` are
     (months, paths). `params`: initial, monthly, tax_rate, cdi_tax ([month_limit, rate] by month of the year of the
     withdrawal), fx_cost_out, fx_cost_in, band, domestic (assets of the domestic compartment), single_tax_pool
-    (False) and bond_loss_offset (True).
+    (False), bond_loss_offset (True) and reinvest_cdi_leftover (True; False only to match the legacy engine).
 
     Returns a dict of arrays over N = plans x paths rows (Y = ret_years, H = months of the horizon):
     wealth_at_retirement_real (N), income_real (Y, N), final_real (N), tax_accumulation, tax_retirement, fx_cost,
@@ -359,6 +361,13 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
     band_two, band_one = rule == "R3", rule == "R4"
     cdi_tax = sorted(params["cdi_tax"])
     band = params["band"]
+    # False: the legacy engine, which dropped the leftover of a plan with no bond target
+    reinvest = params.get("reinvest_cdi_leftover", True)
+    bonds_ret = np.zeros((P, K), dtype)
+    for i, p in enumerate(plans):
+        for n, x in p["bonds_ret"].items():
+            bonds_ret[i, names.index(n)] = x
+    bonds_ret = np.repeat(bonds_ret, S, axis=0)
     principal = np.zeros(N, dtype)  # CDI account: principal not yet withdrawn and its growth factor
     growth = np.ones(N, dtype)
     due = np.zeros(N, dtype)  # this year's withdrawal
@@ -389,7 +398,9 @@ def simulate(R: np.ndarray, cdi: np.ndarray, ipca: np.ndarray, names: Sequence[s
             back = close_account()
             if back.any():
                 bonds = np.where(book.is_ext, 0, wy)
-                _invest(book, back, bonds / np.maximum(bonds.sum(1, keepdims=True), 1e-12), smart=True)
+                total = bonds.sum(1, keepdims=True)
+                mix = bonds / np.maximum(total, 1e-12)
+                _invest(book, back, np.where(total > 0, mix, bonds_ret) if reinvest else mix, smart=True)
             percent_due = wr * book.liq()
             if t == 12 * A:
                 first_due = percent_due

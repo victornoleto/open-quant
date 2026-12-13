@@ -6,7 +6,8 @@ The inputs are not stored: they are rebuilt here from the same seeds and checked
 run the one-off generator kept with the migration notes (`gen_legacy_parity.py`) with the legacy project's
 environment; it must use exactly the recipes of `paths` and `frame` below. This test never reads the legacy folder.
 
-Only the rules the legacy had are compared: "percent" withdrawal, losses offset inside each compartment.
+Only the rules the legacy had are compared: "percent" withdrawal, losses offset inside each compartment, and the
+CDI account's leftover dropped when a plan has no bond target (`reinvest_cdi_leftover` False).
 """
 
 import json
@@ -52,7 +53,7 @@ def test_engine_matches_the_legacy_engine(case):
     R, cdi, ipca = paths(case["seed"], case["months"])
     assert [R.sum(), cdi.sum(), ipca.sum()] == pytest.approx(case["sums"], rel=1e-12), STALE
     plans = [{PLAN_KEYS[k]: dict(v) if isinstance(v, list) else v for k, v in p.items()} for p in case["plans"]]
-    params = {**case["params"], "domestic": ["A", "A2"]}
+    params = {**case["params"], "domestic": ["A", "A2"], "reinvest_cdi_leftover": False}
     out = brl_lifecycle.simulate(R, cdi, ipca, FIXTURE["names"], plans, params)
     for legacy, new in OUTPUTS.items():
         assert out[new] == pytest.approx(np.array(case["expected"][legacy]), rel=1e-9, abs=1e-6), new
