@@ -1,5 +1,5 @@
 ---
-title: "Holding more Brazilian bonds when the real yield is high beat a fixed 40/60 and lost to a fixed 60/40; the yield forecast the bonds, and the stocks in reais too"
+title: "Holding more Brazilian bonds when the real yield is high beat a fixed 40/60 and lost to a fixed 60/40; the yield forecast the bonds, and its slope on stocks in reais was negative"
 slug: brazil/007-brazil-real-yield-tilt
 date: 2026-12-13
 status: draft
@@ -31,8 +31,8 @@ bonds, never the reverse.
   against each).
 - **In retirement the difference is small.** M1 per R$ 100 retired: 4.17 with the rule, 4.15 with 40/60, 4.06 with
   60/40. M2: 3.56, 3.56, 3.31.
-- **The yield predicted the bonds, as hoped, and also the stocks in reais, with a negative sign.** High yields came
-  before weaker equity returns, so "it predicts the bonds and not the stocks" failed.
+- **The yield predicted the bonds, as hoped; on stocks in reais its slope was negative at 3, 5 and 10 years** (t -2.0,
+  -2.0 and -3.9, on 2 to 7 independent windows). The bar "it predicts the bonds and not the stocks" was missed.
 - **One sample, five regimes, about 21 years.** The market yield starts in July 2005. The excess over 40/60 passes 3
   of 5 gates and over 60/40 1 of 5. I would not run the rule.
 
@@ -107,7 +107,8 @@ the 40/60 mix. Only 5 ten-year windows start in 2005; in those the rule beat 40/
 | | 60/40 | 4.85 | 3.25 | 6.41 |
 
 H3 **holds** at ten years, by little. M2 against 40/60 is an exact tie, not a win: the windows that set it are ones
-where the yield was high enough for the rule to be the 40/60 mix. At 15 years the rule's M1 is below 60/40's.
+where the yield was high enough for the rule to be the 40/60 mix. At 15 years the rule's M1 is below 60/40's and its M2
+is a hair below 40/60's (3.493 against 3.494).
 
 ## How many regimes are in the sample, and where did the difference come from?
 
@@ -145,9 +146,10 @@ Separate regressions of the annualised real return ahead on the yield before the
 
 The R² is 0.85, 0.74 and 0.67 for IMA-B 5 and 0.25, 0.27 and 0.36 for equity.
 
-- **Bonds: predicted** (part (a) of H5 holds at all three horizons). This is close to arithmetic: the yield is what the
-  bond is priced to pay.
-- **Stocks: also predicted, negatively** (part (b) fails). The bar was |t| under 2 in two horizons; only the 3-year one
+- **Bonds: predicted** (part (a) of H5 holds at all three horizons). Much of this is expected, since the yield is what
+  inflation-linked bonds are priced to pay; the fit is not one to one (the 3-year slope is 1.66, and the signal is a
+  10-year yield on an index of bonds up to 5 years).
+- **Stocks: a negative slope** (part (b) fails). The bar was |t| under 2 in two horizons; only the 3-year one
   is, by 0.01, and the 5-year one misses by 0.02. H5 **fails**.
 - **Do not trust the t values.** With 2 to 7 non-overlapping windows, a Newey-West error with up to 119 lags on 137
   observations is far too small. The signs are the finding, and twenty years cannot show that they repeat.
@@ -204,8 +206,8 @@ over the mix's in the accumulation account, "H2" the share of ten-year windows a
 | registered, from 2010-06 | 45.4% | 1.208 | 0.908 | 100% | 64.6% |
 
 Among the four rules on the full window, the less fixed income one holds on average, the more wealth it ends with, in a
-sample where equity paid more than the bonds. The one variant that passes 60/40 (4% to 8%) holds about as much fixed income as 60/40 does
-(40.8% against 39.2% realised in that mix) and ends 1.3% ahead. Retirement M1 barely moves across the 3% to 7%, 2% to
+sample where equity paid more than the bonds. The one variant that ends ahead of 60/40 (4% to 8%) has a mean
+target of 40.8% fixed income, against the fixed 40% of that mix, and ends 1.3% ahead. Retirement M1 barely moves across the 3% to 7%, 2% to
 6%, 4% to 8% and step rules (4.16 to 4.19).
 
 ![Wealth ratio by variant](assets/fig07-sensitivity.png)
@@ -213,7 +215,8 @@ sample where equity paid more than the bonds. The one variant that passes 60/40 
 **Before 2005** (descriptive, "proxy (backward-looking)": the signal is the Selic of the past 12 months over the IPCA
 of the same months, until the market yield exists). In the 115 ten-year windows starting from 1996-01 to 2005-07 the
 rule ended ahead of 40/60 in 44% (median ratio 0.999) and of 60/40 in 93% (median 1.059). The proxy was at or above 7%
-in 93% of those months, so the rule was almost always the 40/60 mix. 93 months of IMA-B 5 and 48 of RSST are proxies
+in 93% of the months before August 2005, so in the proxy stretch the rule was almost always the 40/60 mix (the windows
+run on into the market-yield years, where the yield was at or above 7% in 28% of the months). 93 months of IMA-B 5 and 48 of RSST are proxies
 there.
 
 **Gates** on the monthly excess of the rule over each mix, 21-year account, family n = 8:
@@ -227,7 +230,8 @@ there.
 | Sharpe positive at 2× and 3× costs | pass | fail |
 | Passed | **3 of 5** | **1 of 5** |
 
-H7 (at most 4 of 5) **holds**. The 5-year-yield variant has a shorter window and stays out of the PBO matrix. The
+H7 (at most 4 of 5) **holds**. The PBO is the same in both columns because it ranks the six configurations, not the
+rule's excess over one mix; its pass says nothing specific about the rule. The 5-year-yield variant has a shorter window and stays out of the PBO matrix. The
 registered power of the gates for this design is 0.0.
 
 **Verdicts:** H1 fails, H2 fails, H3 holds, H4 fails, H5 fails, H6 holds, H7 holds.
@@ -273,8 +277,8 @@ aggregators. RSST and GDE are young funds; what is tested here is a simulation o
 
 ## Caveats
 
-- **The market real yield starts on 2005-07-18, about a year before the 2006 turn, and the sample is 21 years with five
-  regimes.** It never saw the high-rate years before 2005 as a market price; only a backward-looking proxy exists
+- **The market real yield starts on 2005-07-18, less than six months before 2006, where brazil/005 saw the turn, and
+  the sample is 21 years with five regimes.** It never saw the high-rate years before 2005 as a market price; only a backward-looking proxy exists
   there, and it is outside every verdict. A rule that switches sides at the right moment in such a sample can look good
   or bad by luck.
 - **Overlapping windows.** 137 ten-year windows are about two independent decades. The ten-year t values and R² are not
@@ -284,7 +288,10 @@ aggregators. RSST and GDE are young funds; what is tested here is a simulation o
 - **One fixed income series** (IMA-B 5) in the portfolio; IMA-B 5+ only in the regressions. The index is not the ETF:
   tracking, bid-ask and whether 15% is the ETF's tax rate (it depends on the portfolio's average term) are not modelled
   or checked.
-- **The Monte Carlo imposes its link** and replays the historical means.
+- **The Monte Carlo imposes its link** and replays the historical means. It links the yield to the bond only: equity is
+  drawn without it, so the negative slope of equity in reais found above is not in the model.
+- **The proxy signal looks ahead by some days:** the IPCA of month m-1 is published around the 10th of month m. It
+  touches only the descriptive extension before 2005.
 - **The 5-year yield has no quote from 2019-05-14 to 2019-08-16.** For that variant only, the last quote is carried
   over (end of May, June and July 2019). This was not in the registration.
 - **Exchange spread** is outside the base case (the 2× and 3× costs stand for it), as are US estate tax and changes of

@@ -131,7 +131,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 ### fixed-income
 
 - [brazil/005 · Half in Brazilian inflation-linked bonds matched the S&P 500 in reais from 1996 (8.6% against 8.8% real a year) with half the volatility, but it lost 82% of the ten-year races that started from 2006 and, with monthly deposits, ended with 21% less](brazil/005-brazil-fixed-income-static/REPORT.md) — published
-- [brazil/007 · Holding more Brazilian bonds when the real yield is high beat a fixed 40/60 and lost to a fixed 60/40; the yield forecast the bonds, and the stocks in reais too](brazil/007-brazil-real-yield-tilt/REPORT.md) — draft
+- [brazil/007 · Holding more Brazilian bonds when the real yield is high beat a fixed 40/60 and lost to a fixed 60/40; the yield forecast the bonds, and its slope on stocks in reais was negative](brazil/007-brazil-real-yield-tilt/REPORT.md) — draft
 
 ### life-cycle
 
