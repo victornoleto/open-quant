@@ -2,7 +2,7 @@
 title: "Half in Brazilian inflation-linked bonds matched the S&P 500 in reais from 1996 (8.6% against 8.8% real a year) with half the volatility, but it lost 82% of the ten-year races that started from 2006 and, with monthly deposits, ended with 21% less"
 slug: brazil/005-brazil-fixed-income-static
 date: 2026-12-13
-status: draft
+status: published
 language: en
 origin_post: none
 series: brazil
@@ -15,9 +15,9 @@ related: [brazil/000-brazilian-investor-brl, brazil/002-us-vs-ewz]
 
 **TL;DR**
 
-- **The headline of the original study reproduces (H1 and H2 hold), for a lump sum started in 1996.** From 1996-05 to 2026-10, after the 15% tax, 50% IMA-B 5 + 50% S&P 500 grew 8.64% a year above inflation against 8.82% for 100% S&P 500 and 8.01% for 100% IMA-B 5, with 10.7% of volatility against 21.1% and a maximum drawdown, in nominal reais, of -13.3% against -47.4% (-21.3% against -61.8% after inflation). The bond index is a proxy for the first 89 months, 68 of them CDI at 15.5% real a year; from 2004-01, with no proxy month, the 50/50 trails by 0.27 points a year (6.28% against 6.55%), still inside the H2 bar.
+- **The headline of the original study reproduces (H1 and H2 hold), for a lump sum started in 1996.** From 1996-05 to 2026-10, after the 15% tax, 50% IMA-B 5 + 50% S&P 500 grew 8.64% a year above inflation against 8.82% for 100% S&P 500 and 8.01% for 100% IMA-B 5, with 10.7% of volatility against 21.1% and a maximum drawdown, in nominal reais, of -13.3% against -47.4% (-21.3% against -61.8% after inflation). The bond index is a proxy for the first 89 months, 68 of them CDI at 15.5% real a year; from 2004-01, with no proxy month, the 50/50 trails by 0.28 points a year (6.28% against 6.55%), still inside the H2 bar.
 - **It depends on when you start (H4, H5, H6 hold).** The 50/50 ends ahead in 56.3% of all ten-year windows, but in 100% of those starting up to 2005 and 17.6% of those starting from 2006. Without the months where the bond index is a proxy (starts from 2003-10) it wins 31.6%. From 2010 the S&P made 13.75% a year and the 50/50 9.15%. The real Selic of the 12 months before the start explains half of the spread (R² 0.51).
-- **The risk part is mostly robust (H3 fails, narrowly).** Volatility is half in the main window and every start year. The nominal drawdown is under 0.30 times the S&P's in three of the four, and 0.46 times from 2010 (-12.2% against -26.5%), above the registered 0.40. Part of the smaller fall is the real losing value in crises: with the real exchange rate locked, the ratio is 0.42 to 0.43 in all four.
+- **The risk part is mostly robust (H3 fails, narrowly).** Volatility is half in the main window and every start year. The nominal drawdown is under 0.30 times the S&P's in three of the four, and 0.46 times from 2010 (-12.2% against -26.5%), above the registered 0.40. In the three earlier starts, part of the smaller fall is the real losing value in crises: with the real exchange rate locked, the ratio is 0.42 to 0.43 in all four.
 - **With monthly deposits the answer flips.** R$ 1,000 a month (indexed by the IPCA) ended with R$ 1.35 million of 1996 reais in the 50/50 and R$ 1.72 million in the S&P alone (real internal rate of return 7.5% against 8.8% a year).
 - **Part of the S&P's return was the real.** With the real exchange rate locked at its 1996 value, the S&P falls from 8.82% to 6.42% a year and the 50/50 (7.34%) comes out ahead (H7 holds). The 50/50's excess over the S&P is noise or worse: it passes 1 of the 5 required gates (H8 holds).
 
@@ -227,7 +227,7 @@ If I held a sleeve, it would be IMA-B 5 through B5P211, the short inflation-link
 | Fund | Role | Fee | Net assets | Index and notes | Source, read |
 |---|---|---:|---|---|---|
 | B5P211 (It Now IMA-B5 P2, Itau) | the fixed income sleeve | 0.20% a year | R$ 4.9 billion (2026-12-03) | ANBIMA IMA-B 5 P2, a close relative of the IMA-B 5 used here, not the same index; Brazilian sovereign inflation-linked bonds up to 5 years; 15% tax on sale, not offset against foreign gains; no closure notice found | [It Now](https://www.itnow.com.br/b5p211/preco-yield/), [ETFs Brasil](https://www.etfsbrasil.com.br/etfs/b5p211), search results of 2026-12-13 |
-| IVV (iShares Core S&P 500) | the equity leg of the headline | 0.03% | about US$ 853 billion (2026-11-30, Fidelity); US$ 875 billion on the issuer's page (2026-11-13) | S&P 500; no closure risk at this size | [Fidelity](https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=IVV), [BlackRock](https://www.blackrock.com/us/financial-professionals/products/239726/ishares-core-sp-500-etf), search results of 2026-12-13 |
+| IVV (iShares Core S&P 500) | the equity leg of the headline | 0.03% | about US$ 853 billion (2026-11-30, Fidelity); US$ 875 billion attributed to the issuer's page (2026-11-13) | S&P 500; no closure risk at this size | [Fidelity](https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=IVV), [BlackRock](https://www.blackrock.com/us/financial-professionals/products/239726/ishares-core-sp-500-etf), search results of 2026-12-13 |
 
 The issuer pages were not opened; figures come from search results. The other funds named for fees (LFTS11, IMAB11, IB5M11, QQQ) and the world and Nasdaq series are historical series here: none was checked and none is recommended.
 

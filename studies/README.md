@@ -130,4 +130,4 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### fixed-income
 
-- [brazil/005 · Half in Brazilian inflation-linked bonds matched the S&P 500 in reais from 1996 (8.6% against 8.8% real a year) with half the volatility, but it lost 82% of the ten-year races that started from 2006 and, with monthly deposits, ended with 21% less](brazil/005-brazil-fixed-income-static/REPORT.md) — draft
+- [brazil/005 · Half in Brazilian inflation-linked bonds matched the S&P 500 in reais from 1996 (8.6% against 8.8% real a year) with half the volatility, but it lost 82% of the ten-year races that started from 2006 and, with monthly deposits, ended with 21% less](brazil/005-brazil-fixed-income-static/REPORT.md) — published
