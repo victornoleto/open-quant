@@ -171,3 +171,10 @@ brazil-lifecycle-glide-path:
     100% equity does not pass the five required gates.
   differs_from: brazil-fixed-income-mix (static mixes held over the history); this is a life-cycle grid with contributions, glide paths, withdrawals and taxes over resampled futures
   power: 0.0 (five required gates, table cell 20 years, Sharpe 0.0, n 100000)
+brazil-real-yield-tilt:
+  opened: 2026-12-13
+  hypothesis: >
+    A Brazilian who moves the share of IMA-B 5 between 20% and 60% with the 10-year market real yield, through the monthly contributions and a yearly one-way rebalance, ends with more than a fixed 40/60 or 60/40
+    mix of the same assets; the yield predicts the return of the bond and not that of the equity in reais; and with one turn of the yield in the sample, the gain sits in one regime and does not pass the gates.
+  differs_from: brazil-lifecycle-glide-path (fixed targets that depend on age; here the target follows a market signal, against fixed mixes of the same assets)
+  power: 0.0 (five required gates, table cell 20 years, Sharpe 0.0, n 20)

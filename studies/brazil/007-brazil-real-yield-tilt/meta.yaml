@@ -1,0 +1,160 @@
+slug: brazil/007-brazil-real-yield-tilt
+kind: study
+registered: 2026-12-13          # written and committed before any return of this study was computed; only dates and counts of the series were read
+honesty: >
+  Results of earlier work on the same data were seen before this file, and the question and the bars come from them. What was seen. Section 7 of the legacy review (`REVISAO.md`): the 50/50 of S&P and IMA-B 5 wins
+  100% of the ten-year windows starting up to 2005 and 18% of the later ones, and the table of real CAGR by start date beside the real Selic of the first year. The report of study brazil/005: 56.3% of all ten-year
+  windows, 17.6% from 2006, 31.6% without proxy months, R squared 0.51 of the annual difference on the trailing real Selic. The report of study brazil/006: the champion plan and its rules, the historical windows of
+  10, 15 and 20 years (R squared 0.75, 0.59 and 0.55 on the conditions at the start) and the historical retirement income. From the two yield series of this study the planner saw only the first date and value
+  (BRREAL10Y 8.80% on 2005-07-18), the minimum (2.55%) and the maximum (10.13%) across them, with no return computed on them. The bars are what the 055 finding implies: if the real rate at the start explains the
+  difference, the rule should beat the fixed mixes.
+question: >
+  Does a rule that raises the share of Brazilian fixed income when the market real yield is high, and lowers it when the yield is low, acting only through the monthly contributions (and the yearly one-way
+  rebalance), do better than a fixed mix of 40% or 60% equity with the rest in the same fixed income?
+hypotheses:
+  H1: >
+    Accumulation over the whole window. From 2005-08, 21 years (252 months, to 2026-07), R$ 1,000 a month indexed by the IPCA: the real net wealth of the rule is larger than that of each fixed mix (ratio above
+    1.00 against 40/60 and against 60/40).
+  H2: >
+    Ten-year accumulation windows (one start a month, 137 windows): the rule ends with more real net wealth than each fixed mix in at least 50% of the windows.
+  H3: >
+    Historical retirement, ten-year windows (137): R$ 100 at the start at the targets of the month, 4% of the net wealth every January. M1 (10th percentile over the windows of the mean real yearly income) and M2
+    (10th percentile of the worst year) of the rule are at least those of each fixed mix.
+  H4: >
+    Regimes. The log of the wealth ratio of the H1 account (rule over mix, month by month) split by regime: the segment with the largest absolute contribution is more than 50% of the sum of the absolute
+    contributions, against both mixes.
+  H5: >
+    What the signal predicts. For 3, 5 and 10 years ahead, separate regressions of the annualised real return (net of fees, before tax) on the BRREAL10Y at the end of the month before the start, Newey-West errors:
+    (a) IMA-B 5: positive slope with t of at least 2 in at least 2 of the 3 horizons; and (b) the equity mix in reais: |t| under 2 in at least 2 of the 3 horizons.
+  H6: >
+    Monte Carlo with the link. In the rate-linked model, 30+30: the M1 of the rule over the M1 of the better of the two fixed mixes is larger in the linked model than in the placebo without the link, by more than
+    3 combined standard deviations across seeds.
+  H7: >
+    The gates. The excess curve of the rule over each fixed mix passes at most 4 of the 5 required gates at the n of the family.
+family: brazil-real-yield-tilt
+n_trials: 8
+n_trials_note: >
+  The registered rule, four sensitivity variants (limits 2%/6% and 4%/8%, the 5-year tenor, steps), the two fixed mixes and the proxy extension with the trailing real Selic. Not trials (nothing is chosen from
+  them; the same rule in another setting): D+1, the costs, the windows, the regressions and the two Monte Carlo models.
+rule:
+  signal: "`tesouro` yield BRREAL10Y, % a year (NTN-B Principal interpolated to 10 years)"
+  lag: "the target of month m uses the last value of month m-1; it fails if that value is more than 5 business days older than the end of the month"
+  formula: "fixed income share = 0.20 + 0.40 * clip((rate - 3) / 4, 0, 1); equity share = 1 - fixed income share"
+  action: "while accumulating the contribution goes to the side below target and, at the end of each year of the account, equity above target is sold into fixed income (never the reverse); in retirement the band of 5 points, equity to fixed income only (R4)"
+configs:
+  portfolio:
+    equity: {RSST: 0.45, GDE: 0.55}      # the champion of brazil/006 (C5, 30+30)
+    fixed_income: {IMAB5: 1.0}
+  main: {rule: linear, lo: 3.0, hi: 7.0, share_lo: 0.20, share_hi: 0.60, signal: rate10}
+  comparators:
+    "40/60": {equity: 0.4}
+    "60/40": {equity: 0.6}
+  sensitivity:                          # described, never chosen
+    "limits 2/6": {rule: linear, lo: 2.0, hi: 6.0, signal: rate10}
+    "limits 4/8": {rule: linear, lo: 4.0, hi: 8.0, signal: rate10}
+    "5-year yield": {rule: linear, lo: 3.0, hi: 7.0, signal: rate5}
+    steps: {rule: steps, signal: rate10, formula: "0.20 + 0.10 * clip(floor(rate - 3), 0, 4)"}
+windows:
+  main: {start: 2005-08, end: 2026-11, months: 256, note: "first and last monthly return; 2005-08 is the first month with a signal of the month before (the series starts on 2005-07-18)"}
+  full_account: {start: 2005-08, years: 21, end: 2026-07}
+  tenor5: {start: 2010-06, end: 2026-11, account_years: 16, note: "the 5-year yield starts on 2010-05-17; the registered rule is run on the same window beside it"}
+  proxy_extension: {start: 1996-01, signal_switch: 2005-08, ten_year_starts: [1996-01, 2005-07], label: "proxy (backward-looking)", note: "selic_real12 at m-1 up to 2005-07, BRREAL10Y from 2005-08; descriptive only, outside the hypotheses and the gates"}
+  rolling: {accumulation_years: [5, 10, 15], retirement_years: [10, 15], starts: "every month"}
+  horizons_years: [3, 5, 10]
+regimes:
+  side: "high when the signal of the month (end of m-1) is above 5% (fixed income target above 40%), low otherwise"
+  regime: "a run of at least 12 months on one side; a shorter run belongs to the regime before it (to the first regime if it opens the sample) and counts only as a raw crossing; neighbouring regimes of one side are one"
+  segment: "one per regime; its contribution is the change inside it of the log of the rule's net wealth over the mix's in the H1 account; the contributions add up to the final log ratio"
+  min_months: 12
+prediction:
+  y: "annualised real return of the h*12 months from month t, net of fees, before income tax: IMA-B 5, the 45/55 equity mix in reais (rebalanced monthly), their difference and IMA-B 5+"
+  x: "BRREAL10Y at the end of month t-1, as a fraction"
+  errors: "Newey-West, lags = 12h - 1; the number of non-overlapping windows is reported beside every t"
+  note: "the difference and IMA-B 5+ are descriptive"
+  monthly_link: "the monthly real IMA-B 5 return on the yield of the month before, Newey-West with 12 lags"
+descriptive_regression: "log of the rule's wealth over each mix's in the ten-year accumulation windows on the yield at the start"
+montecarlo:
+  why: "the block bootstrap of brazil/006 breaks the link between the yield and the returns that follow, so the rule is not run on its scenarios"
+  state: "x = BRREAL10Y as a fraction; mu = mean of x of the month before over the main window; phi = OLS slope of x_t on x_{t-1}; eta = the residuals of that regression; x_t - mu = phi (x_{t-1} - mu) + eta_t"
+  bond: "real IMA-B 5 return r_t = a + x_{t-1}/12 + eps_t, a = mean(r - x_{t-1}/12), eps the historical residual; nominal = (1 + r_t)(1 + ipca) - 1"
+  placebo: "r_t = mean(r) + eps_t: the same mean and draws, no x_{t-1}"
+  paths: "circular blocks of 12 months (`brl_scenarios.block_indices`): the drawn historical month s(t) gives together eta, eps, the equity returns in reais, the CDI and the IPCA; the yield starts at the historical value of the month before s(0)"
+  target: "the rule applied to the simulated yield of the month before"
+  plan: {acc_years: 30, ret_years: 30, monthly: 1000}
+  n: 10000
+  seeds: [201, 202, 203, 204, 205]
+  comparison: "per seed, M1 of the rule over the larger M1 of the two mixes; H6: mean over seeds in the linked model less that of the placebo above 3 * sqrt(sd_linked^2 + sd_placebo^2)"
+  limit: "the model imposes the link instead of testing it"
+assets:
+  method: "monthly returns from month-end levels; equity series are simulated total returns in US dollars net of 30% US withholding on the dividend yield / 12, in reais (1 + r)(1 + fx) - 1 with the month-end PTAX (BCB SGS 1, sell)"
+  series:
+    RSST: {ticker: RSSTSIM, provider: reference, fee_real: 0.0099, fee_embedded: 0.0099, div_yield: 0.005}
+    GDE: {ticker: GDESIM, provider: reference, fee_real: 0.0020, fee_embedded: 0.0020, div_yield: 0.005}
+  fixed_income:
+    IMAB5: {real: "anbima IMA-B 5 and BCB SGS 12467 (concatenated, BCB from 2004-04-30 to 2023-05-18), returns from 2003-10", proxy: "anbima IMA-C 5, 2002-01 to 2003-09; compounded CDI up to 2001-12", fee: 0.0020}
+    IMAB5P: {real: "anbima IMA-B 5+ and BCB SGS 12468, returns from 2003-10", proxy: "anbima IMA-C 5+, 2002-01 to 2003-09; CDI up to 2001-12", fee: 0.0025, use: "regressions only"}
+  proxies: {RSST: "before 2000-01 (proxy extension only): daily SPYSIM + 0.5 KMLMSIM + 0.5 DBMFSIM (KMLMSIM before 2000-01-03) - CASHX, rebalanced daily, less 0.09% a year"}
+  auxiliary: {cdi: "bcb SGS 12", ipca: "bcb SGS 433", selic_real12: "12 months of BCB SGS 11 over 12 of the IPCA"}
+lifecycle:
+  engine: "`oq_tools.retirement.brl_lifecycle`, float32, with the plan keys `equity_path` (the monthly target) and `acc_rebalance: one_way`"
+  params: {initial: 0.0, monthly: 1000.0, tax_rate: 0.15, cdi_tax: [[6, 0.225], [12, 0.20]], fx_cost_out: 0.011, fx_cost_in: 0.005, band: 0.05, domestic: [IMAB5], single_tax_pool: false, bond_loss_offset: false, reinvest_cdi_leftover: true}
+  withdrawal: {rate: 0.04, kind: percent, rebalance: R4}
+  retirement_window_initial: 100.0
+  iof: {rate: 0.011, checked: 2026-12-13, url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm", text: "Decree 6,306/2007, art. 15-B, XXI-A: 1.10% on a remittance by a resident for investment, wording of Decree 12,499/2025 (checked by study brazil/006)"}
+costs:
+  base: "fx_cost_out 1.1% on every real sent abroad (the IOF, no exchange spread), fx_cost_in 0.5% on every real brought back; no commission or trading cost"
+  stress: [2, 3]                      # both FX costs times this, on the rule and the mixes, in H1 to H3
+  not_modeled: "the exchange spread (the 2x and 3x stresses stand for it), fund bid-ask, US estate tax"
+execution:
+  base: "monthly engine: the contribution of the start of month m follows the yield of the end of m-1"
+  robustness: "D+1: the signal lagged one whole month (end of m-2); 2005-08, with no earlier value, keeps the base one"
+benchmark: "fixed mixes of 40% and of 60% equity, same equity, fixed income, contributions, costs and rebalancing rules"
+bars:
+  h1: {ratio_above: 1.0}
+  h2: {share_min: 0.50}
+  h3: {}
+  h4: {largest_share_above: 0.50}
+  h5: {t_min: 2.0, horizons: 2}
+  h6: {sds: 3.0}
+  h7: {max_passed_required: 4}
+validation:                     # `oq_tools.validation.gates` on cumprod(1 + r_rule - r_mix), monthly, H1 account, against each mix; `rerun(mult)` is the same with the FX costs times mult
+  returns: "time-weighted return of the account with contributions: gross wealth over (the previous gross wealth plus the contribution of the month), less 1"
+  pbo: {}                       # monthly returns of the rule, limits 2/6, limits 4/8, steps, 40/60, 60/40 (the 5-year yield has a shorter window and stays out)
+  dsr: {family: brazil-real-yield-tilt, ledger_rows: 84}
+  walk_forward: {}
+  bootstrap: {block_mean: 3}    # months (the default 21 is in daily sessions)
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "the gates' own Sharpe is annualised with 252, which does not fit monthly data: only its sign is used by cost_stress"
+power:                          # oq_tools.validation.power.p_pass(years=21.3, sharpe=0.0, trials=8)
+  p_pass_required_gates: 0.0    # table cell: 20 years, Sharpe 0.0, n 20, 1000 simulations
+  expected_sharpe: 0.0
+seed: 0
+datasets:
+  source: "`oq_data.store` with an explicit provider; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    BRREAL10Y: {provider: tesouro, first: 2005-07-18, last: 2026-12-11, rows: 5342}
+    BRREAL5Y: {provider: tesouro, first: 2010-05-17, last: 2026-12-11, rows: 4068}
+    IMA-B_5_and_5+: {provider: anbima, first: 2003-09-30, last: 2026-12-11, rows: 903}
+    SGS12467_8: {provider: bcb, first: 2004-04-30, last: 2023-05-22, rows: 4777}
+    IMA-C_5_and_5+: {provider: anbima, first: 2001-12-31, last: 2011-02-28, rows: 111}
+    PTAX: {provider: bcb, series: SGS1, first: 1986-01-02, last: 2026-12-10, rows: 10261}
+    Selic: {provider: bcb, series: SGS11, first: 1986-06-04, last: 2026-12-10, rows: 10158}
+    CDI: {provider: bcb, series: SGS12, first: 1986-03-06, last: 2026-12-10, rows: 10200}
+    IPCA: {provider: bcb, series: SGS433, first: 1986-01-01, last: 2026-11-01, rows: 491}
+    RSSTSIM: {provider: reference, first: 1999-12-31, last: 2026-11-27, rows: 6768}
+    GDESIM: {provider: reference, first: 1968-04-01, last: 2026-11-27, rows: 14763}
+    SPYSIM: {provider: reference, first: 1885-03-20, last: 2026-11-27, rows: 35489, note: "CASHX has the same dates and count"}
+    KMLMSIM: {provider: reference, first: 1987-12-31, last: 2026-11-30, rows: 9802}
+    DBMFSIM: {provider: reference, first: 2000-01-03, last: 2026-11-27, rows: 6767}
+origin_post: none
+origin_studies: [brazil/005-brazil-fixed-income-static, brazil/006-brazil-lifecycle-glide-path]
+related: [brazil/000-brazilian-investor-brl, return-stacking/000-return-stacked-core]
+legacy_paths:
+  - /var/www/victor/financas/estudo-ciclo-de-vida            # REVISAO.md, section 7 only (read only)
+out_of_scope:
+  - "optimising the limits of the rule"
+  - "other fixed income series in the portfolio"
+  - "an exchange-rate or CAPE signal"
+  - "ANBIMA indicative NTN-B rates (the history is not public)"
