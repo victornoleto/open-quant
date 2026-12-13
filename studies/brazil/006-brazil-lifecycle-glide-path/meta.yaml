@@ -1,0 +1,240 @@
+slug: brazil/006-brazil-lifecycle-glide-path
+kind: study
+registered: 2026-12-13          # written and committed before any run on market data; only dates and counts of the series were read
+honesty: >
+  The results of the original study were seen before this file, and the bars of H1 to H13 are numbers written from them. What was seen. From the legacy `LEIA-ME.md` (values in R$ of income a year per R$ 1,000 of
+  monthly contribution): the 30+30 central table, best plan with fixed income 28,805 M1 / 19,077 M2 / 55,817 median / 609 thousand wealth p10, the same equity at 100% 18,195 / 8,806 / 59,747 / 427 thousand; the
+  best plan 45 RSST / 55 GDE at 40% equity and 60% IMA-B 5+ with rule R4 (40->50 glide 28,722); 20+30 14,674 against 9,421; accumulation windows won by the fixed income plan in 38%, 30% and 32% (10, 15, 20 years)
+  with R squared of 0.53 to 0.70 on the real rate at the start; findings on rules (R2 beats R1 on 73% of the paths), 45/55 drawdown -22.6%; the sensitivity table (real rate 3%/7% 19,705/43,021, bond premium 0/2%
+  23,631/35,253, S&P 3%/7% 23,022/36,226, gold 0/2% 27,140/30,651, alpha cut 0/1 34,251/24,519, weak dollar and stocks 19,354, historical 162,660); out of sample: Spearman 0.70, 0 of 50 champions repeated, factor
+  alphas gone in the second half; the QQQ story (historical 14.4% against 13.4% real, drawdown -65.6%). From section 2 of the legacy `REVISAO.md`, the table this study must reproduce (bars of H1, all seven rows).
+  From its section 3, the implied real returns (history / central: Selic 7.4/5.0, IMA-B 5+ 9.5/6.1, S&P 9.5/5.0, RSST 14.2/6.5, GDE 13.7/5.7). From its section 7: RF against 100% equity over 5 seeds
+  28,621 +- 369 against 17,894 +- 472; R2 - R1 +811 +- 54; the champion's 30,445 is 28,215 +- 600 over 8 seeds of 1,000 paths; rank 1 less rank 50 is 535 +- 118 with 10,000 paths (1.9%); only real data from
+  2003-10: 27.2 (40% equity) against 16.7 (100%); the bootstrap weighs the end months at 8%. From `estudo.md`: the ten conclusions, the top-10 tables, and the screening and synthetic-fit numbers (-0.32 points a
+  year, tracking error 13.2%, correlation 0.75). Also seen, on synthetic data only: while preparing this file the engine was found to drop the CDI account's interest of plans with no bond target, which cuts the
+  income of a 100% equity retirement by about 3% against the legacy; it was fixed in `oq_tools` (commit 54dbf52) and the legacy behaviour is kept only for the parity of H1. Nothing of this study was run on market
+  data before this file.
+question: >
+  For someone who saves for 20 or 30 years with a monthly contribution and then withdraws for 30, does Brazilian fixed income in the glide path give a better retirement income in the bad futures than 100% global
+  equity? Metrics: M1, the 10th percentile over the paths of the mean real yearly income of the retirement, and M2, the 10th percentile of the worst year, both per R$ 1,000 of monthly contribution indexed by the
+  IPCA.
+hypotheses:
+  H1: >
+    Legacy parity. Legacy mode (12-month blocks that are not circular, seed 42, 10,000 paths, the legacy premises, losses offset inside the fixed income compartment, the CDI leftover of an all-equity plan dropped),
+    30+30, IMA-B 5+, rule R4, constant allocation of 0/20/40/60/100% equity with 45 RSST / 55 GDE and, in the central case, with the S&P: each of the 35 cells of section 2 of the legacy review is within 5% of the
+    legacy's and each of its seven rows peaks at the same equity weight.
+  H2: >
+    The central case with a 5% real rate. The C5 champion (30+30) has an M1 at least 1.30 times that of the same equity mix at 100%, the difference above 3 combined standard deviations across seeds, and a higher M2.
+  H2b: >
+    Without the proxy months. The same ratio stays at least 1.30 when the history used by the bootstrap and by the means starts in 2002-01 (no CDI standing for the inflation indices) and in 2003-10 (real data only).
+  H3: >
+    The central case with a 3.5% real rate. The C35 champion (30+30) has an M1 at least 1.10 times that of the same equity mix at 100%, in C35.
+  H4: >
+    The turning point. On the real-rate sweep (the rest as in C5) the best M1 among the constant 0/20/40/60/80% equity allocations of the C5 champion's equity mix, fixed income and rule, over the M1 at 100%, crosses
+    1 at a real rate of 3.0% or less (linear interpolation); and at a 3% real rate with no bond premium that ratio is at most 1.05.
+  H5: >
+    Cheap Brazil. With a 3% real rate, no bond premium and 7% real S&P returns, 100% equity beats every one of those constant allocations (ratio below 1).
+  H6: >
+    Interior optimum. The C5 champion (30+30) accumulates with 20% to 80% equity and retires with 10% to 50%.
+  H7: >
+    History. With no adjustment of the means, 100% equity beats the best plan with fixed income (the champion and the constant allocations), on the whole window and from 2003-10.
+  H8: >
+    Out of sample. Choosing with 1996-01 to 2010-12 and measuring the same plans from 2011-01, with no adjustment of the means in either half: at most 10 of the 50 best plans of the first half are among the 50 best
+    of the second (30+30), and the annual alpha of RSST, VBR and MTUM is lower in the second half.
+  H9: >
+    A region, not a ranking. Among the C5 30+30 plans ranked by the second selection stage, the M1 of the 1st less that of the 20th is under 3% of the 1st's.
+  H10: >
+    Fixed real withdrawal. With a fixed real withdrawal of 4% of the wealth at retirement, the share of paths ruined within 30 years is lower for the C5 champion than for 100% of its equity mix.
+  H11: >
+    Historical accumulation windows of 10, 15 and 20 years: the C5 champion ends with more real wealth than 100% of its equity mix in at most half of the windows at each length, and a regression of the log
+    difference on the real Selic, the log real exchange rate and the CAPE at the start has R squared of at least 0.40 in at least two of the three lengths.
+  H12: >
+    Rules. The C5 champion with rule R2 pays a higher mean income than with R1 on at least 60% of the paths (paired).
+  H13: >
+    The gates. The excess curve of the C5 champion's retirement allocation over 100% of its equity mix passes at most 4 of the 5 required gates at the n of the family.
+family: brazil-lifecycle-glide-path
+n_trials: 89068
+n_trials_note: >
+  20 candidates in the screening of the equity mixes (17 series and 3 mixes, one reference plan) plus the 89,048 distinct life-cycle plans of the grid: 9 equity mixes x 4 fixed income x 3 retirement fixed income x 6
+  equity weights accumulating x 7 retired x 3 glide lengths x 4 rules x 2 horizons is 108,864, of which 89,048 are distinct (the count was taken by enumerating the plans, with no market data). Two plans are the same
+  one when they share horizon, rule, withdrawal and the target weights of every year; a plan that never has a bond target in retirement parks the CDI leftover in the Selic. Not trials (nothing is chosen from them):
+  the scenarios, seeds, block lengths, costs, the legacy parity, the constant allocations and comparators (grid plans or their stresses), the historical windows and the out-of-sample re-selection.
+configs:
+  horizons: [[20, 30], [30, 30]]      # years accumulating, years retired
+  fixed_income: [SELIC, IMAB5, IMAB, IMAB5P]
+  retirement_fixed_income: [same, {SELIC: 1.0}, {SELIC: 0.5, IMAB5: 0.5}]
+  equity_accumulating: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  equity_retired: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 1.0]
+  glide_years: [0, 5, 10]
+  rules: [R1, R2, R3, R4]             # R1 yearly both ways, R2 yearly equity->bonds, R3 band both ways, R4 band equity->bonds
+  withdrawal_rate: 0.04               # "percent": of the current net wealth every January
+  mixes:
+    "45 RSST / 55 GDE": {RSST: 0.45, GDE: 0.55}
+    "50 VT / 50 VBR": {VT: 0.5, VBR: 0.5}
+    "50 SP / 25 GLD / 25 MF": {SP: 0.5, GLD: 0.25, MF: 0.25}
+  screening:
+    plan: {bonds_acc: IMAB5, bonds_ret: IMAB5, equity_acc: 0.8, equity_ret: 0.4, glide_years: 10, rebalance: R2, acc_years: 20}
+    paths: 1000
+    select: 6                         # best by M1, besides the three that always enter
+    always: [SP, VT, "45 RSST / 55 GDE"]
+  allocation_line: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]     # constant equity shares, with the C5 champion's (30+30) equity mix or the S&P, fixed income and rule
+scenarios:
+  centrals:
+    C5: {real_rate: 0.05, equity: 0.05, alpha_cut: 0.5, gold: 0.01, fx: 0.0, bond_premium: 0.01}
+    C35: {real_rate: 0.035, equity: 0.05, alpha_cut: 0.5, gold: 0.01, fx: 0.0, bond_premium: 0.01}
+  meaning: "real_rate: Brazilian real rate of the Selic; equity: real USD return of the S&P (ex-US moving with it); gold: real USD return; fx: real change of the dollar; alpha_cut: share of positive historical alpha removed; bond_premium: premium of the longest-earning index over the Selic"
+  sensitivity: {real_rate: [0.03, 0.07], bond_premium: [0.0, 0.02], equity: [0.03, 0.07], alpha_cut: [0.0, 1.0], gold: [0.0, 0.02], fx: [-0.015, 0.015]}    # one at a time around C5 and around C35 (the real-rate ones coincide and run once)
+  stresses:                           # over C5
+    factors_dead_brazil_expensive: {alpha_cut: 1.0, real_rate: 0.07}
+    weak_dollar_weak_stocks: {fx: -0.015, equity: 0.03}
+    cheap_brazil: {real_rate: 0.03, bond_premium: 0.0, equity: 0.07}
+  sweep_real_rate: [0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.06, 0.07]
+  history: "no adjustment of the means (the block bootstrap of the history itself)"
+  method: "`oq_tools.retirement.brl_scenarios`: monthly log returns of the history shifted by the premises, keeping volatility, correlation and tails"
+  bootstrap: {block: 12, robustness_blocks: [6, 24], circular: true, months: 720, common_indices: "every plan sees the same paths; 20+30 uses the first 600 months"}
+selection:
+  stage1: {paths: 200, seed: 102, scenarios: [C5, C35], plans: "every distinct plan"}
+  survivors: "the 300 best by M1 of each (central, horizon), plus every all-equity plan of the grid"
+  stage2: {paths: 10000, seed: 103, champion: "the first of stage 2 of each (central, horizon)"}
+  screening_seed: 101
+  report: {paths: 10000, seeds: [201, 202, 203, 204, 205], rule: "every number of the REPORT is the mean over these seeds, M1 with its standard deviation across them; no selection seed is used for a reported number"}
+  region: "of each (central, horizon): the stage-2 plans whose M1 is within 2 across-seed standard deviations (of the champion, on the report seeds) of the champion's stage-2 M1; described by composition and size, not ranked"
+  measured_on: "champions, comparators and constant allocations in every scenario and in the sweep; the region in the central it came from (costs, withdrawal rates included)"
+  comparators: "the champion's equity mix at 100% all life, 100% S&P and 100% VT"
+  h9: "ranks from stage 2; the M1 of the 1st and the 20th as the mean over the report seeds"
+windows:
+  main: {start: 1996-01, end: 2026-11, months: 371, note: "first and last monthly return; 2026-11 is the last month with every series (the simulated US series stop on 2026-11-27)"}
+  no_cdi_proxy: {start: 2002-01, end: 2026-11}
+  all_real: {start: 2003-10, end: 2026-11}
+  halves: {first: [1996-01, 2010-12], second: [2011-01, 2026-11]}
+  legacy_history_2003: {start: 2003-01, end: 2026-11}
+  rolling: {horizons_years: [10, 15, 20], accumulation: "every start month, the champion's accumulation with its glide cut to the window", retirement: "every start month, R$ 100 at the retirement allocation under the four rules", conditions: "real Selic of 12 months, real exchange rate and CAPE at the start month, as in the legacy (the trailing 12 months include the first month of the window)"}
+oos:
+  paths_stage1: 200
+  seeds: {screening: 301, stage1: 301, stage2: 302}
+  rule: "screening, stage 1 and stage 2 (same survivor rule, 30+30) repeated inside each half on its own history, no shifts; the second half runs the plans of the first half's nine equity mixes; Spearman over the stage-1 M1 of all plans"
+  top: 50
+assets:
+  method: "monthly returns from month-end levels; every equity series is a simulated total return series in US dollars, net of the part of the fund fee it does not already charge ((1 - max(fee_real - fee_embedded, 0))^(1/12)) and of 30% US withholding on the dividend yield / 12; in reais (1 + r)(1 + fx) - 1, fx the month-end PTAX (BCB SGS 1, sell)"
+  source: "`reference:total:<ticker>` (simulated series of the reference site, imported from the legacy cache)"
+  series:                             # fee_real, fee_embedded and dividend yield as in the legacy config
+    SP: {ticker: SPYSIM, fee_real: 0.0003, fee_embedded: 0.0, div_yield: 0.015, spec: {block: SP}}
+    VT: {ticker: VTSIM, fee_real: 0.0006, fee_embedded: 0.0, div_yield: 0.020, spec: {}}
+    XUS: {ticker: VXUSSIM, fee_real: 0.0005, fee_embedded: 0.0, div_yield: 0.030, spec: {block: XUS}}
+    QQQ: {ticker: QQQSIM, fee_real: 0.0020, fee_embedded: 0.0020, div_yield: 0.007, spec: {}}
+    VBR: {ticker: VBRSIM, fee_real: 0.0007, fee_embedded: 0.0, div_yield: 0.020, spec: {}}
+    MTUM: {ticker: MTUMSIM, fee_real: 0.0015, fee_embedded: 0.0015, div_yield: 0.010, spec: {}}
+    SPMO: {ticker: SPMOSIM, fee_real: 0.0013, fee_embedded: 0.0013, div_yield: 0.010, spec: {}}
+    VTV: {ticker: VTVSIM, fee_real: 0.0004, fee_embedded: 0.0, div_yield: 0.024, spec: {}}
+    USMV: {ticker: USMVSIM, fee_real: 0.0015, fee_embedded: 0.0015, div_yield: 0.018, spec: {}}
+    RSST: {ticker: RSSTSIM, fee_real: 0.0099, fee_embedded: 0.0099, div_yield: 0.005, spec: {exposures: {SP: 1.0, MF: 1.0}, funded_leverage: 1.0}}
+    GDE: {ticker: GDESIM, fee_real: 0.0020, fee_embedded: 0.0020, div_yield: 0.005, spec: {exposures: {SP: 0.9, GOLD: 0.9}, funded_leverage: 0.8}}
+    NTSX: {ticker: NTSXSIM, fee_real: 0.0020, fee_embedded: 0.0020, div_yield: 0.012, spec: {exposures: {SP: 0.9, UST: 0.6}, funded_leverage: 0.5}}
+    RSSB: {ticker: RSSBSIM, fee_real: 0.0039, fee_embedded: 0.0039, div_yield: 0.015, spec: {exposures: {SP: 0.6, XUS: 0.4, UST: 1.0}, funded_leverage: 1.0}}
+    NTSI: {ticker: NTSISIM, fee_real: 0.0026, fee_embedded: 0.0026, div_yield: 0.025, spec: {exposures: {XUS: 0.9, UST: 0.6}, funded_leverage: 0.5}}
+    NTSD: {ticker: NTSDSIM, fee_real: 0.0032, fee_embedded: 0.0032, div_yield: 0.025, spec: {exposures: {XUS: 0.9, UST: 0.6}, funded_leverage: 0.5}}
+    GLD: {ticker: GLDSIM, fee_real: 0.0010, fee_embedded: 0.0, div_yield: 0.0, spec: {block: GOLD}}
+    MF: {ticker: DBMFSIM, fee_real: 0.0085, fee_embedded: 0.0085, div_yield: 0.0, spec: {block: MF}}
+  proxies:
+    RSST: "before 2000-01: daily SPYSIM + 0.5 KMLMSIM + 0.5 DBMFSIM (KMLMSIM before 2000-01-03) - CASHX, rebalanced daily, less 0.09% a year"
+    MF: "DBMFSIM spliced daily on KMLMSIM before 2000-01-03 (months up to 2000-01 flagged)"
+  fixed_income:
+    SELIC: {real: "anbima IMA-S, returns from 2002-01", proxy: "compounded daily Selic (BCB SGS 11) up to 2001-12"}
+    IMAB5: {real: "anbima IMA-B 5 and BCB SGS 12467 (concatenated, BCB from 2004-04-30 to 2023-05-18), returns from 2003-10", proxy: "anbima IMA-C 5, 2002-01 to 2003-09; compounded CDI up to 2001-12"}
+    IMAB: {real: "anbima IMA-B and BCB SGS 12466, returns from 2003-10", proxy: "anbima IMA-C, 2002-01 to 2003-09; CDI up to 2001-12"}
+    IMAB5P: {real: "anbima IMA-B 5+ and BCB SGS 12468, returns from 2003-10", proxy: "anbima IMA-C 5+, 2002-01 to 2003-09; CDI up to 2001-12"}
+  fixed_income_fees: {SELIC: 0.0015, IMAB5: 0.0020, IMAB: 0.0025, IMAB5P: 0.0025}     # a year, off every index month
+  auxiliary: {cash_usd: CASHX, ust_usd: IEFSIM, us_cpi: INFLATION, cdi: "bcb SGS 12", ipca: "bcb SGS 433", selic_real12: "12 months of BCB SGS 11 over 12 of the IPCA", cape: "shiller SHILLER_CAPE"}
+lifecycle:
+  engine: "`oq_tools.retirement.brl_lifecycle`, float32 (a test checks it against float64)"
+  params: {initial: 0.0, monthly: 1000.0, tax_rate: 0.15, cdi_tax: [[6, 0.225], [12, 0.20]], fx_cost_out: 0.011, fx_cost_in: 0.005, band: 0.05, domestic: [SELIC, IMAB5, IMAB, IMAB5P], single_tax_pool: false, bond_loss_offset: false, reinvest_cdi_leftover: true}
+  parity_params: {bond_loss_offset: true, reinvest_cdi_leftover: false}      # legacy behaviour, H1 only
+  notes: "no offset of losses for the Brazilian ETF (15% withheld at source); the foreign compartment offsets its own (Law 14,754/2023); retirement pays yearly into a CDI account taxed on the regressive table"
+  iof: {rate: 0.011, checked: 2026-12-13, url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm", text: "Decree 6,306/2007, art. 15-B, XXI-A: 1.10% on a remittance by a resident for investment, wording of Decree 12,499/2025 (the page notes Legislative Decree 176/2025 and ADC 96; the decree's rates were restored by the Supreme Court in 2025-07)"}
+costs:
+  base: "fx_cost_out 1.1% on every real sent abroad (the IOF, no exchange spread), fx_cost_in 0.5% on every real brought back; no commission or trading cost"
+  stress: [2, 3]                      # both FX costs times this, on the champions, region and comparators in C5 and C35
+  not_modeled: "the exchange spread (the 2x and 3x stresses stand for it), fund bid-ask, US estate tax"
+execution:
+  base: "monthly engine: every trade at the close of the month in which it is decided"
+  robustness: "D+1 does not apply: the engine is monthly, with no decision made from a price that is then traded a day later"
+benchmark: "100% of the same equity mix"
+bars:
+  h1:
+    rel_max: 0.05
+    weights: [0.0, 0.2, 0.4, 0.6, 1.0]
+    rows:                             # R$ thousand a year, section 2 of the legacy review
+      central_4555: {scenario: C5, mix: "45 RSST / 55 GDE", values: [22.3, 27.4, 28.8, 26.7, 18.2]}
+      central_sp: {scenario: C5, mix: SP, values: [22.3, 24.9, 23.5, 19.2, 10.0]}
+      rate3: {scenario: {real_rate: 0.03}, mix: "45 RSST / 55 GDE", values: [12.3, 16.8, 19.7, 20.7, 18.2]}
+      rate3_no_premium: {scenario: {real_rate: 0.03, bond_premium: 0.0}, mix: "45 RSST / 55 GDE", values: [9.2, 13.3, 16.4, 18.3, 18.2]}
+      rate3_no_premium_sp7: {scenario: {real_rate: 0.03, bond_premium: 0.0, equity: 0.07}, mix: "45 RSST / 55 GDE", values: [9.2, 14.7, 20.4, 25.6, 32.5]}
+      history: {scenario: history, mix: "45 RSST / 55 GDE", values: [68.9, 114.9, 162.7, 205.7, 241.6]}
+      history_2003: {scenario: history_2003, mix: "45 RSST / 55 GDE", values: [33.5, 60.1, 93.6, 127.9, 173.1]}
+  h2: {ratio_min: 1.30, sds: 3.0}
+  h2b: {ratio_min: 1.30}
+  h3: {ratio_min: 1.10}
+  h4: {breakeven_max: 0.030, ratio_max_no_premium: 1.05}
+  h5: {ratio_below: 1.0}
+  h6: {equity_accumulating: [0.2, 0.8], equity_retired: [0.1, 0.5]}
+  h7: {ratio_below: 1.0}
+  h8: {overlap_max: 10, alphas: [RSST, VBR, MTUM]}
+  h9: {gap_max: 0.03, rank: 20}
+  h10: {}
+  h11: {share_max: 0.50, r2_min: 0.40, r2_lengths: 2}
+  h12: {share_min: 0.60}
+  h13: {max_passed_required: 4}
+validation:                     # `oq_tools.validation.gates` on cumprod(1 + r_plan - r_100), monthly, main window, sim with a 5-point band and 15% tax; `rerun(mult)` is the same with the cost times mult
+  cost: "1.1% of every traded value, bonds included (the engine's FX toll, charged on both sides: against the plan)"
+  plan: "the C5 30+30 champion's retirement allocation at constant weights"
+  pbo: {}                       # the constant allocations 0/20/40/60/80/100% of the 9 equity mixes x 4 fixed income, distinct
+  dsr: {family: brazil-lifecycle-glide-path, ledger_rows: 83}
+  walk_forward: {}
+  bootstrap: {block_mean: 3}    # months (the default 21 is in daily sessions)
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "the gates' own Sharpe is annualised with 252, which does not fit monthly data: only its sign is used by cost_stress"
+power:                          # oq_tools.validation.power.p_pass(years=30.9, sharpe=0.0, trials=89068)
+  p_pass_required_gates: 0.0    # table cell: 20 years, Sharpe 0.0, n 100000, 1000 simulations
+  expected_sharpe: 0.0
+seed: 0
+execution_resources: {workers: 22, batch_rows: 10000, note: "sized on synthetic paths: 2.5 GB peak, about 1.5 h projected; no cut of survivors or of the out-of-sample was needed"}
+datasets:
+  source: "`oq_data.store` with an explicit provider; nothing is synced and nothing is written to the database"
+  series_dates:                 # read before the first run (dates and counts only)
+    IMA-S: {provider: anbima, first: 2001-12-31, last: 2026-12-11, rows: 1153}
+    IMA-B_family: {provider: anbima, first: 2003-09-30, last: 2026-12-11, rows: 903, note: "IMA-B, IMA-B 5 and IMA-B 5+ each"}
+    SGS12466_7_8: {provider: bcb, first: 2004-04-30, last: 2023-05-22, rows: 4777}
+    IMA-C: {provider: anbima, first: 2001-12-31, last: 2021-03-31, rows: 232}
+    IMA-C_5_and_5+: {provider: anbima, first: 2001-12-31, last: 2011-02-28, rows: 111}
+    PTAX: {provider: bcb, series: SGS1, first: 1986-01-02, last: 2026-12-10, rows: 10261}
+    Selic: {provider: bcb, series: SGS11, first: 1986-06-04, last: 2026-12-10, rows: 10158}
+    CDI: {provider: bcb, series: SGS12, first: 1986-03-06, last: 2026-12-10, rows: 10200}
+    IPCA: {provider: bcb, series: SGS433, first: 1986-01-01, last: 2026-11-01, rows: 491}
+    SPYSIM: {provider: reference, first: 1885-03-20, last: 2026-11-27, rows: 35489, note: "CASHX and INFLATION have the same dates and count"}
+    VTSIM: {provider: reference, first: 1969-12-31, last: 2026-12-10, rows: 14359, note: "RSSBSIM, NTSISIM, NTSDSIM too"}
+    VXUSSIM: {provider: reference, first: 1969-12-31, last: 2026-11-27, rows: 14350}
+    QQQSIM: {provider: reference, first: 1986-01-02, last: 2026-11-27, rows: 10306}
+    VBRSIM: {provider: reference, first: 1926-07-01, last: 2026-11-30, rows: 25222}
+    MTUMSIM: {provider: reference, first: 1994-06-01, last: 2026-12-10, rows: 8188}
+    SPMOSIM: {provider: reference, first: 1972-03-17, last: 2026-12-10, rows: 13798}
+    VTVSIM: {provider: reference, first: 1926-07-01, last: 2026-12-10, rows: 25230}
+    USMVSIM: {provider: reference, first: 1988-05-31, last: 2026-12-10, rows: 9706}
+    RSSTSIM: {provider: reference, first: 1999-12-31, last: 2026-11-27, rows: 6768}
+    GDESIM: {provider: reference, first: 1968-04-01, last: 2026-11-27, rows: 14763, note: "GLDSIM too"}
+    NTSXSIM: {provider: reference, first: 1962-01-02, last: 2026-12-10, rows: 16345}
+    DBMFSIM: {provider: reference, first: 2000-01-03, last: 2026-11-27, rows: 6767}
+    KMLMSIM: {provider: reference, first: 1987-12-31, last: 2026-11-30, rows: 9802}
+    IEFSIM: {provider: reference, first: 1962-01-02, last: 2026-11-27, rows: 16336}
+    SHILLER_CAPE: {provider: shiller, first: 1881-01-01, last: 2026-11-01, rows: 1751}
+origin_post: none
+origin_studies: [brazil/005-brazil-fixed-income-static, brazil/000-brazilian-investor-brl]
+related: [return-stacking/000-return-stacked-core]     # 45 RSST / 55 GDE comes from there
+legacy_paths:
+  - /var/www/victor/financas/estudo-ciclo-de-vida            # bt/study.py, bt/lifecycle.py, bt/scenarios.py, config.toml, LEIA-ME.md, REVISAO.md, estudo.md, spec (read only)
+out_of_scope:
+  - "the legacy's interactive simulator"
+  - "IRF-M, private credit, US bonds as the investor's fixed income"
+  - "optimisation of weights"
+  - "a rule that moves the fixed income with the real rate (study 057)"

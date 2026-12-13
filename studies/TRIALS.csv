@@ -81,3 +81,4 @@ date,family,study,n_configs,source
 2026-12-12,br-macro-futures-book,legacy itau-001 dual momentum grid (rejected),18,quantlab strategies/_archive/itau-001 (not rebuilt)
 2026-12-12,br-macro-futures-book,legacy itau-004 EUR leg (rejected),2,quantlab strategies/_archive/itau-004 (not rebuilt)
 2026-12-13,brazil-fixed-income-mix,brazil/005-brazil-fixed-income-static,115,meta.yaml
+2026-12-13,brazil-lifecycle-glide-path,brazil/006-brazil-lifecycle-glide-path,89068,meta.yaml

@@ -163,3 +163,11 @@ brazil-fixed-income-mix:
     over 100% equity does not pass the five required gates.
   differs_from: us-vs-ex-us-equity (fixed mixes of two equity geographies) and brazil-access-path (one index through several vehicles); this mixes a local fixed income with foreign equity
   power: 0.0 (five required gates, table cell 20 years, Sharpe 0.0, n 1000)
+brazil-lifecycle-glide-path:
+  opened: 2026-12-13
+  hypothesis: >
+    For a Brazilian who saves for 20 or 30 years and withdraws for 30, Brazilian fixed income in the glide path raises the retirement income of the bad futures (10th percentile) over 100% global equity when the
+    Brazilian real rate stays near 5%, and much less or not at all near 3%; the best plans form a region of interior allocations, not a ranking; history without adjustment favours 100% equity; and the excess over
+    100% equity does not pass the five required gates.
+  differs_from: brazil-fixed-income-mix (static mixes held over the history); this is a life-cycle grid with contributions, glide paths, withdrawals and taxes over resampled futures
+  power: 0.0 (five required gates, table cell 20 years, Sharpe 0.0, n 100000)
