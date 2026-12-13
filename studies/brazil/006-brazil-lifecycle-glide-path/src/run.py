@@ -235,7 +235,8 @@ def bridge_block(run: Run, d: pd.DataFrame) -> dict:
         m1 = [run.simulate(f"bridge-{seed}", d, plans, n=n, seed=seed, premises=C.CENTRALS["C5"], circular=circular,
                            params=params).m1.to_numpy() for seed in seeds]
         out[name] = [float(x) / 1000 for x in np.mean(m1, axis=0)]
-    return {"weights": BARS["h1"]["weights"], "steps": out}
+    sd = [float(x) / 1000 for x in np.std(m1, axis=0, ddof=1)]      # the last step is the only one with several seeds
+    return {"weights": BARS["h1"]["weights"], "steps": out, "report_seeds_sd": sd}
 
 
 def screening_block(run: Run, d: pd.DataFrame, window: tuple, params: dict | None, seed: int, tag: str) -> dict:
@@ -659,7 +660,8 @@ def rate_stats(tables: dict, roles: dict, region: dict) -> dict:
             for w in (0.03, 0.035, 0.045, 0.05):
                 m1 = [v["m1"] for k, v in table.items() if k.endswith(f"| {w:g}") and f"{k.rsplit('|', 1)[0]}| 0.04" in members]
                 own = table[C.plan_id({**champ, "withdrawal_rate": w})]
-                out[f"{c} {h}+30 {w:g}"] = {"champion_m1": own["m1"], "champion_m2": own["m2"],
+                out[f"{c} {h}+30 {w:g}"] = {"champion_m1": own["m1"], "champion_m1_sd": own["m1_sd"],
+                                            "champion_m2": own["m2"],
                                             "region_median_m1": float(np.median(m1)), "region_n": len(m1)}
     return out
 

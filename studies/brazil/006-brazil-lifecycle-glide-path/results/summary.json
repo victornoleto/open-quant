@@ -154,6 +154,13 @@
   }
  },
  "bridge": {
+  "report_seeds_sd": [
+   0.16517671203613282,
+   0.26543212890625,
+   0.30335794067382815,
+   0.4039244079589844,
+   0.3471292724609375
+  ],
   "steps": {
    "CDI leftover kept": [
     23.11510546875,
@@ -3088,96 +3095,112 @@
   "withdrawal_rate": {
    "C35 20+30 0.03": {
     "champion_m1": 9705.19921875,
+    "champion_m1_sd": 88.34237728233114,
     "champion_m2": 6443.708984375,
     "region_median_m1": 9610.080078125,
     "region_n": 29
    },
    "C35 20+30 0.035": {
     "champion_m1": 10509.5830078125,
+    "champion_m1_sd": 99.72456670118535,
     "champion_m2": 7124.2880859375,
     "region_median_m1": 10427.4501953125,
     "region_n": 29
    },
    "C35 20+30 0.045": {
     "champion_m1": 11690.498046875,
+    "champion_m1_sd": 98.40332362456499,
     "champion_m2": 7901.4970703125,
     "region_median_m1": 11592.3115234375,
     "region_n": 29
    },
    "C35 20+30 0.05": {
     "champion_m1": 12122.337890625,
+    "champion_m1_sd": 107.85061958870719,
     "champion_m2": 7954.640625,
     "region_median_m1": 11990.234375,
     "region_n": 29
    },
    "C35 30+30 0.03": {
     "champion_m1": 18693.0625,
+    "champion_m1_sd": 212.1820135202227,
     "champion_m2": 12005.6484375,
     "region_median_m1": 18491.72265625,
     "region_n": 23
    },
    "C35 30+30 0.035": {
     "champion_m1": 20240.0625,
+    "champion_m1_sd": 257.4937798558029,
     "champion_m2": 13337.3330078125,
     "region_median_m1": 20011.990234375,
     "region_n": 23
    },
    "C35 30+30 0.045": {
     "champion_m1": 22470.560546875,
+    "champion_m1_sd": 299.9843252969881,
     "champion_m2": 15017.5810546875,
     "region_median_m1": 22222.7109375,
     "region_n": 23
    },
    "C35 30+30 0.05": {
     "champion_m1": 23240.70703125,
+    "champion_m1_sd": 309.69408935865783,
     "champion_m2": 15323.4267578125,
     "region_median_m1": 22992.8046875,
     "region_n": 23
    },
    "C5 20+30 0.03": {
     "champion_m1": 12561.314453125,
+    "champion_m1_sd": 60.143447274567365,
     "champion_m2": 8891.95703125,
     "region_median_m1": 12461.76904296875,
     "region_n": 8
    },
    "C5 20+30 0.035": {
     "champion_m1": 13567.197265625,
+    "champion_m1_sd": 66.36910671716991,
     "champion_m2": 10139.6982421875,
     "region_median_m1": 13467.26416015625,
     "region_n": 8
    },
    "C5 20+30 0.045": {
     "champion_m1": 15012.7470703125,
+    "champion_m1_sd": 73.70266210763674,
     "champion_m2": 11995.322265625,
     "region_median_m1": 14904.8212890625,
     "region_n": 8
    },
    "C5 20+30 0.05": {
     "champion_m1": 15509.341796875,
+    "champion_m1_sd": 80.53264917320939,
     "champion_m2": 12394.8154296875,
     "region_median_m1": 15407.78759765625,
     "region_n": 8
    },
    "C5 30+30 0.03": {
     "champion_m1": 25345.31640625,
+    "champion_m1_sd": 61.61251160398449,
     "champion_m2": 17433.95703125,
     "region_median_m1": 25178.16796875,
     "region_n": 7
    },
    "C5 30+30 0.035": {
     "champion_m1": 27362.72265625,
+    "champion_m1_sd": 64.64720190945374,
     "champion_m2": 19943.958984375,
     "region_median_m1": 27190.287109375,
     "region_n": 7
    },
    "C5 30+30 0.045": {
     "champion_m1": 30256.50390625,
+    "champion_m1_sd": 91.0064119490414,
     "champion_m2": 23811.47265625,
     "region_median_m1": 30039.48828125,
     "region_n": 7
    },
    "C5 30+30 0.05": {
     "champion_m1": 31270.296875,
+    "champion_m1_sd": 86.70696014705224,
     "champion_m2": 24833.681640625,
     "region_median_m1": 31036.005859375,
     "region_n": 7
