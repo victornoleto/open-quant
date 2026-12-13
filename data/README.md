@@ -79,7 +79,7 @@ multiplier on the ex date).
 | shiller | SHILLER_SPX, _DIV, _CAPE | price, indicator | Robert Shiller data; free with citation |
 | worldbank | WB_GOLD | price | World Bank Pink Sheet; CC BY 4.0 |
 | bcb | `SGS<code>` (PTAX, EUR PTAX, CDI, Selic, Selic target, IPCA, IMA) | price, rate, indicator, total | Banco Central do Brasil SGS; open data |
-| anbima | IMA-B, IMA-B 5, IMA-B 5+ | total | ANBIMA public downloads; attribution |
+| anbima | IMA-B, IMA-B 5, IMA-B 5+, IMA-S, IRF-M, IMA-C, IMA-C 5, IMA-C 5+ | total | ANBIMA public downloads; attribution |
 | tesouro | `BRPRE_<tenor>`, `BRREAL_<tenor>` | yield | Tesouro Transparente; open data |
 | alpaca | US daily panel, 30m, session 1h, SPY 1m, spliced OHLC | bar_1d, bar_intraday, bar_1m | Alpaca Market Data; account terms, no redistribution |
 | tiingo | US daily with dividends and splits | bar_1d | Tiingo; account terms, no redistribution |

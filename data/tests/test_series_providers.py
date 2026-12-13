@@ -93,6 +93,41 @@ def test_anbima(db, tmp_path):
     assert store.read("total", "IMA-B").tolist() == [9213.470092]
 
 
+IMA_CSV = "estudo-ciclo-de-vida/data/raw/anbima_ima_mensal.csv"
+
+
+def ima_csv(root, rows):
+    put(root / IMA_CSV, "\n".join(["indice,data,nivel", *(f"{i},{d},{v}" for i, d, v in rows)]))
+
+
+def test_anbima_import_merges_with_stored_daily_points(db, tmp_path):
+    daily = pd.Series([9213.47, 9196.68], index=pd.to_datetime(["2023-05-19", "2023-05-22"]))
+    store.write("total", "IMA-B", daily, "anbima")
+    ima_csv(tmp_path, [("IMA-B", "2003-09-30", 1000.0), ("IMA-B", "2023-05-31", 9300.0)])
+    assert run("anbima", tmp_path) == {"series/total": 4}
+    assert store.read("total", "IMA-B", provider="anbima").tolist() == [1000.0, 9213.47, 9196.68, 9300.0]
+
+
+def test_anbima_drops_the_span_the_central_bank_republishes(db, tmp_path):
+    days = ["2004-03-31", "2004-04-30", "2023-05-18", "2023-05-31"]
+    ima_csv(tmp_path, [(i, d, 1.0) for i in ("IMA-B 5", "IMA-S", "IMA-GERAL") for d in days])
+    assert run("anbima", tmp_path) == {"series/total": 6}
+    assert [str(d.date()) for d in store.read("total", "IMA-B 5").index] == ["2004-03-31", "2023-05-31"]
+    assert [str(d.date()) for d in store.read("total", "IMA-S").index] == days
+    assert not store.has("total", "IMA-GERAL")
+
+
+def test_anbima_sync_drops_the_central_bank_span_too(db, monkeypatch):
+    def fake_day(d):
+        return {i: (d.to_pydatetime(), 1.0) for i in ("IMA-B", "IMA-S")} if d == pd.Timestamp("2010-01-04") else {}
+
+    monkeypatch.setattr(P["anbima"], "fetch_day", fake_day)
+    monkeypatch.setattr(pd.Timestamp, "today", classmethod(lambda cls: pd.Timestamp("2010-01-05")))
+    with store.writer() as con:
+        assert P["anbima"].sync(con, since="2010-01-04") == {"series/total": 1}
+    assert store.has("total", "IMA-S") and not store.has("total", "IMA-B")
+
+
 def test_tesouro(db, tmp_path):
     rows = ["Tipo Titulo;Data Vencimento;Data Base;Taxa Compra Manha;Taxa Venda Manha;PU Compra Manha;PU Venda Manha;PU Base Manha"]
     for mat, rate in [("02/01/2021", "5,00"), ("02/01/2025", "9,00")]:
@@ -192,7 +227,7 @@ def test_anbima_fetch_day_posts_the_reference_date(monkeypatch):
 
     def fake_get(url, data=None, timeout=0):
         sent.update(url=url, body=data.decode())
-        return "Titulo;ignored\nIMA-B;19/05/2023;9.213,47;x\nIMA-S;19/05/2023;1,0;x\n".encode("latin1")
+        return "Titulo;ignored\nIMA-B;19/05/2023;9.213,47;x\nIMA-GERAL;19/05/2023;1,0;x\n".encode("latin1")
 
     monkeypatch.setattr(P["anbima"], "http_get", fake_get)
     day = P["anbima"].fetch_day(pd.Timestamp("2023-05-19"))
