@@ -1,7 +1,7 @@
 """Tesouro Direto (Tesouro Transparente open data): Brazilian government zero-coupon yield curves. Keyless.
 
 From the daily morning sell rates of every security, two curves are interpolated linearly in time to maturity at
-0.5, 1, 2, 3 and 5 years (no extrapolation): nominal (`Tesouro Prefixado`, LTN) as `BRPRE<tenor>`, and real
+0.5, 1, 2, 3, 5 and 10 years (no extrapolation): nominal (`Tesouro Prefixado`, LTN) as `BRPRE<tenor>`, and real
 (`Tesouro IPCA+`, NTN-B Principal) as `BRREAL<tenor>`, kind `yield`, % a year.
 """
 
@@ -20,7 +20,7 @@ name = "tesouro"
 CSV_URL = ("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/"
            "796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv")
 CURVES = {"Tesouro Prefixado": "BRPRE", "Tesouro IPCA+": "BRREAL"}
-TENORS = [0.5, 1.0, 2.0, 3.0, 5.0]
+TENORS = [0.5, 1.0, 2.0, 3.0, 5.0, 10.0]
 
 
 def datasets() -> list[str]:

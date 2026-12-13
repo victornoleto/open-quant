@@ -138,6 +138,17 @@ def test_tesouro(db, tmp_path):
     assert not store.has("yield", "BRPRE6M") and not store.has("yield", "BRREAL2Y")
 
 
+def test_tesouro_ten_year_tenor(db, tmp_path):
+    rows = ["Tipo Titulo;Data Vencimento;Data Base;Taxa Compra Manha;Taxa Venda Manha;PU Compra Manha;PU Venda Manha;PU Base Manha"]
+    for title, mat, rate in [("Tesouro IPCA+", "02/01/2025", "5,00"), ("Tesouro IPCA+", "02/01/2035", "7,00"),
+                             ("Tesouro Prefixado", "02/01/2025", "5,00"), ("Tesouro Prefixado", "02/01/2027", "9,00")]:
+        rows.append(f"{title};{mat};02/01/2020;0;{rate};0;0;0")
+    put(tmp_path / "quantlab/data/br/tesouro/raw/PrecoTaxaTesouroDireto.csv", "\n".join(rows))
+    run("tesouro", tmp_path)
+    assert store.read("yield", "BRREAL10Y").iloc[0] == pytest.approx(6.0, abs=0.01)
+    assert not store.has("yield", "BRPRE10Y")
+
+
 def test_shiller_and_worldbank(db, tmp_path):
     shiller = pd.DataFrame([["Date", "P", "D", "E", "CAPE"], [1871.01, 4.44, 0.26, 0.4, None],
                             [1871.1, 4.5, 0.27, 0.4, 10.0]])
