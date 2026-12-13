@@ -107,7 +107,7 @@ def starts_job(key: str) -> tuple[str, dict]:
     out = {}
     for s in STARTS + [ALL_REAL]:
         a = acc(w, s)
-        out[s] = {k: a[k] for k in ("real_cagr", "vol", "max_dd", "sharpe")} | {"proxy_share": C.proxy_share(G["mkt"], w, s, END)}
+        out[s] = {k: a[k] for k in ("real_cagr", "vol", "max_dd", "real_max_dd", "sharpe")} | {"proxy_share": C.proxy_share(G["mkt"], w, s, END)}
     return key, out
 
 
@@ -340,7 +340,7 @@ def identities(curves: dict) -> dict:
     one = acc(G["grid"][C.SP_ONLY], cost=0.0, tax=0.0)
     lv = C.levels(mkt, ["SP500"], *MAIN)["SP500"]
     full = C.months_of(*MAIN).insert(0, pd.Period(MAIN[0], "M") - 1)
-    factor = (mkt.ptax.reindex(full).to_numpy() / mkt.uscpi.reindex(full).to_numpy())
+    factor = (mkt.ptax.reindex(full).to_numpy() * mkt.uscpi.reindex(full).to_numpy())
     mix, sp = curves[C.HEAD], curves[C.SP_ONLY]
     brl = relative.relative_equity(mix, sp)
     usd = relative.relative_equity(mix / factor, sp / factor)

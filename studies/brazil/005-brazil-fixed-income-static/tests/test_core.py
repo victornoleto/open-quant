@@ -137,6 +137,15 @@ def test_a_one_asset_account_with_no_cost_and_no_tax_equals_its_index(mkt):
     assert acc["real_cagr"] == pytest.approx(real) and acc["max_dd"] == 0.0 and len(acc["returns"]) == 72
 
 
+def test_the_real_drawdown_is_the_drawdown_after_inflation(mkt):
+    hot = copy.copy(mkt)
+    hot.ipca = mkt.ipca * 0 + 0.05                                   # inflation above any fall of the nominal curve
+    acc = C.account(hot, {"SP500": 1.0}, "2005-01", "2010-12", cost=0.0, tax=0.0)
+    real = acc["equity"] / acc["defl"]
+    assert acc["real_max_dd"] == pytest.approx(float((real / real.cummax() - 1).min()))
+    assert acc["real_max_dd"] < acc["max_dd"] == 0.0
+
+
 def test_the_tax_is_charged_at_liquidation_and_in_reais(mkt):
     ptax = mkt.ptax.copy()
     mkt2 = copy.copy(mkt)

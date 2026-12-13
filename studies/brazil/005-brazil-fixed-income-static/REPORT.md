@@ -15,9 +15,9 @@ related: [brazil/000-brazilian-investor-brl, brazil/002-us-vs-ewz]
 
 **TL;DR**
 
-- **The headline of the original study reproduces (H1 and H2 hold), for a lump sum started in 1996.** From 1996-05 to 2026-10, after the 15% tax, 50% IMA-B 5 + 50% S&P 500 grew 8.64% a year above inflation against 8.82% for 100% S&P 500 and 8.01% for 100% IMA-B 5, with 10.7% of volatility against 21.1% and a maximum drawdown of -13.3% against -47.4%.
+- **The headline of the original study reproduces (H1 and H2 hold), for a lump sum started in 1996.** From 1996-05 to 2026-10, after the 15% tax, 50% IMA-B 5 + 50% S&P 500 grew 8.64% a year above inflation against 8.82% for 100% S&P 500 and 8.01% for 100% IMA-B 5, with 10.7% of volatility against 21.1% and a maximum drawdown, in nominal reais, of -13.3% against -47.4% (-21.3% against -61.8% after inflation). The bond index is a proxy for the first 89 months, 68 of them CDI at 15.5% real a year; from 2004-01, with no proxy month, the 50/50 trails by 0.27 points a year (6.28% against 6.55%), still inside the H2 bar.
 - **It depends on when you start (H4, H5, H6 hold).** The 50/50 ends ahead in 56.3% of all ten-year windows, but in 100% of those starting up to 2005 and 17.6% of those starting from 2006. Without the months where the bond index is a proxy (starts from 2003-10) it wins 31.6%. From 2010 the S&P made 13.75% a year and the 50/50 9.15%. The real Selic of the 12 months before the start explains half of the spread (R² 0.51).
-- **The risk part is mostly robust (H3 fails, narrowly).** Volatility is half in the main window and every start year. The drawdown is under 0.30 times the S&P's in three of the four, and 0.46 times from 2010 (-12.2% against -26.5%), above the registered 0.40.
+- **The risk part is mostly robust (H3 fails, narrowly).** Volatility is half in the main window and every start year. The nominal drawdown is under 0.30 times the S&P's in three of the four, and 0.46 times from 2010 (-12.2% against -26.5%), above the registered 0.40. Part of the smaller fall is the real losing value in crises: with the real exchange rate locked, the ratio is 0.42 to 0.43 in all four.
 - **With monthly deposits the answer flips.** R$ 1,000 a month (indexed by the IPCA) ended with R$ 1.35 million of 1996 reais in the 50/50 and R$ 1.72 million in the S&P alone (real internal rate of return 7.5% against 8.8% a year).
 - **Part of the S&P's return was the real.** With the real exchange rate locked at its 1996 value, the S&P falls from 8.82% to 6.42% a year and the 50/50 (7.34%) comes out ahead (H7 holds). The 50/50's excess over the S&P is noise or worse: it passes 1 of the 5 required gates (H8 holds).
 
@@ -32,7 +32,7 @@ It was rebuilt on the market store with the repository's engine, a trading cost,
 - **Grid (the honest n is 115).** Four Brazilian fixed income series (Selic, IMA-B 5, IMA-B, IMA-B 5+) with three equity series (S&P 500, world, Nasdaq 100), from 0% to 100% equity in steps of 10 points, duplicates counted once. IMA-B 5, IMA-B and IMA-B 5+ are ANBIMA's inflation-linked government bond indices (up to 5 years, all, above 5 years).
 - **Everything in reais.** A dollar asset is its dollar level times the month-end PTAX. Dividends of US assets are net of 30% withholding. Index sources pay the fee of the real fund (LFTS11 0.15%, B5P211 0.20%, IMAB11 and IB5M11 0.25%, IVV 0.03%).
 - **One account.** Monthly steps on `oq_tools.core.sim`: constant targets, a trade only when a weight drifts more than 5 points, 5 bps of cost on each order, 15% tax on the realized gain of the year with losses carried forward (Law 14,754), and the unrealized gain charged at the end. The lump sum is R$ 10,000. The contribution account deposits R$ 1,000 × IPCA at the start of each month and buys what is below target without selling (`contribution_mode="shortfall"`, added to the engine for this study).
-- **Real returns** are after tax, deflated by the IPCA. Volatility and Sharpe are monthly × √12, drawdowns are on month ends.
+- **Real returns** are after tax, deflated by the IPCA. Volatility and Sharpe are monthly × √12. Drawdowns are on month ends and in nominal reais (the registered H3 measure) unless marked "after inflation".
 - **Proxy months.** ANBIMA's indices do not reach 1996. The table shows what stands in. Every table below that uses a proxy says so.
 
 | Series | Proxy months (from 1996-05) | Stand-in |
@@ -43,7 +43,7 @@ It was rebuilt on the market store with the repository's engine, a trading cost,
 | Nasdaq 100 | 35, to 1999-03 | ^NDX price plus a 0.3% dividend |
 | S&P 500 | none | |
 
-The CDI months are not a small detail: the stand-in grew 15.5% a year above inflation with almost no volatility, which is not how an inflation-linked index behaves. (The task that ordered this study said CDI to 2001-11; the splice finds the first IMA-C return in 2002-01, so CDI runs to 2001-12.)
+The CDI months are not a small detail: the stand-in grew 15.5% a year above inflation with almost no volatility, which is not how an inflation-linked index behaves. The CDI runs to 2001-12 because the first IMA-C return is in 2002-01.
 
 ## The headline, rebuilt
 
@@ -53,7 +53,8 @@ The CDI months are not a small detail: the stand-in grew 15.5% a year above infl
 |---|---:|---:|---:|
 | Real growth a year, after tax | 8.01% | 8.64% | 8.82% |
 | Volatility | 3.6% | 10.7% | 21.1% |
-| Maximum drawdown | -1.8% | -13.3% | -47.4% |
+| Maximum drawdown, nominal reais | -1.8% | -13.3% | -47.4% |
+| Maximum drawdown, after inflation | -7.2% | -21.3% | -61.8% |
 | Sharpe over the CDI | 0.39 | 0.21 | 0.19 |
 
 † uses proxy months.
@@ -66,7 +67,7 @@ Against 100% S&P, the 50/50 finished at 0.92 of its wealth, was ahead in 69% of 
 
 ![Real growth by equity weight](assets/fig02-grid.png)
 
-Real growth a year, after tax, 1996-05 to 2026-10. Every column but "100% equity" holds a fixed income series with proxy months (†), and so do the VT and Nasdaq columns.
+Real growth a year, after tax, 1996-05 to 2026-10. Every column but "100% equity" holds a fixed income series with proxy months (†), and so do the world and Nasdaq rows.
 
 | Fixed income + equity | 100% fixed income | 50% equity | 100% equity |
 |---|---:|---:|---:|
@@ -77,13 +78,13 @@ Real growth a year, after tax, 1996-05 to 2026-10. Every column but "100% equity
 | IMA-B 5 + world † | 8.01% | 7.44% | 6.59% |
 | IMA-B 5 + Nasdaq 100 † | 8.01% | 10.82% | 12.53% |
 
-The answer depends on which equity you hold. Next to the world fund, which lagged in this window, the Brazilian bonds raised the return and lowered the risk. Next to the Nasdaq 100 they cost 1.7 points a year. Longer bonds (IMA-B 5+) returned more than short ones with a deeper drawdown (-19.8% in the 50/50 against -13.3%). Nothing here was chosen from the grid: the headline pair was fixed before the run.
+The answer depends on which equity you hold. Next to the world fund, which lagged in this window, the Brazilian bonds raised the return and lowered the risk. Next to the Nasdaq 100 they cost 1.7 points a year. Longer bonds (IMA-B 5+) returned more than short ones with a deeper drawdown (-19.8% in the 50/50 against -13.3% nominal; -25.8% against -21.3% after inflation). Nothing here was chosen from the grid: the headline pair was fixed before the run.
 
 ## The start of the window
 
 ![Ten-year advantage by start month](assets/fig03-advantage-by-start.png)
 
-Share of windows in which IMA-B 5 + S&P 50/50 ends above 100% S&P. Each window is its own account. Windows starting before 2003-10 use proxy months (†).
+Share of windows in which IMA-B 5 + S&P 50/50 ends above 100% S&P. Each window is its own account. Windows starting before 2003-10 use proxy months (†); the world row also uses the VT stand-in up to 2008-06.
 
 | Length | 3 years | 5 years | 10 years | 15 years | 20 years |
 |---|---:|---:|---:|---:|---:|
@@ -106,7 +107,7 @@ The last row was added after the first run (no bar): among windows with real ind
 
 By start month, to 2026-10 († where the window has proxy months):
 
-| Start | 100% S&P | 50/50 | 100% IMA-B 5 | 50/50 drawdown / S&P drawdown | Real Selic, 12 months before |
+| Start | 100% S&P | 50/50 | 100% IMA-B 5 | 50/50 drawdown / S&P drawdown, nominal | Real Selic, 12 months before |
 |---|---:|---:|---:|---:|---:|
 | 1996-05 † | 8.82% | 8.64% | 8.01% | -13.3% / -47.4% | 21.3% |
 | 2000-01 † | 5.16% | 6.06% | 6.62% | -12.6% / -47.4% | 15.3% |
@@ -115,7 +116,7 @@ By start month, to 2026-10 († where the window has proxy months):
 | 2010-01 | 13.75% | 9.15% | 4.21% | -12.2% / -26.5% | 5.4% |
 | 2016-01 | 10.59% | 7.54% | 4.02% | -12.0% / -26.5% | 2.3% |
 
-H5 holds: the share is at least 90% for starts up to 2005 (100%), at most 30% after (17.6%), and from 2010 the S&P is 4.6 points a year ahead (bar: 2.0). H3 fails on one cell: from 2010 the S&P's own drawdown was shallow, so the 50/50's -12.2% is 0.46 of it (bar 0.40). Volatility was 0.49 to 0.51 of the S&P's in all four start years.
+H5 holds: the share is at least 90% for starts up to 2005 (100%), at most 30% after (17.6%), and from 2010 the S&P is 4.6 points a year ahead (bar: 2.0). H3 fails on one cell: from 2010 the S&P's own drawdown was shallow, so the 50/50's -12.2% is 0.46 of it (bar 0.40). Volatility was 0.49 to 0.51 of the S&P's in all four start years. After inflation (not the registered measure) the drawdown ratios are 0.34, 0.33, 0.34 and 0.55 for the starts of 1996-05, 2000-01, 2004-01 and 2010-01.
 
 ## The real rate at the start
 
@@ -138,7 +139,7 @@ Read this as a description, not a forecasting rule. The 247 windows overlap and 
 
 The real went from 0.99 to 5.42 per dollar (5.7% a year), 2.3% a year more than the gap between Brazilian and US inflation explains. Two other views of the same accounts:
 
-- **Dollars** (the same reais account divided by the PTAX, deflated by US CPI). It cannot change who wins: the ratio of two accounts is the same in both currencies (checked to 4e-16). The S&P made 6.41% and the 50/50 6.23%. In dollars 100% IMA-B 5 is not a calm asset: its drawdown is -42.7%.
+- **Dollars** (the same reais account divided by the PTAX, deflated by US CPI). It cannot change who wins: both accounts are divided by the same factor, so their ratio is the same in both currencies by construction. The S&P made 6.41% and the 50/50 6.23%. In dollars 100% IMA-B 5 is not a calm asset: its drawdown is -42.7%.
 - **Real exchange rate locked** at its value when the window starts (a new simulation in which the PTAX moves only with the two inflations). This one removes the depreciation.
 
 | Real growth a year (S&P / 50/50) | actual PTAX | locked real rate |
@@ -147,6 +148,8 @@ The real went from 0.99 to 5.42 per dollar (5.7% a year), 2.3% a year more than 
 | from 2000-01 † | 5.16% / 6.06% | 4.29% / 5.64% |
 | from 2004-01 | 6.55% / 6.28% | 6.58% / 6.25% |
 | from 2010-01 | 13.75% / 9.15% | 9.52% / 6.99% |
+
+The lock also changes the risk. The 50/50's nominal drawdown from 1996 goes from -13.3% to -20.8% while the S&P's stays near -48%, and the ratio between them is 0.42 to 0.43 in all four starts, above the 0.40 of H3 (not the registered measure). Volatility stays about half: 0.52 to 0.53 of the S&P's.
 
 H7 holds: from 1996 the S&P loses 2.4 points a year (bar: 1.0) and the 50/50 is ahead. The currency does not explain the start-date effect: with the rate locked, from 2010 the S&P is still 2.5 points ahead, and the share of ten-year windows the 50/50 wins barely moves (58.7% against 56.3%).
 
@@ -165,16 +168,16 @@ A likely reason, not tested: much of a contributor's money was invested only for
 
 **Costs and delay** (50/50 against 100% S&P; D+1 means the band trade decided at a month end executes at the next):
 
-| | gap in real growth | ten-year windows won | 50/50 volatility | 50/50 drawdown |
+| | gap in real growth | ten-year windows won | 50/50 volatility | 50/50 drawdown, nominal |
 |---|---:|---:|---:|---:|
 | base † | -0.19 pts | 56.3% | 10.7% | -13.3% |
-| costs × 2 † | -0.19 pts | 56.3% | 10.7% | -13.3% |
+| costs × 2 † | -0.19 pts | 56.3% | 10.7% | -13.4% |
 | costs × 3 † | -0.19 pts | 56.3% | 10.7% | -13.4% |
 | D+1 † | -0.14 pts | 56.3% | 10.8% | -12.3% |
 
 H2 and H4 hold in every variant. The account trades in 22 months out of 366, so costs do not matter.
 
-**Gates** on the monthly excess of the 50/50 over 100% S&P (family n = 115). The excess lost 2.3% a year (Sharpe -0.16, monthly × √12).
+**Gates** on the monthly excess of the 50/50 over 100% S&P, 1996-05 to 2026-10 † (family n = 115). The excess lost 2.3% a year (Sharpe -0.16, monthly × √12).
 
 | Gate | Result |
 |---|---|
@@ -196,7 +199,7 @@ H8 holds (at most 4 of 5; it passes 1). With a negative excess this was close to
 | 100% IMA-B 5: growth / vol / drawdown † | 8.02% / 3.57% / -1.85% | 8.02% / 3.57% / -1.85% | 8.01% / 3.57% / -1.85% |
 | 100% S&P 500 | 8.82% / 21.06% / -47.39% | 8.82% / 21.06% / -47.39% | 8.82% / 21.06% / -47.39% |
 | 50/50 IMA-B 5 + S&P † | 8.62% / 10.38% / -13.35% | 8.64% / 10.70% / -13.32% | 8.64% / 10.70% / -13.33% |
-| 50/50 Selic + S&P † | 8.02% / 10.38% / -14.58% | 8.01% / 10.69% / -14.01% | 8.00% / 10.68% / -14.03% |
+| 50/50 Selic + S&P † | 8.02% / 10.38% / -14.58% | 8.01% / 10.68% / -14.01% | 8.00% / 10.68% / -14.03% |
 | 50/50 IMA-B 5 + world † | 7.44% / 9.77% / -15.30% | 7.44% / 9.99% / -14.99% | 7.44% / 9.99% / -15.01% |
 
 - **Volatility of the mixes (about 0.3 points higher).** Without any tax the two engines give the same volatility for the 50/50 (10.61%) and the single assets match to the digit. The difference is when the tax is paid: the original takes it in the month of the sale, the rebuild in January of the next year, as Law 14,754 does. In January 1999 the original nets the tax against a large gain; here it falls on a later month.
@@ -211,20 +214,20 @@ H8 holds (at most 4 of 5; it passes 1). With a negative excess this was close to
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Accumulated | 13.57 | 14.63 | 14.57 | 14.72 | 15.32 | 15.58 | 15.19 | 15.62 | 15.62 |
 
-A yearly rebalance in August lands within 0.0004 of the page. It is a **candidate, not an explanation**: it was the best of 33 rules tried (every calendar month, and the window shifted a month each way), both assets alone already sit 0.02 above the page, and the August account's volatility and drawdown (7.97%, -10.8%) do not match the page's (8.42%, -12.6%). The gap stays open.
+A yearly rebalance in August lands within 0.0004 of the page. It is a **candidate, not an explanation**: it was the best of 33 rules tried (every calendar month, and the window shifted a month each way), both assets alone already sit 0.02 above the page, and the August account's volatility and drawdown (7.97%, -10.8%) do not match the page's (8.42%, -12.6%). The gap stays open. The page's annual growth also implies about 21.6 years for its accumulated figures, in all three rows, against 22 in calendar months, which suggests a daily calendar; only monthly rules were tried.
 
 ## Conclusion / what I'd run
 
 **No, not "always", and not for return.** Hold Brazilian fixed income next to global equity if you want a much smaller fall, and accept that it may cost return. Over 1996-2026 the price was 0.2 points a year for half the volatility. Without the proxy years, the median ten-year window trailed by 3.7 points a year. A contributor paid it in full: 21% less wealth.
 
-If I held a sleeve, it would be IMA-B 5 through B5P211, the short inflation-linked index, for its small drawdown in reais. The longer bonds (IMA-B 5+) added 0.4 points a year to the 50/50, with a drawdown of -19.8% instead of -13.3%. Size it by the drawdown you can stand, not by the 1996 return. I would not set it from the real rate on the strength of the fit above; this study does not test that as a rule.
+If I held a sleeve, it would be IMA-B 5 through B5P211, the short inflation-linked index, for its small drawdown (-1.8% in nominal reais, -7.2% after inflation). The longer bonds (IMA-B 5+) added 0.4 points a year to the 50/50, with a drawdown of -19.8% instead of -13.3%. Size it by the drawdown you can stand, not by the 1996 return. I would not set it from the real rate on the strength of the fit above; this study does not test that as a rule.
 
 ### Fund due diligence (Rule 6)
 
 | Fund | Role | Fee | Net assets | Index and notes | Source, read |
 |---|---|---:|---|---|---|
-| B5P211 (It Now IMA-B5 P2, Itau) | the fixed income sleeve | 0.20% a year | between R$ 3.7 and 4.9 billion depending on the source; none dates it to December | ANBIMA IMA-B 5 P2, a close relative of the IMA-B 5 used here, not the same index; Brazilian sovereign inflation-linked bonds up to 5 years; 15% tax on sale, not offset against foreign gains; no closure notice found | [ETFs Brasil](https://etfsbrasil.com.br/etfs/b5p211), [Status Invest](https://statusinvest.com.br/etfs/b5p211), search results of 2026-12-13; R$ 4.9 billion from brazil/000's read of 2026-12-11 |
-| IVV (iShares Core S&P 500) | the equity leg of the headline | 0.03% | about US$ 869 billion (2026-07-31) | S&P 500; no closure risk at this size | [BlackRock](https://www.blackrock.com/us/individual/products/239726/), search results of 2026-12-13 |
+| B5P211 (It Now IMA-B5 P2, Itau) | the fixed income sleeve | 0.20% a year | R$ 4.9 billion (2026-12-03) | ANBIMA IMA-B 5 P2, a close relative of the IMA-B 5 used here, not the same index; Brazilian sovereign inflation-linked bonds up to 5 years; 15% tax on sale, not offset against foreign gains; no closure notice found | [It Now](https://www.itnow.com.br/b5p211/preco-yield/), [ETFs Brasil](https://www.etfsbrasil.com.br/etfs/b5p211), search results of 2026-12-13 |
+| IVV (iShares Core S&P 500) | the equity leg of the headline | 0.03% | about US$ 853 billion (2026-11-30, Fidelity); US$ 875 billion on the issuer's page (2026-11-13) | S&P 500; no closure risk at this size | [Fidelity](https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=IVV), [BlackRock](https://www.blackrock.com/us/financial-professionals/products/239726/ishares-core-sp-500-etf), search results of 2026-12-13 |
 
 The issuer pages were not opened; figures come from search results. The other funds named for fees (LFTS11, IMAB11, IB5M11, QQQ) and the world and Nasdaq series are historical series here: none was checked and none is recommended.
 
@@ -234,6 +237,7 @@ The issuer pages were not opened; figures come from search results. The other fu
 - **One country, one currency history.** 30 years with one large devaluation (1999) and about 3 independent ten-year windows. Shares of overlapping windows are descriptions of one path.
 - **The bars were written after the original results were seen** (H1 to H5).
 - **Tax of the Brazilian ETF.** The study puts one 15% on the account's sum, with losses carried forward. A Brazilian ETF withholds its own 15% on sale and does not offset losses against foreign assets.
+- **No DD for the other tickers.** LFTS11, IMAB11, IB5M11 and QQQ (and the world series' funds) are cited only as historical series or fee sources.
 - **Indices, not funds.** No premium, discount or tracking error; B5P211 tracks a P2 variant of the index.
 - **IOF and the exchange spread** of sending money abroad are not modelled (brazil/001 prices them); they would reduce the equity side.
 - **The world series is a mutual-fund blend until 2008-06**, and Yahoo's adjusted close of mutual funds includes capital gain distributions, here taxed like dividends.

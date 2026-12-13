@@ -290,10 +290,12 @@ def account(mkt: Market, weights: dict, start, end, *, cost: float = COST, contr
         out.update(final_real=liq / defl[-1], invested_real=invested, irr_real=xirr(dates, flows) / 100.0)
         return out
     r = eq.pct_change().dropna()
+    real = eq / out["defl"]
     cdi = mkt.cdi.reindex(months).to_numpy()
     ex = r.to_numpy() - cdi
     out.update(returns=r, real_cagr=float((liq / INITIAL / defl[-1]) ** (12 / len(months)) - 1),
                vol=float(r.std(ddof=1) * np.sqrt(12)), max_dd=float((eq / eq.cummax() - 1).min()),
+               real_max_dd=float((real / real.cummax() - 1).min()),
                sharpe=float(ex.mean() / ex.std(ddof=1) * np.sqrt(12)))
     return out
 
