@@ -1,4 +1,4 @@
-"""Scenario paths for `brl_lifecycle`: block bootstrap with indices common to every plan and, on top of it, a shift of
+"""Scenario paths for `brl_lifecycle`: block bootstrap (circular on request) with indices common to every plan and, on top of it, a shift of
 the means by explicit assumptions that keeps volatility, correlation and tails.
 
 Ported and adapted from the legacy life-cycle study (`bt/scenarios.py`), not rewritten. The other samplers do not
@@ -42,14 +42,16 @@ def _log(d: pd.DataFrame, column: str) -> np.ndarray:
     return np.log1p(d[column].to_numpy(float))
 
 
-def block_indices(T: int, H: int, block: int, n: int, seed: int) -> np.ndarray:
-    """(H, n) row indices into a history of T months: n paths of consecutive blocks of `block` months."""
+def block_indices(T: int, H: int, block: int, n: int, seed: int, *, circular: bool = False) -> np.ndarray:
+    """(H, n) row indices into a history of T months: n paths of consecutive blocks of `block` months. `circular`
+    lets a block start in any month and wrap to the first one, so every month is drawn equally often; without it (the
+    legacy draw) the first and last `block` - 1 months come up less."""
     if not 1 <= block <= T:
         raise ValueError(f"block must be between 1 and the {T} months of history, got {block}")
     rng = np.random.default_rng(seed)
     nb = -(-H // block)
-    starts = rng.integers(0, T - block + 1, size=(nb, n))
-    idx = (starts[:, None, :] + np.arange(block)[None, :, None]).reshape(nb * block, n)[:H]
+    starts = rng.integers(0, T if circular else T - block + 1, size=(nb, n))
+    idx = (starts[:, None, :] + np.arange(block)[None, :, None]).reshape(nb * block, n)[:H] % T
     return idx.astype(np.int32)
 
 

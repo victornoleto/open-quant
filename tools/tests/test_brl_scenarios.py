@@ -79,6 +79,27 @@ def test_block_indices_rejects_a_block_longer_than_the_history(block):
         sc.block_indices(12, 24, block, 1, 0)
 
 
+def test_block_indices_are_not_circular_by_default():
+    starts = np.random.default_rng(42).integers(0, 360 - 12 + 1, size=(2, 3))
+    want = (starts[:, None, :] + np.arange(12)[None, :, None]).reshape(24, 3)
+    assert (sc.block_indices(360, 24, 12, 3, 42) == want).all()
+
+
+def test_circular_blocks_wrap_around_the_end():
+    a = sc.block_indices(T=24, H=600, block=6, n=50, seed=1, circular=True)
+    assert a.shape == (600, 50) and a.min() == 0 and a.max() == 23
+    step = np.diff(a.reshape(100, 6, 50), axis=1)
+    assert set(np.unique(step)) == {1, -23}  # inside a block: the next month, or back to the first one
+
+
+def test_circular_blocks_weigh_every_month_alike():
+    def ratio(circular):
+        count = np.bincount(sc.block_indices(24, 60, 6, 20_000, 3, circular=circular).ravel(), minlength=24)
+        return count.min() / count.max()
+
+    assert ratio(True) > 0.9 and ratio(False) < 0.3  # not circular: the first month enters one block in 19
+
+
 def test_apply_moves_the_mean_and_keeps_volatility_and_correlation():
     R = np.random.default_rng(0).normal(0.01, 0.05, (360, 3))
     s = np.array([0.002, -0.001, 0.0])
