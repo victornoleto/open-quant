@@ -1,8 +1,8 @@
 ---
 title: "Five leveraged-ETF rotation families in one search: the winner of the post stays near the top and is not overfit by PBO, but the deflated Sharpe fails at the honest n, the 95% relative-equity bar misses by 0.003 points, and QQQ is a harder benchmark than SPY in CAGR but not in Sortino over the whole window"
 slug: trend-sleeve/010-letf-rotation-hunt
-date: 2026-12-10
-status: draft
+date: 2026-12-14
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/LETFs/comments/1t7q8or/40year_letf_rotation_backtest_5_strategy_families/
@@ -26,12 +26,12 @@ related: [trend-sleeve/008-lrs-sweep-and-overfit, trend-sleeve/009-lrs-fees-and-
 
 ## Why
 
-Post #50 (2026-05-09) is the author's second large post: a 40-year hunt over five leveraged-ETF rotation families built in the legacy repository (426 configurations in the title), with a winner that "clears every gate", a deflated Sharpe p of 0.04, "above SPY on 99.86% of days" and "100% of the rolling 10, 15 and 20 year windows", and an edge that "survives tax". Readers asked four things: whether the benchmark should be QQQ and not SPY; whether the indicators are read on QQQ or on QLD; what the US 20 or 30% tax does; and whether the edge comes from the crashes the strategy was designed around (2000, 2008). This study rebuilds the five families as one search on one engine, with a cost and a decision one session before the trade, reproduces the legacy numbers first on a second pass, counts every configuration, and applies the relative-equity lens of `foundation/002` against SPY and against QQQ.
+Post #50 (2026-05-09) is the author's second large post: a 40-year hunt over five leveraged-ETF rotation families built in the legacy repository (426 configurations in the title), with a winner that "clears every pre-registered gate", a deflated Sharpe p of 0.04, "beats SPY in 99.86% of 40-year days" and "100% of all 10y / 15y / 20y rolling windows", and an edge that "survives even under per-swing worst-case tax". Readers asked four things: whether the benchmark should be QQQ and not SPY; whether the indicators are read on QQQ or on QLD; what the US 20 or 30% tax does; and whether the edge comes from the crashes the strategy was designed around (2000, 2008). This study rebuilds the five families as one search on one engine, with a cost and a decision one session before the trade, reproduces the legacy numbers first on a second pass, counts every configuration, and applies the relative-equity lens of `foundation/002` against SPY and against QQQ.
 
 ## Data & method
 
 - **Data.** `oq_data.store` through `load_prices` (total return): the simulated series of the store for the underlyings and funds (`SPYSIM`, `QQQSIM`, `QLD`, `TQQQ`, `UPRO`, `SSO`, `SOXL*` as a proxy, `UGL` as a proxy, `ZROZ`, `TLT`, `TMF`, `IEF`, `BIL`, `CASHX`) and `VXX` from 2009-01-30 for the volatility-managed T3b. VXX was synced from Tiingo before the pre-registration (4,485 rows read; the run reads it up to 2026-11-27). The `main` window is 1987-03-11 to 2026-11-27 (10,006 sessions); the `legacy` window is 1986-01-02 to 2026-04-30 (10,160 sessions), the post's.
-- **Two passes.** `main`: signals on the underlying index, delay 1 (decide at the close of t, trade at t+1, the position earns from t+2), 5 bps a side. `legacy`: signals on the leveraged fund itself, delay 0, no cost, for parity only. n_trials counts both: 2 × 366 = 732.
+- **Two passes.** `main`: signals on the underlying index, delay 1 (decide at the close of t, trade at t+1, the position earns from t+2), 5 bps a side. `legacy`: signals on the leveraged fund itself, delay 0, no cost, for parity only. n_trials counts both: 2 × 366 = 732. A third run of the 366 (signal on the underlying, delay 0, no cost, legacy window) feeds the signal-source section and was added after the registration (see Caveats).
 - **The five families, 366 configurations.** T1 one fund in, one asset out, SMA or EMA with a lookback of 50 to 250, 6 funds × 5 assets × 2 × 5 = 300 (it contains T1a, T1b and the post's T1c: QLD in, ZROZ out, SMA200); T2 a binary HFEA basket on SMA200 of the equity leg, 10; T3 composite signal or vote of K, 36 (24 base configurations including the VIX-managed one, 11 threshold-sweep variants of the K2 base, and the rule the post states in words); T4 cross-sectional ranking (momentum, Clenow), 4; T5 Carver volatility target (EWMAC forecasts, HRP or ERC pool weights), 16. The code asserts every count.
 - **Engine.** A vectorised engine written for this study with an exact solve of the fee (v = 1 − cost · Σ|w'v − drift|, eight fixed-point iterations) and the opening purchase from cash paying one side. It is checked against `oq_tools.core.sim` (relative gap 1e-12 without cost; 3.7e-7 on the winner with the cost) in `tests/` and in the run. The tax runs and the gates use the tools: `core.sim` regimes `m2` (15% marked to market, carried loss) and `br` (Law 14,754, PTAX, realised), `core.relative`, the PBO (CSCV, 16 blocks) and the DSR of `oq_tools.validation`.
 - **Measures.** Sortino as the legacy computes it (target 0, no risk-free rate, the denominator over all days); Sharpe in excess of `CASHX` (the program's metric and the gates'), Sharpe without a risk-free rate for parity only; CAGR; maximum drawdown.
@@ -110,7 +110,7 @@ Nine of the top ten are T3: the family wins, as the post says. But the top of a 
 
 ### Indicators on QQQ or on QLD?
 
-A commenter asked which series the post's signals read. The legacy read the fund (QLD); an investor can read the index (QQQ). Same window, delay 0, no cost, so only the source changes:
+A commenter asked which series the post's signals read. The legacy read the fund (QLD); an investor can read the index (QQQ). Same window, delay 0, no cost, so only the source changes (for `t4c` the EWMAC scalar also differs by pass, 1 of 366):
 
 | family | mean Sortino, fund signal | mean Sortino, underlying signal | mean gap | median gap |
 |---|---|---|---|---|
@@ -301,5 +301,3 @@ uv run pytest studies/trend-sleeve/010-letf-rotation-hunt/tests
 - Carver, R. (2015). *Systematic Trading*; Clenow, A. (2015). *Stocks on the Move*; Lopez de Prado, M. (2016). Building diversified portfolios that outperform out of sample (HRP). *Journal of Portfolio Management* 42(4).
 - Brazil, Law 14,754/2023, art. 9 (capital gains of offshore investments, 15%, loss carried forward).
 - Studies `trend-sleeve/008-lrs-sweep-and-overfit`, `trend-sleeve/009-lrs-fees-and-taxes`, `foundation/002-relative-equity-vs-benchmark`.
-
-<!-- validation: keep-draft. Two Opus rounds (fixes ff6b71f and 11cb8dd). Round 1: the DSR ran on raw returns, not the registered excess metric; the 1.122 to 1.035 step was mostly the window; several prose claims unsupported. Round 2: eight text errors (DSR wording, PBO 0.18 source, volatility-target wording, rounding, a misquoted comment, two undeclared additions), all applied after round 2 and not re-validated. Run, tests, numbers, pre-registration and ledger checked clean in both rounds. Publish only after one more read of the changed lines. -->
