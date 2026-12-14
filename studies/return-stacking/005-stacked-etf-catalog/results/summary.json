@@ -5,6 +5,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 521.66,
    "aum_vs_post": 0.926572,
+   "aum_vs_post_ex_price": 0.976313,
    "er_gross": 0.99,
    "er_net": 0.99,
    "er_note": null,
@@ -17,6 +18,11 @@
    "post_aum_usd_m": 563.0,
    "post_leverage": "2.0x",
    "post_stack": "100% US stocks + 100% MF",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -5.094787,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -52,6 +58,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 80.52,
    "aum_vs_post": 1.032308,
+   "aum_vs_post_ex_price": 1.078515,
    "er_gross": 0.98,
    "er_net": 0.98,
    "er_note": null,
@@ -64,6 +71,11 @@
    "post_aum_usd_m": 78.0,
    "post_leverage": "2.0x",
    "post_stack": "100% developed ex-US stocks + 100% MF",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -4.284328,
+    "to": "2026-12-10"
+   },
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -99,6 +111,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 139.05,
    "aum_vs_post": 0.952397,
+   "aum_vs_post_ex_price": 1.039193,
    "er_gross": 0.59,
    "er_net": 0.59,
    "er_note": null,
@@ -111,6 +124,11 @@
    "post_aum_usd_m": 146.0,
    "post_leverage": "not disclosed",
    "post_stack": "100% US large cap + systematic MF overlay",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -8.352245,
+    "to": "2026-12-07"
+   },
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -147,6 +165,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 37.08,
    "aum_vs_post": 0.950769,
+   "aum_vs_post_ex_price": 1.001988,
    "er_gross": null,
    "er_net": 0.97,
    "er_note": null,
@@ -159,6 +178,11 @@
    "post_aum_usd_m": 39.0,
    "post_leverage": "2.0x",
    "post_stack": "100% S&P 500 + 100% AHL trend",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -5.111697,
+    "to": "2026-12-07"
+   },
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -194,6 +218,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 17.57,
    "aum_vs_post": 0.976111,
+   "aum_vs_post_ex_price": 1.03246,
    "er_gross": null,
    "er_net": 0.92,
    "er_note": null,
@@ -206,6 +231,11 @@
    "post_aum_usd_m": 18.0,
    "post_leverage": "2.0x",
    "post_stack": "100% S&P 500 + 100% Auspice trend",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -5.4577,
+    "to": "2026-12-07"
+   },
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -241,6 +271,7 @@
    "aum_as_of": "2026-12-11",
    "aum_usd_m": 4.395,
    "aum_vs_post": 0.879,
+   "aum_vs_post_ex_price": 0.941381,
    "er_gross": 0.7,
    "er_net": 0.7,
    "er_note": "page: 'expense ratio shown is gross expenses'",
@@ -253,6 +284,11 @@
    "post_aum_usd_m": 5.0,
    "post_leverage": "1.5x",
    "post_stack": "75% S&P 500 + 75% trend",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -6.626583,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -288,6 +324,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 3.57,
    "aum_vs_post": 0.8925,
+   "aum_vs_post_ex_price": 0.934389,
    "er_gross": null,
    "er_net": 0.86,
    "er_note": null,
@@ -300,6 +337,11 @@
    "post_aum_usd_m": 4.0,
    "post_leverage": "1.3x",
    "post_stack": "30% US stocks + 100% DBMF-style MF",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -4.48304,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -335,6 +377,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12); the issuer page shows none",
    "aum_usd_m": 88.27,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": 2.01,
    "er_net": 0.86,
    "er_note": "waiver of 1.15 points until at least 2027-12-31",
@@ -347,6 +390,7 @@
    "post_aum_usd_m": null,
    "post_leverage": "varies",
    "post_stack": "80-100% Japan stocks + MF overlay",
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "1 Equity + Managed Futures",
    "source": [
@@ -383,6 +427,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 97.99,
    "aum_vs_post": 0.989798,
+   "aum_vs_post_ex_price": 1.010385,
    "er_gross": 0.99,
    "er_net": 0.99,
    "er_note": null,
@@ -395,6 +440,11 @@
    "post_aum_usd_m": 99.0,
    "post_leverage": "2.0x",
    "post_stack": "100% US stocks + 100% futures yield/carry",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -2.037587,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "2 Equity + Carry",
    "source": [
@@ -430,6 +480,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 171.42,
    "aum_vs_post": 1.058148,
+   "aum_vs_post_ex_price": 1.061507,
    "er_gross": 1.01,
    "er_net": 1.01,
    "er_note": null,
@@ -442,6 +493,11 @@
    "post_aum_usd_m": 162.0,
    "post_leverage": "2.0x",
    "post_stack": "100% bonds (~50 AGG / 50 GOVT) + 100% MF",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -0.316456,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "3 Bonds + Alternatives",
    "source": [
@@ -477,6 +533,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 45.61,
    "aum_vs_post": 1.013556,
+   "aum_vs_post_ex_price": 0.977754,
    "er_gross": 1.01,
    "er_net": 1.01,
    "er_note": null,
@@ -489,6 +546,11 @@
    "post_aum_usd_m": 45.0,
    "post_leverage": "2.0x",
    "post_stack": "100% bonds (~50 AGG / 50 GOVT) + 100% carry",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": 3.661655,
+    "to": "2026-12-10"
+   },
    "read_on": "2026-12-14",
    "section": "3 Bonds + Alternatives",
    "source": [
@@ -524,6 +586,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 51.29,
    "aum_vs_post": 0.967736,
+   "aum_vs_post_ex_price": 0.958106,
    "er_gross": 1.01,
    "er_net": 1.01,
    "er_note": null,
@@ -536,6 +599,11 @@
    "post_aum_usd_m": 53.0,
    "post_leverage": "2.0x",
    "post_stack": "100% Treasuries (2/5/10/20y ladder) + 100% merger arb",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": 1.005141,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "3 Bonds + Alternatives",
    "source": [
@@ -571,6 +639,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 1300.0,
    "aum_vs_post": 0.970149,
+   "aum_vs_post_ex_price": 1.000706,
    "er_gross": 0.22,
    "er_net": 0.22,
    "er_note": "total annual fund operating expenses in the 497K; the aggregator shows 0.20%",
@@ -583,6 +652,11 @@
    "post_aum_usd_m": 1340.0,
    "post_leverage": "1.5x",
    "post_stack": "90% US large cap + 60% Treasury futures",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -3.053565,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "4 Equity + Bonds",
    "source": [
@@ -619,6 +693,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 470.63,
    "aum_vs_post": 0.943146,
+   "aum_vs_post_ex_price": 0.970168,
    "er_gross": 0.39,
    "er_net": 0.39,
    "er_note": null,
@@ -631,6 +706,11 @@
    "post_aum_usd_m": 499.0,
    "post_leverage": "2.0x",
    "post_stack": "100% global stocks + 100% Treasury ladder",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -2.78528,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "4 Equity + Bonds",
    "source": [
@@ -666,6 +746,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 482.96,
    "aum_vs_post": 0.985633,
+   "aum_vs_post_ex_price": 1.010191,
    "er_gross": 0.28,
    "er_net": 0.28,
    "er_note": null,
@@ -678,6 +759,11 @@
    "post_aum_usd_m": 490.0,
    "post_leverage": "1.5x",
    "post_stack": "90% developed ex-US + 60% Treasury futures",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -2.431098,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "4 Equity + Bonds",
    "source": [
@@ -714,6 +800,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 48.65,
    "aum_vs_post": 0.540556,
+   "aum_vs_post_ex_price": 0.572053,
    "er_gross": 0.38,
    "er_net": 0.18,
    "er_note": "waiver of 0.20 points through 2027-10-31",
@@ -726,6 +813,11 @@
    "post_aum_usd_m": 90.0,
    "post_leverage": ">=1.0x",
    "post_stack": "~100% S&P 500 + short-duration active bonds via swaps",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -5.506024,
+    "to": "2026-11-25"
+   },
    "read_on": "2026-12-14",
    "section": "4 Equity + Bonds",
    "source": [
@@ -762,6 +854,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 48.6,
    "aum_vs_post": 0.952941,
+   "aum_vs_post_ex_price": 1.015927,
    "er_gross": 0.34,
    "er_net": 0.34,
    "er_note": null,
@@ -774,6 +867,11 @@
    "post_aum_usd_m": 51.0,
    "post_leverage": "1.5x",
    "post_stack": "90% EM + 60% Treasury futures",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -6.199797,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "4 Equity + Bonds",
    "source": [
@@ -810,6 +908,7 @@
    "aum_as_of": "2026-12-11",
    "aum_usd_m": 0.453,
    "aum_vs_post": 0.906,
+   "aum_vs_post_ex_price": 0.979537,
    "er_gross": 1.0,
    "er_net": 0.7,
    "er_note": "net 0.70% with acquired-fund fees (0.55% without); the page says the contractual cap ran through 2026-10-31, a date already past",
@@ -822,6 +921,11 @@
    "post_aum_usd_m": 0.5,
    "post_leverage": "~1.6x",
    "post_stack": "~100% US large cap + ~55-60% munis",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -7.507276,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "4 Equity + Bonds",
    "source": [
@@ -857,6 +961,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 49.22,
    "aum_vs_post": 0.946538,
+   "aum_vs_post_ex_price": 1.046813,
    "er_gross": 0.36,
    "er_net": 0.36,
    "er_note": null,
@@ -869,6 +974,11 @@
    "post_aum_usd_m": 52.0,
    "post_leverage": "1.5x",
    "post_stack": "90% US large cap + 60% international equity futures",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -9.579044,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "5 Equity + Equity",
    "source": [
@@ -905,6 +1015,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 19.36,
    "aum_vs_post": 1.138824,
+   "aum_vs_post_ex_price": 1.335891,
    "er_gross": 0.89,
    "er_net": 0.89,
    "er_note": null,
@@ -917,6 +1028,11 @@
    "post_aum_usd_m": 17.0,
    "post_leverage": "1.8x",
    "post_stack": "90% US large cap + 90% long/short equity",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -14.751757,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "5 Equity + Equity",
    "source": [
@@ -953,18 +1069,20 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": 0.45,
    "er_net": 0.45,
    "er_note": null,
-   "inception": null,
+   "inception": "2026-10-08",
    "issuer": "WisdomTree (listed on the Texas Stock Exchange)",
    "leverage": "not stated as one figure",
    "leverage_x": null,
-   "note": "Missing from the post (comment [8]); same structure as WTLS in small caps. First 497K 2026-10-06 and first bar in the store 2026-10-12; the aggregator shows no inception or AUM. Added to the list; not in the store before this study (yfinance sync, 44 bars).",
+   "note": "Missing from the post (comment [8]); same structure as WTLS in small caps. The 497K says the fund commenced operations on 2026-10-08 (first bar in the store 2026-10-12); the aggregator shows no AUM. Added to the list; not in the store before this study (yfinance sync, 44 bars).",
    "post_aum": null,
    "post_aum_usd_m": null,
    "post_leverage": null,
    "post_stack": null,
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "5 Equity + Equity",
    "source": [
@@ -1001,6 +1119,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 357.79,
    "aum_vs_post": 0.931745,
+   "aum_vs_post_ex_price": 1.020045,
    "er_gross": 0.2,
    "er_net": 0.2,
    "er_note": null,
@@ -1013,6 +1132,11 @@
    "post_aum_usd_m": 384.0,
    "post_leverage": "1.8x",
    "post_stack": "90% S&P 500 + 90% gold",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -8.656483,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "6 Equity + Gold / Metals",
    "source": [
@@ -1049,6 +1173,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 126.72,
    "aum_vs_post": 0.873931,
+   "aum_vs_post_ex_price": 0.948799,
    "er_gross": 0.45,
    "er_net": 0.45,
    "er_note": null,
@@ -1061,6 +1186,11 @@
    "post_aum_usd_m": 145.0,
    "post_leverage": "1.8x",
    "post_stack": "90% gold miners + 90% gold",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -7.890858,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "6 Equity + Gold / Metals",
    "source": [
@@ -1097,6 +1227,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 25.37,
    "aum_vs_post": 0.246311,
+   "aum_vs_post_ex_price": 0.284625,
    "er_gross": 0.67,
    "er_net": 0.67,
    "er_note": null,
@@ -1109,6 +1240,11 @@
    "post_aum_usd_m": 103.0,
    "post_leverage": "2.0x",
    "post_stack": "100% S&P 500 + 100% gold/bitcoin, inverse-vol weighted (~2:1 gold:BTC)",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -13.461218,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "6 Equity + Gold / Metals",
    "source": [
@@ -1144,6 +1280,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 2.85,
    "aum_vs_post": 0.95,
+   "aum_vs_post_ex_price": 1.159896,
    "er_gross": 0.55,
    "er_net": 0.55,
    "er_note": null,
@@ -1156,6 +1293,11 @@
    "post_aum_usd_m": 3.0,
    "post_leverage": "~1.7x",
    "post_stack": "~85% metals miners + ~85% metals futures",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -18.096109,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "6 Equity + Gold / Metals",
    "source": [
@@ -1192,6 +1334,7 @@
    "aum_as_of": "2026-12-10",
    "aum_usd_m": 1680.8,
    "aum_vs_post": 0.933778,
+   "aum_vs_post_ex_price": 0.95332,
    "er_gross": 0.85,
    "er_net": null,
    "er_note": "no waiver shown on the page",
@@ -1204,6 +1347,11 @@
    "post_aum_usd_m": 1800.0,
    "post_leverage": "~1.9x",
    "post_stack": "~72% global bonds + 44% equities + 42% linkers + 33% commodities",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -2.04993,
+    "to": "2026-12-10"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1239,6 +1387,7 @@
    "aum_as_of": "2026-12-11",
    "aum_usd_m": 508.07,
    "aum_vs_post": 0.930531,
+   "aum_vs_post_ex_price": 0.947031,
    "er_gross": null,
    "er_net": 0.52,
    "er_note": "includes acquired-fund fees; 0.50% without",
@@ -1251,6 +1400,11 @@
    "post_aum_usd_m": 546.0,
    "post_leverage": "~1.2x",
    "post_stack": "25% equity + 35% Treasuries + 35% TIPS + 15% commodities + 10% gold",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -1.742259,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1286,6 +1440,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12); the issuer page shows 'TBD'",
    "aum_usd_m": 174.32,
    "aum_vs_post": 0.984859,
+   "aum_vs_post_ex_price": 1.040338,
    "er_gross": null,
    "er_net": 0.22,
    "er_note": "'total expense ratio' on the page, net or gross not labelled",
@@ -1298,6 +1453,11 @@
    "post_aum_usd_m": 177.0,
    "post_leverage": "1.3-1.5x",
    "post_stack": "endowment-style ETFs (incl. MF) + 10y Treasury futures",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -5.332818,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1334,6 +1494,7 @@
    "aum_as_of": "2026-12-09",
    "aum_usd_m": 55.08,
    "aum_vs_post": 0.82209,
+   "aum_vs_post_ex_price": 0.815153,
    "er_gross": 0.9,
    "er_net": null,
    "er_note": null,
@@ -1341,11 +1502,16 @@
    "issuer": "Strategy Shares (adviser Rational Advisors)",
    "leverage": "not stated as a figure",
    "leverage_x": null,
-   "note": "Strategy and name changed on 2025-01-05 (from Gold-Hedged Bond ETF), so the stack in the post exists only from then; statistics start at 2025-01-06. The page shows a NAV return of -35.83% over the year to 2026-11-30.",
+   "note": "Strategy and name changed on 2025-01-05 (from Gold-Hedged Bond ETF), so the stack in the post exists only from then; statistics start at 2025-01-06. The page shows a NAV return of -35.83% year to date (to 2026-11-30).",
    "post_aum": "$67M",
    "post_aum_usd_m": 67.0,
    "post_leverage": "~2.9x",
    "post_stack": "~90% corp bonds + 100% gold + 100% commodities",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": 0.850996,
+    "to": "2026-12-09"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1381,6 +1547,7 @@
    "aum_as_of": "2026-12-11",
    "aum_usd_m": 53.77,
    "aum_vs_post": 0.960179,
+   "aum_vs_post_ex_price": 0.984046,
    "er_gross": null,
    "er_net": 0.68,
    "er_note": "includes acquired-fund fees; 0.66% without",
@@ -1393,6 +1560,11 @@
    "post_aum_usd_m": 56.0,
    "post_leverage": "~1.7x",
    "post_stack": "levered RPAR",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -2.425473,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1428,6 +1600,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 24.22,
    "aum_vs_post": 0.931538,
+   "aum_vs_post_ex_price": 0.956619,
    "er_gross": 0.66,
    "er_net": 0.65,
    "er_note": "waiver of 0.01 point tied to the bitcoin ETP fee, through 2026-12-31",
@@ -1440,6 +1613,11 @@
    "post_aum_usd_m": 26.0,
    "post_leverage": "~1.7x",
    "post_stack": "~85% TIPS + ~80% commodity momentum basket + up to 10% bitcoin",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -2.621795,
+    "to": "2026-11-27"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1476,6 +1654,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 9.94,
    "aum_vs_post": 0.903636,
+   "aum_vs_post_ex_price": 0.936468,
    "er_gross": 0.2,
    "er_net": 0.2,
    "er_note": null,
@@ -1488,6 +1667,11 @@
    "post_aum_usd_m": 11.0,
    "post_leverage": "1.8x",
    "post_stack": "90% TIPS + 90% gold",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -3.505918,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1524,6 +1708,7 @@
    "aum_as_of": "2026-12-11",
    "aum_usd_m": 1.708,
    "aum_vs_post": 0.854,
+   "aum_vs_post_ex_price": 0.9208,
    "er_gross": 0.95,
    "er_net": 0.95,
    "er_note": null,
@@ -1536,6 +1721,11 @@
    "post_aum_usd_m": 2.0,
    "post_leverage": "2.1x",
    "post_stack": "70% S&P 500 + 70% intermediate Treasuries + 70% gold",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -7.254514,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "7 Multi-asset (3+ legs)",
    "source": [
@@ -1571,6 +1761,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 23.38,
    "aum_vs_post": 0.5845,
+   "aum_vs_post_ex_price": 0.955835,
    "er_gross": null,
    "er_net": 1.09,
    "er_note": "aggregator; net or gross not labelled",
@@ -1583,6 +1774,11 @@
    "post_aum_usd_m": 40.0,
    "post_leverage": "2.0x",
    "post_stack": "100% bitcoin + 100% gold",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -38.849272,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "8 Crypto stacks",
    "source": [
@@ -1619,6 +1815,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 4.25,
    "aum_vs_post": 0.607143,
+   "aum_vs_post_ex_price": 1.121516,
    "er_gross": 1.29,
    "er_net": 1.14,
    "er_note": "fee waiver through at least 2027-03-31",
@@ -1631,6 +1828,11 @@
    "post_aum_usd_m": 7.0,
    "post_leverage": "~2.0x",
    "post_stack": "1x bitcoin + 1x gold + options income",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -45.864108,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "8 Crypto stacks",
    "source": [
@@ -1667,6 +1869,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 1.17,
    "aum_vs_post": 0.585,
+   "aum_vs_post_ex_price": 1.194739,
    "er_gross": 1.29,
    "er_net": 1.19,
    "er_note": "the page shows 1.19% but its waiver footnote says 1.14% through at least 2027-03-31",
@@ -1679,6 +1882,11 @@
    "post_aum_usd_m": 2.0,
    "post_leverage": "~2.0x",
    "post_stack": "1x US stocks + 1x bitcoin + options income",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -51.03535,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "8 Crypto stacks",
    "source": [
@@ -1715,6 +1923,7 @@
    "aum_as_of": "2026-12-11",
    "aum_usd_m": 120.24,
    "aum_vs_post": 0.791053,
+   "aum_vs_post_ex_price": 0.910226,
    "er_gross": 0.13,
    "er_net": 0.13,
    "er_note": "'total annual operating expenses' on the page, no waiver line",
@@ -1727,6 +1936,11 @@
    "post_aum_usd_m": 152.0,
    "post_leverage": "2.0x",
    "post_stack": "100% US stocks + 100% CTA",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -13.092736,
+    "to": "2026-12-07"
+   },
    "read_on": "2026-12-14",
    "section": "Watchlist: mandate or manager changed",
    "source": [
@@ -1762,6 +1976,7 @@
    "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
    "aum_usd_m": 13.04,
    "aum_vs_post": 0.931429,
+   "aum_vs_post_ex_price": 1.001416,
    "er_gross": null,
    "er_net": 1.49,
    "er_note": null,
@@ -1774,6 +1989,11 @@
    "post_aum_usd_m": 14.0,
    "post_leverage": "not disclosed",
    "post_stack": "tactical equity rotation + MF / vol-hedge alts",
+   "price_move_since_post": {
+    "from": "2026-11-12",
+    "pct": -6.988871,
+    "to": "2026-12-11"
+   },
    "read_on": "2026-12-14",
    "section": "Watchlist: mandate or manager changed",
    "source": [
@@ -1809,6 +2029,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -1821,6 +2042,7 @@
    "post_aum_usd_m": null,
    "post_leverage": "1.5x",
    "post_stack": "90% global equity + 60% govt bond futures",
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "UCITS (Europe)",
    "source": [
@@ -1835,6 +2057,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -1847,6 +2070,7 @@
    "post_aum_usd_m": null,
    "post_leverage": "1.5x",
    "post_stack": "90% US large cap + 60% Treasury futures",
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "UCITS (Europe)",
    "source": [
@@ -1861,6 +2085,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -1873,6 +2098,7 @@
    "post_aum_usd_m": null,
    "post_leverage": "1.5x",
    "post_stack": "90% Eurozone equity + 60% bond futures",
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "UCITS (Europe)",
    "source": [
@@ -1887,6 +2113,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -1899,6 +2126,7 @@
    "post_aum_usd_m": null,
    "post_leverage": "2.0x",
    "post_stack": "UCITS version of MATE",
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "UCITS (Europe)",
    "source": [
@@ -1913,6 +2141,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -1925,6 +2154,7 @@
    "post_aum_usd_m": null,
    "post_leverage": null,
    "post_stack": null,
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "Closed",
    "source": [
@@ -1939,6 +2169,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -1951,6 +2182,7 @@
    "post_aum_usd_m": null,
    "post_leverage": null,
    "post_stack": null,
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "Closed",
    "source": [
@@ -1965,6 +2197,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -1977,6 +2210,7 @@
    "post_aum_usd_m": null,
    "post_leverage": null,
    "post_stack": null,
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "Closed",
    "source": [
@@ -1991,6 +2225,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -2003,6 +2238,7 @@
    "post_aum_usd_m": null,
    "post_leverage": null,
    "post_stack": null,
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "Closed",
    "source": [
@@ -2017,6 +2253,7 @@
    "aum_as_of": null,
    "aum_usd_m": null,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": null,
    "er_note": null,
@@ -2029,6 +2266,7 @@
    "post_aum_usd_m": null,
    "post_leverage": "2.0x",
    "post_stack": "100% gold + 100% MF",
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
    "section": "Filed, not launched",
    "source": [
@@ -2044,42 +2282,66 @@
    "aum_as_of": "2026-12-11",
    "aum_usd_m": 41.68,
    "aum_vs_post": null,
+   "aum_vs_post_ex_price": null,
    "er_gross": null,
    "er_net": 0.85,
    "er_note": null,
    "inception": "2026-11-17",
    "issuer": "BlackRock (iShares)",
-   "leverage": "not stated",
+   "leverage": "no figure stated; the holdings file of 2026-12-11 gives a net notional of equity, futures and swaps of about 145% of net assets (equity 80%, futures 37%, swaps 27%; gross futures 247% and swaps 362%)",
    "leverage_x": null,
-   "note": "Launched after the post. Excluded by the rule: the issuer discloses no total notional or leverage above 100% ('not disclosed' is out). Not in the store.",
-   "post_aum": null,
+   "note": "Launched after the post, which listed it as filed (US equity plus a macro overlay); comment 12 reported it. Passes the rule through the issuer's holdings file (net notional about 145% of net assets), the issuer stating no leverage figure in prose. First store bar 2026-11-18: under 60 sessions.",
+   "post_aum": "filed",
    "post_aum_usd_m": null,
    "post_leverage": null,
-   "post_stack": "filed (macro overlay)",
+   "post_stack": "filed (US equity + macro overlay)",
+   "price_move_since_post": null,
    "read_on": "2026-12-14",
-   "section": "Filed, not launched",
+   "section": "New since 2026-11-13",
    "source": [
     "https://www.ishares.com/us/products/354518/ishares-macro-alphabeta-active-etf",
+    "https://www.ishares.com/us/products/354518/ishares-macro-alphabeta-active-etf/latest-holdings.csv (holdings of 2026-12-11)",
     "SEC 497K of 2026-10-20 (accession 0001193125-26-426804)"
    ],
-   "stack": "US large-cap equity + a macro allocation (global stocks, bonds, currencies, commodities; swaps and a Cayman subsidiary); leg sizes not stated",
-   "stats": null,
-   "status": "excluded",
+   "stack": "US large-cap equity (about 80% of net assets in stocks) + a macro allocation through futures and swaps (global equity index, rates and credit-index exposure, with a Cayman subsidiary); leg sizes not stated",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.937697,
+    "corr_spy_weekly": null,
+    "end": "2026-11-27",
+    "first_bar": "2026-11-18",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -5.322129,
+    "regression_eligible": false,
+    "sessions": 6,
+    "short": true,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -5.531361,
+     "total_return": -0.257464,
+     "volatility": 46.130045
+    },
+    "start": "2026-11-18",
+    "start_override": false,
+    "total_return": -1.16046,
+    "volatility": 49.048268
+   },
+   "status": "new",
    "ticker": "GMIX"
   }
  ],
  "counts": {
   "cagr_available": 22,
   "closed": 4,
-  "excluded": 1,
+  "excluded": 0,
   "filed": 1,
   "listed": 36,
-  "new_in_rule": 0,
+  "new_in_rule": 1,
   "regression_eligible": 14,
-  "short": 4,
+  "short": 5,
   "ucits": 4,
   "watchlist": 2,
-  "with_stats": 38
+  "with_stats": 39
  },
  "last_session": "2026-11-27",
  "parity": {

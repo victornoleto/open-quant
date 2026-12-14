@@ -1,44 +1,45 @@
 <!-- t_catalog -->
 | Ticker | Issuer | Stack | Leverage | ER % | AUM $M | AUM as of | Inception |
 |---|---|---|---|---:|---:|---|---|
-| RSST | Return Stacked | 100% US large-cap equity + 100% managed futures (trend; 30% top-down / 70% bottom-up replication) | about $2 of exposure per $1 invested | 0.99 | 521.7 | 2026-12-10 | 2023-09-05 |
-| RSIT | Return Stacked | 100% international large-cap equity (SPDW-type ETF plus MSCI EAFE futures) + 100% managed futures (trend) | $1 + $1 per $1 invested | 0.98 | 80.5 | 2026-12-10 | 2026-05-06 |
-| JPFP | J.P. Morgan Investment Management | US large-cap equity (stocks and/or index futures) + managed futures (trend and systematic macro; up to 25% of assets in a Cayman subsidiary), full exposure to each; leg percentages not stated | aggregate notional exceeds net assets; total not stated | 0.59 | 139.1 | not shown (stockanalysis checked 2026-12-12) | 2026-05-27 |
-| MATE | Man Group | US large-cap equity (IVV about 50% of holdings) + trend-following futures overlay; the page says the fund uses leverage to create 100% exposure to each strategy | 100% + 100% (page wording); total not stated | 0.97 | 37.1 | not shown (stockanalysis checked 2026-12-12) | 2025-12-16 |
-| SPXP | Direxion | 100% long S&P 500 E-mini futures + 100% managed futures (Auspice U.S. Equity Plus Trend index) | 100% + 100% (page wording) | 0.92 | 17.6 | not shown (stockanalysis checked 2026-12-12) | 2026-10-07 |
-| HOLD | Harbor Capital | equity beta + dynamic trend-following managed futures; the page's blended benchmark is 75% S&P 500 + 75% SG Trend Index - 50% T-bills | about 1.5x (benchmark weights; fund notional not stated) | 0.70 | 4.4 | 2026-12-11 | 2025-08-13 |
-| DBAR | iMGP / DBi | about 30% US equity (SPYM plus E-mini futures) + 100% DBi managed futures (stockanalysis holdings teaser) | total not stated | 0.86 | 3.6 | not shown (stockanalysis checked 2026-12-12) | 2026-09-30 |
-| SMTJ | Synera Funds | Japan equity portfolio + systematic futures strategy (long or short); leg sizes not stated | not stated | 0.86 | 88.3 | not shown (stockanalysis checked 2026-12-12); the issuer page shows none | 2026-10-06 |
-| RSSY | Return Stacked | 100% US large-cap equity + 100% futures yield (carry: long and short across commodities, currencies, bonds, equities) | $1 + $1 per $1 invested | 0.99 | 98.0 | 2026-12-10 | 2024-05-28 |
-| RSBT | Return Stacked | 100% broad US bonds (Treasuries, broad bond ETFs such as SPAB, Treasury futures; duration tracks the Bloomberg US Aggregate) + 100% managed futures | $1 + $1 per $1 invested | 1.01 | 171.4 | 2026-12-10 | 2023-02-07 |
-| RSBY | Return Stacked | 100% broad US bonds (same sleeve as RSBT) + 100% futures yield (carry) | $1 + $1 per $1 invested | 1.01 | 45.6 | 2026-12-10 | 2024-08-20 |
-| RSBA | Return Stacked | 100% US Treasuries (predominantly a Treasury futures ladder; maturities not named) + 100% merger arbitrage (AlphaBeta Merger Arbitrage Index) | $1 + $1 per $1 invested | 1.01 | 51.3 | 2026-12-10 | 2024-12-17 |
-| NTSX | WisdomTree | about 90% US large-cap equity + Treasury futures of about 60% notional | about 1.5x (90% + 60%) | 0.22 | 1,300.0 | not shown (stockanalysis checked 2026-12-12) | 2018-08-02 |
-| RSSB | Return Stacked | 100% global equities (market-cap weighted) + 100% US Treasury futures ladder (2-30 years; roughly equal 2y, 5y, 10y and Long Bond) | $1 + $1 per $1 invested | 0.39 | 470.6 | 2026-12-10 | 2023-12-04 |
-| NTSI | WisdomTree | about 90% developed ex-US (and ex-Canada) equity + Treasury futures of about 60% notional | about 1.5x | 0.28 | 483.0 | not shown (stockanalysis checked 2026-12-12) | 2021-05-20 |
-| SPLS | PIMCO | about 98% S&P 500 through IVV + swaps and options on PIMCO active short-duration bond ETFs; the 497K says fixed income notional is expected at or above net assets | total not stated (above 1x) | 0.18 | 48.6 | 2026-12-10 | 2026-01-15 |
-| NTSE | WisdomTree | about 90% emerging-markets equity + Treasury futures of about 60% notional | about 1.5x | 0.34 | 48.6 | not shown (stockanalysis checked 2026-12-12) | 2021-05-20 |
-| LCTO | Kurv | US large-cap equity (ETFs and derivatives on them) backed by an income sleeve (municipal bonds, preferred securities); leg sizes not stated | not stated | 0.70 | 0.5 | 2026-12-11 | 2026-07-06 |
-| NTSD | WisdomTree | US large-cap equity (90-100% of net assets) + international equity index futures of about 60% notional | about 1.5x | 0.36 | 49.2 | not shown (stockanalysis checked 2026-12-12) | 2026-03-19 |
-| WTLS | WisdomTree | about equal exposure to a long-only US large-cap strategy and a long/short US equity strategy (100% long, about 90% short) | not stated as one figure | 0.89 | 19.4 | not shown (stockanalysis checked 2026-12-12) | 2026-01-22 |
-| WSLS | WisdomTree | about equal exposure to a long-only US small-cap strategy and a long/short US small-cap strategy (100% long, about 90% short) | not stated as one figure | 0.45 | — | — | — |
-| GDE | WisdomTree | US large-cap equity + US-listed gold futures, approximately equal exposure, rebalanced quarterly | not stated as a figure in the 497K (the post says 90% + 90%) | 0.20 | 357.8 | not shown (stockanalysis checked 2026-12-12) | 2022-03-17 |
-| GDMN | WisdomTree | about 90% global gold-miner equities + gold futures of about 90% notional | about 1.8x | 0.45 | 126.7 | not shown (stockanalysis checked 2026-12-12) | 2021-12-16 |
-| RSSX | Return Stacked | 100% US large-cap equity + 100% gold/bitcoin (equal risk contribution; gold mostly through futures, bitcoin through ETFs, ETPs and futures) | $1 + $1 per $1 invested | 0.67 | 25.4 | 2026-12-10 | 2025-05-29 |
-| WDIG | WisdomTree | about 90% strategic-metals and rare-earth miners + commodity-metals futures of about 90% notional | about 1.8x | 0.55 | 2.9 | not shown (stockanalysis checked 2026-12-12) | 2026-05-07 |
-| ALLW | State Street | all-weather asset allocation as of 2026-12-10: global nominal bonds 70.49%, equities 43.04%, inflation-linked bonds 37.49%, commodities 32.37% (notional, in derivatives where needed) | about 1.8x (the four exposures sum to 183%) | 0.85 | 1,680.8 | 2026-12-10 | 2025-03-05 |
-| RPAR | Evoke Advisors | risk parity across equities, commodities, Treasuries and TIPS (holdings include gold through GLDM and Treasury futures); no target weights on the page | not stated | 0.52 | 508.1 | 2026-12-11 | 2019-12-12 |
-| ENDW | Cambria | endowment-style mix of Cambria ETFs (value, yield, real estate, managed futures through MFUT and DBMF) plus 10-year Treasury futures (about 30% of assets) | 130%-150% notional (issuer) | 0.22 | 174.3 | not shown (stockanalysis checked 2026-12-12); the issuer page shows 'TBD' | 2025-04-10 |
-| GOLY | Strategy Shares | bond component (investment-grade corporate bond ETFs) + gold and commodity exposure through total-return swaps and a Cayman subsidiary | not stated as a figure | 0.90 | 55.1 | 2026-12-09 | 2021-05-17 |
-| UPAR | Evoke Advisors | levered version of RPAR: the same four asset classes with leverage (Treasury and Ultra Bond futures, gold, equity index futures); no target weights on the page | not quantified on the page | 0.68 | 53.8 | 2026-12-11 | 2022-01-03 |
-| WTIP | WisdomTree | inflation-protected Treasuries (TIPS) + a basket of 15 to 20 commodity futures + up to 10% bitcoin (ETP and CME futures), through a Cayman subsidiary | not stated as a figure | 0.65 | 24.2 | not shown (stockanalysis checked 2026-12-12) | 2025-06-18 |
-| GDT | WisdomTree | TIPS (mostly under 5 years) + gold futures, approximately equal exposure, rebalanced quarterly (the aggregator's holdings show gold futures at 92%) | not stated as a figure | 0.20 | 9.9 | not shown (stockanalysis checked 2026-12-12) | 2026-01-22 |
-| ESBG | First Trust | about 70% S&P 500 + 70% intermediate Treasuries + 70% gold (futures exposure on 2026-12-11: equities 66.88%, commodities 66.67%, interest rates 40.81%) | about 2.1x (post) | 0.95 | 1.7 | 2026-12-11 | 2025-11-18 |
-| BTGD | Quantify Funds | bitcoin strategy + gold strategy through futures and ETPs (Cayman subsidiary); 'exposure to two assets' | 200% (issuer) | 1.09 | 23.4 | not shown (stockanalysis checked 2026-12-12) | 2024-10-15 |
-| ISBG | Quantify Funds | $1 of bitcoin + $1 of gold exposure through long calls, income from short calls and puts | $2 of assets per $1 invested | 1.14 | 4.2 | not shown (stockanalysis checked 2026-12-12) | 2026-01-20 |
-| ISSB | Quantify Funds | $1 of large-cap US stocks + $1 of bitcoin exposure through long calls, income from short calls and puts | $2 of assets per $1 invested | 1.19 | 1.2 | not shown (stockanalysis checked 2026-12-12) | 2026-01-20 |
-| CTAP | Simplify | 100% notional US large-cap equity + 100% notional managed futures (total-return swap on the Simplify Managed Futures Strategy ETF, CTA) | 100% + 100% (page wording) | 0.13 | 120.2 | 2026-12-11 | 2025-12-08 |
-| PRAE | PlanRock | tactical equity rotation (value, small-cap value, equal weight ETFs) + currency, VIX and other alternatives through futures (aggregator top holdings sum to 139%); leg sizes not disclosed | not disclosed | 1.49 | 13.0 | not shown (stockanalysis checked 2026-12-12) | 2023-12-19 |
+| RSST | Return Stacked | 100% US large-cap equity + 100% managed futures (trend; 30% top-down / 70% bottom-up replication) | about $2 of exposure per $1 invested | 0.99 | 521.66 | 2026-12-10 | 2023-09-05 |
+| RSIT | Return Stacked | 100% international large-cap equity (SPDW-type ETF plus MSCI EAFE futures) + 100% managed futures (trend) | $1 + $1 per $1 invested | 0.98 | 80.52 | 2026-12-10 | 2026-05-06 |
+| JPFP | J.P. Morgan Investment Management | US large-cap equity (stocks and/or index futures) + managed futures (trend and systematic macro; up to 25% of assets in a Cayman subsidiary), full exposure to each; leg percentages not stated | aggregate notional exceeds net assets; total not stated | 0.59 | 139.05 | not shown (stockanalysis checked 2026-12-12) | 2026-05-27 |
+| MATE | Man Group | US large-cap equity (IVV about 50% of holdings) + trend-following futures overlay; the page says the fund uses leverage to create 100% exposure to each strategy | 100% + 100% (page wording); total not stated | 0.97 | 37.08 | not shown (stockanalysis checked 2026-12-12) | 2025-12-16 |
+| SPXP | Direxion | 100% long S&P 500 E-mini futures + 100% managed futures (Auspice U.S. Equity Plus Trend index) | 100% + 100% (page wording) | 0.92 | 17.57 | not shown (stockanalysis checked 2026-12-12) | 2026-10-07 |
+| HOLD | Harbor Capital | equity beta + dynamic trend-following managed futures; the page's blended benchmark is 75% S&P 500 + 75% SG Trend Index - 50% T-bills | about 1.5x (benchmark weights; fund notional not stated) | 0.70 | 4.39 | 2026-12-11 | 2025-08-13 |
+| DBAR | iMGP / DBi | about 30% US equity (SPYM plus E-mini futures) + 100% DBi managed futures (stockanalysis holdings teaser) | total not stated | 0.86 | 3.57 | not shown (stockanalysis checked 2026-12-12) | 2026-09-30 |
+| SMTJ | Synera Funds | Japan equity portfolio + systematic futures strategy (long or short); leg sizes not stated | not stated | 0.86 | 88.27 | not shown (stockanalysis checked 2026-12-12); the issuer page shows none | 2026-10-06 |
+| RSSY | Return Stacked | 100% US large-cap equity + 100% futures yield (carry: long and short across commodities, currencies, bonds, equities) | $1 + $1 per $1 invested | 0.99 | 97.99 | 2026-12-10 | 2024-05-28 |
+| RSBT | Return Stacked | 100% broad US bonds (Treasuries, broad bond ETFs such as SPAB, Treasury futures; duration tracks the Bloomberg US Aggregate) + 100% managed futures | $1 + $1 per $1 invested | 1.01 | 171.42 | 2026-12-10 | 2023-02-07 |
+| RSBY | Return Stacked | 100% broad US bonds (same sleeve as RSBT) + 100% futures yield (carry) | $1 + $1 per $1 invested | 1.01 | 45.61 | 2026-12-10 | 2024-08-20 |
+| RSBA | Return Stacked | 100% US Treasuries (predominantly a Treasury futures ladder; maturities not named) + 100% merger arbitrage (AlphaBeta Merger Arbitrage Index) | $1 + $1 per $1 invested | 1.01 | 51.29 | 2026-12-10 | 2024-12-17 |
+| NTSX | WisdomTree | about 90% US large-cap equity + Treasury futures of about 60% notional | about 1.5x (90% + 60%) | 0.22 | 1,300.00 | not shown (stockanalysis checked 2026-12-12) | 2018-08-02 |
+| RSSB | Return Stacked | 100% global equities (market-cap weighted) + 100% US Treasury futures ladder (2-30 years; roughly equal 2y, 5y, 10y and Long Bond) | $1 + $1 per $1 invested | 0.39 | 470.63 | 2026-12-10 | 2023-12-04 |
+| NTSI | WisdomTree | about 90% developed ex-US (and ex-Canada) equity + Treasury futures of about 60% notional | about 1.5x | 0.28 | 482.96 | not shown (stockanalysis checked 2026-12-12) | 2021-05-20 |
+| SPLS | PIMCO | about 98% S&P 500 through IVV + swaps and options on PIMCO active short-duration bond ETFs; the 497K says fixed income notional is expected at or above net assets | total not stated (above 1x) | 0.18 | 48.65 | 2026-12-10 | 2026-01-15 |
+| NTSE | WisdomTree | about 90% emerging-markets equity + Treasury futures of about 60% notional | about 1.5x | 0.34 | 48.60 | not shown (stockanalysis checked 2026-12-12) | 2021-05-20 |
+| LCTO | Kurv | US large-cap equity (ETFs and derivatives on them) backed by an income sleeve (municipal bonds, preferred securities); leg sizes not stated | not stated | 0.70 | 0.45 | 2026-12-11 | 2026-07-06 |
+| NTSD | WisdomTree | US large-cap equity (90-100% of net assets) + international equity index futures of about 60% notional | about 1.5x | 0.36 | 49.22 | not shown (stockanalysis checked 2026-12-12) | 2026-03-19 |
+| WTLS | WisdomTree | about equal exposure to a long-only US large-cap strategy and a long/short US equity strategy (100% long, about 90% short) | not stated as one figure | 0.89 | 19.36 | not shown (stockanalysis checked 2026-12-12) | 2026-01-22 |
+| WSLS | WisdomTree | about equal exposure to a long-only US small-cap strategy and a long/short US small-cap strategy (100% long, about 90% short) | not stated as one figure | 0.45 | — | — | 2026-10-08 |
+| GDE | WisdomTree | US large-cap equity + US-listed gold futures, approximately equal exposure, rebalanced quarterly | not stated as a figure in the 497K (the post says 90% + 90%) | 0.20 | 357.79 | not shown (stockanalysis checked 2026-12-12) | 2022-03-17 |
+| GDMN | WisdomTree | about 90% global gold-miner equities + gold futures of about 90% notional | about 1.8x | 0.45 | 126.72 | not shown (stockanalysis checked 2026-12-12) | 2021-12-16 |
+| RSSX | Return Stacked | 100% US large-cap equity + 100% gold/bitcoin (equal risk contribution; gold mostly through futures, bitcoin through ETFs, ETPs and futures) | $1 + $1 per $1 invested | 0.67 | 25.37 | 2026-12-10 | 2025-05-29 |
+| WDIG | WisdomTree | about 90% strategic-metals and rare-earth miners + commodity-metals futures of about 90% notional | about 1.8x | 0.55 | 2.85 | not shown (stockanalysis checked 2026-12-12) | 2026-05-07 |
+| ALLW | State Street | all-weather asset allocation as of 2026-12-10: global nominal bonds 70.49%, equities 43.04%, inflation-linked bonds 37.49%, commodities 32.37% (notional, in derivatives where needed) | about 1.8x (the four exposures sum to 183%) | 0.85 | 1,680.80 | 2026-12-10 | 2025-03-05 |
+| RPAR | Evoke Advisors | risk parity across equities, commodities, Treasuries and TIPS (holdings include gold through GLDM and Treasury futures); no target weights on the page | not stated | 0.52 | 508.07 | 2026-12-11 | 2019-12-12 |
+| ENDW | Cambria | endowment-style mix of Cambria ETFs (value, yield, real estate, managed futures through MFUT and DBMF) plus 10-year Treasury futures (about 30% of assets) | 130%-150% notional (issuer) | 0.22 | 174.32 | not shown (stockanalysis checked 2026-12-12); the issuer page shows 'TBD' | 2025-04-10 |
+| GOLY | Strategy Shares | bond component (investment-grade corporate bond ETFs) + gold and commodity exposure through total-return swaps and a Cayman subsidiary | not stated as a figure | 0.90 | 55.08 | 2026-12-09 | 2021-05-17 |
+| UPAR | Evoke Advisors | levered version of RPAR: the same four asset classes with leverage (Treasury and Ultra Bond futures, gold, equity index futures); no target weights on the page | not quantified on the page | 0.68 | 53.77 | 2026-12-11 | 2022-01-03 |
+| WTIP | WisdomTree | inflation-protected Treasuries (TIPS) + a basket of 15 to 20 commodity futures + up to 10% bitcoin (ETP and CME futures), through a Cayman subsidiary | not stated as a figure | 0.65 | 24.22 | not shown (stockanalysis checked 2026-12-12) | 2025-06-18 |
+| GDT | WisdomTree | TIPS (mostly under 5 years) + gold futures, approximately equal exposure, rebalanced quarterly (the aggregator's holdings show gold futures at 92%) | not stated as a figure | 0.20 | 9.94 | not shown (stockanalysis checked 2026-12-12) | 2026-01-22 |
+| ESBG | First Trust | about 70% S&P 500 + 70% intermediate Treasuries + 70% gold (futures exposure on 2026-12-11: equities 66.88%, commodities 66.67%, interest rates 40.81%) | about 2.1x (post) | 0.95 | 1.71 | 2026-12-11 | 2025-11-18 |
+| BTGD | Quantify Funds | bitcoin strategy + gold strategy through futures and ETPs (Cayman subsidiary); 'exposure to two assets' | 200% (issuer) | 1.09 | 23.38 | not shown (stockanalysis checked 2026-12-12) | 2024-10-15 |
+| ISBG | Quantify Funds | $1 of bitcoin + $1 of gold exposure through long calls, income from short calls and puts | $2 of assets per $1 invested | 1.14 | 4.25 | not shown (stockanalysis checked 2026-12-12) | 2026-01-20 |
+| ISSB | Quantify Funds | $1 of large-cap US stocks + $1 of bitcoin exposure through long calls, income from short calls and puts | $2 of assets per $1 invested | 1.19 | 1.17 | not shown (stockanalysis checked 2026-12-12) | 2026-01-20 |
+| CTAP | Simplify | 100% notional US large-cap equity + 100% notional managed futures (total-return swap on the Simplify Managed Futures Strategy ETF, CTA) | 100% + 100% (page wording) | 0.13 | 120.24 | 2026-12-11 | 2025-12-08 |
+| PRAE | PlanRock | tactical equity rotation (value, small-cap value, equal weight ETFs) + currency, VIX and other alternatives through futures (aggregator top holdings sum to 139%); leg sizes not disclosed | not disclosed | 1.49 | 13.04 | not shown (stockanalysis checked 2026-12-12) | 2023-12-19 |
+| GMIX | BlackRock | US large-cap equity (about 80% of net assets in stocks) + a macro allocation through futures and swaps (global equity index, rates and credit-index exposure, with a Cayman subsidiary); leg sizes not stated | no figure stated; the holdings file of 2026-12-11 gives a net notional of equity, futures and swaps of about 145% of net assets (equity 80%, futures 37%, swaps 27%; gross futures 247% and swaps 362%) | 0.85 | 41.68 | 2026-12-11 | 2026-11-17 |
 
 <!-- t_stats -->
 | Ticker | From | Sessions | Total % | CAGR % | Vol % | Max DD % | SPY max DD % | Corr SPY d | Corr SPY w | Flag |
@@ -81,6 +82,7 @@
 | ISSB | 2026-01-21 | 215 | -38.6 | n/a <1y | 60.6 | -46.7 | -11.5 | 0.66 | 0.54 |  |
 | CTAP | 2025-12-09 | 243 | +0.4 | n/a <1y | 27.3 | -27.5 | -11.5 | 0.29 | 0.55 |  |
 | PRAE | 2023-12-19 | 737 | +33.6 | 10.3 | 14.6 | -17.7 | -18.8 | 0.71 | 0.80 |  |
+| GMIX | 2026-11-18 | 6 | -1.2 | n/a <1y | 49.0 | -5.3 | -5.5 | 0.94 | — | short |
 
 <!-- t_legs -->
 | Fund | Legs | Betas | t | Sum of betas | Issuer | Alpha %/mo | R2 | n |
@@ -131,42 +133,43 @@
 | RSST 2025-02-19 to 2025-04-08 | — | — | — | -29.0 | -29.0 | +0.0 | yes |
 
 <!-- t_post -->
-| Ticker | Post stack | Post leverage | Post AUM | AUM now $M | Now / post |
-|---|---|---|---|---:|---:|
-| RSST | 100% US stocks + 100% MF | 2.0x | $563M | 521.7 | 0.93 |
-| RSIT | 100% developed ex-US stocks + 100% MF | 2.0x | $78M | 80.5 | 1.03 |
-| JPFP | 100% US large cap + systematic MF overlay | not disclosed | $146M | 139.1 | 0.95 |
-| MATE | 100% S&P 500 + 100% AHL trend | 2.0x | $39M | 37.1 | 0.95 |
-| SPXP | 100% S&P 500 + 100% Auspice trend | 2.0x | $18M | 17.6 | 0.98 |
-| HOLD | 75% S&P 500 + 75% trend | 1.5x | $5M | 4.4 | 0.88 |
-| DBAR | 30% US stocks + 100% DBMF-style MF | 1.3x | $4M | 3.6 | 0.89 |
-| SMTJ | 80-100% Japan stocks + MF overlay | varies | $2M-86M* | 88.3 | — |
-| RSSY | 100% US stocks + 100% futures yield/carry | 2.0x | $99M | 98.0 | 0.99 |
-| RSBT | 100% bonds (~50 AGG / 50 GOVT) + 100% MF | 2.0x | $162M | 171.4 | 1.06 |
-| RSBY | 100% bonds (~50 AGG / 50 GOVT) + 100% carry | 2.0x | $45M | 45.6 | 1.01 |
-| RSBA | 100% Treasuries (2/5/10/20y ladder) + 100% merger arb | 2.0x | $53M | 51.3 | 0.97 |
-| NTSX | 90% US large cap + 60% Treasury futures | 1.5x | $1.34B | 1,300.0 | 0.97 |
-| RSSB | 100% global stocks + 100% Treasury ladder | 2.0x | $499M | 470.6 | 0.94 |
-| NTSI | 90% developed ex-US + 60% Treasury futures | 1.5x | $490M | 483.0 | 0.99 |
-| SPLS | ~100% S&P 500 + short-duration active bonds via swaps | >=1.0x | $90M | 48.6 | 0.54 |
-| NTSE | 90% EM + 60% Treasury futures | 1.5x | $51M | 48.6 | 0.95 |
-| LCTO | ~100% US large cap + ~55-60% munis | ~1.6x | $0.5M | 0.5 | 0.91 |
-| NTSD | 90% US large cap + 60% international equity futures | 1.5x | $52M | 49.2 | 0.95 |
-| WTLS | 90% US large cap + 90% long/short equity | 1.8x | $17M | 19.4 | 1.14 |
-| GDE | 90% S&P 500 + 90% gold | 1.8x | $384M | 357.8 | 0.93 |
-| GDMN | 90% gold miners + 90% gold | 1.8x | $145M | 126.7 | 0.87 |
-| RSSX | 100% S&P 500 + 100% gold/bitcoin, inverse-vol weighted (~2:1 gold:BTC) | 2.0x | $103M | 25.4 | 0.25 |
-| WDIG | ~85% metals miners + ~85% metals futures | ~1.7x | $3M | 2.9 | 0.95 |
-| ALLW | ~72% global bonds + 44% equities + 42% linkers + 33% commodities | ~1.9x | $1.80B | 1,680.8 | 0.93 |
-| RPAR | 25% equity + 35% Treasuries + 35% TIPS + 15% commodities + 10% gold | ~1.2x | $546M | 508.1 | 0.93 |
-| ENDW | endowment-style ETFs (incl. MF) + 10y Treasury futures | 1.3-1.5x | $177M | 174.3 | 0.98 |
-| GOLY | ~90% corp bonds + 100% gold + 100% commodities | ~2.9x | $67M | 55.1 | 0.82 |
-| UPAR | levered RPAR | ~1.7x | $56M | 53.8 | 0.96 |
-| WTIP | ~85% TIPS + ~80% commodity momentum basket + up to 10% bitcoin | ~1.7x | $26M | 24.2 | 0.93 |
-| GDT | 90% TIPS + 90% gold | 1.8x | $11M | 9.9 | 0.90 |
-| ESBG | 70% S&P 500 + 70% intermediate Treasuries + 70% gold | 2.1x | $2M | 1.7 | 0.85 |
-| BTGD | 100% bitcoin + 100% gold | 2.0x | $40M | 23.4 | 0.58 |
-| ISBG | 1x bitcoin + 1x gold + options income | ~2.0x | $7M | 4.2 | 0.61 |
-| ISSB | 1x US stocks + 1x bitcoin + options income | ~2.0x | $2M | 1.2 | 0.58 |
-| CTAP | 100% US stocks + 100% CTA | 2.0x | $152M | 120.2 | 0.79 |
-| PRAE | tactical equity rotation + MF / vol-hedge alts | not disclosed | $14M | 13.0 | 0.93 |
+| Ticker | Post stack | Post leverage | Post AUM | AUM now $M | Price move % | Now / post | Now / post, price removed |
+|---|---|---|---|---:|---:|---:|---:|
+| RSST | 100% US stocks + 100% MF | 2.0x | $563M | 521.66 | -5.1 | 0.93 | 0.98 |
+| RSIT | 100% developed ex-US stocks + 100% MF | 2.0x | $78M | 80.52 | -4.3 | 1.03 | 1.08 |
+| JPFP | 100% US large cap + systematic MF overlay | not disclosed | $146M | 139.05 | -8.4 | 0.95 | 1.04 |
+| MATE | 100% S&P 500 + 100% AHL trend | 2.0x | $39M | 37.08 | -5.1 | 0.95 | 1.00 |
+| SPXP | 100% S&P 500 + 100% Auspice trend | 2.0x | $18M | 17.57 | -5.5 | 0.98 | 1.03 |
+| HOLD | 75% S&P 500 + 75% trend | 1.5x | $5M | 4.39 | -6.6 | 0.88 | 0.94 |
+| DBAR | 30% US stocks + 100% DBMF-style MF | 1.3x | $4M | 3.57 | -4.5 | 0.89 | 0.93 |
+| SMTJ | 80-100% Japan stocks + MF overlay | varies | $2M-86M* | 88.27 | — | — | — |
+| RSSY | 100% US stocks + 100% futures yield/carry | 2.0x | $99M | 97.99 | -2.0 | 0.99 | 1.01 |
+| RSBT | 100% bonds (~50 AGG / 50 GOVT) + 100% MF | 2.0x | $162M | 171.42 | -0.3 | 1.06 | 1.06 |
+| RSBY | 100% bonds (~50 AGG / 50 GOVT) + 100% carry | 2.0x | $45M | 45.61 | +3.7 | 1.01 | 0.98 |
+| RSBA | 100% Treasuries (2/5/10/20y ladder) + 100% merger arb | 2.0x | $53M | 51.29 | +1.0 | 0.97 | 0.96 |
+| NTSX | 90% US large cap + 60% Treasury futures | 1.5x | $1.34B | 1,300.00 | -3.1 | 0.97 | 1.00 |
+| RSSB | 100% global stocks + 100% Treasury ladder | 2.0x | $499M | 470.63 | -2.8 | 0.94 | 0.97 |
+| NTSI | 90% developed ex-US + 60% Treasury futures | 1.5x | $490M | 482.96 | -2.4 | 0.99 | 1.01 |
+| SPLS | ~100% S&P 500 + short-duration active bonds via swaps | >=1.0x | $90M | 48.65 | -5.5 | 0.54 | 0.57 |
+| NTSE | 90% EM + 60% Treasury futures | 1.5x | $51M | 48.60 | -6.2 | 0.95 | 1.02 |
+| LCTO | ~100% US large cap + ~55-60% munis | ~1.6x | $0.5M | 0.45 | -7.5 | 0.91 | 0.98 |
+| NTSD | 90% US large cap + 60% international equity futures | 1.5x | $52M | 49.22 | -9.6 | 0.95 | 1.05 |
+| WTLS | 90% US large cap + 90% long/short equity | 1.8x | $17M | 19.36 | -14.8 | 1.14 | 1.34 |
+| GDE | 90% S&P 500 + 90% gold | 1.8x | $384M | 357.79 | -8.7 | 0.93 | 1.02 |
+| GDMN | 90% gold miners + 90% gold | 1.8x | $145M | 126.72 | -7.9 | 0.87 | 0.95 |
+| RSSX | 100% S&P 500 + 100% gold/bitcoin, inverse-vol weighted (~2:1 gold:BTC) | 2.0x | $103M | 25.37 | -13.5 | 0.25 | 0.28 |
+| WDIG | ~85% metals miners + ~85% metals futures | ~1.7x | $3M | 2.85 | -18.1 | 0.95 | 1.16 |
+| ALLW | ~72% global bonds + 44% equities + 42% linkers + 33% commodities | ~1.9x | $1.80B | 1,680.80 | -2.0 | 0.93 | 0.95 |
+| RPAR | 25% equity + 35% Treasuries + 35% TIPS + 15% commodities + 10% gold | ~1.2x | $546M | 508.07 | -1.7 | 0.93 | 0.95 |
+| ENDW | endowment-style ETFs (incl. MF) + 10y Treasury futures | 1.3-1.5x | $177M | 174.32 | -5.3 | 0.98 | 1.04 |
+| GOLY | ~90% corp bonds + 100% gold + 100% commodities | ~2.9x | $67M | 55.08 | +0.9 | 0.82 | 0.82 |
+| UPAR | levered RPAR | ~1.7x | $56M | 53.77 | -2.4 | 0.96 | 0.98 |
+| WTIP | ~85% TIPS + ~80% commodity momentum basket + up to 10% bitcoin | ~1.7x | $26M | 24.22 | -2.6 | 0.93 | 0.96 |
+| GDT | 90% TIPS + 90% gold | 1.8x | $11M | 9.94 | -3.5 | 0.90 | 0.94 |
+| ESBG | 70% S&P 500 + 70% intermediate Treasuries + 70% gold | 2.1x | $2M | 1.71 | -7.3 | 0.85 | 0.92 |
+| BTGD | 100% bitcoin + 100% gold | 2.0x | $40M | 23.38 | -38.8 | 0.58 | 0.96 |
+| ISBG | 1x bitcoin + 1x gold + options income | ~2.0x | $7M | 4.25 | -45.9 | 0.61 | 1.12 |
+| ISSB | 1x US stocks + 1x bitcoin + options income | ~2.0x | $2M | 1.17 | -51.0 | 0.58 | 1.19 |
+| CTAP | 100% US stocks + 100% CTA | 2.0x | $152M | 120.24 | -13.1 | 0.79 | 0.91 |
+| PRAE | tactical equity rotation + MF / vol-hedge alts | not disclosed | $14M | 13.04 | -7.0 | 0.93 | 1.00 |
+| GMIX | filed (US equity + macro overlay) | — | filed | 41.68 | — | — | — |

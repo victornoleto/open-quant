@@ -26,6 +26,7 @@ from oq_tools.report.tables import markdown_table
 META, STUDY = C.META, C.STUDY
 RESULTS, ASSETS = STUDY / "results", STUDY / "assets"
 LAST = C.CUTOFF
+POST_AUM_DATE = "2026-11-12"  # the post gives AUM "as of Nov 12-13, 2026"
 REG = META["regression"]
 LEGS = REG["legs"]
 # The legs of comment 13 are on Yahoo adjusted closes; parity cells only (meta.parity.cells, copied here so the check is explicit).
@@ -35,10 +36,10 @@ EPISODE = [str(d) for d in META["parity"]["episode"]["window"]]
 TOL = META["parity"]["tolerance"]
 KMLM_SWAP = {"RSST": ["SPY", "KMLM"], "RSBT": ["BND", "KMLM"], "PRAE": ["SPY", "KMLM"]}  # robustness (b)
 LEG_CLASS = {"SPY": "Equity", "VT": "Equity", "SPDW": "Equity", "EEM": "Equity", "BND": "Bonds", "GOVT": "Bonds", "IEF": "Bonds",
-             "TLT": "Bonds", "SCHP": "Bonds", "DBMF": "Trend", "KMLM": "Trend", "GLD": "Gold", "GDX": "Gold", "PDBC": "Commodities",
+             "TLT": "Bonds", "SCHP": "Bonds", "DBMF": "Trend", "KMLM": "Trend", "GLD": "Gold or miners", "GDX": "Gold or miners", "PDBC": "Commodities",
              "BTC-USD": "Bitcoin"}
-GROUP = {"1": "Managed futures or carry stacks", "2": "Managed futures or carry stacks", "3": "Managed futures or carry stacks"}
-OTHER, SPY_GROUP = "Bond, gold, multi-asset, crypto and equity stacks", "SPY (window of RSST)"
+GROUP = {"1": "Alternative-leg stacks (sections 1 to 3)", "2": "Alternative-leg stacks (sections 1 to 3)", "3": "Alternative-leg stacks (sections 1 to 3)"}
+OTHER, SPY_GROUP = "Other stacks (sections 4 to 8, new)", "SPY (window of RSST)"
 
 
 def plain(x):
@@ -63,17 +64,16 @@ def post_aum_usd_m(text: str | None) -> float | None:
 
 
 def prices(rows: list[dict]) -> pd.DataFrame:
-    wanted = [r["ticker"] for r in rows if r["status"] in ("listed", "watchlist")]
+    wanted = [r["ticker"] for r in rows if r["status"] in ("listed", "watchlist", "new")]
     legs = {leg for v in LEGS.values() for leg in v} | {"SPY", "KMLM"}
-    px = load_prices(sorted({*wanted, *legs}))
-    return px.loc[:LAST]
+    return load_prices(sorted({*wanted, *legs}))
 
 
 def fund_stats(rows: list[dict], px: pd.DataFrame) -> dict[str, dict]:
     out = {}
     for r in rows:
         t = r["ticker"]
-        if r["status"] not in ("listed", "watchlist"):
+        if r["status"] not in ("listed", "watchlist", "new"):
             continue
         s = px[t].dropna()
         start = C.launch_start(t, r["inception"] or str(s.index[0].date()), s.index[0], C.OVERRIDES)
@@ -83,6 +83,19 @@ def fund_stats(rows: list[dict], px: pd.DataFrame) -> dict[str, dict]:
                   "regression_eligible": C.eligible(start, LAST) and t in LEGS,
                   "spy": {k: spy[k] for k in ("total_return", "cagr", "volatility", "max_drawdown")}}
     return out
+
+
+def price_move(row: dict, full: pd.DataFrame) -> dict | None:
+    """The fund's price change from the post's AUM date (2026-11-12) to the date of today's AUM (the last store bar on or before it): a net-assets gap that
+    price explains is not a correction of the post. Undated aggregator figures use 2026-12-11, the date of their prices."""
+    if row["ticker"] not in full.columns or not row["aum_usd_m"] or not post_aum_usd_m(row["post_aum"]):
+        return None
+    end = row["aum_as_of"] if str(row["aum_as_of"])[:2] == "20" else "2026-12-11"
+    px = full[row["ticker"]].dropna().loc[:end]
+    start = full[row["ticker"]].dropna().loc[:POST_AUM_DATE]
+    if not len(start) or not len(px):
+        return None
+    return {"pct": float((px.iloc[-1] / start.iloc[-1] - 1) * 100), "from": str(start.index[-1].date()), "to": str(px.index[-1].date())}
 
 
 def regress(fund: str, legs: list[str], freq: str, start: str | None) -> dict:
@@ -121,15 +134,18 @@ def parity(px: pd.DataFrame) -> dict:
 
 def build() -> dict:
     rows = C.load_catalog()
-    px = prices(rows)
+    full = prices(rows)
+    px = full.loc[:LAST]
     stats = fund_stats(rows, px)
     main, rob = regressions(rows, stats)
     catalog = []
     for r in rows:
         t = r["ticker"]
         post_aum = post_aum_usd_m(r["post_aum"])
-        catalog.append({**r, "stats": stats.get(t), "post_aum_usd_m": post_aum,
-                        "aum_vs_post": r["aum_usd_m"] / post_aum if r["aum_usd_m"] and post_aum else None})
+        move = price_move(r, full)
+        ratio = r["aum_usd_m"] / post_aum if r["aum_usd_m"] and post_aum else None
+        catalog.append({**r, "stats": stats.get(t), "post_aum_usd_m": post_aum, "aum_vs_post": ratio, "price_move_since_post": move,
+                        "aum_vs_post_ex_price": ratio / (1 + move["pct"] / 100) if ratio and move else None})
     status = lambda s: sum(r["status"] == s for r in rows)  # noqa: E731
     counts = {"listed": status("listed"), "watchlist": status("watchlist"), "ucits": status("ucits"), "closed": status("closed"),
               "filed": status("filed"), "excluded": status("excluded"), "new_in_rule": status("new"), "with_stats": len(stats),
@@ -144,8 +160,8 @@ def build() -> dict:
 def t_catalog(s: dict) -> str:
     rows = [{"Ticker": r["ticker"], "Issuer": r["issuer"].split(" (")[0], "Stack": r["stack"], "Leverage": r["leverage"],
              "ER %": r["er_net"] if r["er_net"] is not None else r["er_gross"], "AUM $M": r["aum_usd_m"], "AUM as of": r["aum_as_of"],
-             "Inception": r["inception"]} for r in s["catalog"] if r["status"] in ("listed", "watchlist")]
-    return markdown_table(rows, list(rows[0]), {"ER %": "{:.2f}", "AUM $M": "{:,.1f}"})
+             "Inception": r["inception"]} for r in s["catalog"] if r["status"] in ("listed", "watchlist", "new")]
+    return markdown_table(rows, list(rows[0]), {"ER %": "{:.2f}", "AUM $M": "{:,.2f}"})
 
 
 def t_stats(s: dict) -> str:
@@ -195,8 +211,9 @@ def t_parity(s: dict) -> str:
 
 def t_post(s: dict) -> str:
     rows = [{"Ticker": r["ticker"], "Post stack": r["post_stack"], "Post leverage": r["post_leverage"], "Post AUM": r["post_aum"],
-             "AUM now $M": r["aum_usd_m"], "Now / post": r["aum_vs_post"]} for r in s["catalog"] if r["status"] in ("listed", "watchlist") and r["post_stack"]]
-    return markdown_table(rows, list(rows[0]), {"AUM now $M": "{:,.1f}", "Now / post": "{:.2f}"})
+             "AUM now $M": r["aum_usd_m"], "Price move %": r["price_move_since_post"]["pct"] if r["price_move_since_post"] else None,
+             "Now / post": r["aum_vs_post"], "Now / post, price removed": r["aum_vs_post_ex_price"]} for r in s["catalog"] if r["status"] in ("listed", "watchlist", "new") and r["post_stack"]]
+    return markdown_table(rows, list(rows[0]), {"AUM now $M": "{:,.2f}", "Price move %": "{:+.1f}", "Now / post": "{:.2f}", "Now / post, price removed": "{:.2f}"})
 
 
 TABLES = (t_catalog, t_stats, t_legs, t_robustness, t_parity, t_post)
