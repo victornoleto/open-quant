@@ -79,6 +79,18 @@ def test_sizing_by_hand():
     assert np.allclose(w.to_numpy(), want)
 
 
+def test_sizing_on_log_returns():
+    px = walk(4, n=900)
+    w = A.sizing(px, **{**A.DEFAULTS, "vol_log": True})
+    v20, v200, v10 = (realized_vol(px, n, log=True) for n in (20, 200, 10))
+    want = np.where(v20 <= np.maximum(0.20, v200.fillna(0.0)), 1.0, 0.5)
+    want = np.where(v10 > 0.45, 0.0, want)
+    want = np.where(v20.isna(), 1.0, want)
+    assert np.allclose(w.to_numpy(), want)
+    pan = A.sizing_panel(np.repeat(px.to_numpy()[:, None], 2, 1), [A.DEFAULTS, {**A.DEFAULTS, "vol_log": True}])
+    assert np.array_equal(pan[:, 0], A.sizing(px, **A.DEFAULTS).to_numpy()) and np.array_equal(pan[:, 1], w.to_numpy())
+
+
 def test_sizing_switches_off():
     px = walk(4, n=900)
     assert (A.sizing(px, **{**A.DEFAULTS, "use_size": False}) == 1.0).all()

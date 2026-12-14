@@ -18,7 +18,7 @@ import yaml
 STUDY = Path(__file__).resolve().parents[1]
 META_PATH = STUDY / "meta.yaml"
 PPY = 252
-_FLAGS = {"use_mom": True, "use_dip": True, "use_size": True, "use_crisis": True, "use_tmf": True, "hold_warmup": False}
+_FLAGS = {"use_mom": True, "use_dip": True, "use_size": True, "use_crisis": True, "use_tmf": True, "hold_warmup": False, "vol_log": False}
 _INT = ("sma", "mom_n", "rsi_len", "rising", "vol_s", "vol_l", "crisis_n")
 
 
@@ -87,9 +87,9 @@ def _shift(x: np.ndarray, n: int) -> np.ndarray:
     return out
 
 
-def _vol(x: np.ndarray, n: int) -> np.ndarray:
-    """oq_tools.signals.trend.realized_vol on every column: the sample standard deviation of the last n simple returns x sqrt 252."""
-    r = pd.DataFrame(x).pct_change()
+def _vol(x: np.ndarray, n: int, log: bool = False) -> np.ndarray:
+    """oq_tools.signals.trend.realized_vol on every column: the sample standard deviation of the last n simple (or log) returns x sqrt 252."""
+    r = np.log(pd.DataFrame(x)).diff() if log else pd.DataFrame(x).pct_change()
     return (r.rolling(n).std() * np.sqrt(PPY)).to_numpy()
 
 
@@ -170,8 +170,16 @@ def machine_panel(px: np.ndarray, params: list[dict]) -> dict[str, np.ndarray]:
 
 def sizing_panel(px: np.ndarray, params: list[dict]) -> np.ndarray:
     """1 while vol(vol_s) <= max(vol_floor, vol(vol_l)), 0.5 above it, 0 while vol(crisis_n) > crisis; a missing vol(vol_s) gives 1, a missing vol(vol_l) counts as 0."""
-    c = {k: _col(params, k) for k in ("vol_s", "vol_l", "vol_floor", "crisis", "crisis_n", "use_size", "use_crisis")}
-    vs, vl, vc = (_by_window(px, c[k], _vol) for k in ("vol_s", "vol_l", "crisis_n"))
+    c = {k: _col(params, k) for k in ("vol_s", "vol_l", "vol_floor", "crisis", "crisis_n", "use_size", "use_crisis", "vol_log")}
+    lg = c["vol_log"].astype(bool)
+
+    def vol(key):
+        out = _by_window(px, c[key], _vol)
+        if lg.any():                                          # the addendum's LOGVOL: the columns that read log returns
+            out[:, lg] = _by_window(px[:, lg], c[key][lg], lambda a, n: _vol(a, n, log=True))
+        return out
+
+    vs, vl, vc = (vol(k) for k in ("vol_s", "vol_l", "crisis_n"))
     w = np.where(vs <= np.maximum(c["vol_floor"], np.nan_to_num(vl, nan=0.0)), 1.0, 0.5)
     w = np.where(np.isnan(vs), 1.0, w)
     w = np.where(c["use_crisis"].astype(bool) & (vc > c["crisis"]), 0.0, w)

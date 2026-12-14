@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adaptive as A  # noqa: E402
@@ -42,6 +43,9 @@ TEST = META["tests"]
 PANELS = META["panels"]
 GATE_KEYS = ("pbo", "dsr", "walk_forward", "bootstrap", "cost_stress", "oos_block", "forward_stress")
 SLICE_W = 0.20
+ADDENDUM = yaml.safe_load((STUDY / "addendum.yaml").read_text())
+LOGVOL = {**A.DEFAULTS, "vol_log": True}
+H1_RULE_CELLS = ("full_open", "full_late", "syn_ndx", "syn_spx")
 CONTROLS = ("BASE", "TAT-NDXDIP-MACRO", "TQQQ_BH")
 DIAG_P = ("NO_TMF", "NO_DIP", "NO_SIZE")       # diagnostics in ruler P (counted among the 751, not candidates)
 P_ERAS = {"2000-09": ("2000-01-01", "2009-12-31"), "2010-26": ("2010-01-01", None)}
@@ -194,10 +198,12 @@ class World:
 
 # ---- A: the replication -------------------------------------------------------------------------------------------
 
-def run_cell(w: World, spec: dict) -> dict:
+def run_cell(w: World, spec: dict, override: dict | None = None) -> dict:
     p = w.panel(spec["panel"])
     rule = spec["rule"]
     cfg = None if rule == "HOLD" else ([A.DEFAULTS] if rule == "FULL" else [A.ablations()[rule]])
+    if override is not None:
+        cfg = [override]
     fill = spec.get("fill")
     kw = {"start": spec.get("from"), "end": spec.get("to")}
     if fill == "late":
@@ -475,6 +481,20 @@ def rulers_block(w: World, t0: float) -> tuple[dict, float]:
     return out, t0
 
 
+# ---- the addendum: LOGVOL -----------------------------------------------------------------------------------------
+
+def addendum_block(w: World) -> dict:
+    """The addendum's LOGVOL: the four rule cells of the replication against the author and against the registered rule, and LOGVOL in ruler P on MAIN (reported, not decided)."""
+    tol = BARS["h1"]["tol"]
+    cells = {k: judge(BARS["h1"]["post"][k], run_cell(w, BARS["h1"]["post"][k], LOGVOL), tol) for k in H1_RULE_CELLS}
+    r, f = w.real.returns([LOGVOL])
+    w.decided["LOGVOL"] = adaptive_decided(w, LOGVOL)
+    blk, _ = ruler_rows(w.p_main, w, ["BASE", "TAT-NDXDIP-MACRO", "ADAPTIVE", "LOGVOL"], compose=True)
+    lv = blk["rows"]["LOGVOL"]
+    clauses = {"p_cagr": lv["vs_base"]["p"] >= RULE["p_cagr_min"], "drawdown": lv["delta_mdd"] >= -RULE["mdd_worse_max"]}
+    return {"cells": cells, "trades": A.trades_per_year(f.iloc[:, 0]), "p_main": blk, "clauses_i_iii": clauses}
+
+
 # ---- integrity -----------------------------------------------------------------------------------------------------
 
 def identities(w: World, s: dict) -> dict:
@@ -549,6 +569,12 @@ def hypotheses(s: dict) -> dict:
     f, l = rep["post"]["full_open"]["cagr"]["rebuilt"], rep["post"]["full_late"]["cagr"]["rebuilt"]
     fm, lm = rep["post"]["full_open"]["mdd"]["rebuilt"], rep["post"]["full_late"]["mdd"]["rebuilt"]
     h["H9"] = {"pass": f - l >= BARS["h9"]["cagr_cost_min"] and lm < fm, "cost": f - l, "mdd_on_time": fm, "mdd_late": lm}
+    rep_cells = rep["post"]
+    ad = s["addendum"]["cells"]
+    mean_full = float(np.mean([abs(rep_cells[k]["cagr"]["diff"]) for k in H1_RULE_CELLS]))
+    mean_log = float(np.mean([abs(ad[k]["cagr"]["diff"]) for k in H1_RULE_CELLS]))
+    h["H10"] = {"pass": all(ad[k]["ok"] for k in H1_RULE_CELLS) and mean_log < mean_full, "mean_abs_gap_logvol": mean_log, "mean_abs_gap_registered": mean_full,
+                "failed": [k for k in H1_RULE_CELLS if not ad[k]["ok"]]}
     return h
 
 
@@ -570,8 +596,11 @@ def run() -> tuple[dict, dict]:
     t0 = tick("monte carlo", t0)
     s["rulers"], t0 = rulers_block(w, t0)
     curves = {"P": s["rulers"]["P"]["MAIN"].pop("_curves"), "S_NA": s["rulers"].pop("_s_curves")}
+    s["addendum"] = addendum_block(w)
+    t0 = tick("addendum", t0)
     s["identities"] = identities(w, s)
-    s["trials"] = {"factorial": len(A.factorial()), "oat_new": 16, "ablations": len(A.ABLATIONS), "counted": 751, "registered": META["n_trials"]}
+    s["trials"] = {"factorial": len(A.factorial()), "oat_new": 16, "ablations": len(A.ABLATIONS), "addendum": ADDENDUM["n_trials"], "counted": 751 + ADDENDUM["n_trials"],
+                   "registered": META["n_trials"] + ADDENDUM["n_trials"]}
     s = _plain(s)
     s["hypotheses"] = _plain(hypotheses(s))
     s["verdicts"] = {k: v["pass"] for k, v in s["hypotheses"].items()}
@@ -680,6 +709,14 @@ def t_rulers(s: dict) -> str:
     return out
 
 
+def t_addendum(s: dict) -> str:
+    a = s["addendum"]
+    rows = [{"cell": k, "claimed CAGR": pc(v["cagr"]["post"], 2), "registered rule": pc(s["replication"]["post"][k]["cagr"]["rebuilt"], 2), "LOGVOL": pc(v["cagr"]["rebuilt"], 2),
+             "diff (pts)": pp(v["cagr"]["diff"]), "claimed max DD": pc(v["mdd"]["post"], 2), "LOGVOL max DD": pc(v["mdd"]["rebuilt"], 2), "within": "yes" if v["ok"] else "no"} for k, v in a["cells"].items()]
+    return ("### Addendum: LOGVOL (volatility on log returns)\n\n" + tb(rows, list(rows[0])) + f"\n\nTrades a year on the real TQQQ: {a['trades']:.1f}.\n\n**Ruler P, MAIN** "
+            f"({a['p_main']['window'][0]} to {a['p_main']['window'][1]})\n\n" + _ruler_table(a["p_main"]) + f"\n\nClauses (i) and (iii) for LOGVOL: {a['clauses_i_iii']} (reported, not decided).\n")
+
+
 def t_identities(s: dict) -> str:
     i = s["identities"]
     return (f"### Integrity\n\nBASE in P on MAIN against portfolio/000: CAGR diff {i['FINAL_base_is_015']['cagr']['abs_diff']:.2e}, max DD diff {i['FINAL_base_is_015']['mdd']['abs_diff']:.2e}. "
@@ -692,7 +729,7 @@ def t_hyp(s: dict) -> str:
     return "### Hypotheses\n\n" + tb(rows, list(rows[0])) + "\n"
 
 
-TABLES = [t_hyp, t_replication, t_ablation, t_oat, t_grid, t_eras, t_mc, t_rulers, t_identities]
+TABLES = [t_hyp, t_replication, t_ablation, t_oat, t_grid, t_eras, t_mc, t_rulers, t_addendum, t_identities]
 
 
 def write_tables(s: dict) -> None:
