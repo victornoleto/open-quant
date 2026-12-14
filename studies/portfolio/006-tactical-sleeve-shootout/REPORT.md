@@ -1,0 +1,124 @@
+---
+title: "The tactical slice shoot-out: under a high-risk objective frozen before the run (the highest after-tax CAGR with the account's drawdown no deeper than -55% and P 0.95 over the M4UX), Aroon(180) at 30% wins by 0.1 point over Adaptive Trend on log volatility, a tie the data cannot separate, bought with a drawdown 7 points deeper"
+slug: portfolio/006-tactical-sleeve-shootout
+date: 2026-12-14
+status: draft
+language: en
+origin_post: null
+series: portfolio
+asset_class: [us-equity, letf, treasuries, managed-futures]
+topics: [core-sleeve, tactical-sleeve, letf, trend, objective, drawdown, bootstrap, pbo, dsr, tax]
+related: [portfolio/002-core-plus-m4ux, trend-sleeve/005-aroon-vs-sma200, trend-sleeve/007-tqqq-dipbuy-shield, trend-sleeve/012-public-rules-vs-sleeve, trend-sleeve/014-adaptive-trend, composer/001-blend4-to-m4ux]
+---
+
+# The tactical slice shoot-out: seven rules at 20% and 30% of the account in use, under a high-risk objective
+
+## TL;DR
+
+- **The registered decision is Aroon(180) +-60 (study trend-sleeve/005's A_FULL_SITE) at 30% of the account.** From 1988 to 2026, after the single 15% tax, 5 bps a side and a D+1 close, the account makes 23.4% a year with a maximum drawdown of -44.5%, against 18.5% and -45.7% for the M4UX at 30% (P 0.999). On the real ETFs from 2011 it makes 25.4% with -44.4%.
+- **The win is a tie, and the runner-up has much less risk.** LOGVOL (study trend-sleeve/014's Adaptive Trend with the volatility on log returns) at 30% makes 23.3% with -37.4% (REAL: 26.3%, -32.3%). Aroon is ahead by 0.11 points on LONG at P 0.53 (not registered, descriptive), and behind on REAL (P 0.30). For that 0.1 point Aroon carries a drawdown 7 points deeper, a Sharpe of 0.77 against 0.85, a slice that loses 90% on its own (LOGVOL: 56%) and a 12% chance of breaching -55% in 20 bootstrapped years (LOGVOL: 2%).
+- **10 of the 12 challenger accounts are admissible.** Every Nasdaq rule (Aroon, TAT-NDXDIP-MACRO, ADAPTIVE, LOGVOL, MED44) beats the M4UX at P 0.99 or more on LONG at both weights, keeps the account above -55%, and stays ahead at 3x cost, one session later and on REAL. Only the base slice (SMA200 +-2% of SPY into UPRO) is not: it trails the M4UX by 1.7 and 2.4 points.
+- **The overfit is the usual one.** The PBO of the 14 accounts is 0.17, but the winner's excess over the M4UX fails the deflated Sharpe at the family's n of 138 million trials (p 1.00) and at n = 14 alone (p 0.61), and its bootstrap interval spans zero: 3 of the 5 required gates pass. On the S&P before 1986 Aroon's slice makes 0.9% a year against 6.9% for T-bills.
+- **The drawdown being bought:** -44.5% on the account (LONG), -60% at the 5th percentile of the bootstrap, -27% in its worst calendar year. LOGVOL at 30% would buy -37.4%, -50.5% and -17.5%.
+
+## Why
+
+The slice of the account has changed five times: the SMA200 +-2% of SPY into UPRO (studies trend-sleeve/000 to /004, portfolio/000), Aroon (trend-sleeve/005), the M4UX (composer/001, portfolio/002, the slice held today), TAT-NDXDIP-MACRO (trend-sleeve/007, a shadow) and Adaptive Trend (trend-sleeve/014, draft). Each candidate was judged by study trend-sleeve/004's swap rule, whose third clause refuses a drawdown more than 2 points deeper than the base's. That clause killed Aroon (2.5 points deeper), TAT-NDXDIP-MACRO (3.8) and MED44 (5.3). I accept a deeper drawdown for more return in this slice, so this study states a high-risk objective, freezes it before the run, and runs every past candidate under it in the account I actually hold.
+
+## Data & method
+
+- **The account** is study portfolio/002's, unchanged: 55% GDE / 45% RSST bought once (return-stacking/000's funds, the real ETFs spliced onto their simulations), the slice beside it, a 5-point band between the sides, 10,000 USD at the start and 1,000 USD a month to the side below target, and one 15% tax on the realized result of both sides, paid the next January, no loss carried (`oq_tools.tactical.core_sleeve.simulate_account`). The slice's orders cost 5 bps a side, trade only when a weight moves by more than 5 points, and are filled at the close of the session after the signal (D+1 close). CAGR and drawdown are read on the time-weighted unit curve after tax.
+- **The candidates** run their source study's frozen configuration, loaded from that study's files and never edited: BASE and TAT-NDXDIP-MACRO (trend-sleeve/007), AROON = A_FULL_SITE (trend-sleeve/005: Aroon(180) +-60 on the Nasdaq-100 into TQQQ, SQQQ while off, the page's volatility trim into TMF and RSI bounce), M4UX (composer/001 through portfolio/002's loaders), ADAPTIVE and LOGVOL (trend-sleeve/014 and its addendum), and MED44 (trend-sleeve/012), the best rule of studies 010 to 013 against the base by the frozen rule in `meta.yaml` (+3.23 points at P 0.998 in ruler P; studies 010 and 011 never ran ruler P).
+- **The windows.** LONG, 1988-01-04 to 2026-11-06 (portfolio/002's long panel: simulated funds before the ETFs) decides; REAL, 2011-02-23 to 2026-11-06, is the real-ETF window. The slice alone runs on the Nasdaq from 1987 and on the S&P from 1962 (the S&P versions of ADAPTIVE and Aroon, into UPRO).
+- **The objective (frozen in `meta.yaml`, chosen by me before the run).** A (candidate, weight) pair is admissible if (a) the account's maximum drawdown is no deeper than -55% on LONG and on REAL; (b) P(CAGR above the M4UX account at the same weight) on LONG is at least 0.95 (paired stationary bootstrap of the monthly log-return difference, 5,000 paths, mean block 12 months); and (c) the CAGR gap over the M4UX stays above zero on REAL, at 3x cost and one session later. The winner is the admissible pair with the highest CAGR on LONG. PBO, DSR, the gates, the bootstrap paths, the eras and the tax stress are reported and do not veto.
+- **Integrity.** The base slice in portfolio/000's final portfolio reproduces that study's curve to 1.4e-8; the M4UX at 30% with portfolio/002's exact account reproduces its IRR, CAGR and drawdown exactly (both panels); the account at 0% equals the core bought and held to 4e-16; every candidate's weights add up to 1; and ADAPTIVE's weights do not change when its inputs are cut (12 cuts).
+
+## Registered hypotheses
+
+| hypothesis | claim | holds |
+|---|---|---|
+| H1 | ADAPTIVE at 30% is admissible | yes |
+| H2 | the winner's LONG drawdown is between -40% and -55% | yes (-44.5%) |
+| H3 | on REAL every 30% account clears -55% | yes (deepest -44.4%) |
+| H4 | MED44 is not admissible | **no**: admissible at both weights |
+| H5 | PBO of the 14 accounts below 0.5 | yes (0.166) |
+| H6 | the winner's excess over the M4UX fails the DSR at the family's n | yes (p 1.00) |
+| H7 | on the S&P in 1962-85 the base makes less than T-bills + 2 points and ADAPTIVE less than T-bills | **no**: base 11.7%, ADAPTIVE 7.0%, T-bills 6.9% |
+| H8 | the winner keeps -55% in 80% of the bootstrap paths and beats the M4UX in 60% | yes (88%, 97%) |
+
+## The 14 accounts
+
+After the single 15% tax, 5 bps a side, D+1 close; gap and P against the M4UX at the same weight on LONG.
+
+| account | CAGR LONG | max DD LONG | Sharpe | worst year | CAGR REAL | max DD REAL | gap (pp) | P | admissible |
+|---|---|---|---|---|---|---|---|---|---|
+| M4UX 20% (reference) | 17.5% | -44.4% | 0.72 | -20.1% | 19.9% | -33.6% | | | |
+| BASE 20% | 15.9% | -39.7% | 0.65 | -20.6% | 17.9% | -34.5% | -1.67 | 0.04 | no |
+| AROON 20% | 20.5% | -44.7% | 0.75 | -20.6% | 22.4% | -40.5% | +2.93 | 0.996 | yes |
+| TAT 20% | 20.0% | -45.2% | 0.75 | -25.7% | 22.1% | -36.4% | +2.43 | 0.997 | yes |
+| ADAPTIVE 20% | 20.5% | -39.1% | 0.81 | -16.6% | 23.1% | -32.3% | +2.93 | 1.000 | yes |
+| LOGVOL 20% | 20.6% | -38.6% | 0.81 | -16.4% | 23.1% | -33.4% | +3.06 | 1.000 | yes |
+| MED44 20% | 20.1% | -45.9% | 0.76 | -30.2% | 24.0% | -39.3% | +2.57 | 0.994 | yes |
+| M4UX 30% (reference) | 18.5% | -45.7% | 0.73 | -20.3% | 21.5% | -33.2% | | | |
+| BASE 30% | 16.1% | -39.3% | 0.64 | -23.8% | 18.4% | -33.7% | -2.38 | 0.05 | no |
+| **AROON 30%** | **23.4%** | -44.5% | 0.77 | -27.3% | 25.4% | -44.4% | +4.86 | 0.999 | **yes, winner** |
+| TAT 30% | 22.4% | -45.3% | 0.77 | -25.0% | 24.5% | -37.7% | +3.87 | 0.997 | yes |
+| ADAPTIVE 30% | 23.0% | -38.3% | 0.84 | -18.7% | 26.1% | -32.2% | +4.46 | 1.000 | yes |
+| LOGVOL 30% | 23.2% | -37.4% | 0.85 | -17.5% | 26.3% | -32.3% | +4.72 | 1.000 | yes |
+| MED44 30% | 22.2% | -47.6% | 0.77 | -33.3% | 27.0% | -42.7% | +3.64 | 0.991 | yes |
+
+The objective is decided by a CAGR ranking among the admissible pairs, and the top three are within 0.4 points. Measured with the same paired bootstrap (not registered, descriptive), AROON 30% over LOGVOL 30% has P 0.53 on LONG and 0.30 on REAL; over ADAPTIVE 30%, 0.60 and 0.33. The data cannot tell them apart in return; they differ in risk.
+
+![CAGR against maximum drawdown](assets/fig03-cagr-vs-drawdown.png)
+
+![Value of one unit of the account](assets/fig01-equity-long.png)
+
+![Drawdown of the account](assets/fig02-drawdown-long.png)
+
+## The drawdown being bought
+
+- **On the history (LONG).** AROON at 30%: -44.5% maximum, -27.3% in the worst calendar year, -25.7% in 2000-02, -40.1% in 2007-09 and -21.3% in 2022. LOGVOL at 30%: -37.4%, -17.5%, -21.1%, -31.0% and -20.2%. The M4UX at 30%: -45.7%, -20.3%, -39.6%, -38.4% and -16.4%.
+- **In the bootstrap** (5,000 paths of 20 years drawn in stationary blocks of 63 sessions from the 1988-2026 rows, the same paths for every account, 10,000 USD + 1,000 USD every 21 sessions): AROON 30% stays above -55% in 88.4% of the paths (median -44.5%, 5th percentile -60.2%; median IRR 25.0%) and beats the M4UX in 96.8%. LOGVOL 30%: 98.1% (median -36.8%, 5th percentile -50.5%; median IRR 24.4%), and beats the M4UX in 99.0%.
+- **The slice on its own** (target 1, no contribution, after tax, Nasdaq from 1987): Aroon 31.0% with -89.8%, -62% in 2000-02; LOGVOL 40.2% with -55.6%, -5% in 2000-02; the M4UX 22.9% with -76.4%. The account's band rebalances into a falling slice, so a deeper slice drawdown is also more money moved into it at the bottom.
+- **The M4UX's own drawdown is deeper here than in portfolio/002** (-45.7% against -38.4% at 30%): study portfolio/002 filled its orders at the next open, which on the long panel (no opens) is the signal's own close; this study fills at the close of the next session. At D+2 the M4UX account falls to -56.0% on LONG.
+
+## Robustness
+
+| at 30%, gap over the M4UX (pp) | REAL | cost 2x | cost 3x | D+2 | tax 0% | tax 22.5% |
+|---|---|---|---|---|---|---|
+| AROON | +3.90 | +5.52 | +6.03 | +5.57 | +5.22 | +4.50 |
+| TAT | +3.04 | +4.38 | +4.81 | +5.21 | +4.29 | +3.94 |
+| ADAPTIVE | +4.67 | +5.03 | +5.57 | +5.06 | +5.22 | +4.38 |
+| LOGVOL | +4.87 | +5.11 | +5.50 | +5.07 | +5.13 | +4.51 |
+| MED44 | +5.49 | +3.97 | +4.26 | +4.73 | +4.45 | +3.38 |
+
+- **Cost and delay hurt the M4UX more than the challengers**, which trade less, so every gap widens at 3x cost and D+2. The gaps hold from each entry date (2000, 2003, 2011, 2015: `results/tables.md`).
+- **Overfit.** PBO of the 14 accounts on REAL before tax, 16 blocks: 0.166. The seven gates on AROON 30%'s daily excess over the M4UX at 30% (before tax, REAL): PBO, walk-forward (7 of 8), cost stress and the out-of-sample block pass; the deflated Sharpe fails at the family's n (p 1.00) and at n = 14 (p 0.61), the bootstrap interval of the Sharpe is [-0.28, 1.14], and the forward stress fails. Every candidate is the survivor of its own study's search, counted in the family `leveraged-sleeve-signal` (138,396,128 trials).
+- **Eras.** On the S&P from 1962 to 1985 (slice alone, after tax) the base makes 11.7%, ADAPTIVE on the S&P 7.0%, Aroon on the S&P 0.9% (with -89.6%), T-bills 6.9%. The Nasdaq rules' edge is a Nasdaq edge of 1987-2026; the S&P before 1986 does not repeat it, and for Aroon it reverses.
+
+## Conclusion / what I'd run
+
+The registered answer is **Aroon(180) at 30%**: about +4.9 points a year over the M4UX at 30% after tax from 1988, with an account drawdown of about -45%. Read beside its neighbours, though, the objective picked the top of a three-way tie in return, and the one with the most risk: LOGVOL at 30% earns the same within noise (P 0.53 either way on LONG, ahead on REAL) with a drawdown 7 points shallower, a far better slice-alone history (no -90% leg) and a sixth of the chance of breaching -55% in the bootstrap. The objective as frozen ranks on CAGR alone, so I report Aroon as its result. If I were to move money, the case is for **LOGVOL (or ADAPTIVE) at 30%**: it clears every clause by a wide margin, and the drawdown I would be buying is about -37% on the history and -50% at the 5th percentile of 20-year paths. That choice is made after seeing the results, so it would be a new decision with its own pre-registration, not this study's verdict. The move out of the M4UX itself is the robust finding: five different Nasdaq rules beat it at P 0.99 or more, at both weights, through cost, delay and both windows. None of them passes the deflated Sharpe at the honest n, so the edge is historical, not established.
+
+## Caveats
+
+- **Simulated history.** Before 2010-2011 every slice leg and, before 2022-2023, both core funds are simulations (portfolio/002's and the source studies' splices). SQQQ and TMF in the Aroon rule are the store's leveraged modifiers on QQQSIM and TLTSIM, not the real funds, even on REAL.
+- **One correction after the first run.** `validation.dsr.ledger_rows` was registered as 32 (the family's row count); the gate reads a snapshot of the whole ledger, so it was set to 90 (commit a66c737; two overlapping commits put the correction into the code commit instead of its own). The family n, the bars and the objective did not change, and the DSR does not veto.
+- **A timing smoke** (seven account runs, no statistic read) ran after the pre-registration was written and staged, before its commit finished (the pre-commit suite takes several minutes).
+- **The post hoc pairwise P's** (Aroon against LOGVOL and the others) are not registered; they describe the tie and do not change the decision.
+- **The tax engine** keeps one average cost per side, where the Brazilian rule has one per asset in the account; this changes the year a gain is realized, not its total (portfolio/002).
+- **No fund here is recommended.** GDE, RSST, TQQQ, UPRO, TMF, SQQQ, PSQ, ZROZ, BIL and IEF are historical series; no due diligence was read for this study.
+
+## Reproduce
+
+```sh
+systemd-run --user --scope uv run python studies/portfolio/006-tactical-sleeve-shootout/src/run.py   # about two minutes; figures need kaleido outside a pipe
+uv run pytest -p no:cacheprovider studies/portfolio/006-tactical-sleeve-shootout/tests
+```
+
+`--tables` rebuilds `results/tables.md` from `results/summary.json` with no run.
+
+## References
+
+- Studies portfolio/002 (the account and the M4UX), trend-sleeve/004 (the swap rule this objective replaces), trend-sleeve/005, /007, /012 and /014 (the candidates), composer/001 (the M4UX) and portfolio/000 (the base's final portfolio).
+- Bailey, Borwein, Lopez de Prado and Zhu, "The Probability of Backtest Overfitting" (2017); Bailey and Lopez de Prado, "The Deflated Sharpe Ratio" (2014); Politis and Romano, "The Stationary Bootstrap" (1994).
