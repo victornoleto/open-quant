@@ -104,6 +104,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [portfolio/000 · Return stacking, final part: the portfolio I'm actually running (30 RSST + 15 JPFP / 35 GDE / 20 UPRO on a 200-day SMA) and the 12 decisions that got me there, under one bar, 2000-2026](portfolio/000-return-stacking-final-portfolio/REPORT.md) — published
 - [portfolio/001 · F5 against CART-UPRO: the portfolio without the leveraged slice, the one with it, and a weight search that finds nothing a fixed mix does not already give, 2000-2026](portfolio/001-f5-and-cart-upro/REPORT.md) — published
+- [portfolio/005 · Return stacking back to 1968: with a managed-futures leg proxied by trend on commodities, bonds and currencies and calibrated three ways, the 45/35/20 portfolio earns 15.1% a year in 1968-87 against SPY's 9.5%, and both known weaknesses, 1980-82 and 1987, reproduce](portfolio/005-final-portfolio-1968-mf-proxy/REPORT.md) — draft
 
 ### core-sleeve
 
