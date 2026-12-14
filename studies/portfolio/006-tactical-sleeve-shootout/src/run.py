@@ -232,7 +232,7 @@ def slice_block(w: World) -> tuple[dict, dict]:
     """The slice alone (target 1, no contribution): SYN_NDX from 1987 for the seven, SYN_SPX from 1962 for the S&P rules and the 1962-85 era as its own run."""
     out, keep = {"SYN_NDX": {}, "SYN_SPX": {}, "1962-85": {}}, {}
     for c in CANDS:
-        r = run(w, c, 1.0, start=SYN_NDX, contrib=0.0)
+        r = run(w, c, 1.0, start=SYN_NDX, contrib=0.0, core={"T:CASH": 1.0})   # no core before 1988: T-bills stand in and hold nothing at target 1
         s_ = st(w, r, "long")
         out["SYN_NDX"][c] = {"cagr": s_["cagr"], "mdd": s_["max_dd"], "sharpe": s_["sharpe"], "worst_year": s_["worst_year"],
                              "crashes": {k: S.crash_return(r.net.unit, a, b) for k, (a, b) in CRASHES.items()}}
@@ -341,6 +341,19 @@ def identities(w: World) -> dict:
     return out
 
 
+def post_hoc(w: World, keep: dict, obj: dict) -> dict:
+    """Not registered, descriptive only: the winner against every other admissible account at the same weight (paired P on LONG and REAL, after tax)."""
+    dec = obj["decision"]
+    if dec["kept_reference"]:
+        return {}
+    win, tw = dec["key"], dec["key"].split("|")[1]
+    out = {}
+    for k in dec["admissible"]:
+        if k != win and k.endswith(f"|{tw}"):
+            out[k] = {"long": p_over(w, keep[win]["long"], keep[k]["long"]), "real": p_over(w, keep[win]["real"], keep[k]["real"])}
+    return {"winner": win, "against": out}
+
+
 # ---- the run ------------------------------------------------------------------------------------------------------
 
 def main_run() -> tuple[dict, dict]:
@@ -360,6 +373,7 @@ def main_run() -> tuple[dict, dict]:
     s["pbo"], s["gates"] = overfit_block(w, keep, s["objective"]["decision"])
     t0 = tick("overfit", t0)
     s["hypotheses"] = S.verdicts(s)
+    s["post_hoc"] = post_hoc(w, keep, s["objective"])
     s["windows"] = {"long": [str(keep[f"{REF}|0.2"]["long"].index[i].date()) for i in (0, -1)], "real": [str(keep[f"{REF}|0.2"]["real"].index[i].date()) for i in (0, -1)]}
     return plain(s), {"keep": keep, "slice": skeep}
 
@@ -375,7 +389,7 @@ def pp(x, d: int = 2) -> str:
 
 
 def tb(rows: list[dict]) -> str:
-    return markdown_table(pd.DataFrame(rows))
+    return markdown_table(rows, list(dict.fromkeys(k for r in rows for k in r)))
 
 
 def tables(s: dict) -> str:
@@ -413,6 +427,11 @@ def tables(s: dict) -> str:
                + ", ".join(f"{k} {'passes' if v else 'fails'}" for k, v in g["passes"].items())
                + f". DSR p at the family's n ({g['n_family']:,}): {g['dsr_p_family']:.3f}; at n = 14: {g['dsr_p_at_n']['14']:.3f}. Walk-forward {g['walk_forward'][0]} of {g['walk_forward'][1]}; "
                f"bootstrap interval of the Sharpe [{g['bootstrap_ci'][0]:.2f}, {g['bootstrap_ci'][1]:.2f}].\n")
+    ph = s.get("post_hoc") or {}
+    if ph:
+        out.append(f"## Post hoc (not registered): {ph['winner']} against the other admissible accounts at its weight\n\n" + tb([
+            {"against": k, "P LONG": f"{v['long']['p']:.3f}", "gap LONG (log, pp)": pp(v["long"]["gap_log"]), "P REAL": f"{v['real']['p']:.3f}", "gap REAL (log, pp)": pp(v["real"]["gap_log"])}
+            for k, v in ph["against"].items()]) + "\n")
     i = s["identities"]
     out.append("## Integrity\n\n" + tb([
         {"check": "FINAL_base_is_000", "result": f"abs diff {i['FINAL_base_is_000']['abs_diff']:.2e}", "ok": i["FINAL_base_is_000"]["ok"]},
