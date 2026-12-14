@@ -1,0 +1,163 @@
+slug: portfolio/004-glidepath-stack-timing
+kind: study
+registered: 2026-12-14          # written and committed before any portfolio metric was computed on the store; only the dates and counts of the series were read
+question: >
+  A saver who puts a constant real amount into the market every month for 30 years: should the return-stacked sleeve (RSST, RSBT, ZROZ on top of an equity core) go in from the first month, or wait for year 13? The legacy
+  answered "it should not wait" and recommended a partial entry (RSST at 15% of the book from month 1). Here the same question is asked over every 30-year window that starts monthly from 1970-01, with the contribution constant
+  in REAL terms (the legacy added a constant NOMINAL unit and divided the wealth by the CPI), on the extended matrix whose managed-futures leg is a Ken French momentum splice before 1988 (low fidelity; the excess over cash is halved).
+  Every reading has a bar written down first; the entry that was recommended and not tested in the legacy (the partial entry as a glide path of its own) is a variant here, and so are a global-equity version and the sleeve the fund really holds.
+hypotheses:
+  H1: >
+    Timing (base, starts 1970-01 to the last window that fits): entering at month 1 (`early_yr1`) ends above entering at year 13 (`late_yr13`) in at least 75% of the windows, and the median gap of the terminal multiple is at least +0.10
+    (the legacy, with a nominal contribution: 98.1% and +0.39).
+  H2: >
+    Fidelity (starts from 1988-01, where the managed-futures leg is a real series the whole path): `early_yr1` ends above `late_yr13` in at least 75% of the windows (the legacy: 94.1%).
+  H3: >
+    The decay of trend (the managed-futures leg charged 2 points a year more) does not reverse it: `early_yr1_decayMF` ends above `late_yr13_decayMF` in at least 60% of the 1970+ windows and in more than 50% of the starts from 1988-01
+    (the legacy: 81.1% and 74.5%).
+  H4: >
+    Entering early buys no tail (starts from 1988-01): the p5 of the gap of the terminal multiple, early minus late, is at most +0.05, and the median gap of the maximum drawdown of the last 10 years is at most 1.0 point in absolute
+    value (the legacy: -0.00 and -0.0 points).
+  H5: >
+    The partial entry the legacy recommended (`partial_yr1`: RSST 15% and SPY 85% for the first 12 years, then the ramp of `late_yr13`) ends above `late_yr13` in at least 75% of the 1970+ windows, and in at least 60% with the decay
+    (new here: the bar is H1's and H3's).
+  H6: >
+    The dose is not linear in the gain: the median gap `partial_yr1` minus `late_yr13` is at least one third of the median gap `early_yr1` minus `late_yr13` (1970+; the partial entry carries about a third of the stack, 15 of 43 points
+    of the legacy's terminal dose of stacked exposure, and should keep at least that share of the gain).
+  H7: >
+    The construct of the first article (`rssb_flat`, a 1x stock 1x bond fund as the core) does not serve accumulation: its median multiple is below `never_stack`'s and it ends above `never_stack` in at most 50% of the windows
+    (the legacy: 2.39 against 2.47; 46.2%).
+  H8: >
+    The relative lens (fixed books, monthly, no contribution) keeps the change from RSBT to RSST: in the 30-year windows from 1970-01, `accum_rsst15` (RSST 15 / SPY 85) ends above SPY in at least 95% of them, and its longest run of months
+    below SPY is shorter than that of `accum_rsbt15` (the legacy: 100%; 60 against 191 months).
+  H9: >
+    What the store can check of the issuers' articles holds: the excess of gold over cash from 1975-01 on is between 0 and +3 points a year (monthly compounded), and the 36-month correlation of SPY with IEF since 2022 has a mean
+    above 0 with at least 75% of its months positive (the legacy: +1.90; +0.426 and 86.8%).
+  H10: >
+    The excess of the stack over SPY does not pass the gates: neither the full dose (`flat_terminal` minus SPY) nor the partial mix (RSST 15 / SPY 85 minus SPY) passes the five required gates at the n of the family (at most 4 of 5; the
+    legacy ran no gates).
+family: stack-entry-timing
+n_trials: 21
+n_trials_note: >
+  Every configuration of weights and sleeve whose result is read counts. Timing variants, 7: `never_stack`, `late_yr13`, `mid_yr7`, `early_yr1`, `flat_terminal`, `rssb_flat` and `partial_yr1`. Managed-futures sensitivity, 4:
+  `flat_terminal_rawMF`, and `early_yr1`, `late_yr13` and `partial_yr1` with the decay. Global equity, 3: `early`, `late` and `partial` on VT with the ex-US trend leg. The sleeve the fund holds, 3: `early`, `late` and `partial`
+  with 0.7 DBMF + 0.3 KMLM as the managed-futures leg from 2000. Fixed books of the relative lens, 4: `rec_terminal`, `accum_rsst15`, `accum_rsbt15` and `accum_rsbt15_upro_complete`. 7 + 4 + 3 + 3 + 4 = 21. SPY is the reference
+  and is not a trial. Not trials (nothing is chosen from them): the costs at 2x and 3x, the D+1 execution, the cuts by start (from 1988-01, by decade), the legacy-parity mode, part A of the legacy (four numbers of context) and the gates.
+  What the legacy looked at and this study does not rebuild is listed in `honesty`.
+power:                          # oq_tools.validation.power.p_pass(years=56.8, sharpe=0.0, trials=21): the table's cell is 40 years, Sharpe 0.0, n 1000 (years clamp down, n up)
+  p_pass_required_gates: 0.0
+  expected_sharpe: 0.0          # H10 expects a failure: the excess of a stack over SPY is not an edge the five gates can certify on 56 years of one path
+honesty: >
+  The legacy's results were read before this registration and the bars come from them, not from a fresh run. Seen: the legacy REPORT in full (the table of six timing variants over 318 windows with p5, median, p95, worst, drawdowns and
+  the share of windows above `never_stack`; the four head-to-head rows early against late; part A with the gold excess, the stock-bond correlation, the four crisis windows and the carry sleeve; the relative-lens table of
+  eleven fixed books and its correction of the fund from RSBT to RSST), its `results/summary.json` and `relative_lens_summary.csv`, and the legacy code (`run.py`, `relative_lens.py`). H1 to H4 and H7 to H9 take their bars from those numbers.
+  New and not seen anywhere: H5 and H6 (the partial entry as a glide path of its own; the legacy tested it only as a fixed book in the lens), H10 (the legacy ran no gates), the `global` and `mfblend` sensitivities, the real-contribution
+  arithmetic, the 5 bps turnover cost, every number of the extended window up to 2026-10, and every gate. The numbers of this repository will differ from the legacy's by construction: the contribution is real here and nominal there,
+  the windows run to 2026-10 and not to 2026-05, and a turnover cost is charged; the `parity` block replays the legacy arithmetic to show the matrix is the same before anything else changes. The legacy also looked at eight fixed books
+  of the lens that are not rebuilt (SSO and UPRO completion of equity beta, the 16-29-25-30 book with and without gold, RSST at 35% and 50%): they answer another question (equity beta above 1), not the timing.
+variants:                       # 360 monthly weights per variant; every ramped variant shares the terminal mix. The control is 100% equity.
+  terminal: {RSST: 0.27, RSBT: 0.16, ZROZ: 0.07, SPY: 0.35, CASHX: 0.15}
+  terminal_global: {RSST: 0.18, RSIT: 0.09, RSBT: 0.16, ZROZ: 0.07, VT: 0.35, CASHX: 0.15}   # the stack's 27 split 2:1 as the legacy's AVUS:AVDE; the equity core is VT
+  partial_mix: {RSST: 0.15, SPY: 0.85}
+  partial_mix_global: {RSST: 0.10, RSIT: 0.05, VT: 0.85}
+  rssb_mix: {RSSB_US: 0.35, SPY: 0.30, MF_HC: 0.20, CASHX: 0.15}
+  never_stack: "100% SPY for 360 months"
+  late_yr13: "100% SPY to month 143, linear to the terminal mix over months 144 to 312, terminal from month 312"
+  mid_yr7: "100% SPY to month 83, linear to the terminal over months 84 to 312"
+  early_yr1: "linear from 100% SPY at month 0 to the terminal at month 168, terminal after"
+  flat_terminal: "the terminal mix from month 0"
+  rssb_flat: "the RSSB mix from month 0"
+  partial_yr1: "the partial mix (RSST 15 / SPY 85) to month 143, linear from it to the terminal over months 144 to 312 (the calendar of `late_yr13`)"
+  sensitivities: "flat_terminal_rawMF (the un-haircut splice); early_yr1, late_yr13 and partial_yr1 with the decay; early_yr1, late_yr13 and partial_yr1 global (VT and VXUS); early_yr1, late_yr13 and partial_yr1 with the fund's sleeve"
+matrix:
+  frequency: "daily returns of the store's total-return series composed by calendar month (`ME`), as the legacy; the stack is rebalanced to its target every month"
+  window: {start: 1970-01, end: "the last calendar month that every series used has in full (the effective end is recorded in the summary; 2026-10 is expected: SPYSIM stops on 2026-11-27, before the last session of November)"}
+  mf_splice: "Ken French UMD plus the risk-free rate (daily, percent in the store, divided by 100) from 1970-01-02 to 1987-12-31 on the SPYSIM calendar, KMLMSIM after; a day the Ken French calendar lacks stays empty and the monthly product ignores it"
+  mf_haircut: "before 1988-01 the managed-futures month is cash + 0.5 x (splice - cash); from 1988-01 it is KMLMSIM as is; `rawMF` removes the haircut"
+  mf_decay: "the managed-futures leg minus 2 points a year (0.02 / 12 a month) in every month"
+  mf_blend: "the sleeve the fund holds: from the first DBMFSIM return (2000-01-04) the daily 0.7 DBMFSIM + 0.3 KMLMSIM, before it the splice above (with the same haircut before 1988)"
+  stack: "RSST = SPY + MF - (cash + 0.02 / 12); RSBT = IEF + MF - (cash + 0.02 / 12); RSSB_US = SPY + IEF - (cash + 0.02 / 12); RSIT = VXUS + MF - (cash + 0.02 / 12); the 2 points a year is the financing convention of the legacy"
+  low_fidelity: "a month before 1988-01 is low fidelity (the managed-futures leg is the momentum splice); a window is low fidelity when it starts before 1988-01; every table of the summary and the report that uses such a month says so"
+contribution:
+  base: "real and constant: the nominal amount defl[t] enters at the start of month t (defl[t] = CPI[s + t] / CPI[s], 1 at the window's first month); the balance then earns the month's return; the real wealth is the balance divided by defl[t]; the terminal multiple is the real wealth at month 360 over 360"
+  legacy_mode: "parity only: a constant NOMINAL unit every month, the real wealth divided by 360 (the legacy's arithmetic, which understates the real contribution in a period of inflation)"
+  cpi: "fred:indicator:CPIAUCSL, the value of a month dated to the end of that month"
+  drawdown: "peak to trough of the real wealth with the contributions (the legacy's definition), over the whole path and over the last 120 months"
+windows:
+  length_months: 360
+  base: {start: 1970-01, step: monthly, end: "the last start whose 360th month is the effective end of the matrix (323 windows if the end is 2026-10)"}
+  cuts: {starts_from_1988: "starts on or after 1988-01 (the managed-futures leg is real for the whole path)", by_decade: ["1970-01 to 1979-12", "1980-01 to 1987-12", "1988-01 to 1996-12"]}
+  independent: "about 2 independent 30-year paths in the 1970+ windows and about 1 from 1988-01: the windows overlap, so the shares and the quantiles describe direction, not significance"
+relative_lens:
+  books: {accum_rsst15: {RSST: 0.15, SPY: 0.85}, accum_rsbt15: {RSBT: 0.15, SPY: 0.85}, accum_rsbt15_upro_complete: {RSBT: 0.15, SPY: 0.78, UPRO: 0.07}, rec_terminal: {RSST: 0.27, RSBT: 0.16, ZROZ: 0.07, SPY: 0.35, CASHX: 0.15}}
+  windows: {"1970+": [10, 30], "2000+": [10, 20]}
+  stats: "terminal ratio to SPY (hit rate, geometric mean, minimum), the worst relative drawdown, the longest run of months below SPY, the absolute drawdown of the book and of SPY; fixed weights, monthly, no contribution"
+part_a:
+  scope: "only what has a number of its own that the store can check; the issuers' text is not turned into a number of this study, and the articles are cited by title in the References"
+  a1: "the excess of GLDSIM over CASHX, monthly compounded, a year, from 1971-08, 1975-01, 1980-01 and 2000-01 (the gold price was administered until 1971-08)"
+  a2: "the 36-month correlation of SPYSIM with IEFSIM (monthly returns): the mean in 1970-1999, 2000-2020 and since 2022, the last value and the share of positive months since 2022"
+  a3: "four episodes (2000-03 to 2002-09, 2007-10 to 2009-03, 2019-12 to 2020-03, 2021-12 to 2022-09): the return of SPYSIM, IEFSIM and the fund's managed-futures sleeve (0.7 DBMFSIM + 0.3 KMLMSIM), and the sleeve per unit of equity loss"
+  a4: "the AQR All Macro Carry composite scaled to 10% annual volatility on the whole of its history (the legacy's scalar), annual return and volatility from 2000-01 to the end of the series"
+  not_testable: "merger arbitrage: there is no series in the store (a line of the Caveats)"
+benchmark: SPY
+bars:
+  h1: {p_early_wins_min: 0.75, median_gap_min: 0.10, windows: base}
+  h2: {p_early_wins_min: 0.75, windows: starts_from_1988}
+  h3: {p_early_wins_decay_min: 0.60, p_early_wins_decay_1988_gt: 0.50}
+  h4: {p5_gap_max: 0.05, median_mdd10_gap_abs_max_pp: 1.0, windows: starts_from_1988}
+  h5: {p_partial_wins_min: 0.75, p_partial_wins_decay_min: 0.60, windows: base}
+  h6: {median_gap_ratio_min: 0.3333, windows: base}
+  h7: {median_below_never_stack: true, p_beats_never_stack_max: 0.50}
+  h8: {p_above_spy_min: 0.95, longest_under_months_less_than: accum_rsbt15, window: "1970+", horizon_years: 30}
+  h9: {gold_excess_1975_range_pct: [0.0, 3.0], corr36_since_2022_mean_min: 0.0, corr36_positive_share_min: 0.75}
+  h10: {required_gates_max_passed: 4, series: [flat_terminal, partial_mix]}
+validation:                     # `oq_tools.validation.gates` on cumprod(1 + r_X - r_SPY), monthly, 1970-01 to the effective end, for X = flat_terminal and X = the partial mix; `rerun(mult)` is the same curve with the spread and the turnover cost times mult
+  pbo: {}                       # the monthly excess over SPY of the fixed books among the 21 (flat_terminal, flat_terminal_rawMF, rssb_flat, accum_rsst15 = the partial mix, global flat, fund's-sleeve flat, accum_rsbt15, accum_rsbt15_upro_complete, rec_terminal)
+  dsr: {family: stack-entry-timing, ledger_rows: 86}   # the ledger rows after this study's own row (85 before it)
+  walk_forward: {}
+  bootstrap: {block_mean: 3}    # months (the default 21 is in daily sessions)
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  series: "the gates' own Sharpe is annualised with 252, which does not fit monthly data: only its sign is used by cost_stress, and the Sharpe of the bootstrap interval is read as a sign too"
+  against_spy: "`oq_tools.core.relative`: the relative equity and its summary of the monthly curve of each book against SPY, with a 12-month warm-up (the daily telltale does not apply to a monthly curve)"
+seed: 17
+costs:
+  base: {financing_spread_pct_a_year: 2.0, turnover_bps_per_side: 5}   # the 2 points a year are inside RSST, RSBT, RSIT and RSSB (the legacy's convention); the 5 bps are charged on the monthly turnover, the new contribution included
+  stress: [2, 3]                # the spread (4 and 6 points) and the turnover cost (10 and 15 bps) together: early against late, partial against late, flat_terminal against SPY
+  parity: "the legacy replay has the 2 points and no turnover cost"
+execution:
+  base: "contribution and rebalance at the close of the last session of the month before (the month's return runs from that close to the close of the month)"
+  robustness: "D+1: both one session later (the month's return runs from the close of its first session to the close of the first session of the next month); early against late and partial against late"
+parity:
+  mode: "legacy arithmetic (nominal unit, no turnover cost, haircut MF) on the starts 1970-01 up to the window that ends 2026-05 (318 windows, the legacy's), compared cell by cell with the legacy's numbers"
+  tolerance: {multiple: 0.05, share_of_windows_pp: 2.0, drawdown_pp: 1.0, correlation: 0.02, gold_excess_pp_a_year: 0.30, crisis_pp: 1.0, lens_hit_pp: 2.0, lens_terminal: 0.03, lens_months: 6}
+  note: "the matrix is rebuilt from the store (the legacy read parquet caches); a cell outside the tolerance is reported, not adjusted"
+datasets:
+  source: "`oq_data.store` through `oq_tools.core.backtest.load_prices` (SIM series, CASHX) and `oq_data.store.read` (Ken French MOM and RF, in percent; CPIAUCSL; AQR carry); nothing is synced and nothing is written to the database"
+  tickers: [SPYSIM, IEFSIM, ZROZSIM, GLDSIM, CASHX, KMLMSIM, DBMFSIM, VTSIM, VXUSSIM, UPROSIM]
+  series_dates:                 # read before the registration (dates and counts only)
+    SPYSIM: [1885-03-20, 2026-11-27, 35489]
+    IEFSIM: [1962-01-02, 2026-11-27, 16336]
+    ZROZSIM: [1962-01-02, 2026-11-27, 16336]
+    GLDSIM: [1968-04-01, 2026-11-27, 14763]
+    CASHX: [1885-03-20, 2026-11-27, 35489]
+    KMLMSIM: [1987-12-31, 2026-11-30, 9802]
+    DBMFSIM: [2000-01-03, 2026-11-27, 6767]
+    VTSIM: [1969-12-31, 2026-12-10, 14359]
+    VXUSSIM: [1969-12-31, 2026-11-27, 14350]
+    UPROSIM: [1885-03-20, 2026-11-27, 35489]
+    ken_french_MOM: [1926-11-03, 2026-09-30, 26237]
+    ken_french_RF: [1926-07-01, 2026-09-30, 26338]
+    CPIAUCSL: [1947-01-01, 2026-11-01, 958]
+    AQR_All_Macro_Carry: [1926-07-30, 2026-02-27, 1196]
+origin_post: none               # no post: the origin is the legacy study's REPORT, and the report's last section compares with its decision
+origin_studies: [static-leverage/006-contributions-vs-returns, return-stacking/000-return-stacked-core]
+legacy_paths:
+  - quantlab studies/etf/glidepath_stack_timing (REPORT.md, SPEC.md, run.py, relative_lens.py, results/summary.json, results/relative_lens_summary.csv)
+  - quantlab studies/etf/return_stacked_core/discussion/discussion_data.py (load_extended_returns) and ff_momentum_proxy.py (splice_kmlm_pre_1988)
+out_of_scope:
+  - "the eight fixed books of the legacy's lens that answer an equity-beta question (SSO and UPRO completion, the 16-29-25-30 book with and without gold, RSST at 35% and 50%, SSO over 1x)"
+  - "the factor sleeves and the IPCA+ floor of the legacy's full glide path, replaced by VT or SPY and cash as in the legacy's SPEC"
+  - "Brazilian tax and the funds' real expense ratios beyond the 2 points a year of financing already in the stack"
+  - "any number from the issuers' articles"

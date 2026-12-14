@@ -186,3 +186,11 @@ portfolio-bootstrap-stress:
     Sharpe comparison with SPY on the one real history does not separate them and the gates do not pass.
   differs_from: relative-equity-lens and static-leverage-blends (those judge one history or fixed windows; this resamples the history for paths and refits allocators inside each path), and composer-catalog-decay (that family counts the sleeve's own search; here the sleeve is one asset of the panel)
   power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, n 1000)
+stack-entry-timing:
+  opened: 2026-12-14
+  hypothesis: >
+    For a saver who contributes a constant real amount for 30 years, putting the return-stacked sleeve (trend on top of an equity core, then duration and trend) in from the first month ends above putting it in at year 13 in
+    most 30-year windows since 1970 and in the windows whose managed-futures leg is a real series, also with the sleeve's trend decayed; the partial entry (trend at 15% of the book from month 1) keeps a third or more of that
+    gain; entering early buys no tail; the stock-bond fund as the core does not serve accumulation; and the excess of the stack over SPY does not pass the five required gates.
+  differs_from: brazil-lifecycle-glide-path (a Brazilian fixed-income glide path over resampled futures; this is a US stack over the windows of one history), return-stacked-core (the stack held flat over its history; this changes when it enters), and static-leverage-blends (fixed mixes judged over windows without a contribution stream)
+  power: 0.0 (five required gates, table cell 40 years, Sharpe 0.0, n 1000)
