@@ -76,6 +76,7 @@ multiplier on the ex date).
 | fred | DGS*, DTB3, DFF, CPI, UNRATE, VIX family, H.10 exchange rates (DEX*)… | rate, indicator | St. Louis Fed; public, cite FRED |
 | ken_french | MKT-RF, SMB, HML, RF, MOM, RMW, CMA daily | factor | Kenneth French data library; free with citation |
 | aqr | `AQR_<col>` century of factor premia | factor (×100) | AQR data sets; personal research use |
+| gfp | `GFP_TREND_EQ/FI/COM/FX/MA` (1800–2016) | factor (×100) | Global Factor Premiums (Baltussen, Swinkels, van Vliet 2021), figshare; CC BY 4.0 |
 | shiller | SHILLER_SPX, _DIV, _CAPE | price, indicator | Robert Shiller data; free with citation |
 | worldbank | WB_GOLD + 13 commodities (`WB_MAIZE`, `WB_COPPER`, `WB_CRUDE_OIL_AVG`…) | price | World Bank Pink Sheet; CC BY 4.0 |
 | bcb | `SGS<code>` (PTAX, EUR PTAX, CDI, Selic, Selic target, IPCA, IMA) | price, rate, indicator, total | Banco Central do Brasil SGS; open data |
@@ -106,7 +107,7 @@ Copy `data/.env.example` to `data/.env`. The module loads it without overriding 
 | `OQ_LEGACY_ROOT` | where `import` looks for the legacy repositories |
 | `OQ_DUCKDB_MEMORY` | DuckDB memory cap per connection (default `6GB`) |
 
-`fred`, `ken_french`, `yfinance`, `cboe`, `b3`, `bcb`, `anbima`, `tesouro`, `shiller`, `worldbank`, `aqr` and
+`fred`, `ken_french`, `yfinance`, `cboe`, `b3`, `bcb`, `anbima`, `tesouro`, `shiller`, `worldbank`, `aqr`, `gfp` and
 `sp500_membership` sync without a key. Syncs that spend a key, a quota or credits run only on request.
 
 ## Deduplication

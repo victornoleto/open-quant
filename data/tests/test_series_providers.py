@@ -199,6 +199,29 @@ def test_aqr(db, tmp_path):
     assert store.read("factor", "AQR_All_Macro_Carry").tolist() == pytest.approx([1.0, -2.0])
 
 
+def test_gfp_import_reads_the_legacy_extract(db, tmp_path):
+    put(tmp_path / "quantlab/studies/etf/mf-long-proxy/data/gfp_trend.csv",
+        "date,EQ,FI,COM,FX,MA\n1800-01-31,-0.05,-0.01,,,-0.04\n1800-02-28,0.02,0.015,0.01,-0.002,0.02\n")
+    assert run("gfp", tmp_path) == {"series/factor": 8}  # empty cells are not points
+    assert store.read("factor", "GFP_TREND_MA").tolist() == pytest.approx([-4.0, 2.0])
+    assert store.read("factor", "GFP_TREND_COM").tolist() == pytest.approx([1.0])
+
+
+def test_gfp_sync_parses_the_workbook(db, monkeypatch):
+    head = [[None] * 7] * 6
+    rows = [[1800, 1, -0.05, -0.01, "NA", "NA", -0.04], [1800, 2, 0.02, 0.015, 0.01, -0.002, 0.02],
+            [None, None, None, None, None, None, None]]
+    buf = io.BytesIO()
+    pd.DataFrame(head + rows).to_excel(buf, sheet_name="Data BSV_JFE", header=False, index=False)
+    monkeypatch.setattr(P["gfp"], "http_get", lambda url, **kw: buf.getvalue())
+    with store.writer() as con:
+        assert P["gfp"].sync(con) == {"series/factor": 8}
+    eq = store.read("factor", "GFP_TREND_EQ")
+    assert list(eq.index) == [pd.Timestamp(1800, 1, 31), pd.Timestamp(1800, 2, 28)]
+    assert eq.tolist() == pytest.approx([-5.0, 2.0])
+    assert store.read("factor", "GFP_TREND_FX").tolist() == pytest.approx([-0.2])
+
+
 def sgs_payload(rows):
     return json.dumps([{"data": d, "valor": v} for d, v in rows]).encode()
 
