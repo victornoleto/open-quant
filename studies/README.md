@@ -109,6 +109,10 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [portfolio/002 · A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year on the long panel, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass](portfolio/002-core-plus-m4ux/REPORT.md) — published
 
+### monte-carlo
+
+- [portfolio/003 · Reshuffling the same days 5,000 times: P1 and P2 beat SPY in 83% and 78% of the paths at the same Sharpe and a deeper tail, the current portfolio beats it in every path, and a portfolio allocator adds nothing over P1's assets but moves the current portfolio's return by up to 8 points](portfolio/003-montecarlo-stress/REPORT.md) — draft
+
 ## brazil
 
 ### currency
