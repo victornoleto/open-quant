@@ -2,6 +2,8 @@
 title: "Reshuffling the same days 5,000 times: P1 and P2 beat SPY in 83% and 78% of the paths at the same Sharpe and a deeper tail, the current portfolio beats it in every path, and a portfolio allocator adds nothing over P1's assets but moves the current portfolio's return by up to 8 points"
 slug: portfolio/003-montecarlo-stress
 date: 2026-12-13
+origin_post:
+  title: "unpublished Reddit draft of the legacy montecarlo-stress study (no url)"
 status: draft
 language: en
 series: portfolio
@@ -29,7 +31,7 @@ Every backtest in this repository is one path with one order: the 2020 crash in 
 ## Data & method
 
 - **Engine.** `oq_tools.portfolio.stress` (commit `f2d5904`): path *i* resamples the sessions with the stationary bootstrap seeded by `SeedSequence(17).spawn(n)[i]`, the same indices for every column, and **every configuration walks the same path**, so "beats SPY" is a paired comparison on the same days. A target is a weight dict (rebalanced on the last session of each month, 5 bps a side on the turnover) or an allocator from `oq_tools.optimization.allocators`, refitted at each month end on the previous 252 sessions of the path (equal weight until a path has 252 sessions).
-- **Windows.** Main: 2010-10-28 to 2026-11-06 (4,031 sessions; the first session on which every leg exists, the end being the last session of the M4UX curve). Long: 2000-01-03 to 2026-11-06 (6,753 sessions; RSST, GDE, SPMO, SCV, M4UX and SPY only, so P1, P2, CUR and SPY). Each path has the length of its sample. Mean block 21 sessions (main) and 63 (sensitivity).
+- **Windows.** Main: 2010-10-28 to 2026-11-06 (4,031 sessions; the first session on which every leg exists, the end being the last session of the M4UX curve). Long: 2000-01-03 to 2026-11-06 (6,753 sessions; `meta.yaml` says 2000-01-04, the summary records the first session as 2000-01-03; RSST, GDE, SPMO, SCV, M4UX and SPY only, so P1, P2, CUR and SPY). Each path has the length of its sample. Mean block 21 sessions (main) and 63 (sensitivity).
 - **Legs**, all rebuilt from the store (`oq_tools.core.backtest.load_prices`): RSST = RSSTSIM less 2 points a year; GDE = GDESIM; SPMO = SPMOSIM less 0.13% a year; SCV = VBRSIM less 0.25% a year up to AVUV's first price (2019-09-26), the real AVUV after; SPY = SPYSIM less 0.0945% a year; RSSX = the 60-session model of return-stacking/001 (SPY + gold + bitcoin by risk parity, weekly, financing spread 0.70% a year calibrated on the real GDE there; BTCSIM before BTC-USD); RSSX_BTCN = the same with the bitcoin it earns replaced by bitcoin at gold's mean log return; SMA_UPRO = the 100% UPROSIM / IEFSIM slice by the SMA200 ±2% rule on SPYSIM (signal at the close, next session, 5 bps a side at each switch); M4UX = the curve portfolio/002 builds (long panel, target 1, no contribution, no tax), entering the panel as an asset through `oq_tools.retirement.montecarlo.sample(..., synthetic=)`, which checks every curve against the market calendar.
 - **Portfolios.** P1 25 RSST / 25 GDE / 25 SPMO / 25 SCV; P2 55 RSST / 45 GDE; P3 40 RSST / 20 GDE / 20 RSSX / 20 SMA_UPRO (P3_BTCN with RSSX_BTCN); CUR 38.5 GDE / 31.5 RSST / 30 M4UX; SPY. CUR is rebalanced every month like the others, not by the 5 point band and the "never sell the core" of portfolio/002 (see Caveats).
 - **Metrics per path.** CAGR (252 sessions a year), maximum drawdown, and a Sharpe of the daily returns with a risk-free rate of 0 (the legacy's convention, kept for parity). The single real path and the gates use the repository's Sharpe in excess of CASHX.
@@ -104,7 +106,7 @@ Main window, block 21, each against the equal-weight portfolio of the same asset
 | inverse_vol | 1,000 | 15.4% | -35.9% | 0.86 | 67% | 45% | SCV 24-26% |
 | hrp | 1,000 | 15.5% | -35.7% | 0.87 | 67% | 44% | SCV 23-27% |
 | min_variance | 1,000 | 15.4% | -34.6% | 0.86 | 67% | 48% | SPMO 36-54% |
-| min_cvar | 1,000 | 15.3% | -34.9% | 0.84 | 69% | 45% | SPMO 30-51% |
+| min_cvar | 1,000 | 15.3% | -35.0% | 0.84 | 69% | 45% | SPMO 30-51% |
 | max_sharpe | 1,000 | 15.6% | -36.4% | 0.81 | 77% | 49% | SPMO 17-44% |
 | bootstrap(hrp) | 200 | 15.6% | -35.6% | 0.87 | 66% | 50% | SCV 24-27% |
 | bootstrap(max_sharpe) | 200 | 15.6% | -35.5% | 0.86 | 68% | 56% | GDE 27-34% |
@@ -120,7 +122,7 @@ Main window, block 21, each against the equal-weight portfolio of the same asset
 | hrp | 1,000 | 23.2% | -29.9% | 1.11 | 0.2% | 18 / 21.5 / 26% |
 | min_cvar | 1,000 | 20.4% | -32.4% | 1.00 | 0.5% | 9 / 14 / 21% |
 | min_variance | 1,000 | 18.3% | -33.6% | 0.92 | 0% | 3 / 7 / 11% |
-| max_sharpe | 1,000 | 32.8% | -34.8% | 1.23 | 92% | 43 / 56 / 69% |
+| max_sharpe | 1,000 | 32.8% | -34.8% | 1.23 | 92% | 42 / 56 / 69% |
 
 - **Over P1's assets nothing stands apart from equal weight, as in the legacy (the first half of H7 holds).** The medians differ by at most 0.18 points, and every share of paths with a CAGR above equal weight is between 44% and 56% (bar 40% to 60%). Equal weight is as good as any of them, and the cheapest.
 - **Maximum Sharpe is the worst, and resampling its weights corrects it (H8 holds).** Its median Sharpe is the lowest of the eight (0.81 against 0.86 for equal weight), 77% of its paths have a drawdown worse than -30% (68% for equal weight), and its SPMO weight swings between 17% and 44% (a spread of 0.27). `bootstrap_weights(max_sharpe)` brings the Sharpe back to 0.86 and its widest spread (GDE, 27% to 34%) is 0.08, 0.29 of the original (bar 0.5).
@@ -152,6 +154,7 @@ The post is an unpublished Reddit draft of the legacy study. Parity: 77 of the 8
 | P2 beats SPY | 78% | 78% | |
 | P3 median CAGR, P3_BTCN | 23.3%, 19.6% | 22.4%, 18.8% | within tolerance |
 | P3, P3_BTCN P(DD worse than -40%) | 30%, 37% | 49%, 54% | outside tolerance; same deeper drawdown as above |
+| Widest p5-p95 weight of max_sharpe over P1's assets | GDE 18% to 48% | SPMO 17% to 44% | rebuilt legs and different samples; the widest asset differs |
 | Allocators P(CAGR > EW): inverse_vol, hrp, bootstrap(hrp) | 52%, 53%, 58% | 45%, 44%, 50% | outside the 7-point parity tolerance, inside the registered bar [40%, 60%] |
 
 What is new here and was not in the post or the legacy study:
@@ -161,20 +164,20 @@ What is new here and was not in the post or the legacy study:
 - **The paths share one engine and one seed** (`oq_tools.portfolio.stress`, tested to 100% coverage); every configuration walks the same path.
 - **A single-history Sharpe in excess of CASHX** next to the gross daily Sharpe the legacy used for the path distributions.
 - **The main window ends 2026-11-06** (the M4UX's last session) instead of 2026-10-26.
-- **Bitcoin is spliced BTCSIM to BTC-USD** in the RSSX model, as in return-stacking/001.
+- **Bitcoin is spliced BTCSIM to BTC-USD** in the RSSX model; new here: return-stacking/001 used BTC-USD only, from 2014-09-17.
 
 ## Conclusion / what I'd run
 
 - For the portfolio in use, the Monte Carlo says that the return does not depend on the order of the days (P(CAGR > SPY) is 100% at both blocks and in both windows), and the drawdown tail is shallower than SPY's. It does not say the edge will repeat: the sleeve was selected from this same history.
 - P1 and P2 are leverage at the same Sharpe. If the aim is more return than SPY and a 40% drawdown is acceptable, they do what they say; if it is a better return per unit of risk, they do not.
-- Keep equal weight inside the core and the sleeve (the fixed 55/45 and 70/30) and do not refit allocators: over P1's assets they add nothing and over CUR's they only change how much of the M4UX is held, which is a decision about the sleeve, not an estimation problem.
+- Keep the fixed weights (the 55/45 core, 70/30 with the sleeve) and do not refit allocators: over P1's assets they add nothing and over CUR's they only change how much of the M4UX is held, which is a decision about the sleeve, not an estimation problem.
 - P3 is not a candidate on this evidence: its result leans on bitcoin's bull, the slice's timing and a RSSX model with no cap.
 
 ## Caveats
 
 - **Resampling what happened.** A bootstrap contains no crash larger than the sample's and no regime that is not in it; 2010-2026 is a strong period for US equities, and blocks of 21 to 63 sessions cut trends longer than that.
 - **The M4UX is selected.** CUR's results inherit the search that found the sleeve, so its 100% against SPY and P2 is an upper bound.
-- **The SMA slice keeps its historical timing**; the bootstrap resamples the slice's returns, not the signal . In P3 that is optimistic.
+- **The SMA slice keeps its historical timing**; the bootstrap resamples the slice's returns, not the signal. In P3 that is optimistic.
 - **The RSSX model has no bitcoin cap**; P3_BTCN shows P3 without the bull.
 - **CUR here is rebalanced monthly** to 38.5 / 31.5 / 30, not by portfolio/002's 5 point band and "never sell the core" rule, and is before tax (portfolio/002's single 15% tax and its monthly contributions are outside this study).
 - **The SCV splice** goes up to AVUV's first price, 2019-09-26 (pre-registration says 2019-09-25; the return of 2019-09-26 is VBRSIM's because the real fund has no return on its first day).
@@ -187,12 +190,12 @@ The portfolio in use holds GDE, RSST (the core) and TQQQ, PSQ, ZROZ and BIL (the
 
 | Fund | Role | Expense ratio | Net assets | Source | Notes |
 |---|---|---|---|---|---|
-| GDE | 38.5% of CUR | 0.20% net | US$357.8M on 2026-12-09 | WisdomTree GDE page, read 2026-12-10 (portfolio/002) | gold futures plus US large-cap equities on the same dollar; live since 2022-03-17 (return-stacking/001, read 2026-12-07/08: 0.20%, about US$354.9M) |
+| GDE | 38.5% of CUR | 0.20% net | US$357.8M on 2026-12-09 | WisdomTree GDE page, read 2026-12-10 (portfolio/002) | gold futures plus US large-cap equities on the same dollar; live since 2022-03-17 (return-stacking/001, read 2026-12-07/08: 0.20%, about US$354.9M); a large distribution is normal for it (US$8.58 on 2026-10-27, return-stacking/001), and the paths here are before tax |
 | RSST | 31.5% of CUR | 0.99% | US$531.9M on 2026-12-08 | Return Stacked ETFs, read 2026-12-10 (portfolio/002) | equity plus managed futures on the same dollar |
 | TQQQ | M4UX leg | 0.94% gross, 0.78% net (waiver ran through 2026-09-30: net unconfirmed) | US$29.87B | ProShares TQQQ page, read 2026-12-10 (portfolio/002) | 3x daily Nasdaq-100; swaps and futures |
 | PSQ | M4UX leg | 0.96% gross, 0.95% net | US$603.1M | ProShares PSQ page, read 2026-12-10 (portfolio/002) | -1x daily Nasdaq-100 |
 | ZROZ | M4UX leg | 0.15% | about US$1.91B | Yahoo Finance, read 2026-12-10 (portfolio/002) | long zero-coupon Treasuries; issuer page not readable that day |
-| BIL | M4UX leg | 0.1352% | US$52.51B on 2026-12-08 | SPDR BIL page, read 2026-12-10 (portfolio/002) | 1-3 month T-bills |
+| BIL | M4UX leg | 0.1352% (gross) | US$52.51B on 2026-12-08 | SPDR BIL page, read 2026-12-10 (portfolio/002) | 1-3 month T-bills |
 
 ## Reproduce
 
@@ -201,7 +204,7 @@ systemd-run --user --quiet --wait --collect --pipe -p MemoryMax=10G -p MemorySwa
   --working-directory="$PWD" -E PATH="$PATH" uv run python studies/portfolio/003-montecarlo-stress/src/run.py
 ```
 
-About 10 minutes on 12 processes (611 seconds), peak about 0.24 GB per process; `--dry` times 10 paths of each job. Writes `results/summary.json`, `results/tables.csv` and `assets/fig01` to `fig08`. Bars, windows, costs and counts come from `meta.yaml`, committed (`a6ead68`) before the run commit (`f8ac9a7`). Offline tests: `uv run pytest studies/portfolio/003-montecarlo-stress/tests`.
+About 10 minutes on 12 processes (611 seconds); `--dry` times 10 paths of each job. Writes `results/summary.json`, `results/tables.csv` and `assets/fig01` to `fig08`. Bars, windows, costs and counts come from `meta.yaml`, committed (`a6ead68`) before the run commit (`f8ac9a7`). Offline tests: `uv run pytest studies/portfolio/003-montecarlo-stress/tests`.
 
 ## References
 
