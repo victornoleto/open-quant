@@ -9,6 +9,8 @@ Quantitative research in plain Python: one market database, one set of portfolio
 | `studies/` | one folder per study, `<group>/NNN-slug/`, each with a publishable `REPORT.md` |
 | `brain/` | cited summaries of books, sites and videos (`oq_brain`, CLI `oq-brain`): [brain/README.md](brain/README.md) |
 
+Also being evaluated as a data source: [Equibles](https://equibles.com), a stock market data API.
+
 ## Tools
 
 Every tool is a function that takes a request (a `dict`) and returns the numbers (a `dict`). No server, no account.
