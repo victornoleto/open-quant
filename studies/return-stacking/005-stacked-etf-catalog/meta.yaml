@@ -1,0 +1,83 @@
+slug: return-stacking/005-stacked-etf-catalog
+kind: catalog                   # a living list, not a hypothesis test: no bars, no gates, no ledger
+registered: 2026-12-14          # written and committed before the run that produces the statistics
+question: >
+  Post #8 (2026-11-13, r/LETFs) is a list of every US-listed stacked (capital-efficient) ETF. Which funds belong on it today, what does each issuer's own
+  page say about stack, leverage, expense ratio, net assets and launch date, and what do the funds' prices say since launch (return, volatility,
+  drawdown, correlation with the S&P 500) and, for the funds older than two years, how much of each leg do they actually carry?
+n_trials: 0                     # catalog: no hypothesis, no family in trial-families.yaml, no row in TRIALS.csv
+as_of: 2026-12-14               # the day the issuer pages were read (read_on of every catalog row)
+last_session: 2026-11-27        # the last session of SPY in the store; every statistic is cut here so each fund has SPY beside it
+inclusion_rule:                 # the post's rule, applied to every row of catalog.yaml
+  in:
+    - listed in the US (UCITS funds go in a separate list; Canada-listed funds are out of scope)
+    - more than 100% total notional across 2 or more asset classes or strategies, as the issuer states it
+  out:
+    - 100% notional or less
+    - total notional not disclosed
+    - a 2x of one asset
+    - single-stock pairs
+  watchlist: the stack is still on paper but the mandate or the manager changed; it stays until the change settles
+  closed_or_new: a fund closed, or launched, since 2026-11-13 goes in the changelog; a closed fund leaves the list with no due diligence
+  out_of_scope_named_in_comments: [RGBM (Canada, comment 6), PSLDX (mutual fund, comment 10), Winton Trend Enhanced Global Equity (a fund, not an ETF, comment 11)]
+stats:
+  source: oq_data.store through oq_tools.core.backtest.load_prices (total return of the adjusted price, not NAV)
+  start: the first store bar on or after the issuer's launch date
+  start_overrides:              # a different fund ran under the same ticker, so the stack in the post exists only from this date
+    SPLS: 2026-01-16            # the store also holds an older SPLS series from 2016 (see data notes)
+    GOLY: 2025-01-06            # strategy and name changed on 2025-01-05 (from Gold-Hedged Bond ETF), per the issuer
+  end: 2026-11-27
+  metrics: [total_return, cagr, volatility, max_drawdown, corr_spy_daily, corr_spy_weekly, sessions]
+  cagr_min_sessions: 252        # below one year the CAGR is null ("n/a <1y")
+  short_below_sessions: 60      # marked `short`: the numbers are shown, no conclusion is drawn
+  volatility: daily standard deviation times sqrt(252)
+  context: the same metrics for SPY on the same window of each fund
+regression:
+  tool: oq_tools.factors.factor_regression.run
+  frequency: MONTHLY
+  rf_source: TBILL              # CASHX; the Fama-French RF ends 2026-09-30
+  end_date: 2026-11-27
+  eligible: first store bar (after the start override) on or before 2024-11-27, i.e. more than 2 years to the cut-off
+  mode: MINUS_RF                # each leg is a custom factor: its return minus the risk-free rate
+  effective_leverage: sum of the betas, to set beside the issuer's figure
+  legs:                         # the legs the issuer describes, fixed before the run; AGG, EFA, VEA, LQD, SHY, TIP and BIL stop on 2026-11-06 in the store, so they are not used
+    RSST: [SPY, DBMF]
+    RSSY: [SPY]                 # the store has no daily carry series: what R-squared leaves is the carry leg
+    RSBT: [BND, DBMF]
+    RSBY: [BND]                 # same: the carry leg is the residual
+    RSSB: [VT, GOVT]
+    NTSX: [SPY, IEF]
+    NTSI: [SPDW, IEF]
+    NTSE: [EEM, IEF]
+    GDE: [SPY, GLD]
+    GDMN: [GDX, GLD]
+    RPAR: [VT, TLT, SCHP, PDBC, GLD]
+    UPAR: [VT, TLT, SCHP, PDBC, GLD]
+    BTGD: [BTC-USD, GLD]
+    PRAE: [SPY, DBMF]           # watchlist; the issuer does not disclose the legs, so this is a guess
+  not_eligible_by_rule: [RSBA (first bar 2024-12-18), GOLY (starts 2025-01-06 after the mandate change)]
+robustness:                     # a catalog has no trading rule: costs 2x/3x, D+1 and the seven gates do not apply
+  a: the regression on DAILY returns instead of MONTHLY
+  b: KMLM in place of DBMF as the trend leg (RSST, RSBT, PRAE)
+  c: the regression on the last 24 months only (2024-11-27 to 2026-11-27)
+  d: the correlation with SPY on weekly (Friday to Friday) returns beside the daily one
+parity:                         # the post has no return numbers; comment 13 does
+  source: comment 13 of the post (u/laurenthu), Yahoo adjusted closes
+  window: [2024-05-29, 2026-11-13]
+  cells: {SPY: [16.9, -18.8], NTSX: [15.1, -16.8], RSSB: [14.9, -16.1], RSST: [15.0, -30.8], RSSY: [10.3, -29.6], GDE: [32.5, -22.9]}   # [CAGR %, worst fall %]
+  episode: {window: [2025-02-19, 2025-04-08], SPY: -18.8, RSST: -29.0}
+  tolerance: {cagr_pp: 1.0, drawdown_pp: 1.5}
+honesty: >
+  The post's table, its changelog and the 27 comments were read before this file was written; the comment-13 numbers above are copied from it. There is no
+  pre-registered bar: the catalog reports what the issuers' pages and the store say. Two facts found while reading the issuer pages changed the plan's
+  defaults before the run (the GOLY start override and its regression eligibility); both are listed above.
+datasets:
+  source: oq_data.store through oq_tools.core.backtest.load_prices
+  funds: [RSST, RSIT, JPFP, MATE, SPXP, HOLD, DBAR, SMTJ, RSSY, RSBT, RSBY, RSBA, NTSX, RSSB, NTSI, SPLS, NTSE, LCTO, NTSD, WTLS, WSLS, GDE, GDMN, RSSX, WDIG, ALLW, RPAR, ENDW, GOLY, UPAR, WTIP, GDT, ESBG, BTGD, ISBG, ISSB, CTAP, PRAE]
+  benchmark: SPY
+  legs: [SPY, DBMF, KMLM, BND, VT, GOVT, IEF, SPDW, EEM, GLD, GDX, TLT, SCHP, PDBC, BTC-USD]
+  not_in_store: [RSGT (filed, not launched), GMIX (excluded by the rule), OOSB, OOQB, LQPE, WTIB (closed), the four UCITS lines]
+origin_post: {url: "https://www.reddit.com/r/LETFs/comments/1xv7ye3/comprehensive_list_of_stacked_capitalefficient/", id: 1xv7ye3, date: 2026-11-13}
+legacy_paths:
+  - quantlab portfolio/notes/reddit-stacked-etfs/ (post.md, sources.md; read as context only)
+  - quantlab sources/returnstacked/ (issuer dossiers; read as context only)

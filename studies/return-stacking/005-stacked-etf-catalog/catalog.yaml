@@ -1,0 +1,994 @@
+- ticker: RSST
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: Return Stacked (Tidal Investments; sub-adviser Newfound Research; futures adviser ReSolve)
+  stack: 100% US large-cap equity + 100% managed futures (trend; 30% top-down / 70% bottom-up replication)
+  leverage: about $2 of exposure per $1 invested
+  leverage_x: 2.0
+  er_net: 0.99
+  er_gross: 0.99
+  er_note: null
+  aum_usd_m: 521.66
+  aum_as_of: '2026-12-10'
+  inception: '2023-09-05'
+  source:
+  - https://www.returnstackedetfs.com/rsst-return-stacked-us-stocks-managed-futures/
+  read_on: '2026-12-14'
+  note: null
+  post_stack: 100% US stocks + 100% MF
+  post_leverage: 2.0x
+  post_aum: $563M
+- ticker: RSIT
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: Return Stacked (Tidal Investments; futures adviser ReSolve)
+  stack: 100% international large-cap equity (SPDW-type ETF plus MSCI EAFE futures) + 100% managed futures (trend)
+  leverage: $1 + $1 per $1 invested
+  leverage_x: 2.0
+  er_net: 0.98
+  er_gross: 0.98
+  er_note: null
+  aum_usd_m: 80.52
+  aum_as_of: '2026-12-10'
+  inception: '2026-05-06'
+  source:
+  - https://www.returnstackedetfs.com/rsit-international-stocks-managed-futures/
+  read_on: '2026-12-14'
+  note: null
+  post_stack: 100% developed ex-US stocks + 100% MF
+  post_leverage: 2.0x
+  post_aum: $78M
+- ticker: JPFP
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: J.P. Morgan Investment Management
+  stack: US large-cap equity (stocks and/or index futures) + managed futures (trend and systematic macro; up to 25% of assets in a Cayman subsidiary), full exposure
+    to each; leg percentages not stated
+  leverage: aggregate notional exceeds net assets; total not stated
+  leverage_x: null
+  er_net: 0.59
+  er_gross: 0.59
+  er_note: null
+  aum_usd_m: 139.05
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-05-27'
+  source:
+  - 'SEC 497K of 2026-04-15: https://www.sec.gov/Archives/edgar/data/0001485894/000119312526156145/d435761d497k.htm (fund not yet operating then; name ''JPMorgan
+    Managed Futures Plus ETF'')'
+  - https://stockanalysis.com/etf/jpfp/
+  read_on: '2026-12-14'
+  note: Issuer page returned no fund content; AUM and inception from stockanalysis.
+  post_stack: 100% US large cap + systematic MF overlay
+  post_leverage: not disclosed
+  post_aum: $146M
+- ticker: MATE
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: Man Group
+  stack: US large-cap equity (IVV about 50% of holdings) + trend-following futures overlay; the page says the fund uses leverage to create 100% exposure to each strategy
+  leverage: 100% + 100% (page wording); total not stated
+  leverage_x: null
+  er_net: 0.97
+  er_gross: null
+  er_note: null
+  aum_usd_m: 37.08
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2025-12-16'
+  source:
+  - https://stockanalysis.com/etf/mate/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403). The page does not name AHL; the post's 'AHL trend' is not re-confirmed.
+  post_stack: 100% S&P 500 + 100% AHL trend
+  post_leverage: 2.0x
+  post_aum: $39M
+- ticker: SPXP
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: Direxion
+  stack: 100% long S&P 500 E-mini futures + 100% managed futures (Auspice U.S. Equity Plus Trend index)
+  leverage: 100% + 100% (page wording)
+  leverage_x: null
+  er_net: 0.92
+  er_gross: null
+  er_note: null
+  aum_usd_m: 17.57
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-10-07'
+  source:
+  - https://stockanalysis.com/etf/spxp/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403). Under 60 sessions of history.
+  post_stack: 100% S&P 500 + 100% Auspice trend
+  post_leverage: 2.0x
+  post_aum: $18M
+- ticker: HOLD
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: Harbor Capital (sub-adviser PanAgora)
+  stack: equity beta + dynamic trend-following managed futures; the page's blended benchmark is 75% S&P 500 + 75% SG Trend Index - 50% T-bills
+  leverage: about 1.5x (benchmark weights; fund notional not stated)
+  leverage_x: null
+  er_net: 0.7
+  er_gross: 0.7
+  er_note: 'page: ''expense ratio shown is gross expenses'''
+  aum_usd_m: 4.395
+  aum_as_of: '2026-12-11'
+  inception: '2025-08-13'
+  source:
+  - https://harborcapital.com/etf/hold
+  read_on: '2026-12-14'
+  note: Sub-adviser is PanAgora, not Altis (the question in comment [9]).
+  post_stack: 75% S&P 500 + 75% trend
+  post_leverage: 1.5x
+  post_aum: $5M
+- ticker: DBAR
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: iMGP / DBi
+  stack: about 30% US equity (SPYM plus E-mini futures) + 100% DBi managed futures (stockanalysis holdings teaser)
+  leverage: total not stated
+  leverage_x: null
+  er_net: 0.86
+  er_gross: null
+  er_note: null
+  aum_usd_m: 3.57
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-09-30'
+  source:
+  - https://stockanalysis.com/etf/dbar/
+  read_on: '2026-12-14'
+  note: Issuer page (imgp.com/us) shows no fund data. Under 60 sessions of history.
+  post_stack: 30% US stocks + 100% DBMF-style MF
+  post_leverage: 1.3x
+  post_aum: $4M
+- ticker: SMTJ
+  section: 1 Equity + Managed Futures
+  status: listed
+  issuer: 'Synera Funds (futures: Millburn Ridgefield; equity model: Twin Oak / SuMi Trust affiliate)'
+  stack: Japan equity portfolio + systematic futures strategy (long or short); leg sizes not stated
+  leverage: not stated
+  leverage_x: null
+  er_net: 0.86
+  er_gross: 2.01
+  er_note: waiver of 1.15 points until at least 2027-12-31
+  aum_usd_m: 88.27
+  aum_as_of: not shown (stockanalysis checked 2026-12-12); the issuer page shows none
+  inception: '2026-10-06'
+  source:
+  - https://synerafunds.com
+  - https://stockanalysis.com/etf/smtj/
+  read_on: '2026-12-14'
+  note: AUM known from one aggregator only; the post said it differs a lot between providers. Under 60 sessions of history.
+  post_stack: 80-100% Japan stocks + MF overlay
+  post_leverage: varies
+  post_aum: $2M-86M*
+- ticker: RSSY
+  section: 2 Equity + Carry
+  status: listed
+  issuer: Return Stacked (Tidal Investments; futures adviser ReSolve)
+  stack: '100% US large-cap equity + 100% futures yield (carry: long and short across commodities, currencies, bonds, equities)'
+  leverage: $1 + $1 per $1 invested
+  leverage_x: 2.0
+  er_net: 0.99
+  er_gross: 0.99
+  er_note: null
+  aum_usd_m: 97.99
+  aum_as_of: '2026-12-10'
+  inception: '2024-05-28'
+  source:
+  - https://www.returnstackedetfs.com/rssy-return-stacked-us-stocks-futures-yield/
+  read_on: '2026-12-14'
+  note: null
+  post_stack: 100% US stocks + 100% futures yield/carry
+  post_leverage: 2.0x
+  post_aum: $99M
+- ticker: RSBT
+  section: 3 Bonds + Alternatives
+  status: listed
+  issuer: Return Stacked (Tidal Investments; futures adviser ReSolve)
+  stack: 100% broad US bonds (Treasuries, broad bond ETFs such as SPAB, Treasury futures; duration tracks the Bloomberg US Aggregate) + 100% managed futures
+  leverage: $1 + $1 per $1 invested
+  leverage_x: 2.0
+  er_net: 1.01
+  er_gross: 1.01
+  er_note: null
+  aum_usd_m: 171.42
+  aum_as_of: '2026-12-10'
+  inception: '2023-02-07'
+  source:
+  - https://www.returnstackedetfs.com/rsbt-return-stacked-bonds-managed-futures/
+  read_on: '2026-12-14'
+  note: 'The bond sleeve is a broad US bond sleeve (page example: 75% SPDR Portfolio Aggregate Bond ETF + 25% Treasury futures), not 50% AGG / 50% GOVT.'
+  post_stack: 100% bonds (~50 AGG / 50 GOVT) + 100% MF
+  post_leverage: 2.0x
+  post_aum: $162M
+- ticker: RSBY
+  section: 3 Bonds + Alternatives
+  status: listed
+  issuer: Return Stacked (Tidal Investments; futures adviser ReSolve)
+  stack: 100% broad US bonds (same sleeve as RSBT) + 100% futures yield (carry)
+  leverage: $1 + $1 per $1 invested
+  leverage_x: 2.0
+  er_net: 1.01
+  er_gross: 1.01
+  er_note: null
+  aum_usd_m: 45.61
+  aum_as_of: '2026-12-10'
+  inception: '2024-08-20'
+  source:
+  - https://www.returnstackedetfs.com/rsby-return-stacked-bonds-futures-yield/
+  read_on: '2026-12-14'
+  note: Same bond-sleeve correction as RSBT (comment [7]).
+  post_stack: 100% bonds (~50 AGG / 50 GOVT) + 100% carry
+  post_leverage: 2.0x
+  post_aum: $45M
+- ticker: RSBA
+  section: 3 Bonds + Alternatives
+  status: listed
+  issuer: Return Stacked (Tidal Investments)
+  stack: 100% US Treasuries (predominantly a Treasury futures ladder; maturities not named) + 100% merger arbitrage (AlphaBeta Merger Arbitrage Index)
+  leverage: $1 + $1 per $1 invested
+  leverage_x: 2.0
+  er_net: 1.01
+  er_gross: 1.01
+  er_note: null
+  aum_usd_m: 51.29
+  aum_as_of: '2026-12-10'
+  inception: '2024-12-17'
+  source:
+  - https://www.returnstackedetfs.com/rsba-return-stacked-bonds-merger-arbitrage/
+  read_on: '2026-12-14'
+  note: The page names no 2/5/10/20-year ladder.
+  post_stack: 100% Treasuries (2/5/10/20y ladder) + 100% merger arb
+  post_leverage: 2.0x
+  post_aum: $53M
+- ticker: NTSX
+  section: 4 Equity + Bonds
+  status: listed
+  issuer: WisdomTree
+  stack: about 90% US large-cap equity + Treasury futures of about 60% notional
+  leverage: about 1.5x (90% + 60%)
+  leverage_x: 1.5
+  er_net: 0.22
+  er_gross: 0.22
+  er_note: total annual fund operating expenses in the 497K; the aggregator shows 0.20%
+  aum_usd_m: 1300.0
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2018-08-02'
+  source:
+  - 'SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013499/ntsx83126497k.htm'
+  - https://stockanalysis.com/etf/ntsx/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403); strategy and fees from the 497K, AUM from stockanalysis.
+  post_stack: 90% US large cap + 60% Treasury futures
+  post_leverage: 1.5x
+  post_aum: $1.34B
+- ticker: RSSB
+  section: 4 Equity + Bonds
+  status: listed
+  issuer: Return Stacked (Tidal Investments)
+  stack: 100% global equities (market-cap weighted) + 100% US Treasury futures ladder (2-30 years; roughly equal 2y, 5y, 10y and Long Bond)
+  leverage: $1 + $1 per $1 invested
+  leverage_x: 2.0
+  er_net: 0.39
+  er_gross: 0.39
+  er_note: null
+  aum_usd_m: 470.63
+  aum_as_of: '2026-12-10'
+  inception: '2023-12-04'
+  source:
+  - https://www.returnstackedetfs.com/rssb-return-stacked-global-stocks-bonds/
+  read_on: '2026-12-14'
+  note: null
+  post_stack: 100% global stocks + 100% Treasury ladder
+  post_leverage: 2.0x
+  post_aum: $499M
+- ticker: NTSI
+  section: 4 Equity + Bonds
+  status: listed
+  issuer: WisdomTree
+  stack: about 90% developed ex-US (and ex-Canada) equity + Treasury futures of about 60% notional
+  leverage: about 1.5x
+  leverage_x: 1.5
+  er_net: 0.28
+  er_gross: 0.28
+  er_note: null
+  aum_usd_m: 482.96
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2021-05-20'
+  source:
+  - 'SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013498/ntsi83126497k.htm'
+  - https://stockanalysis.com/etf/ntsi/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403).
+  post_stack: 90% developed ex-US + 60% Treasury futures
+  post_leverage: 1.5x
+  post_aum: $490M
+- ticker: SPLS
+  section: 4 Equity + Bonds
+  status: listed
+  issuer: PIMCO
+  stack: about 98% S&P 500 through IVV + swaps and options on PIMCO active short-duration bond ETFs; the 497K says fixed income notional is expected at or above net
+    assets
+  leverage: total not stated (above 1x)
+  leverage_x: null
+  er_net: 0.18
+  er_gross: 0.38
+  er_note: waiver of 0.20 points through 2027-10-31
+  aum_usd_m: 48.65
+  aum_as_of: '2026-12-10'
+  inception: '2026-01-15'
+  source:
+  - https://www.pimco.com/us/en/investments/etf/pimco-us-stocks-plus-active-bond-exchange-traded-fund/usetf-usd
+  - 'SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/0001450011/000119312526434039/d802771d497k.htm'
+  read_on: '2026-12-14'
+  note: 'Name today: PIMCO US Stocks PLUS Active Bond ETF. The store carries an older SPLS series from 2016 (a different, earlier fund or listing); statistics start
+    at 2026-01-16.'
+  post_stack: ~100% S&P 500 + short-duration active bonds via swaps
+  post_leverage: '>=1.0x'
+  post_aum: $90M
+- ticker: NTSE
+  section: 4 Equity + Bonds
+  status: listed
+  issuer: WisdomTree
+  stack: about 90% emerging-markets equity + Treasury futures of about 60% notional
+  leverage: about 1.5x
+  leverage_x: 1.5
+  er_net: 0.34
+  er_gross: 0.34
+  er_note: null
+  aum_usd_m: 48.6
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2021-05-20'
+  source:
+  - 'SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013497/ntse83126497k.htm'
+  - https://stockanalysis.com/etf/ntse/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403).
+  post_stack: 90% EM + 60% Treasury futures
+  post_leverage: 1.5x
+  post_aum: $51M
+- ticker: LCTO
+  section: 4 Equity + Bonds
+  status: listed
+  issuer: Kurv
+  stack: US large-cap equity (ETFs and derivatives on them) backed by an income sleeve (municipal bonds, preferred securities); leg sizes not stated
+  leverage: not stated
+  leverage_x: null
+  er_net: 0.7
+  er_gross: 1.0
+  er_note: net 0.70% with acquired-fund fees (0.55% without); the page says the contractual cap ran through 2026-10-31, a date already past
+  aum_usd_m: 0.453
+  aum_as_of: '2026-12-11'
+  inception: '2026-07-06'
+  source:
+  - https://www.kurvinvest.com/etf/lcto
+  read_on: '2026-12-14'
+  note: 'Net assets of $0.45 million: closure risk.'
+  post_stack: ~100% US large cap + ~55-60% munis
+  post_leverage: ~1.6x
+  post_aum: $0.5M
+- ticker: NTSD
+  section: 5 Equity + Equity
+  status: listed
+  issuer: WisdomTree
+  stack: US large-cap equity (90-100% of net assets) + international equity index futures of about 60% notional
+  leverage: about 1.5x
+  leverage_x: 1.5
+  er_net: 0.36
+  er_gross: 0.36
+  er_note: null
+  aum_usd_m: 49.22
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-03-19'
+  source:
+  - 'SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013496/ntsd83126497k.htm'
+  - https://stockanalysis.com/etf/ntsd/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403).
+  post_stack: 90% US large cap + 60% international equity futures
+  post_leverage: 1.5x
+  post_aum: $52M
+- ticker: WTLS
+  section: 5 Equity + Equity
+  status: listed
+  issuer: WisdomTree
+  stack: about equal exposure to a long-only US large-cap strategy and a long/short US equity strategy (100% long, about 90% short)
+  leverage: not stated as one figure
+  leverage_x: null
+  er_net: 0.89
+  er_gross: 0.89
+  er_note: null
+  aum_usd_m: 19.36
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-01-22'
+  source:
+  - 'SEC 497K of 2026-12-01: https://www.sec.gov/Archives/edgar/data/1350487/000121465926014926/wtls113026497k.htm'
+  - https://stockanalysis.com/etf/wtls/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403).
+  post_stack: 90% US large cap + 90% long/short equity
+  post_leverage: 1.8x
+  post_aum: $17M
+- ticker: WSLS
+  section: 5 Equity + Equity
+  status: listed
+  issuer: WisdomTree (listed on the Texas Stock Exchange)
+  stack: about equal exposure to a long-only US small-cap strategy and a long/short US small-cap strategy (100% long, about 90% short)
+  leverage: not stated as one figure
+  leverage_x: null
+  er_net: 0.45
+  er_gross: 0.45
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - 'SEC 497K of 2026-12-01: https://www.sec.gov/Archives/edgar/data/1350487/000121465926014924/wsls1130263497k.htm'
+  - https://stockanalysis.com/etf/wsls/
+  read_on: '2026-12-14'
+  note: Missing from the post (comment [8]); same structure as WTLS in small caps. First 497K 2026-10-06 and first bar in the store 2026-10-12; the aggregator shows
+    no inception or AUM. Added to the list; not in the store before this study (yfinance sync, 44 bars).
+  post_stack: null
+  post_leverage: null
+  post_aum: null
+- ticker: GDE
+  section: 6 Equity + Gold / Metals
+  status: listed
+  issuer: WisdomTree
+  stack: US large-cap equity + US-listed gold futures, approximately equal exposure, rebalanced quarterly
+  leverage: not stated as a figure in the 497K (the post says 90% + 90%)
+  leverage_x: null
+  er_net: 0.2
+  er_gross: 0.2
+  er_note: null
+  aum_usd_m: 357.79
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2022-03-17'
+  source:
+  - 'SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012303/gde926497k.htm'
+  - https://stockanalysis.com/etf/gde/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403).
+  post_stack: 90% S&P 500 + 90% gold
+  post_leverage: 1.8x
+  post_aum: $384M
+- ticker: GDMN
+  section: 6 Equity + Gold / Metals
+  status: listed
+  issuer: WisdomTree
+  stack: about 90% global gold-miner equities + gold futures of about 90% notional
+  leverage: about 1.8x
+  leverage_x: 1.8
+  er_net: 0.45
+  er_gross: 0.45
+  er_note: null
+  aum_usd_m: 126.72
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2021-12-16'
+  source:
+  - 'SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012304/gdmn926497k.htm'
+  - https://stockanalysis.com/etf/gdmn/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403).
+  post_stack: 90% gold miners + 90% gold
+  post_leverage: 1.8x
+  post_aum: $145M
+- ticker: RSSX
+  section: 6 Equity + Gold / Metals
+  status: listed
+  issuer: Return Stacked (Tidal Investments; futures adviser ReSolve)
+  stack: 100% US large-cap equity + 100% gold/bitcoin (equal risk contribution; gold mostly through futures, bitcoin through ETFs, ETPs and futures)
+  leverage: $1 + $1 per $1 invested
+  leverage_x: 2.0
+  er_net: 0.67
+  er_gross: 0.67
+  er_note: null
+  aum_usd_m: 25.37
+  aum_as_of: '2026-12-10'
+  inception: '2025-05-29'
+  source:
+  - https://www.returnstackedetfs.com/rssx-return-stacked-us-stocks-gold-bitcoin/
+  read_on: '2026-12-14'
+  note: The post's $103M is not what the issuer shows (1,350,000 shares at a NAV of $18.79).
+  post_stack: 100% S&P 500 + 100% gold/bitcoin, inverse-vol weighted (~2:1 gold:BTC)
+  post_leverage: 2.0x
+  post_aum: $103M
+- ticker: WDIG
+  section: 6 Equity + Gold / Metals
+  status: listed
+  issuer: WisdomTree
+  stack: about 90% strategic-metals and rare-earth miners + commodity-metals futures of about 90% notional
+  leverage: about 1.8x
+  leverage_x: 1.8
+  er_net: 0.55
+  er_gross: 0.55
+  er_note: null
+  aum_usd_m: 2.85
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-05-07'
+  source:
+  - 'SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012316/wdig926497k.htm'
+  - https://stockanalysis.com/etf/wdig/
+  read_on: '2026-12-14'
+  note: 'Issuer page refused (HTTP 403). Net assets under $3 million: closure risk.'
+  post_stack: ~85% metals miners + ~85% metals futures
+  post_leverage: ~1.7x
+  post_aum: $3M
+- ticker: ALLW
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: State Street (SPDR) with Bridgewater
+  stack: 'all-weather asset allocation as of 2026-12-10: global nominal bonds 70.49%, equities 43.04%, inflation-linked bonds 37.49%, commodities 32.37% (notional,
+    in derivatives where needed)'
+  leverage: about 1.8x (the four exposures sum to 183%)
+  leverage_x: 1.83
+  er_net: null
+  er_gross: 0.85
+  er_note: no waiver shown on the page
+  aum_usd_m: 1680.8
+  aum_as_of: '2026-12-10'
+  inception: '2025-03-05'
+  source:
+  - https://www.ssga.com/us/en/intermediary/etfs/spdr-bridgewater-all-weather-etf-allw
+  read_on: '2026-12-14'
+  note: null
+  post_stack: ~72% global bonds + 44% equities + 42% linkers + 33% commodities
+  post_leverage: ~1.9x
+  post_aum: $1.80B
+- ticker: RPAR
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: Evoke Advisors
+  stack: risk parity across equities, commodities, Treasuries and TIPS (holdings include gold through GLDM and Treasury futures); no target weights on the page
+  leverage: not stated
+  leverage_x: null
+  er_net: 0.52
+  er_gross: null
+  er_note: includes acquired-fund fees; 0.50% without
+  aum_usd_m: 508.07
+  aum_as_of: '2026-12-11'
+  inception: '2019-12-12'
+  source:
+  - https://rparetf.com/rpar
+  read_on: '2026-12-14'
+  note: null
+  post_stack: 25% equity + 35% Treasuries + 35% TIPS + 15% commodities + 10% gold
+  post_leverage: ~1.2x
+  post_aum: $546M
+- ticker: ENDW
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: Cambria
+  stack: endowment-style mix of Cambria ETFs (value, yield, real estate, managed futures through MFUT and DBMF) plus 10-year Treasury futures (about 30% of assets)
+  leverage: 130%-150% notional (issuer)
+  leverage_x: null
+  er_net: 0.22
+  er_gross: null
+  er_note: '''total expense ratio'' on the page, net or gross not labelled'
+  aum_usd_m: 174.32
+  aum_as_of: not shown (stockanalysis checked 2026-12-12); the issuer page shows 'TBD'
+  inception: '2025-04-10'
+  source:
+  - https://cambriafunds.com/endw
+  - https://stockanalysis.com/etf/endw/
+  read_on: '2026-12-14'
+  note: null
+  post_stack: endowment-style ETFs (incl. MF) + 10y Treasury futures
+  post_leverage: 1.3-1.5x
+  post_aum: $177M
+- ticker: GOLY
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: Strategy Shares (adviser Rational Advisors)
+  stack: bond component (investment-grade corporate bond ETFs) + gold and commodity exposure through total-return swaps and a Cayman subsidiary
+  leverage: not stated as a figure
+  leverage_x: null
+  er_net: null
+  er_gross: 0.9
+  er_note: null
+  aum_usd_m: 55.08
+  aum_as_of: '2026-12-09'
+  inception: '2021-05-17'
+  source:
+  - https://strategysharesetfs.com/etfs/goly/
+  read_on: '2026-12-14'
+  note: Strategy and name changed on 2025-01-05 (from Gold-Hedged Bond ETF), so the stack in the post exists only from then; statistics start at 2025-01-06. The page
+    shows a NAV return of -35.83% over the year to 2026-11-30.
+  post_stack: ~90% corp bonds + 100% gold + 100% commodities
+  post_leverage: ~2.9x
+  post_aum: $67M
+- ticker: UPAR
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: Evoke Advisors
+  stack: 'levered version of RPAR: the same four asset classes with leverage (Treasury and Ultra Bond futures, gold, equity index futures); no target weights on the
+    page'
+  leverage: not quantified on the page
+  leverage_x: null
+  er_net: 0.68
+  er_gross: null
+  er_note: includes acquired-fund fees; 0.66% without
+  aum_usd_m: 53.77
+  aum_as_of: '2026-12-11'
+  inception: '2022-01-03'
+  source:
+  - https://rparetf.com/upar
+  read_on: '2026-12-14'
+  note: null
+  post_stack: levered RPAR
+  post_leverage: ~1.7x
+  post_aum: $56M
+- ticker: WTIP
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: WisdomTree
+  stack: inflation-protected Treasuries (TIPS) + a basket of 15 to 20 commodity futures + up to 10% bitcoin (ETP and CME futures), through a Cayman subsidiary
+  leverage: not stated as a figure
+  leverage_x: null
+  er_net: 0.65
+  er_gross: 0.66
+  er_note: waiver of 0.01 point tied to the bitcoin ETP fee, through 2026-12-31
+  aum_usd_m: 24.22
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2025-06-18'
+  source:
+  - 'SEC 497K of 2026-02-26: https://www.sec.gov/Archives/edgar/data/1350487/000121465926002569/wtip22626497k.htm'
+  - https://stockanalysis.com/etf/wtip/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403). The 85% and 80% notionals of the post are not in the 497K.
+  post_stack: ~85% TIPS + ~80% commodity momentum basket + up to 10% bitcoin
+  post_leverage: ~1.7x
+  post_aum: $26M
+- ticker: GDT
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: WisdomTree
+  stack: TIPS (mostly under 5 years) + gold futures, approximately equal exposure, rebalanced quarterly (the aggregator's holdings show gold futures at 92%)
+  leverage: not stated as a figure
+  leverage_x: null
+  er_net: 0.2
+  er_gross: 0.2
+  er_note: null
+  aum_usd_m: 9.94
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-01-22'
+  source:
+  - 'SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012369/gdt926497k.htm'
+  - https://stockanalysis.com/etf/gdt/
+  read_on: '2026-12-14'
+  note: Issuer page refused (HTTP 403). Net assets under $10 million.
+  post_stack: 90% TIPS + 90% gold
+  post_leverage: 1.8x
+  post_aum: $11M
+- ticker: ESBG
+  section: 7 Multi-asset (3+ legs)
+  status: listed
+  issuer: First Trust
+  stack: 'about 70% S&P 500 + 70% intermediate Treasuries + 70% gold (futures exposure on 2026-12-11: equities 66.88%, commodities 66.67%, interest rates 40.81%)'
+  leverage: about 2.1x (post)
+  leverage_x: null
+  er_net: 0.95
+  er_gross: 0.95
+  er_note: null
+  aum_usd_m: 1.708
+  aum_as_of: '2026-12-11'
+  inception: '2025-11-18'
+  source:
+  - https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=ESBG
+  read_on: '2026-12-14'
+  note: 'Net assets of $1.7 million: closure risk. The 70/70/70 weights are the post''s; the page shows only the futures exposure.'
+  post_stack: 70% S&P 500 + 70% intermediate Treasuries + 70% gold
+  post_leverage: 2.1x
+  post_aum: $2M
+- ticker: BTGD
+  section: 8 Crypto stacks
+  status: listed
+  issuer: Quantify Funds (STKd)
+  stack: bitcoin strategy + gold strategy through futures and ETPs (Cayman subsidiary); 'exposure to two assets'
+  leverage: 200% (issuer)
+  leverage_x: 2.0
+  er_net: 1.09
+  er_gross: null
+  er_note: aggregator; net or gross not labelled
+  aum_usd_m: 23.38
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2024-10-15'
+  source:
+  - https://quantifyfunds.com/stackedbitcoingoldetf/btgd/
+  - https://stockanalysis.com/etf/btgd/
+  read_on: '2026-12-14'
+  note: Issuer page gives stack and leverage only; ER, AUM and inception from the aggregator.
+  post_stack: 100% bitcoin + 100% gold
+  post_leverage: 2.0x
+  post_aum: $40M
+- ticker: ISBG
+  section: 8 Crypto stacks
+  status: listed
+  issuer: Quantify Funds (IncomeSTKd)
+  stack: $1 of bitcoin + $1 of gold exposure through long calls, income from short calls and puts
+  leverage: $2 of assets per $1 invested
+  leverage_x: 2.0
+  er_net: 1.14
+  er_gross: 1.29
+  er_note: fee waiver through at least 2027-03-31
+  aum_usd_m: 4.25
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-01-20'
+  source:
+  - https://quantifyfunds.com/optionsbasedincome/isbg/
+  - https://stockanalysis.com/etf/isbg/
+  read_on: '2026-12-14'
+  note: null
+  post_stack: 1x bitcoin + 1x gold + options income
+  post_leverage: ~2.0x
+  post_aum: $7M
+- ticker: ISSB
+  section: 8 Crypto stacks
+  status: listed
+  issuer: Quantify Funds (IncomeSTKd)
+  stack: $1 of large-cap US stocks + $1 of bitcoin exposure through long calls, income from short calls and puts
+  leverage: $2 of assets per $1 invested
+  leverage_x: 2.0
+  er_net: 1.19
+  er_gross: 1.29
+  er_note: the page shows 1.19% but its waiver footnote says 1.14% through at least 2027-03-31
+  aum_usd_m: 1.17
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2026-01-20'
+  source:
+  - https://quantifyfunds.com/optionsbasedincome/issb/
+  - https://stockanalysis.com/etf/issb/
+  read_on: '2026-12-14'
+  note: 'Net assets of $1.2 million: closure risk.'
+  post_stack: 1x US stocks + 1x bitcoin + options income
+  post_leverage: ~2.0x
+  post_aum: $2M
+- ticker: CTAP
+  section: 'Watchlist: mandate or manager changed'
+  status: watchlist
+  issuer: Simplify
+  stack: 100% notional US large-cap equity + 100% notional managed futures (total-return swap on the Simplify Managed Futures Strategy ETF, CTA)
+  leverage: 100% + 100% (page wording)
+  leverage_x: 2.0
+  er_net: 0.13
+  er_gross: 0.13
+  er_note: '''total annual operating expenses'' on the page, no waiver line'
+  aum_usd_m: 120.24
+  aum_as_of: '2026-12-11'
+  inception: '2025-12-08'
+  source:
+  - https://www.simplify.us/etfs/ctap-simplify-us-equity-plus-managed-futures-strategy-etf
+  read_on: '2026-12-14'
+  note: The page still says CTA is 'powered by Altis Partners'; the post's report of Altis leaving (2026-08-31) is not on the page and was not re-confirmed.
+  post_stack: 100% US stocks + 100% CTA
+  post_leverage: 2.0x
+  post_aum: $152M
+- ticker: PRAE
+  section: 'Watchlist: mandate or manager changed'
+  status: watchlist
+  issuer: PlanRock
+  stack: tactical equity rotation (value, small-cap value, equal weight ETFs) + currency, VIX and other alternatives through futures (aggregator top holdings sum
+    to 139%); leg sizes not disclosed
+  leverage: not disclosed
+  leverage_x: null
+  er_net: 1.49
+  er_gross: null
+  er_note: null
+  aum_usd_m: 13.04
+  aum_as_of: not shown (stockanalysis checked 2026-12-12)
+  inception: '2023-12-19'
+  source:
+  - https://stockanalysis.com/etf/prae/
+  read_on: '2026-12-14'
+  note: Issuer page unreachable (TLS handshake failure); the 2026-09-14 rename is not on the aggregator page.
+  post_stack: tactical equity rotation + MF / vol-hedge alts
+  post_leverage: not disclosed
+  post_aum: $14M
+- ticker: NTSG / WGEC
+  section: UCITS (Europe)
+  status: ucits
+  issuer: WisdomTree
+  stack: 'Global Efficient Core: 90% global equity + 60% govt bond futures'
+  leverage: 1.5x (post)
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - issuer page refused (HTTP 403)
+  read_on: '2026-12-14'
+  note: 'Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception
+    was read. Outside the US-listed rule, so no store statistics.'
+  post_stack: 90% global equity + 60% govt bond futures
+  post_leverage: 1.5x
+  post_aum: EUR 91M
+- ticker: NTSX / WTEF
+  section: UCITS (Europe)
+  status: ucits
+  issuer: WisdomTree
+  stack: 'US Efficient Core: 90% US large cap + 60% Treasury futures'
+  leverage: 1.5x (post)
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - issuer page refused (HTTP 403)
+  read_on: '2026-12-14'
+  note: 'Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception
+    was read. Outside the US-listed rule, so no store statistics.'
+  post_stack: 90% US large cap + 60% Treasury futures
+  post_leverage: 1.5x
+  post_aum: EUR 20M
+- ticker: NTSZ / WEEC
+  section: UCITS (Europe)
+  status: ucits
+  issuer: WisdomTree
+  stack: 'Eurozone Efficient Core: 90% Eurozone equity + 60% bond futures'
+  leverage: 1.5x (post)
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - issuer page refused (HTTP 403)
+  read_on: '2026-12-14'
+  note: 'Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception
+    was read. Outside the US-listed rule, so no store statistics.'
+  post_stack: 90% Eurozone equity + 60% bond futures
+  post_leverage: 1.5x
+  post_aum: EUR 8M
+- ticker: MAET
+  section: UCITS (Europe)
+  status: ucits
+  issuer: Man Group
+  stack: 'Man UCITS twin of MATE (comments [9] and [14]: the equity leg is MSCI World, not the S&P 500)'
+  leverage: 2.0x (post)
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - issuer page refused (HTTP 403)
+  read_on: '2026-12-14'
+  note: 'Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception
+    was read. Outside the US-listed rule, so no store statistics.'
+  post_stack: UCITS version of MATE
+  post_leverage: 2.0x
+  post_aum: n/a
+- ticker: OOSB
+  section: Closed
+  status: closed
+  issuer: null
+  stack: null
+  leverage: null
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - post, not re-read
+  read_on: '2026-12-14'
+  note: Already closed before the post of 2026-11-13 (closed April 2026 (Volatility Shares), per the post); not in the store; no due diligence.
+  post_stack: null
+  post_leverage: null
+  post_aum: null
+- ticker: OOQB
+  section: Closed
+  status: closed
+  issuer: null
+  stack: null
+  leverage: null
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - post, not re-read
+  read_on: '2026-12-14'
+  note: Already closed before the post of 2026-11-13 (closed April 2026 (Volatility Shares), per the post); not in the store; no due diligence.
+  post_stack: null
+  post_leverage: null
+  post_aum: null
+- ticker: LQPE
+  section: Closed
+  status: closed
+  issuer: null
+  stack: null
+  leverage: null
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - post, not re-read
+  read_on: '2026-12-14'
+  note: Already closed before the post of 2026-11-13 (closed March 2026, per the post); not in the store; no due diligence.
+  post_stack: null
+  post_leverage: null
+  post_aum: null
+- ticker: WTIB
+  section: Closed
+  status: closed
+  issuer: null
+  stack: null
+  leverage: null
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - post, not re-read
+  read_on: '2026-12-14'
+  note: Already closed before the post of 2026-11-13 (USCF oil + bitcoin, closed November 2026, per the post); not in the store; no due diligence.
+  post_stack: null
+  post_leverage: null
+  post_aum: null
+- ticker: RSGT
+  section: Filed, not launched
+  status: filed
+  issuer: Return Stacked (Tidal Trust II)
+  stack: 100% gold + 100% managed futures (per the post and comment [2])
+  leverage: 2.0x (post)
+  leverage_x: null
+  er_net: null
+  er_gross: null
+  er_note: null
+  aum_usd_m: null
+  aum_as_of: null
+  inception: null
+  source:
+  - 'SEC EDGAR: 485APOS of 2026-10-02, no 485BPOS through 2026-12-14'
+  - https://www.returnstackedetfs.com/ (not listed)
+  read_on: '2026-12-14'
+  note: 'Not launched on 2026-12-14: the issuer site does not list it, EDGAR shows only the 485APOS of 2026-10-02, and Yahoo has no data. The 75-day effectiveness
+    of the 485APOS falls on about 2026-12-16. Re-check at the next update.'
+  post_stack: 100% gold + 100% MF
+  post_leverage: 2.0x
+  post_aum: filed
+- ticker: GMIX
+  section: Filed, not launched
+  status: excluded
+  issuer: BlackRock (iShares)
+  stack: US large-cap equity + a macro allocation (global stocks, bonds, currencies, commodities; swaps and a Cayman subsidiary); leg sizes not stated
+  leverage: not stated
+  leverage_x: null
+  er_net: 0.85
+  er_gross: null
+  er_note: null
+  aum_usd_m: 41.68
+  aum_as_of: '2026-12-11'
+  inception: '2026-11-17'
+  source:
+  - https://www.ishares.com/us/products/354518/ishares-macro-alphabeta-active-etf
+  - SEC 497K of 2026-10-20 (accession 0001193125-26-426804)
+  read_on: '2026-12-14'
+  note: 'Launched after the post. Excluded by the rule: the issuer discloses no total notional or leverage above 100% (''not disclosed'' is out). Not in the store.'
+  post_stack: filed (macro overlay)
+  post_leverage: null
+  post_aum: null
