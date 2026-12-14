@@ -236,3 +236,12 @@ def test_h5_needs_the_bond_and_not_the_equity():
     parts = passing_parts()
     parts["h5"]["rf"][5] = {"slope": -1.0, "t_slope": 3.0}
     assert not C.verdicts(parts)["H5"]["pass"]
+
+
+def test_the_matched_target_is_the_mean_of_each_path_held_constant():
+    target = np.array([[0.4, 0.2], [0.6, 0.2], [0.8, 0.5]])
+    got = C.matched_target(target)
+    assert got.shape == target.shape
+    assert got[:, 0] == pytest.approx([0.6, 0.6, 0.6]) and got[:, 1] == pytest.approx([0.3, 0.3, 0.3])
+    got[0, 0] = 0.0                                   # a copy: the rule's own target is untouched
+    assert target[0, 0] == 0.4

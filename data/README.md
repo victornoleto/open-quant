@@ -73,11 +73,11 @@ multiplier on the ex date).
 
 | provider | datasets | kinds / tables | source and terms |
 |---|---|---|---|
-| fred | DGS*, DTB3, DFF, CPI, UNRATE, VIX family… | rate, indicator | St. Louis Fed; public, cite FRED |
+| fred | DGS*, DTB3, DFF, CPI, UNRATE, VIX family, H.10 exchange rates (DEX*)… | rate, indicator | St. Louis Fed; public, cite FRED |
 | ken_french | MKT-RF, SMB, HML, RF, MOM, RMW, CMA daily | factor | Kenneth French data library; free with citation |
 | aqr | `AQR_<col>` century of factor premia | factor (×100) | AQR data sets; personal research use |
 | shiller | SHILLER_SPX, _DIV, _CAPE | price, indicator | Robert Shiller data; free with citation |
-| worldbank | WB_GOLD | price | World Bank Pink Sheet; CC BY 4.0 |
+| worldbank | WB_GOLD + 13 commodities (`WB_MAIZE`, `WB_COPPER`, `WB_CRUDE_OIL_AVG`…) | price | World Bank Pink Sheet; CC BY 4.0 |
 | bcb | `SGS<code>` (PTAX, EUR PTAX, CDI, Selic, Selic target, IPCA, IMA) | price, rate, indicator, total | Banco Central do Brasil SGS; open data |
 | anbima | IMA-B, IMA-B 5, IMA-B 5+, IMA-S, IRF-M, IMA-C, IMA-C 5, IMA-C 5+ | total | ANBIMA public downloads; attribution |
 | tesouro | `BRPRE_<tenor>`, `BRREAL_<tenor>` | yield | Tesouro Transparente; open data |

@@ -191,6 +191,11 @@ def plans(rule_target: np.ndarray, acc_years: int, ret_years: int = 0) -> dict[s
             **{name: plan_of(share, acc_years, ret_years) for name, share in MIXES.items()}}
 
 
+def matched_target(target: np.ndarray) -> np.ndarray:
+    """A constant equity target per path: the mean of `target` (months, paths) over the path's own months."""
+    return np.broadcast_to(target.mean(0, keepdims=True), target.shape).copy()
+
+
 def params(mult: float = 1.0, **over) -> dict:
     """The engine's parameters with both FX costs times `mult`."""
     return PARAMS | {"fx_cost_out": PARAMS["fx_cost_out"] * mult, "fx_cost_in": PARAMS["fx_cost_in"] * mult} | over

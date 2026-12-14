@@ -26,6 +26,25 @@
 | 5 | 197 | 40/60 | 99.0% | 1.045 | 1.011 | 1.168 |  |  |
 | 5 | 197 | 60/40 | 51.8% | 1.001 | 0.969 | 1.064 |  |  |
 
+## Matched weight: the rule against a fixed mix with its own mean equity target (added after the first run)
+| window | windows | rule ahead | median ratio | p10 ratio | p90 ratio |
+|---|---:|---|---|---|---|
+| 5 years | 197 | 81.7% | 1.0102 | 0.9955 | 1.0440 |
+| 10 years | 137 | 83.2% | 1.0223 | 0.9957 | 1.0568 |
+| 15 years | 77 | 61.0% | 1.0057 | 0.9824 | 1.0221 |
+| 21 years, one account | 1 |  | 0.9998 |  |  |
+
+## Matched weight: the 21-year account by fixed equity share (added after the first run)
+| plan | real wealth |
+|---|---|
+| fixed 40% equity | 742,611 |
+| fixed 45% equity | 801,583 |
+| fixed 50% equity | 864,790 |
+| fixed 55% equity | 933,070 |
+| fixed 60% equity | 1,005,730 |
+| rule (mean equity target 51.7%) | 887,815 |
+| fixed mix at the rule's mean target | 888,019 |
+
 ## Retirement windows (R$ a year per R$ 100)
 | years | windows | plan | M1 | M2 | worst year | median | rule's mean income higher |
 |---|---:|---|---|---|---|---|---|

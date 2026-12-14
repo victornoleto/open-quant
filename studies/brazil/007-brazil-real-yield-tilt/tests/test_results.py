@@ -103,6 +103,21 @@ def test_key_numbers_of_the_forecasts_the_model_and_the_gates():
     assert p["h7"] == {"40/60": 3, "60/40": 1}
 
 
+def test_the_matched_weight_control_added_after_the_first_run():
+    m = SUMMARY["matched_weight"]
+    close(m["full"]["ratio"], 1.000)
+    close(m["full"]["mean_equity_target"], 0.5175)
+    assert m["full"]["ratio"] == pytest.approx(m["full"]["rule_wealth_real"] / m["full"]["matched_wealth_real"])
+    assert m["full"]["rule_wealth_real"] == pytest.approx(SUMMARY["full"]["accounts"]["rule"]["wealth_real"])
+    for mix, share in (("40/60", "0.40"), ("60/40", "0.60")):          # the grid's ends are the registered mixes
+        assert m["full"]["fixed_mixes"][share] == pytest.approx(SUMMARY["full"]["accounts"][mix]["wealth_real"])
+    for years, n, share, median in (("5", 197, 0.817, 1.010), ("10", 137, 0.832, 1.022), ("15", 77, 0.610, 1.006)):
+        v = m["windows"][years]
+        assert v["windows"] == n == SUMMARY["windows"]["accumulation"][years]["windows"]
+        close(v["share"], share, 5e-3)
+        close(v["median_ratio"], median)
+
+
 def test_every_variant_and_model_is_in_the_results():
     assert set(SUMMARY["robustness"]) == {"base", "limits 2/6", "limits 4/8", "steps", "5-year yield",
                                           "main on the 5-year window", "D+1", "costs 2x", "costs 3x"}

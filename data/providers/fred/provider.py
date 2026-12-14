@@ -20,6 +20,9 @@ name = "fred"
 # What `sync` fetches when no symbols are given (portfolio engine's list plus the ones the studies read).
 CODES = ["DTB3", "DFF", "CPIAUCNS", "CPIAUCSL", "DEXBZUS", "DFII10", "DTWEXBGS", "GDPC1", "UNRATE",
          "VIXCLS", "VXNCLS", "VXOCLS", "VXVCLS",
+         # Fed H.10 noon rates, republished by FRED, in FRED's units: USD per unit for AUD, GBP, EUR; units per USD
+         # for CAD, JPY, CHF, DKK
+         "DEXUSAL", "DEXUSUK", "DEXCAUS", "DEXJPUS", "DEXSZUS", "DEXDNUS", "DEXUSEU",
          *[f"DGS{t}" for t in ("1MO", "3MO", "6MO", "1", "2", "3", "5", "7", "10", "20", "30")]]
 RATE_PREFIXES = ("DGS", "DTB", "DFF", "DFII")
 # quantlab parquet copies: file → code (the column holds FRED's value)

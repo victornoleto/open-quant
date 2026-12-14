@@ -149,22 +149,45 @@ def test_tesouro_ten_year_tenor(db, tmp_path):
     assert not store.has("yield", "BRPRE10Y")
 
 
+def pink_sheet(jan=None, feb=None, drop=()) -> bytes:
+    """A Pink Sheet with every column the provider reads (1.0 in 2020M01 and 2020M02 unless overridden), minus `drop`."""
+    names = [n for n in P["worldbank"].COLUMNS.values() if n not in drop]
+    rows = [["", *names]] + [[month, *[(over or {}).get(n, 1.0) for n in names]]
+                             for month, over in (("2020M01", jan), ("2020M02", feb))]
+    buf = io.BytesIO()
+    pd.DataFrame(rows).to_excel(buf, sheet_name="Monthly Prices", header=False, index=False)
+    return buf.getvalue()
+
+
 def test_shiller_and_worldbank(db, tmp_path):
     shiller = pd.DataFrame([["Date", "P", "D", "E", "CAPE"], [1871.01, 4.44, 0.26, 0.4, None],
                             [1871.1, 4.5, 0.27, 0.4, 10.0]])
     buf = io.BytesIO()
     shiller.to_excel(buf, sheet_name="Data", header=False, index=False)
     gz(tmp_path / "portfolio/storage/raw/shiller/v1/ie_data.xls.gz", buf.getvalue())
-    pink = pd.DataFrame([["", "Gold"], ["2020M01", 1560.67], ["2020M02", ".."]])
-    buf = io.BytesIO()
-    pink.to_excel(buf, sheet_name="Monthly Prices", header=False, index=False)
-    gz(tmp_path / "portfolio/storage/raw/worldbank/v1/pink_sheet_monthly.xlsx.gz", buf.getvalue())
+    gz(tmp_path / "portfolio/storage/raw/worldbank/v1/pink_sheet_monthly.xlsx.gz", pink_sheet({"Gold": 1560.67}, {"Gold": "..", "Beef **": ".."}))
     run("shiller", tmp_path)
     run("worldbank", tmp_path)
     spx = store.read("price", "SHILLER_SPX")
     assert spx.tolist() == [4.44, 4.5] and list(spx.index.month) == [1, 10]
     assert store.read("indicator", "SHILLER_CAPE").tolist() == [10.0]
     assert store.read("price", "WB_GOLD").tolist() == [1560.67]
+    assert store.read("price", "WB_MAIZE").tolist() == [1.0, 1.0]
+    assert store.read("price", "WB_BEEF").tolist() == [1.0]  # ".." in the second month is skipped
+
+
+def test_worldbank_sync_writes_every_commodity(db, monkeypatch):
+    monkeypatch.setattr(P["worldbank"], "http_get", lambda url, **kw: pink_sheet({"Copper": 9000.5}))
+    with store.writer() as con:
+        counts = P["worldbank"].sync(con)
+    assert counts == {"series/price": 2 * len(P["worldbank"].COLUMNS)}
+    assert store.read("price", "WB_COPPER").tolist() == [9000.5, 1.0]
+    assert store.read("price", "WB_SUGAR_WORLD").index[0] == pd.Timestamp(2020, 1, 1)
+
+
+def test_worldbank_missing_column_names_it():
+    with pytest.raises(ValueError, match="Silver"):
+        P["worldbank"].parse(pink_sheet(drop=("Silver",)))
 
 
 def test_aqr(db, tmp_path):

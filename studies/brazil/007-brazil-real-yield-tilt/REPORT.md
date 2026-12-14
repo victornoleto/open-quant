@@ -29,6 +29,9 @@ bonds, never the reverse.
   60/40. It held 50.7% fixed income on average, against 58.9% and 39.2%.
 - **Over ten-year windows** the rule ended ahead of 40/60 in 100% of 137 and ahead of 60/40 in 38% (the bar was 50%
   against each).
+- **What it delivered was its average weight, not its timing** (added after the first run, no bar). Against a fixed
+  mix holding the rule's own mean equity share, the 21-year account is a tie (0.9998) and the median ten-year window ends
+  2.2% ahead.
 - **In retirement the difference is small.** M1 per R$ 100 retired: 4.17 with the rule, 4.15 with 40/60, 4.06 with
   60/40. M2: 3.56, 3.56, 3.31.
 - **The yield predicted the bonds, as hoped; on stocks in reais its slope was negative at 3, 5 and 10 years** (t -2.0,
@@ -94,6 +97,25 @@ rule's advantage shrinks as the yield at the start rises (a straight line of the
 the 40/60 mix. Only 5 ten-year windows start in 2005; in those the rule beat 40/60 every time and 60/40 never.
 
 ![Ten-year windows by the yield at the start](assets/fig04-windows.png)
+
+**Timing or average weight?** (added after the first run: no bar, not a trial, and not in `meta.yaml`). The rule held
+more equity than 40/60 and less than 60/40, so both comparisons above mix two things: how much equity it held and when.
+The control is a fixed mix with the mean of the rule's equity target over the same months:
+
+![The rule on the line of the fixed mixes](assets/fig08-matched-weight.png)
+
+| Window | Windows | Rule ahead of its matched mix | Median ratio | 10th to 90th percentile |
+|---|---:|---:|---:|---:|
+| 5 years | 197 | 81.7% | 1.010 | 0.996 to 1.044 |
+| 10 years | 137 | 83.2% | 1.022 | 0.996 to 1.057 |
+| 15 years | 77 | 61.0% | 1.006 | 0.982 to 1.022 |
+| 21 years | 1 | | 0.9998 | |
+
+In the 21-year account the rule (mean equity target 51.7%) ended at R$ 888 thousand and the fixed mix at that share at
+R$ 888 thousand: the rule sits on the line of the fixed mixes (743, 802, 865, 933 and 1,006 thousand at 40%, 45%, 50%,
+55% and 60% equity). Over ten years the timing was worth about 2% of the final wealth in the median window and nothing
+over 21. The matched mix uses the mean of months still to come, so it is a control, not a strategy one could have run.
+What the rule delivered against 40/60 and 60/40 was its average weight.
 
 **Retirement,** R$ 100 retired at each start month, 4% a year:
 
@@ -249,8 +271,8 @@ The "original" is the finding of brazil/005 that motivated the rule.
 | What the rate explains | R² 0.51 of the ten-year difference, mix less S&P | R² 0.47 of the ten-year difference, IMA-B 5 less equity | close; here the signal is one that was available |
 | What follows | the rate explains the difference | acting on it did not beat the mix with more equity | the rule's average bond share mattered more here than its timing |
 
-The last line is a reading, not a test: no fixed mix with the rule's own average weight was registered, so timing and
-average weight are not separated.
+The last line was a reading in the first version. The matched-weight control above, added after the first run, backs
+it: against a fixed mix with its own mean equity share the rule ties over 21 years.
 
 ## Conclusion / what I'd run
 
@@ -283,7 +305,8 @@ aggregators. RSST and GDE are young funds; what is tested here is a simulation o
   or bad by luck.
 - **Overlapping windows.** 137 ten-year windows are about two independent decades. The ten-year t values and R² are not
   to be read as precision.
-- **Average weight and timing are not separated** (see above).
+- **The matched-weight control was added after the first run.** It has no bar, is not in the registration and was run
+  once, as described; the matched mix knows the mean of the window in advance.
 - **Simulated equity.** RSST and GDE are simulations for most of the window; RSST's managed futures may not repeat.
 - **One fixed income series** (IMA-B 5) in the portfolio; IMA-B 5+ only in the regressions. The index is not the ETF:
   tracking, bid-ask and whether 15% is the ETF's tax rate (it depends on the portfolio's average term) are not modelled
@@ -311,7 +334,7 @@ uv run pytest studies/brazil/007-brazil-real-yield-tilt/tests
 
 The run reads the Tesouro Direto real curve (`tesouro`), ANBIMA's indices (`anbima`), PTAX, CDI, Selic, IPCA and the
 IMA-B family (`bcb`) and the simulated US series of the reference site (`reference`) from the market store, and writes
-nothing to the database. Every number above is in `results/`, except the figures quoted from brazil/005 and the fund
+nothing to the database. The matched-weight block is `summary.json` → `matched_weight`. Every number above is in `results/`, except the figures quoted from brazil/005 and the fund
 table from brazil/006.
 
 ## References

@@ -35,7 +35,8 @@ MIXES = list(C.MIXES)
 PLAN_NAMES = ["rule", *MIXES]
 SENSITIVITY = CONFIGS["sensitivity"]
 FIGURES = ("fig01-signal", "fig02-wealth", "fig03-regimes", "fig04-windows", "fig05-forecasts", "fig06-montecarlo",
-           "fig07-sensitivity")
+           "fig07-sensitivity", "fig08-matched-weight")
+MATCHED_GRID = (0.40, 0.45, 0.50, 0.55, 0.60)   # fixed mixes drawn beside the rule in fig08; not registered
 
 
 def plain(x):
@@ -193,6 +194,33 @@ def windows_block(d: pd.DataFrame, rate: pd.Series, target: np.ndarray) -> tuple
     return out, pd.DataFrame(rows)
 
 
+def matched_block(d: pd.DataFrame, target: np.ndarray) -> dict:
+    """Added after the first run (no bar, not a trial): the rule against a fixed mix holding the mean equity target of
+    the same months, which splits timing from average weight. The matched mix knows the mean of months still to
+    come, so it is a control and not a strategy."""
+    def pair(idx: np.ndarray, years: int) -> tuple[np.ndarray, np.ndarray]:
+        own = target[idx]
+        both = [C.plan_of(own, years), C.plan_of(C.matched_target(own), years)]
+        out = engine(C.paths_of(d, idx), both, C.params())
+        return out["wealth_at_retirement_real"].reshape(2, idx.shape[1]).astype(float), own.mean(0)
+
+    windows = {}
+    for years in WIN["rolling"]["accumulation_years"]:
+        wealth, _ = pair(C.windows(len(d), 12 * years), years)
+        ratio = wealth[0] / wealth[1]
+        windows[str(years)] = {"windows": len(ratio), "share": float(np.mean(ratio > 1.0)),
+                               "median_ratio": float(np.median(ratio)), "p10_ratio": float(np.percentile(ratio, 10)),
+                               "p90_ratio": float(np.percentile(ratio, 90))}
+    idx = np.arange(12 * FULL_YEARS)[:, None]
+    wealth, mean_target = pair(idx, FULL_YEARS)
+    fixed = engine(C.paths_of(d, idx), [C.plan_of(share, FULL_YEARS) for share in MATCHED_GRID], C.params())
+    return {"windows": windows,
+            "full": {"rule_wealth_real": float(wealth[0, 0]), "matched_wealth_real": float(wealth[1, 0]),
+                     "ratio": float(wealth[0, 0] / wealth[1, 0]), "mean_equity_target": float(mean_target[0]),
+                     "fixed_mixes": {f"{share:.2f}": float(w)
+                                     for share, w in zip(MATCHED_GRID, fixed["wealth_at_retirement_real"])}}}
+
+
 def prediction_block(d: pd.DataFrame, sig: pd.DataFrame) -> tuple[dict, dict, pd.DataFrame]:
     fits = {name: {} for name in ("rf", "rv", "diff", "rf_long")}
     for years in WIN["horizons_years"]:
@@ -333,6 +361,7 @@ def build_summary(quick: bool) -> tuple[dict, dict]:
     data = data_block(d, sig, rate)
     full, segments, curve = full_block(d, rate, target)
     windows, window_rows = windows_block(d, rate, target)
+    matched = matched_block(d, target)
     prediction, monthly, prediction_rows = prediction_block(d, sig)
     n, seeds = (500, MC["seeds"][:2]) if quick else (MC["n"], MC["seeds"])
     montecarlo, mc_rows = montecarlo_block(d, sig, n, seeds)
@@ -358,7 +387,7 @@ def build_summary(quick: bool) -> tuple[dict, dict]:
          "family_n": {"family_snapshot": fam, "program_snapshot": trials.totals(rows=rows)["program"],
                       "this_study": META["n_trials"]},
          "power": power.p_pass(years=len(d) / 12, sharpe=META["power"]["expected_sharpe"], trials=fam),
-         "data": data, "full": full, "windows": windows, "prediction": prediction, "monthly_link": monthly,
+         "data": data, "full": full, "windows": windows, "matched_weight": matched, "prediction": prediction, "monthly_link": monthly,
          "montecarlo": montecarlo, "robustness": robust, "proxy_extension": extension, "gates": gates,
          "parts": parts, "verdicts": {h: v["pass"] for h, v in V.items()}, "hypotheses": V}
     signal_table = pd.DataFrame({"yield": rate, "rf_target": 1 - target}, index=d.index)
@@ -388,6 +417,18 @@ def tables(s: dict) -> str:
          "p90 ratio": f"{x['p90_ratio']:.3f}", "R2 on the start yield": f"{x['r2']:.2f}" if "r2" in x else "",
          "slope": f"{x['slope']:+.2f}" if "slope" in x else ""}
         for y, v in s["windows"]["accumulation"].items() for m, x in v["versus"].items()])
+    mw = s["matched_weight"]
+    out += table("Matched weight: the rule against a fixed mix with its own mean equity target (added after the first run)", [
+        {"window": f"{y} years", "windows": v["windows"], "rule ahead": pct(v["share"]),
+         "median ratio": f"{v['median_ratio']:.4f}", "p10 ratio": f"{v['p10_ratio']:.4f}",
+         "p90 ratio": f"{v['p90_ratio']:.4f}"} for y, v in sorted(mw["windows"].items(), key=lambda kv: int(kv[0]))]
+        + [{"window": f"{FULL_YEARS} years, one account", "windows": 1, "rule ahead": "",
+            "median ratio": f"{mw['full']['ratio']:.4f}", "p10 ratio": "", "p90 ratio": ""}])
+    out += table("Matched weight: the 21-year account by fixed equity share (added after the first run)", [
+        {"plan": f"fixed {float(k):.0%} equity", "real wealth": f"{w:,.0f}"} for k, w in mw["full"]["fixed_mixes"].items()]
+        + [{"plan": f"rule (mean equity target {mw['full']['mean_equity_target']:.1%})",
+            "real wealth": f"{mw['full']['rule_wealth_real']:,.0f}"},
+           {"plan": "fixed mix at the rule's mean target", "real wealth": f"{mw['full']['matched_wealth_real']:,.0f}"}])
     out += table("Retirement windows (R$ a year per R$ 100)", [
         {"years": y, "windows": v["windows"], "plan": p, "M1": f"{x['m1']:.2f}", "M2": f"{x['m2']:.2f}",
          "worst year": f"{x['worst']:.2f}", "median": f"{x['median']:.2f}",
@@ -500,6 +541,15 @@ def figures(assets: Path, s: dict, frames: dict) -> None:
     sv(patterned(charts.bar(f7, title="The rule's wealth against the mixes, variant by variant",
                             subtitle="Accumulation account; the last two run from 2010-06", y_title=None,
                             orientation="h", value_format="{:+.1f}%")), "fig07-sensitivity")
+
+    mw = s["matched_weight"]["full"]
+    f8 = pd.DataFrame([{"x": 100 * float(k), "y": w / 1000, "label": f"{w / 1000:,.0f}", "group": "fixed mixes"}
+                       for k, w in mw["fixed_mixes"].items()]
+                      + [{"x": 100 * mw["mean_equity_target"], "y": mw["rule_wealth_real"] / 1000,
+                          "label": f"rule: {mw['rule_wealth_real'] / 1000:,.0f}", "group": "rule, at its mean equity target"}])
+    sv(charts.scatter(f8, x="x", y="y", label="label", color="group", title="The rule sits on the line of the fixed mixes",
+                      subtitle="21-year account, real net wealth; the rule is placed at the mean of its equity target",
+                      x_title="equity share (%)", y_title="R$ thousand of August 2005"), "fig08-matched-weight")
 
 
 def main() -> None:
