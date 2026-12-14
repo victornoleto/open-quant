@@ -1,0 +1,3767 @@
+{
+ "as_of": "2026-12-14",
+ "catalog": [
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 521.66,
+   "aum_vs_post": 0.926572,
+   "er_gross": 0.99,
+   "er_net": 0.99,
+   "er_note": null,
+   "inception": "2023-09-05",
+   "issuer": "Return Stacked (Tidal Investments; sub-adviser Newfound Research; futures adviser ReSolve)",
+   "leverage": "about $2 of exposure per $1 invested",
+   "leverage_x": 2.0,
+   "note": null,
+   "post_aum": "$563M",
+   "post_aum_usd_m": 563.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% US stocks + 100% MF",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "https://www.returnstackedetfs.com/rsst-return-stacked-us-stocks-managed-futures/"
+   ],
+   "stack": "100% US large-cap equity + 100% managed futures (trend; 30% top-down / 70% bottom-up replication)",
+   "stats": {
+    "cagr": 16.331658,
+    "corr_spy_daily": 0.848715,
+    "corr_spy_weekly": 0.876242,
+    "end": "2026-11-27",
+    "first_bar": "2023-09-06",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -30.798919,
+    "regression_eligible": true,
+    "sessions": 810,
+    "short": false,
+    "spy": {
+     "cagr": 17.849943,
+     "max_drawdown": -18.755388,
+     "total_return": 69.844177,
+     "volatility": 15.749909
+    },
+    "start": "2023-09-06",
+    "start_override": false,
+    "total_return": 62.887646,
+    "volatility": 23.987
+   },
+   "status": "listed",
+   "ticker": "RSST"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 80.52,
+   "aum_vs_post": 1.032308,
+   "er_gross": 0.98,
+   "er_net": 0.98,
+   "er_note": null,
+   "inception": "2026-05-06",
+   "issuer": "Return Stacked (Tidal Investments; futures adviser ReSolve)",
+   "leverage": "$1 + $1 per $1 invested",
+   "leverage_x": 2.0,
+   "note": null,
+   "post_aum": "$78M",
+   "post_aum_usd_m": 78.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% developed ex-US stocks + 100% MF",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "https://www.returnstackedetfs.com/rsit-international-stocks-managed-futures/"
+   ],
+   "stack": "100% international large-cap equity (SPDW-type ETF plus MSCI EAFE futures) + 100% managed futures (trend)",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.797265,
+    "corr_spy_weekly": 0.872895,
+    "end": "2026-11-27",
+    "first_bar": "2026-05-06",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -15.279676,
+    "regression_eligible": false,
+    "sessions": 142,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": -0.251114,
+     "volatility": 16.347185
+    },
+    "start": "2026-05-06",
+    "start_override": false,
+    "total_return": -5.694973,
+    "volatility": 21.446809
+   },
+   "status": "listed",
+   "ticker": "RSIT"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 139.05,
+   "aum_vs_post": 0.952397,
+   "er_gross": 0.59,
+   "er_net": 0.59,
+   "er_note": null,
+   "inception": "2026-05-27",
+   "issuer": "J.P. Morgan Investment Management",
+   "leverage": "aggregate notional exceeds net assets; total not stated",
+   "leverage_x": null,
+   "note": "Issuer page returned no fund content; AUM and inception from stockanalysis.",
+   "post_aum": "$146M",
+   "post_aum_usd_m": 146.0,
+   "post_leverage": "not disclosed",
+   "post_stack": "100% US large cap + systematic MF overlay",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "SEC 497K of 2026-04-15: https://www.sec.gov/Archives/edgar/data/0001485894/000119312526156145/d435761d497k.htm (fund not yet operating then; name 'JPMorgan Managed Futures Plus ETF')",
+    "https://stockanalysis.com/etf/jpfp/"
+   ],
+   "stack": "US large-cap equity (stocks and/or index futures) + managed futures (trend and systematic macro; up to 25% of assets in a Cayman subsidiary), full exposure to each; leg percentages not stated",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.923207,
+    "corr_spy_weekly": 0.949389,
+    "end": "2026-11-27",
+    "first_bar": "2026-05-28",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -18.91276,
+    "regression_eligible": false,
+    "sessions": 127,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": -2.996654,
+     "volatility": 16.95931
+    },
+    "start": "2026-05-28",
+    "start_override": false,
+    "total_return": -8.300159,
+    "volatility": 22.607151
+   },
+   "status": "listed",
+   "ticker": "JPFP"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 37.08,
+   "aum_vs_post": 0.950769,
+   "er_gross": null,
+   "er_net": 0.97,
+   "er_note": null,
+   "inception": "2025-12-16",
+   "issuer": "Man Group",
+   "leverage": "100% + 100% (page wording); total not stated",
+   "leverage_x": null,
+   "note": "Issuer page refused (HTTP 403). The page does not name AHL; the post's 'AHL trend' is not re-confirmed.",
+   "post_aum": "$39M",
+   "post_aum_usd_m": 39.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% S&P 500 + 100% AHL trend",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "https://stockanalysis.com/etf/mate/"
+   ],
+   "stack": "US large-cap equity (IVV about 50% of holdings) + trend-following futures overlay; the page says the fund uses leverage to create 100% exposure to each strategy",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.82866,
+    "corr_spy_weekly": 0.877057,
+    "end": "2026-11-27",
+    "first_bar": "2025-12-17",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -17.319829,
+    "regression_eligible": false,
+    "sessions": 237,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 9.646294,
+     "volatility": 15.303726
+    },
+    "start": "2025-12-17",
+    "start_override": false,
+    "total_return": 17.853282,
+    "volatility": 23.586728
+   },
+   "status": "listed",
+   "ticker": "MATE"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 17.57,
+   "aum_vs_post": 0.976111,
+   "er_gross": null,
+   "er_net": 0.92,
+   "er_note": null,
+   "inception": "2026-10-07",
+   "issuer": "Direxion",
+   "leverage": "100% + 100% (page wording)",
+   "leverage_x": null,
+   "note": "Issuer page refused (HTTP 403). Under 60 sessions of history.",
+   "post_aum": "$18M",
+   "post_aum_usd_m": 18.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% S&P 500 + 100% Auspice trend",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "https://stockanalysis.com/etf/spxp/"
+   ],
+   "stack": "100% long S&P 500 E-mini futures + 100% managed futures (Auspice U.S. Equity Plus Trend index)",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.958891,
+    "corr_spy_weekly": 0.97237,
+    "end": "2026-11-27",
+    "first_bar": "2026-10-07",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -14.490422,
+    "regression_eligible": false,
+    "sessions": 36,
+    "short": true,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.400388,
+     "total_return": -6.291655,
+     "volatility": 24.85103
+    },
+    "start": "2026-10-07",
+    "start_override": false,
+    "total_return": -9.849163,
+    "volatility": 23.50842
+   },
+   "status": "listed",
+   "ticker": "SPXP"
+  },
+  {
+   "aum_as_of": "2026-12-11",
+   "aum_usd_m": 4.395,
+   "aum_vs_post": 0.879,
+   "er_gross": 0.7,
+   "er_net": 0.7,
+   "er_note": "page: 'expense ratio shown is gross expenses'",
+   "inception": "2025-08-13",
+   "issuer": "Harbor Capital (sub-adviser PanAgora)",
+   "leverage": "about 1.5x (benchmark weights; fund notional not stated)",
+   "leverage_x": null,
+   "note": "Sub-adviser is PanAgora, not Altis (the question in comment [9]).",
+   "post_aum": "$5M",
+   "post_aum_usd_m": 5.0,
+   "post_leverage": "1.5x",
+   "post_stack": "75% S&P 500 + 75% trend",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "https://harborcapital.com/etf/hold"
+   ],
+   "stack": "equity beta + dynamic trend-following managed futures; the page's blended benchmark is 75% S&P 500 + 75% SG Trend Index - 50% T-bills",
+   "stats": {
+    "cagr": 6.073819,
+    "corr_spy_daily": 0.614527,
+    "corr_spy_weekly": 0.710559,
+    "end": "2026-11-27",
+    "first_bar": "2025-08-14",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -15.632106,
+    "regression_eligible": false,
+    "sessions": 324,
+    "short": false,
+    "spy": {
+     "cagr": 11.064501,
+     "max_drawdown": -11.459523,
+     "total_return": 14.457905,
+     "volatility": 14.366773
+    },
+    "start": "2025-08-14",
+    "start_override": false,
+    "total_return": 7.882842,
+    "volatility": 15.639352
+   },
+   "status": "listed",
+   "ticker": "HOLD"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 3.57,
+   "aum_vs_post": 0.8925,
+   "er_gross": null,
+   "er_net": 0.86,
+   "er_note": null,
+   "inception": "2026-09-30",
+   "issuer": "iMGP / DBi",
+   "leverage": "total not stated",
+   "leverage_x": null,
+   "note": "Issuer page (imgp.com/us) shows no fund data. Under 60 sessions of history.",
+   "post_aum": "$4M",
+   "post_aum_usd_m": 4.0,
+   "post_leverage": "1.3x",
+   "post_stack": "30% US stocks + 100% DBMF-style MF",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "https://stockanalysis.com/etf/dbar/"
+   ],
+   "stack": "about 30% US equity (SPYM plus E-mini futures) + 100% DBi managed futures (stockanalysis holdings teaser)",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.661772,
+    "corr_spy_weekly": 0.937823,
+    "end": "2026-11-27",
+    "first_bar": "2026-09-30",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -9.505406,
+    "regression_eligible": false,
+    "sessions": 41,
+    "short": true,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": -4.498905,
+     "volatility": 23.514413
+    },
+    "start": "2026-09-30",
+    "start_override": false,
+    "total_return": -4.661355,
+    "volatility": 17.370218
+   },
+   "status": "listed",
+   "ticker": "DBAR"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12); the issuer page shows none",
+   "aum_usd_m": 88.27,
+   "aum_vs_post": null,
+   "er_gross": 2.01,
+   "er_net": 0.86,
+   "er_note": "waiver of 1.15 points until at least 2027-12-31",
+   "inception": "2026-10-06",
+   "issuer": "Synera Funds (futures: Millburn Ridgefield; equity model: Twin Oak / SuMi Trust affiliate)",
+   "leverage": "not stated",
+   "leverage_x": null,
+   "note": "AUM known from one aggregator only; the post said it differs a lot between providers. Under 60 sessions of history.",
+   "post_aum": "$2M-86M*",
+   "post_aum_usd_m": null,
+   "post_leverage": "varies",
+   "post_stack": "80-100% Japan stocks + MF overlay",
+   "read_on": "2026-12-14",
+   "section": "1 Equity + Managed Futures",
+   "source": [
+    "https://synerafunds.com",
+    "https://stockanalysis.com/etf/smtj/"
+   ],
+   "stack": "Japan equity portfolio + systematic futures strategy (long or short); leg sizes not stated",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.897506,
+    "corr_spy_weekly": 0.969453,
+    "end": "2026-11-27",
+    "first_bar": "2026-10-07",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -19.637831,
+    "regression_eligible": false,
+    "sessions": 36,
+    "short": true,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.400388,
+     "total_return": -6.291655,
+     "volatility": 24.85103
+    },
+    "start": "2026-10-07",
+    "start_override": false,
+    "total_return": -13.84306,
+    "volatility": 31.090771
+   },
+   "status": "listed",
+   "ticker": "SMTJ"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 97.99,
+   "aum_vs_post": 0.989798,
+   "er_gross": 0.99,
+   "er_net": 0.99,
+   "er_note": null,
+   "inception": "2024-05-28",
+   "issuer": "Return Stacked (Tidal Investments; futures adviser ReSolve)",
+   "leverage": "$1 + $1 per $1 invested",
+   "leverage_x": 2.0,
+   "note": null,
+   "post_aum": "$99M",
+   "post_aum_usd_m": 99.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% US stocks + 100% futures yield/carry",
+   "read_on": "2026-12-14",
+   "section": "2 Equity + Carry",
+   "source": [
+    "https://www.returnstackedetfs.com/rssy-return-stacked-us-stocks-futures-yield/"
+   ],
+   "stack": "100% US large-cap equity + 100% futures yield (carry: long and short across commodities, currencies, bonds, equities)",
+   "stats": {
+    "cagr": 9.632527,
+    "corr_spy_daily": 0.757147,
+    "corr_spy_weekly": 0.738818,
+    "end": "2026-11-27",
+    "first_bar": "2024-05-29",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -29.585517,
+    "regression_eligible": true,
+    "sessions": 627,
+    "short": false,
+    "spy": {
+     "cagr": 15.245131,
+     "max_drawdown": -18.755388,
+     "total_return": 42.516998,
+     "volatility": 16.7604
+    },
+    "start": "2024-05-29",
+    "start_override": false,
+    "total_return": 25.813008,
+    "volatility": 17.622627
+   },
+   "status": "listed",
+   "ticker": "RSSY"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 171.42,
+   "aum_vs_post": 1.058148,
+   "er_gross": 1.01,
+   "er_net": 1.01,
+   "er_note": null,
+   "inception": "2023-02-07",
+   "issuer": "Return Stacked (Tidal Investments; futures adviser ReSolve)",
+   "leverage": "$1 + $1 per $1 invested",
+   "leverage_x": 2.0,
+   "note": "The bond sleeve is a broad US bond sleeve (page example: 75% SPDR Portfolio Aggregate Bond ETF + 25% Treasury futures), not 50% AGG / 50% GOVT.",
+   "post_aum": "$162M",
+   "post_aum_usd_m": 162.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% bonds (~50 AGG / 50 GOVT) + 100% MF",
+   "read_on": "2026-12-14",
+   "section": "3 Bonds + Alternatives",
+   "source": [
+    "https://www.returnstackedetfs.com/rsbt-return-stacked-bonds-managed-futures/"
+   ],
+   "stack": "100% broad US bonds (Treasuries, broad bond ETFs such as SPAB, Treasury futures; duration tracks the Bloomberg US Aggregate) + 100% managed futures",
+   "stats": {
+    "cagr": -0.124933,
+    "corr_spy_daily": 0.368043,
+    "corr_spy_weekly": 0.411431,
+    "end": "2026-11-27",
+    "first_bar": "2023-02-08",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -23.610403,
+    "regression_eligible": true,
+    "sessions": 954,
+    "short": false,
+    "spy": {
+     "cagr": 17.732654,
+     "max_drawdown": -18.755388,
+     "total_return": 85.959363,
+     "volatility": 15.334026
+    },
+    "start": "2023-02-08",
+    "start_override": false,
+    "total_return": -0.473934,
+    "volatility": 13.313509
+   },
+   "status": "listed",
+   "ticker": "RSBT"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 45.61,
+   "aum_vs_post": 1.013556,
+   "er_gross": 1.01,
+   "er_net": 1.01,
+   "er_note": null,
+   "inception": "2024-08-20",
+   "issuer": "Return Stacked (Tidal Investments; futures adviser ReSolve)",
+   "leverage": "$1 + $1 per $1 invested",
+   "leverage_x": 2.0,
+   "note": "Same bond-sleeve correction as RSBT (comment [7]).",
+   "post_aum": "$45M",
+   "post_aum_usd_m": 45.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% bonds (~50 AGG / 50 GOVT) + 100% carry",
+   "read_on": "2026-12-14",
+   "section": "3 Bonds + Alternatives",
+   "source": [
+    "https://www.returnstackedetfs.com/rsby-return-stacked-bonds-futures-yield/"
+   ],
+   "stack": "100% broad US bonds (same sleeve as RSBT) + 100% futures yield (carry)",
+   "stats": {
+    "cagr": -2.522188,
+    "corr_spy_daily": -0.260383,
+    "corr_spy_weekly": -0.273517,
+    "end": "2026-11-27",
+    "first_bar": "2024-08-21",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -23.321491,
+    "regression_eligible": true,
+    "sessions": 569,
+    "short": false,
+    "spy": {
+     "cagr": 13.522289,
+     "max_drawdown": -18.755388,
+     "total_return": 33.310902,
+     "volatility": 16.965022
+    },
+    "start": "2024-08-21",
+    "start_override": false,
+    "total_return": -5.626504,
+    "volatility": 13.024016
+   },
+   "status": "listed",
+   "ticker": "RSBY"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 51.29,
+   "aum_vs_post": 0.967736,
+   "er_gross": 1.01,
+   "er_net": 1.01,
+   "er_note": null,
+   "inception": "2024-12-17",
+   "issuer": "Return Stacked (Tidal Investments)",
+   "leverage": "$1 + $1 per $1 invested",
+   "leverage_x": 2.0,
+   "note": "The page names no 2/5/10/20-year ladder.",
+   "post_aum": "$53M",
+   "post_aum_usd_m": 53.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% Treasuries (2/5/10/20y ladder) + 100% merger arb",
+   "read_on": "2026-12-14",
+   "section": "3 Bonds + Alternatives",
+   "source": [
+    "https://www.returnstackedetfs.com/rsba-return-stacked-bonds-merger-arbitrage/"
+   ],
+   "stack": "100% US Treasuries (predominantly a Treasury futures ladder; maturities not named) + 100% merger arbitrage (AlphaBeta Merger Arbitrage Index)",
+   "stats": {
+    "cagr": 3.14499,
+    "corr_spy_daily": 0.15385,
+    "corr_spy_weekly": -0.111911,
+    "end": "2026-11-27",
+    "first_bar": "2024-12-18",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -6.196783,
+    "regression_eligible": false,
+    "sessions": 486,
+    "short": false,
+    "spy": {
+     "cagr": 13.142801,
+     "max_drawdown": -18.755388,
+     "total_return": 27.085842,
+     "volatility": 17.620989
+    },
+    "start": "2024-12-18",
+    "start_override": false,
+    "total_return": 6.195147,
+    "volatility": 5.192119
+   },
+   "status": "listed",
+   "ticker": "RSBA"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 1300.0,
+   "aum_vs_post": 0.970149,
+   "er_gross": 0.22,
+   "er_net": 0.22,
+   "er_note": "total annual fund operating expenses in the 497K; the aggregator shows 0.20%",
+   "inception": "2018-08-02",
+   "issuer": "WisdomTree",
+   "leverage": "about 1.5x (90% + 60%)",
+   "leverage_x": 1.5,
+   "note": "Issuer page refused (HTTP 403); strategy and fees from the 497K, AUM from stockanalysis.",
+   "post_aum": "$1.34B",
+   "post_aum_usd_m": 1340.0,
+   "post_leverage": "1.5x",
+   "post_stack": "90% US large cap + 60% Treasury futures",
+   "read_on": "2026-12-14",
+   "section": "4 Equity + Bonds",
+   "source": [
+    "SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013499/ntsx83126497k.htm",
+    "https://stockanalysis.com/etf/ntsx/"
+   ],
+   "stack": "about 90% US large-cap equity + Treasury futures of about 60% notional",
+   "stats": {
+    "cagr": 11.649042,
+    "corr_spy_daily": 0.929286,
+    "corr_spy_weekly": 0.958133,
+    "end": "2026-11-27",
+    "first_bar": "2018-08-02",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -31.322726,
+    "regression_eligible": true,
+    "sessions": 2091,
+    "short": false,
+    "spy": {
+     "cagr": 13.756106,
+     "max_drawdown": -33.699941,
+     "total_return": 192.232182,
+     "volatility": 19.319993
+    },
+    "start": "2018-08-02",
+    "start_override": false,
+    "total_return": 150.132042,
+    "volatility": 18.21227
+   },
+   "status": "listed",
+   "ticker": "NTSX"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 470.63,
+   "aum_vs_post": 0.943146,
+   "er_gross": 0.39,
+   "er_net": 0.39,
+   "er_note": null,
+   "inception": "2023-12-04",
+   "issuer": "Return Stacked (Tidal Investments)",
+   "leverage": "$1 + $1 per $1 invested",
+   "leverage_x": 2.0,
+   "note": null,
+   "post_aum": "$499M",
+   "post_aum_usd_m": 499.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% global stocks + 100% Treasury ladder",
+   "read_on": "2026-12-14",
+   "section": "4 Equity + Bonds",
+   "source": [
+    "https://www.returnstackedetfs.com/rssb-return-stacked-global-stocks-bonds/"
+   ],
+   "stack": "100% global equities (market-cap weighted) + 100% US Treasury futures ladder (2-30 years; roughly equal 2y, 5y, 10y and Long Bond)",
+   "stats": {
+    "cagr": 15.823616,
+    "corr_spy_daily": 0.861217,
+    "corr_spy_weekly": 0.891702,
+    "end": "2026-11-27",
+    "first_bar": "2023-12-05",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -16.210436,
+    "regression_eligible": true,
+    "sessions": 747,
+    "short": false,
+    "spy": {
+     "cagr": 18.401563,
+     "max_drawdown": -18.755388,
+     "total_return": 65.39249,
+     "volatility": 15.982655
+    },
+    "start": "2023-12-05",
+    "start_override": false,
+    "total_return": 54.895105,
+    "volatility": 17.095573
+   },
+   "status": "listed",
+   "ticker": "RSSB"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 482.96,
+   "aum_vs_post": 0.985633,
+   "er_gross": 0.28,
+   "er_net": 0.28,
+   "er_note": null,
+   "inception": "2021-05-20",
+   "issuer": "WisdomTree",
+   "leverage": "about 1.5x",
+   "leverage_x": 1.5,
+   "note": "Issuer page refused (HTTP 403).",
+   "post_aum": "$490M",
+   "post_aum_usd_m": 490.0,
+   "post_leverage": "1.5x",
+   "post_stack": "90% developed ex-US + 60% Treasury futures",
+   "read_on": "2026-12-14",
+   "section": "4 Equity + Bonds",
+   "source": [
+    "SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013498/ntsi83126497k.htm",
+    "https://stockanalysis.com/etf/ntsi/"
+   ],
+   "stack": "about 90% developed ex-US (and ex-Canada) equity + Treasury futures of about 60% notional",
+   "stats": {
+    "cagr": 4.938343,
+    "corr_spy_daily": 0.751774,
+    "corr_spy_weekly": 0.767959,
+    "end": "2026-11-27",
+    "first_bar": "2021-05-20",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -34.011548,
+    "regression_eligible": true,
+    "sessions": 1387,
+    "short": false,
+    "spy": {
+     "cagr": 12.193826,
+     "max_drawdown": -24.497193,
+     "total_return": 88.773414,
+     "volatility": 17.015437
+    },
+    "start": "2021-05-20",
+    "start_override": false,
+    "total_return": 30.497985,
+    "volatility": 15.648785
+   },
+   "status": "listed",
+   "ticker": "NTSI"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 48.65,
+   "aum_vs_post": 0.540556,
+   "er_gross": 0.38,
+   "er_net": 0.18,
+   "er_note": "waiver of 0.20 points through 2027-10-31",
+   "inception": "2026-01-15",
+   "issuer": "PIMCO",
+   "leverage": "total not stated (above 1x)",
+   "leverage_x": null,
+   "note": "Name today: PIMCO US Stocks PLUS Active Bond ETF. The store carries an older SPLS series from 2016 (a different, earlier fund or listing); statistics start at 2026-01-16.",
+   "post_aum": "$90M",
+   "post_aum_usd_m": 90.0,
+   "post_leverage": ">=1.0x",
+   "post_stack": "~100% S&P 500 + short-duration active bonds via swaps",
+   "read_on": "2026-12-14",
+   "section": "4 Equity + Bonds",
+   "source": [
+    "https://www.pimco.com/us/en/investments/etf/pimco-us-stocks-plus-active-bond-exchange-traded-fund/usetf-usd",
+    "SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/0001450011/000119312526434039/d802771d497k.htm"
+   ],
+   "stack": "about 98% S&P 500 through IVV + swaps and options on PIMCO active short-duration bond ETFs; the 497K says fixed income notional is expected at or above net assets",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.984147,
+    "corr_spy_weekly": 0.99285,
+    "end": "2026-11-25",
+    "first_bar": "2016-01-04",
+    "last_bar": "2026-11-25",
+    "max_drawdown": -12.514453,
+    "regression_eligible": false,
+    "sessions": 216,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 6.123727,
+     "volatility": 15.837605
+    },
+    "start": "2026-01-16",
+    "start_override": true,
+    "total_return": 4.108761,
+    "volatility": 17.600752
+   },
+   "status": "listed",
+   "ticker": "SPLS"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 48.6,
+   "aum_vs_post": 0.952941,
+   "er_gross": 0.34,
+   "er_net": 0.34,
+   "er_note": null,
+   "inception": "2021-05-20",
+   "issuer": "WisdomTree",
+   "leverage": "about 1.5x",
+   "leverage_x": 1.5,
+   "note": "Issuer page refused (HTTP 403).",
+   "post_aum": "$51M",
+   "post_aum_usd_m": 51.0,
+   "post_leverage": "1.5x",
+   "post_stack": "90% EM + 60% Treasury futures",
+   "read_on": "2026-12-14",
+   "section": "4 Equity + Bonds",
+   "source": [
+    "SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013497/ntse83126497k.htm",
+    "https://stockanalysis.com/etf/ntse/"
+   ],
+   "stack": "about 90% emerging-markets equity + Treasury futures of about 60% notional",
+   "stats": {
+    "cagr": 2.908721,
+    "corr_spy_daily": 0.662047,
+    "corr_spy_weekly": 0.649597,
+    "end": "2026-11-27",
+    "first_bar": "2021-05-20",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -42.839376,
+    "regression_eligible": true,
+    "sessions": 1387,
+    "short": false,
+    "spy": {
+     "cagr": 12.193826,
+     "max_drawdown": -24.497193,
+     "total_return": 88.773414,
+     "volatility": 17.015437
+    },
+    "start": "2021-05-20",
+    "start_override": false,
+    "total_return": 17.155852,
+    "volatility": 20.628745
+   },
+   "status": "listed",
+   "ticker": "NTSE"
+  },
+  {
+   "aum_as_of": "2026-12-11",
+   "aum_usd_m": 0.453,
+   "aum_vs_post": 0.906,
+   "er_gross": 1.0,
+   "er_net": 0.7,
+   "er_note": "net 0.70% with acquired-fund fees (0.55% without); the page says the contractual cap ran through 2026-10-31, a date already past",
+   "inception": "2026-07-06",
+   "issuer": "Kurv",
+   "leverage": "not stated",
+   "leverage_x": null,
+   "note": "Net assets of $0.45 million: closure risk.",
+   "post_aum": "$0.5M",
+   "post_aum_usd_m": 0.5,
+   "post_leverage": "~1.6x",
+   "post_stack": "~100% US large cap + ~55-60% munis",
+   "read_on": "2026-12-14",
+   "section": "4 Equity + Bonds",
+   "source": [
+    "https://www.kurvinvest.com/etf/lcto"
+   ],
+   "stack": "US large-cap equity (ETFs and derivatives on them) backed by an income sleeve (municipal bonds, preferred securities); leg sizes not stated",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.98265,
+    "corr_spy_weekly": 0.987263,
+    "end": "2026-11-27",
+    "first_bar": "2026-07-07",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -12.975216,
+    "regression_eligible": false,
+    "sessions": 101,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": -2.351703,
+     "volatility": 17.197822
+    },
+    "start": "2026-07-07",
+    "start_override": false,
+    "total_return": -4.912683,
+    "volatility": 18.089664
+   },
+   "status": "listed",
+   "ticker": "LCTO"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 49.22,
+   "aum_vs_post": 0.946538,
+   "er_gross": 0.36,
+   "er_net": 0.36,
+   "er_note": null,
+   "inception": "2026-03-19",
+   "issuer": "WisdomTree",
+   "leverage": "about 1.5x",
+   "leverage_x": 1.5,
+   "note": "Issuer page refused (HTTP 403).",
+   "post_aum": "$52M",
+   "post_aum_usd_m": 52.0,
+   "post_leverage": "1.5x",
+   "post_stack": "90% US large cap + 60% international equity futures",
+   "read_on": "2026-12-14",
+   "section": "5 Equity + Equity",
+   "source": [
+    "SEC 497K of 2026-10-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926013496/ntsd83126497k.htm",
+    "https://stockanalysis.com/etf/ntsd/"
+   ],
+   "stack": "US large-cap equity (90-100% of net assets) + international equity index futures of about 60% notional",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.957678,
+    "corr_spy_weekly": 0.981401,
+    "end": "2026-11-27",
+    "first_bar": "2026-03-19",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -16.598285,
+    "regression_eligible": false,
+    "sessions": 175,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 11.248162,
+     "volatility": 16.389856
+    },
+    "start": "2026-03-19",
+    "start_override": false,
+    "total_return": 13.25878,
+    "volatility": 24.399581
+   },
+   "status": "listed",
+   "ticker": "NTSD"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 19.36,
+   "aum_vs_post": 1.138824,
+   "er_gross": 0.89,
+   "er_net": 0.89,
+   "er_note": null,
+   "inception": "2026-01-22",
+   "issuer": "WisdomTree",
+   "leverage": "not stated as one figure",
+   "leverage_x": null,
+   "note": "Issuer page refused (HTTP 403).",
+   "post_aum": "$17M",
+   "post_aum_usd_m": 17.0,
+   "post_leverage": "1.8x",
+   "post_stack": "90% US large cap + 90% long/short equity",
+   "read_on": "2026-12-14",
+   "section": "5 Equity + Equity",
+   "source": [
+    "SEC 497K of 2026-12-01: https://www.sec.gov/Archives/edgar/data/1350487/000121465926014926/wtls113026497k.htm",
+    "https://stockanalysis.com/etf/wtls/"
+   ],
+   "stack": "about equal exposure to a long-only US large-cap strategy and a long/short US equity strategy (100% long, about 90% short)",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.898034,
+    "corr_spy_weekly": 0.94584,
+    "end": "2026-11-27",
+    "first_bar": "2026-01-23",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -14.184299,
+    "regression_eligible": false,
+    "sessions": 213,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 6.497885,
+     "volatility": 15.770111
+    },
+    "start": "2026-01-23",
+    "start_override": false,
+    "total_return": 10.515657,
+    "volatility": 20.589896
+   },
+   "status": "listed",
+   "ticker": "WTLS"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": 0.45,
+   "er_net": 0.45,
+   "er_note": null,
+   "inception": null,
+   "issuer": "WisdomTree (listed on the Texas Stock Exchange)",
+   "leverage": "not stated as one figure",
+   "leverage_x": null,
+   "note": "Missing from the post (comment [8]); same structure as WTLS in small caps. First 497K 2026-10-06 and first bar in the store 2026-10-12; the aggregator shows no inception or AUM. Added to the list; not in the store before this study (yfinance sync, 44 bars).",
+   "post_aum": null,
+   "post_aum_usd_m": null,
+   "post_leverage": null,
+   "post_stack": null,
+   "read_on": "2026-12-14",
+   "section": "5 Equity + Equity",
+   "source": [
+    "SEC 497K of 2026-12-01: https://www.sec.gov/Archives/edgar/data/1350487/000121465926014924/wsls1130263497k.htm",
+    "https://stockanalysis.com/etf/wsls/"
+   ],
+   "stack": "about equal exposure to a long-only US small-cap strategy and a long/short US small-cap strategy (100% long, about 90% short)",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.508796,
+    "corr_spy_weekly": 0.849967,
+    "end": "2026-11-27",
+    "first_bar": "2026-10-12",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -10.677292,
+    "regression_eligible": false,
+    "sessions": 33,
+    "short": true,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.346871,
+     "total_return": -6.397635,
+     "volatility": 25.886894
+    },
+    "start": "2026-10-12",
+    "start_override": false,
+    "total_return": -7.281551,
+    "volatility": 25.249545
+   },
+   "status": "listed",
+   "ticker": "WSLS"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 357.79,
+   "aum_vs_post": 0.931745,
+   "er_gross": 0.2,
+   "er_net": 0.2,
+   "er_note": null,
+   "inception": "2022-03-17",
+   "issuer": "WisdomTree",
+   "leverage": "not stated as a figure in the 497K (the post says 90% + 90%)",
+   "leverage_x": null,
+   "note": "Issuer page refused (HTTP 403).",
+   "post_aum": "$384M",
+   "post_aum_usd_m": 384.0,
+   "post_leverage": "1.8x",
+   "post_stack": "90% S&P 500 + 90% gold",
+   "read_on": "2026-12-14",
+   "section": "6 Equity + Gold / Metals",
+   "source": [
+    "SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012303/gde926497k.htm",
+    "https://stockanalysis.com/etf/gde/"
+   ],
+   "stack": "US large-cap equity + US-listed gold futures, approximately equal exposure, rebalanced quarterly",
+   "stats": {
+    "cagr": 20.580566,
+    "corr_spy_daily": 0.69202,
+    "corr_spy_weekly": 0.769606,
+    "end": "2026-11-27",
+    "first_bar": "2022-03-17",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -34.564322,
+    "regression_eligible": true,
+    "sessions": 1179,
+    "short": false,
+    "spy": {
+     "cagr": 12.779821,
+     "max_drawdown": -22.093061,
+     "total_return": 75.950721,
+     "volatility": 17.331476
+    },
+    "start": "2022-03-17",
+    "start_override": false,
+    "total_return": 140.909091,
+    "volatility": 27.144646
+   },
+   "status": "listed",
+   "ticker": "GDE"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 126.72,
+   "aum_vs_post": 0.873931,
+   "er_gross": 0.45,
+   "er_net": 0.45,
+   "er_note": null,
+   "inception": "2021-12-16",
+   "issuer": "WisdomTree",
+   "leverage": "about 1.8x",
+   "leverage_x": 1.8,
+   "note": "Issuer page refused (HTTP 403).",
+   "post_aum": "$145M",
+   "post_aum_usd_m": 145.0,
+   "post_leverage": "1.8x",
+   "post_stack": "90% gold miners + 90% gold",
+   "read_on": "2026-12-14",
+   "section": "6 Equity + Gold / Metals",
+   "source": [
+    "SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012304/gdmn926497k.htm",
+    "https://stockanalysis.com/etf/gdmn/"
+   ],
+   "stack": "about 90% global gold-miner equities + gold futures of about 90% notional",
+   "stats": {
+    "cagr": 25.948615,
+    "corr_spy_daily": 0.29782,
+    "corr_spy_weekly": 0.313401,
+    "end": "2026-11-27",
+    "first_bar": "2021-12-16",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -60.238634,
+    "regression_eligible": true,
+    "sessions": 1241,
+    "short": false,
+    "spy": {
+     "cagr": 10.917885,
+     "max_drawdown": -24.497193,
+     "total_return": 66.969117,
+     "volatility": 17.544178
+    },
+    "start": "2021-12-16",
+    "start_override": false,
+    "total_return": 213.102422,
+    "volatility": 50.097064
+   },
+   "status": "listed",
+   "ticker": "GDMN"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 25.37,
+   "aum_vs_post": 0.246311,
+   "er_gross": 0.67,
+   "er_net": 0.67,
+   "er_note": null,
+   "inception": "2025-05-29",
+   "issuer": "Return Stacked (Tidal Investments; futures adviser ReSolve)",
+   "leverage": "$1 + $1 per $1 invested",
+   "leverage_x": 2.0,
+   "note": "The post's $103M is not what the issuer shows (1,350,000 shares at a NAV of $18.79).",
+   "post_aum": "$103M",
+   "post_aum_usd_m": 103.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% S&P 500 + 100% gold/bitcoin, inverse-vol weighted (~2:1 gold:BTC)",
+   "read_on": "2026-12-14",
+   "section": "6 Equity + Gold / Metals",
+   "source": [
+    "https://www.returnstackedetfs.com/rssx-return-stacked-us-stocks-gold-bitcoin/"
+   ],
+   "stack": "100% US large-cap equity + 100% gold/bitcoin (equal risk contribution; gold mostly through futures, bitcoin through ETFs, ETPs and futures)",
+   "stats": {
+    "cagr": 4.562375,
+    "corr_spy_daily": 0.756088,
+    "corr_spy_weekly": 0.774633,
+    "end": "2026-11-27",
+    "first_bar": "2025-05-30",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -37.348211,
+    "regression_eligible": false,
+    "sessions": 376,
+    "short": false,
+    "spy": {
+     "cagr": 16.483093,
+     "max_drawdown": -11.459523,
+     "total_return": 25.618667,
+     "volatility": 13.814109
+    },
+    "start": "2025-05-30",
+    "start_override": false,
+    "total_return": 6.896552,
+    "volatility": 34.79781
+   },
+   "status": "listed",
+   "ticker": "RSSX"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 2.85,
+   "aum_vs_post": 0.95,
+   "er_gross": 0.55,
+   "er_net": 0.55,
+   "er_note": null,
+   "inception": "2026-05-07",
+   "issuer": "WisdomTree",
+   "leverage": "about 1.8x",
+   "leverage_x": 1.8,
+   "note": "Issuer page refused (HTTP 403). Net assets under $3 million: closure risk.",
+   "post_aum": "$3M",
+   "post_aum_usd_m": 3.0,
+   "post_leverage": "~1.7x",
+   "post_stack": "~85% metals miners + ~85% metals futures",
+   "read_on": "2026-12-14",
+   "section": "6 Equity + Gold / Metals",
+   "source": [
+    "SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012316/wdig926497k.htm",
+    "https://stockanalysis.com/etf/wdig/"
+   ],
+   "stack": "about 90% strategic-metals and rare-earth miners + commodity-metals futures of about 90% notional",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.713447,
+    "corr_spy_weekly": 0.820996,
+    "end": "2026-11-27",
+    "first_bar": "2026-05-07",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -56.141866,
+    "regression_eligible": false,
+    "sessions": 141,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 0.055667,
+     "volatility": 16.40015
+    },
+    "start": "2026-05-07",
+    "start_override": false,
+    "total_return": -48.398139,
+    "volatility": 52.312413
+   },
+   "status": "listed",
+   "ticker": "WDIG"
+  },
+  {
+   "aum_as_of": "2026-12-10",
+   "aum_usd_m": 1680.8,
+   "aum_vs_post": 0.933778,
+   "er_gross": 0.85,
+   "er_net": null,
+   "er_note": "no waiver shown on the page",
+   "inception": "2025-03-05",
+   "issuer": "State Street (SPDR) with Bridgewater",
+   "leverage": "about 1.8x (the four exposures sum to 183%)",
+   "leverage_x": 1.83,
+   "note": null,
+   "post_aum": "$1.80B",
+   "post_aum_usd_m": 1800.0,
+   "post_leverage": "~1.9x",
+   "post_stack": "~72% global bonds + 44% equities + 42% linkers + 33% commodities",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "https://www.ssga.com/us/en/intermediary/etfs/spdr-bridgewater-all-weather-etf-allw"
+   ],
+   "stack": "all-weather asset allocation as of 2026-12-10: global nominal bonds 70.49%, equities 43.04%, inflation-linked bonds 37.49%, commodities 32.37% (notional, in derivatives where needed)",
+   "stats": {
+    "cagr": 9.458383,
+    "corr_spy_daily": 0.676776,
+    "corr_spy_weekly": 0.638,
+    "end": "2026-11-27",
+    "first_bar": "2025-03-06",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -10.826352,
+    "regression_eligible": false,
+    "sessions": 435,
+    "short": false,
+    "spy": {
+     "cagr": 16.227387,
+     "max_drawdown": -13.724673,
+     "total_return": 29.665926,
+     "volatility": 17.958216
+    },
+    "start": "2025-03-06",
+    "start_override": false,
+    "total_return": 16.897706,
+    "volatility": 12.21416
+   },
+   "status": "listed",
+   "ticker": "ALLW"
+  },
+  {
+   "aum_as_of": "2026-12-11",
+   "aum_usd_m": 508.07,
+   "aum_vs_post": 0.930531,
+   "er_gross": null,
+   "er_net": 0.52,
+   "er_note": "includes acquired-fund fees; 0.50% without",
+   "inception": "2019-12-12",
+   "issuer": "Evoke Advisors",
+   "leverage": "not stated",
+   "leverage_x": null,
+   "note": null,
+   "post_aum": "$546M",
+   "post_aum_usd_m": 546.0,
+   "post_leverage": "~1.2x",
+   "post_stack": "25% equity + 35% Treasuries + 35% TIPS + 15% commodities + 10% gold",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "https://rparetf.com/rpar"
+   ],
+   "stack": "risk parity across equities, commodities, Treasuries and TIPS (holdings include gold through GLDM and Treasury futures); no target weights on the page",
+   "stats": {
+    "cagr": 3.009739,
+    "corr_spy_daily": 0.568687,
+    "corr_spy_weekly": 0.668362,
+    "end": "2026-11-27",
+    "first_bar": "2019-12-13",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -30.158989,
+    "regression_eligible": true,
+    "sessions": 1747,
+    "short": false,
+    "spy": {
+     "cagr": 14.326302,
+     "max_drawdown": -33.699941,
+     "total_return": 153.814117,
+     "volatility": 20.071301
+    },
+    "start": "2019-12-13",
+    "start_override": false,
+    "total_return": 22.911548,
+    "volatility": 12.570723
+   },
+   "status": "listed",
+   "ticker": "RPAR"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12); the issuer page shows 'TBD'",
+   "aum_usd_m": 174.32,
+   "aum_vs_post": 0.984859,
+   "er_gross": null,
+   "er_net": 0.22,
+   "er_note": "'total expense ratio' on the page, net or gross not labelled",
+   "inception": "2025-04-10",
+   "issuer": "Cambria",
+   "leverage": "130%-150% notional (issuer)",
+   "leverage_x": null,
+   "note": null,
+   "post_aum": "$177M",
+   "post_aum_usd_m": 177.0,
+   "post_leverage": "1.3-1.5x",
+   "post_stack": "endowment-style ETFs (incl. MF) + 10y Treasury futures",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "https://cambriafunds.com/endw",
+    "https://stockanalysis.com/etf/endw/"
+   ],
+   "stack": "endowment-style mix of Cambria ETFs (value, yield, real estate, managed futures through MFUT and DBMF) plus 10-year Treasury futures (about 30% of assets)",
+   "stats": {
+    "cagr": 23.827006,
+    "corr_spy_daily": 0.881693,
+    "corr_spy_weekly": 0.88491,
+    "end": "2026-11-27",
+    "first_bar": "2025-04-10",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -9.35551,
+    "regression_eligible": false,
+    "sessions": 410,
+    "short": false,
+    "spy": {
+     "cagr": 23.511646,
+     "max_drawdown": -11.459523,
+     "total_return": 41.138408,
+     "volatility": 14.396449
+    },
+    "start": "2025-04-10",
+    "start_override": false,
+    "total_return": 41.726913,
+    "volatility": 10.901521
+   },
+   "status": "listed",
+   "ticker": "ENDW"
+  },
+  {
+   "aum_as_of": "2026-12-09",
+   "aum_usd_m": 55.08,
+   "aum_vs_post": 0.82209,
+   "er_gross": 0.9,
+   "er_net": null,
+   "er_note": null,
+   "inception": "2021-05-17",
+   "issuer": "Strategy Shares (adviser Rational Advisors)",
+   "leverage": "not stated as a figure",
+   "leverage_x": null,
+   "note": "Strategy and name changed on 2025-01-05 (from Gold-Hedged Bond ETF), so the stack in the post exists only from then; statistics start at 2025-01-06. The page shows a NAV return of -35.83% over the year to 2026-11-30.",
+   "post_aum": "$67M",
+   "post_aum_usd_m": 67.0,
+   "post_leverage": "~2.9x",
+   "post_stack": "~90% corp bonds + 100% gold + 100% commodities",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "https://strategysharesetfs.com/etfs/goly/"
+   ],
+   "stack": "bond component (investment-grade corporate bond ETFs) + gold and commodity exposure through total-return swaps and a Cayman subsidiary",
+   "stats": {
+    "cagr": -0.144537,
+    "corr_spy_daily": 0.306462,
+    "corr_spy_weekly": 0.215511,
+    "end": "2026-11-27",
+    "first_bar": "2021-05-18",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -47.180728,
+    "regression_eligible": false,
+    "sessions": 475,
+    "short": false,
+    "spy": {
+     "cagr": 12.410615,
+     "max_drawdown": -18.755388,
+     "total_return": 24.732889,
+     "volatility": 17.714296
+    },
+    "start": "2025-01-06",
+    "start_override": true,
+    "total_return": -0.272871,
+    "volatility": 30.145797
+   },
+   "status": "listed",
+   "ticker": "GOLY"
+  },
+  {
+   "aum_as_of": "2026-12-11",
+   "aum_usd_m": 53.77,
+   "aum_vs_post": 0.960179,
+   "er_gross": null,
+   "er_net": 0.68,
+   "er_note": "includes acquired-fund fees; 0.66% without",
+   "inception": "2022-01-03",
+   "issuer": "Evoke Advisors",
+   "leverage": "not quantified on the page",
+   "leverage_x": null,
+   "note": null,
+   "post_aum": "$56M",
+   "post_aum_usd_m": 56.0,
+   "post_leverage": "~1.7x",
+   "post_stack": "levered RPAR",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "https://rparetf.com/upar"
+   ],
+   "stack": "levered version of RPAR: the same four asset classes with leverage (Treasury and Ultra Bond futures, gold, equity index futures); no target weights on the page",
+   "stats": {
+    "cagr": -3.063813,
+    "corr_spy_daily": 0.560958,
+    "corr_spy_weekly": 0.628353,
+    "end": "2026-11-27",
+    "first_bar": "2022-01-04",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -38.993211,
+    "regression_eligible": true,
+    "sessions": 1229,
+    "short": false,
+    "spy": {
+     "cagr": 10.427744,
+     "max_drawdown": -24.471896,
+     "total_return": 62.509862,
+     "volatility": 17.576843
+    },
+    "start": "2022-01-04",
+    "start_override": false,
+    "total_return": -14.12932,
+    "volatility": 17.830011
+   },
+   "status": "listed",
+   "ticker": "UPAR"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 24.22,
+   "aum_vs_post": 0.931538,
+   "er_gross": 0.66,
+   "er_net": 0.65,
+   "er_note": "waiver of 0.01 point tied to the bitcoin ETP fee, through 2026-12-31",
+   "inception": "2025-06-18",
+   "issuer": "WisdomTree",
+   "leverage": "not stated as a figure",
+   "leverage_x": null,
+   "note": "Issuer page refused (HTTP 403). The 85% and 80% notionals of the post are not in the 497K.",
+   "post_aum": "$26M",
+   "post_aum_usd_m": 26.0,
+   "post_leverage": "~1.7x",
+   "post_stack": "~85% TIPS + ~80% commodity momentum basket + up to 10% bitcoin",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "SEC 497K of 2026-02-26: https://www.sec.gov/Archives/edgar/data/1350487/000121465926002569/wtip22626497k.htm",
+    "https://stockanalysis.com/etf/wtip/"
+   ],
+   "stack": "inflation-protected Treasuries (TIPS) + a basket of 15 to 20 commodity futures + up to 10% bitcoin (ETP and CME futures), through a Cayman subsidiary",
+   "stats": {
+    "cagr": 12.457642,
+    "corr_spy_daily": 0.158382,
+    "corr_spy_weekly": 0.301553,
+    "end": "2026-11-27",
+    "first_bar": "2025-06-18",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -18.355091,
+    "regression_eligible": false,
+    "sessions": 363,
+    "short": false,
+    "spy": {
+     "cagr": 16.029551,
+     "max_drawdown": -11.459523,
+     "total_return": 23.926062,
+     "volatility": 13.929084
+    },
+    "start": "2025-06-18",
+    "start_override": false,
+    "total_return": 18.459339,
+    "volatility": 15.541397
+   },
+   "status": "listed",
+   "ticker": "WTIP"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 9.94,
+   "aum_vs_post": 0.903636,
+   "er_gross": 0.2,
+   "er_net": 0.2,
+   "er_note": null,
+   "inception": "2026-01-22",
+   "issuer": "WisdomTree",
+   "leverage": "not stated as a figure",
+   "leverage_x": null,
+   "note": "Issuer page refused (HTTP 403). Net assets under $10 million.",
+   "post_aum": "$11M",
+   "post_aum_usd_m": 11.0,
+   "post_leverage": "1.8x",
+   "post_stack": "90% TIPS + 90% gold",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "SEC 497K of 2026-09-30: https://www.sec.gov/Archives/edgar/data/1350487/000121465926012369/gdt926497k.htm",
+    "https://stockanalysis.com/etf/gdt/"
+   ],
+   "stack": "TIPS (mostly under 5 years) + gold futures, approximately equal exposure, rebalanced quarterly (the aggregator's holdings show gold futures at 92%)",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.420578,
+    "corr_spy_weekly": 0.488047,
+    "end": "2026-11-27",
+    "first_bar": "2026-01-22",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -33.66481,
+    "regression_eligible": false,
+    "sessions": 214,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 6.536528,
+     "volatility": 15.733048
+    },
+    "start": "2026-01-22",
+    "start_override": false,
+    "total_return": -25.526821,
+    "volatility": 28.390154
+   },
+   "status": "listed",
+   "ticker": "GDT"
+  },
+  {
+   "aum_as_of": "2026-12-11",
+   "aum_usd_m": 1.708,
+   "aum_vs_post": 0.854,
+   "er_gross": 0.95,
+   "er_net": 0.95,
+   "er_note": null,
+   "inception": "2025-11-18",
+   "issuer": "First Trust",
+   "leverage": "about 2.1x (post)",
+   "leverage_x": null,
+   "note": "Net assets of $1.7 million: closure risk. The 70/70/70 weights are the post's; the page shows only the futures exposure.",
+   "post_aum": "$2M",
+   "post_aum_usd_m": 2.0,
+   "post_leverage": "2.1x",
+   "post_stack": "70% S&P 500 + 70% intermediate Treasuries + 70% gold",
+   "read_on": "2026-12-14",
+   "section": "7 Multi-asset (3+ legs)",
+   "source": [
+    "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=ESBG"
+   ],
+   "stack": "about 70% S&P 500 + 70% intermediate Treasuries + 70% gold (futures exposure on 2026-12-11: equities 66.88%, commodities 66.67%, interest rates 40.81%)",
+   "stats": {
+    "cagr": -8.183754,
+    "corr_spy_daily": 0.696398,
+    "corr_spy_weekly": 0.757095,
+    "end": "2026-11-27",
+    "first_bar": "2025-11-19",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -31.077571,
+    "regression_eligible": false,
+    "sessions": 256,
+    "short": false,
+    "spy": {
+     "cagr": 10.85482,
+     "max_drawdown": -11.459523,
+     "total_return": 11.097478,
+     "volatility": 15.071393
+    },
+    "start": "2025-11-19",
+    "start_override": false,
+    "total_return": -8.349942,
+    "volatility": 25.893948
+   },
+   "status": "listed",
+   "ticker": "ESBG"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 23.38,
+   "aum_vs_post": 0.5845,
+   "er_gross": null,
+   "er_net": 1.09,
+   "er_note": "aggregator; net or gross not labelled",
+   "inception": "2024-10-15",
+   "issuer": "Quantify Funds (STKd)",
+   "leverage": "200% (issuer)",
+   "leverage_x": 2.0,
+   "note": "Issuer page gives stack and leverage only; ER, AUM and inception from the aggregator.",
+   "post_aum": "$40M",
+   "post_aum_usd_m": 40.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% bitcoin + 100% gold",
+   "read_on": "2026-12-14",
+   "section": "8 Crypto stacks",
+   "source": [
+    "https://quantifyfunds.com/stackedbitcoingoldetf/btgd/",
+    "https://stockanalysis.com/etf/btgd/"
+   ],
+   "stack": "bitcoin strategy + gold strategy through futures and ETPs (Cayman subsidiary); 'exposure to two assets'",
+   "stats": {
+    "cagr": -9.047128,
+    "corr_spy_daily": 0.459418,
+    "corr_spy_weekly": 0.359977,
+    "end": "2026-11-27",
+    "first_bar": "2024-10-16",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -67.394726,
+    "regression_eligible": true,
+    "sessions": 530,
+    "short": false,
+    "spy": {
+     "cagr": 12.36997,
+     "max_drawdown": -18.755388,
+     "total_return": 27.954468,
+     "volatility": 17.269469
+    },
+    "start": "2024-10-16",
+    "start_override": false,
+    "total_return": -18.16228,
+    "volatility": 56.4863
+   },
+   "status": "listed",
+   "ticker": "BTGD"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 4.25,
+   "aum_vs_post": 0.607143,
+   "er_gross": 1.29,
+   "er_net": 1.14,
+   "er_note": "fee waiver through at least 2027-03-31",
+   "inception": "2026-01-20",
+   "issuer": "Quantify Funds (IncomeSTKd)",
+   "leverage": "$2 of assets per $1 invested",
+   "leverage_x": 2.0,
+   "note": null,
+   "post_aum": "$7M",
+   "post_aum_usd_m": 7.0,
+   "post_leverage": "~2.0x",
+   "post_stack": "1x bitcoin + 1x gold + options income",
+   "read_on": "2026-12-14",
+   "section": "8 Crypto stacks",
+   "source": [
+    "https://quantifyfunds.com/optionsbasedincome/isbg/",
+    "https://stockanalysis.com/etf/isbg/"
+   ],
+   "stack": "$1 of bitcoin + $1 of gold exposure through long calls, income from short calls and puts",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.549507,
+    "corr_spy_weekly": 0.38916,
+    "end": "2026-11-27",
+    "first_bar": "2026-01-21",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -70.712192,
+    "regression_eligible": false,
+    "sessions": 215,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 7.092993,
+     "volatility": 15.705129
+    },
+    "start": "2026-01-21",
+    "start_override": false,
+    "total_return": -67.534645,
+    "volatility": 76.459232
+   },
+   "status": "listed",
+   "ticker": "ISBG"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 1.17,
+   "aum_vs_post": 0.585,
+   "er_gross": 1.29,
+   "er_net": 1.19,
+   "er_note": "the page shows 1.19% but its waiver footnote says 1.14% through at least 2027-03-31",
+   "inception": "2026-01-20",
+   "issuer": "Quantify Funds (IncomeSTKd)",
+   "leverage": "$2 of assets per $1 invested",
+   "leverage_x": 2.0,
+   "note": "Net assets of $1.2 million: closure risk.",
+   "post_aum": "$2M",
+   "post_aum_usd_m": 2.0,
+   "post_leverage": "~2.0x",
+   "post_stack": "1x US stocks + 1x bitcoin + options income",
+   "read_on": "2026-12-14",
+   "section": "8 Crypto stacks",
+   "source": [
+    "https://quantifyfunds.com/optionsbasedincome/issb/",
+    "https://stockanalysis.com/etf/issb/"
+   ],
+   "stack": "$1 of large-cap US stocks + $1 of bitcoin exposure through long calls, income from short calls and puts",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.658424,
+    "corr_spy_weekly": 0.539345,
+    "end": "2026-11-27",
+    "first_bar": "2026-01-21",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -46.713163,
+    "regression_eligible": false,
+    "sessions": 215,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 7.092993,
+     "volatility": 15.705129
+    },
+    "start": "2026-01-21",
+    "start_override": false,
+    "total_return": -38.59479,
+    "volatility": 60.609654
+   },
+   "status": "listed",
+   "ticker": "ISSB"
+  },
+  {
+   "aum_as_of": "2026-12-11",
+   "aum_usd_m": 120.24,
+   "aum_vs_post": 0.791053,
+   "er_gross": 0.13,
+   "er_net": 0.13,
+   "er_note": "'total annual operating expenses' on the page, no waiver line",
+   "inception": "2025-12-08",
+   "issuer": "Simplify",
+   "leverage": "100% + 100% (page wording)",
+   "leverage_x": 2.0,
+   "note": "The page still says CTA is 'powered by Altis Partners'; the post's report of Altis leaving (2026-08-31) is not on the page and was not re-confirmed.",
+   "post_aum": "$152M",
+   "post_aum_usd_m": 152.0,
+   "post_leverage": "2.0x",
+   "post_stack": "100% US stocks + 100% CTA",
+   "read_on": "2026-12-14",
+   "section": "Watchlist: mandate or manager changed",
+   "source": [
+    "https://www.simplify.us/etfs/ctap-simplify-us-equity-plus-managed-futures-strategy-etf"
+   ],
+   "stack": "100% notional US large-cap equity + 100% notional managed futures (total-return swap on the Simplify Managed Futures Strategy ETF, CTA)",
+   "stats": {
+    "cagr": null,
+    "corr_spy_daily": 0.288791,
+    "corr_spy_weekly": 0.548648,
+    "end": "2026-11-27",
+    "first_bar": "2025-12-09",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -27.496107,
+    "regression_eligible": false,
+    "sessions": 243,
+    "short": false,
+    "spy": {
+     "cagr": null,
+     "max_drawdown": -11.459523,
+     "total_return": 7.777761,
+     "volatility": 15.219315
+    },
+    "start": "2025-12-09",
+    "start_override": false,
+    "total_return": 0.37447,
+    "volatility": 27.281532
+   },
+   "status": "watchlist",
+   "ticker": "CTAP"
+  },
+  {
+   "aum_as_of": "not shown (stockanalysis checked 2026-12-12)",
+   "aum_usd_m": 13.04,
+   "aum_vs_post": 0.931429,
+   "er_gross": null,
+   "er_net": 1.49,
+   "er_note": null,
+   "inception": "2023-12-19",
+   "issuer": "PlanRock",
+   "leverage": "not disclosed",
+   "leverage_x": null,
+   "note": "Issuer page unreachable (TLS handshake failure); the 2026-09-14 rename is not on the aggregator page.",
+   "post_aum": "$14M",
+   "post_aum_usd_m": 14.0,
+   "post_leverage": "not disclosed",
+   "post_stack": "tactical equity rotation + MF / vol-hedge alts",
+   "read_on": "2026-12-14",
+   "section": "Watchlist: mandate or manager changed",
+   "source": [
+    "https://stockanalysis.com/etf/prae/"
+   ],
+   "stack": "tactical equity rotation (value, small-cap value, equal weight ETFs) + currency, VIX and other alternatives through futures (aggregator top holdings sum to 139%); leg sizes not disclosed",
+   "stats": {
+    "cagr": 10.346293,
+    "corr_spy_daily": 0.711123,
+    "corr_spy_weekly": 0.802785,
+    "end": "2026-11-27",
+    "first_bar": "2023-12-19",
+    "last_bar": "2026-11-27",
+    "max_drawdown": -17.668627,
+    "regression_eligible": true,
+    "sessions": 737,
+    "short": false,
+    "spy": {
+     "cagr": 16.931026,
+     "max_drawdown": -18.755388,
+     "total_return": 58.395991,
+     "volatility": 16.054137
+    },
+    "start": "2023-12-19",
+    "start_override": false,
+    "total_return": 33.575588,
+    "volatility": 14.553071
+   },
+   "status": "watchlist",
+   "ticker": "PRAE"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": "WisdomTree",
+   "leverage": "1.5x (post)",
+   "leverage_x": null,
+   "note": "Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception was read. Outside the US-listed rule, so no store statistics.",
+   "post_aum": "EUR 91M",
+   "post_aum_usd_m": null,
+   "post_leverage": "1.5x",
+   "post_stack": "90% global equity + 60% govt bond futures",
+   "read_on": "2026-12-14",
+   "section": "UCITS (Europe)",
+   "source": [
+    "issuer page refused (HTTP 403)"
+   ],
+   "stack": "Global Efficient Core: 90% global equity + 60% govt bond futures",
+   "stats": null,
+   "status": "ucits",
+   "ticker": "NTSG / WGEC"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": "WisdomTree",
+   "leverage": "1.5x (post)",
+   "leverage_x": null,
+   "note": "Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception was read. Outside the US-listed rule, so no store statistics.",
+   "post_aum": "EUR 20M",
+   "post_aum_usd_m": null,
+   "post_leverage": "1.5x",
+   "post_stack": "90% US large cap + 60% Treasury futures",
+   "read_on": "2026-12-14",
+   "section": "UCITS (Europe)",
+   "source": [
+    "issuer page refused (HTTP 403)"
+   ],
+   "stack": "US Efficient Core: 90% US large cap + 60% Treasury futures",
+   "stats": null,
+   "status": "ucits",
+   "ticker": "NTSX / WTEF"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": "WisdomTree",
+   "leverage": "1.5x (post)",
+   "leverage_x": null,
+   "note": "Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception was read. Outside the US-listed rule, so no store statistics.",
+   "post_aum": "EUR 8M",
+   "post_aum_usd_m": null,
+   "post_leverage": "1.5x",
+   "post_stack": "90% Eurozone equity + 60% bond futures",
+   "read_on": "2026-12-14",
+   "section": "UCITS (Europe)",
+   "source": [
+    "issuer page refused (HTTP 403)"
+   ],
+   "stack": "Eurozone Efficient Core: 90% Eurozone equity + 60% bond futures",
+   "stats": null,
+   "status": "ucits",
+   "ticker": "NTSZ / WEEC"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": "Man Group",
+   "leverage": "2.0x (post)",
+   "leverage_x": null,
+   "note": "Not verified today: the issuer pages refused (HTTP 403) and the aggregator has no page for these lines. The row repeats the post; no ER, AUM or inception was read. Outside the US-listed rule, so no store statistics.",
+   "post_aum": "n/a",
+   "post_aum_usd_m": null,
+   "post_leverage": "2.0x",
+   "post_stack": "UCITS version of MATE",
+   "read_on": "2026-12-14",
+   "section": "UCITS (Europe)",
+   "source": [
+    "issuer page refused (HTTP 403)"
+   ],
+   "stack": "Man UCITS twin of MATE (comments [9] and [14]: the equity leg is MSCI World, not the S&P 500)",
+   "stats": null,
+   "status": "ucits",
+   "ticker": "MAET"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": null,
+   "leverage": null,
+   "leverage_x": null,
+   "note": "Already closed before the post of 2026-11-13 (closed April 2026 (Volatility Shares), per the post); not in the store; no due diligence.",
+   "post_aum": null,
+   "post_aum_usd_m": null,
+   "post_leverage": null,
+   "post_stack": null,
+   "read_on": "2026-12-14",
+   "section": "Closed",
+   "source": [
+    "post, not re-read"
+   ],
+   "stack": null,
+   "stats": null,
+   "status": "closed",
+   "ticker": "OOSB"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": null,
+   "leverage": null,
+   "leverage_x": null,
+   "note": "Already closed before the post of 2026-11-13 (closed April 2026 (Volatility Shares), per the post); not in the store; no due diligence.",
+   "post_aum": null,
+   "post_aum_usd_m": null,
+   "post_leverage": null,
+   "post_stack": null,
+   "read_on": "2026-12-14",
+   "section": "Closed",
+   "source": [
+    "post, not re-read"
+   ],
+   "stack": null,
+   "stats": null,
+   "status": "closed",
+   "ticker": "OOQB"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": null,
+   "leverage": null,
+   "leverage_x": null,
+   "note": "Already closed before the post of 2026-11-13 (closed March 2026, per the post); not in the store; no due diligence.",
+   "post_aum": null,
+   "post_aum_usd_m": null,
+   "post_leverage": null,
+   "post_stack": null,
+   "read_on": "2026-12-14",
+   "section": "Closed",
+   "source": [
+    "post, not re-read"
+   ],
+   "stack": null,
+   "stats": null,
+   "status": "closed",
+   "ticker": "LQPE"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": null,
+   "leverage": null,
+   "leverage_x": null,
+   "note": "Already closed before the post of 2026-11-13 (USCF oil + bitcoin, closed November 2026, per the post); not in the store; no due diligence.",
+   "post_aum": null,
+   "post_aum_usd_m": null,
+   "post_leverage": null,
+   "post_stack": null,
+   "read_on": "2026-12-14",
+   "section": "Closed",
+   "source": [
+    "post, not re-read"
+   ],
+   "stack": null,
+   "stats": null,
+   "status": "closed",
+   "ticker": "WTIB"
+  },
+  {
+   "aum_as_of": null,
+   "aum_usd_m": null,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": null,
+   "er_note": null,
+   "inception": null,
+   "issuer": "Return Stacked (Tidal Trust II)",
+   "leverage": "2.0x (post)",
+   "leverage_x": null,
+   "note": "Not launched on 2026-12-14: the issuer site does not list it, EDGAR shows only the 485APOS of 2026-10-02, and Yahoo has no data. The 75-day effectiveness of the 485APOS falls on about 2026-12-16. Re-check at the next update.",
+   "post_aum": "filed",
+   "post_aum_usd_m": null,
+   "post_leverage": "2.0x",
+   "post_stack": "100% gold + 100% MF",
+   "read_on": "2026-12-14",
+   "section": "Filed, not launched",
+   "source": [
+    "SEC EDGAR: 485APOS of 2026-10-02, no 485BPOS through 2026-12-14",
+    "https://www.returnstackedetfs.com/ (not listed)"
+   ],
+   "stack": "100% gold + 100% managed futures (per the post and comment [2])",
+   "stats": null,
+   "status": "filed",
+   "ticker": "RSGT"
+  },
+  {
+   "aum_as_of": "2026-12-11",
+   "aum_usd_m": 41.68,
+   "aum_vs_post": null,
+   "er_gross": null,
+   "er_net": 0.85,
+   "er_note": null,
+   "inception": "2026-11-17",
+   "issuer": "BlackRock (iShares)",
+   "leverage": "not stated",
+   "leverage_x": null,
+   "note": "Launched after the post. Excluded by the rule: the issuer discloses no total notional or leverage above 100% ('not disclosed' is out). Not in the store.",
+   "post_aum": null,
+   "post_aum_usd_m": null,
+   "post_leverage": null,
+   "post_stack": "filed (macro overlay)",
+   "read_on": "2026-12-14",
+   "section": "Filed, not launched",
+   "source": [
+    "https://www.ishares.com/us/products/354518/ishares-macro-alphabeta-active-etf",
+    "SEC 497K of 2026-10-20 (accession 0001193125-26-426804)"
+   ],
+   "stack": "US large-cap equity + a macro allocation (global stocks, bonds, currencies, commodities; swaps and a Cayman subsidiary); leg sizes not stated",
+   "stats": null,
+   "status": "excluded",
+   "ticker": "GMIX"
+  }
+ ],
+ "counts": {
+  "cagr_available": 22,
+  "closed": 4,
+  "excluded": 1,
+  "filed": 1,
+  "listed": 36,
+  "new_in_rule": 0,
+  "regression_eligible": 14,
+  "short": 4,
+  "ucits": 4,
+  "watchlist": 2,
+  "with_stats": 38
+ },
+ "last_session": "2026-11-27",
+ "parity": {
+  "cells": {
+   "GDE": {
+    "cagr": {
+     "diff": 0.259959,
+     "post": 32.5,
+     "store": 32.759959,
+     "within": true
+    },
+    "end": "2026-11-13",
+    "max_drawdown": {
+     "diff": 0.238624,
+     "post": -22.9,
+     "store": -22.661376,
+     "within": true
+    },
+    "start": "2024-05-29"
+   },
+   "NTSX": {
+    "cagr": {
+     "diff": 0.063275,
+     "post": 15.1,
+     "store": 15.163275,
+     "within": true
+    },
+    "end": "2026-11-13",
+    "max_drawdown": {
+     "diff": -0.032918,
+     "post": -16.8,
+     "store": -16.832918,
+     "within": true
+    },
+    "start": "2024-05-29"
+   },
+   "RSSB": {
+    "cagr": {
+     "diff": 1.204637,
+     "post": 14.9,
+     "store": 16.104637,
+     "within": false
+    },
+    "end": "2026-11-13",
+    "max_drawdown": {
+     "diff": -0.110436,
+     "post": -16.1,
+     "store": -16.210436,
+     "within": true
+    },
+    "start": "2024-05-29"
+   },
+   "RSST": {
+    "cagr": {
+     "diff": 0.32502,
+     "post": 15.0,
+     "store": 15.32502,
+     "within": true
+    },
+    "end": "2026-11-13",
+    "max_drawdown": {
+     "diff": 0.001081,
+     "post": -30.8,
+     "store": -30.798919,
+     "within": true
+    },
+    "start": "2024-05-29"
+   },
+   "RSSY": {
+    "cagr": {
+     "diff": 0.261387,
+     "post": 10.3,
+     "store": 10.561387,
+     "within": true
+    },
+    "end": "2026-11-13",
+    "max_drawdown": {
+     "diff": 0.014483,
+     "post": -29.6,
+     "store": -29.585517,
+     "within": true
+    },
+    "start": "2024-05-29"
+   },
+   "SPY": {
+    "cagr": {
+     "diff": 0.263137,
+     "post": 16.9,
+     "store": 17.163137,
+     "within": true
+    },
+    "end": "2026-11-13",
+    "max_drawdown": {
+     "diff": 0.044612,
+     "post": -18.8,
+     "store": -18.755388,
+     "within": true
+    },
+    "start": "2024-05-29"
+   }
+  },
+  "cells_total": 14,
+  "cells_within": 13,
+  "episode": {
+   "RSST": {
+    "check": {
+     "diff": 0.038035,
+     "post": -29.0,
+     "store": -28.961965,
+     "within": true
+    },
+    "post": -29.0,
+    "return": -28.961965
+   },
+   "SPY": {
+    "check": {
+     "diff": 0.044612,
+     "post": -18.8,
+     "store": -18.755388,
+     "within": true
+    },
+    "post": -18.8,
+    "return": -18.755388
+   }
+  }
+ },
+ "regressions": {
+  "BTGD": {
+   "alpha_pct_per_period": -1.061301,
+   "alpha_t": -4.894738,
+   "betas": {
+    "BTC-USD": {
+     "beta": 1.011088,
+     "ci": [
+      0.978833,
+      1.043344
+     ],
+     "t": 65.188112
+    },
+    "GLD": {
+     "beta": 0.99593,
+     "ci": [
+      0.927774,
+      1.064087
+     ],
+     "t": 30.388208
+    }
+   },
+   "effective_leverage": 2.007019,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "BTC-USD",
+    "GLD"
+   ],
+   "n_obs": 24,
+   "r2": 0.996018,
+   "start": "2024-10-16"
+  },
+  "GDE": {
+   "alpha_pct_per_period": -0.029331,
+   "alpha_t": -0.216621,
+   "betas": {
+    "GLD": {
+     "beta": 0.873364,
+     "ci": [
+      0.821652,
+      0.925077
+     ],
+     "t": 33.889755
+    },
+    "SPY": {
+     "beta": 0.88116,
+     "ci": [
+      0.820948,
+      0.941373
+     ],
+     "t": 29.365604
+    }
+   },
+   "effective_leverage": 1.754525,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "SPY",
+    "GLD"
+   ],
+   "n_obs": 55,
+   "r2": 0.978866,
+   "start": "2022-03-17"
+  },
+  "GDMN": {
+   "alpha_pct_per_period": -0.022496,
+   "alpha_t": -0.136766,
+   "betas": {
+    "GDX": {
+     "beta": 0.903115,
+     "ci": [
+      0.844142,
+      0.962089
+     ],
+     "t": 30.689796
+    },
+    "GLD": {
+     "beta": 0.883991,
+     "ci": [
+      0.754391,
+      1.013591
+     ],
+     "t": 13.669469
+    }
+   },
+   "effective_leverage": 1.787106,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "GDX",
+    "GLD"
+   ],
+   "n_obs": 58,
+   "r2": 0.992991,
+   "start": "2021-12-16"
+  },
+  "NTSE": {
+   "alpha_pct_per_period": 0.139296,
+   "alpha_t": 1.721691,
+   "betas": {
+    "EEM": {
+     "beta": 1.011418,
+     "ci": [
+      0.976037,
+      1.046799
+     ],
+     "t": 57.143742
+    },
+    "IEF": {
+     "beta": 0.428658,
+     "ci": [
+      0.345263,
+      0.512053
+     ],
+     "t": 10.2749
+    }
+   },
+   "effective_leverage": 1.440077,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "EEM",
+    "IEF"
+   ],
+   "n_obs": 65,
+   "r2": 0.987929,
+   "start": "2021-05-20"
+  },
+  "NTSI": {
+   "alpha_pct_per_period": 0.008458,
+   "alpha_t": 0.088305,
+   "betas": {
+    "IEF": {
+     "beta": 0.497592,
+     "ci": [
+      0.386528,
+      0.608656
+     ],
+     "t": 8.955868
+    },
+    "SPDW": {
+     "beta": 0.843899,
+     "ci": [
+      0.790643,
+      0.897154
+     ],
+     "t": 31.676056
+    }
+   },
+   "effective_leverage": 1.341491,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "SPDW",
+    "IEF"
+   ],
+   "n_obs": 65,
+   "r2": 0.976037,
+   "start": "2021-05-20"
+  },
+  "NTSX": {
+   "alpha_pct_per_period": -0.021705,
+   "alpha_t": -0.509226,
+   "betas": {
+    "IEF": {
+     "beta": 0.471066,
+     "ci": [
+      0.429651,
+      0.512481
+     ],
+     "t": 22.580922
+    },
+    "SPY": {
+     "beta": 0.905793,
+     "ci": [
+      0.888163,
+      0.923423
+     ],
+     "t": 102.000391
+    }
+   },
+   "effective_leverage": 1.376859,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "SPY",
+    "IEF"
+   ],
+   "n_obs": 98,
+   "r2": 0.992344,
+   "start": "2018-08-02"
+  },
+  "PRAE": {
+   "alpha_pct_per_period": -0.664803,
+   "alpha_t": -2.1629,
+   "betas": {
+    "DBMF": {
+     "beta": 0.59858,
+     "ci": [
+      0.384972,
+      0.812187
+     ],
+     "t": 5.715206
+    },
+    "SPY": {
+     "beta": 0.786925,
+     "ci": [
+      0.606797,
+      0.967053
+     ],
+     "t": 8.910017
+    }
+   },
+   "effective_leverage": 1.385504,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "SPY",
+    "DBMF"
+   ],
+   "n_obs": 34,
+   "r2": 0.824036,
+   "start": "2023-12-19"
+  },
+  "RPAR": {
+   "alpha_pct_per_period": -0.20256,
+   "alpha_t": -2.67914,
+   "betas": {
+    "GLD": {
+     "beta": 0.145921,
+     "ci": [
+      0.114696,
+      0.177145
+     ],
+     "t": 9.307632
+    },
+    "PDBC": {
+     "beta": 0.07147,
+     "ci": [
+      0.040085,
+      0.102855
+     ],
+     "t": 4.535484
+    },
+    "SCHP": {
+     "beta": 0.508725,
+     "ci": [
+      0.351546,
+      0.665903
+     ],
+     "t": 6.446257
+    },
+    "TLT": {
+     "beta": 0.364416,
+     "ci": [
+      0.308353,
+      0.42048
+     ],
+     "t": 12.946066
+    },
+    "VT": {
+     "beta": 0.382591,
+     "ci": [
+      0.340606,
+      0.424576
+     ],
+     "t": 18.149313
+    }
+   },
+   "effective_leverage": 1.473122,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "VT",
+    "TLT",
+    "SCHP",
+    "PDBC",
+    "GLD"
+   ],
+   "n_obs": 82,
+   "r2": 0.97403,
+   "start": "2019-12-13"
+  },
+  "RSBT": {
+   "alpha_pct_per_period": -0.506347,
+   "alpha_t": -1.906653,
+   "betas": {
+    "BND": {
+     "beta": 0.900813,
+     "ci": [
+      0.547796,
+      1.253829
+     ],
+     "t": 5.153379
+    },
+    "DBMF": {
+     "beta": 0.928206,
+     "ci": [
+      0.74643,
+      1.109981
+     ],
+     "t": 10.312451
+    }
+   },
+   "effective_leverage": 1.829018,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "BND",
+    "DBMF"
+   ],
+   "n_obs": 44,
+   "r2": 0.730899,
+   "start": "2023-02-08"
+  },
+  "RSBY": {
+   "alpha_pct_per_period": -0.194849,
+   "alpha_t": -0.267749,
+   "betas": {
+    "BND": {
+     "beta": 1.050173,
+     "ci": [
+      -0.118402,
+      2.218749
+     ],
+     "t": 1.85478
+    }
+   },
+   "effective_leverage": 1.050173,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "BND"
+   ],
+   "n_obs": 26,
+   "r2": 0.125371,
+   "start": "2024-08-21"
+  },
+  "RSSB": {
+   "alpha_pct_per_period": -0.082173,
+   "alpha_t": -0.557484,
+   "betas": {
+    "GOVT": {
+     "beta": 0.867153,
+     "ci": [
+      0.644259,
+      1.090046
+     ],
+     "t": 7.934604
+    },
+    "VT": {
+     "beta": 1.091433,
+     "ci": [
+      0.997785,
+      1.185081
+     ],
+     "t": 23.769852
+    }
+   },
+   "effective_leverage": 1.958586,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "VT",
+    "GOVT"
+   ],
+   "n_obs": 34,
+   "r2": 0.961688,
+   "start": "2023-12-05"
+  },
+  "RSST": {
+   "alpha_pct_per_period": -0.515775,
+   "alpha_t": -1.658103,
+   "betas": {
+    "DBMF": {
+     "beta": 0.85992,
+     "ci": [
+      0.661409,
+      1.058431
+     ],
+     "t": 8.803375
+    },
+    "SPY": {
+     "beta": 1.078945,
+     "ci": [
+      0.911634,
+      1.246256
+     ],
+     "t": 13.105409
+    }
+   },
+   "effective_leverage": 1.938864,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "SPY",
+    "DBMF"
+   ],
+   "n_obs": 37,
+   "r2": 0.886436,
+   "start": "2023-09-06"
+  },
+  "RSSY": {
+   "alpha_pct_per_period": -0.198459,
+   "alpha_t": -0.290648,
+   "betas": {
+    "SPY": {
+     "beta": 0.919959,
+     "ci": [
+      0.517034,
+      1.322884
+     ],
+     "t": 4.684742
+    }
+   },
+   "effective_leverage": 0.919959,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "SPY"
+   ],
+   "n_obs": 29,
+   "r2": 0.448381,
+   "start": "2024-05-29"
+  },
+  "UPAR": {
+   "alpha_pct_per_period": -0.296625,
+   "alpha_t": -1.880325,
+   "betas": {
+    "GLD": {
+     "beta": 0.202265,
+     "ci": [
+      0.143585,
+      0.260945
+     ],
+     "t": 6.919944
+    },
+    "PDBC": {
+     "beta": 0.097543,
+     "ci": [
+      0.034269,
+      0.160817
+     ],
+     "t": 3.094886
+    },
+    "SCHP": {
+     "beta": 0.59754,
+     "ci": [
+      0.305527,
+      0.889552
+     ],
+     "t": 4.108084
+    },
+    "TLT": {
+     "beta": 0.528668,
+     "ci": [
+      0.41231,
+      0.645026
+     ],
+     "t": 9.121377
+    },
+    "VT": {
+     "beta": 0.547241,
+     "ci": [
+      0.452543,
+      0.641938
+     ],
+     "t": 11.601481
+    }
+   },
+   "effective_leverage": 1.973257,
+   "end": "2026-11-27",
+   "frequency": "MONTHLY",
+   "legs": [
+    "VT",
+    "TLT",
+    "SCHP",
+    "PDBC",
+    "GLD"
+   ],
+   "n_obs": 57,
+   "r2": 0.968759,
+   "start": "2022-01-04"
+  }
+ },
+ "robustness": {
+  "a_daily": {
+   "BTGD": {
+    "alpha_pct_per_period": -0.045095,
+    "alpha_t": -0.904598,
+    "betas": {
+     "BTC-USD": {
+      "beta": 0.946198,
+      "ci": [
+       0.909801,
+       0.982594
+      ],
+      "t": 51.070177
+     },
+     "GLD": {
+      "beta": 1.041057,
+      "ci": [
+       0.97687,
+       1.105244
+      ],
+      "t": 31.861884
+     }
+    },
+    "effective_leverage": 1.987255,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "BTC-USD",
+     "GLD"
+    ],
+    "n_obs": 530,
+    "r2": 0.896495,
+    "start": "2024-10-16"
+   },
+   "GDE": {
+    "alpha_pct_per_period": 0.001399,
+    "alpha_t": 0.081404,
+    "betas": {
+     "GLD": {
+      "beta": 0.894947,
+      "ci": [
+       0.867134,
+       0.922759
+      ],
+      "t": 63.131684
+     },
+     "SPY": {
+      "beta": 0.868871,
+      "ci": [
+       0.837275,
+       0.900466
+      ],
+      "t": 53.954316
+     }
+    },
+    "effective_leverage": 1.763817,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "SPY",
+     "GLD"
+    ],
+    "n_obs": 1179,
+    "r2": 0.881241,
+    "start": "2022-03-17"
+   },
+   "GDMN": {
+    "alpha_pct_per_period": 0.000708,
+    "alpha_t": 0.055577,
+    "betas": {
+     "GDX": {
+      "beta": 0.838143,
+      "ci": [
+       0.820213,
+       0.856072
+      ],
+      "t": 91.710371
+     },
+     "GLD": {
+      "beta": 0.964649,
+      "ci": [
+       0.928553,
+       1.000745
+      ],
+      "t": 52.43009
+     }
+    },
+    "effective_leverage": 1.802791,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "GDX",
+     "GLD"
+    ],
+    "n_obs": 1241,
+    "r2": 0.979829,
+    "start": "2021-12-16"
+   },
+   "NTSE": {
+    "alpha_pct_per_period": 0.00572,
+    "alpha_t": 1.075785,
+    "betas": {
+     "EEM": {
+      "beta": 0.969479,
+      "ci": [
+       0.961323,
+       0.977635
+      ],
+      "t": 233.169225
+     },
+     "IEF": {
+      "beta": 0.47644,
+      "ci": [
+       0.454352,
+       0.498528
+      ],
+      "t": 42.314013
+     }
+    },
+    "effective_leverage": 1.445919,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "EEM",
+     "IEF"
+    ],
+    "n_obs": 1387,
+    "r2": 0.976832,
+    "start": "2021-05-20"
+   },
+   "NTSI": {
+    "alpha_pct_per_period": -9.1e-05,
+    "alpha_t": -0.016486,
+    "betas": {
+     "IEF": {
+      "beta": 0.476076,
+      "ci": [
+       0.452891,
+       0.499262
+      ],
+      "t": 40.279855
+     },
+     "SPDW": {
+      "beta": 0.85815,
+      "ci": [
+       0.847683,
+       0.868618
+      ],
+      "t": 160.824016
+     }
+    },
+    "effective_leverage": 1.334226,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "SPDW",
+     "IEF"
+    ],
+    "n_obs": 1387,
+    "r2": 0.956478,
+    "start": "2021-05-20"
+   },
+   "NTSX": {
+    "alpha_pct_per_period": -0.000789,
+    "alpha_t": -0.097022,
+    "betas": {
+     "IEF": {
+      "beta": 0.465044,
+      "ci": [
+       0.4288,
+       0.501288
+      ],
+      "t": 25.162704
+     },
+     "SPY": {
+      "beta": 0.892343,
+      "ci": [
+       0.879191,
+       0.905494
+      ],
+      "t": 133.062328
+     }
+    },
+    "effective_leverage": 1.357387,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "SPY",
+     "IEF"
+    ],
+    "n_obs": 2091,
+    "r2": 0.895315,
+    "start": "2018-08-02"
+   },
+   "PRAE": {
+    "alpha_pct_per_period": -0.015996,
+    "alpha_t": -0.815925,
+    "betas": {
+     "DBMF": {
+      "beta": 0.557657,
+      "ci": [
+       0.49905,
+       0.616264
+      ],
+      "t": 18.680165
+     },
+     "SPY": {
+      "beta": 0.508065,
+      "ci": [
+       0.467422,
+       0.548709
+      ],
+      "t": 24.541097
+     }
+    },
+    "effective_leverage": 1.065722,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "SPY",
+     "DBMF"
+    ],
+    "n_obs": 737,
+    "r2": 0.664959,
+    "start": "2023-12-19"
+   },
+   "RPAR": {
+    "alpha_pct_per_period": -0.010394,
+    "alpha_t": -1.730699,
+    "betas": {
+     "GLD": {
+      "beta": 0.1381,
+      "ci": [
+       0.127162,
+       0.149038
+      ],
+      "t": 24.763132
+     },
+     "PDBC": {
+      "beta": 0.045687,
+      "ci": [
+       0.034822,
+       0.056551
+      ],
+      "t": 8.247761
+     },
+     "SCHP": {
+      "beta": 0.550031,
+      "ci": [
+       0.50256,
+       0.597502
+      ],
+      "t": 22.725267
+     },
+     "TLT": {
+      "beta": 0.306937,
+      "ci": [
+       0.288844,
+       0.325029
+      ],
+      "t": 33.273677
+     },
+     "VT": {
+      "beta": 0.363335,
+      "ci": [
+       0.352779,
+       0.37389
+      ],
+      "t": 67.509592
+     }
+    },
+    "effective_leverage": 1.404089,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "VT",
+     "TLT",
+     "SCHP",
+     "PDBC",
+     "GLD"
+    ],
+    "n_obs": 1747,
+    "r2": 0.900121,
+    "start": "2019-12-13"
+   },
+   "RSBT": {
+    "alpha_pct_per_period": -0.019875,
+    "alpha_t": -1.00737,
+    "betas": {
+     "BND": {
+      "beta": 1.06815,
+      "ci": [
+       0.945966,
+       1.190335
+      ],
+      "t": 17.156006
+     },
+     "DBMF": {
+      "beta": 0.851619,
+      "ci": [
+       0.79281,
+       0.910427
+      ],
+      "t": 28.418786
+     }
+    },
+    "effective_leverage": 1.919769,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "BND",
+     "DBMF"
+    ],
+    "n_obs": 954,
+    "r2": 0.473499,
+    "start": "2023-02-08"
+   },
+   "RSBY": {
+    "alpha_pct_per_period": -0.013429,
+    "alpha_t": -0.423737,
+    "betas": {
+     "BND": {
+      "beta": 1.150308,
+      "ci": [
+       0.927435,
+       1.373181
+      ],
+      "t": 10.137551
+     }
+    },
+    "effective_leverage": 1.150308,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "BND"
+    ],
+    "n_obs": 569,
+    "r2": 0.153441,
+    "start": "2024-08-21"
+   },
+   "RSSB": {
+    "alpha_pct_per_period": 0.001303,
+    "alpha_t": 0.105005,
+    "betas": {
+     "GOVT": {
+      "beta": 0.94784,
+      "ci": [
+       0.869146,
+       1.026535
+      ],
+      "t": 23.645357
+     },
+     "VT": {
+      "beta": 0.994577,
+      "ci": [
+       0.968948,
+       1.020207
+      ],
+      "t": 76.181187
+     }
+    },
+    "effective_leverage": 1.942418,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "VT",
+     "GOVT"
+    ],
+    "n_obs": 747,
+    "r2": 0.901448,
+    "start": "2023-12-05"
+   },
+   "RSST": {
+    "alpha_pct_per_period": -0.020883,
+    "alpha_t": -1.044073,
+    "betas": {
+     "DBMF": {
+      "beta": 0.843101,
+      "ci": [
+       0.784293,
+       0.901908
+      ],
+      "t": 28.141517
+     },
+     "SPY": {
+      "beta": 1.110408,
+      "ci": [
+       1.068876,
+       1.15194
+      ],
+      "t": 52.480578
+     }
+    },
+    "effective_leverage": 1.953509,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "SPY",
+     "DBMF"
+    ],
+    "n_obs": 810,
+    "r2": 0.858857,
+    "start": "2023-09-06"
+   },
+   "RSSY": {
+    "alpha_pct_per_period": -0.009959,
+    "alpha_t": -0.343283,
+    "betas": {
+     "SPY": {
+      "beta": 0.796177,
+      "ci": [
+       0.742222,
+       0.850133
+      ],
+      "t": 28.977562
+     }
+    },
+    "effective_leverage": 0.796177,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "SPY"
+    ],
+    "n_obs": 627,
+    "r2": 0.573291,
+    "start": "2024-05-29"
+   },
+   "UPAR": {
+    "alpha_pct_per_period": -0.015518,
+    "alpha_t": -1.164368,
+    "betas": {
+     "GLD": {
+      "beta": 0.180014,
+      "ci": [
+       0.156468,
+       0.203561
+      ],
+      "t": 14.998735
+     },
+     "PDBC": {
+      "beta": 0.081808,
+      "ci": [
+       0.057905,
+       0.10571
+      ],
+      "t": 6.714834
+     },
+     "SCHP": {
+      "beta": 0.523869,
+      "ci": [
+       0.41119,
+       0.636549
+      ],
+      "t": 9.121289
+     },
+     "TLT": {
+      "beta": 0.502026,
+      "ci": [
+       0.458092,
+       0.54596
+      ],
+      "t": 22.418315
+     },
+     "VT": {
+      "beta": 0.507011,
+      "ci": [
+       0.48085,
+       0.533172
+      ],
+      "t": 38.022767
+     }
+    },
+    "effective_leverage": 1.794728,
+    "end": "2026-11-27",
+    "frequency": "DAILY",
+    "legs": [
+     "VT",
+     "TLT",
+     "SCHP",
+     "PDBC",
+     "GLD"
+    ],
+    "n_obs": 1229,
+    "r2": 0.828445,
+    "start": "2022-01-04"
+   }
+  },
+  "b_kmlm": {
+   "PRAE": {
+    "alpha_pct_per_period": -0.395206,
+    "alpha_t": -0.925858,
+    "betas": {
+     "KMLM": {
+      "beta": 0.156585,
+      "ci": [
+       -0.136268,
+       0.449437
+      ],
+      "t": 1.090502
+     },
+     "SPY": {
+      "beta": 0.931215,
+      "ci": [
+       0.681925,
+       1.180505
+      ],
+      "t": 7.618536
+     }
+    },
+    "effective_leverage": 1.0878,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPY",
+     "KMLM"
+    ],
+    "n_obs": 34,
+    "r2": 0.65198,
+    "start": "2023-12-19"
+   },
+   "RSBT": {
+    "alpha_pct_per_period": -0.122023,
+    "alpha_t": -0.264047,
+    "betas": {
+     "BND": {
+      "beta": 0.847291,
+      "ci": [
+       0.164057,
+       1.530524
+      ],
+      "t": 2.504469
+     },
+     "KMLM": {
+      "beta": 0.486164,
+      "ci": [
+       0.128843,
+       0.843485
+      ],
+      "t": 2.747749
+     }
+    },
+    "effective_leverage": 1.333455,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "BND",
+     "KMLM"
+    ],
+    "n_obs": 44,
+    "r2": 0.183295,
+    "start": "2023-02-08"
+   },
+   "RSST": {
+    "alpha_pct_per_period": -0.224905,
+    "alpha_t": -0.495537,
+    "betas": {
+     "KMLM": {
+      "beta": 0.60992,
+      "ci": [
+       0.315826,
+       0.904015
+      ],
+      "t": 4.214659
+     },
+     "SPY": {
+      "beta": 1.275497,
+      "ci": [
+       1.020094,
+       1.530899
+      ],
+      "t": 10.149151
+     }
+    },
+    "effective_leverage": 1.885417,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPY",
+     "KMLM"
+    ],
+    "n_obs": 37,
+    "r2": 0.755382,
+    "start": "2023-09-06"
+   }
+  },
+  "c_last24m": {
+   "BTGD": {
+    "alpha_pct_per_period": -0.954938,
+    "alpha_t": -4.643071,
+    "betas": {
+     "BTC-USD": {
+      "beta": 1.03332,
+      "ci": [
+       0.996677,
+       1.069962
+      ],
+      "t": 58.824066
+     },
+     "GLD": {
+      "beta": 0.982423,
+      "ci": [
+       0.918117,
+       1.04673
+      ],
+      "t": 31.867708
+     }
+    },
+    "effective_leverage": 2.015743,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "BTC-USD",
+     "GLD"
+    ],
+    "n_obs": 23,
+    "r2": 0.996065,
+    "start": "2024-11-27"
+   },
+   "GDE": {
+    "alpha_pct_per_period": -0.008411,
+    "alpha_t": -0.082807,
+    "betas": {
+     "GLD": {
+      "beta": 0.862552,
+      "ci": [
+       0.831356,
+       0.893748
+      ],
+      "t": 57.675858
+     },
+     "SPY": {
+      "beta": 0.893713,
+      "ci": [
+       0.835799,
+       0.951627
+      ],
+      "t": 32.189797
+     }
+    },
+    "effective_leverage": 1.756265,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPY",
+     "GLD"
+    ],
+    "n_obs": 23,
+    "r2": 0.995921,
+    "start": "2024-11-27"
+   },
+   "GDMN": {
+    "alpha_pct_per_period": 0.053037,
+    "alpha_t": 0.132466,
+    "betas": {
+     "GDX": {
+      "beta": 0.951881,
+      "ci": [
+       0.824188,
+       1.079573
+      ],
+      "t": 15.549718
+     },
+     "GLD": {
+      "beta": 0.77658,
+      "ci": [
+       0.514691,
+       1.038469
+      ],
+      "t": 6.185501
+     }
+    },
+    "effective_leverage": 1.72846,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "GDX",
+     "GLD"
+    ],
+    "n_obs": 23,
+    "r2": 0.990297,
+    "start": "2024-11-27"
+   },
+   "NTSE": {
+    "alpha_pct_per_period": 0.181483,
+    "alpha_t": 1.023586,
+    "betas": {
+     "EEM": {
+      "beta": 1.030188,
+      "ci": [
+       0.960928,
+       1.099449
+      ],
+      "t": 31.026903
+     },
+     "IEF": {
+      "beta": 0.467134,
+      "ci": [
+       0.24266,
+       0.691608
+      ],
+      "t": 4.34093
+     }
+    },
+    "effective_leverage": 1.497322,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "EEM",
+     "IEF"
+    ],
+    "n_obs": 23,
+    "r2": 0.981481,
+    "start": "2024-11-27"
+   },
+   "NTSI": {
+    "alpha_pct_per_period": 0.078577,
+    "alpha_t": 0.354295,
+    "betas": {
+     "IEF": {
+      "beta": 0.577143,
+      "ci": [
+       0.283433,
+       0.870854
+      ],
+      "t": 4.09893
+     },
+     "SPDW": {
+      "beta": 0.725337,
+      "ci": [
+       0.596588,
+       0.854085
+      ],
+      "t": 11.751775
+     }
+    },
+    "effective_leverage": 1.30248,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPDW",
+     "IEF"
+    ],
+    "n_obs": 23,
+    "r2": 0.926921,
+    "start": "2024-11-27"
+   },
+   "NTSX": {
+    "alpha_pct_per_period": -0.02048,
+    "alpha_t": -0.327449,
+    "betas": {
+     "IEF": {
+      "beta": 0.505219,
+      "ci": [
+       0.425552,
+       0.584886
+      ],
+      "t": 13.228476
+     },
+     "SPY": {
+      "beta": 0.928132,
+      "ci": [
+       0.892161,
+       0.964103
+      ],
+      "t": 53.822637
+     }
+    },
+    "effective_leverage": 1.433351,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPY",
+     "IEF"
+    ],
+    "n_obs": 23,
+    "r2": 0.993754,
+    "start": "2024-11-27"
+   },
+   "PRAE": {
+    "alpha_pct_per_period": -0.796116,
+    "alpha_t": -2.501706,
+    "betas": {
+     "DBMF": {
+      "beta": 0.876746,
+      "ci": [
+       0.62134,
+       1.132152
+      ],
+      "t": 7.160608
+     },
+     "SPY": {
+      "beta": 0.650058,
+      "ci": [
+       0.461885,
+       0.838231
+      ],
+      "t": 7.206105
+     }
+    },
+    "effective_leverage": 1.526804,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPY",
+     "DBMF"
+    ],
+    "n_obs": 23,
+    "r2": 0.887915,
+    "start": "2024-11-27"
+   },
+   "RPAR": {
+    "alpha_pct_per_period": -0.116699,
+    "alpha_t": -0.793998,
+    "betas": {
+     "GLD": {
+      "beta": 0.177834,
+      "ci": [
+       0.131671,
+       0.223996
+      ],
+      "t": 8.127697
+     },
+     "PDBC": {
+      "beta": 0.065796,
+      "ci": [
+       0.013917,
+       0.117676
+      ],
+      "t": 2.675769
+     },
+     "SCHP": {
+      "beta": 0.228656,
+      "ci": [
+       -0.220464,
+       0.677775
+      ],
+      "t": 1.074149
+     },
+     "TLT": {
+      "beta": 0.543951,
+      "ci": [
+       0.382553,
+       0.70535
+      ],
+      "t": 7.110603
+     },
+     "VT": {
+      "beta": 0.332305,
+      "ci": [
+       0.241592,
+       0.423018
+      ],
+      "t": 7.728789
+     }
+    },
+    "effective_leverage": 1.348542,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "VT",
+     "TLT",
+     "SCHP",
+     "PDBC",
+     "GLD"
+    ],
+    "n_obs": 23,
+    "r2": 0.971435,
+    "start": "2024-11-27"
+   },
+   "RSBT": {
+    "alpha_pct_per_period": -0.348902,
+    "alpha_t": -0.787214,
+    "betas": {
+     "BND": {
+      "beta": 0.470371,
+      "ci": [
+       -0.262937,
+       1.203679
+      ],
+      "t": 1.338014
+     },
+     "DBMF": {
+      "beta": 0.906899,
+      "ci": [
+       0.567948,
+       1.245849
+      ],
+      "t": 5.581218
+     }
+    },
+    "effective_leverage": 1.377269,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "BND",
+     "DBMF"
+    ],
+    "n_obs": 23,
+    "r2": 0.655063,
+    "start": "2024-11-27"
+   },
+   "RSBY": {
+    "alpha_pct_per_period": -0.011024,
+    "alpha_t": -0.013835,
+    "betas": {
+     "BND": {
+      "beta": 0.753039,
+      "ci": [
+       -0.623645,
+       2.129723
+      ],
+      "t": 1.137539
+     }
+    },
+    "effective_leverage": 0.753039,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "BND"
+    ],
+    "n_obs": 23,
+    "r2": 0.058042,
+    "start": "2024-11-27"
+   },
+   "RSSB": {
+    "alpha_pct_per_period": -0.065315,
+    "alpha_t": -0.321728,
+    "betas": {
+     "GOVT": {
+      "beta": 0.779921,
+      "ci": [
+       0.433105,
+       1.126737
+      ],
+      "t": 4.690921
+     },
+     "VT": {
+      "beta": 1.104749,
+      "ci": [
+       0.981981,
+       1.227516
+      ],
+      "t": 18.771009
+     }
+    },
+    "effective_leverage": 1.88467,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "VT",
+     "GOVT"
+    ],
+    "n_obs": 23,
+    "r2": 0.951163,
+    "start": "2024-11-27"
+   },
+   "RSST": {
+    "alpha_pct_per_period": -0.333715,
+    "alpha_t": -0.856286,
+    "betas": {
+     "DBMF": {
+      "beta": 0.85781,
+      "ci": [
+       0.545024,
+       1.170595
+      ],
+      "t": 5.720725
+     },
+     "SPY": {
+      "beta": 1.086651,
+      "ci": [
+       0.856202,
+       1.317099
+      ],
+      "t": 9.836093
+     }
+    },
+    "effective_leverage": 1.944461,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPY",
+     "DBMF"
+    ],
+    "n_obs": 23,
+    "r2": 0.905683,
+    "start": "2024-11-27"
+   },
+   "RSSY": {
+    "alpha_pct_per_period": 0.213953,
+    "alpha_t": 0.274367,
+    "betas": {
+     "SPY": {
+      "beta": 0.855317,
+      "ci": [
+       0.406642,
+       1.303993
+      ],
+      "t": 3.9644
+     }
+    },
+    "effective_leverage": 0.855317,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "SPY"
+    ],
+    "n_obs": 23,
+    "r2": 0.42805,
+    "start": "2024-11-27"
+   },
+   "UPAR": {
+    "alpha_pct_per_period": -0.109243,
+    "alpha_t": -0.566099,
+    "betas": {
+     "GLD": {
+      "beta": 0.237051,
+      "ci": [
+       0.176441,
+       0.297661
+      ],
+      "t": 8.251698
+     },
+     "PDBC": {
+      "beta": 0.090813,
+      "ci": [
+       0.022697,
+       0.15893
+      ],
+      "t": 2.812831
+     },
+     "SCHP": {
+      "beta": 0.160425,
+      "ci": [
+       -0.429253,
+       0.750103
+      ],
+      "t": 0.573986
+     },
+     "TLT": {
+      "beta": 0.828172,
+      "ci": [
+       0.616262,
+       1.040082
+      ],
+      "t": 8.245446
+     },
+     "VT": {
+      "beta": 0.450472,
+      "ci": [
+       0.33137,
+       0.569575
+      ],
+      "t": 7.979774
+     }
+    },
+    "effective_leverage": 1.766934,
+    "end": "2026-11-27",
+    "frequency": "MONTHLY",
+    "legs": [
+     "VT",
+     "TLT",
+     "SCHP",
+     "PDBC",
+     "GLD"
+    ],
+    "n_obs": 23,
+    "r2": 0.974134,
+    "start": "2024-11-27"
+   }
+  }
+ }
+}
