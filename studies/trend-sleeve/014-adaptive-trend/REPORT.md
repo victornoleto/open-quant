@@ -21,8 +21,8 @@ related: [trend-sleeve/004-sleeve-signal-upgrades, trend-sleeve/007-tqqq-dipbuy-
 - **The post replicates** (H1 holds, 7 of 7 cells). On the real TQQQ from 2010-02-11 to 2026-12-11, trading at the next open with 10 bps a side, the rule makes 53.72% a year with a -45.56% maximum drawdown, against the author's 55.18% and -45.78%. TQQQ held matches to the hundredth (37.92% and -81.66%), so the prices are the same. The synthetic 3x Nasdaq since 1985 gives 46.92% against 47.3%, and the 3x S&P since 1962 gives 19.41% against 20.9%. Trading one session late gives 50.46% against 48.96%, which sits on the 1.5-point edge of the tolerance. An addendum registered after the main run (H10 holds) closes the headline gap: with the volatilities on log returns the rule makes 55.58% (late: 49.35%), and the mean CAGR gap over the four rule cells halves (0.6 against 1.2 points); in ruler P it changes nothing (+3.44 points against +3.48).
 - **Each piece does what the commenters said** (H2 holds). On the real TQQQ the dip-buy is worth 14.1 points a year, and dropping the volatility sizing makes the drawdown 20.3 points deeper (-65.8%). TMF in place of T-bills adds 5.7 points. The 28 one-at-a-time moves of ±25% keep a median of 97% of the CAGR and at least 80% (H3 holds). The PBO of the 729-cell grid is 0.15 on the synthetic Nasdaq (H5 holds) but 0.56 on the real TQQQ alone.
 - **The setting was not tuned on 2010-2026 alone** (H6 falls). The post's cell ranks 15th of 729 on the real TQQQ and 17th on the synthetic Nasdaq of 1986-2009, the history before the author's own backtest. On the 3x S&P, 1962-1985 was not below T-bills (8.4% against 6.8%; H4 falls), so the commenter's 1.7% on a large-growth index is not an S&P result.
-- **In the final portfolio it passes study trend-sleeve/004's swap rule** (H7 falls). In ruler P on MAIN (1999-12-31 to 2026-11-27, 5 bps, the 15% tax with the final liquidation), ADAPTIVE makes 17.13% a year against the base's 13.19%. The gap is +3.48 points at P 1.00, the drawdown is -38.6% against -40.5%, and the four required gates pass (PBO 0.37 over 36 columns, walk-forward 8 of 8). It still passes one session later and from 2003, 2010 and 2015.
-- **Why it is still a draft.** Without TMF the same rule fails the drawdown clause (-42.5%, 2.1 points deeper), and TMF before 2009-04 is a simulation. ADAPTIVE beats TAT-NDXDIP-MACRO, the shadow kept by study trend-sleeve/007, by only +0.57 points at P 0.82, and by -0.13 points one session late. Its deflated Sharpe at the family's honest n is p 0.997. In the post's Monte Carlo (H8 holds: 98% and 75% on the Nasdaq) the median 20-year path still has a -75% drawdown.
+- **In the final portfolio it passes study trend-sleeve/004's swap rule** (H7 falls). In ruler P on MAIN (1999-12-31 to 2026-11-27, 5 bps, the 15% tax with the final liquidation), ADAPTIVE makes 17.13% a year against the base's 13.19%. The gap is +3.48 points at P 1.00, the drawdown is -38.6% against -40.5%, and the four required gates pass (PBO 0.37 over 36 columns, walk-forward 8 of 8). Clauses (i) and (iii) still hold one session later and from 2003, 2010 and 2015 (the gates were run on MAIN at the registered fill only).
+- **Why it is still a draft.** Without TMF the same rule fails the drawdown clause (-42.5%, 2.1 points deeper), and TMF before 2009-04 is a simulation. ADAPTIVE beats TAT-NDXDIP-MACRO, the shadow kept by study trend-sleeve/007, by only +0.57 points at P 0.82, and trails it by 0.13 points one session late. Its deflated Sharpe at the family's n (itself a floor of the trials behind the rule) is p 0.997. In the post's Monte Carlo (H8 holds: 98% and 75% on the Nasdaq) the median 20-year path still has a -75% drawdown.
 
 ## Why
 
@@ -71,7 +71,7 @@ Study trend-sleeve/007 tested an earlier rule from the same site (the SMA200 ±3
 | synthetic 1988-2009 | laurenthu | synthetic 3x Nasdaq | 1988-01-04 to 2009-12-31 | 42% | 40.65% | -56% | -52.01% | no |
 | UPRO since 2009 | r_brockmaniv | real UPRO, next open | 2009-06-25 to 2026-12-11 | 35% | 34.22% | -48% | -48.11% | yes |
 
-The 1.5-point gap on the headline cell does not come from costs (zero cost gives 54.66%) or from the 50% state. Holding the target every session gives 53.72%, and letting it drift until the next signal gives 52.45%, which answers the commenter's question. The author's trades a year (8.4) compare with 7.9 here. The addendum (`addendum.yaml`, commit ab864a0, one more configuration in the ledger, registered before its run) finds the cause most likely to be the volatility's definition: on log returns the four rule cells come back as 55.58%, 49.35%, 47.09% and 19.41% (the author: 55.18%, 48.96%, 47.3% and 20.9%), with 8.1 trades a year. The S&P cell does not move: the 3x S&P series, not the rule, carries that gap. The commenter's next-close figure (47.6%) is 6.5 points under both this rebuild and the author's own next-open number, so that cell is not reconciled.
+The 1.5-point gap on the headline cell does not come from costs (zero cost gives 54.66%) or from the 50% state. Holding the target every session gives 53.72%, and letting it drift until the next signal gives 52.45%, which answers the commenter's question. The author's trades a year (8.4) compare with 7.9 here. The addendum (`addendum.yaml`, commit ab864a0, one more configuration in the ledger, registered before its run) finds the cause most likely to be the volatility's definition: on log returns the four rule cells come back as 55.58%, 49.35%, 47.09% and 19.41% (the author: 55.18%, 48.96%, 47.3% and 20.9%), with 8.1 trades a year. The S&P cell does not move: the 3x S&P series, not the rule, carries that gap. The commenter's next-close figure (47.6%) is 6.5 points under this rebuild's next close (54.10%) and 7.6 points under the author's own next-open number, so that cell is not reconciled.
 
 ![Growth on the real TQQQ](assets/fig01-growth-real.png)
 
@@ -116,7 +116,7 @@ On the 3^6 grid the post's cell ranks 4th of 729 on the synthetic Nasdaq, 15th o
 | 3x S&P | 2000-09 | 14.5% | -52.9% | -23.6% | -98.5% | 2.7% |
 | 3x S&P | 2010-26 | 33.2% | -55.9% | 26.5% | -76.8% | 1.5% |
 
-The rule's worst stretch on the S&P is 1962-1985: it is barely above T-bills, with a -57.8% drawdown. The commenter's 1.7% for those years was on a large-growth index the store does not hold. Most of the edge over holding the fund comes from the crashes it sidesteps (2000-2009), not from the bull markets.
+The rule's worst stretch on the S&P is 1962-1985: it is barely above T-bills, with a -57.8% drawdown. The commenter's 1.7% for those years was on a large-growth index the store does not hold. The largest gap over holding the fund is in 2000-2009 (+64.1 points a year on the synthetic Nasdaq, against +4.5 in 1986-1999 and +15.8 in 2010-2026).
 
 ## The Monte Carlo
 
@@ -127,7 +127,7 @@ The post's setup: a stationary bootstrap of joint daily rows (the index, the 3x 
 | Nasdaq 1986-2026 | 0.98 | 0.75 | 5.5% / 25.6% / 51.0% | -18.0% / 15.6% / 52.8% | -75.0% / -91.7% |
 | S&P 1962-2026 | 0.86 | 0.55 | -4.1% / 9.9% / 26.8% | -11.1% / 8.7% / 29.4% | -74.7% / -92.2% |
 
-The post's shares come back (98% and 76%; 84% and 54%). What the post did not show is the level. The median path's drawdown is -75%, and in almost every path (0.99 to 1.00) the rule falls more than 50% at some point in 20 years. Reshuffling 63-session blocks breaks the long trends the rule lives on, so this is a harsher world than the history, not a forecast. Still, the -46% of 2010-2026 is not the rule's typical worst.
+The post's shares come back (98% and 76%; 84% and 54%). What the post did not show is the level. The median path's drawdown is -75%, and in almost every path (0.99 to 1.00) the rule falls more than 50% at some point in 20 years. Reshuffling 63-session blocks likely breaks up the long trends a trend rule needs (not measured here), so read this as a harsher world than the history, not a forecast. Still, the -46% of 2010-2026 is not the rule's typical worst.
 
 ![Monte Carlo](assets/fig05-monte-carlo.png)
 
@@ -157,7 +157,7 @@ From 1986-11-03 ADAPTIVE makes 39.4% against 33.0% for TAT-NDXDIP-MACRO, with a 
 | ADAPTIVE, no sizing | 15.82% | -50.7% | +2.32 | 0.952 | -10.2 | -0.56 | 0.314 |
 | TQQQ held | 11.52% | -76.6% | -1.47 | 0.318 | -36.1 | -4.24 | 0.020 |
 
-**The swap rule: swap.** (i) P = 1.00. (ii) pbo (0.37 over 36 columns), walk_forward (8 of 8 windows), bootstrap and cost_stress pass; oos_block and forward_stress pass too. (iii) The drawdown is 1.9 points shallower. The DSR, which the rule reports but does not require, fails: p 0.997 at the family's n of 138,396,113, 0.57 at the 751 of this study, 0.19 at the 35 columns of the PBO. The CAGR gap is 3.94 points before cost stress, and 3.85 and 3.77 at 2x and 3x the cost.
+**The swap rule: swap.** (i) P = 1.00. (ii) pbo (0.37 over 36 columns), walk_forward (8 of 8 windows), bootstrap and cost_stress pass; oos_block and forward_stress pass too. (iii) The drawdown is 1.9 points shallower. The DSR, which the rule reports but does not require, fails: p 0.997 at the family's n of 138,396,113, 0.57 at the 751 of this study, 0.19 at the 35 columns of the PBO. The difference of the after-tax CAGRs (not the bootstrap gap above) is 3.94 points at the base cost, and 3.85 and 3.77 at 2x and 3x the cost.
 
 ![The final portfolio](assets/fig06-portfolio.png)
 
@@ -167,7 +167,7 @@ From 1986-11-03 ADAPTIVE makes 39.4% against 33.0% for TAT-NDXDIP-MACRO, with a 
 - **Later entry dates in P:** from 2003 +3.64 points (P 1.00, drawdown +1.9), from 2010 +4.42 (+0.4) and from 2015 +4.48 (+0.4).
 - **Eras in P (CAGR after tax, base / TAT-NDXDIP-MACRO / ADAPTIVE):** 2000-2009 7.5% / 8.8% / 9.6%; 2010-2026 16.8% / 21.3% / 21.9%. The gain is in both decades, larger in the second.
 - **The last 12 months:** ADAPTIVE is 9.0% of wealth ahead of the base and level with TAT-NDXDIP-MACRO (-0.02%).
-- **What the pass rests on:** the drawdown margin is 1.9 points against a limit of 2 deeper. Without TMF the drawdown is 2.1 points deeper and the swap fails, and TMF before its 2009 launch is TMFSIM. Dropping either the dip-buy or the sizing also leaves a rule that fails (P 0.95 without the sizing and a drawdown 10 points deeper).
+- **What the pass rests on:** the drawdown margin is 1.9 points against a limit of 2 deeper. Without TMF the drawdown is 2.1 points deeper and the swap fails, and TMF before its 2009 launch is TMFSIM. Dropping the sizing also fails clause (iii) (P 0.95, a drawdown 10.2 points deeper). Dropping the dip-buy keeps clauses (i) and (iii) (P 0.99, a drawdown 1.0 point shallower) with a smaller gap (+2.07 points); the gates were not run on either.
 
 ## What changed vs the original post
 
@@ -196,7 +196,7 @@ What I'd run next:
 - **Due diligence (Rule 6) not done.** The swap would put TQQQ and TMF in the portfolio; neither fund's documents were read in this study. Adoption waits for it.
 - **Simulated legs.** TQQQ before 2010-02-11 (TQQQSIM less its expense ratio) and TMF before 2009-04-16 (TMFSIM) are simulations; the decision window (1999-2026) leans on both for its first decade.
 - **The author's history was known.** The author built the rule on this history with "an irresponsible amount of compute" and 102 recovery variants alone; the 751 here are a floor of the trials behind it, and the DSR at the family's n is not significant.
-- **Prototype before registration.** H1, H2 and H9 were written after one scratch run on the real TQQQ (`meta.yaml` `prototype`); their bars are the post's and the commenters' claims.
+- **Prototype before registration.** H1, H2 and H9 were written after one scratch run on the real TQQQ (`meta.yaml` `prototype`); their bars are the post's and the commenters' claims. `meta.yaml` calls it "once", but it lists three fills and three ablations, and it does not list the log-volatility run (55.6%) that `addendum.yaml` says the same prototype made: the disclosure was incomplete at registration, and the addendum is where that run first appears in the repository.
 - **H1's late-fill cell sits on the edge** (+1.50 points against a 1.5-point tolerance); with LOGVOL it is +0.39.
 - **The addendum came after the main results.** LOGVOL's headline had been seen in the prototype (55.6%); its other three cells and its ruler P row had not.
 - **End dates differ.** The bars run to 2026-12-11 (the post's end); the simulated series, the rulers and the Monte Carlo samples end on 2026-11-27.
