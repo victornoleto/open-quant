@@ -18,7 +18,7 @@ related: [trend-sleeve/004-sleeve-signal-upgrades, trend-sleeve/007-tqqq-dipbuy-
 
 **TL;DR**
 
-- **The post replicates** (H1 holds, 7 of 7 cells). On the real TQQQ from 2010-02-11 to 2026-12-11, trading at the next open with 10 bps a side, the rule makes 53.72% a year with a -45.56% maximum drawdown, against the author's 55.18% and -45.78%. TQQQ held matches to the hundredth (37.92% and -81.66%), so the prices are the same. The synthetic 3x Nasdaq since 1985 gives 46.92% against 47.3%, and the 3x S&P since 1962 gives 19.41% against 20.9%. Trading one session late gives 50.46% against 48.96%, which sits on the 1.5-point edge of the tolerance.
+- **The post replicates** (H1 holds, 7 of 7 cells). On the real TQQQ from 2010-02-11 to 2026-12-11, trading at the next open with 10 bps a side, the rule makes 53.72% a year with a -45.56% maximum drawdown, against the author's 55.18% and -45.78%. TQQQ held matches to the hundredth (37.92% and -81.66%), so the prices are the same. The synthetic 3x Nasdaq since 1985 gives 46.92% against 47.3%, and the 3x S&P since 1962 gives 19.41% against 20.9%. Trading one session late gives 50.46% against 48.96%, which sits on the 1.5-point edge of the tolerance. An addendum registered after the main run (H10 holds) closes the headline gap: with the volatilities on log returns the rule makes 55.58% (late: 49.35%), and the mean CAGR gap over the four rule cells halves (0.6 against 1.2 points); in ruler P it changes nothing (+3.44 points against +3.48).
 - **Each piece does what the commenters said** (H2 holds). On the real TQQQ the dip-buy is worth 14.1 points a year, and dropping the volatility sizing makes the drawdown 20.3 points deeper (-65.8%). TMF in place of T-bills adds 5.7 points. The 28 one-at-a-time moves of ±25% keep a median of 97% of the CAGR and at least 80% (H3 holds). The PBO of the 729-cell grid is 0.15 on the synthetic Nasdaq (H5 holds) but 0.56 on the real TQQQ alone.
 - **The setting was not tuned on 2010-2026 alone** (H6 falls). The post's cell ranks 15th of 729 on the real TQQQ and 17th on the synthetic Nasdaq of 1986-2009, the history before the author's own backtest. On the 3x S&P, 1962-1985 was not below T-bills (8.4% against 6.8%; H4 falls), so the commenter's 1.7% on a large-growth index is not an S&P result.
 - **In the final portfolio it passes study trend-sleeve/004's swap rule** (H7 falls). In ruler P on MAIN (1999-12-31 to 2026-11-27, 5 bps, the 15% tax with the final liquidation), ADAPTIVE makes 17.13% a year against the base's 13.19%. The gap is +3.48 points at P 1.00, the drawdown is -38.6% against -40.5%, and the four required gates pass (PBO 0.37 over 36 columns, walk-forward 8 of 8). It still passes one session later and from 2003, 2010 and 2015.
@@ -52,6 +52,7 @@ Study trend-sleeve/007 tested an earlier rule from the same site (the SMA200 ±3
 | H7 decision | no swap, and P(above TAT-NDXDIP-MACRO) < 0.95 | swap; P vs TAT 0.82 | falls |
 | H8 Monte Carlo | NDX: DD ≥ 90%, CAGR ≥ 60%; SPX: DD ≥ 75%, CAGR < 60% | NDX 0.98 / 0.75; SPX 0.86 / 0.55 | holds |
 | H9 execution | one session late costs ≥ 3 pts and deepens the DD | -3.26 pts; -45.6% to -52.2% | holds |
+| H10 (addendum) LOGVOL | the 4 rule cells within tolerance and a smaller mean CAGR gap than the registered rule | 4 of 4; 0.62 against 1.21 pts | holds |
 
 ## Replication
 
@@ -70,7 +71,7 @@ Study trend-sleeve/007 tested an earlier rule from the same site (the SMA200 ±3
 | synthetic 1988-2009 | laurenthu | synthetic 3x Nasdaq | 1988-01-04 to 2009-12-31 | 42% | 40.65% | -56% | -52.01% | no |
 | UPRO since 2009 | r_brockmaniv | real UPRO, next open | 2009-06-25 to 2026-12-11 | 35% | 34.22% | -48% | -48.11% | yes |
 
-The 1.5-point gap on the headline cell does not come from costs (zero cost gives 54.66%) or from the 50% state. Holding the target every session gives 53.72%, and letting it drift until the next signal gives 52.45%, which answers the commenter's question. The author's trades a year (8.4) compare with 7.9 here. The commenter's next-close figure (47.6%) is 6.5 points under both this rebuild and the author's own next-open number, so that cell is not reconciled.
+The 1.5-point gap on the headline cell does not come from costs (zero cost gives 54.66%) or from the 50% state. Holding the target every session gives 53.72%, and letting it drift until the next signal gives 52.45%, which answers the commenter's question. The author's trades a year (8.4) compare with 7.9 here. The addendum (`addendum.yaml`, commit ab864a0, one more configuration in the ledger, registered before its run) finds the cause most likely to be the volatility's definition: on log returns the four rule cells come back as 55.58%, 49.35%, 47.09% and 19.41% (the author: 55.18%, 48.96%, 47.3% and 20.9%), with 8.1 trades a year. The S&P cell does not move: the 3x S&P series, not the rule, carries that gap. The commenter's next-close figure (47.6%) is 6.5 points under both this rebuild and the author's own next-open number, so that cell is not reconciled.
 
 ![Growth on the real TQQQ](assets/fig01-growth-real.png)
 
@@ -170,7 +171,7 @@ From 1986-11-03 ADAPTIVE makes 39.4% against 33.0% for TAT-NDXDIP-MACRO, with a 
 
 ## What changed vs the original post
 
-- **The headline is 1.5 points lower:** 53.72% against 55.18%, with the same drawdown and TQQQ held matching exactly. Neither cost, the 50% state nor the fill closes the gap. A scratch run before the registration found that the volatility on log returns gives 55.6%. That variant was not registered and is not in the 751, so it is a lead, not a result.
+- **The headline is 1.5 points lower with the volatility on simple returns:** 53.72% against 55.18%, with the same drawdown and TQQQ held matching exactly. Neither cost, the 50% state nor the fill closes the gap; the volatility on log returns does (55.58%, the addendum's H10). The author most likely measures volatility on log returns; the decision stays on the registered rule, and LOGVOL gives the same answer in ruler P.
 - **The S&P since 1962 is 1.5 points lower** (19.41% against 20.9%). UPROSIM is the store's 3x S&P with financing and expense ratio, not the author's simulation. Held, it makes 8.04% against the author's 8.9%.
 - **The post's Monte Carlo shares replicate** within 2 points. Its levels add a fact the post leaves out: a -75% drawdown on the median 20-year path.
 - **The commenters:** laurenthu's split holds. The dip-buy is the return and the sizing is the drawdown, though the no-sizing drawdown here is -66.8% rather than -70%. Their next-close figure of 47.6% is not reproduced. r_brockmaniv's UPRO check holds (34.2% and -48.1% against about 35% and 48%).
@@ -196,7 +197,8 @@ What I'd run next:
 - **Simulated legs.** TQQQ before 2010-02-11 (TQQQSIM less its expense ratio) and TMF before 2009-04-16 (TMFSIM) are simulations; the decision window (1999-2026) leans on both for its first decade.
 - **The author's history was known.** The author built the rule on this history with "an irresponsible amount of compute" and 102 recovery variants alone; the 751 here are a floor of the trials behind it, and the DSR at the family's n is not significant.
 - **Prototype before registration.** H1, H2 and H9 were written after one scratch run on the real TQQQ (`meta.yaml` `prototype`); their bars are the post's and the commenters' claims.
-- **H1's late-fill cell sits on the edge** (+1.50 points against a 1.5-point tolerance).
+- **H1's late-fill cell sits on the edge** (+1.50 points against a 1.5-point tolerance); with LOGVOL it is +0.39.
+- **The addendum came after the main results.** LOGVOL's headline had been seen in the prototype (55.6%); its other three cells and its ruler P row had not.
 - **End dates differ.** The bars run to 2026-12-11 (the post's end); the simulated series, the rulers and the Monte Carlo samples end on 2026-11-27.
 - **One history.** One path since 1999 decides; the Monte Carlo reshuffles it and is harsher, not independent.
 
@@ -207,6 +209,8 @@ uv run oq-data sync yfinance --symbols TQQQ,TMF,QQQ,UPRO,^NDX,^GSPC
 systemd-run --user --scope uv run python studies/trend-sleeve/014-adaptive-trend/src/run.py   # about a minute; figures need kaleido outside a pipe
 uv run pytest studies/trend-sleeve/014-adaptive-trend/tests
 ```
+
+The run writes the addendum's LOGVOL cells beside the registered ones (`results/tables.md`, "Addendum").
 
 ## References
 

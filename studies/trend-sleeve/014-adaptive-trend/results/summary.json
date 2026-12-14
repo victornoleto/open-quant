@@ -2320,6 +2320,179 @@
    }
   }
  },
+ "addendum": {
+  "cells": {
+   "full_open": {
+    "panel": "REAL",
+    "rule": "FULL",
+    "fill": "next_open",
+    "window": [
+     "2010-02-11",
+     "2026-12-11"
+    ],
+    "ok": true,
+    "cagr": {
+     "post": 0.5518,
+     "rebuilt": 0.5558498710608011,
+     "diff": 0.004049871060801125,
+     "within": true
+    },
+    "mdd": {
+     "post": -0.4578,
+     "rebuilt": -0.45561375493540457,
+     "diff": 0.0021862450645954157,
+     "within": true
+    },
+    "trades": {
+     "post": 8.4,
+     "rebuilt": 8.140434358223523,
+     "diff": -0.25956564177647756,
+     "within": true
+    }
+   },
+   "full_late": {
+    "panel": "REAL",
+    "rule": "FULL",
+    "fill": "late",
+    "window": [
+     "2010-02-11",
+     "2026-12-11"
+    ],
+    "ok": true,
+    "cagr": {
+     "post": 0.4896,
+     "rebuilt": 0.49347143540603877,
+     "diff": 0.0038714354060387923,
+     "within": true
+    },
+    "mdd": {
+     "post": -0.5245,
+     "rebuilt": -0.5222812347673923,
+     "diff": 0.0022187652326076668,
+     "within": true
+    }
+   },
+   "syn_ndx": {
+    "panel": "SYN_NDX",
+    "rule": "FULL",
+    "fill": "next_close",
+    "window": [
+     "1985-10-01",
+     "2026-12-11"
+    ],
+    "ok": true,
+    "cagr": {
+     "post": 0.473,
+     "rebuilt": 0.47094629350688755,
+     "diff": -0.0020537064931124283,
+     "within": true
+    },
+    "mdd": {
+     "post": -0.608,
+     "rebuilt": -0.607282217385137,
+     "diff": 0.000717782614862994,
+     "within": true
+    }
+   },
+   "syn_spx": {
+    "panel": "SYN_SPX",
+    "rule": "FULL",
+    "fill": "next_close",
+    "window": [
+     "1962-01-02",
+     "2026-12-11"
+    ],
+    "ok": true,
+    "cagr": {
+     "post": 0.209,
+     "rebuilt": 0.1941156070855481,
+     "diff": -0.0148843929144519,
+     "within": true
+    },
+    "mdd": {
+     "post": -0.668,
+     "rebuilt": -0.6664726241412595,
+     "diff": 0.0015273758587405206,
+     "within": true
+    }
+   }
+  },
+  "trades": 8.140434358223523,
+  "p_main": {
+   "window": [
+    "1999-12-31",
+    "2026-11-27"
+   ],
+   "rows": {
+    "BASE": {
+     "cagr": 0.13193140100812561,
+     "mdd": -0.4047118724253211,
+     "sharpe": 0.5800463232737069,
+     "cagr_pre": 0.14652994691184906,
+     "mdd_pre": -0.3965365094010062,
+     "multiple": 28.06530733529004
+    },
+    "TAT-NDXDIP-MACRO": {
+     "cagr": 0.16470372414146195,
+     "mdd": -0.4430869074716173,
+     "sharpe": 0.6614175535507805,
+     "cagr_pre": 0.18365716196547452,
+     "mdd_pre": -0.4377527862182162,
+     "multiple": 60.492155444792246,
+     "vs_base": {
+      "gap": 0.02894267508767499,
+      "p": 0.9998,
+      "months": 323
+     },
+     "delta_mdd": -0.03837503504629619
+    },
+    "ADAPTIVE": {
+     "cagr": 0.17129590219820923,
+     "mdd": -0.38585798373454155,
+     "sharpe": 0.7196857969669427,
+     "cagr_pre": 0.1910361942120964,
+     "mdd_pre": -0.3762559669575559,
+     "multiple": 70.41316730578042,
+     "vs_base": {
+      "gap": 0.034764483087885996,
+      "p": 0.9998,
+      "months": 323
+     },
+     "delta_mdd": 0.01885388869077953,
+     "vs_tat": {
+      "gap": 0.005658048928444854,
+      "p": 0.8212,
+      "months": 323
+     },
+     "delta_mdd_tat": 0.05722892373707572
+    },
+    "LOGVOL": {
+     "cagr": 0.17092167099292088,
+     "mdd": -0.38543712059391566,
+     "sharpe": 0.7187979890699351,
+     "cagr_pre": 0.19074472149428257,
+     "mdd_pre": -0.37625596695755603,
+     "multiple": 69.81032213710442,
+     "vs_base": {
+      "gap": 0.03443398529887269,
+      "p": 0.9998,
+      "months": 323
+     },
+     "delta_mdd": 0.019274751831405423,
+     "vs_tat": {
+      "gap": 0.005336847566099629,
+      "p": 0.7914,
+      "months": 323
+     },
+     "delta_mdd_tat": 0.057649786877701614
+    }
+   }
+  },
+  "clauses_i_iii": {
+   "p_cagr": true,
+   "drawdown": true
+  }
+ },
  "identities": {
   "FINAL_base_is_015": {
    "cagr": {
@@ -2340,7 +2513,7 @@
   },
   "weights_sum": {
    "max_abs_diff": 0.0,
-   "rules": 35
+   "rules": 36
   },
   "no_look_ahead": {
    "cuts": 12,
@@ -2351,8 +2524,9 @@
   "factorial": 729,
   "oat_new": 16,
   "ablations": 6,
-  "counted": 751,
-  "registered": 751
+  "addendum": 1,
+  "counted": 752,
+  "registered": 752
  },
  "hypotheses": {
   "H1": {
@@ -2436,6 +2610,12 @@
    "cost": 0.03262454186581598,
    "mdd_on_time": -0.45561375493540446,
    "mdd_late": -0.5222812347673926
+  },
+  "H10": {
+   "pass": true,
+   "mean_abs_gap_logvol": 0.006214851468601061,
+   "mean_abs_gap_registered": 0.012085558181861349,
+   "failed": []
   }
  },
  "verdicts": {
@@ -2447,6 +2627,7 @@
   "H6": false,
   "H7": false,
   "H8": true,
-  "H9": true
+  "H9": true,
+  "H10": true
  }
 }
