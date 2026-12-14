@@ -159,7 +159,7 @@ def build_legs(px: pd.DataFrame, m4ux: pd.Series, spread: float, neutral_end=END
             "SPMO": levels(less_er(ret["SPMOSIM"], ER["SPMO"])),
             "SCV": levels(less_er(scv, ER["AVUV"], avuv_start)),
             "RSSX": rssx / rssx.dropna().iloc[0], "RSSX_BTCN": btcn / btcn.dropna().iloc[0],
-            "SMA_UPRO": levels(sleeve),
+            "SMA_UPRO": levels(sleeve.loc[px["IEFSIM"].dropna().index[0]:]),      # IEFSIM starts in 1962: before it the slice has gaps whenever the signal is off
             "M4UX": m4ux,
             "SPY": levels(less_er(ret["SPYSIM"], ER["SPY"]))}
 
