@@ -1,5 +1,5 @@
 ---
-title: "When should the stack come in? Return-stacked funds from month 1 or from year 13, over 323 rolling 30-year plans since 1970: entering early beats waiting, but from 1988 no path of the stack ends above plain equity in the median window"
+title: "When should the stack come in? Return-stacked funds from month 1 or from year 13, over 323 rolling 30-year plans since 1970: entering early beats waiting, but from 1988 no path of the stack on a US core ends above plain equity in the median window"
 slug: portfolio/004-glidepath-stack-timing
 date: 2026-12-14
 status: draft
@@ -11,12 +11,12 @@ topics: [glide-path, accumulation, return-stacking, contributions, rolling-windo
 related: [static-leverage/006-contributions-vs-returns, return-stacking/000-return-stacked-core, portfolio/000-return-stacking-final-portfolio, portfolio/003-montecarlo-stress]
 ---
 
-# When should the stack come in? Return-stacked funds from month 1 or from year 13, over 323 rolling 30-year plans since 1970: entering early beats waiting, but from 1988 no path of the stack ends above plain equity in the median window
+# When should the stack come in? Return-stacked funds from month 1 or from year 13, over 323 rolling 30-year plans since 1970: entering early beats waiting, but from 1988 no path of the stack on a US core ends above plain equity in the median window
 
 **TL;DR**
 
 - **Entering the stack at month 1 beats entering at year 13 in 95.4% of the 323 windows (median gap +0.46 of the terminal multiple), and in 86.0% of the 107 windows that start from 1988 (median +0.29); the gain shrinks as the start moves later.** The legacy said 98.1% and +0.39 with a nominal contribution; the same arithmetic on the legacy's window reproduces it, and the real contribution, a 5 bps turnover cost and five more windows take it to the figures above (the bridge is in "What changed"). Early entry loses to year 13 in 15 windows, the first starting 1995-09 and the last winning start being 1995-08. Under the decay of trend (2 points a year off the managed-futures leg) it wins 70.0% (66.4% from 1988); with the financing spread and the turnover cost at three times their base it wins 26.9% (37.4% from 1988).
-- **The stack does not beat plain equity in the windows whose managed-futures leg is real.** From 1988 the median terminal multiple is 3.44 for 100% equity and 3.02 for the full terminal mix, 2.93 for the early entry, 2.62 for year 13; the full mix ends above equity in 10.3% of those windows and the early entry in 6.5%; with the fund's own sleeve (0.7 DBMF plus 0.3 KMLM from 2000) the full mix ends above equity in 47.7% of them, median 3.36 against 3.44. Over all starts (216 of them low fidelity) the early entry is above equity in 69.0%. What the stack buys is the drawdown: the median maximum drawdown from 1988 is -19.5% for the full mix and -25.4% for the early entry against -48.4% for equity.
+- **On a US core the stack does not beat plain equity in the windows whose managed-futures leg is real.** From 1988 the median terminal multiple is 3.44 for 100% equity and 3.02 for the full terminal mix, 2.93 for the early entry, 2.62 for year 13; the full mix ends above equity in 10.3% of those windows and the early entry in 6.5%; with the fund's own sleeve (0.7 DBMF plus 0.3 KMLM from 2000) the full mix ends above equity in 47.7% of them, median 3.36 against 3.44. With a global core (VT) the full mix is the exception: median 2.47 against 2.41 for plain VT from 1988, while the early global path is at 2.31. Over all starts (216 of them low fidelity) the early entry is above equity in 69.0%. What the stack buys is the drawdown: the median maximum drawdown from 1988 is -19.5% for the full mix and -25.4% for the early entry against -48.4% for equity.
 - **The partial entry the legacy recommended (RSST 15% from month 1, then the same ramp) ends above year 13 in 100.0% of the windows, with the decay too (100.0%), and keeps 80% of the early entry's median gain; but part of that is exposure, not timing.** It carries more gross exposure than year 13 in every month before the ramps meet, and against plain equity the same path ends above it in 65.3% of all windows and in 0.0% from 1988. As a fixed book, RSST 15 / SPY 85 is above SPY in 100% of the 30-year windows since 1970 with at most 60 months under SPY in a row, against 91.0% and 191 months for RSBT 15 / SPY 85: the change of the entry fund from RSBT to RSST holds.
 - **Neither the full dose nor the partial mix passes the gates, and the partial mix's excess over SPY does not survive three times the costs.** The excess of the full mix over SPY passes 1 of the five required gates, the partial mix 2; the excess of the partial mix has a positive Sharpe at twice the costs and a negative one at three times. What the store can check of the issuers' articles is reported as context only: gold's excess over cash from 1975 (1.55 points a year), a stock-bond correlation that has been positive since 2022 (88% of the months), and a managed-futures sleeve that gained in all four episodes.
 - **All ten registered hypotheses pass; the bars came from the legacy's numbers, so this says the legacy's decision survives, not that the stack pays.** The parity run (the legacy's arithmetic on the legacy's last month) matches 162 of 170 cells within the tolerance fixed before the run; the 8 outside are listed in "What changed".
@@ -36,7 +36,7 @@ This study asks it again on the market store, with every reading carrying a bar 
 - **Costs and execution**: the 2 points a year of financing are inside every stack fund (the legacy's convention) and the 5 bps a side on the monthly turnover is new. The stress multiplies both by 2 and 3 (spread of 4 and 6 points, turnover cost of 10 and 15 bps). D+1 puts the contribution and the rebalance one session after the month turns.
 - **The relative lens** (the legacy's addendum): fixed books, monthly, no contribution, the ratio of the book's wealth to SPY's over every 10-, 20- and 30-year window; four books: RSST 15 / SPY 85, RSBT 15 / SPY 85, RSBT 15 / SPY 78 / UPRO 7, and the terminal mix.
 - **Gates**: the seven of `oq_tools.validation` on the monthly curve `cumprod(1 + r_X - r_SPY)` from 1970-01 to 2026-10, for X the full terminal mix and X the partial mix (RSST 15 / SPY 85), with the family's n of 21 and the PBO over the nine fixed books listed in `meta.yaml`. The gates annualise their Sharpe with 252, which does not fit monthly data: only its sign is read.
-- **Trials**: 21 configurations (7 timing variants, 4 managed-futures sensitivities, 3 global, 3 fund-sleeve, 4 lens books). Two columns of the PBO matrix, the flat versions of the global and fund-sleeve variants, are read only there, and `rec_terminal` is the same mix as `flat_terminal`. The Robustness text also reads two comparators outside the 21, `never_stack_global` and `flat_terminal_mfblend`, so the effective count is 23; the deflated Sharpe fails at 21 (p = 0.99 and 0.58) and two more trials can only raise those p-values, so no gate verdict depends on it.
+- **Trials**: 21 configurations (7 timing variants, 4 managed-futures sensitivities, 3 global, 3 fund-sleeve, 4 lens books). Two columns of the PBO matrix, the flat versions of the global and fund-sleeve variants, are read only there, and `rec_terminal` is the same mix as `flat_terminal`. The Robustness text also reads three comparators outside the 21, `never_stack_global`, `flat_terminal_global` and `flat_terminal_mfblend` (the last two are also PBO columns), so the effective count is 24; the deflated Sharpe fails at 21 (p = 0.99 and 0.58) and two more trials can only raise those p-values, so no gate verdict depends on it.
 
 ## Timing: month 1 against year 13
 
@@ -68,7 +68,7 @@ This study asks it again on the market store, with every reading carrying a bar 
 
 Head to head, `early_yr1` against `late_yr13` (the share of windows in which early ends above, the median and the p5 of the gap of the terminal multiple, and the gap of the last-10-year drawdown in points, early minus late):
 
-| Windows | n | first rule above | median gap | p5 gap | median gap of the max DD, last 10 y (points) |
+| Windows | n | share of windows the first path ends above | median gap | p5 gap | median gap of the max DD, last 10 y (points) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | all starts (216 of the 323 windows start before 1988-01: low fidelity) | 323 | 95.4% | +0.46 | +0.01 | +2.2 |
 | starts from 1988-01 | 107 | 86.0% | +0.29 | -0.07 | +0.0 |
@@ -78,7 +78,7 @@ Head to head, `early_yr1` against `late_yr13` (the share of windows in which ear
 
 With the managed-futures leg charged 2 points a year more (decay):
 
-| Windows | n | first rule above | median gap | p5 gap | median gap of the max DD, last 10 y (points) |
+| Windows | n | share of windows the first path ends above | median gap | p5 gap | median gap of the max DD, last 10 y (points) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | all starts (216 of the 323 windows start before 1988-01: low fidelity) | 323 | 70.0% | +0.14 | -0.12 | +2.1 |
 | starts from 1988-01 | 107 | 66.4% | +0.09 | -0.20 | +0.1 |
@@ -104,7 +104,7 @@ The first table says what the head-to-head hides. **Against plain equity**, over
 
 The legacy's recommendation, a partial dose in Phase 1, was tested there only as a fixed book. Here it is a glide path of its own, `partial_yr1`: RSST 15% and SPY 85% for the first 12 years, then the ramp of `late_yr13` to the terminal mix.
 
-| Windows | n | first rule above | median gap | p5 gap | median gap of the max DD, last 10 y (points) |
+| Windows | n | share of windows the first path ends above | median gap | p5 gap | median gap of the max DD, last 10 y (points) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | all starts (216 of the 323 windows start before 1988-01: low fidelity) | 323 | 100.0% | +0.37 | +0.09 | -0.0 |
 | starts from 1988-01 | 107 | 100.0% | +0.20 | +0.08 | -0.0 |
@@ -177,9 +177,9 @@ The legacy audited five articles of the funds' issuer. Only what has a number of
 | global (VT core, RSIT on VXUS) | 100.0% | +0.47 | 100.0% | +0.20 | 100.0% | +0.31 | 100.0% | +0.15 |
 | the fund's sleeve (0.7 DBMF + 0.3 KMLM from 2000) | 100.0% | +0.51 | 100.0% | +0.41 | 100.0% | +0.37 | 100.0% | +0.24 |
 
-With a global core the early entry wins every window, with a median gap of +0.47 over all starts and +0.20 from 1988; from 1988 `never_stack_global` has a median multiple of 2.41 against 2.31 for the early global path, so the stack does not beat plain global equity there either. With the fund's own sleeve the early entry wins every window as well and the full mix ends above equity in 47.7% of the windows from 1988 (median 3.36 against 3.44).
+With a global core the early entry wins every window, with a median gap of +0.47 over all starts and +0.20 from 1988; from 1988 `never_stack_global` has a median multiple of 2.41 against 2.31 for the early global path, so the early path does not beat plain global equity; the full global mix does, narrowly (`flat_terminal_global` 2.47 against 2.41; no paired share of wins against VT is computed, and the `p_beats_never_stack` of the global variants in the summary is measured against SPY). With the fund's own sleeve the early entry wins every window as well and the full mix ends above equity in 47.7% of the windows from 1988 (median 3.36 against 3.44).
 
-**Costs and execution** (windows from 1970 and from 1988; the share of windows in which the first rule ends above the second):
+**Costs and execution** (windows from 1970 and from 1988; the share of windows in which the first path ends above the second):
 
 *All rows start in 1970-01 or later; 216 of the 323 windows start before 1988 and rest on the momentum splice (low fidelity), and the columns from 1988 are the real ones.*
 
@@ -276,7 +276,7 @@ The p95 of five variants sits 0.05 to 0.10 below the legacy's, the share of wind
 
 ## Conclusion / what I'd run
 
-- **If the plan includes the stack, start it at month 1, not at year 13.** Over 323 windows the early entry beat the late one in 95% (86% from 1988), and under decay and D+1 as well. It is the less bad of two ways to hold the stack, not a case for holding it: from 1988 no path of the stack ended above plain equity in the median window. Two reservations: the advantage shrinks for later starts (the 15 most recent windows all lose), and at three times the costs the early entry wins only 26.9% of the windows (37.4% from 1988).
+- **If the plan includes the stack, start it at month 1, not at year 13.** Over 323 windows the early entry beat the late one in 95% (86% from 1988), and under decay and D+1 as well. It is the less bad of two ways to hold the stack, not a case for holding it: from 1988 no path of the stack on a US core ended above plain equity in the median window (with a global core the full mix is narrowly above plain VT, 2.47 against 2.41). Two reservations: the advantage shrinks for later starts (the 15 most recent windows all lose), and at three times the costs the early entry wins only 26.9% of the windows (37.4% from 1988).
 - **Start with the legacy's dose, RSST at 15% of the book from month 1, funded by nothing** (the fund holds a full dollar of equity). As a fixed book it was above SPY in every 30-year window since 1970 and every 20-year one from 2000, with the longest stretch under SPY at 60 months over 30-year windows (50 over the 20-year ones from 2000), the excess measured from 1970-01 with its first 18 years on the low-fidelity splice. Keep the bar low: the edge is 0.53% a year, it turns negative at three times the costs (the cost-stress gate), and its statistics do not separate it from zero.
 - **RSBT and ZROZ stay for the years near the withdrawal only as the legacy's choice, not as a finding**: the halving of the median maximum drawdown belongs to the whole terminal mix (with RSST and cash), no variant isolates RSBT or ZROZ, duration has not hedged equity since 2022, and the due diligence on RSBT is partial (home page only). This study does not support the 43% terminal stack on return grounds and does not test the withdrawal phase.
 - **What I would watch**: the real MF leg. The 107 windows from 1988 are one path; the splice behind the favourable decades is a momentum factor and not a trend index. A partial entry at 15% costs 0.15 times the financing spread a year, about 0.30%; if the funds' fees and spread rise, the edge is gone first.

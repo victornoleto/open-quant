@@ -115,7 +115,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### glide-path
 
-- [portfolio/004 · When should the stack come in? Return-stacked funds from month 1 or from year 13, over 323 rolling 30-year plans since 1970: entering early beats waiting, but from 1988 no path of the stack ends above plain equity in the median window](portfolio/004-glidepath-stack-timing/REPORT.md) — draft
+- [portfolio/004 · When should the stack come in? Return-stacked funds from month 1 or from year 13, over 323 rolling 30-year plans since 1970: entering early beats waiting, but from 1988 no path of the stack on a US core ends above plain equity in the median window](portfolio/004-glidepath-stack-timing/REPORT.md) — draft
 
 ## brazil
 
