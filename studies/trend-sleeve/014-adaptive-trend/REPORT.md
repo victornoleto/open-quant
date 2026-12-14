@@ -235,17 +235,18 @@ What this shows:
 
 ## Conclusion / what I'd run
 
-Under the swap rule frozen in study trend-sleeve/004, ADAPTIVE replaces the base slice. It is the first candidate of the series to do so, and the gain holds across entry dates, a one-session delay, costs up to 3x and both decades. Three facts make me keep it as a draft rather than move money:
+Under the swap rule frozen in study trend-sleeve/004, ADAPTIVE replaces the base slice. It is the first candidate of the series to do so, and the gain over the base holds across entry dates, costs up to 3x and both decades. Four facts make me keep it as a draft rather than move money:
 
 1. The pass sits on a drawdown margin that TMF provides, and TMF before 2009 is simulated.
 2. Against TAT-NDXDIP-MACRO, the rule study trend-sleeve/007 already kept as a shadow, the gain is +0.57 points at P 0.82, which is not distinguishable.
 3. The bootstrapped world puts the typical 20-year drawdown near -75%.
+4. The swap depends on executing on time. Two sessions after the signal (D2 close) it fails the bootstrap gate, though clauses (i) and (iii) still hold (addendum 2, H12). Deciding at 15:30 and trading at the close costs 2.1 points a year against the registered next open on 2016-2026, and in the portfolio it stays ahead of the base (+5.28 points at P 0.998).
 
 What I'd run next:
 
 - Due diligence on TQQQ and TMF (expense ratio, assets, swap counterparties, the 2022 bond drawdown TMF lived through).
 - A replication of the pre-2009 TMF leg with the 20-year Treasury yield instead of TMFSIM.
-- A forward shadow of ADAPTIVE beside TAT-NDXDIP-MACRO, before any swap.
+- A forward shadow of ADAPTIVE beside TAT-NDXDIP-MACRO, before any swap, executed as it would really be done (decided at 15:30, traded at the close), with the real fills logged.
 
 ## Caveats
 
