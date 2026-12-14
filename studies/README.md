@@ -84,13 +84,17 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### rotation
 
-- [trend-sleeve/010 · Five leveraged-ETF rotation families in one search: the winner of the post stays near the top and is not overfit by PBO, but the deflated Sharpe fails at the honest n, the 95% relative-equity bar misses by 0.003 points, and QQQ is a harder benchmark than SPY in CAGR but not in Sortino over the whole window](trend-sleeve/010-letf-rotation-hunt/REPORT.md) — draft
+- [trend-sleeve/010 · Five leveraged-ETF rotation families in one search: the winner of the post stays near the top and is not overfit by PBO, but the deflated Sharpe fails at the honest n, the 95% relative-equity bar misses by 0.003 points, and QQQ is a harder benchmark than SPY in CAGR but not in Sortino over the whole window](trend-sleeve/010-letf-rotation-hunt/REPORT.md) — published
 - [trend-sleeve/011 · Post #49's 13 QLD/TQQQ rotation rules rebuilt: the table reproduces (14 of 15 rows), but a one-day delay costs Quad K2, Octa K6 and the Rearm rules 2 to 14 points a year, the next open is worse than the same close for 11 of 13 rules, T-bills are the worst exit for all 7 on/off rules, and no rule passes the gates at the honest n](trend-sleeve/011-qld-tqqq-rotation/REPORT.md) — draft
 - [trend-sleeve/012 · Sixty-five public leveraged-rotation and tactical-allocation rules against the SMA200 slice: none replaces it, because the two that win (MED41 and MED44, +2.9 and +3.2 points a year at P 0.99) pay for it with a drawdown 10 and 5 points deeper, and the family's best clears the SPA test (p 0.004) but not the deflated Sharpe at the honest n](trend-sleeve/012-public-rules-vs-sleeve/REPORT.md) — draft
 
 ### rebalancing
 
 - [trend-sleeve/013 · GPA, RSI/volatility and Olympus against the SMA200 slice: none replaces it (0 of 16 swaps, the best +0.64 points a year at P 0.95 fails the bootstrap gate), the whole Olympus has a drawdown 9 points shallower than the final portfolio but its +1.34 points a year (P 0.80) come from one decade](trend-sleeve/013-gpa-olympus-vs-sma200/REPORT.md) — draft
+
+### trend
+
+- [trend-sleeve/014 · Adaptive Trend (TQQQ, TMF, volatility sizing) replicates, keeps its edge when every setting moves by 25%, and is the first rule of the series to pass the frozen swap rule: +3.5 points a year over the base slice at P 1.00 with a drawdown 1.9 points shallower. The pass depends on TMF, and the rule cannot be told apart from TAT-NDXDIP-MACRO](trend-sleeve/014-adaptive-trend/REPORT.md) — draft
 
 ## composer
 
