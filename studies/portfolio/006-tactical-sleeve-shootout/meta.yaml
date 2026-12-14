@@ -118,7 +118,7 @@ robustness:
   gates: "the seven gates (`run_gates`) on the winner's (or, with none, ADAPTIVE at 30%'s) daily difference curve against the M4UX account at the same weight, before tax, on REAL; `rerun(m)` reruns both at cost x m"
 validation:
   pbo: {}
-  dsr: {family: leveraged-sleeve-signal, ledger_rows: 32}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 90}   # corrected after the first run: 32 was the family's row count, the gate reads the ledger snapshot (90 rows, this study's last); n_trials_family above is unchanged
   walk_forward: {}
   bootstrap: {}
   cost_stress: {}
