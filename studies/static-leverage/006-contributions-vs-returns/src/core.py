@@ -177,11 +177,11 @@ def ntsx_gde_level(px: pd.DataFrame, cost: float = COST, weights: dict | None = 
 
 
 def ntsx_gde_free_level(px: pd.DataFrame, weights: dict) -> pd.Series:
-    """Diagnostic for the legacy's V1: NTSX and GDE rebuilt as 90/60 and 90/90 stacks of the plain series with NO financing cost on the borrowed leg (NTSX = 0.9 SPYSIM
-    + 0.6 IEFSIM less its expense ratio; GDE = 0.9 GLDSIM + 0.9 SPYSIM), yearly rebalance. The legacy's own V0 assumes free leverage; this is the same assumption."""
+    """Diagnostic for the legacy's V1: NTSX and GDE rebuilt as the legacy's `synth_construction` (ITER035 variants file): stacks of the plain series with NO financing cost on the
+    borrowed leg and 0.20% a year of expense ratio on each (NTSX = 0.9 SPYSIM + 0.6 IEFSIM, GDE = 0.9 SPYSIM + 0.9 GLDSIM), yearly rebalance. The legacy's own V0 assumes free leverage too."""
     p3 = load_003()
     r = {c: px[c].dropna().pct_change() for c in ("SPYSIM", "IEFSIM", "GLDSIM")}
-    legs = pd.DataFrame({"NTSX": 0.9 * r["SPYSIM"] + 0.6 * r["IEFSIM"] - p3.NTSX_ER / TRADING_DAYS, "GDE": 0.9 * r["GLDSIM"] + 0.9 * r["SPYSIM"]}).dropna()
+    legs = pd.DataFrame({"NTSX": 0.9 * r["SPYSIM"] + 0.6 * r["IEFSIM"] - p3.NTSX_ER / TRADING_DAYS, "GDE": 0.9 * r["GLDSIM"] + 0.9 * r["SPYSIM"] - p3.NTSX_ER / TRADING_DAYS}).dropna()
     quote = (1 + legs).cumprod()
     quote = quote / quote.iloc[0]
     w = pd.DataFrame(dict(weights), quote.index)

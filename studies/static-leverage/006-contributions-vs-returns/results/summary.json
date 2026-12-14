@@ -1251,17 +1251,17 @@
    "twr_cagr": 0.13192755168916026
   },
   "V1_free_financing_probe": {
-   "final_rel_diff": 0.025033541884455834,
+   "final_rel_diff": 0.0020183463097129817,
    "fixed_fx": {
     "deposits": 484,
-    "final_brl": 189078487.02093112,
-    "final_usd": 37815697.40418623,
-    "irr": 0.14943865441779802,
-    "multiplier_brl": 51.4849522180888,
+    "final_brl": 184833086.08530617,
+    "final_usd": 36966617.21706124,
+    "irr": 0.14866477994347516,
+    "multiplier_brl": 50.328954686264446,
     "total_invested_brl": 3672500.0,
     "years": 40.284736481861735
    },
-   "twr_cagr": 0.15478744531352184
+   "twr_cagr": 0.15401132470651713
   },
   "irr_check": {
    "BENCH_SPYSIM_buyhold": {

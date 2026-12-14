@@ -145,10 +145,11 @@ def test_legacy_twr_cagr_locates_the_v1_gap():
     assert v1["legacy_twr_cagr"] - v1["twr_cagr"] > 0.01                               # V1's curve is not
 
 
-def test_v1_gap_closes_when_the_legs_carry_no_financing_cost():
+def test_v1_gap_closes_with_the_legacys_synthetic_construction():
+    """ITER035 `synth_construction`: NTSX = 0.9 SPYSIM + 0.6 IEFSIM - 0.20%/yr, GDE = 0.9 SPYSIM + 0.9 GLDSIM - 0.20%/yr, no financing cost on the borrowed leg."""
     p = SUMMARY["legacy"]["V1_free_financing_probe"]
-    assert abs(p["final_rel_diff"]) < META["legacy"]["tolerance"]["final_usd_rel"]
-    assert p["final_rel_diff"] == pytest.approx(0.025, abs=0.005) and p["fixed_fx"]["multiplier_brl"] == pytest.approx(51.48, abs=0.05)
+    assert abs(p["final_rel_diff"]) < 0.01 < META["legacy"]["tolerance"]["final_usd_rel"]
+    assert abs(p["twr_cagr"] - SUMMARY["legacy"]["V1_NTSX_GDE_67_33"]["legacy_twr_cagr"]) < 0.001
 
 
 def test_h4_under_the_formula_written_in_meta():
