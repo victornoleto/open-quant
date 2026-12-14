@@ -87,3 +87,4 @@ date,family,study,n_configs,source
 2026-12-14,stack-entry-timing,portfolio/004-glidepath-stack-timing,21,meta.yaml
 2026-12-14,stack-final-portfolio-1968,portfolio/005-final-portfolio-1968-mf-proxy,10,meta.yaml
 2026-12-14,leveraged-sleeve-signal,trend-sleeve/014-adaptive-trend,751,meta.yaml
+2026-12-14,leveraged-sleeve-signal,trend-sleeve/014-adaptive-trend addendum (LOGVOL),1,addendum.yaml

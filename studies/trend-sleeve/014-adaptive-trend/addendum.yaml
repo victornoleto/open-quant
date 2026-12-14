@@ -1,0 +1,16 @@
+slug: trend-sleeve/014-adaptive-trend
+kind: addendum
+registered: 2026-12-14          # after the main run (commits ecdcf08, 7c49e72) and before any run of the configuration below
+reason: >
+  The main run replicates the post's headline 1.46 points low (53.72% against 55.18%); zero cost, the 50% state and the fill do not close the gap. The scratch prototype run before the
+  main registration (meta.yaml `prototype`) had shown 55.6% with the volatilities on log returns, a lead the report names in "What changed". This addendum registers that one variant
+  so it is counted and tested instead of quoted.
+configuration:
+  LOGVOL: "the post's rule with the three volatilities (vol_s, vol_l, crisis_n) on log returns: oq_tools.signals.trend.realized_vol(px, n, log=True); everything else as meta.yaml `rule`"
+n_trials: 1                     # one more row of the leveraged-sleeve-signal family (752 for the study)
+hypotheses:
+  H10: >
+    LOGVOL is closer to the author: every cell of meta.yaml `bars.h1.post` that runs the rule (full_open, full_late, syn_ndx, syn_spx) is within the H1 tolerances, and the mean absolute
+    CAGR gap to the author's numbers over those four cells is smaller than the registered rule's. The headline cell was seen in the prototype (55.6%); the other three were not.
+reported_not_decided: >
+  LOGVOL in ruler P on MAIN against the base and TAT-NDXDIP-MACRO, with the swap rule's clauses (i) and (iii); the decision of H7 stays on ADAPTIVE as registered.
