@@ -20,6 +20,7 @@ related: [portfolio/002-core-plus-m4ux, trend-sleeve/005-aroon-vs-sma200, trend-
 - **10 of the 12 challenger accounts are admissible.** Every Nasdaq rule (Aroon, TAT-NDXDIP-MACRO, ADAPTIVE, LOGVOL, MED44) beats the M4UX at P 0.99 or more on LONG at both weights, keeps the account above -55%, and stays ahead at 3x cost, one session later and on REAL. Only the base slice (SMA200 +-2% of SPY into UPRO) is not: it trails the M4UX by 1.7 and 2.4 points.
 - **The overfit is the usual one.** The PBO of the 14 accounts is 0.17, but the winner's excess over the M4UX fails the deflated Sharpe at the family's n of 138 million trials (p 1.00) and at n = 14 alone (p 0.61), and its bootstrap interval spans zero: 3 of the 5 required gates pass. On the S&P before 1986 Aroon's slice makes 0.9% a year against 6.9% for T-bills.
 - **The drawdown being bought:** -44.5% on the account (LONG), -60% at the 5th percentile of the bootstrap, -27% in its worst calendar year. LOGVOL at 30% would buy -37.4%, -50.5% and -17.5%.
+- **Decision (addendum, after the results):** the slice moves from the M4UX to **LOGVOL at 30%**, the lower-risk end of the tie. The pick among the tied rules is post hoc; leaving the M4UX is the robust part. From 2026-12-15 it is tracked out of sample against M4UX, ADAPTIVE and AROON shadows (`addendum.yaml`).
 
 ## Why
 
@@ -95,6 +96,14 @@ The objective is decided by a CAGR ranking among the admissible pairs, and the t
 - **Cost and delay hurt the M4UX more than the challengers**, which trade less, so every gap widens at 3x cost and D+2. The gaps hold from each entry date (2000, 2003, 2011, 2015: `results/tables.md`).
 - **Overfit.** PBO of the 14 accounts on REAL before tax, 16 blocks: 0.166. The seven gates on AROON 30%'s daily excess over the M4UX at 30% (before tax, REAL): PBO, walk-forward (7 of 8), cost stress and the out-of-sample block pass; the deflated Sharpe fails at the family's n (p 1.00) and at n = 14 (p 0.61), the bootstrap interval of the Sharpe is [-0.28, 1.14], and the forward stress fails. Every candidate is the survivor of its own study's search, counted in the family `leveraged-sleeve-signal` (138,396,128 trials).
 - **Eras.** On the S&P from 1962 to 1985 (slice alone, after tax) the base makes 11.7%, ADAPTIVE on the S&P 7.0%, Aroon on the S&P 0.9% (with -89.6%), T-bills 6.9%. The Nasdaq rules' edge is a Nasdaq edge of 1987-2026; the S&P before 1986 does not repeat it, and for Aroon it reverses.
+
+## Decision (addendum)
+
+Registered in `addendum.yaml` after the report draft: the account's slice becomes LOGVOL at 30% in place of the M4UX at 30%. The reason is the tie above. AROON's 0.11-point lead over LOGVOL has a paired P of 0.53 on LONG and 0.30 on REAL, and LOGVOL has the shallower drawdown on every reading. The choice is made after seeing the results, so this study's statistics do not validate LOGVOL over AROON, ADAPTIVE or TAT. What they do support is leaving the M4UX.
+
+- **From 2026-12-15 everything is out of sample.** The account is tracked against three shadows at 30% (M4UX, ADAPTIVE, AROON) and reviewed at the end of 2027 and 2028, re-running this study's account on the forward window only, with no re-tuning.
+- **Stop and review** if the account falls more than 55% from its peak after 2026-12-15, or if LOGVOL's slice trails the M4UX shadow by more than 10 points cumulative at a review date.
+- **State at registration** (bars to 2026-12-11): the Nasdaq-100 is 6.7% under its SMA200, and the trend has been off since 2026-11-20, when the dip state was stopped out. TMF is under its own band, so the rule's target is 100% T-bills. The switch therefore sells the M4UX's legs (a realized result under the single 15% tax) and parks the slice in T-bills until the rule turns on.
 
 ## Conclusion / what I'd run
 

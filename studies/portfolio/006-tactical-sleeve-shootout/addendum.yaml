@@ -1,0 +1,26 @@
+slug: portfolio/006-tactical-sleeve-shootout
+kind: addendum
+registered: 2026-12-14          # after the main run and the report draft (commits 84f43db to ec13370); records the owner's decision, adds no configuration
+reason: >
+  The frozen objective names AROON at 30% (23.39% a year on LONG, drawdown -44.5%). Its lead over LOGVOL at 30% (23.25%, -37.4%) is 0.11 points with a paired P of 0.53 on LONG
+  and 0.30 on REAL (the post hoc block of results/tables.md): the two cannot be told apart in return, and LOGVOL has the shallower drawdown on every reading (LONG -37.4% against
+  -44.5%, REAL -32.3% against -44.4%, bootstrap P(drawdown no deeper than -55%) 0.981 against 0.884, the slice alone -55.6% against -89.8%). What is robust in the main run is
+  leaving the M4UX: five Nasdaq rules beat it at P 0.99 or more at both weights, through 3x cost, one more session of delay and the real-ETF window. The owner replaces the M4UX
+  and takes the lower-risk end of the tie.
+decision:
+  slice: LOGVOL                 # study trend-sleeve/014's addendum rule: Adaptive Trend with the three volatilities on log returns, into TQQQ, TMF while TMF is above its SMA200 +-3%, T-bills otherwise
+  weight: 0.30
+  replaces: M4UX at 0.30 (study portfolio/002's account)
+  chosen: after the results, by the owner, 2026-12-14; post hoc, so the main run's statistics do not validate this pick over AROON, ADAPTIVE or TAT
+  execution: "decided on the ^NDX close and TMF's adjusted close of t, traded at the close of t+1 (the study's D+1 close), 5-point minimum change, the account's 5-point band"
+n_trials: 0                     # LOGVOL at 30% is already one of the 14 accounts of the main run
+forward:
+  from: 2026-12-15              # the first session after this registration: everything from here is out of sample
+  shadows: ["M4UX at 0.30", "ADAPTIVE at 0.30", "AROON at 0.30"]
+  review: [2027-12-31, 2028-12-29]
+  stop_and_review_if: "the account's drawdown from its peak after 2026-12-15 is deeper than -55% (the frozen floor), or LOGVOL's slice trails the M4UX shadow by more than 10 points cumulative at a review date"
+  note: "a review re-runs this study's account on the forward window only; it does not re-tune LOGVOL"
+state_at_registration:          # read from the store (bars to 2026-12-11), not a backtest statistic
+  ndx_vs_sma200: "^NDX 26,313 against its SMA200 28,198 (6.7% below): trend OFF since 2026-11-20, when the dip state was stopped out"
+  tmf: "below its SMA200 band: OFF"
+  target: {TQQQ: 0.0, TMF: 0.0, T-bills: 1.0}
