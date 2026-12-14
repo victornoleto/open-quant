@@ -513,8 +513,8 @@ def t_signal(s: dict) -> str:
 
 def t_overfit(s: dict) -> str:
     o, e = s["overfit"]["pbo"], s["overfit"]["eras"]
-    rows = [{"measure": "PBO (CSCV, 16 blocks, 366 columns)", "value": f"{o['pbo']:.3f}", "reference": f"post {POST_N['gates']['pbo']} (12 configurations)"},
-            {"measure": "PBO, iteration 022 (12 configurations, 10 blocks, pass legacy)", "value": f"{s['parity']['pbo_iter022']['pbo']:.3f}", "reference": f"post {POST_N['gates']['pbo']}"},
+    rows = [{"measure": "PBO (CSCV, 16 blocks, 366 columns)", "value": f"{o['pbo']:.3f}", "reference": f"post {POST_N['gates']['pbo']} (no source in the legacy for this grid)"},
+            {"measure": "PBO, iteration 022 (12 configurations, 10 blocks, pass legacy)", "value": f"{s['parity']['pbo_iter022']['pbo']:.3f}", "reference": f"legacy 0.421 (post {POST_N['gates']['pbo']}, no legacy source)"},
             {"measure": "median logit", "value": f"{o['logit_median']:.2f}", "reference": "below 0: the in-sample winner is below the median out of sample"},
             {"measure": "Spearman of the Sharpe, era 1 against era 2", "value": f"{e['spearman_S']:.3f}", "reference": "1987-2000 against 2000-2026"},
             {"measure": "winner's rank by Sharpe, era 1 / era 2", "value": f"{e['winner']['rank_e1']} / {e['winner']['rank_e2']}", "reference": "of 366"}]

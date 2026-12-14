@@ -65,8 +65,8 @@
 <!-- t_overfit -->
 | measure | value | reference |
 |---|---|---|
-| PBO (CSCV, 16 blocks, 366 columns) | 0.271 | post 0.18 (12 configurations) |
-| PBO, iteration 022 (12 configurations, 10 blocks, pass legacy) | 0.464 | post 0.18 |
+| PBO (CSCV, 16 blocks, 366 columns) | 0.271 | post 0.18 (no source in the legacy for this grid) |
+| PBO, iteration 022 (12 configurations, 10 blocks, pass legacy) | 0.464 | legacy 0.421 (post 0.18, no legacy source) |
 | median logit | 1.92 | below 0: the in-sample winner is below the median out of sample |
 | Spearman of the Sharpe, era 1 against era 2 | 0.330 | 1987-2000 against 2000-2026 |
 | winner's rank by Sharpe, era 1 / era 2 | 2 / 34 | of 366 |
