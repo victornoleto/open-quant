@@ -44,6 +44,9 @@ CLAIMS = META["post_parity"]["post_claims"]
 MARKET = META["post_parity"]["market_claims"]
 PWIN = {k: [str(d) for d in v] for k, v in META["post_parity"]["windows"].items()}
 LEG = META["legacy"]
+# legacy ITER035_VARIANTS_VALIDATION.json (quantlab strategy_hunt_loop/deploy_studies/iter035_variants), 1986-01-03 to 2026-04-17, 10150 bars: the time-weighted CAGR of the legacy's
+# SPYSIM buy-and-hold and V1 curves; context only, added at the third reading (2026-12-14), no bar
+LEGACY_TWR_CAGR = {"BENCH_SPYSIM_buyhold": 0.11488421330283116, "V1_NTSX_GDE_67_33": 0.15421785318311731}
 SINCE_REAL = "1994-07-01"                               # the Real: `load_ptax` holds the rate flat before it, so the PTAX variant is also run from here (an addition after the first run, no bar)
 PLAIN = ["SPYSIM", "VTISIM", "VOO", "SCHG", "QQQ", "INFLATION", "CASHX", "IEFSIM", "GLDSIM", "GDESIM", "ZROZSIM", "SSOSIM", "KMLMSIM", "NTSX", "GDE", "KMLM", "SSO", "ZROZ", "GLD"]
 
@@ -181,6 +184,7 @@ def row(frame: Frame, h: int, vname: str, x: str, variant: str, with_irr: bool) 
     out["share_b_ahead"] = 1 - out["share_a_ahead"]
     m = C.multiplier(u["units"][x], u["units"]["SPY"])
     out.update({"m_" + k: v for k, v in C.quantiles(m).items()})
+    out["m_inv_median"] = float(np.median(1 / m))          # the odd window count makes this the reciprocal of the median of M
     out["cagr_gap_median"] = float(np.median(u["cagr"][x] - u["cagr"]["SPY"]))
     if with_irr:
         ia, ib = C.irr(a[:, -1], A_["initial"], A_["monthly"], h), C.irr(b[:, -1], B_["initial"], B_["monthly"], h)
@@ -296,19 +300,46 @@ def legacy_run(level: pd.Series, ptax: pd.Series | None, start: str | None = Non
             "irr": xirr([*dates, lv.index[-1]], flows) / 100, "deposits": int(len(pos)), "years": (lv.index[-1] - lv.index[0]).days / 365.25}
 
 
+def twr_cagr(level: pd.Series, a: str, z: str) -> float:
+    """Time-weighted CAGR of the level on the legacy's base: sessions / 252 years."""
+    lv = level.loc[a:z].to_numpy()
+    return float((lv[-1] / lv[0]) ** (C.TRADING_DAYS / (len(lv) - 1)) - 1)
+
+
+def irr_check(spy: pd.Series) -> dict:
+    """The exact IRR of the flows implied by each legacy line's own JSON (deposits on the SPY sessions, the JSON's final in BRL on the last one) against its `irr_approx`."""
+    p = LEG["rebuild"]
+    dates, pos, lv = deposits(spy, str(p["start"]), str(p["end"]))
+    brl = np.where(pos == 0, p["initial_brl"], p["monthly_brl"]).astype(float)
+    rows = {**{n: [v["final_usd"], v["multiplier_brl"], v["irr_approx"]] for n, v in LEG["json"].items()}, **LEG["quoted_not_rebuilt"]}
+    out = {}
+    for n, (final_usd, mult, approx) in rows.items():
+        final_brl = final_usd * p["usd_brl"]
+        implied = xirr([*dates, lv.index[-1]], [*(-brl), final_brl]) / 100
+        out[n] = {"final_usd": final_usd, "final_brl": final_brl, "multiplier_brl": mult, "irr_approx": approx, "implied_irr": implied, "ratio": approx / implied}
+    return out
+
+
 def legacy_block(px: pd.DataFrame, levels: pd.DataFrame) -> dict:
     ptax = load_ptax()
     v1 = C.ntsx_gde_level(px, cost=0.0, weights=LEG["rebuild"]["v1_weights"])
     series = {"BENCH_SPYSIM_buyhold": levels["SPY"], "V1_NTSX_GDE_67_33": v1}
     tol = LEG["tolerance"]
     since = SINCE_REAL
+    p = LEG["rebuild"]
     out = {"quoted_not_rebuilt": LEG["quoted_not_rebuilt"], "tolerance": tol}
     for name, lv in series.items():
         ref = LEG["json"][name]
         fixed, ptx = legacy_run(lv, None), legacy_run(lv, ptax)
         out[name] = {"json": ref, "fixed_fx": fixed, "ptax": ptx, "fixed_fx_since_real": legacy_run(lv, None, since), "ptax_since_real": legacy_run(lv, ptax, since),
                      "final_rel_diff": fixed["final_usd"] / ref["final_usd"] - 1, "irr_diff": fixed["irr"] - ref["irr_approx"],
+                     "twr_cagr": twr_cagr(lv, str(p["start"]), str(p["end"])), "legacy_twr_cagr": LEGACY_TWR_CAGR[name],
                      "pass": bool(abs(fixed["final_usd"] / ref["final_usd"] - 1) <= tol["final_usd_rel"] and abs(fixed["irr"] - ref["irr_approx"]) <= tol["irr"])}
+    # Third-reading diagnostic, no bar and not a trial: V1 with both legs free of financing cost, the assumption of the legacy's own V0 (cause of the V1 gap, see the report).
+    free = C.ntsx_gde_free_level(px, LEG["rebuild"]["v1_weights"]).reindex(levels.index).ffill()
+    fr = legacy_run(free, None)
+    out["V1_free_financing_probe"] = {"fixed_fx": fr, "final_rel_diff": fr["final_usd"] / LEG["json"]["V1_NTSX_GDE_67_33"]["final_usd"] - 1, "twr_cagr": twr_cagr(free, str(p["start"]), str(p["end"]))}
+    out["irr_check"] = irr_check(levels["SPY"])
     return out
 
 
@@ -325,7 +356,11 @@ def hypotheses(summary: dict) -> dict:
     sb = {x: sav[OWN[x]]["20"][x]["base"]["share_b_ahead"] for x in b["h3"]["vehicles"]}
     h3 = {"share_b_ahead_20y": sb, "modern": {x: sav["MODERN"]["20"][x]["base"]["share_b_ahead"] for x in b["h3"]["also_modern"]}, "bar": b["h3"]["share_b_ahead_min"], "pass": bool(all(v >= b["h3"]["share_b_ahead_min"] for v in sb.values()))}
     med = {x: [sav["LONG"][str(h)][x]["base"]["m_median"] for h in b["h4"]["horizons"]] for x in b["h4"]["vehicles"]}
-    h4 = {"median_m": med, "pass": bool(all(all(np.diff(v) > 0) for v in med.values()))}
+    # `pass` reads M by the description registered in meta (B_X / B_SPY, what a SPY saver must contribute to tie); the `savers.multiplier` line of meta writes the formula the other
+    # way round (B_SPY / B_X), so H4 is also reported under that reading (the reciprocal), added at the third reading.
+    med_inv = {x: [sav["LONG"][str(h)][x]["base"]["m_inv_median"] for h in b["h4"]["horizons"]] for x in b["h4"]["vehicles"]}
+    h4 = {"median_m": med, "pass": bool(all(all(np.diff(v) > 0) for v in med.values())),
+          "median_m_formula_reading": med_inv, "pass_formula_reading": bool(all(all(np.diff(v) > 0) for v in med_inv.values()))}
     hs = summary["head_start"]["LONG"]["20"]["share_c_ahead"]
     h5 = {"share_c_ahead_20y": hs, "bar": b["h5"]["share_c_ahead_min"], "pass": bool(hs >= b["h5"]["share_c_ahead_min"])}
     return {"H1": h1, "H2": h2, "H3": h3, "H4": h4, "H5": h5}

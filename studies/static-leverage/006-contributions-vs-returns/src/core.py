@@ -176,6 +176,19 @@ def ntsx_gde_level(px: pd.DataFrame, cost: float = COST, weights: dict | None = 
     return eq / eq.iloc[0]
 
 
+def ntsx_gde_free_level(px: pd.DataFrame, weights: dict) -> pd.Series:
+    """Diagnostic for the legacy's V1: NTSX and GDE rebuilt as 90/60 and 90/90 stacks of the plain series with NO financing cost on the borrowed leg (NTSX = 0.9 SPYSIM
+    + 0.6 IEFSIM less its expense ratio; GDE = 0.9 GLDSIM + 0.9 SPYSIM), yearly rebalance. The legacy's own V0 assumes free leverage; this is the same assumption."""
+    p3 = load_003()
+    r = {c: px[c].dropna().pct_change() for c in ("SPYSIM", "IEFSIM", "GLDSIM")}
+    legs = pd.DataFrame({"NTSX": 0.9 * r["SPYSIM"] + 0.6 * r["IEFSIM"] - p3.NTSX_ER / TRADING_DAYS, "GDE": 0.9 * r["GLDSIM"] + 0.9 * r["SPYSIM"]}).dropna()
+    quote = (1 + legs).cumprod()
+    quote = quote / quote.iloc[0]
+    w = pd.DataFrame(dict(weights), quote.index)
+    eq = sim.simulate(w, quote, quote, exec="close", cost=0.0, min_change=0.0, schedule=p3.period_ends(quote.index, "Y"), initial=10_000.0).gross.equity
+    return eq / eq.iloc[0]
+
+
 def vehicle_levels(px: pd.DataFrame, chains: dict[str, str]) -> pd.DataFrame:
     """Level of each vehicle on the sessions of SPYSIM, the chain of `chains[name]` read from the `load_prices` frame `px`; NTSX_GDE is `ntsx_gde_level`.
     The frame keeps its gaps; `carry_forward` fills them."""

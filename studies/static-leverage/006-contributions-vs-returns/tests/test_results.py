@@ -120,3 +120,42 @@ def test_legacy_rebuild_against_the_json():
 def test_figures_exist():
     for name in FIGURES:
         assert (STUDY / "assets" / f"{name}.png").stat().st_size > 10_000
+
+
+# ---- added at the third reading (2026-12-14), no bars ----------------------------------------------------
+
+IRR_LINES = ("BENCH_SPYSIM_buyhold", "V1_NTSX_GDE_67_33", "V0_PURE_no_margin_cost", "V0_PURE_with_4pct_margin_drag", "V2_LETF_2x_SSO_UBT_UGL_BIL", "V3_LETF_3x_UPRO_TMF_GLD_BIL")
+
+
+def test_legacy_irr_approx_is_not_the_exact_irr_of_the_json():
+    chk = SUMMARY["legacy"]["irr_check"]
+    assert set(chk) == set(IRR_LINES)
+    for n, v in chk.items():
+        assert 0.80 <= v["ratio"] <= 0.84, n
+        assert v["ratio"] == pytest.approx(v["irr_approx"] / v["implied_irr"], rel=1e-9)
+    assert abs(chk["BENCH_SPYSIM_buyhold"]["implied_irr"] - SUMMARY["legacy"]["BENCH_SPYSIM_buyhold"]["fixed_fx"]["irr"]) < 0.003
+
+
+def test_legacy_twr_cagr_locates_the_v1_gap():
+    for n in ("BENCH_SPYSIM_buyhold", "V1_NTSX_GDE_67_33"):
+        assert SUMMARY["legacy"][n]["twr_cagr"] > 0 and SUMMARY["legacy"][n]["legacy_twr_cagr"] > 0
+    assert META["legacy"]["json"]["BENCH_SPYSIM_buyhold"]["final_usd"] > 0
+    spy, v1 = SUMMARY["legacy"]["BENCH_SPYSIM_buyhold"], SUMMARY["legacy"]["V1_NTSX_GDE_67_33"]
+    assert abs(spy["twr_cagr"] - spy["legacy_twr_cagr"]) < 0.003                      # SPY's curve is the legacy's
+    assert v1["legacy_twr_cagr"] - v1["twr_cagr"] > 0.01                               # V1's curve is not
+
+
+def test_v1_gap_closes_when_the_legs_carry_no_financing_cost():
+    p = SUMMARY["legacy"]["V1_free_financing_probe"]
+    assert abs(p["final_rel_diff"]) < META["legacy"]["tolerance"]["final_usd_rel"]
+    assert p["final_rel_diff"] == pytest.approx(0.025, abs=0.005) and p["fixed_fx"]["multiplier_brl"] == pytest.approx(51.48, abs=0.05)
+
+
+def test_h4_under_the_formula_written_in_meta():
+    h4, s = SUMMARY["hypotheses"]["H4"], SUMMARY["savings"]["LONG"]
+    assert h4["pass_formula_reading"] is False and h4["pass"] is False
+    for x in ("SPY2X", "SPY3X"):
+        got = h4["median_m_formula_reading"][x]
+        assert len(got) == 4
+        for g, h in zip(got, ("10", "20", "30", "40")):
+            assert g == pytest.approx(1 / s[h][x]["base"]["m_median"], rel=1e-6)
