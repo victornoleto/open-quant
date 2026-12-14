@@ -1,0 +1,163 @@
+slug: portfolio/006-tactical-sleeve-shootout
+kind: study
+registered: 2026-12-14          # written and committed before the first run of src/run.py; only the first and last dates of the series were read (no weight, curve or statistic)
+question: >
+  Which rule should hold the tactical slice of the account in use, and at what weight? The account is study portfolio/002's: a return-stacked core of 55% GDE / 45% RSST bought once,
+  a tactical slice beside it, a 5-point band between the two sides, a monthly contribution to the side below its target and one 15% tax on the realized result of both sides
+  (`oq_tools.tactical.core_sleeve.simulate_account`). The slice has been, in turn, the SMA200 +-2% of SPY into UPRO with IEF off (trend-sleeve/000-004, portfolio/000), Aroon(180)
+  +-60 (trend-sleeve/005), the M4UX (composer/001, portfolio/002, the slice held today), TAT-NDXDIP-MACRO (trend-sleeve/007, a shadow) and Adaptive Trend on TQQQ (trend-sleeve/014,
+  draft). Each was judged by study trend-sleeve/004's swap rule, which refuses any drawdown more than 2 points deeper than the base's. The owner now accepts a deeper drawdown for
+  more return, so this study replaces that clause with a high-risk objective, frozen here before any run: the highest after-tax CAGR of the account subject to a maximum drawdown
+  of the account no deeper than -55% and P(CAGR above the M4UX at the same weight) of at least 0.95. Seven candidates, each at 20% and at 30% of the account, on the longest window
+  every candidate and the core share (1988-2026, simulated history before the ETFs) and on the real-ETF window (2011-2026); the slice alone on the S&P from 1962 and the Nasdaq from
+  1986; the overfit (PBO, deflated Sharpe at the family's n), a stationary bootstrap of 5,000 20-year paths, the eras and cost, tax and delay stress.
+hypotheses:
+  H1: >
+    ADAPTIVE at 30% is admissible under the frozen objective (`decision_rule`): its account's maximum drawdown is no deeper than -55% on LONG and on REAL, its P(CAGR above the M4UX
+    at 30%) on LONG is at least 0.95, and its gap over the M4UX stays positive on REAL, at 3x cost and one session later.
+  H2: >
+    The winner (if any) has a maximum drawdown of its account on LONG between -40% and -55%: the objective buys return with a deeper drawdown than the account in use (study
+    portfolio/002: -38.4% at 30% from 1988).
+  H3: >
+    On REAL (2011-2026, no 2000-2002) every one of the 14 accounts has a maximum drawdown no deeper than -55%: the drawdown clause is decided by LONG.
+  H4: >
+    MED44 (the best rule of studies trend-sleeve/010 to /013 against the base) is not admissible at either weight.
+  H5: >
+    The PBO (CSCV, 16 blocks, Sharpe) of the 14 accounts on REAL before tax is below 0.5.
+  H6: >
+    The winner's daily excess over the M4UX account (before tax) fails the deflated Sharpe at the family's n (p above 0.05).
+  H7: >
+    On the S&P 500 from 1962 to 1985 (the slice alone, SYN_SPX, after tax) the base slice makes less than T-bills plus 2 points a year, and ADAPTIVE on the S&P less than T-bills
+    (study trend-sleeve/014's H4 era).
+  H8: >
+    In the stationary bootstrap (LONG rows, mean block 63 sessions, 5,000 paths of 20 years) the winner's account at its weight has a maximum drawdown no deeper than -55% in at
+    least 80% of the paths and beats the M4UX account at the same weight in at least 60%.
+family: leveraged-sleeve-signal
+n_trials: 14
+n_trials_family: 138396128
+n_trials_note: >
+  14 = 7 candidates x 2 slice weights (20% and 30%), every one an account judged by the objective. The M4UX at 30% is the account study portfolio/002 already counted in family
+  composer-catalog-decay; it is counted again here because this family's deflation needs it among the columns. Not trials (the convention of studies trend-sleeve/008 to /014):
+  the windows, the eras, the entry dates, the slice alone, the synthetic panels, costs 2x and 3x, the tax at 0% and 22.5%, one more session of delay, the bootstrap paths and the
+  integrity runs. The candidates are each the product of their own study's search, already counted in this family, so every deflated number is read at the family's n.
+power:
+  p_pass_required_gates: 0.0
+  expected_sharpe: 0.8
+  note: "oq_tools.validation.power.p_pass(years=38.8, sharpe=0.8, trials=138396128): the family n is above the table's largest column, so the lookup returns 0.0 with no simulation"
+candidates:                     # decided at the close of t from the source study's own code, loaded from its files (importlib), never copied and never edited
+  BASE: {study: trend-sleeve/007-tqqq-dipbuy-shield, rule: "BASE: SPYSIM above its SMA200 +-2% holds UPRO, IEF while off", legs: [UPRO, IEF]}
+  AROON: {study: trend-sleeve/005-aroon-vs-sma200, rule: "A_FULL_SITE: Aroon(180) +-60 on ^NDX into TQQQ, SQQQ while off, the page's volatility trim into TMF and RSI bounce (the study's best Aroon in the final portfolio)", legs: [TQQQ, SQQQ, TMF, CASH]}
+  M4UX: {study: composer/001-blend4-to-m4ux, via: "portfolio/002's loaders (`load_c001`, `load_run_c001`): `m4ux_weights(mix(P.RW), P.C)` on composer/001's long and real panels", legs: [TQQQ, PSQ, ZROZ, BIL]}
+  TAT: {study: trend-sleeve/007-tqqq-dipbuy-shield, rule: TAT-NDXDIP-MACRO, legs: [TQQQ, QQQ, IEF]}
+  ADAPTIVE: {study: trend-sleeve/014-adaptive-trend, rule: "the registered defaults (`adaptive.DEFAULTS`), decided by 014's `adaptive_decided`", legs: [TQQQ, TMF, CASH]}
+  LOGVOL: {study: trend-sleeve/014-adaptive-trend, rule: "the addendum's LOGVOL: the defaults with the volatility on log returns", legs: [TQQQ, TMF, CASH]}
+  MED44: {study: trend-sleeve/012-public-rules-vs-sleeve, rule: "MED44 (`rules.github('MED44', ...)` on QQQSIM, TQQQSIM, SPYSIM and NFCI; CASH before the Nasdaq series)", legs: [TQQQ, CASH]}
+  best_of_010_013: >
+    Frozen rule: the configuration of studies trend-sleeve/010 to /013 with the largest after-tax CAGR gap over the base in ruler P on MAIN among those with P(CAGR above the base)
+    of at least 0.95. Study 012's MED44 (+3.23 points, P 0.998) beats MED41 (+2.87, P 0.991) and study 013's H4_ROTVR (+0.64, P 0.954); studies 010 and 011 never ran ruler P.
+  legs: >
+    M4UX holds composer/001's own panel prices (as in study portfolio/002). The other six hold the legs of their source study on the calendar of the account's panel: study
+    trend-sleeve/007's `World.levels` (study trend-sleeve/014's TMF splice included) for BASE, TAT, ADAPTIVE, LOGVOL and MED44; study trend-sleeve/005's `leg_levels` for AROON. Each
+    source's legs keep their own column names with a prefix, so no candidate reads another's leg. CASH is CASHX.
+account:                        # study portfolio/002's `account`, unchanged except the target and the execution
+  core: {GDE: 0.55, RSST: 0.45}
+  targets: [0.20, 0.30]
+  transfer: band
+  band: 0.05
+  contrib: 1000
+  contrib_mode: shortfall
+  core_band: null
+  exec: close
+  delay: 1                       # D+1 close: the weights decided at the close of t are the sleeve's target at the close of t+1
+  cost: 0.0005
+  min_change: 0.05
+  tax_rate: 0.15
+  initial: 10000
+  tool: oq_tools.tactical.core_sleeve.simulate_account
+  core_source: "study portfolio/002's `load()` (return-stacking/000's `build_funds`: GDE and RSST spliced onto their simulations)"
+  slice_alone: "target 1, no contribution, the core replaced by CASHX (it holds nothing at target 1): the slice's own after-tax account"
+windows:
+  LONG: {from: 1988-01-04, to: 2026-11-06, decides: true, note: "portfolio/002's long panel: the first session of 1988 (RSST's proxy starts 1987-12-31); the end is BIL's last adjusted close"}
+  REAL: {from: 2011-02-23, to: 2026-11-06, note: "portfolio/002's real panel: every sleeve leg is the real ETF (SQQQ is the store's modifier on QQQSIM; GDE and RSST stay spliced before 2022 and 2023)"}
+  SYN_SPX: {from: 1962-01-02, to: 2026-11-06, slice_alone: [BASE, ADAPTIVE_SPX, AROON_SPX], note: "S&P rules only: ADAPTIVE_SPX is 014's rule on ^GSPC into UPRO; AROON_SPX is A_FULL_SITE's spec of study trend-sleeve/005 on ^GSPC (UPRO on, SPXU off, the same trim and bounce), the same rules on other data, not trials"}
+  SYN_NDX: {from: 1987-01-02, to: 2026-11-06, slice_alone: [BASE, AROON, M4UX, TAT, ADAPTIVE, LOGVOL, MED44], note: "the first January every Nasdaq rule has its warm-up behind it; M4UX on composer/001's long panel"}
+  eras: {"1962-85": [1962-01-02, 1985-12-31], "2000-02": [2000-03-24, 2002-10-09], "2008": [2007-10-09, 2009-03-09], "2022": [2021-11-19, 2022-12-28]}
+  eras_note: "1962-85 on SYN_SPX only (slice alone); the three crashes are portfolio/002's peak-to-trough windows of the S&P 500, read on the full LONG runs (account) and SYN_NDX (slice)"
+  entry_dates: [2000-01-03, 2003-01-02, 2011-02-23, 2015-01-02]
+decision_rule:                  # frozen; replaces trend-sleeve/004's 2-point drawdown clause for this account only
+  objective: maximize the account's after-tax unit CAGR on LONG over the admissible (candidate, weight) pairs
+  admissible_if: >
+    (a) the maximum drawdown of the account's after-tax unit curve is no deeper than `mdd_floor` on LONG and on REAL; (b) P(CAGR above the M4UX account at the same weight) on
+    LONG is at least `p_min` (paired stationary bootstrap of the monthly log-return difference of the after-tax unit curves, `tests.bootstrap`); (c) the after-tax CAGR gap over the
+    M4UX at the same weight is above zero on REAL, on LONG at 3x cost, and on LONG one session later (D+2).
+  thresholds: {mdd_floor: -0.55, p_min: 0.95, gap_min: 0.0}
+  reference: M4UX
+  weights: [0.20, 0.30]
+  if_none: "the M4UX stays, at the larger weight whose account clears the drawdown clause (a); 20% if neither"
+  reported_not_vetoing: [pbo, dsr, walk_forward, bootstrap_gate, cost_stress_gate, mc_paths, eras, tax_stress, entry_dates]
+  chosen_by: owner, 2026-12-14 (core = portfolio/002, reference = M4UX, mdd_floor = -55%)
+tests:
+  bootstrap: {paths: 5000, mean_block_months: 12, seed: 0, kind: "paired stationary bootstrap of the monthly log-return difference (study trend-sleeve/004's test, `C18.p_beats` of study trend-sleeve/007's chain)"}
+monte_carlo:
+  tool: oq_tools.tactical.core_sleeve.joint_bootstrap
+  paths: 5000
+  years: 20
+  block: 63
+  band: 0.05
+  initial: 10000
+  contrib: 1000
+  every: 21
+  seed: 0
+  rows: "LONG: the daily returns of the core alone (target 0) and of each slice alone (target 1), all after tax, on the sessions they share; the same rows and seed for every candidate, so path i is the same days for all"
+  read: "per candidate and weight: P(max DD no deeper than -55%), the median and 5th percentile CAGR, P(final above the M4UX account on the same path)"
+robustness:
+  costs: [2, 3]
+  tax: [0.0, 0.225]
+  delay: 2
+  pbo: {blocks: 16, columns: "the 14 accounts' daily unit returns on REAL, before tax"}
+  gates: "the seven gates (`run_gates`) on the winner's (or, with none, ADAPTIVE at 30%'s) daily difference curve against the M4UX account at the same weight, before tax, on REAL; `rerun(m)` reruns both at cost x m"
+validation:
+  pbo: {}
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 32}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  dsr_also_at_n: [14]
+seed: 0
+integrity:
+  FINAL_base_is_000: {study: portfolio/000-return-stacking-final-portfolio, keys: "portfolio.FINAL.headline_net cagr and max_drawdown", tolerance: 1.0e-6, how: "BASE in study portfolio/000's FINAL through study trend-sleeve/007's ruler P (study trend-sleeve/014's identity)"}
+  M4UX_is_002: {study: portfolio/002-core-plus-m4ux, keys: "configs S|0.3 (long and real): irr, cagr, max_dd", tolerance: 1.0e-6, how: "the M4UX account at 30% with portfolio/002's exact account (next open, no delay) on this study's assembled prices"}
+  core_drift: {tolerance: 1.0e-12, how: "target 0, no cost, tax or contribution: the account equals 55/45 GDE/RSST bought and held"}
+  weights_sum: "every decided row of every candidate sums to 1 to 1e-9"
+  no_look_ahead: "ADAPTIVE's decided weights before t do not change when its inputs are cut at t (12 random cuts; study trend-sleeve/014's check)"
+costs:
+  base_bps: 5
+  stress: [2, 3]
+tax:
+  rate: 0.15
+  rule: "one tax on the realized result of the two sides together, paid on the first session of the next year, no loss carried (study portfolio/002)"
+datasets:
+  source: "oq_data.store through each source study's loaders (`oq_tools.core.backtest.load_prices`, `store.bars`, `store.read`); nothing is synced and nothing is written to the database"
+  series_dates:                 # read on 2026-12-14 before the first run (dates only)
+    SPYSIM: [1885-03-20, 2026-11-27]
+    QQQSIM: [1986-01-02, 2026-11-27]
+    TQQQSIM: [1986-01-02, 2026-11-27]
+    TMFSIM: [1962-01-02, 2026-11-27]
+    RSSTSIM: [1999-12-31, 2026-11-27]
+    KMLMSIM: [1987-12-31, 2026-11-30]
+    GDESIM: [1968-04-01, 2026-11-27]
+    TQQQ: [2010-02-11, 2026-11-27]
+    TMF: [2009-04-16, 2026-11-27]
+    BIL: [2007-05-30, 2026-11-06]
+    NFCI: [1971-01-08, 2026-12-04]
+    "^NDX": [1985-10-01, 2026-12-11]
+    "^GSPC": [1928-01-03, 2026-12-11]
+content_policy: "study portfolio/002's: the M4UX is only 'the M4UX of composer/001'; no tree, rule, name, author or parameter of its trees is in any tracked file of this study"
+origin_post: null
+origin_studies: [portfolio/002-core-plus-m4ux, trend-sleeve/005-aroon-vs-sma200, trend-sleeve/007-tqqq-dipbuy-shield, trend-sleeve/012-public-rules-vs-sleeve, trend-sleeve/014-adaptive-trend, composer/001-blend4-to-m4ux]
+out_of_scope:
+  - "re-tuning any candidate: each runs its source study's frozen configuration"
+  - "the core's weights (55/45 is study portfolio/002's) and portfolio/000's JPFP sleeve"
+  - "weights other than 20% and 30%"
