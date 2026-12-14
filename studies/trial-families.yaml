@@ -194,3 +194,11 @@ stack-entry-timing:
     gain; entering early buys no tail; the stock-bond fund as the core does not serve accumulation; and the excess of the stack over SPY does not pass the five required gates.
   differs_from: brazil-lifecycle-glide-path (a Brazilian fixed-income glide path over resampled futures; this is a US stack over the windows of one history), return-stacked-core (the stack held flat over its history; this changes when it enters), and static-leverage-blends (fixed mixes judged over windows without a contribution stream)
   power: 0.0 (five required gates, table cell 40 years, Sharpe 0.0, n 1000)
+stack-final-portfolio-1968:
+  opened: 2026-12-14
+  hypothesis: >
+    The final portfolio (45% SPY plus managed futures minus cash, 35% GDE, a 20% SMA200 +-2% slice, UPRO / IEF) run back to 1968 with a managed-futures proxy for 1968-87 chosen by its correlation with KMLM in 1988-2016 and calibrated
+    three ways still beats SPY after tax in the proxy era with a shallower drawdown, the gap to the same portfolio without managed futures depends on the calibration, the two weaknesses the legacy found (1980-82 with gold, 1987 with
+    UPRO in the slice) reproduce, and the excess over SPY on the whole history does not pass the five required gates.
+  differs_from: stack-final-portfolio (the same portfolio pushed back to 1968 with a pre-registered managed-futures proxy; a separate family keeps the counts of portfolio/000 unchanged)
+  power: 0.0 (five required gates, table cell 40 years, Sharpe 0.0, n 1000)

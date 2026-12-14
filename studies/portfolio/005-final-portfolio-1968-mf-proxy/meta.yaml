@@ -1,0 +1,179 @@
+slug: portfolio/005-final-portfolio-1968-mf-proxy
+kind: study
+registered: 2026-12-14          # written and committed before any correlation, calibration or portfolio metric was computed on the store; only the first and last dates and the counts of the series were read
+question: >
+  The final portfolio of the series (45% stack of SPY plus managed futures minus cash, 35% GDE, a 20% slice that is UPRO while SPY sits above its 200-day average by 2% and IEF otherwise) has a history only from 1988, because
+  managed futures (KMLMSIM) start there, although GDESIM starts in 1968-04. Fill the managed-futures leg of 1968-04 to 1987-12 with a proxy chosen by its monthly correlation with the excess return of KMLMSIM over cash in 1988-2016
+  (the candidates: the Global Factor Premiums trend of all asset classes, the same without equities, and a replica of the MLM index rule on 23 markets), calibrate it three ways (the ceiling that keeps the proxy's own
+  advantage, KMLM's Sharpe, zero excess over cash), and run the portfolio from 1968-04 to the end of the store against SPY, 60/40 and the same portfolio without managed futures. Does the thesis hold in a period that was bad for
+  equities and was never used to choose the weights, and do the two weaknesses the legacy found (1980-82 with gold, 1987 with UPRO in the slice) reproduce? If the best correlation stays under 0.50 the proxy is weak and the numbers of
+  1968-87 are description, not evidence.
+hypotheses:
+  H0: >
+    The proxy is `GFP_XEQ` and its correlation with KMLM's monthly excess return in 1988-01 to 2016-12 is at least 0.50 (the legacy: 0.557, against 0.528 for `GFP_MA` and 0.435 for `MLM_REP`). If the selected correlation is below 0.50
+    the proxy is weak (`weak: true`), H1 to H4 are reported as descriptive and the report opens with it.
+  H1: >
+    Floor (calibration C3, period A = 1968-04-02 to 1987-12-31, after tax): the portfolio has a higher Sharpe and a shallower maximum drawdown than SPY (the legacy: 0.25 against 0.17; -41.2% against -44.9%).
+  H2: >
+    Central case (C2, A): the stationary bootstrap of the monthly difference to SPY (mean block 12, 5,000 resamples) gives P(portfolio > SPY) of at least 0.80 (the legacy: 0.89).
+  H3: >
+    1973-74: the maximum fall inside the window is smaller than SPY's in all three calibrations (the legacy: -26.8%, -31.5% and -34.0% against -44.9%).
+  H4: >
+    C2, A: the CAGR of the portfolio is above that of the same portfolio without managed futures (the legacy: 15.0% against 12.2%).
+  H5: >
+    The weakness of 1980-82 reproduces (C2, window 1980-11-01 to 1982-08-31): the maximum fall inside the window is at least 10 points deeper than SPY's and the return of the window is below SPY's (the legacy: -38.5% against -19.7%;
+    -8.8% against +3.7%).
+  H6: >
+    The weakness of 1987 reproduces (C2, window 1987-08-01 to 1987-12-31): the maximum fall inside the window is deeper than SPY's and the slice is in UPRO in at least 40% of the sessions of the window (the legacy: -40.4% against -32.9%;
+    50%).
+  H7: >
+    The value of managed futures depends on the calibration (A): the CAGR of the portfolio at the floor (C3) is not above that of the portfolio without managed futures (the legacy: 11.4% against 12.2%).
+  H8: >
+    The whole history (T = 1968-04-02 to the effective end, C2, after tax): the portfolio has a higher CAGR and a shallower maximum drawdown than SPY (the legacy to 2026-09: 15.95% against 10.84%; -41.6% against -55.1%).
+  H9: >
+    The excess of the portfolio (C2) over SPY, daily over T, does not pass the five required gates at the n of the family (at most 4 of 5; the legacy ran no gates).
+family: stack-final-portfolio-1968
+n_trials: 10
+n_trials_note: >
+  Every portfolio whose result is read counts: the three proxies times the three calibrations, 9, plus the same portfolio without managed futures (`NO_MF`), 10. SPY and 60/40 are benchmarks, not trials. The legacy looked at the
+  same ten (its robustness table) and no grid. The raw proxy (no calibration) is read only as a moment of its series, never as a portfolio. Not trials (nothing is chosen from them): the cost stress at 2x and 3x, the D+1
+  execution, the result before tax, the two sub-periods, the attribution by leg, the rolling 10-year windows, the gates and the parity with the post.
+power:                          # oq_tools.validation.power.p_pass(years=58.65, sharpe=0.0, trials=10): the table's cell is 40 years, Sharpe 0.0, n 1000 (years clamp down, trials are rounded up to the 20 of the grid)
+  p_pass_required_gates: 0.0
+  expected_sharpe: 0.0          # H9 expects a failure: the excess of this portfolio over SPY is one path of 58 years, and the five gates cannot certify it at the n of the family
+honesty: >
+  The legacy's results were read before this registration and the bars come from them, not from a fresh run. Seen: the legacy SPEC (pre-registered 2026-11-01, `SPEC.sha256`), WRITEUP and REPORT in full, `results/proxies.json`
+  (correlations 0.528, 0.557 and 0.435; the moments of KMLM in 1988-2016 and of the three calibrations in 1968-87), `results/long_run.json` (the three tables of the portfolio, the crises of A with the falls and the returns of the
+  window, the share of the slice on, the bootstrap against SPY, 60/40 and `NO_MF`, the 3 x 3 robustness table), `results/post_numbers.json`, the post (Reddit 1xlg11h and its 17 comments) and the legacy code. H1 to H4 are the
+  legacy's own hypotheses, fixed in its SPEC before its run; H5 to H8 take their bars from the legacy numbers already seen and H9 is new (the legacy ran no gates). New here and not seen: every number on the current store
+  (the current vintage of the World Bank Pink Sheet, the 14 H.10 series from FRED, the window to the last common session of the store and not to 2026-09-30), the gates, the cost stress, D+1, the sub-periods and the attribution by leg.
+  The legacy's own inconsistency is kept in view: its REPORT reports the 1980-82 comparison as window returns (-8.8% against +3.7%) and its WRITEUP and the post as falls inside the window (-38.5% against -19.7%); this study writes both
+  and H5 asks for both. The numbers here will differ from the legacy's in the cells that depend on the data vintage (`MLM_REP`) and on the engine; the `parity` block replays the legacy's window (end 2026-09-30) cell by cell, and a cell outside
+  the tolerance is reported, not adjusted.
+proxy:
+  candidates:
+    GFP_MA: "the multi-asset trend column MA of the Global Factor Premiums dataset (`gfp:factor:GFP_TREND_MA`, stored in percent, divided by 100)"
+    GFP_XEQ: "the simple mean, skipping empty cells, of the trend columns FI, COM and FX (`GFP_TREND_FI`, `GFP_TREND_COM`, `GFP_TREND_FX`; equities left out because the portfolio already holds them and KMLM does not)"
+    MLM_REP: "a replica of the MLM index rule on 23 of its 25 markets (heating oil and gasoline are not in the Pink Sheet): at the end of month t-1, long a market whose price is at or above the mean of its last 12 monthly closes, short below it; the return of month t is the simple mean over the markets with a signal and a return of sign x market return; a market enters after 12 months of history"
+  mlm_markets:
+    pink_sheet: {series: [WB_MAIZE, WB_SOYBEANS, WB_SOYBEAN_MEAL, WB_SOYBEAN_OIL, WB_WHEAT_US_HRW, WB_CRUDE_OIL_AVG, WB_NATURAL_GAS_US, WB_BEEF, WB_GOLD, WB_COPPER, WB_SILVER, WB_COFFEE_ARABICA, WB_COTTON_A, WB_SUGAR_WORLD],
+                 rule: "monthly averages dated the 1st, moved to the end of the same month; the signal skips one month (the average at t-2 against its 12-month mean) because a monthly average has artificial autocorrelation at the first lag; the return is mean_t / mean_(t-1) - 1; flat prices (crude oil until 1973, gold until 1968) give zero return"}
+    currencies: {series: "AUD (DEXUSAL), GBP (DEXUSUK), CAD (1 / DEXCAUS), JPY (1 / DEXJPUS), CHF (1 / DEXSZUS), DEM", rule: "H.10 daily, the last value of the month, USD per unit; DEM is DKK (1 / DEXDNUS) until 1999-01 inclusive and EUR (DEXUSEU) afterwards, chained by returns; no skip; from 1971-01; spot return in USD, no interest differential"}
+    rates: {series: [SHYSIM, IEFSIM, TLTSIM], rule: "the monthly excess return over CASHX stands in for the 5-year note, the 10-year note and the long bond; the signal is read on the cumulative index of the excess itself; no skip"}
+    count: "14 + 6 + 3 = 23"
+  target: "k = the monthly excess return of KMLMSIM over CASHX (last value of each calendar month, pct change), from 1988-01"
+  validation_window_O: ["1988-01-31", "2016-12-31"]          # 348 months, where the trend dataset and KMLM coexist
+  metrics: "corr_O, corr_8804 (to 2004-12), beta = cov(k, g) / var(g), crisis_hit = the share of the 12 worst months of SPYSIM in O where sign(g) = sign(k)"
+  rule: "the candidate with the highest corr_O is chosen; weak when that correlation is below 0.50"
+  weak_threshold: 0.50
+  weak_rule: "if weak, `weak: true` in the summary, H1 to H4 are reported as descriptive (neither pass nor fail) and the numbers of 1968-87 are description, as the legacy's SPEC section 3"
+calibrations:
+  P: ["1968-04-30", "1987-12-31"]                           # the proxy era (months)
+  b: "sigma_k(O) / sigma_g(O) over the common months of O"
+  C1: "x = mu_k(O) - b * mu_g(O) + b * g (ceiling: in O the mean and the volatility are KMLM's, and before 1988 the proxy keeps the advantage it has over itself afterwards)"
+  C2: "x = b * (g - mu_g(P)) + mu_k(O) (central: in P the mean is KMLM's mean in O and the volatility is the proxy's, scaled)"
+  C3: "x = b * (g - mu_g(P)) (floor: zero mean in P, only timing and correlation)"
+  monthly_to_daily: "x becomes a daily return by the geometric root over the sessions of the month on the SPYSIM calendar, so a month's return is spread evenly and the proxy neither gains nor loses on a crash day"
+portfolio:
+  weights: {STACK: 0.45, GDESIM: 0.35, slice: 0.20}
+  STACK68: "base 1 at 1968-04-01 (the first day of GDESIM); the daily return is r_SPYSIM + x until 1987-12-31 (x the calibrated proxy of the day); from 1988-01-04 it is r_SPYSIM + r_MF - r_CASHX with MF = KMLMSIM until 2000-01-03 (inclusive) and DBMFSIM after it (the stack of the post, that the legacy called SMFX)"
+  mf_splice: "2000-01-03"
+  slice: "UPROSIM while the state of the SMA200 of SPYSIM with a 2% band (on above 1.02 times the average, off below 0.98, held between, off in the warm-up; computed on the whole history of SPYSIM) was 1 at the close of the session before, IEFSIM while it was 0; the state of the close of t acts at the close of t+1"
+  engine: "oq_tools.core.sim.simulate: exec at the close, 5 bps a side, trades at the first session, at the last session of each calendar month and on every change of the target, annual tax of 15% (Law 14,754) on the net realised gain; the `net` curve is the result, the `gross` curve is the result before tax"
+  assets: "the SIM series of the store, as they are (the legacy applied no extra expense ratio to UPRO or IEF)"
+comparators:
+  SPY: "SPYSIM bought and held on the first session of the period (no sale, no tax)"
+  "6040": "60% SPYSIM / 40% IEFSIM, rebalanced at the last session of each month, same engine and same tax"
+  NO_MF: "45% SPYSIM / 35% GDESIM / 20% the same slice, same engine: the portfolio without managed futures"
+periods:
+  T: {start: "1968-04-02", end: "the last session common to every series used (the effective end; 2026-11-27 is expected, KMLMSIM runs to 2026-11-30 and the rest to 2026-11-27)"}
+  A: {start: "1968-04-02", end: "1987-12-31", note: "the proxy era; a prefix of the T run (the engine is causal and the last sale is deferred)"}
+  B: {start: "1988-01-04", end: "the effective end", note: "a fresh run from 1988-01-04; the portfolio with STACK68 has to equal the one with the stack built from 1987-12-31 (the legacy's SPEC section 5 check)"}
+  parity: {end: "2026-09-30", note: "the legacy's window; T and B are cut at this date for the parity cells"}
+crises:
+  "1969-70": ["1968-11-01", "1970-06-30"]
+  "1973-74": ["1973-01-01", "1974-12-31"]
+  "1980-82": ["1980-11-01", "1982-08-31"]
+  "1987": ["1987-08-01", "1987-12-31"]
+  measures: "`fall` = the worst peak-to-trough inside the window; `window` = the return from the last session before the window to its last session; both are written for the portfolio, the comparators and the assets (SPYSIM, GLDSIM, GDESIM, UPROSIM, IEFSIM, the C2 stack); the share of the window's sessions with the slice in UPRO; the contribution of each leg (45 STACK, 35 GDE, 20 slice) as its weight times its window return, an approximate attribution that is descriptive and not a trial"
+bootstrap: {block_mean: 12, resamples: 5000, seed: 0, series: "the monthly (end of month) log difference of the net curves, portfolio minus reference, in A; P = the share of resamples whose sum is above zero; the difference in points a year is expm1(mean x 12) x 100", references: [SPY, "6040", NO_MF]}
+benchmark: SPY
+bars:
+  h0: {selected: GFP_XEQ, corr_min: 0.50}
+  h1: {calibration: C3, period: A, sharpe_above_spy: true, mdd_shallower_than_spy: true}
+  h2: {calibration: C2, period: A, reference: SPY, p_better_min: 0.80}
+  h3: {crisis: "1973-74", calibrations: [C1, C2, C3], fall_smaller_than_spy: true}
+  h4: {calibration: C2, period: A, cagr_above: NO_MF}
+  h5: {calibration: C2, crisis: "1980-82", fall_deeper_than_spy_pp_min: 10.0, window_return_below_spy: true}
+  h6: {calibration: C2, crisis: "1987", fall_deeper_than_spy: true, slice_on_share_min: 0.40}
+  h7: {calibration: C3, period: A, cagr_not_above: NO_MF}
+  h8: {calibration: C2, period: T, cagr_above_spy: true, mdd_shallower_than_spy: true}
+  h9: {series: PORT_C2, required_gates_max_passed: 4}
+validation:                     # `oq_tools.validation.gates` on cumprod(1 + r_PORT_C2 - r_SPY), daily, over T; `rerun(mult)` is the same curve with the cost times mult
+  pbo: {}                       # the daily excess over SPY of the ten counted portfolios (net)
+  dsr: {family: stack-final-portfolio-1968, ledger_rows: 87}   # the ledger rows after this study's own row (86 before it)
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  against_spy: "`oq_tools.core.relative`: the relative equity of PORT_C2 over SPY on T (daily, default warm-up), its summary, and the 10-year windows with the telltale"
+seed: 0
+costs:
+  base: {turnover_bps_per_side: 5}
+  stress: [2, 3]                # 10 and 15 bps, the C2 portfolio, periods A and T
+  tax: "15% a year on the realised gain (Law 14,754, the repository's convention), applied to the whole history; SPY is held and pays none"
+execution:
+  base: "the signal of the close of t acts at the close of t+1 (lag 1); month-end rebalancing at the last session of the month"
+  robustness: "D+1 on C2: the slice lags two sessions and the month-end rebalance runs one session later"
+robustness:
+  tables: "3 proxies x 3 calibrations in A (CAGR, maximum drawdown, Sharpe); costs 2x and 3x and D+1 on C2 in A and T; the result before tax in A and T; the sub-periods 1968-04-02 to 1977-12-31 (a prefix of the T run) and 1978-01-02 to 1987-12-31 (a fresh run) on C2; the 10-year rolling CAGR by month of entry; the calendar years above SPY"
+metrics:
+  cagr: "(nav_end / nav_start) ** (365.25 / days) - 1"
+  cagr_x_cash: "the same over the ratio nav / CASHX"
+  mdd: "daily peak to trough"
+  sharpe: "the monthly (end of month) excess of the net curve over CASHX, mean over standard deviation times the square root of 12"
+  worst_year: "the worst calendar year of the net curve"
+  rolling10: "the CAGR of the month-end values 120 months apart; the worst (with its end month) and the median"
+parity:
+  mode: "the legacy window (end 2026-09-30), cell by cell against the legacy's `proxies.json`, `long_run.json` and `post_numbers.json` and the post; the rebuilt cells are computed on the current store"
+  tolerance: {correlation: 0.01, moment_pp: 0.3, cagr_pp: 0.3, excess_pp: 0.3, mdd_pp: 1.0, sharpe: 0.03, p_better: 0.03, diff_pp_yr: 0.3, crisis_pp: 1.5, growth_of_10k_rel: 0.10, years_above_spy: 1, slice_on_share: 0.03}
+  note: "`MLM_REP` can differ by the data vintage of the Pink Sheet (the legacy read the 2025 workbook, the store holds the current one) and a cell outside the tolerance is reported, not adjusted"
+datasets:
+  source: "`oq_data.store` through `oq_tools.core.backtest.load_prices` (the SIM series and CASHX) and `oq_data.store.read` (the Global Factor Premiums, the Pink Sheet, the H.10 series of FRED); nothing is synced and nothing is written to the database"
+  tickers: [SPYSIM, CASHX, SHYSIM, IEFSIM, TLTSIM, KMLMSIM, DBMFSIM, GDESIM, GLDSIM, UPROSIM]
+  series_dates:                 # read before the registration (dates and counts only)
+    SPYSIM: [1885-03-20, 2026-11-27, 35489]
+    CASHX: [1885-03-20, 2026-11-27, 35489]
+    SHYSIM: [1962-01-02, 2026-11-27, 16336]
+    IEFSIM: [1962-01-02, 2026-11-27, 16336]
+    TLTSIM: [1962-01-02, 2026-11-27, 16336]
+    KMLMSIM: [1987-12-31, 2026-11-30, 9802]
+    DBMFSIM: [2000-01-03, 2026-11-27, 6767]
+    GDESIM: [1968-04-01, 2026-11-27, 14763]
+    GLDSIM: [1968-04-01, 2026-11-27, 14763]
+    UPROSIM: [1885-03-20, 2026-11-27, 35489]
+    GFP_TREND_MA: [1800-01-31, 2016-12-31, 2604]
+    GFP_TREND_FI: [1800-01-31, 2016-12-31, 2604]
+    GFP_TREND_COM: [1878-03-31, 2016-12-31, 1666]
+    GFP_TREND_FX: [1800-03-31, 2016-12-31, 2602]
+    "WB_* (14 series, the Pink Sheet)": [1960-01-01, 2026-11-01, 803]
+    DEXUSAL: [1971-01-04, 2026-12-04, 14016]
+    DEXUSUK: [1971-01-04, 2026-12-04, 14023]
+    DEXUSEU: [1999-01-04, 2026-12-04, 7002]
+    DEXCAUS: [1971-01-04, 2026-12-04, 14029]
+    DEXJPUS: [1971-01-04, 2026-12-04, 14017]
+    DEXSZUS: [1971-01-04, 2026-12-04, 14023]
+    DEXDNUS: [1971-01-04, 2026-12-04, 14022]
+  wb_vintage: "the Pink Sheet in the store is the 2026-12 workbook; the legacy read the 2025 workbook, and the World Bank revises history (median difference at most 0.1% for gold, crude oil, beef and the grains, 1.0% for sugar), so the numbers of `MLM_REP` can differ slightly"
+  gfp_license: "Global Factor Premiums (Baltussen, Swinkels and van Vliet 2021), figshare 14237024, CC BY 4.0; commercial use asks for the authors' consent"
+origin_post: {url: "https://www.reddit.com/r/LETFs/comments/1xlg11h/return_stacking_part_45_my_final_portfolio_back/", id: 1xlg11h, date: 2026-11-01}
+origin_studies: [portfolio/000-return-stacking-final-portfolio]
+legacy_paths:
+  - quantlab studies/etf/mf-long-proxy (SPEC.md, WRITEUP.md, REPORT.md, src/mf_proxy.py, src/proxies_step.py, src/long_run.py, src/post_numbers.py, results/proxies.json, results/long_run.json, results/post_numbers.json)
+  - quantlab the legacy hunt study (src/hunt.py, metrics), studies/etf/sleeve-vs-letf-rotation/src/compare.py (run_weights), studies/etf/sleeve-final-verification/src/battery.py (the slice, p_better)
+out_of_scope:
+  - "heating oil and gasoline (not in the Pink Sheet): the replica has 23 of the 25 markets of the MLM index"
+  - "the trend dataset after 2016-12 (frozen): the validation window ends there and the candidates enter the portfolio only to 1987"
+  - "RSST and RSSTSIM in place of the stack after 2000: the stack keeps the legacy's SMFX (KMLMSIM then DBMFSIM)"
+  - "futures instead of spot for commodities and currencies, the interest differential of the currencies, SRW wheat"

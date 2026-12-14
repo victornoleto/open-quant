@@ -85,3 +85,4 @@ date,family,study,n_configs,source
 2026-12-13,brazil-real-yield-tilt,brazil/007-brazil-real-yield-tilt,8,meta.yaml
 2026-12-13,portfolio-bootstrap-stress,portfolio/003-montecarlo-stress,27,meta.yaml
 2026-12-14,stack-entry-timing,portfolio/004-glidepath-stack-timing,21,meta.yaml
+2026-12-14,stack-final-portfolio-1968,portfolio/005-final-portfolio-1968-mf-proxy,10,meta.yaml
