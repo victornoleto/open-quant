@@ -19,25 +19,24 @@ related: [portfolio/000-return-stacking-final-portfolio, portfolio/004-glidepath
 **TL;DR**
 
 - **The proxy is moderate, not strong.** The best of three candidates, `GFP_XEQ` (trend on futures of commodities, bonds and currencies, equities left out), correlates 0.557 with KMLM over 1988-2016, above the registered bar of 0.50 and explaining about 31% of the variance of the target. The other two score 0.528 (`GFP_MA`) and 0.431 (an MLM-style rule rebuilt on 23 spot markets). Every number before 1988 depends on this link and on how the proxy is scaled.
-- **In 1968-87 (the proxy era, after Brazilian tax) the 45 stack / 35 GDE / 20 SMA200-slice portfolio earns 15.1% a year with a calibration that gives the proxy KMLM's mean excess return (C2), 11.5% with zero excess (C3) and 23.4% at the ceiling (C1); SPY earns 9.5% and 60/40 8.9%.** Without any managed futures the same book earns 12.3%, so the leg is worth 2.8 points in C2 and nothing in C3 (11.5% against 12.3%). The bootstrap puts C2 above SPY with P = 0.89.
+- **In 1968-87 (the proxy era, after Brazilian tax) the 45 stack / 35 GDE / 20 SMA200-slice portfolio earns 15.1% a year with a calibration that gives the proxy KMLM's mean excess return (C2), 11.5% with zero excess (C3) and 23.4% at the ceiling (C1); SPY earns 9.5% and 60/40 8.9%.** Without any managed futures the same book earns 12.3%, so the leg is worth 2.8 points in C2 and costs 0.8 in C3 (11.5% against 12.3%). The bootstrap puts C2 above SPY with P = 0.89.
 - **Both weaknesses the post named reproduce.** In 1980-82 the portfolio falls -38.5% inside the window and ends it -8.8%, while SPY falls -19.7% and ends +3.7%: GDE loses 44% over it. In 1987 it falls -40.4% against SPY's -32.9%, with the slice in UPRO in 51% of the sessions. The maximum drawdown of the whole history is the 1987 fall, -40.4%, not 2008 (-39.3%).
-- **Over the whole history to 2026-11-27 the portfolio (C2) earns 15.8% against SPY's 10.7%, with a maximum drawdown of -40.4% against -55.1%; the 1988-onward half, where the managed-futures leg is real, earns 16.3% against 11.3%.** The worst 10-year CAGR is 3.0% (SPY -3.4%).
-- **H0 to H8 hold and H9 fails: the excess over SPY passes all five required gates, where the registered expectation was at most four.** PBO is 0.016, walk-forward 7 of 8, the bootstrap interval stays above zero, and the deflated Sharpe passes at the family's n of 10 (p = 0.011) but not at the program's 138,560,752 trials (p = 0.97). The last 12 months (-5.4%) and last 3 months (-9.6%) of the excess are negative.
-- **The rebuild matches 290 of the 301 cells of the legacy within the tolerances fixed before the run.** The 11 outside are drawdowns and a few CAGRs; the legacy code re-run today on its own cache returns this study's drawdown (-40.4%), not the published -41.6%, so the published figure is not reproducible from the legacy repository (details in "What changed").
+- **Over the whole history to 2026-11-27 the portfolio (C2) earns 15.8% against SPY's 10.7%, with a maximum drawdown of -40.4% against -55.1%; the 1988-onward half, where the managed-futures leg is the simulated KMLM and DBMF series, earns 16.3% against 11.3%.** The worst 10-year CAGR is 3.0% (SPY -3.4%).
+- **H0 to H8 hold and H9 fails: the excess over SPY passes all five required gates, where the registered expectation was at most four; the rebuild matches 290 of 301 cells of the legacy.** PBO is 0.016, walk-forward 7 of 8, the bootstrap interval stays above zero, and the deflated Sharpe passes at the family's n of 10 (p = 0.011) but not at the program's 138,560,752 trials (p = 0.97). The last 12 months (-5.4%) and last 3 months (-9.6%) of the excess are negative. The 11 cells outside the parity tolerance are drawdowns and a few CAGRs, and the legacy's own code re-run once returns this study's drawdown (-40.4%), not the published -41.6%.
 
 ## Why
 
-The post "Return stacking, part 4.5" laid out a final portfolio: 45% in a return-stacked sleeve (one dollar of US equity plus one dollar of managed futures, financed at the cash rate), 35% in GDE (gold plus equity), and 20% in a slice that holds UPRO while SPY is above its 200-day average and IEF otherwise. The weaknesses the post named were 1980-82 and 1987. Study portfolio/000 rebuilt that portfolio from 1988, the first year KMLM exists; this study pushes it back to April 1968, the first month of GDESIM in the store, and asks the question of the post's title: what would the same rules have done before there was a managed-futures fund to hold?
+The post "Return stacking, part 4.5" laid out a final portfolio: 45% in a return-stacked sleeve (one dollar of US equity plus one dollar of managed futures, financed at the cash rate), 35% in GDE (gold plus equity), and 20% in a slice that holds UPRO while SPY is above its 200-day average and IEF otherwise. The weaknesses the post named were 1980-82 and 1987. Study portfolio/000 rebuilt that portfolio on the funds' simulated series; this study pushes it back to April 1968, the first month of GDESIM in the store, and asks the question of the post's title: what would the same rules have done before there was a managed-futures fund to hold?
 
 The honest difficulty is that the managed-futures leg of 1968-87 does not exist. It has to be a proxy, and the proxy has to be chosen and scaled by a rule written down before looking at the result. `meta.yaml` fixes ten hypotheses (H0 to H9) with their bars, the family `stack-final-portfolio-1968`, the ten counted portfolios and the periods, and it was committed before the first run (the pre-registration commit, then the rules and their tests, then the run). The legacy results were read before the registration and the bars come from them; H9 is new (the legacy ran no gates) and was registered as an expected failure, with a power of 0.0 recorded for it.
 
 ## Data & method
 
-- **Data**: the market store (`oq_data.store`), through `oq_tools.core.backtest.load_prices`, for SPYSIM, CASHX, SHYSIM, IEFSIM, TLTSIM, GDESIM, GLDSIM, UPROSIM, KMLMSIM and DBMFSIM; the series are the reference site's simulations, which extend the funds back before their launch. The proxy candidates read three more groups from the store: 14 Pink Sheet commodity series (current vintage of 2026-12), the Federal Reserve's H.10 currencies, and the Gorton-Fabozzi-Pedersen futures-premium table (GFP, figshare 14237024). Nothing was synced and nothing was written to the database. The runs go from 1968-04-02 to 2026-11-27 (14,763 sessions, 58.65 years); 2026-11-27 is the last session of the store.
+- **Data**: the market store (`oq_data.store`), through `oq_tools.core.backtest.load_prices`, for SPYSIM, CASHX, SHYSIM, IEFSIM, TLTSIM, GDESIM, GLDSIM, UPROSIM, KMLMSIM and DBMFSIM; the series are the reference site's simulations, which extend the funds back before their launch. The proxy candidates read three more groups from the store: 14 Pink Sheet commodity series (current vintage of 2026-12), the Federal Reserve's H.10 currencies, and the Global Factor Premiums table (GFP, Baltussen, Swinkels and van Vliet 2021, figshare 14237024). Nothing was synced and nothing was written to the database. The runs go from 1968-04-02 to 2026-11-27 (14,763 sessions, 58.65 years); 2026-11-27 is the last session of the store.
 - **The proxy**: a monthly series of the managed-futures excess return for 1968-04 to 1987-12, from three candidates. `GFP_MA` is the GFP moving-average column; `GFP_XEQ` is the mean of its fixed-income, commodity and currency trend columns; `MLM_REP` is a replica of the 12-month rule of the MLM index on 23 markets (14 Pink Sheet commodities with a one-month skip, six currencies against the dollar, three rate funds as excess over cash). The selection rule is the highest correlation with KMLMSIM's excess over cash in 1988-01 to 2016-12; below 0.50 the proxy counts as weak and H1 to H4 turn descriptive.
 - **The calibration** (three, because the choice is the main unknown): with `g` the proxy month, `b` the ratio of KMLM's to the proxy's volatility in 1988-2016, `mu_g(P)` the proxy's mean over 1968-87, C1 = mu_k(O) - b mu_g(O) + b g (the ceiling: the proxy keeps the premium it earned in 1968-87, scaled), C2 = b (g - mu_g(P)) + mu_k(O) (central: over 1968-87 the mean is KMLM's mean of 1988-2016 and the volatility is the proxy's, scaled; the registered name "KMLM's Sharpe" is loose, since the proxy's volatility is higher in 1968-87 and the Sharpe comes out below KMLM's), C3 = b (g - mu_g(P)) (zero excess, the floor). Each month's return is spread over its sessions by a geometric root, so no session of 1968-87 carries information from inside its month: the crash of 1987-10-19 is invisible to the proxy by construction.
-- **The stack and the portfolio**: the stack is a synthetic asset, base 1 on 1968-04-01, that earns SPY's return plus the managed-futures excess until 1987-12-31 and SPY plus the managed-futures fund minus cash after it (KMLMSIM up to 2000-01-03, DBMFSIM after). The portfolio holds the stack 45%, GDESIM 35% and the slice 20%; the slice reads SPYSIM against its 200-day average with a 2% band, holds UPROSIM when the state is on and IEFSIM otherwise, and the signal lags one session. The simulator (`oq_tools.core.sim`) rebalances at the close of each month's last session, charges 5 bps a side, and applies the 15% tax of Law 14,754 on realised gains (the Brazilian investor of the post); every CAGR below is after that tax unless said. In 1988 onward the three calibrations coincide (the proxy is not used), and the check that the stack built here equals the stack of portfolio/000 differs by at most 2.4e-15.
-- **Periods**: T is the whole history (1968-04-02 to 2026-11-27); A is 1968-04-02 to 1987-12-31, the proxy era, a prefix of the same run (the engine is causal); B is a fresh run from 1988-01-04, where the managed-futures leg is real. Comparators are SPY, 60/40 (SPY and IEF, rebalanced monthly) and the same portfolio with the stack replaced by SPY alone (the "no managed futures" book). SPY and 60/40 are benchmarks and are not counted.
+- **The stack and the portfolio**: the stack is a synthetic asset, base 1 on 1968-04-01, that earns SPY's return plus the managed-futures excess until 1987-12-31 and SPY plus the managed-futures fund minus cash after it (KMLMSIM up to 2000-01-03, DBMFSIM after). The portfolio holds the stack 45%, GDESIM 35% and the slice 20%; the slice reads SPYSIM against its 200-day average with a 2% band, holds UPROSIM when the state is on and IEFSIM otherwise, and the signal lags one session. The simulator (`oq_tools.core.sim`) rebalances at the close of each month's last session, charges 5 bps a side, and applies the 15% tax of Law 14,754 on realised gains (the Brazilian investor of the post); every CAGR below is after that tax unless said. In 1988 onward the three calibrations coincide (the proxy is not used), and the check that this stack equals a stack built the portfolio/000 way (the `SMFX` stack, rebuilt inside this study) differs by at most 2.4e-15.
+- **Periods**: T is the whole history (1968-04-02 to 2026-11-27); A is 1968-04-02 to 1987-12-31, the proxy era, a prefix of the same run (the engine is causal); B is a fresh run from 1988-01-04, where the managed-futures leg is the KMLMSIM and DBMFSIM series (simulations of the funds, not a proxy built here). Comparators are SPY, 60/40 (SPY and IEF, rebalanced monthly) and the same portfolio with the stack replaced by SPY alone (the "no managed futures" book). SPY and 60/40 are benchmarks and are not counted.
 - **Bootstrap and gates**: a stationary bootstrap of the monthly log differences in A (mean block 12, 5,000 resamples, seed 0) gives P(portfolio above comparator). The seven gates of `oq_tools.validation` run on `cumprod(1 + r_C2 - r_SPY)` daily from 1968-04, with the PBO over the ten counted portfolios and the deflated Sharpe at the family's n of 10, and are also read at the program's n.
 - **Trials**: ten counted portfolios, three proxies times three calibrations plus the book without managed futures (SPY and 60/40 are benchmarks). The PBO matrix has ten columns.
 
@@ -49,7 +48,7 @@ The honest difficulty is that the managed-futures leg of 1968-87 does not exist.
 | **`GFP_XEQ`: trend without equities (chosen)** | 0.557 | 0.483 | 1.39 | 92% |
 | `MLM_REP`: the MLM rule on 23 markets | 0.431 | 0.376 | 1.35 | 75% |
 
-The selection is `GFP_XEQ`, by the registered rule, with a correlation of 0.557 (not weak). Its correlation falls to 0.483 over 1988-2004, the stretch closest to the proxy era, and it calls the right direction in 92% of SPY's twelve worst months. A correlation of 0.56 means the proxy tracks the sign and rough size of the trend leg's quarters, not its months.
+The selection is `GFP_XEQ`, by the registered rule, with a correlation of 0.557 (not weak). Its correlation falls to 0.483 over 1988-2004, the stretch closest to the proxy era, and it calls the right direction in 92% of SPY's twelve worst months. A correlation of 0.56 is a loose link month by month; no correlation over longer horizons was measured here.
 
 | Calibration of `GFP_XEQ` | Excess over cash a year, 1968-04 to 1987-12 | Volatility a year | Sharpe |
 |---|---|---|---|
@@ -86,7 +85,7 @@ The three calibrations span the unknown: the leg earns 23.5% a year over cash in
 | $10,000 became | $55.1M | $29.6M | $212.6M | $11.2M | $3.9M | $1.3M |
 | Worst calendar year | -21% (1969) | -24% (1969) | -19% (2022) | -28% (2008) | -37% (2008) | -18% (2008) |
 
-**1988-01 to 2026-11-27 (B, a fresh run; the managed-futures leg is the real fund's series).**
+**1988-01 to 2026-11-27 (B, a fresh run; the managed-futures leg is the KMLMSIM and DBMFSIM simulated series).**
 
 | B, 1988 to the end | **Portfolio, C2** | Portfolio, C3 | Portfolio, C1 | No managed futures | SPY | 60/40 |
 |---|---|---|---|---|---|---|
@@ -97,7 +96,7 @@ The three calibrations span the unknown: the leg earns 23.5% a year over cash in
 | $10,000 became | $3.5M | $3.5M | $3.5M | $1.2M | $633k | $243k |
 | Worst calendar year | -19% (2022) | -19% (2022) | -19% (2022) | -28% (2008) | -37% (2008) | -18% (2008) |
 
-In the proxy era the portfolio's edge over SPY is large in C2 and C1 and shrinks to 2.0 points in C3, which is what a leg with no premium leaves: GDE, the slice and the tax treatment of the rebalancing. The bootstrap, on 237 monthly differences:
+In the proxy era the portfolio's edge over SPY is large in C2 and C1 and shrinks to 2.0 points in C3, which is what a leg with no premium leaves: GDE and the slice. The bootstrap, on 237 monthly differences:
 
 | 1968-87, bootstrap | C1 (ceiling) | C2 (central) | C3 (floor) |
 |---|---|---|---|
@@ -105,7 +104,7 @@ In the proxy era the portfolio's edge over SPY is large in C2 and C1 and shrinks
 | Portfolio minus 60/40 | +13.3 points a year, P = 1.00 | +5.8 points a year, P = 0.91 | +2.5 points a year, P = 0.71 |
 | Portfolio minus the portfolio without managed futures | +9.8 points a year, P = 1.00 | +2.5 points a year, P = 0.83 | -0.7 points a year, P = 0.38 |
 
-C2 against SPY is the registered H2 (0.89, bar 0.80). The managed-futures leg alone, the C3 and C2 books against the book without it, has a clear sign only when the proxy carries a premium: C2 is above it with P = 0.83, C3 below it (-0.7 points, P = 0.38).
+C2 against SPY is the registered H2 (0.89, bar 0.80). The managed-futures leg alone, the C3 and C2 books against the book without it, has a sign only when the proxy carries a premium, and then not firmly: C2 is above it with P = 0.83, C3 below it (-0.7 points, P = 0.38).
 
 ![Growth of $10,000 from 1968](assets/fig01-growth-1968.png)
 
@@ -141,11 +140,11 @@ Fall inside the window / return of the window, after tax (the window returns fro
 | Sum of the three contributions | | | -1.2% |
 | The portfolio itself, rebalanced and switching | | | -8.8% |
 
-The stack gains over the window and GDE, 35% of the book, loses 44% (gold itself -35%); the slice sits in UPRO in 48% of the sessions and switches against the market. The three contributions sum to -1.2%; the portfolio's own -8.8% is lower because the legs rebalance, the slice switches and the tax falls on realised gains, and this gap is a property of the book, not an error.
+The stack gains over the window and GDE, 35% of the book, loses 44% (gold itself -35%); the slice sits in UPRO in 48% of the sessions and switches against the market. The three contributions sum to -1.2%; the portfolio's own -8.8% is lower probably because of rebalancing between the legs and the tax on realised gains, and this gap is not decomposed further here.
 
 **1987** is the second, and the worst of the history: a fall of -40.4% against SPY's -32.9%, with the slice in UPRO in 51% of the sessions. On 1987-10-19 the stack falls -20.48% against SPY's -20.40%: the proxy part of that day is -0.075%, as the spreading of monthly returns across sessions makes it. The 1987 result therefore says nothing on whether a real trend leg would have cushioned the crash; UPRO falls 61% that day, and the slice was in UPRO in 51% of the window's sessions.
 
-**1973-74** is where the book beats SPY, but the managed-futures leg is not what does it: the fall is -31.5% against SPY's -44.9%, smaller in all three calibrations (C1 -26.8%, C3 -34.0%), but the book without managed futures falls -31.1%, and the stack itself falls -47.5%. GDE gains +54% over the window (gold +187%), and the book ends +15.9% against SPY's -37.3%. **1969-70** is a small loss against SPY: a fall of -33.6% against -32.7%.
+**1973-74** is where the book beats SPY. The fall inside the window is -31.5% against SPY's -44.9%, smaller in all three calibrations (C1 -26.8%, C3 -34.0%), but the book without managed futures falls -31.1% and the stack itself falls -47.5%, so the shallower fall comes from GDE (+54% over the window, gold +187%), not from the leg. The return of the window is where the leg shows: the book ends +15.9% against -11.4% for the book without it and -37.3% for SPY. **1969-70** is a small loss against SPY: a fall of -33.6% against -32.7%.
 
 ![Falls inside the crisis windows](assets/fig03-crisis-falls.png)
 
@@ -182,7 +181,7 @@ The excess curve is `cumprod(1 + r_C2 - r_SPY)`, daily, from 1968-04. Five of fi
 
 ## Robustness
 
-**The three proxies against the three calibrations (1968-87).** The calibration fixes the proxy's mean and volatility, so the CAGR and the Sharpe of C2 and C3 hardly move with the proxy; what the choice changes is the path, and it shows in the drawdown and in C1:
+**The three proxies against the three calibrations (1968-87).** The calibration pins the proxy's mean and scales its volatility by one factor, so the CAGR and the Sharpe of C2 and C3 hardly move with the proxy; what the choice changes is the path, and it shows in the drawdown and in C1:
 
 | Proxy (CAGR / drawdown / Sharpe, 1968-87) | C1 | C2 | C3 |
 |---|---|---|---|
@@ -205,7 +204,7 @@ The excess curve is `cumprod(1 + r_C2 - r_SPY)`, daily, from 1968-04. Five of fi
 
 Costs at three times and one more session of delay leave the CAGR within 0.1 points in 1968-87; the tax takes 1.4 points of the portfolio's CAGR in that period.
 
-**Two halves of the proxy era (fresh runs).**
+**Two halves of the proxy era (the first half is a prefix of the T run, the second a fresh run).**
 
 | CAGR / drawdown, after tax | Portfolio C2 | Without managed futures | SPY |
 |---|---|---|---|
@@ -243,7 +242,7 @@ The post's numbers come from the legacy study, which ended on 2026-09-30 and ran
 | SPY: maximum drawdown | -55.1% | -55.1% | -55.1% |
 | Portfolio, C2 (central): Sharpe | 0.62 | 0.62 | 0.61 |
 | SPY: Sharpe | 0.46 | 0.46 | 0.45 |
-| Portfolio C2: $10,000 became | | $63.0M | $55.1M |
+| Portfolio C2: $10,000 became | $57.4M | $63.0M | $55.1M |
 | 1968-87, Portfolio, C2 (central): CAGR | 15.0% | 15.1% | 15.1% |
 | 1968-87, Portfolio, C3 (floor): CAGR | 11.4% | 11.5% | 11.5% |
 | 1968-87, Portfolio, C1 (ceiling): CAGR | 23.2% | 23.4% | 23.4% |
@@ -258,6 +257,7 @@ The post's numbers come from the legacy study, which ended on 2026-09-30 and ran
 | Fall inside 1973-74, portfolio | -31.5% | -31.5% |
 | Fall inside 1980-82, portfolio | -38.5% | -38.5% |
 | Fall inside 1987, portfolio | -40.4% | -40.4% |
+| Return of the window 1987, portfolio | -30.9% | -29.7% |
 | Return of the window 1980-82, portfolio | -8.8% | -8.8% |
 | Slice in UPRO, 1980-82 / 1987 | 48% / 50% | 48% / 51% |
 | Bootstrap against SPY | +5.0 points, P = 0.89 | +5.1 points, P = 0.89 |
@@ -265,9 +265,10 @@ The post's numbers come from the legacy study, which ended on 2026-09-30 and ran
 | Worst 10-year CAGR / median, portfolio C2 | 2.8% / 15.2% | 3.0% / 15.5% |
 
 - **The window.** The post stops on 2026-09-30; this study runs to 2026-11-27, two more months. The parity column is the rebuild at the post's own end, the way the table above reads it; 290 of 301 cells fall within the tolerance fixed before the run.
-- **The engine is new.** The legacy used its own loop; this study uses `oq_tools.core.sim`: orders at the close, 5 bps a side, the 15% tax. The legacy's published numbers are not reproducible from the legacy repository today: re-run on its own cache the legacy code gives a CAGR of 16.10%, a maximum drawdown of -40.35% and a 2008 fall of -39.34%, which is this study's (16.13%, -40.35%, -39.33%), where its published file says -41.59%. The published file comes from an older data vintage that diverges from 2002 onward. This is a one-off diagnostic, recorded in the summary and not used by any number of the study.
+- **The engine is new.** The legacy used its own loop; this study uses `oq_tools.core.sim`: orders at the close, 5 bps a side, the 15% tax. The legacy's published drawdown was not reproducible from the legacy repository when checked once: re-run on its own cache the legacy code gives a CAGR of 16.10%, a maximum drawdown of -40.35% and a 2008 fall of -39.34%, which is this study's (16.13%, -40.35%, -39.33%), where its published file says -41.59%. The difference sits in the legacy's published file, not in its code, and its cause is most likely an older data vintage; that was not traced further. The re-run is a one-off diagnostic, stored as literals in `run.py` and `summary.json` and not recomputed by the study's own run; no number of the study uses it.
 - **The maximum drawdown now lands in 1987, not 2008.** The post and the legacy read -41.6% for the whole history; rebuilt it is -40.4%, the 1987 fall, with 2008 at -39.3%. The legacy publishes the same figure for 2008 and for the whole history.
-- **The 1980-82 figure of -8.8% in the legacy REPORT is the return of the window, not the fall inside it.** The fall inside is -38.5%; the return from the last close before the window to its last is -8.8%. The legacy REPORT quotes the second for 1980-82 while its WRITEUP and the post quote the first; both are reported here, and the registered bar (H5) reads both.
+- **The two 1980-82 figures are two measures.** The fall inside the window is -38.5%; the return from the last close before the window to its last is -8.8%. The legacy REPORT quotes the second, its WRITEUP and the post text the first (as meta.yaml records); both are reported here, and the registered bar (H5) reads both.
+- **The worst calendar year** of the portfolio (C2) is -21% (1969), in the proxy era; 2008 is -19%.
 - **The MLM replica** is rebuilt from the current Pink Sheet vintage (2026-12), not the 2025 one the legacy read; the two cells of `MLM_REP` outside the tolerance say so.
 - **Years above SPY**: 37 of 59 here; the post said 38.
 
@@ -291,8 +292,8 @@ Nothing was adjusted to bring them inside.
 
 ## Conclusion / what I'd run
 
-- **What the evidence supports**: in the 58 years of data the book earns more than SPY with a shallower maximum drawdown, and in the proxy era it does so with a proxy of moderate quality and a leg whose scale is a choice; the sign of the result in the proxy era does not hang on the leg (C3 is still 2.0 points above SPY), the size does. Calling it 15.1% against 9.5% is calling C2; the honest range of the proxy era is 11.5% to 23.4%.
-- **What it does not support**: the 1987 fall, because the proxy cannot see a one-day crash; the 1980-82 numbers as a forecast, because the 1980-82 loss is mostly gold and equity inside GDE, a fund that exists only as a simulation before 2022 (and gold was not freely tradable before 1974-12-31); and any claim that the managed-futures leg earned its keep in 1968-87, which C3 says it need not have.
+- **What the evidence supports**: in the 58 years of data the book earns more than SPY with a shallower maximum drawdown, and in the proxy era it does so with a proxy of moderate quality and a leg whose scale is a choice; the CAGR of the proxy era does not hang on the leg (C3 is still 2.0 points above SPY), but that sign is not established (the bootstrap gives P = 0.66); the size depends on the leg. Calling it 15.1% against 9.5% is calling C2; the honest range of the proxy era is 11.5% to 23.4%.
+- **What it does not support**: the 1987 fall, because the proxy cannot see a one-day crash; the 1980-82 numbers as a forecast, because GDE, which carries the loss (44% over the window, gold -35%), exists only as a simulation before 2022, and gold was not freely tradable before 1974-12-31; and any claim that the managed-futures leg earned its keep in 1968-87, which C3 says it need not have.
 - **What I'd run**: the history does not argue against the post's portfolio, and it adds the size of the worst case: falls of about 40% twice (1987 and 2008) and a 10-year stretch that earned 3.0% a year. The extension is supporting evidence of moderate quality, not a reason to size the position up.
 
 ## Fund due diligence (Rule 6)
@@ -303,8 +304,8 @@ The funds the portfolio holds, read on 2026-12-14 unless stated, with the date o
 |---|---|---|---|---|---|---|
 | RSST | the stack, 45% | 0.99% | US$521.66M as of 2026-12-10 (the issuer's home page); US$531.91M at the close of 2026-12-11 (stockanalysis.com) | 2023-09-05 | returnstackedetfs.com, read 2026-12-14 | a young fund; trend drag in equity rallies; a change of manager would break the thesis |
 | JPFP | the cheaper stack, optional | 0.59% | US$142M on 2026-12-01 (stockanalysis.com, read 2026-12-09, five days before this report) | 2026-05-27 | stockanalysis.com, read 2026-12-09 | six months of history: every number models it as RSST |
-| GDE | gold plus equity, 35% | 0.20% | US$357.79M, checked 2026-12-12 (stockanalysis.com; the issuer's page returned HTTP 403, so the figure is from the aggregator only) | 2022-03-17 | stockanalysis.com, read 2026-12-14 | a stacked gold-and-equity fund; it lost 44% in the 1980-82 rebuild |
-| UPRO | the slice, when SPY is above its average | 0.88% (a waiver to 2027-09-30) | US$4.198B as of 2026-12-11 (proshares.com); US$4.63B (stockanalysis.com) | 2009-06-25 | proshares.com, read 2026-12-14 | the daily reset: -61% on 1987-10-19 in the rebuild |
+| GDE | gold plus equity, 35% | 0.20% | US$357.79M, the figure checked 2026-12-12 (stockanalysis.com, read 2026-12-14; the issuer's page returned HTTP 403, so the figure is from the aggregator only) | 2022-03-17 | stockanalysis.com | a stacked gold-and-equity fund; it lost 44% in the 1980-82 rebuild |
+| UPRO | the slice, when SPY is above its average | 0.88% (a waiver to 2027-09-30) | US$4.198B as of 2026-12-11 (proshares.com); US$4.63B (stockanalysis.com, undated) | 2009-06-25 | proshares.com, read 2026-12-14 | the daily reset: -61% on 1987-10-19 in the rebuild |
 | IEF | the slice, when SPY is below its average | 0.15% | about US$44.1B on 2026-11-11 (iShares page, read 2026-12-09, older than a month), effective duration 6.93 | 2002-07-22 | iShares, read 2026-12-09 | duration risk when rates rise with equities |
 
 No closure, adviser change or merger was mentioned on the pages read. The aggregator and issuer figures for RSST and UPRO differ (2% and 10%); the issuer's figure is the one used.
@@ -313,7 +314,7 @@ No closure, adviser change or merger was mentioned on the pages read. The aggreg
 
 - **The proxy explains about 31% of the variance** of the thing it replaces, so the 1968-87 managed-futures leg is a scaled guess; the three calibrations bracket the premium but not the shape.
 - **The proxy is spread over each month**, so its 1987-10-19 and any other one-day crash is not in it.
-- **Gold was not investable until 1974-12-31** and GDE before that is a simulation; the 1969-70 numbers lean on it.
+- **Gold was not investable until 1974-12-31** and GDE before that is a simulation; the 1969-70 numbers and the 1973-74 window (gold +187% to 1974-12-31, which an American investor could not hold) lean on it.
 - **Spot instead of futures, hard red winter instead of soft red wheat, 23 of 25 markets** in `MLM_REP`: the replica is not the MLM index. Selection and calibration read `GFP_XEQ`, which is not affected.
 - **The CAGRs are nominal**, so the 1970s' inflation lifts all of them; the comparison with SPY is like with like, the absolute levels are not.
 - **The Brazilian tax of 15% is applied to the whole history**, including the years before Law 14,754 existed; before tax the proxy-era CAGR of C2 is 16.5%.
@@ -332,7 +333,7 @@ The run takes about eleven seconds and reads the store only. The legacy numbers 
 
 ## References
 
-- Gorton, G., Fabozzi, F. and Pedersen, L. H.: the futures-premium data (GFP), figshare 14237024, CC BY 4.0, and its paper, the source of `GFP_MA` and `GFP_XEQ`.
+- Baltussen, G., Swinkels, L. and van Vliet, P. (2021). Global factor premiums, Journal of Financial Economics: the data (GFP), figshare 14237024, CC BY 4.0, the source of `GFP_MA` and `GFP_XEQ`.
 - World Bank, Commodity Price Data (the Pink Sheet), monthly series; Federal Reserve Board, Statistical Release H.10 (foreign exchange rates).
 - Mount Lucas Management, the MLM Index rule (12-month average, equal weights), the model of `MLM_REP`.
 - Lopez de Prado, M. (2018). Advances in Financial Machine Learning: the probability of backtest overfitting and the deflated Sharpe ratio.
