@@ -111,7 +111,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### monte-carlo
 
-- [portfolio/003 · Reshuffling the same days 5,000 times: P1 and P2 beat SPY in 83% and 78% of the paths at the same Sharpe and a deeper tail, the current portfolio beats it in every path, and a portfolio allocator adds nothing over P1's assets but moves the current portfolio's return by up to 8 points](portfolio/003-montecarlo-stress/REPORT.md) — draft
+- [portfolio/003 · Reshuffling the same days 5,000 times: P1 and P2 beat SPY in 83% and 78% of the paths at the same Sharpe and a deeper tail, the current portfolio beats it in every path, and a portfolio allocator adds nothing over P1's assets but moves the current portfolio's return by up to 8 points](portfolio/003-montecarlo-stress/REPORT.md) — published
 
 ## brazil
 

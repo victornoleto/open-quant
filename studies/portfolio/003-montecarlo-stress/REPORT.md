@@ -4,7 +4,7 @@ slug: portfolio/003-montecarlo-stress
 date: 2026-12-13
 origin_post:
   title: "unpublished Reddit draft of the legacy montecarlo-stress study (no url)"
-status: draft
+status: published
 language: en
 series: portfolio
 asset_class: [us-etf, letf, managed-futures, gold, bitcoin]
