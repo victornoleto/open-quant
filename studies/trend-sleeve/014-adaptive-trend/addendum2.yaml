@@ -1,0 +1,61 @@
+slug: trend-sleeve/014-adaptive-trend
+kind: addendum
+registered: 2026-12-14          # by the validation round, after the main run and addendum 1 (commits 7c49e72, 198ac4d) and before any run below
+reason: >
+  The study measures execution only at the next open (registered), the next close, one session late (the second open) and ruler P at lag 2. An investor who decides on the price
+  about 30 minutes before the close and trades the same day, and one who trades later than the registered fill, are not measured, nor is the wider opening spread of TQQQ. This
+  addendum registers the fill ladder, the cost of the open and the 15:30 decision for ADAPTIVE (meta.yaml `rule`) and LOGVOL (addendum.yaml), before their runs.
+n_trials: 0                     # the fills and costs are execution, not trials (meta.yaml n_trials_note, studies trend-sleeve/008 to /013); no TRIALS.csv row
+seen_before: >
+  Already in results/summary.json before this registration, so not blind: on the real TQQQ (10 bps, no tax) D1_OPEN 53.72% / -45.56%, D1_CLOSE 54.10% / -47.07%, D2_OPEN 50.46% /
+  -52.23% for ADAPTIVE, and 55.58% / 49.35% (D1_OPEN / D2_OPEN) for LOGVOL; in ruler P on MAIN D1_CLOSE (+3.48 points over the base, drawdown +1.9) and D2_CLOSE (+3.05, +3.5) for
+  ADAPTIVE, D1_CLOSE (+3.44, +1.9) for LOGVOL. Nothing else below was run.
+fills:                          # decided at the close of t unless named; D = the session of the decision
+  SAME_CLOSE: "decided at the close of t and traded at that same close. Not executable: it trades at the price the decision reads. An optimistic bound, labelled so wherever it is reported"
+  T1530_MOC: "decided at 15:30 ET of t (the rule's inputs with the 15:30 price as t's price, the state carried from the previous 15:30 decision) and traded at the close of t (market-on-close)"
+  T1530: "decided at 15:30 ET of t as T1530_MOC and traded at the 15:30 price of t"
+  D1_OPEN: "the registered fill: the open of t+1 (the overnight gap at the old weights)"
+  D1_CLOSE: "the close of t+1"
+  D2_OPEN: "the open of t+2 (meta.yaml `late`)"
+  D2_CLOSE: "the close of t+2"
+  D3_CLOSE: "the close of t+3"
+intraday:
+  source: "oq_data.store bar_intraday 30m (alpaca, SIP, adjustment all, UTC) for QQQ, TQQQ and TMF, regular session, converted to America/New_York"
+  price_1530: "the close of the bar that starts at 15:00 ET (the last trade before 15:30 ET); a session without it (half days close at 13:00) keeps the close decision and the close fill"
+  ndx_1530: "^NDX close of t-1 x QQQ 15:30 of t / QQQ's last 30m close of t-1 (QQQ as the ^NDX proxy; both on Alpaca's adjusted scale, so dividends do not leak into the ratio)"
+  tmf_1530: "TMF's adjusted close of t-1 x TMF 15:30 of t / TMF's last 30m close of t-1, for TMF's own SMA200 state"
+  fill_1530: "the day's return of a fund splits at 15:30: (1 + r) = (1 + to_1530) (1 + after_1530), after_1530 = last 30m close / 15:30 price, to_1530 from the daily adjusted return"
+  window: "the sessions with 30m bars for the three symbols (2016 on); if the store has none, the T1530 rows are reported as not measured and H13 and H15 are not judged"
+panels:
+  REAL: "meta.yaml REAL (2010-02-11 to 2026-12-11, 10 bps a side, no tax, the target held every session): every fill but the two T1530 ones"
+  REAL_INTRA: "REAL cut to the intraday window: every fill, the T1530 ones included, so they compare on the same sessions"
+  S_MAIN: "ruler S on MAIN (study trend-sleeve/007, 5 bps, the 15% tax with the final liquidation): the close fills SAME_CLOSE, D1_CLOSE, D2_CLOSE, D3_CLOSE (held_weights lags 0 to 3)"
+  P_MAIN: "ruler P on MAIN: the same close fills; the base slice runs at the same lag as the candidate, so each lag compares like with like"
+  P_INTRA: "ruler P on the intraday window (from its first session): SAME_CLOSE, T1530_MOC (lag 0 on the 15:30 decisions) and D1_CLOSE"
+  opens_in_rulers: >
+    The rulers trade at closes, and their legs before 2010 (TQQQSIM, TMFSIM, the portfolio's simulated funds) have no open, so the open fills are not run in S and P. Each open is
+    reported in S and P as the bracket of its two neighbouring closes (D1_OPEN between SAME_CLOSE and D1_CLOSE, D2_OPEN between D1_CLOSE and D2_CLOSE); H14 tests that bracket on REAL.
+costs:
+  open_stress_bps: [10, 20, 30]  # a side, on the open fills D1_OPEN and D2_OPEN on REAL; the close fills stay at 10
+  flips: >
+    On REAL_INTRA, the share of sessions (and the count a year) where the 15:30 decision differs from the close decision: the fund weight, the TMF state, and each input: the trend
+    buy and sell conditions (SMA band, ROC), the dip trigger (RSI and the rising SMA), the 2% stop, the 100/50 volatility state and the 45% crisis exit
+swap_rule: "meta.yaml `decision_rule` in full (clauses i, ii and iii, the PBO over BASE, the candidate and its 34 variants at the same lag) on P_MAIN at each close fill, for ADAPTIVE and LOGVOL"
+hypotheses:
+  H11: >
+    Decay: on REAL, every fill from D1_OPEN to D3_CLOSE keeps ADAPTIVE's CAGR above TQQQ held (37.92%) and its maximum drawdown shallower than -60%; the same for LOGVOL.
+  H12: >
+    The swap rule holds at every executable close fill: on P_MAIN, ADAPTIVE passes clauses (i), (ii) and (iii) at D1_CLOSE, D2_CLOSE and D3_CLOSE. (SAME_CLOSE is reported, not judged.)
+  H13: >
+    The 15:30 decision is close to the close decision: on REAL_INTRA the fund weight decided at 15:30 differs from the one decided at the close on at most 5% of the sessions, and
+    T1530_MOC's CAGR is within 2 points of D1_OPEN's on the same sessions.
+  H14: >
+    The bracket: on REAL, D1_OPEN's CAGR lies between SAME_CLOSE's and D1_CLOSE's, and D2_OPEN's between D1_CLOSE's and D2_CLOSE's, for ADAPTIVE and LOGVOL.
+  H15: >
+    The cost of the open: on REAL, D1_OPEN at 30 bps a side costs less than 3 points of CAGR against D1_OPEN at 10 bps, for ADAPTIVE and LOGVOL.
+bars:
+  h11: {hold_cagr: 0.3792, mdd_floor: -0.60}
+  h13: {flip_share_max: 0.05, cagr_gap_max: 0.02}
+  h15: {cost_max: 0.03}
+report: "for each fill and panel: CAGR, maximum drawdown, trades a year, the CAGR gap to D1_OPEN (REAL) or D1_CLOSE (rulers), and in P the swap rule's clauses"
+decides: "nothing: the decision of H7 stays on the registered fill; this addendum reports what the decision costs at other fills"
