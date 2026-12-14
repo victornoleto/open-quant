@@ -108,9 +108,9 @@
   stack: equity beta + dynamic trend-following managed futures; the page's blended benchmark is 75% S&P 500 + 75% SG Trend Index - 50% T-bills
   leverage: about 1.5x (benchmark weights; fund notional not stated)
   leverage_x: null
-  er_net: 0.7
+  er_net: null
   er_gross: 0.7
-  er_note: 'page: ''expense ratio shown is gross expenses'''
+  er_note: the page labels it 'net expense ratio' but adds 'expense ratio shown is gross expenses'
   aum_usd_m: 4.395
   aum_as_of: '2026-12-11'
   inception: '2025-08-13'
@@ -977,8 +977,8 @@
   issuer: BlackRock (iShares)
   stack: US large-cap equity (about 80% of net assets in stocks) + a macro allocation through futures and swaps (global equity index, rates and credit-index exposure,
     with a Cayman subsidiary); leg sizes not stated
-  leverage: no figure stated; the holdings file of 2026-12-11 gives a net notional of equity, futures and swaps of about 145% of net assets (equity 80%, futures 37%,
-    swaps 27%; gross futures 247% and swaps 362%)
+  leverage: no figure stated in prose; the issuer's holdings file of 2026-12-11 shows stocks at 80% of net assets and derivative notionals of 247% (futures) and 362%
+    (swaps) of net assets gross, long and short books together
   leverage_x: null
   er_net: 0.85
   er_gross: null
@@ -992,7 +992,8 @@
   - SEC 497K of 2026-10-20 (accession 0001193125-26-426804)
   read_on: '2026-12-14'
   note: 'Launched after the post, which listed it as filed (US equity plus a macro overlay); comment 12 reported it. Passes the rule through the issuer''s holdings
-    file (net notional about 145% of net assets), the issuer stating no leverage figure in prose. First store bar 2026-11-18: under 60 sessions.'
+    file: gross notional of futures and swaps is several times net assets (the signed sum of equity, futures and swaps is about 145% of net assets, but long and short
+    books offset, so that sum is not a leverage measure). First store bar 2026-11-18: under 60 sessions.'
   post_stack: filed (US equity + macro overlay)
   post_leverage: null
   post_aum: filed
