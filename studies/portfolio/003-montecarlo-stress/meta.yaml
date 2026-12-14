@@ -1,0 +1,151 @@
+slug: portfolio/003-montecarlo-stress
+kind: study
+registered: 2026-12-13          # written and committed before any portfolio metric was computed on market data; only the dates and counts of the series were read, and the stress engine was timed on synthetic panels
+question: >
+  A backtest is one history. If the same sessions had come in another order, would the fixed return-stacked portfolios still beat SPY, and would a portfolio allocator refitted inside each history add anything over equal weight? The same
+  joint stationary bootstrap (the same indices for every asset, the same seed for SPY and every portfolio, so each path is a paired comparison) is run on three fixed portfolios of the legacy (P1 25 RSST / 25 GDE / 25 SPMO / 25 SCV, P2 55 RSST / 45 GDE,
+  P3 40 RSST / 20 GDE / 20 RSSX / 20 SMA200 slice) and on the portfolio in use (CUR: 70% core of 55 GDE / 45 RSST plus 30% M4UX, study portfolio/002), with a mean block of 21 sessions (main) and 63 (sensitivity), from 2010-10 (main window)
+  and from 2000-01 (long window), and the allocators of oq_tools.optimization.allocators are refitted every month on the previous 252 sessions of each path, over the assets of P1 and over the assets of CUR. The legacy was descriptive; here every reading has a bar written down first.
+hypotheses:
+  H1: >
+    P1 and P2 beat SPY by leverage, not by luck of the sequence: main window, block 21, the share of paths in which the CAGR of the portfolio is above SPY's on the same path is at least 0.75 for P1 and for P2 (the legacy: 0.86 and 0.78).
+  H2: >
+    The extra return is not a better Sharpe: main window, block 21, the median path Sharpe (gross daily, risk-free 0) of P1 and of P2 is within 0.05 of SPY's median (the legacy: 0.90 and 0.87 against 0.89).
+  H3: >
+    The tail is deeper: main window, block 21, the share of paths with a maximum drawdown worse than -40% is at least 5 points higher for P1 and for P2 than for SPY (the legacy: 0.21 and 0.20 against 0.13).
+  H4: >
+    The long window does not reverse it: long window (2000-01), block 21, P1 and P2 beat SPY in at least 0.90 of the paths (the legacy: 0.99 and 0.97).
+  H5: >
+    P3 depends on the bitcoin bull and still beats SPY without it: main window, block 21, the median CAGR of P3 exceeds that of P3_BTCN (P3 with the RSSX leg earning gold's drift in place of bitcoin's) by at least 2.0 points, and P3_BTCN beats SPY
+    in at least 0.90 of the paths (the legacy: 23.3% against 19.6%, 0.96).
+  H6: >
+    The block length does not change the reading: in every row portfolio x window, block 63 against block 21, the median CAGR moves by at most 1.0 point and the median maximum drawdown by at most 3.0 points (the legacy: at most 1 and 3).
+  H7: >
+    An allocator does not create return over P1's assets: main window, block 21, no allocator moves the median CAGR of P1 (equal weight, the same path) by more than 0.5 point, and every share of paths with a CAGR above equal weight is in
+    [0.40, 0.60]. The same bar holds over the assets of CUR against CUR's equal weight (the legacy, P1 only: at most 0.4 point; 0.46 to 0.58).
+  H8: >
+    Maximum Sharpe is the worst and resampling its weights corrects it (universe P1, main window, block 21): maximum Sharpe has the lowest median Sharpe among equal weight and the seven allocators, and the widest p5-p95 range of the
+    mean target weight of the bootstrap(max_sharpe) is at most half the widest of max_sharpe (the legacy: 0.84 against 0.91; a range 3 times narrower).
+  H9: >
+    The portfolio in use passes the same test and is the strongest of the fixed ones against P2: main window, block 21, CUR beats SPY in at least 0.90 of the paths and beats P2 in at least 0.80 (the bar comes from portfolio/002's H6, where the
+    30% sleeve beat the core alone in 98% of the paths of the historical-edge Monte Carlo, and from the M4UX's historical edge: the sleeve is itself the product of a search, so the bootstrap inherits its selection and reads optimistic).
+  H10: >
+    The paired Sharpe comparison with SPY cannot separate them (historical single path, main window, Sharpe in excess of CASHX): the Jobson-Korkie-Memmel p-value of P1 and of P2 against SPY is above 0.05, and neither P1 nor P2 passes
+    the five required gates at the n of the family.
+family: portfolio-bootstrap-stress
+n_trials: 27
+n_trials_note: >
+  Every configuration whose Monte Carlo is read counts. Portfolios, 15: P1, P2, P3 and CUR on the main window at block 21 and 63 (8), P3_BTCN at block 21 (1), P1, P2 and CUR on the long window at block 21 and 63 (6). Allocators, 12: over
+  P1's assets, inverse_vol, min_variance, max_sharpe, min_cvar, hrp, bootstrap(hrp) and bootstrap(max_sharpe) (7; the equal-weight reference is P1 itself and does not count twice); over CUR's assets, inverse_vol, min_variance, max_sharpe, min_cvar and hrp (5;
+  no bootstrap variant, which answers only H8). 15 + 12 = 27. SPY is the reference and is not a trial. Not trials (nothing is chosen from them): costs 2x and 3x, the D+1 execution, the four entry dates of the single history, the gates and the relative lens.
+  The legacy's 18 (11 portfolios and 7 allocators, family low-stack) were looked at before this registration and are listed in `honesty`; the ledger of this repository does not count the legacy's trials.
+power:                          # oq_tools.validation.power.p_pass(years=16.0, sharpe=0.9, trials=27): the table's conservative cell
+  p_pass_required_gates: 0.012  # table cell 10 years, Sharpe 0.8, n 1000 (years and Sharpe clamp down, n up); H10 expects a failure, so the low power is the point
+  expected_sharpe: 0.9          # the legacy's median Sharpe of P1 and of SPY
+honesty: >
+  The legacy's results were read before this registration and the bars come from them, not from a fresh run. Seen: the legacy REPORT (the table of 5,000-path quantiles for P1, P2, P3, P3_BTCN and SPY on both windows, the allocator table of 1,000/200
+  paths over P1's assets with P(CAGR > EW) and the widest weight ranges, the block-63 statement) and the post draft `post/reddit.md` (the single-history table of CAGR, maximum drawdown and Sharpe for P1, P2, P3 and SPY, and the 5,000-path
+  table). From study portfolio/002 (published numbers read earlier): its Monte Carlo of the 30% sleeve against the core and the sleeve's historical IRR, Sharpe and drawdown. What was not seen: any number of CUR in this bootstrap, any allocator
+  over CUR's assets, any portfolio metric from this repository's store for these legs, the paired Sharpe difference and the gates of any of these portfolios. The legs are rebuilt here from the store, so the numbers will differ from the legacy's;
+  the bars have margin for that. The M4UX is a rule found by a search over 2,699 trees (family composer-catalog-decay): resampling its returns does not remove that selection.
+portfolios:                     # fixed target weights, rebalanced on the last session of each month, 5 bps a side on the turnover, before tax
+  P1: {RSST: 0.25, GDE: 0.25, SPMO: 0.25, SCV: 0.25}
+  P2: {RSST: 0.55, GDE: 0.45}
+  P3: {RSST: 0.40, GDE: 0.20, RSSX: 0.20, SMA_UPRO: 0.20}
+  P3_BTCN: {RSST: 0.40, GDE: 0.20, RSSX_BTCN: 0.20, SMA_UPRO: 0.20}
+  CUR: {GDE: 0.385, RSST: 0.315, M4UX: 0.30}   # the core 55 GDE / 45 RSST at 70%, plus 30% M4UX; rebalanced every month like the others, not the 5 point band and the "never sell the core" of portfolio/002 (declared difference)
+  SPY: {SPY: 1.0}
+legs:
+  RSST: "RSSTSIM less 2 points a year (study portfolio/001's `rsst_discount`, the main scenario of the legacy); the simulated series already carries the fund's fee"
+  GDE: "GDESIM (already net of the fund's fee)"
+  SPMO: "SPMOSIM less its expense ratio 0.13% a year (the SIM is fee-free)"
+  SCV: "VBRSIM less AVUV's 0.25% a year until 2019-09-25, the real AVUV from 2019-09-26 (the legacy splice)"
+  RSSX: "the 60-session model of study return-stacking/001 (SPY + gold + bitcoin by risk parity, weekly, calibrated financing spread read from that study's summary; BTCSIM before BTC-USD): optimistic, it has no bitcoin cap"
+  RSSX_BTCN: "the same model with the bitcoin the position earns replaced by bitcoin with gold's mean log return (study return-stacking/001's `btc_neutral`)"
+  SMA_UPRO: "the 100% UPROSIM / IEFSIM slice by the SMA200 +-2% rule on SPYSIM (study static-leverage/004's `sleeve_returns`: signal at the close, effective next session, 5 bps a side at each switch, no tax); the historical timing is resampled, not recomputed"
+  M4UX: "the M4UX curve of composer/001 as portfolio/002 builds it (long panel, target 1, no contribution, no tax, the account's 5 bps), entering the panel as an asset through `oq_tools.retirement.montecarlo.sample(..., synthetic=)`"
+  SPY: "SPYSIM less its expense ratio 0.0945% a year"
+allocators:
+  universe_P1: {assets: [RSST, GDE, SPMO, SCV], configs: [equal_weight (= P1), inverse_vol, min_variance, max_sharpe, min_cvar, hrp, boot_hrp, boot_max_sharpe]}
+  universe_CUR: {assets: [GDE, RSST, M4UX], configs: [equal_weight, inverse_vol, min_variance, max_sharpe, min_cvar, hrp]}
+  refit: "every month end on the previous 252 sessions of the path; equal weight until a path has 252 sessions; the same 5 bps on the turnover"
+  boot: {inner_resamples: 50, block_mean: 21, sample_frac: 0.1, seed: 17}
+windows:
+  main: {start: 2010-10-28, end: 2026-11-06, note: "first session on which every leg exists (the RSSX model needs 60 sessions of bitcoin after BTCSIM starts on 2010-07-19); the end is the last session of the M4UX curve. The effective dates are recorded in the summary"}
+  long: {start: 2000-01-04, end: 2026-11-06, columns: [RSST, GDE, SPMO, SCV, M4UX, SPY], portfolios: [P1, P2, CUR, SPY]}
+  entry_dates: {history: [2010-10-28, 2013-01-02, 2016-01-04, 2020-01-02], read: "single history, descriptive"}
+bootstrap:
+  kind: joint stationary (Politis-Romano), circular, one resampling per path for all assets and all configurations; the path has the length of the sample
+  seed: 17
+  path_seed: "numpy SeedSequence(17).spawn(n_paths)[i]"
+  blocks: {main: 21, sensitivity: 63}
+  paths: {portfolios: 5000, allocators_deterministic: 1000, bootstrap_weights: 200, costs_and_d1: 1000}
+  engine: "oq_tools.portfolio.stress (commit f2d5904)"
+compute:                        # measured on synthetic panels of the real shapes before this registration (seconds per path, one process)
+  seconds_per_path: {fixed: 0.005, inverse_vol: 0.02, hrp: 0.03, min_variance: 0.11, max_sharpe: 0.19, min_cvar: 0.35, boot_hrp: 2.1, boot_max_sharpe: 9.0}
+  universe_P1_cpu_seconds: 2900   # 1000 x (0.02 + 0.11 + 0.19 + 0.35 + 0.03) + 200 x (2.1 + 9.0)
+  universe_CUR_cpu_seconds: 650
+  projected_wall_minutes: 10      # all configurations on 12 processes, about 4,500 CPU-seconds in all; far below the 2 hour limit, so no path count was cut
+  peak_memory_gb_per_process: 0.2
+benchmark: SPY
+bars:
+  h1: {p_beats_spy_min: 0.75, portfolios: [P1, P2], window: main, block: 21}
+  h2: {sharpe_gap_max: 0.05, portfolios: [P1, P2], window: main, block: 21}
+  h3: {p_mdd_below_40_excess_min: 0.05, portfolios: [P1, P2], window: main, block: 21}
+  h4: {p_beats_spy_min: 0.90, portfolios: [P1, P2], window: long, block: 21}
+  h5: {cagr_p50_gap_min: 0.02, p_beats_spy_min: 0.90, window: main, block: 21}
+  h6: {cagr_p50_gap_max: 0.01, mdd_p50_gap_max: 0.03, rows: "every portfolio x window"}
+  h7: {cagr_p50_gap_max: 0.005, p_beats_ew_range: [0.40, 0.60], universes: [P1, CUR], window: main, block: 21}
+  h8: {universe: P1, lowest_sharpe_p50: max_sharpe, boot_range_ratio_max: 0.5}
+  h9: {p_beats_spy_min: 0.90, p_beats_p2_min: 0.80, window: main, block: 21}
+  h10: {p_jkm_min: 0.05, portfolios: [P1, P2], required_gates_max_passed: 4}
+metrics:
+  path: "per path: CAGR (252 sessions a year, from the NAV that starts at 1), maximum drawdown, Sharpe of the daily returns with risk-free 0 (the legacy's convention, kept for parity); quantiles p5, p50, p95 over the paths"
+  paired: "P(portfolio CAGR > SPY CAGR) over the paths, and P(allocator CAGR > equal-weight CAGR) in the allocator's own universe, both on the same path index"
+  single_history: "CAGR, maximum drawdown and Sharpe in excess of CASHX (the repository's convention) of the one real path"
+validation:                     # the seven gates on each portfolio's single-history net curve (main window); the PBO matrix holds the daily returns of the 17 configurations that enter the study's single history
+  pbo: {}
+  dsr: {family: portfolio-bootstrap-stress, ledger_rows: 85}  # the ledger rows after this study's own row (84 before it)
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  against_spy: "`oq_tools.validation.bootstrap.sharpe_diff` on the excess-of-CASHX daily returns of each portfolio against SPY, and the relative lens (`oq_tools.core.relative`: relative equity, 5-year windows, telltale)"
+seed: 17
+costs:
+  base_bps: 5                   # per side, on the traded value
+  stress: [2, 3]                # 10 and 15 bps: Monte Carlo of P1, P2, P3, CUR and SPY, block 21, 1000 paths, plus the gate's `cost_stress`
+execution:
+  base: "monthly rebalance at the close of the last session of the month; an allocator sees data up to that close"
+  robustness: "D+1: every rebalance one session after the end of the month (`offset=1` of the engine): Monte Carlo of P1, P2, P3, CUR and SPY, block 21, 1000 paths, and the single history"
+datasets:
+  source: "`oq_data.store` through `oq_tools.core.backtest.load_prices`; the M4UX curve through portfolio/002's loader (composer/001's panels); nothing is synced and nothing is written to the database"
+  tickers: [RSSTSIM, GDESIM, SPMOSIM, VBRSIM, AVUV, SPYSIM, UPROSIM, IEFSIM, GLDSIM, BTCSIM, BTC-USD, CASHX]
+  series_dates:                 # read before the registration (dates and counts only)
+    RSSTSIM: [1999-12-31, 2026-11-27, 6768]
+    GDESIM: [1968-04-01, 2026-11-27, 14763]
+    SPMOSIM: [1972-03-17, 2026-12-10, 13798]
+    VBRSIM: [1926-07-01, 2026-11-30, 25222]
+    AVUV: [2019-09-26, 2026-11-27, 1803]
+    SPYSIM: [1885-03-20, 2026-11-27, 35489]
+    UPROSIM: [1885-03-20, 2026-11-27, 35489]
+    IEFSIM: [1962-01-02, 2026-11-27, 16336]
+    GLDSIM: [1968-04-01, 2026-11-27, 14763]
+    BTCSIM: [2010-07-19, 2026-11-03, 4100]
+    BTC-USD: [2014-09-17, 2026-11-29, 4457]
+    CASHX: [1885-03-20, 2026-11-27, 35489]
+    M4UX_curve: [1988-01-04, 2026-11-06, 9786]
+origin_post: {draft: "legacy post/reddit.md (an unpublished Reddit draft: 'I stress-tested three return-stacked portfolios against SPY with 5,000 reshuffled histories')"}
+origin_studies: [portfolio/001-f5-and-cart-upro, portfolio/002-core-plus-m4ux, return-stacking/001-rssx-vs-gde, static-leverage/004-ex-us-rolling-windows]
+legacy_paths:
+  - quantlab studies/portfolio/montecarlo-stress (REPORT.md, run.py, src/mc_panel.py, post/reddit.md)
+  - quantlab docs/design/specs/2026-11-17-portfolio-montecarlo-design.md
+  - quantlab src/quantlab/core/montecarlo.py (simulate, stress)
+content_policy: >
+  The M4UX is "the M4UX of composer/001" (TQQQ, PSQ, ZROZ and BIL, our own assembly of third-party rule trees whose terms forbid public use): its curve enters as one asset and no tree, rule, name, author or parameter of the trees is in any tracked file of this study.
+out_of_scope:
+  - "the signal of the SMA slice recomputed inside each path (the legacy's owner decision: the historical timing is resampled)"
+  - "a bitcoin cap on the RSSX model"
+  - "tax (the paths are before tax, as the legacy; the tax of the portfolio in use is portfolio/002's)"
+  - "parametric samplers (Student t, regime switching) of the legacy's engine"

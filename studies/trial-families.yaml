@@ -178,3 +178,11 @@ brazil-real-yield-tilt:
     mix of the same assets; the yield predicts the return of the bond and not that of the equity in reais; and with one turn of the yield in the sample, the gain sits in one regime and does not pass the gates.
   differs_from: brazil-lifecycle-glide-path (fixed targets that depend on age; here the target follows a market signal, against fixed mixes of the same assets)
   power: 0.0 (five required gates, table cell 20 years, Sharpe 0.0, n 20)
+portfolio-bootstrap-stress:
+  opened: 2026-12-13
+  hypothesis: >
+    Under a joint stationary bootstrap of the daily history, fixed return-stacked portfolios (P1, P2, P3 and the portfolio in use) beat SPY in most paths by leverage, with the same median Sharpe and a deeper drawdown tail, the result
+    survives the block length and the long window, and no portfolio allocator refitted inside each path (inverse volatility, minimum variance, maximum Sharpe, minimum CVaR, HRP, resampled weights) adds return over equal weight; the paired
+    Sharpe comparison with SPY on the one real history does not separate them and the gates do not pass.
+  differs_from: relative-equity-lens and static-leverage-blends (those judge one history or fixed windows; this resamples the history for paths and refits allocators inside each path), and composer-catalog-decay (that family counts the sleeve's own search; here the sleeve is one asset of the panel)
+  power: 0.012 (five required gates, table cell 10 years, Sharpe 0.8, n 1000)
