@@ -218,7 +218,7 @@ def _bp(X: np.ndarray, e: np.ndarray) -> dict:
     return {"bp_stat": lm, "bp_p_value": chi2_sf(lm, X.shape[1] - 1)}
 
 
-# ---- distributions (stdlib; no scipy in the project) ----------------------------------------------------------------
+# ---- distributions (stdlib) ----------------------------------------------------------------
 
 def _betacf(a: float, b: float, x: float) -> float:
     """Continued fraction of the incomplete beta (Lentz; Numerical Recipes `betacf`)."""

@@ -5,7 +5,7 @@ description = "Portfolio backtesting, Monte Carlo, optimization and retirement c
 license = "MIT"
 authors = [{ name = "Victor Noleto", email = "victornoleto95@gmail.com" }]
 requires-python = ">=3.15"
-dependencies = ["oq-data", "numpy>=2.5.5", "pandas>=3.1.2"]
+dependencies = ["oq-data", "numpy>=2.5.5", "pandas>=3.1.2", "scipy>=1.18"]
 
 [project.optional-dependencies]
 report = ["plotly>=6", "kaleido>=1", "pyyaml>=6"]

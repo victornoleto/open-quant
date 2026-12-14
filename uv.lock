@@ -1588,6 +1588,7 @@ dependencies = [
     { name = "numpy" },
     { name = "oq-data" },
     { name = "pandas" },
+    { name = "scipy" },
 ]
 
 [package.optional-dependencies]
@@ -1605,6 +1606,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "plotly", marker = "extra == 'report'", specifier = ">=6" },
     { name = "pyyaml", marker = "extra == 'report'", specifier = ">=6" },
+    { name = "scipy", specifier = ">=1.18" },
 ]
 provides-extras = ["report"]
 
