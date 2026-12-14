@@ -49,6 +49,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 - [return-stacking/001 · RSSX rebuilt the way its prospectus says, against GDE and a 100/100 GDE: the short real period, the bitcoin stress and the 35% slot](return-stacking/001-rssx-vs-gde/REPORT.md) — published
 - [return-stacking/003 · RSST vs RSSY: trend, carry or both? The live record since 2024, the carry premium that would justify the 50/50, and why there is no RSSYSIM](return-stacking/003-rsst-vs-rssy/REPORT.md) — published
 - [return-stacking/004 · Return stacking, part 2: leveraged sleeves, the 15% tax, and how the SMA200 ±2% rule was picked without overfitting it, 2000-2026](return-stacking/004-return-stacking-part2/REPORT.md) — published
+- [return-stacking/005 · The stacked-ETF catalog, revised: what 38 funds' own pages say on 2026-12-14, how each has traded since launch, and how much of each leg the older ones carry](return-stacking/005-stacked-etf-catalog/REPORT.md) — draft
 
 ### factor-investing
 
