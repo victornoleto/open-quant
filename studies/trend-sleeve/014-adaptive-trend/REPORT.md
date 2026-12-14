@@ -23,6 +23,7 @@ related: [trend-sleeve/004-sleeve-signal-upgrades, trend-sleeve/007-tqqq-dipbuy-
 - **The setting was not tuned on 2010-2026 alone** (H6 falls). The post's cell ranks 15th of 729 on the real TQQQ and 17th on the synthetic Nasdaq of 1986-2009, the history before the author's own backtest. On the 3x S&P, 1962-1985 was not below T-bills (8.4% against 6.8%; H4 falls), so the commenter's 1.7% on a large-growth index is not an S&P result.
 - **In the final portfolio it passes study trend-sleeve/004's swap rule** (H7 falls). In ruler P on MAIN (1999-12-31 to 2026-11-27, 5 bps, the 15% tax with the final liquidation), ADAPTIVE makes 17.13% a year against the base's 13.19%. The gap is +3.48 points at P 1.00, the drawdown is -38.6% against -40.5%, and the four required gates pass (PBO 0.37 over 36 columns, walk-forward 8 of 8). Clauses (i) and (iii) still hold one session later and from 2003, 2010 and 2015 (the gates were run on MAIN at the registered fill only).
 - **Why it is still a draft.** Without TMF the same rule fails the drawdown clause (-42.5%, 2.1 points deeper), and TMF before 2009-04 is a simulation. ADAPTIVE beats TAT-NDXDIP-MACRO, the shadow kept by study trend-sleeve/007, by only +0.57 points at P 0.82, and trails it by 0.13 points one session late. Its deflated Sharpe at the family's n (itself a floor of the trials behind the rule) is p 0.997. In the post's Monte Carlo (H8 holds: 98% and 75% on the Nasdaq) the median 20-year path still has a -75% drawdown.
+- **Execution (addendum 2).** Deciding at 15:30 and trading at the close costs 2.1 points a year against the registered next open on 2016-2026 (52.63% against 54.70%), and it changes the decision on 2.7% of sessions. Trading two sessions late costs 7.5 points on the real TQQQ and 0.9 in the portfolio, and the swap rule then fails its bootstrap gate (H12 falls). A 30 bps opening spread costs 1.9 points.
 
 ## Why
 
@@ -53,6 +54,11 @@ Study trend-sleeve/007 tested an earlier rule from the same site (the SMA200 ±3
 | H8 Monte Carlo | NDX: DD ≥ 90%, CAGR ≥ 60%; SPX: DD ≥ 75%, CAGR < 60% | NDX 0.98 / 0.75; SPX 0.86 / 0.55 | holds |
 | H9 execution | one session late costs ≥ 3 pts and deepens the DD | -3.26 pts; -45.6% to -52.2% | holds |
 | H10 (addendum) LOGVOL | the 4 rule cells within tolerance and a smaller mean CAGR gap than the registered rule | 4 of 4; 0.62 against 1.21 pts | holds |
+| H11 (addendum 2) decay | on the real TQQQ every executable fill from D1 open to D3 close beats TQQQ held (37.92%) with a drawdown above -60% | worst 46.05% / -55.2% (LOGVOL 45.58% / -55.2%) | holds |
+| H12 (addendum 2) swap at every close fill | the full swap rule passes in P at D1, D2 and D3 close | passes at D1 and D3 close; fails at D2 close on the bootstrap gate | falls |
+| H13 (addendum 2) the 15:30 decision | the fund weight differs from the close decision on ≤ 5% of sessions, and the 15:30 MOC CAGR is within 2 pts of D1 open (2016-2026) | 2.7% of sessions; -2.08 pts | falls |
+| H14 (addendum 2) the bracket | each open's CAGR lies between its two neighbouring closes | holds for ADAPTIVE; LOGVOL's D1 open is above both | falls |
+| H15 (addendum 2) cost of the open | D1 open at 30 bps a side costs < 3 pts against 10 bps | -1.87 pts (LOGVOL -2.00) | holds |
 
 ## Replication
 
@@ -169,6 +175,56 @@ From 1986-11-03 ADAPTIVE makes 39.4% against 33.0% for TAT-NDXDIP-MACRO, with a 
 - **The last 12 months:** ADAPTIVE is 9.0% of wealth ahead of the base and level with TAT-NDXDIP-MACRO (-0.02%).
 - **What the pass rests on:** the drawdown margin is 1.9 points against a limit of 2 deeper. Without TMF the drawdown is 2.1 points deeper and the swap fails, and TMF before its 2009 launch is TMFSIM. Dropping the sizing also fails clause (iii) (P 0.95, a drawdown 10.2 points deeper). Dropping the dip-buy keeps clauses (i) and (iii) (P 0.99, a drawdown 1.0 point shallower) with a smaller gap (+2.07 points); the gates were not run on either.
 
+## Execution: the fill ladder and the 15:30 decision (addendum 2)
+
+`addendum2.yaml` (commit 03d4432) was registered by the validation round, after the main run and before its own run. It measures fills the main run left out. Fills and costs count as execution, not trials, so the ledger gets no new row. Two of its cells had been seen before: D1 open and D2 open (the main run's next open and "late") and D1 and D2 close in ruler P. SAME_CLOSE trades at the very close the decision reads, so it is an optimistic bound, not a fill anyone can get. The 15:30 decision reads the ^NDX at 15:30 New York time through QQQ's 30-minute bars (Alpaca, synced for this addendum: 2,752 sessions from 2016-01-04 to 2026-12-11). On the 22 half days it keeps the close decision. Applied to the close, the proxy tracks the ^NDX within 0.03% on an average day. The rule then runs on the 15:30 price with its state carried from the previous 15:30 decision (`src/execution.py`, `machine_at`); a test checks that at the close it is the main machine exactly. Numbers: `results/execution.md`.
+
+**Real TQQQ, 2010-02-11 to 2026-12-11** (10 bps a side, no tax; the gap is to the registered fill, D1 open):
+
+| fill | ADAPTIVE CAGR | max DD | gap (pts) | LOGVOL CAGR | max DD | gap (pts) |
+|---|---:|---:|---:|---:|---:|---:|
+| same close (bound, not executable) | 52.96% | -43.8% | -0.76 | 54.66% | -43.8% | -0.93 |
+| D1 open (registered) | 53.72% | -45.6% | | 55.58% | -45.6% | |
+| D1 close | 54.10% | -47.1% | +0.38 | 54.91% | -47.1% | -0.67 |
+| D2 open | 50.46% | -52.2% | -3.26 | 49.35% | -52.2% | -6.24 |
+| D2 close | 46.23% | -52.3% | -7.49 | 45.58% | -52.3% | -10.00 |
+| D3 close | 46.05% | -55.2% | -7.67 | 46.95% | -55.2% | -8.63 |
+
+Trades a year: 7.9 (LOGVOL 8.1) at every fill. At 20 and 30 bps a side the D1 open loses 0.94 and 1.87 points (LOGVOL 1.00 and 2.00; H15 holds). The D2 open loses 0.91 and 1.82.
+
+**Real TQQQ, 2016-01-04 to 2026-12-11** (the sessions with 30-minute bars):
+
+| fill | ADAPTIVE CAGR | max DD | gap to D1 open (pts) | LOGVOL CAGR | max DD | gap (pts) |
+|---|---:|---:|---:|---:|---:|---:|
+| same close (bound) | 53.02% | -43.8% | -1.68 | 54.64% | -43.8% | -1.35 |
+| decided 15:30, traded at the close (MOC) | 52.63% | -43.8% | -2.08 | 53.26% | -43.8% | -2.73 |
+| decided and traded at 15:30 | 51.96% | -45.7% | -2.75 | 52.60% | -43.8% | -3.39 |
+| D1 open (registered) | 54.70% | -45.6% | | 55.99% | -45.6% | |
+| D1 close | 49.25% | -47.1% | -5.46 | 49.07% | -47.1% | -6.92 |
+| D2 open | 46.00% | -52.2% | -8.70 | 45.05% | -52.2% | -10.94 |
+| D2 close | 46.38% | -52.3% | -8.32 | 46.26% | -52.3% | -9.73 |
+| D3 close | 43.43% | -55.2% | -11.27 | 42.07% | -55.2% | -13.92 |
+
+**Ruler P on MAIN, 1999-12-31 to 2026-11-27** (after the 15% tax, 5 bps; the base runs at the same fill, so each row compares like with like):
+
+| fill | ADAPTIVE CAGR | max DD | base CAGR | gap vs base (pts) | P | DD vs base (pts) | swap rule | LOGVOL gap (pts) | LOGVOL swap rule |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| same close (bound) | 17.21% | -37.1% | 12.71% | +3.99 | 1.000 | +4.7 | swap | +4.04 | swap |
+| D1 close (registered in P) | 17.13% | -38.6% | 13.19% | +3.48 | 1.000 | +1.9 | swap | +3.44 | swap |
+| D2 close | 16.23% | -37.8% | 12.79% | +3.05 | 0.999 | +3.5 | no: bootstrap gate | +2.95 | no: bootstrap gate |
+| D3 close | 16.45% | -37.4% | 12.96% | +3.09 | 0.998 | +2.8 | swap | +3.11 | swap |
+
+In ruler S on MAIN ADAPTIVE makes 33.81%, 33.19%, 28.26% and 29.50% at the same four fills, against 12.25% to 14.86% for the base. On 2016-2026, ruler P gives +5.28 points over the base at P 0.998 for the 15:30 MOC decision, against +4.14 at D1 close (the base trades at the same close in the MOC row and at the D1 close in the D1 row).
+
+What this shows:
+
+- **Late is expensive, and the history is noisy.** Two sessions after the signal (D2 close) cost 7.5 points a year on the real TQQQ and 0.9 points in the portfolio. Three sessions cost slightly less than two in P and S, so the steps are not a smooth decay. The order of the open and the close also flips with the window: over 2010-2026 the D1 close is 0.4 points above the D1 open, and over 2016-2026 it is 5.5 points below. Every executable fill still beats TQQQ held with a shallower drawdown (H11).
+- **The swap rule does not survive every delay** (H12 falls). At the D2 close clauses (i) and (iii) hold, but the bootstrap gate fails: the interval of the difference's Sharpe is -0.01 to 1.04, and walk-forward drops to 6 of 8. It passes again at D3 close. The decision of H7 holds at the registered fill only.
+- **Deciding at 15:30 rarely changes the decision.** The fund weight decided at 15:30 differs from the close decision on 75 of 2,752 sessions (2.7%, 6.9 a year). The inputs that flip are the dip trigger (20 sessions), the sell and buy conditions (19 and 18), TMF's own state (13), the 100/50 volatility state (9), the 2% stop (8) and the 45% crisis exit (4). The flips cost 0.4 points a year against the same-close bound (52.63% against 53.02%).
+- **What 15:30 costs against the registered fill** (H13 falls by 0.08 points): -2.08 points a year traded at the close (MOC) and -2.75 traded at 15:30, on 2016-2026. Most of that gap is the D1 open's good run since 2016 (+5.5 points over the D1 close), not the 15:30 decision: the MOC fill beats the D1 close by 3.4 points on the same sessions. Over 2010-2026 the registered fill and the D1 close are 0.4 points apart, and 15:30 cannot be measured before 2016.
+- **The opens in rulers S and P are not measured.** The rulers trade at closes, and their legs before 2010 have no open. The bracket that would stand in for them (each open between its two neighbouring closes) fails for LOGVOL, whose D1 open is above both (H14 falls). So in P the nearest closes are the measurement.
+- **The intraday mechanics.** The rule checks the 2% stop and the 45% crisis exit on closes. An investor who looks once a day at 15:30 runs the same checks on the 15:30 price: over 2016-2026 that makes 8 stop exits against 10 at the close, and the same 71 crisis-exit sessions (LOGVOL 70 against 72). A resting stop order that fires on the index's intraday low is a different rule and was not tested.
+
 ## What changed vs the original post
 
 - **The headline is 1.5 points lower with the volatility on simple returns:** 53.72% against 55.18%, with the same drawdown and TQQQ held matching exactly. Neither cost, the 50% state nor the fill closes the gap; the volatility on log returns does (55.58%, the addendum's H10). The author most likely measures volatility on log returns; the decision stays on the registered rule, and LOGVOL gives the same answer in ruler P.
@@ -201,12 +257,14 @@ What I'd run next:
 - **The addendum came after the main results.** LOGVOL's headline had been seen in the prototype (55.6%); its other three cells and its ruler P row had not.
 - **End dates differ.** The bars run to 2026-12-11 (the post's end); the simulated series, the rulers and the Monte Carlo samples end on 2026-11-27.
 - **One history.** One path since 1999 decides; the Monte Carlo reshuffles it and is harsher, not independent.
+- **Execution (addendum 2).** The swap passes at the registered fill and at D1 and D3 close, but fails a gate at D2 close. The 15:30 decision rests on QQQ as the ^NDX proxy and on 11 years of 30-minute bars. The opens in rulers S and P are not measured. Addendum 2 was registered by the validation round after the main results and two of its fills had been seen (`addendum2.yaml` `seen_before`).
 
 ## Reproduce
 
 ```sh
 uv run oq-data sync yfinance --symbols TQQQ,TMF,QQQ,UPRO,^NDX,^GSPC
 systemd-run --user --scope uv run python studies/trend-sleeve/014-adaptive-trend/src/run.py   # about a minute; figures need kaleido outside a pipe
+uv run python studies/trend-sleeve/014-adaptive-trend/src/execution.py   # addendum 2; needs the 30m bars of QQQ, TQQQ and TMF (Alpaca) in the store
 uv run pytest studies/trend-sleeve/014-adaptive-trend/tests
 ```
 
@@ -219,3 +277,5 @@ The run writes the addendum's LOGVOL cells beside the registered ones (`results/
 - Politis, D., Romano, J. (1994). The stationary bootstrap. *Journal of the American Statistical Association* 89(428).
 - Brazil, Law 14,754/2023, art. 9 (capital gains of offshore investments, 15%).
 - Studies `trend-sleeve/004-sleeve-signal-upgrades` (the swap rule), `trend-sleeve/007-tqqq-dipbuy-shield` (the predecessor rule, the rulers and the site's synthetic fund), `portfolio/000-return-stacking-final-portfolio`.
+
+<!-- validation: keep-draft. One Opus round by a validator who did not write the study. Reproduction: src/run.py rewrites results/summary.json and tables.md byte for byte (git clean after the run); the tests pass. Pre-registration: meta.yaml (ecdcf08) precedes the rule and the run (7c49e72), addendum.yaml (ab864a0) precedes LOGVOL's code (ef71118) and result (198ac4d). The `prototype` disclosure is accurate for what it lists (its six numbers match the run), but it calls the scratch run "once" and omits the log-volatility run (55.6%) that addendum.yaml later says it made; the Caveats now say so. Code against meta.yaml: the machine, the sizing, the TMF state, the open and close fills, the rulers and the swap rule match, and the look-ahead test holds. Text fixes in ff84fa4: dropping the dip-buy was said to fail the swap rule (it keeps clauses i and iii), "beats TAT by -0.13", the commenter's gap (7.6 points to the author, not 6.5), two causes stated as fact (the 2000-09 edge, the Monte Carlo blocks), the 3.94-point CAGR difference labelled, and "still passes one session later" limited to clauses i and iii. Execution (addendum2.yaml, 03d4432, registered by the validator before its run; 30m bars of QQQ, TQQQ and TMF synced from Alpaca with the owner's approval): H11 and H15 hold; H12 falls (the swap fails the bootstrap gate at the D2 close), H13 falls by 0.08 points (15:30 MOC -2.08 points against the registered D1 open on 2016-2026), H14 falls (the opens in rulers S and P stay unmeasured). Kept as draft: the study's own reasons (the TMF drawdown margin, the tie with TAT-NDXDIP-MACRO, no due diligence) stand, and the swap is not robust to a two-session delay. Not verified: the post's and the commenters' figures beyond the numbers quoted, the fund documents, and the 15:30 decision before 2016 (no 30m bars). -->
