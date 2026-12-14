@@ -24,6 +24,9 @@ CODES = ["DTB3", "DFF", "CPIAUCNS", "CPIAUCSL", "DEXBZUS", "DFII10", "DTWEXBGS",
          # for CAD, JPY, CHF, DKK
          "DEXUSAL", "DEXUSUK", "DEXCAUS", "DEXJPUS", "DEXSZUS", "DEXDNUS", "DEXUSEU",
          *[f"DGS{t}" for t in ("1MO", "3MO", "6MO", "1", "2", "3", "5", "7", "10", "20", "30")]]
+# fredgraph stalls requests whose User-Agent is not a plain client (the default "Mozilla/5.0 (…)" read times out
+# after 120 s; "Python-urllib" or curl answer in ~9 s). Limit: FRED's firewall may change; the cure is another name.
+PLAIN_CLIENT = {"User-Agent": "Python-urllib/3"}
 RATE_PREFIXES = ("DGS", "DTB", "DFF", "DFII")
 # quantlab parquet copies: file → code (the column holds FRED's value)
 QUANTLAB_FILES = {
@@ -91,6 +94,6 @@ def sync(con, since=None, symbols=None) -> dict[str, int]:
     """fredgraph always returns the full history, so each code is rewritten whole (`since` is not needed)."""
     counts = {"series/rate": 0, "series/indicator": 0}
     for code in symbols or CODES:
-        series = parse_fred_csv(http_get(fred_csv_url(code)).decode())
+        series = parse_fred_csv(http_get(fred_csv_url(code), headers=PLAIN_CLIENT).decode())
         counts[f"series/{kind_of(code)}"] += store.put_series(con, name, kind_of(code), code, series)
     return counts
