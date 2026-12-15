@@ -42,3 +42,10 @@ def test_key_numbers():
     assert S["pbo"]["pbo"] == pytest.approx(0.166, abs=1e-3)
     assert S["gates"]["n_family"] == 138396128
     assert S["mc"]["AROON|0.3"]["p_mdd_ok"] == pytest.approx(0.884, abs=1e-3)
+
+
+def test_addendum_2_execution():
+    e = json.loads((STUDY / "results" / "execution.json").read_text())
+    assert e["hypotheses"] == {"H9": True, "H10": False, "H11": False}
+    assert e["decision"]["fill"] == "D1_OPEN"
+    assert e["identity"]["abs_diff"] <= 1e-12
