@@ -105,8 +105,8 @@ H1 pass, H2 fail
 | series | CAGR before tax | CAGR after tax | max drawdown | Sharpe | growth of $10,000 |
 |---|---|---|---|---|---|
 | slice, exit IEF | 17.20% | 15.00% | -58.5% | 0.54 | 429,550 |
-| slice, exit gold | 19.10% | 16.74% | -54.7% | 0.58 | 643,626 |
-| slice, exit T-bills | 15.51% | 13.46% | -54.7% | 0.50 | 298,680 |
+| slice, exit gold | 19.10% | 16.74% | -54.7% | 0.58 | 643,627 |
+| slice, exit T-bills | 15.51% | 13.46% | -54.7% | 0.50 | 298,681 |
 | SPY | — | 8.11% | -55.1% | 0.46 | — |
 | UPRO held | — | 5.41% | -98.5% | 0.32 | — |
 

@@ -239,7 +239,7 @@ CAGR after tax (gain over IEF).
 | sleeve-off-mf P1 | IEF_KMLM: sharpe | 0.6973 | 0.6994 | 0.0500 | yes |  |
 | sleeve-off-mf P1 | IEF_KMLM: delta | -0.0003 | -0.0003 | 0.0020 | yes |  |
 | sleeve-off-mf P1 | IEF_KMLM: p | 0.4234 | 0.4186 | 0.1000 | yes |  |
-| sleeve-off-mf P1 | IEF_KMLM: gates passed (of 7) | 2.0000 | 0.0000 | 1.0000 | no |  |
+| sleeve-off-mf P1 | IEF_KMLM: gates passed (of 7) | 2.0000 | 1.0000 | 1.0000 | yes |  |
 | P1 SPA | SPA p | 0.2426 | 0.3464 | 0.1000 | no |  |
 | sleeve-off-mf S2 | IEF: cagr | 0.1600 | 0.1598 | 0.0050 | yes |  |
 | sleeve-off-mf S2 | IEF: max_drawdown | -0.5849 | -0.5846 | 0.0200 | yes |  |
@@ -261,19 +261,19 @@ CAGR after tax (gain over IEF).
 | sleeve-off-mf S2 | RSBT: sharpe | 0.6105 | 0.5858 | 0.0500 | yes | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | RSBT: delta | 0.0164 | 0.0072 | 0.0020 | no | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | RSBT: p | 0.8762 | 0.7422 | 0.1000 | no | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
-| sleeve-off-mf S2 | RSBT: gates passed (of 7) | 3.0000 | 3.0000 | 1.0000 | yes | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
+| sleeve-off-mf S2 | RSBT: gates passed (of 7) | 3.0000 | 4.0000 | 1.0000 | yes | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | RSBT_DECAY: cagr | 0.1734 | 0.1626 | 0.0050 | no | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | RSBT_DECAY: max_drawdown | -0.5498 | -0.5801 | 0.0200 | no | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | RSBT_DECAY: sharpe | 0.5955 | 0.5704 | 0.0500 | yes | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | RSBT_DECAY: delta | 0.0115 | 0.0024 | 0.0020 | no | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | RSBT_DECAY: p | 0.7926 | 0.5852 | 0.1000 | no | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
-| sleeve-off-mf S2 | RSBT_DECAY: gates passed (of 7) | 3.0000 | 3.0000 | 1.0000 | yes | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
+| sleeve-off-mf S2 | RSBT_DECAY: gates passed (of 7) | 3.0000 | 4.0000 | 1.0000 | yes | no RSBTSIM in the store: the explicit proxy (IEF + MF - CASHX - d, calibrated on the real fund) stands in for the legacy's series |
 | sleeve-off-mf S2 | IEF_KMLM: cagr | 0.1563 | 0.1560 | 0.0050 | yes |  |
 | sleeve-off-mf S2 | IEF_KMLM: max_drawdown | -0.5534 | -0.5526 | 0.0200 | yes |  |
 | sleeve-off-mf S2 | IEF_KMLM: sharpe | 0.5542 | 0.5540 | 0.0500 | yes |  |
 | sleeve-off-mf S2 | IEF_KMLM: delta | -0.0032 | -0.0033 | 0.0020 | yes |  |
 | sleeve-off-mf S2 | IEF_KMLM: p | 0.3456 | 0.3378 | 0.1000 | yes |  |
-| sleeve-off-mf S2 | IEF_KMLM: gates passed (of 7) | 2.0000 | 2.0000 | 1.0000 | yes |  |
+| sleeve-off-mf S2 | IEF_KMLM: gates passed (of 7) | 2.0000 | 1.0000 | 1.0000 | yes |  |
 | S2 SPA | SPA p | 0.2754 | 0.3716 | 0.1000 | yes |  |
 | sleeve-off-mf P2 | IEF: cagr | 0.1649 | 0.1669 | 0.0050 | yes |  |
 | sleeve-off-mf P2 | IEF: max_drawdown | -0.4158 | -0.3986 | 0.0200 | yes |  |

@@ -15,7 +15,7 @@ import run  # noqa: E402
 META = run.META
 SUMMARY = json.loads((STUDY / "results/summary.json").read_text())
 FIGURES = ("fig01-carry-cost", "fig02-growth-futures", "fig03-tax", "fig04-growth-leaps", "fig05-real-vs-bs", "fig06-gates", "fig07-relative")
-VERDICTS = {**{f"H{i}": True for i in range(1, 9)}, "H9": False}
+VERDICTS = {**{f"H{i}": True for i in range(1, 9)}, "H5": False, "H9": False}  # H5 failed on the store of 2026-12-11 (the MES rounding moves with the index)
 
 
 def test_verdicts_match_summary_and_meta():
@@ -39,7 +39,7 @@ def test_each_verdict_is_the_bar_applied_to_its_own_numbers():
     assert all(p < b["h1"]["p_max"] for p in h["H1"]["p"].values())
     assert h["H2"]["upro_median"] >= b["h2"]["upro_cost_min"] and h["H2"]["mes_median"] <= b["h2"]["mes_cost_max"]
     assert h["H3"]["gross"] > 0 and h["H3"]["drop"] >= b["h3"]["tax_drop_min"] and h["H4"]["delta"] < 0
-    assert h["H5"]["min_size_within"] == 500000 and h["H6"]["delta"] < b["h6"]["delta_max"] and h["H7"]["after_tax"] < 0 and h["H7"]["gross"] < 0 and h["H8"]["bs"] > h["H8"]["real"]
+    assert h["H5"]["min_size_within"] == 1000000 and h["H6"]["delta"] < b["h6"]["delta_max"] and h["H7"]["after_tax"] < 0 and h["H7"]["gross"] < 0 and h["H8"]["bs"] > h["H8"]["real"]
     assert h["H9"]["required_passed"]["LEAPS-d70-3x"] <= b["h9"]["required_passed_max"] < h["H9"]["required_passed"]["FUT3-040-d"]
 
 

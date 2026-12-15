@@ -17,7 +17,7 @@ related: [return-stacking/004-return-stacking-part2, portfolio/000-return-stacki
 - **UPRO stays as the vehicle; neither alternative meets the rule fixed before the run.** The modelled micro future (MES, 0.40% a year of funding spread) in study portfolio/000's final portfolio, after the 15% tax with the final liquidation, has P(CAGR above UPRO's) of 0.617 on UPRO's real life (2009-06-25 on) and 0.781 on 2000-2026 (bar: 0.95 on both), and with a 1.00% spread its CAGR gap is -0.20 pp against UPRO (bar: above zero): all three clauses fail. LEAPS on the real SPY chain (2010-2023) are -0.41 pp a year against UPRO in the portfolio (bar: at least -0.30) with a drawdown gap of +0.4 pp (bar: at least -2 points): the return clause fails. Eight of the nine registered hypotheses came out as registered; H9 did not (the future passes 4 of the 5 required gates, the bar said at most 3).
 - **The future is cheaper to carry and the tax takes it back.** UPRO costs 2.64% a year to carry 3x (median of 2010-2026, against 3 x the index less 2 x the T-bill), the modelled future 1.47%. On the slice alone (UPRO's real life) that is a CAGR gap of +0.83 pp before tax; marking the future to market every year, as the Law 14,754 reading does for derivatives, while UPRO realises only on a sale, turns it into -0.50 pp after tax with the final liquidation, a drop of 1.33 points. In the portfolio the gap is +0.17 pp before and +0.07 pp after, P 0.617: a tie.
 - **LEAPS lose on the real chain and win on Black-Scholes: the model cannot be trusted.** On the slice alone the real chain gives -2.91 pp for the primary (-1.96 pp before tax); flat-VIX Black-Scholes on the same window gives +14.00 pp. The pricer underprices the calls the real chain bought by a median 16.9% and its LEAPS fund makes 40.7% a year against 18.7% for the real one (daily-return correlation 0.52). The synthetic chain is for the shape of 2000-02 and 2008, not for the size.
-- **Practical limits.** Whole MES contracts keep the 20% slice within 3x +-5% only from a US$500,000 portfolio; a 3x LEAPS slice spends 85% of the slice in premium (Black-Scholes price on 2026-11-27) and needs the broker's options permission, not the leveraged-ETF one.
+- **Practical limits.** Whole MES contracts keep the 20% slice within 3x +-5% only from a US$1,000,000 portfolio (US$500,000 at the S&P 500 close of 2026-11-20: the threshold moves with the index level, so H5 now fails); a 3x LEAPS slice spends 85% of the slice in premium (Black-Scholes price on 2026-11-27) and needs the broker's options permission, not the leveraged-ETF one.
 - **Everything is a model or in-sample.** The store has no index future, so the MES is a modelled fund (a fixed funding spread over the T-bill, a collateral drag, a roll cost); the real chain ends in 2023; the legacy parity has 213 of 282 cells inside the tolerance and 69 outside, listed below by cause.
 
 ## Why
@@ -229,13 +229,13 @@ On the same 2010-2023 window and the same rule, the primary is -2.91 pp against 
 
 | portfolio | slice | MES contracts (exact) | whole | leverage | within 3x +-5% |
 |---|---|---|---:|---|---|
-| US$100,000 | US$20,000 | 1.74 | 2 | 3.46x | no |
-| US$250,000 | US$50,000 | 4.34 | 4 | 2.76x | no |
-| US$500,000 | US$100,000 | 8.68 | 9 | 3.11x | yes |
-| US$1,000,000 | US$200,000 | 17.37 | 17 | 2.94x | yes |
-| US$2,000,000 | US$400,000 | 34.73 | 35 | 3.02x | yes |
+| US$100,000 | US$20,000 | 1.70 | 2 | 3.53x | no |
+| US$250,000 | US$50,000 | 4.25 | 4 | 2.83x | no |
+| US$500,000 | US$100,000 | 8.49 | 8 | 2.83x | no |
+| US$1,000,000 | US$200,000 | 16.98 | 17 | 3.00x | yes |
+| US$2,000,000 | US$400,000 | 33.96 | 34 | 3.00x | yes |
 
-MES notional US$34,552 (5 x the S&P 500 close of 2026-11-20, 6,910.39); smallest portfolio from which every larger one is within the band: US$500,000.
+MES notional US$35,331 (5 x the S&P 500 close of 2026-12-11, 7,066.17); smallest portfolio from which every larger one is within the band: US$1,000,000.
 
 | portfolio | slice | calls (exact) | whole | delta leverage | premium / slice |
 |---|---|---|---:|---|---|
@@ -247,7 +247,7 @@ MES notional US$34,552 (5 x the S&P 500 close of 2026-11-20, 6,910.39); smallest
 
 A call with delta 0.70 on 2026-11-27: strike 677, expiry 2028-11-26, premium US$141.22 a share (19.4% of the SPY price 728.32). Black-Scholes with the VIX of the last session (the real chain ends in 2023).
 
-H5 passes as registered: with whole MES contracts the slice is within 3x +-5% from a US$500,000 portfolio (3.46x, 2.76x, 3.11x, 2.94x and 3.02x on the grid), and above that only because the rounding happens to fall inside the band. A 3x LEAPS slice is 6 calls for a US$500,000 portfolio at Black-Scholes prices on 2026-11-27, with 85% of the slice in premium.
+H5 fails on the store of 2026-12-11, after passing on the first run (S&P 500 close of 2026-11-20): with whole MES contracts the slice is within 3x +-5% only from a US$1,000,000 portfolio (3.53x, 2.83x, 2.83x, 3.00x and 3.00x on the grid), against the registered US$500,000. The threshold is a rounding effect of the index level: at 6,910 a US$500,000 portfolio took 9 contracts (3.11x), at 7,066 it takes 8 (2.83x), so the capital a whole-contract slice needs moves with the S&P 500 and is safe only from about US$1,000,000. A 3x LEAPS slice is 6 calls for a US$500,000 portfolio at Black-Scholes prices on 2026-11-27, with 85% of the slice in premium.
 
 ## The gates
 
@@ -398,7 +398,7 @@ With UPRO, the final portfolio ends 3.45x SPY's wealth after tax over 2000-2026 
 | H2 | yes | upro_median 0.026, mes_median 0.015 |
 | H3 | yes | gross 0.008, after_tax -0.005, deferred -0.007, drop 0.013 |
 | H4 | yes | delta -0.002 |
-| H5 | yes | min_size_within 500000.000, leverage {100000 3.455, 250000 2.764, 500000 3.110, 1000000 2.937, 2000000 3.023} |
+| H5 | no | min_size_within 1000000.000, leverage {100000 3.533, 250000 2.826, 500000 2.826, 1000000 3.003, 2000000 3.003} |
 | H6 | yes | delta -0.004, delta_mdd 0.004 |
 | H7 | yes | after_tax -0.029, gross -0.020 |
 | H8 | yes | real -0.029, bs 0.140, bs_2000_2026 0.099 |
@@ -418,7 +418,7 @@ H9 is the one that failed: the registered bar said that each primary passes at m
 
 Futures recommended: no. LEAPS as a route with no leveraged-ETF permission: no. Vehicle: UPRO.
 
-**UPRO stays.** The future is not recommended: it is a tie in the portfolio (P 0.617 and 0.781, against a bar of 0.95) and it loses with a 1.00% spread, which the practical part (a US$500,000 portfolio, a futures permission, the tax reading) would not rescue even if the first part had passed. LEAPS are not recommended as a route with no leveraged-ETF permission: the return clause fails by 0.11 points a year in the portfolio, on a 2010-2023 sample, with a premium cap that bound a quarter of the sizings.
+**UPRO stays.** The future is not recommended: it is a tie in the portfolio (P 0.617 and 0.781, against a bar of 0.95) and it loses with a 1.00% spread, which the practical part (a US$1,000,000 portfolio, a futures permission, the tax reading) would not rescue even if the first part had passed. LEAPS are not recommended as a route with no leveraged-ETF permission: the return clause fails by 0.11 points a year in the portfolio, on a 2010-2023 sample, with a premium cap that bound a quarter of the sizings.
 
 ## What changed vs the legacy
 

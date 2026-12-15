@@ -186,13 +186,13 @@ The CAGR gap to UPRO of each vehicle under three tax conventions.
 <!-- t_practical -->
 | portfolio | slice | MES contracts (exact) | whole | leverage | within 3x +-5% |
 |---|---|---|---:|---|---|
-| US$100,000 | US$20,000 | 1.74 | 2 | 3.46x | no |
-| US$250,000 | US$50,000 | 4.34 | 4 | 2.76x | no |
-| US$500,000 | US$100,000 | 8.68 | 9 | 3.11x | yes |
-| US$1,000,000 | US$200,000 | 17.37 | 17 | 2.94x | yes |
-| US$2,000,000 | US$400,000 | 34.73 | 35 | 3.02x | yes |
+| US$100,000 | US$20,000 | 1.70 | 2 | 3.53x | no |
+| US$250,000 | US$50,000 | 4.25 | 4 | 2.83x | no |
+| US$500,000 | US$100,000 | 8.49 | 8 | 2.83x | no |
+| US$1,000,000 | US$200,000 | 16.98 | 17 | 3.00x | yes |
+| US$2,000,000 | US$400,000 | 33.96 | 34 | 3.00x | yes |
 
-MES notional US$34,552 (5 x the S&P 500 close of 2026-11-20, 6,910.39); smallest portfolio from which every larger one is within the band: US$500,000.
+MES notional US$35,331 (5 x the S&P 500 close of 2026-12-11, 7,066.17); smallest portfolio from which every larger one is within the band: US$1,000,000.
 
 | portfolio | slice | calls (exact) | whole | delta leverage | premium / slice |
 |---|---|---|---:|---|---|
@@ -493,15 +493,15 @@ Futures recommended: no. LEAPS as a route with no leveraged-ETF permission: no. 
 | tat-futures-vehicle costs | UPRO cost of carry, real fund: mean | 0.0246 | 0.0275 | 0.0030 | yes |  |
 | tat-futures-vehicle costs | UPRO cost of carry, UPROSIM 2000-2008: mean | 0.0291 | 0.0351 | 0.0030 | no |  |
 | tat-futures-vehicle capital US$100,000 | whole MES contracts | 2.0000 | 2.0000 | 2.0000 | yes |  |
-| tat-futures-vehicle capital US$100,000 | leverage with whole contracts | 3.4675 | 3.4552 | 0.2500 | yes |  |
+| tat-futures-vehicle capital US$100,000 | leverage with whole contracts | 3.4675 | 3.5331 | 0.2500 | yes |  |
 | tat-futures-vehicle capital US$250,000 | whole MES contracts | 4.0000 | 4.0000 | 2.0000 | yes |  |
-| tat-futures-vehicle capital US$250,000 | leverage with whole contracts | 2.7740 | 2.7642 | 0.2500 | yes |  |
-| tat-futures-vehicle capital US$500,000 | whole MES contracts | 9.0000 | 9.0000 | 2.0000 | yes |  |
-| tat-futures-vehicle capital US$500,000 | leverage with whole contracts | 3.1208 | 3.1097 | 0.2500 | yes |  |
+| tat-futures-vehicle capital US$250,000 | leverage with whole contracts | 2.7740 | 2.8265 | 0.2500 | yes |  |
+| tat-futures-vehicle capital US$500,000 | whole MES contracts | 9.0000 | 8.0000 | 2.0000 | yes |  |
+| tat-futures-vehicle capital US$500,000 | leverage with whole contracts | 3.1208 | 2.8265 | 0.2500 | no |  |
 | tat-futures-vehicle capital US$1,000,000 | whole MES contracts | 17.0000 | 17.0000 | 2.0000 | yes |  |
-| tat-futures-vehicle capital US$1,000,000 | leverage with whole contracts | 2.9474 | 2.9369 | 0.2500 | yes |  |
-| tat-futures-vehicle capital US$2,000,000 | whole MES contracts | 35.0000 | 35.0000 | 2.0000 | yes |  |
-| tat-futures-vehicle capital US$2,000,000 | leverage with whole contracts | 3.0341 | 3.0233 | 0.2500 | yes |  |
+| tat-futures-vehicle capital US$1,000,000 | leverage with whole contracts | 2.9474 | 3.0031 | 0.2500 | yes |  |
+| tat-futures-vehicle capital US$2,000,000 | whole MES contracts | 35.0000 | 34.0000 | 2.0000 | yes |  |
+| tat-futures-vehicle capital US$2,000,000 | leverage with whole contracts | 3.0341 | 3.0031 | 0.2500 | yes |  |
 | tat-futures-vehicle gates | primary: gates passed (of 7) | 3.0000 | 6.0000 | 1.0000 | no | the legacy's primary used the measured E-mini spread; here the spread is fixed at 0.40% |
 | tat-leaps-vehicle S_REAL | UPRO: cagr | 0.1918 | 0.1922 | 0.0050 | yes |  |
 | tat-leaps-vehicle S_REAL | UPRO: max_drawdown | -0.5787 | -0.5846 | 0.0200 | yes |  |
@@ -662,7 +662,7 @@ Futures recommended: no. LEAPS as a route with no leveraged-ETF permission: no. 
 | H2 | yes | upro_median 0.026, mes_median 0.015 |
 | H3 | yes | gross 0.008, after_tax -0.005, deferred -0.007, drop 0.013 |
 | H4 | yes | delta -0.002 |
-| H5 | yes | min_size_within 500000.000, leverage {100000 3.455, 250000 2.764, 500000 3.110, 1000000 2.937, 2000000 3.023} |
+| H5 | no | min_size_within 1000000.000, leverage {100000 3.533, 250000 2.826, 500000 2.826, 1000000 3.003, 2000000 3.003} |
 | H6 | yes | delta -0.004, delta_mdd 0.004 |
 | H7 | yes | after_tax -0.029, gross -0.020 |
 | H8 | yes | real -0.029, bs 0.140, bs_2000_2026 0.099 |
