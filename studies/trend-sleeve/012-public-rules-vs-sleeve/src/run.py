@@ -823,7 +823,7 @@ def figures(s: dict, art: dict) -> None:
     _save(charts.line(gr, title="Growth of US$ 10,000: the best rule of each family against the base", subtitle="Final portfolio, after tax, from 2007-02-28", benchmark="BASE", dashes=True, log=True, y_title="US$ (log)", x_title="date"), "fig02-growth-best-per-family.png")
     # fig03: drawdowns of the same curves
     dfd = pd.DataFrame({k: 100 * (v / v.cummax() - 1) for k, v in dd.items()})
-    _save(charts.line(dfd, title="Drawdowns of the same curves", subtitle="Final portfolio, after tax, from 2007-02-28", benchmark="BASE", dashes=True, y_title="drawdown (%)", x_title="date"), "fig03-drawdowns.png")
+    _save(charts.drawdowns(dfd / 100, title="Drawdowns of the same curves", subtitle="Final portfolio, after tax, from 2007-02-28", benchmark="BASE"), "fig03-drawdowns.png")
     # fig04: replication, published against rebuilt
     cells = s["replication"]["cells"]
     rep = pd.DataFrame({"published": [100 * c["published"]["cagr"] for c in cells], "rebuilt": [100 * c["rebuilt"]["cagr"] for c in cells]}, index=[c["id"] for c in cells])

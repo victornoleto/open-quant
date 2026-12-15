@@ -424,7 +424,7 @@ def figures(rows, cands, summary, curves, syn_df, ps) -> None:
     sv(charts.line(eq, title="Equity after tax: M4, M4X, M4UX and QQQ", subtitle="Real panel, next open, 5 bps, 15% tax, log scale; start = 1",
                    log=True, benchmark="QQQ", dashes=True), "fig01-equity.png")
     dd = eq / eq.cummax() - 1
-    sv(charts.line(dd, title="Drawdown from the peak", subtitle="The same curves, after tax", percent=True, benchmark="QQQ", dashes=True), "fig02-drawdown.png")
+    sv(charts.drawdowns(dd, title="Drawdown from the peak", subtitle="The same curves, after tax", benchmark="QQQ"), "fig02-drawdown.png")
     c = pd.DataFrame(cands)
     c = c[(c["version"] == "l") & (c["family"] != "F8")].copy()
     c["who"] = np.where(c["verdict"] == "rejected", "rejected", np.where(c["verdict"] == "accepted", "accepted", "inconclusive or risk choice"))

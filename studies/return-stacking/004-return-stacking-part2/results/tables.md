@@ -21,11 +21,11 @@
 | 11 | TQQQ_FIXED x SPY | 3.01 | 2.771 | 0.05 |
 | 11 | UPRO_SMA x SPY | 2.16 | 2.048 | 0.05 |
 | 11 | UPRO_SMA 2000-02 depth | -0.35 | -0.2852 | 0.02 |
-| 11 | UPRO_SMA odds worse DD | 0.08 | 0.2555 | 0.05 |
+| 11 | UPRO_SMA odds worse DD | 0.08 | 0.256 | 0.05 |
 | 11 | TQQQ_SMA x SPY | 2.65 | 2.473 | 0.05 |
 | 11 | TQQQ_SMA CAGR | 0.158 | 0.1624 | 0.003 |
 | 11 | TQQQ_SMA 2000-02 depth | -0.46 | -0.3084 | 0.02 |
-| 11 | TQQQ_SMA odds worse DD | 0.26 | 0.445 | 0.05 |
+| 11 | TQQQ_SMA odds worse DD | 0.26 | 0.4455 | 0.05 |
 | 13 | JPFP trend-leg correlation, first 22 weeks | 0.24 | 0.4376 | 0.1 |
 | 14 | UPRO10_ZROZ10 ends ahead of SPY | 0.98 | 0.9086 | 0.05 |
 | 14 | SPMO20 CAGR before tax | 0.133 | 0.141 | 0.003 |
@@ -81,7 +81,7 @@
 | TQQQ, fixed | 2.78 | 13.2% | -77% | -77% | 100% | 0.50 |
 | TECL, fixed | 2.61 | 13.4% | -75% | -75% | 100% | 0.50 |
 | UPRO, SMA200 -> T-bills | 2.04 | 13.6% | -43% | -35% | 26% | 0.60 |
-| TQQQ, SMA200 -> T-bills | 2.46 | 14.6% | -46% | -46% | 44% | 0.60 |
+| TQQQ, SMA200 -> T-bills | 2.46 | 14.6% | -46% | -46% | 45% | 0.60 |
 | TECL, SMA200 -> T-bills | 2.34 | 14.5% | -45% | -44% | 48% | 0.60 |
 | UPRO, SMA200 -> SPY | 2.12 | 13.7% | -49% | -42% | 45% | 0.58 |
 | TQQQ, SMA200 -> QQQ | 2.64 | 14.5% | -57% | -57% | 69% | 0.58 |
@@ -91,7 +91,7 @@
 | mix | CAGR / max DD | beat and fell less: all | half premium | 2010+ | 2010+, 2 pp margin | before 2010, 5 pp margin |
 |---|---|---|---|---|---|---|
 | 40 RSST / 40 GDE / 20 UPRO, SMA200 -> T-bills | 13.6% / -43% | 93% | 92% | 88% | 2% | 90% |
-| 25 RSST / 30 GDE / 21 ZROZ / 24 SSO | 11.8% / -47% | 93% | 88% | 86% | 3% | 88% |
+| 25 RSST / 30 GDE / 21 ZROZ / 24 SSO | 11.8% / -47% | 93% | 87% | 86% | 3% | 88% |
 | 40 RSST / 30 GDE / 20 ZROZ / 10 UPRO | 12.3% / -45% | 93% | 86% | 86% | 3% | 91% |
 | 40 RSST / 35 GDE / 25 ZROZ | 12.1% / -32% | 84% | 73% | 39% | 38% | 94% |
 | 50 RSST / 30 GDE / 20 AVUV | 13.0% / -47% | 75% | 74% | 4% | 1% | 86% |
@@ -167,7 +167,7 @@
 <!-- t_windows_share -->
 | horizon (years) | windows | EMA125 +-5% beats SMA200, CAGR | EMA125 +-5% beats SMA200, max DD | EMA125 beats SMA200, CAGR |
 |---|---:|---|---|---|
-| 1 | 1176 | 51% | 42% | 49% |
+| 1 | 1176 | 52% | 41% | 50% |
 | 3 | 1152 | 51% | 46% | 56% |
 | 5 | 1128 | 49% | 47% | 57% |
 | 10 | 1068 | 51% | 47% | 57% |

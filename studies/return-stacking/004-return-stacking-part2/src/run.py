@@ -1175,7 +1175,7 @@ def figures(s: dict, extra: dict) -> None:
 
     dd = pd.DataFrame({"risk off into T-bills": S.curve("UPRO_SMA", tax=TAX), "risk off into RSST / GDE": S.curve("UPRO_sma_PR", tax=TAX)})
     dd = dd / dd.cummax() - 1
-    _save(charts.line(dd, title="Drawdown of 40 RSST / 40 GDE / 20 UPRO with SMA200, after tax", percent=True, dashes=True, y_title="drawdown", x_title="date",
+    _save(charts.drawdowns(dd, title="Drawdown of 40 RSST / 40 GDE / 20 UPRO with SMA200, after tax",
                       subtitle="Where the 20% goes when the signal is off"), "fig05-risk-off-drawdown.png")
 
     er = s["step15"]["overfit"]["eras"]

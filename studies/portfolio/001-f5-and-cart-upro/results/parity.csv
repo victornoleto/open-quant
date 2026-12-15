@@ -15,7 +15,7 @@ f5-gates secondary 1988,excess over SPY,0.0082,0.008072084492351438,True,0.005
 f5-gates secondary 1988,lower bound of the 90% interval,-0.0177,-0.020342252151282846,True,0.01
 f5-gates gates,PBO,0.7516,0.1132090132090132,False,0.15
 f5-gates gates,gates passed (of 7),3.0,6.0,False,1.0
-f5-gates slice,45/35/20: CAGR,0.1272,0.13114835289181892,True,0.005
+f5-gates slice,45/35/20: CAGR,0.1272,0.13114836660698637,True,0.005
 f5-gates slice,45/35/20: max drawdown,-0.4074,-0.41171414148970675,True,0.02
 f5-gates slice,"no slice (legacy 56.25/43.75, here 50/50): CAGR",0.1135,0.12194026780406621,False,0.005
 f5-gates slice,"no slice (legacy 56.25/43.75, here 50/50): max drawdown",-0.4602,-0.467036866912817,True,0.02
@@ -27,14 +27,14 @@ no-upro-fixed-mix B,F5: Sharpe,0.689,0.7219425642280957,True,0.05
 no-upro-fixed-mix B,F1: CAGR,0.1268,0.13419103581487057,False,0.005
 no-upro-fixed-mix B,F1: max drawdown,-0.4623,-0.45474032650018203,True,0.02
 no-upro-fixed-mix B,F1: Sharpe,0.695,0.7274570597032561,True,0.05
-no-upro-fixed-mix B,current (45/35/20 here): CAGR,0.1358,0.14109508620988764,False,0.005
+no-upro-fixed-mix B,current (45/35/20 here): CAGR,0.1358,0.14109510005318748,False,0.005
 no-upro-fixed-mix B,current (45/35/20 here): max drawdown,-0.4138,-0.4047118724253211,True,0.02
-no-upro-fixed-mix B,current (45/35/20 here): Sharpe,0.683,0.6923312491739633,True,0.05
-cart-upro-weights,R45G35 (45/35): CAGR,0.1212,0.12245758589189325,True,0.005
-cart-upro-weights,R45G35 (45/35): Sharpe,0.598,0.5983686579993296,True,0.05
+no-upro-fixed-mix B,current (45/35/20 here): Sharpe,0.683,0.6923312719244858,True,0.05
+cart-upro-weights,R45G35 (45/35): CAGR,0.1212,0.12245759946704027,True,0.005
+cart-upro-weights,R45G35 (45/35): Sharpe,0.598,0.5983686882866122,True,0.05
 cart-upro-weights,R45G35 (45/35): max drawdown,-0.407,-0.41171414148970675,True,0.02
-cart-upro-weights,R40G40 (40/40): CAGR,0.1237,0.12507079335281812,True,0.005
-cart-upro-weights,R40G40 (40/40): Sharpe,0.61,0.6108031767281863,True,0.05
+cart-upro-weights,R40G40 (40/40): CAGR,0.1237,0.12507080685963867,True,0.005
+cart-upro-weights,R40G40 (40/40): Sharpe,0.61,0.6108032055892055,True,0.05
 cart-upro-weights,R40G40 (40/40): max drawdown,-0.407,-0.4108059924921388,True,0.02
 cart-upro-weights,P(40/40 over 45/35) in CAGR,0.924,0.907,True,0.1
 cart-upro-weights,P(40/40 over 45/35) in Sharpe,0.927,0.9105,True,0.1

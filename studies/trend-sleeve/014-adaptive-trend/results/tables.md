@@ -268,4 +268,4 @@ Clauses (i) and (iii) for LOGVOL: {'p_cagr': True, 'drawdown': True} (reported, 
 
 ### Integrity
 
-BASE in P on MAIN against portfolio/000: CAGR diff 1.37e-08, max DD diff 1.67e-16. TQQQ held against the post: -0.000 pts CAGR, +0.000 pts max DD. Weights sum to 1 within 0.0e+00 (36 rules). No look-ahead: 0 of 12 cuts changed an earlier row.
+BASE in P on MAIN against portfolio/000: CAGR diff 0.00e+00, max DD diff 1.67e-16. TQQQ held against the post: -0.000 pts CAGR, +0.000 pts max DD. Weights sum to 1 within 0.0e+00 (36 rules). No look-ahead: 0 of 12 cuts changed an earlier row.

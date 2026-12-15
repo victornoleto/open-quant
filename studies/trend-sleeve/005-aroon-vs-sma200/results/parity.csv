@@ -71,17 +71,17 @@ head_to_head NC,SSO bh CAGR,0.1385,0.1335589230511418,True,0.005
 head_to_head NC,SSO bh max drawdown,-0.8873,-0.8932596168210942,True,0.03
 head_to_head NC,SSO Aroon - SMA200,0.01938,0.019687272020938937,True,0.005
 head_to_head NC,SSO P(Aroon ahead),0.8512,0.861,True,0.05
-head_to_head NC,UPRO aroon CAGR,0.1793,0.17400336685648465,False,0.005
+head_to_head NC,UPRO aroon CAGR,0.1793,0.17400333517470082,False,0.005
 head_to_head NC,UPRO aroon max drawdown,-0.8039,-0.804375199197194,True,0.03
 head_to_head NC,UPRO aroon time in,0.849,0.8487018800358102,True,0.02
 head_to_head NC,UPRO aroon switches a year,0.3,0.3006997804610318,True,0.075
-head_to_head NC,UPRO sma CAGR,0.1598,0.1544310294488489,False,0.005
+head_to_head NC,UPRO sma CAGR,0.1598,0.15443108123805782,False,0.005
 head_to_head NC,UPRO sma max drawdown,-0.8096,-0.8104399036663508,True,0.03
 head_to_head NC,UPRO sma time in,0.783,0.7829503630756988,True,0.02
 head_to_head NC,UPRO sma switches a year,1.4,1.4032656421514818,True,0.35
-head_to_head NC,UPRO bh CAGR,0.129,0.12314787403366445,False,0.005
+head_to_head NC,UPRO bh CAGR,0.129,0.12314787105898152,False,0.005
 head_to_head NC,UPRO bh max drawdown,-0.9832,-0.9845390515453932,True,0.03
-head_to_head NC,UPRO Aroon - SMA200,0.01683,0.016949920891963764,True,0.005
+head_to_head NC,UPRO Aroon - SMA200,0.01683,0.016949847844662226,True,0.005
 head_to_head NC,UPRO P(Aroon ahead),0.7316,0.7348,True,0.05
 head_to_head NC,QQQ aroon CAGR,0.1729,0.1724774483528717,True,0.005
 head_to_head NC,QQQ aroon max drawdown,-0.3993,-0.39932650660641833,True,0.03
@@ -143,17 +143,17 @@ head_to_head E1,SSO bh CAGR,0.2294,0.22711157825038364,True,0.005
 head_to_head E1,SSO bh max drawdown,-0.5934,-0.5934105728084927,True,0.03
 head_to_head E1,SSO Aroon - SMA200,0.00639,0.007130594972513506,True,0.005
 head_to_head E1,SSO P(Aroon ahead),0.603,0.6208,True,0.05
-head_to_head E1,UPRO aroon CAGR,0.2203,0.21605316889350631,True,0.005
-head_to_head E1,UPRO aroon max drawdown,-0.7682,-0.7681683368592189,True,0.03
+head_to_head E1,UPRO aroon CAGR,0.2203,0.21605313943307025,True,0.005
+head_to_head E1,UPRO aroon max drawdown,-0.7682,-0.768168218376667,True,0.03
 head_to_head E1,UPRO aroon time in,0.89,0.8895749228211827,True,0.02
 head_to_head E1,UPRO aroon switches a year,0.36,0.3584982823490921,True,0.09
-head_to_head E1,UPRO sma CAGR,0.2297,0.2246757780430675,False,0.005
-head_to_head E1,UPRO sma max drawdown,-0.5092,-0.5102285643683048,True,0.03
+head_to_head E1,UPRO sma CAGR,0.2297,0.22467594198632646,False,0.005
+head_to_head E1,UPRO sma max drawdown,-0.5092,-0.5102284810947123,True,0.03
 head_to_head E1,UPRO sma time in,0.841,0.8408928995488008,True,0.02
 head_to_head E1,UPRO sma switches a year,1.55,1.5534925568460658,True,0.3875
-head_to_head E1,UPRO bh CAGR,0.294,0.2904928480038431,True,0.005
-head_to_head E1,UPRO bh max drawdown,-0.7682,-0.7681683368592452,True,0.03
-head_to_head E1,UPRO Aroon - SMA200,-0.00765,-0.007035065881911072,True,0.005
+head_to_head E1,UPRO bh CAGR,0.294,0.29049283907362744,True,0.005
+head_to_head E1,UPRO bh max drawdown,-0.7682,-0.7681682183766935,True,0.03
+head_to_head E1,UPRO Aroon - SMA200,-0.00765,-0.007035222735939547,True,0.005
 head_to_head E1,UPRO P(Aroon ahead),0.4218,0.4286,True,0.05
 head_to_head E1,QQQ aroon CAGR,0.1866,0.1855673940201037,True,0.005
 head_to_head E1,QQQ aroon max drawdown,-0.2856,-0.2855937206746698,True,0.03
@@ -215,17 +215,17 @@ head_to_head M3,SSO bh CAGR,0.1158,0.1094416017302995,False,0.005
 head_to_head M3,SSO bh max drawdown,-0.8873,-0.8932596168210964,True,0.03
 head_to_head M3,SSO Aroon - SMA200,-0.0037,-0.0031147148751377793,True,0.005
 head_to_head M3,SSO P(Aroon ahead),0.4034,0.4132,True,0.05
-head_to_head M3,UPRO aroon CAGR,0.1433,0.1378161586129827,False,0.005
+head_to_head M3,UPRO aroon CAGR,0.1433,0.13781613766472778,False,0.005
 head_to_head M3,UPRO aroon max drawdown,-0.8039,-0.8043751991972198,True,0.03
 head_to_head M3,UPRO aroon time in,0.765,0.7649616194552,True,0.02
 head_to_head M3,UPRO aroon switches a year,0.43,0.42739293236601916,True,0.1075
-head_to_head M3,UPRO sma CAGR,0.1581,0.15202971201970206,False,0.005
+head_to_head M3,UPRO sma CAGR,0.1581,0.15202974727873753,False,0.005
 head_to_head M3,UPRO sma max drawdown,-0.8096,-0.8104399036663734,True,0.03
 head_to_head M3,UPRO sma time in,0.751,0.7514435160654847,True,0.02
 head_to_head M3,UPRO sma switches a year,1.38,1.3847531008659022,True,0.345
-head_to_head M3,UPRO bh CAGR,0.0929,0.08596905811325328,False,0.005
+head_to_head M3,UPRO bh CAGR,0.0929,0.0859690561509927,False,0.005
 head_to_head M3,UPRO bh max drawdown,-0.9832,-0.9845390515453939,True,0.03
-head_to_head M3,UPRO Aroon - SMA200,-0.0128,-0.012336616364758947,True,0.005
+head_to_head M3,UPRO Aroon - SMA200,-0.0128,-0.012336664772182628,True,0.005
 head_to_head M3,UPRO P(Aroon ahead),0.2754,0.2876,True,0.05
 head_to_head P1,SPY aroon CAGR,0.0881,0.08776266538069667,True,0.005
 head_to_head P1,SPY aroon max drawdown,-0.3289,-0.3288567416754177,True,0.03
@@ -278,9 +278,9 @@ eras_gap,SSO 2020-26,0.01059,0.011490178066284757,True,0.005
 eras_gap,UPRO 1986-89,0.09975,,,0.005
 eras_gap,UPRO 1990s,0.112,0.11153229959370992,True,0.005
 eras_gap,UPRO 2000-02,0.03144,0.03200662594172396,True,0.005
-eras_gap,UPRO 2003-09,-0.09007,-0.08984436919948531,True,0.005
-eras_gap,UPRO 2010s,-0.00467,-0.004238250617330825,True,0.005
-eras_gap,UPRO 2020-26,-0.01206,-0.011164063006734394,True,0.005
+eras_gap,UPRO 2003-09,-0.09007,-0.0898443979716597,True,0.005
+eras_gap,UPRO 2010s,-0.00467,-0.0042384475328805455,True,0.005
+eras_gap,UPRO 2020-26,-0.01206,-0.011164160920884717,True,0.005
 eras_gap,QQQ 1986-89,0.09294,,,0.005
 eras_gap,QQQ 1990s,0.06102,0.062404041386947,True,0.005
 eras_gap,QQQ 2000-02,0.01584,0.017199724860113855,True,0.005
@@ -334,19 +334,19 @@ eras_vs_bh,SSO_SMA200 Nov 1986-2026,-0.0011,-0.0009334207637650138,True,0.005
 eras_vs_bh,UPRO_Aroon 1986-89,0.0,,,0.005
 eras_vs_bh,UPRO_Aroon 1990s,0.0,-7.105427357601002e-15,True,0.005
 eras_vs_bh,UPRO_Aroon 2000-02,0.4143,0.4163043399536841,True,0.005
-eras_vs_bh,UPRO_Aroon 2003-09,0.1208,0.12198348358461986,True,0.005
-eras_vs_bh,UPRO_Aroon 2010s,-0.107,-0.10724661371785538,True,0.005
-eras_vs_bh,UPRO_Aroon 2020-26,-0.0264,-0.026520580009085082,True,0.005
-eras_vs_bh,UPRO_Aroon 2003-26,-0.007,-0.00643300806529834,True,0.005
-eras_vs_bh,UPRO_Aroon Nov 1986-2026,0.0504,0.050881655221737265,True,0.005
+eras_vs_bh,UPRO_Aroon 2003-09,0.1208,0.12198345032117386,True,0.005
+eras_vs_bh,UPRO_Aroon 2010s,-0.107,-0.10724668877651178,True,0.005
+eras_vs_bh,UPRO_Aroon 2020-26,-0.0264,-0.026520604188362107,True,0.005
+eras_vs_bh,UPRO_Aroon 2003-26,-0.007,-0.006433056013301464,True,0.005
+eras_vs_bh,UPRO_Aroon Nov 1986-2026,0.0504,0.050881626499523325,True,0.005
 eras_vs_bh,UPRO_SMA200 1986-89,-0.0964,,,0.005
 eras_vs_bh,UPRO_SMA200 1990s,-0.1349,-0.13319941288675152,True,0.005
 eras_vs_bh,UPRO_SMA200 2000-02,0.3872,0.38877240096022747,True,0.005
-eras_vs_bh,UPRO_SMA200 2003-09,0.2265,0.22672346081498884,True,0.005
-eras_vs_bh,UPRO_SMA200 2010s,-0.1013,-0.10203828124454706,True,0.005
-eras_vs_bh,UPRO_SMA200 2020-26,-0.0115,-0.012706982940589695,True,0.005
-eras_vs_bh,UPRO_SMA200 2003-26,0.0327,0.03259656369184816,True,0.005
-eras_vs_bh,UPRO_SMA200 Nov 1986-2026,0.0308,0.03129912859902961,True,0.005
+eras_vs_bh,UPRO_SMA200 2003-09,0.2265,0.2267234613318172,True,0.005
+eras_vs_bh,UPRO_SMA200 2010s,-0.1013,-0.1020381136098143,True,0.005
+eras_vs_bh,UPRO_SMA200 2020-26,-0.0115,-0.01270688511045548,True,0.005
+eras_vs_bh,UPRO_SMA200 2003-26,0.0327,0.03259666032399533,True,0.005
+eras_vs_bh,UPRO_SMA200 Nov 1986-2026,0.0308,0.03129918339118554,True,0.005
 eras_vs_bh,QQQ_Aroon 1986-89,0.0,,,0.005
 eras_vs_bh,QQQ_Aroon 1990s,0.0,-5.10702591327572e-15,True,0.005
 eras_vs_bh,QQQ_Aroon 2000-02,0.3392,0.3390780210009263,True,0.005
@@ -400,11 +400,11 @@ grid,"TQQQ (180, 60) CAGR",0.2971,0.2912250807968195,False,0.005
 grid,TQQQ share beating the SMA200,0.4333,0.43333333333333335,True,0.1
 grid,"TQQQ rank of (180, 60)",1.0,1.0,True,2.0
 grid,TQQQ median gap,-0.0092,-0.008998032456854377,True,0.005
-grid,UPRO SMA200 to cash CAGR,0.1581,0.15202971201970206,False,0.005
-grid,"UPRO (180, 60) CAGR",0.1433,0.1378161586129827,False,0.005
+grid,UPRO SMA200 to cash CAGR,0.1581,0.15202974727873753,False,0.005
+grid,"UPRO (180, 60) CAGR",0.1433,0.13781613766472778,False,0.005
 grid,UPRO share beating the SMA200,0.1333,0.16666666666666666,True,0.1
 grid,"UPRO rank of (180, 60)",10.0,10.0,True,2.0
-grid,UPRO median gap,-0.0189,-0.01852594771576377,True,0.005
+grid,UPRO median gap,-0.0189,-0.018525991586997637,True,0.005
 rules NA,A_FULL_SITE CAGR after tax,0.311,0.30345112269489793,False,0.005
 rules NA,A_FULL_SITE max drawdown,-0.895,-0.8943961679780956,True,0.03
 rules NA,A_CASH CAGR after tax,0.268,0.25912470640705276,False,0.005
@@ -417,7 +417,7 @@ rules NA,TQQQ_BH CAGR after tax,0.122,0.11192717899243852,False,0.005
 rules NA,TQQQ_BH max drawdown,-1.0,-0.9998035782718607,True,0.03
 rules NA,NDX_SMA CAGR after tax,0.195,0.18892346348397424,False,0.005
 rules NA,NDX_SMA max drawdown,-0.849,-0.8501852907587248,True,0.03
-rules NA,OURS CAGR after tax,0.149,0.14352058309715243,False,0.005
+rules NA,OURS CAGR after tax,0.149,0.14352062737793903,False,0.005
 rules NA,OURS max drawdown,-0.793,-0.7934330970860615,True,0.03
 rules NA,A_QQQ CAGR after tax,0.158,0.1553778564423678,True,0.005
 rules NA,A_QQQ max drawdown,-0.4,-0.4003987810632089,True,0.03
@@ -437,8 +437,8 @@ rules S1,TQQQ_BH CAGR after tax,-0.021,-0.023600300608182634,True,0.005
 rules S1,TQQQ_BH max drawdown,-1.0,-0.9998035782718236,True,0.03
 rules S1,NDX_SMA CAGR after tax,0.144,0.13457387540416454,False,0.005
 rules S1,NDX_SMA max drawdown,-0.829,-0.8298874448801028,True,0.03
-rules S1,OURS CAGR after tax,0.16,0.15743140880323447,True,0.005
-rules S1,OURS max drawdown,-0.585,-0.5846415100524571,True,0.03
+rules S1,OURS CAGR after tax,0.16,0.15743147624344567,True,0.005
+rules S1,OURS max drawdown,-0.585,-0.5846414471577468,True,0.03
 rules S1,A_QQQ CAGR after tax,0.116,0.11031360073046347,False,0.005
 rules S1,QQQ_BH CAGR after tax,0.088,0.08237109894183758,False,0.005
 rules E1,A_FULL_SITE CAGR after tax,0.444,0.4350096159594983,False,0.005
@@ -453,31 +453,31 @@ rules E1,TQQQ_BH CAGR after tax,0.413,0.3956394067080491,False,0.005
 rules E1,TQQQ_BH max drawdown,-0.817,-0.8165267393758061,True,0.03
 rules E1,NDX_SMA CAGR after tax,0.247,0.2402525594985527,False,0.005
 rules E1,NDX_SMA max drawdown,-0.633,-0.6328471457381146,True,0.03
-rules E1,OURS CAGR after tax,0.211,0.20513921784435987,False,0.005
-rules E1,OURS max drawdown,-0.585,-0.584641510052457,True,0.03
+rules E1,OURS CAGR after tax,0.211,0.20513936332714722,False,0.005
+rules E1,OURS max drawdown,-0.585,-0.5846414471577468,True,0.03
 rules E1,A_QQQ CAGR after tax,0.177,0.16959725677891613,False,0.005
 rules E1,QQQ_BH CAGR after tax,0.191,0.17911423091837153,False,0.005
-vs_ours S1,S_IEF_UPRO - base CAGR gap,-0.02,-0.023278983350988512,True,0.005
-vs_ours M3,S_IEF_UPRO - base CAGR gap,-0.007,-0.008510792647307986,True,0.005
+vs_ours S1,S_IEF_UPRO - base CAGR gap,-0.02,-0.02327907642317525,True,0.005
+vs_ours M3,S_IEF_UPRO - base CAGR gap,-0.007,-0.008510835849452737,True,0.005
 vs_ours P1,S_IEF_UPRO - base CAGR gap,-0.055,-0.053756157861455524,True,0.005
 vs_ours P1,S_IEF_UPRO P(better),0.02,0.0212,True,0.05
-portfolio_M1,A_FULL_SITE cost 2x gap,0.031,0.03382077675040951,True,0.005
-portfolio_M1,A_FULL_SITE cost 3x gap,0.0306,0.03336039107637623,True,0.005
-portfolio_M1,A_FULL_SITE last 12 months,0.0777,0.0904177817710627,False,0.005
-portfolio_M1,A_FULL_SITE last 3 months,-0.0208,-0.009195629796252791,False,0.005
+portfolio_M1,A_FULL_SITE cost 2x gap,0.031,0.03382076291100722,True,0.005
+portfolio_M1,A_FULL_SITE cost 3x gap,0.0306,0.03336037727080243,True,0.005
+portfolio_M1,A_FULL_SITE last 12 months,0.0777,0.09041779499086719,False,0.005
+portfolio_M1,A_FULL_SITE last 3 months,-0.0208,-0.009195630400426145,False,0.005
 portfolio_M1,A_FULL_SITE PBO,0.315,0.2648018648018648,False,0.05
 portfolio_M1,A_FULL_SITE gates passed,4.0,4.0,True,1.0
-portfolio_M1,A_FULL_SITE CAGR gap,0.0315,0.030113017212000787,True,0.005
+portfolio_M1,A_FULL_SITE CAGR gap,0.0315,0.03011300465891254,True,0.005
 portfolio_M1,A_FULL_SITE P(better),0.99,0.9902,True,0.05
-portfolio_M1,S_IEF_UPRO cost 2x gap,-0.0027,-0.0035144560566007232,True,0.005
-portfolio_M1,S_IEF_UPRO cost 3x gap,-0.0025,-0.003309259490501759,True,0.005
-portfolio_M1,S_IEF_UPRO last 12 months,0.0497,0.03971788107869571,False,0.005
-portfolio_M1,S_IEF_UPRO last 3 months,0.0009,-0.008561992006206795,False,0.005
+portfolio_M1,S_IEF_UPRO cost 2x gap,-0.0027,-0.003514479876308263,True,0.005
+portfolio_M1,S_IEF_UPRO cost 3x gap,-0.0025,-0.003309283289480547,True,0.005
+portfolio_M1,S_IEF_UPRO last 12 months,0.0497,0.03971788267175345,False,0.005
+portfolio_M1,S_IEF_UPRO last 3 months,0.0009,-0.008561989574075926,False,0.005
 portfolio_M1,S_IEF_UPRO PBO,0.315,0.2648018648018648,False,0.05
 portfolio_M1,S_IEF_UPRO gates passed,3.0,2.0,True,1.0
 portfolio_M1,A_FULL_SITE CAGR after tax,0.178,0.17267861734394566,False,0.005
 portfolio_M1,A_FULL_SITE max drawdown,-0.429,-0.42991582771629266,True,0.03
-portfolio_M1,OURS CAGR after tax,0.1421,0.1383965058040748,True,0.005
+portfolio_M1,OURS CAGR after tax,0.1421,0.1383965196773409,True,0.005
 portfolio_M1,OURS max drawdown,-0.405,-0.4047118724253211,True,0.03
 rules NA deferred sale,"A_FULL_SITE CAGR, sale deferred",0.311,0.3071200431140859,True,0.005
 rules NA deferred sale,"A_CASH CAGR, sale deferred",0.268,0.2630621502980566,True,0.005
@@ -486,7 +486,7 @@ rules NA deferred sale,"A_SQQQ_VOL CAGR, sale deferred",0.217,0.2138893698250208
 rules NA deferred sale,"A_SQQQ_RSI CAGR, sale deferred",0.254,0.24821494721963044,False,0.005
 rules NA deferred sale,"TQQQ_BH CAGR, sale deferred",0.122,0.11638164321151345,False,0.005
 rules NA deferred sale,"NDX_SMA CAGR, sale deferred",0.195,0.19107724435476636,True,0.005
-rules NA deferred sale,"OURS CAGR, sale deferred",0.149,0.1451007062788321,True,0.005
+rules NA deferred sale,"OURS CAGR, sale deferred",0.149,0.14510075093260832,True,0.005
 rules NA deferred sale,"A_QQQ CAGR, sale deferred",0.158,0.15780622022586588,True,0.005
 rules NA deferred sale,"A_QLD CAGR, sale deferred",0.237,0.2314548176633775,False,0.005
 rules NA deferred sale,"QQQ_BH CAGR, sale deferred",0.144,0.1434717885693122,True,0.005
@@ -497,7 +497,7 @@ rules S1 deferred sale,"A_SQQQ_VOL CAGR, sale deferred",0.127,0.1181384205491018
 rules S1 deferred sale,"A_SQQQ_RSI CAGR, sale deferred",0.166,0.153963762783919,False,0.005
 rules S1 deferred sale,"TQQQ_BH CAGR, sale deferred",-0.021,-0.023582044594249285,True,0.005
 rules S1 deferred sale,"NDX_SMA CAGR, sale deferred",0.144,0.1376679525884663,False,0.005
-rules S1 deferred sale,"OURS CAGR, sale deferred",0.16,0.15983879582649596,True,0.005
+rules S1 deferred sale,"OURS CAGR, sale deferred",0.16,0.1598388638821886,True,0.005
 rules S1 deferred sale,"A_QQQ CAGR, sale deferred",0.116,0.11382692218799594,True,0.005
 rules S1 deferred sale,"QQQ_BH CAGR, sale deferred",0.088,0.08824585139636752,True,0.005
 rules E1 deferred sale,"A_FULL_SITE CAGR, sale deferred",0.444,0.44474266698613635,True,0.005
@@ -507,7 +507,7 @@ rules E1 deferred sale,"A_SQQQ_VOL CAGR, sale deferred",0.324,0.3246764668157136
 rules E1 deferred sale,"A_SQQQ_RSI CAGR, sale deferred",0.469,0.46595191771925015,True,0.005
 rules E1 deferred sale,"TQQQ_BH CAGR, sale deferred",0.413,0.4092521047002198,True,0.005
 rules E1 deferred sale,"NDX_SMA CAGR, sale deferred",0.247,0.24566262659416574,True,0.005
-rules E1 deferred sale,"OURS CAGR, sale deferred",0.211,0.2091478672423417,True,0.005
+rules E1 deferred sale,"OURS CAGR, sale deferred",0.211,0.20914801400083305,True,0.005
 rules E1 deferred sale,"A_QQQ CAGR, sale deferred",0.177,0.17551777086325296,True,0.005
 rules E1 deferred sale,"QQQ_BH CAGR, sale deferred",0.191,0.18997488489047698,True,0.005
 raw head_to_head NC,SPY aroon CAGR,0.1155,0.11525142994851878,True,0.005

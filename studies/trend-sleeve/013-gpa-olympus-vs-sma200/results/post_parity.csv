@@ -11,42 +11,42 @@ s1 OLYMPUS 2016,after,0.201,0.20257404,0.01,True
 s1 OLYMPUS 2016,pre,0.221,0.2230605,0.01,True
 s1 OLYMPUS 2016,mdd,-0.21,-0.20294419,0.03,True
 s1 OLYMPUS 2016,sharpe,1.04,1.0482528,0.05,True
-s1 ROT100 1988,after,0.177,0.173295,0.01,True
-s1 ROT100 1988,pre,0.2,0.19544372,0.01,True
+s1 ROT100 1988,after,0.177,0.17329504,0.01,True
+s1 ROT100 1988,pre,0.2,0.19544378,0.01,True
 s1 ROT100 1988,mdd,-0.59,-0.60165983,0.03,True
-s1 ROT100 1988,sharpe,0.57,0.55869756,0.05,True
-s1 ROT100 2000,after,0.161,0.1652097,0.01,True
-s1 ROT100 2000,pre,0.185,0.18837523,0.01,True
-s1 ROT100 2000,mdd,-0.58,-0.58464151,0.03,True
-s1 ROT100 2000,sharpe,0.59,0.58740894,0.05,True
-s1 ROT100 2016,after,0.241,0.23330137,0.01,True
-s1 ROT100 2016,pre,0.269,0.26000593,0.01,True
-s1 ROT100 2016,mdd,-0.58,-0.58464151,0.03,True
-s1 ROT100 2016,sharpe,0.67,0.6737938,0.05,True
-s1 FINAL 1988,after,0.157,0.16604316,0.01,True
-s1 FINAL 1988,pre,0.17,0.17938985,0.01,True
+s1 ROT100 1988,sharpe,0.57,0.55869765,0.05,True
+s1 ROT100 2000,after,0.161,0.16520976,0.01,True
+s1 ROT100 2000,pre,0.185,0.18837531,0.01,True
+s1 ROT100 2000,mdd,-0.58,-0.58464145,0.03,True
+s1 ROT100 2000,sharpe,0.59,0.58740906,0.05,True
+s1 ROT100 2016,after,0.241,0.23330153,0.01,True
+s1 ROT100 2016,pre,0.269,0.2600061,0.01,True
+s1 ROT100 2016,mdd,-0.58,-0.58464144,0.03,True
+s1 ROT100 2016,sharpe,0.67,0.67379409,0.05,True
+s1 FINAL 1988,after,0.157,0.16604317,0.01,True
+s1 FINAL 1988,pre,0.17,0.17938986,0.01,True
 s1 FINAL 1988,mdd,-0.41,-0.39859571,0.03,True
-s1 FINAL 1988,sharpe,0.74,0.78310042,0.05,True
-s1 FINAL 2000,after,0.143,0.14345008,0.01,True
-s1 FINAL 2000,pre,0.155,0.15520805,0.01,True
+s1 FINAL 1988,sharpe,0.74,0.78310044,0.05,True
+s1 FINAL 2000,after,0.143,0.1434501,0.01,True
+s1 FINAL 2000,pre,0.155,0.15520807,0.01,True
 s1 FINAL 2000,mdd,-0.4,-0.40473854,0.03,True
-s1 FINAL 2000,sharpe,0.72,0.71477149,0.05,True
-s1 FINAL 2016,after,0.22,0.21823028,0.01,True
-s1 FINAL 2016,pre,0.235,0.23271613,0.01,True
-s1 FINAL 2016,mdd,-0.34,-0.33859637,0.03,True
-s1 FINAL 2016,sharpe,0.96,0.95954041,0.05,True
-s1 P40 1988,after,0.155,0.16314929,0.01,True
-s1 P40 1988,pre,0.168,0.17652577,0.01,True
+s1 FINAL 2000,sharpe,0.72,0.71477151,0.05,True
+s1 FINAL 2016,after,0.22,0.21823032,0.01,True
+s1 FINAL 2016,pre,0.235,0.23271617,0.01,True
+s1 FINAL 2016,mdd,-0.34,-0.3385963,0.03,True
+s1 FINAL 2016,sharpe,0.96,0.95954053,0.05,True
+s1 P40 1988,after,0.155,0.1631493,0.01,True
+s1 P40 1988,pre,0.168,0.17652578,0.01,True
 s1 P40 1988,mdd,-0.41,-0.39377319,0.03,True
-s1 P40 1988,sharpe,0.73,0.77035107,0.05,True
-s1 P40 2000,after,0.144,0.14517292,0.01,True
-s1 P40 2000,pre,0.156,0.15711451,0.01,True
+s1 P40 1988,sharpe,0.73,0.77035108,0.05,True
+s1 P40 2000,after,0.144,0.14517293,0.01,True
+s1 P40 2000,pre,0.156,0.15711453,0.01,True
 s1 P40 2000,mdd,-0.41,-0.40595615,0.03,True
-s1 P40 2000,sharpe,0.73,0.72392197,0.05,True
-s1 P40 2016,after,0.222,0.22040557,0.01,True
-s1 P40 2016,pre,0.237,0.23501308,0.01,True
-s1 P40 2016,mdd,-0.34,-0.33853857,0.03,True
-s1 P40 2016,sharpe,0.97,0.97028736,0.05,True
+s1 P40 2000,sharpe,0.73,0.72392199,0.05,True
+s1 P40 2016,after,0.222,0.22040561,0.01,True
+s1 P40 2016,pre,0.237,0.23501312,0.01,True
+s1 P40 2016,mdd,-0.34,-0.33853849,0.03,True
+s1 P40 2016,sharpe,0.97,0.97028748,0.05,True
 s1 GPA_OG 1988,after,0.157,0.1564049,0.01,True
 s1 GPA_OG 1988,pre,0.172,0.17115383,0.01,True
 s1 GPA_OG 1988,mdd,-0.35,-0.34733551,0.03,True
@@ -82,75 +82,75 @@ s2 gap Olympus-FINAL 1990s,gap_pp,-0.6,-1.2738276,2,True
 s2 gap Olympus-ROT100 1990s,gap_pp,-1.7,-1.0066715,2,True
 s2 OLYMPUS 2000s,cagr,0.127,0.12751063,0.01,True
 s2 OLYMPUS 2000s,mdd,-0.32,-0.31517511,0.03,True
-s2 ROT100 2000s,cagr,0.082,0.077512984,0.01,True
-s2 ROT100 2000s,mdd,-0.48,-0.48505802,0.03,True
+s2 ROT100 2000s,cagr,0.082,0.077512986,0.01,True
+s2 ROT100 2000s,mdd,-0.48,-0.48505842,0.03,True
 s2 FINAL 2000s,cagr,0.07,0.073433054,0.01,True
 s2 FINAL 2000s,mdd,-0.41,-0.39859571,0.03,True
 s2 gap Olympus-FINAL 2000s,gap_pp,5.8,5.4077579,2,True
-s2 gap Olympus-ROT100 2000s,gap_pp,4.5,4.9997648,2,True
+s2 gap Olympus-ROT100 2000s,gap_pp,4.5,4.9997647,2,True
 s2 OLYMPUS 2010s,cagr,0.15,0.15035456,0.01,True
 s2 OLYMPUS 2010s,mdd,-0.2,-0.19989852,0.03,True
-s2 ROT100 2010s,cagr,0.215,0.2149272,0.01,True
-s2 ROT100 2010s,mdd,-0.53,-0.53399019,0.03,True
-s2 FINAL 2010s,cagr,0.158,0.17875515,0.01,False
-s2 FINAL 2010s,mdd,-0.27,-0.25576532,0.03,True
-s2 gap Olympus-FINAL 2010s,gap_pp,-0.8,-2.8400586,2,False
-s2 gap Olympus-ROT100 2010s,gap_pp,-6.5,-6.4572637,2,True
+s2 ROT100 2010s,cagr,0.215,0.21492734,0.01,True
+s2 ROT100 2010s,mdd,-0.53,-0.53399013,0.03,True
+s2 FINAL 2010s,cagr,0.158,0.17875518,0.01,False
+s2 FINAL 2010s,mdd,-0.27,-0.25576528,0.03,True
+s2 gap Olympus-FINAL 2010s,gap_pp,-0.8,-2.8400616,2,False
+s2 gap Olympus-ROT100 2010s,gap_pp,-6.5,-6.457278,2,True
 s2 OLYMPUS 2020-,cagr,0.202,0.20468602,0.01,True
 s2 OLYMPUS 2020-,mdd,-0.21,-0.20444708,0.03,True
-s2 ROT100 2020-,cagr,0.198,0.19794428,0.01,True
-s2 ROT100 2020-,mdd,-0.58,-0.58464151,0.03,True
-s2 FINAL 2020-,cagr,0.223,0.22525644,0.01,True
-s2 FINAL 2020-,mdd,-0.34,-0.35661276,0.03,True
-s2 gap Olympus-FINAL 2020-,gap_pp,-2.1,-2.0570425,2,True
-s2 gap Olympus-ROT100 2020-,gap_pp,0.4,0.67417381,2,True
+s2 ROT100 2020-,cagr,0.198,0.19794435,0.01,True
+s2 ROT100 2020-,mdd,-0.58,-0.58464145,0.03,True
+s2 FINAL 2020-,cagr,0.223,0.22525646,0.01,True
+s2 FINAL 2020-,mdd,-0.34,-0.35661269,0.03,True
+s2 gap Olympus-FINAL 2020-,gap_pp,-2.1,-2.0570439,2,True
+s2 gap Olympus-ROT100 2020-,gap_pp,0.4,0.67416727,2,True
 s3 OLYMPUS 1y,cagr,0.228,0.23122246,0.01,True
 s3 OLYMPUS 1y,mdd,-0.12,-0.11480689,0.03,True
-s3 ROT100 1y,cagr,0.015,0.015634451,0.01,True
-s3 ROT100 1y,mdd,-0.29,-0.29111004,0.03,True
-s3 FINAL 1y,cagr,0.203,0.21728497,0.01,False
+s3 ROT100 1y,cagr,0.015,0.015634363,0.01,True
+s3 ROT100 1y,mdd,-0.29,-0.29111005,0.03,True
+s3 FINAL 1y,cagr,0.203,0.21728495,0.01,False
 s3 FINAL 1y,mdd,-0.18,-0.17259559,0.03,True
 s3 OLYMPUS 3y,cagr,0.246,0.24850666,0.01,True
 s3 OLYMPUS 3y,mdd,-0.2,-0.1959848,0.03,True
-s3 ROT100 3y,cagr,0.326,0.32593431,0.01,True
-s3 ROT100 3y,mdd,-0.29,-0.29111004,0.03,True
-s3 FINAL 3y,cagr,0.319,0.34514271,0.01,False
-s3 FINAL 3y,mdd,-0.24,-0.21867789,0.03,True
+s3 ROT100 3y,cagr,0.326,0.32593435,0.01,True
+s3 ROT100 3y,mdd,-0.29,-0.29111005,0.03,True
+s3 FINAL 3y,cagr,0.319,0.34514272,0.01,False
+s3 FINAL 3y,mdd,-0.24,-0.2186779,0.03,True
 s3 OLYMPUS 5y,cagr,0.177,0.17992758,0.01,True
 s3 OLYMPUS 5y,mdd,-0.21,-0.20444708,0.03,True
-s3 ROT100 5y,cagr,0.112,0.11239854,0.01,True
-s3 ROT100 5y,mdd,-0.58,-0.58464151,0.03,True
-s3 FINAL 5y,cagr,0.19,0.20080311,0.01,False
-s3 FINAL 5y,mdd,-0.24,-0.25289824,0.03,True
+s3 ROT100 5y,cagr,0.112,0.1123986,0.01,True
+s3 ROT100 5y,mdd,-0.58,-0.58464145,0.03,True
+s3 FINAL 5y,cagr,0.19,0.20080313,0.01,False
+s3 FINAL 5y,mdd,-0.24,-0.25289825,0.03,True
 s3 OLYMPUS 10y,cagr,0.189,0.19103944,0.01,True
 s3 OLYMPUS 10y,mdd,-0.21,-0.20444708,0.03,True
-s3 ROT100 10y,cagr,0.224,0.22380062,0.01,True
-s3 ROT100 10y,mdd,-0.58,-0.58464151,0.03,True
-s3 FINAL 10y,cagr,0.205,0.21530033,0.01,False
-s3 FINAL 10y,mdd,-0.34,-0.35661276,0.03,True
+s3 ROT100 10y,cagr,0.224,0.22380079,0.01,True
+s3 ROT100 10y,mdd,-0.58,-0.58464145,0.03,True
+s3 FINAL 10y,cagr,0.205,0.21530037,0.01,False
+s3 FINAL 10y,mdd,-0.34,-0.35661269,0.03,True
 s3 OLYMPUS 15y,cagr,0.179,0.18005836,0.01,True
 s3 OLYMPUS 15y,mdd,-0.21,-0.20444708,0.03,True
-s3 ROT100 15y,cagr,0.223,0.22271689,0.01,True
-s3 ROT100 15y,mdd,-0.58,-0.58464151,0.03,True
-s3 FINAL 15y,cagr,0.19,0.20265011,0.01,False
-s3 FINAL 15y,mdd,-0.34,-0.35661276,0.03,True
+s3 ROT100 15y,cagr,0.223,0.22271701,0.01,True
+s3 ROT100 15y,mdd,-0.58,-0.58464145,0.03,True
+s3 FINAL 15y,cagr,0.19,0.20265014,0.01,False
+s3 FINAL 15y,mdd,-0.34,-0.35661269,0.03,True
 s3 OLYMPUS 20y,cagr,0.163,0.16481716,0.01,True
 s3 OLYMPUS 20y,mdd,-0.32,-0.31517511,0.03,True
-s3 ROT100 20y,cagr,0.193,0.19322603,0.01,True
-s3 ROT100 20y,mdd,-0.58,-0.58464151,0.03,True
-s3 FINAL 20y,cagr,0.167,0.1778762,0.01,False
+s3 ROT100 20y,cagr,0.193,0.19322613,0.01,True
+s3 ROT100 20y,mdd,-0.58,-0.58464145,0.03,True
+s3 FINAL 20y,cagr,0.167,0.17787622,0.01,False
 s3 FINAL 20y,mdd,-0.41,-0.39859571,0.03,True
 s3 OLYMPUS 25y,cagr,0.165,0.16606533,0.01,True
 s3 OLYMPUS 25y,mdd,-0.32,-0.31517511,0.03,True
-s3 ROT100 25y,cagr,0.183,0.18094083,0.01,True
-s3 ROT100 25y,mdd,-0.58,-0.58464151,0.03,True
-s3 FINAL 25y,cagr,0.163,0.1735467,0.01,False
+s3 ROT100 25y,cagr,0.183,0.1809409,0.01,True
+s3 ROT100 25y,mdd,-0.58,-0.58464145,0.03,True
+s3 FINAL 25y,cagr,0.163,0.17354671,0.01,False
 s3 FINAL 25y,mdd,-0.41,-0.39859571,0.03,True
 s3 OLYMPUS 30y,cagr,0.165,0.16601876,0.01,True
 s3 OLYMPUS 30y,mdd,-0.32,-0.31517511,0.03,True
-s3 ROT100 30y,cagr,0.173,0.17071814,0.01,True
+s3 ROT100 30y,cagr,0.173,0.1707182,0.01,True
 s3 ROT100 30y,mdd,-0.59,-0.60165983,0.03,True
-s3 FINAL 30y,cagr,0.153,0.16176506,0.01,True
+s3 FINAL 30y,cagr,0.153,0.16176507,0.01,True
 s3 FINAL 30y,mdd,-0.41,-0.39859571,0.03,True
 s4 rolling 1y,olympus_beats_final_cagr_pct,48,45.695364,10,True
 s4 rolling 1y,olympus_smaller_dd_vs_final_pct,64,63.796909,10,True
@@ -268,75 +268,75 @@ s5 year 2008 ROT100,year_return,0.009,0.011288279,0.03,True
 s5 year 2008 FINAL,year_return,-0.216,-0.19109748,0.03,True
 s5 year 2008 SPY,year_return,-0.368,-0.36746772,0.03,True
 s5 year 2009 OLYMPUS,year_return,0.375,0.37134514,0.03,True
-s5 year 2009 ROT100,year_return,0.483,0.48174981,0.03,True
+s5 year 2009 ROT100,year_return,0.483,0.48174983,0.03,True
 s5 year 2009 FINAL,year_return,0.357,0.36312168,0.03,True
 s5 year 2009 SPY,year_return,0.264,0.26485444,0.03,True
 s5 year 2010 OLYMPUS,year_return,0.325,0.32509922,0.03,True
-s5 year 2010 ROT100,year_return,0.354,0.35371468,0.03,True
-s5 year 2010 FINAL,year_return,0.348,0.33758705,0.03,True
+s5 year 2010 ROT100,year_return,0.354,0.35371518,0.03,True
+s5 year 2010 FINAL,year_return,0.348,0.33758716,0.03,True
 s5 year 2010 SPY,year_return,0.151,0.15166384,0.03,True
 s5 year 2011 OLYMPUS,year_return,-0.071,-0.070159059,0.03,True
-s5 year 2011 ROT100,year_return,-0.132,-0.13166713,0.03,True
-s5 year 2011 FINAL,year_return,-0.018,0.037890088,0.03,False
+s5 year 2011 ROT100,year_return,-0.132,-0.13166738,0.03,True
+s5 year 2011 FINAL,year_return,-0.018,0.037890023,0.03,False
 s5 year 2011 SPY,year_return,0.019,0.019842112,0.03,True
 s5 year 2012 OLYMPUS,year_return,0.147,0.14709953,0.03,True
-s5 year 2012 ROT100,year_return,0.356,0.35615681,0.03,True
-s5 year 2012 FINAL,year_return,0.183,0.20000367,0.03,True
+s5 year 2012 ROT100,year_return,0.356,0.35615729,0.03,True
+s5 year 2012 FINAL,year_return,0.183,0.20000375,0.03,True
 s5 year 2012 SPY,year_return,0.16,0.16100401,0.03,True
 s5 year 2013 OLYMPUS,year_return,0.323,0.32346562,0.03,True
-s5 year 2013 ROT100,year_return,1.173,1.1731187,0.03,True
-s5 year 2013 FINAL,year_return,0.315,0.31710274,0.03,True
+s5 year 2013 ROT100,year_return,1.173,1.1731183,0.03,True
+s5 year 2013 FINAL,year_return,0.315,0.31710268,0.03,True
 s5 year 2013 SPY,year_return,0.323,0.32431657,0.03,True
 s5 year 2014 OLYMPUS,year_return,0.201,0.20058862,0.03,True
-s5 year 2014 ROT100,year_return,0.38,0.37989546,0.03,True
-s5 year 2014 FINAL,year_return,0.251,0.26139718,0.03,True
+s5 year 2014 ROT100,year_return,0.38,0.37989488,0.03,True
+s5 year 2014 FINAL,year_return,0.251,0.26139709,0.03,True
 s5 year 2014 SPY,year_return,0.135,0.1356935,0.03,True
 s5 year 2015 OLYMPUS,year_return,0.022,0.022390866,0.03,True
-s5 year 2015 ROT100,year_return,-0.285,-0.28461257,0.03,True
-s5 year 2015 FINAL,year_return,-0.085,-0.080746154,0.03,True
+s5 year 2015 ROT100,year_return,-0.285,-0.28461245,0.03,True
+s5 year 2015 FINAL,year_return,-0.085,-0.080746143,0.03,True
 s5 year 2015 SPY,year_return,0.013,0.013480109,0.03,True
 s5 year 2016 OLYMPUS,year_return,0.042,0.041835843,0.03,True
-s5 year 2016 ROT100,year_return,0.021,0.021627449,0.03,True
-s5 year 2016 FINAL,year_return,0.094,0.12823013,0.03,False
+s5 year 2016 ROT100,year_return,0.021,0.021627528,0.03,True
+s5 year 2016 FINAL,year_return,0.094,0.12823015,0.03,False
 s5 year 2016 SPY,year_return,0.12,0.12107152,0.03,True
 s5 year 2017 OLYMPUS,year_return,0.312,0.31247609,0.03,True
-s5 year 2017 ROT100,year_return,0.714,0.71374399,0.03,True
-s5 year 2017 FINAL,year_return,0.345,0.37726444,0.03,False
+s5 year 2017 ROT100,year_return,0.714,0.71374434,0.03,True
+s5 year 2017 FINAL,year_return,0.345,0.37726453,0.03,False
 s5 year 2017 SPY,year_return,0.217,0.21814853,0.03,True
 s5 year 2018 OLYMPUS,year_return,0.026,0.025807223,0.03,True
-s5 year 2018 ROT100,year_return,-0.167,-0.1667191,0.03,True
-s5 year 2018 FINAL,year_return,-0.121,-0.095692286,0.03,True
+s5 year 2018 ROT100,year_return,-0.167,-0.1667186,0.03,True
+s5 year 2018 FINAL,year_return,-0.121,-0.095692191,0.03,True
 s5 year 2018 SPY,year_return,-0.046,-0.044671654,0.03,True
 s5 year 2019 OLYMPUS,year_return,0.258,0.25978218,0.03,True
-s5 year 2019 ROT100,year_return,0.403,0.40398561,0.03,True
-s5 year 2019 FINAL,year_return,0.421,0.44825167,0.03,True
+s5 year 2019 ROT100,year_return,0.403,0.40398604,0.03,True
+s5 year 2019 FINAL,year_return,0.421,0.44825179,0.03,True
 s5 year 2019 SPY,year_return,0.312,0.31345684,0.03,True
 s5 year 2020 OLYMPUS,year_return,0.375,0.37550019,0.03,True
-s5 year 2020 ROT100,year_return,0.355,0.35534039,0.03,True
-s5 year 2020 FINAL,year_return,0.337,0.30130805,0.03,False
+s5 year 2020 ROT100,year_return,0.355,0.35534045,0.03,True
+s5 year 2020 FINAL,year_return,0.337,0.30130807,0.03,False
 s5 year 2020 SPY,year_return,0.184,0.18485516,0.03,True
 s5 year 2021 OLYMPUS,year_return,0.231,0.233259,0.03,True
-s5 year 2021 ROT100,year_return,0.967,0.9672429,0.03,True
-s5 year 2021 FINAL,year_return,0.411,0.42460575,0.03,True
+s5 year 2021 ROT100,year_return,0.967,0.96724262,0.03,True
+s5 year 2021 FINAL,year_return,0.411,0.4246057,0.03,True
 s5 year 2021 SPY,year_return,0.287,0.28866659,0.03,True
 s5 year 2022 OLYMPUS,year_return,-0.163,-0.1602485,0.03,True
-s5 year 2022 ROT100,year_return,-0.492,-0.49169613,0.03,True
-s5 year 2022 FINAL,year_return,-0.179,-0.19365749,0.03,True
+s5 year 2022 ROT100,year_return,-0.492,-0.49169592,0.03,True
+s5 year 2022 FINAL,year_return,-0.179,-0.19365743,0.03,True
 s5 year 2022 SPY,year_return,-0.182,-0.18094557,0.03,True
 s5 year 2023 OLYMPUS,year_return,0.481,0.48381414,0.03,True
-s5 year 2023 ROT100,year_return,0.278,0.27801976,0.03,True
-s5 year 2023 FINAL,year_return,0.238,0.21061141,0.03,True
+s5 year 2023 ROT100,year_return,0.278,0.27801952,0.03,True
+s5 year 2023 FINAL,year_return,0.238,0.21061137,0.03,True
 s5 year 2023 SPY,year_return,0.262,0.26307802,0.03,True
 s5 year 2024 OLYMPUS,year_return,0.212,0.21442605,0.03,True
-s5 year 2024 ROT100,year_return,0.634,0.63503919,0.03,True
-s5 year 2024 FINAL,year_return,0.349,0.39081166,0.03,False
+s5 year 2024 ROT100,year_return,0.634,0.63503932,0.03,True
+s5 year 2024 FINAL,year_return,0.349,0.39081169,0.03,False
 s5 year 2024 SPY,year_return,0.249,0.25003121,0.03,True
 s5 year 2025 OLYMPUS,year_return,0.175,0.17728637,0.03,True
-s5 year 2025 ROT100,year_return,0.225,0.22485543,0.03,True
-s5 year 2025 FINAL,year_return,0.362,0.40092291,0.03,False
+s5 year 2025 ROT100,year_return,0.225,0.22485565,0.03,True
+s5 year 2025 FINAL,year_return,0.362,0.40092295,0.03,False
 s5 year 2025 SPY,year_return,0.177,0.17825399,0.03,True
 s5 year 2026 OLYMPUS,year_return,0.16,0.16279545,0.03,True
-s5 year 2026 ROT100,year_return,-0.025,-0.024622185,0.03,True
+s5 year 2026 ROT100,year_return,-0.025,-0.024622202,0.03,True
 s5 year 2026 FINAL,year_return,0.105,0.11723583,0.03,True
 s5 year 2026 SPY,year_return,0.127,0.12789258,0.03,True
 s8 gpa_post1_ugl,cagr,0.205,0.20219779,0.01,True

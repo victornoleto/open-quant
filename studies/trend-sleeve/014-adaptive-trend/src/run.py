@@ -752,7 +752,7 @@ def figures(s: dict, art: dict) -> None:
     SUB = "the real TQQQ, the author's convention (next open, 10 bps a side, no tax), 2010-02-11 to 2026-12-11"
     _save(charts.line(gr, title="Growth of US$ 10,000: Adaptive Trend, two of its ablations and TQQQ held", subtitle=SUB, benchmark="TQQQ held", dashes=True, log=True, y_title="US$ (log)", x_title="date"), "fig01-growth-real.png")
     dd = 100 * (gr / gr.cummax() - 1)
-    _save(charts.line(dd, title="Drawdown from the previous high", subtitle=SUB, benchmark="TQQQ held", dashes=True, y_title="% below the high", x_title="date"), "fig02-drawdowns-real.png")
+    _save(charts.drawdowns(dd / 100, title="Drawdown from the previous high", subtitle=SUB, benchmark="TQQQ held"), "fig02-drawdowns-real.png")
     o = s["configs"]["oat"]
     rat = pd.DataFrame({p: {k: v["cagr"] / o[p]["base_cagr"] for k, v in o[p]["cells"].items()} for p in ("REAL", "SYN_NDX")})
     rat.columns = ["real TQQQ 2010-26", "synthetic 3x Nasdaq 1985-26"]

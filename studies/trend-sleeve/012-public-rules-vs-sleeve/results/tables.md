@@ -440,8 +440,8 @@
 <!-- t_identities -->
 | identity | this | cited | abs diff | source |
 |---|---|---|---|---|
-| S_base_is_017.cagr | 0.14999975 | 0.14999975 | 0.00e+00 | studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_IEF.net.cagr |
-| FINAL_base_is_015.cagr | 0.13555676 | 0.13555676 | 0.00e+00 | studies/portfolio/000-return-stacking-final-portfolio/results/summary.json#portfolio.FINAL.headline_net.cagr |
+| S_base_is_017.cagr | 0.14999982 | 0.14999975 | 6.71e-08 | studies/trend-sleeve/001-sleeve-verification/results/summary.json#slice.SLICE_IEF.net.cagr |
+| FINAL_base_is_015.cagr | 0.13555677 | 0.13555677 | 0.00e+00 | studies/portfolio/000-return-stacking-final-portfolio/results/summary.json#portfolio.FINAL.headline_net.cagr |
 | FINAL_base_is_015.mdd | -0.40471187 | -0.40471187 | 1.67e-16 | studies/portfolio/000-return-stacking-final-portfolio/results/summary.json#portfolio.FINAL.headline_net.max_drawdown |
 | weights sum to 1 | 0.0e+00 | 0 | 0.0e+00 | all 65 rules |
 | no look-ahead | 0 | 0 | 0 | 20 cuts x 8 rules |

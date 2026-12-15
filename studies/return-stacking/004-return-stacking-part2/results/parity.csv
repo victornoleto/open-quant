@@ -1,7 +1,7 @@
 step,cell,post,rebuilt,within,tolerance
-9,C32 CAGR,0.115,0.11302498648818184,True,0.003
+9,C32 CAGR,0.115,0.11302498291603014,True,0.003
 9,C32 max drawdown,-0.58,-0.5822011531089313,True,0.02
-9,C32 Sharpe,0.55,0.5408633803844318,True,0.03
+9,C32 Sharpe,0.55,0.540863337567449,True,0.03
 9,SPY CAGR,0.083,0.083417161062439,True,0.003
 9,SPY max drawdown,-0.55,-0.55141274076624,True,0.02
 9,SPY Sharpe,0.48,0.47858660590042446,True,0.03
@@ -31,8 +31,8 @@ step,cell,post,rebuilt,within,tolerance
 11,REF max drawdown,-0.46,-0.4626599611210477,True,0.02
 11,REF 2000-02 depth,-0.34,-0.3110111506241924,False,0.02
 11,REF odds worse DD,0.12,0.178,False,0.05
-11,UPRO_FIXED x SPY,2.16,2.055981701878148,False,0.05
-11,UPRO_FIXED CAGR,0.138,0.1373197761868985,True,0.003
+11,UPRO_FIXED x SPY,2.16,2.05598161160681,False,0.05
+11,UPRO_FIXED CAGR,0.138,0.13731977359211722,True,0.003
 11,UPRO_FIXED max drawdown,-0.64,-0.6368033604529295,True,0.02
 11,UPRO_FIXED 2000-02 depth,-0.55,-0.5478475864122718,True,0.02
 11,UPRO_FIXED odds worse DD,0.98,0.995,True,0.05
@@ -41,18 +41,18 @@ step,cell,post,rebuilt,within,tolerance
 11,TQQQ_FIXED max drawdown,-0.77,-0.7689080224006826,True,0.02
 11,TQQQ_FIXED 2000-02 depth,-0.77,-0.7689080224006826,True,0.02
 11,TQQQ_FIXED odds worse DD,1.0,0.9985,True,0.05
-11,UPRO_SMA x SPY,2.16,2.0475207477794615,False,0.05
-11,UPRO_SMA CAGR,0.145,0.14783374049392428,True,0.003
+11,UPRO_SMA x SPY,2.16,2.047520184730381,False,0.05
+11,UPRO_SMA CAGR,0.145,0.14783372235407644,True,0.003
 11,UPRO_SMA max drawdown,-0.43,-0.4271661329694963,True,0.02
 11,UPRO_SMA 2000-02 depth,-0.35,-0.28522802072404596,False,0.02
-11,UPRO_SMA odds worse DD,0.08,0.2555,False,0.05
+11,UPRO_SMA odds worse DD,0.08,0.256,False,0.05
 11,TQQQ_SMA x SPY,2.65,2.4725137687820813,False,0.05
 11,TQQQ_SMA CAGR,0.158,0.16240123764535988,False,0.003
 11,TQQQ_SMA max drawdown,-0.46,-0.44316191336161403,True,0.02
 11,TQQQ_SMA 2000-02 depth,-0.46,-0.30836172391297156,False,0.02
-11,TQQQ_SMA odds worse DD,0.26,0.445,False,0.05
+11,TQQQ_SMA odds worse DD,0.26,0.4455,False,0.05
 11,PBO of the 10 (excess over SPY),0.99,0.9920634920634921,True,0.2
-12,UPRO_SMA CAGR,0.145,0.14783374049392428,True,0.003
+12,UPRO_SMA CAGR,0.145,0.14783372235407644,True,0.003
 12,UPRO_SMA max drawdown,-0.42,-0.4271661329694963,True,0.02
 12,"UPRO_SMA beat and fell less, all",0.93,0.9288455308265845,True,0.05
 12,"UPRO_SMA beat and fell less, half premium",0.92,0.9215634517284587,True,0.05
@@ -62,7 +62,7 @@ step,cell,post,rebuilt,within,tolerance
 12,"SSO21 beat and fell less, all",0.93,0.9318174064716989,True,0.05
 12,"SSO21 beat and fell less, half premium",0.88,0.8738187515220323,True,0.05
 12,"SSO21 beat and fell less, 2010+",0.86,0.8609623710418897,True,0.05
-12,ZUPRO10 CAGR,0.128,0.1271912625881575,True,0.003
+12,ZUPRO10 CAGR,0.128,0.1271912611388326,True,0.003
 12,ZUPRO10 max drawdown,-0.45,-0.44520932238273064,True,0.02
 12,"ZUPRO10 beat and fell less, all",0.93,0.9335424950554086,True,0.05
 12,"ZUPRO10 beat and fell less, half premium",0.86,0.8572428033761915,True,0.05
@@ -79,10 +79,10 @@ step,cell,post,rebuilt,within,tolerance
 12,"NOB beat and fell less, 2010+",0.04,0.03526561553640858,True,0.05
 12,Covid SPY,-0.337,-0.3369411207727475,True,0.01
 12,Covid SSO21,-0.324,-0.32261475653349925,True,0.01
-12,Covid UPRO_SMA,-0.325,-0.32520618026702275,True,0.01
+12,Covid UPRO_SMA,-0.325,-0.32520613753256056,True,0.01
 12,Covid SPMO20,-0.336,-0.33591861204011497,True,0.01
-12,Covid UPRO_sma_2,-0.34,-0.3403380200642768,True,0.01
-12,Covid UPRO10_ZROZ10,-0.354,-0.3533510029316984,True,0.01
+12,Covid UPRO_sma_2,-0.34,-0.34033794557919883,True,0.01
+12,Covid UPRO10_ZROZ10,-0.354,-0.35335097937180693,True,0.01
 12,Covid NOB,-0.371,-0.3686353572497163,True,0.01
 12,Covid SSO20,-0.396,-0.39558311715693717,True,0.01
 13,MATE trend-leg correlation with RSST,0.75,0.7949667990950356,True,0.1
@@ -91,17 +91,17 @@ step,cell,post,rebuilt,within,tolerance
 14,SSO20 CAGR after tax,0.127,0.12723965299891304,True,0.003
 14,SSO20 max drawdown after tax,-0.56,-0.563741050563439,True,0.02
 14,SSO20 x SPY,1.74,1.7031096274804414,True,0.05
-14,"SSO20 x SPY, half premium",1.31,1.2973039110514293,True,0.05
+14,"SSO20 x SPY, half premium",1.31,1.2969004828232837,True,0.05
 14,SSO20 worst shortfall,-0.15,-0.1411035994659665,True,0.05
 14,SSO20 ends ahead of SPY,0.98,0.9353182751540041,True,0.05
 14,"SSO20 beat and fell less, all",0.02,0.020661627536134666,True,0.05
 14,"SSO20 beat and fell less, 2010+",0.0,0.0,True,0.05
-14,UPRO10_ZROZ10 CAGR before tax,0.135,0.135135666301488,True,0.003
-14,UPRO10_ZROZ10 CAGR after tax,0.126,0.12585751661226663,True,0.003
+14,UPRO10_ZROZ10 CAGR before tax,0.135,0.1351356649040769,True,0.003
+14,UPRO10_ZROZ10 CAGR after tax,0.126,0.12585751498253783,True,0.003
 14,UPRO10_ZROZ10 max drawdown after tax,-0.51,-0.5073188510428052,True,0.02
-14,UPRO10_ZROZ10 x SPY,1.74,1.690526707700818,True,0.05
-14,"UPRO10_ZROZ10 x SPY, half premium",1.28,1.2636800146046203,True,0.05
-14,UPRO10_ZROZ10 worst shortfall,-0.17,-0.16303784938484311,True,0.05
+14,UPRO10_ZROZ10 x SPY,1.74,1.6905266643317651,True,0.05
+14,"UPRO10_ZROZ10 x SPY, half premium",1.28,1.2632853811368163,True,0.05
+14,UPRO10_ZROZ10 worst shortfall,-0.17,-0.16303786498969453,True,0.05
 14,UPRO10_ZROZ10 ends ahead of SPY,0.98,0.9086242299794661,False,0.05
 14,"UPRO10_ZROZ10 beat and fell less, all",0.75,0.7514275467988164,True,0.05
 14,"UPRO10_ZROZ10 beat and fell less, 2010+",0.02,0.021600922181192972,True,0.05
@@ -109,7 +109,7 @@ step,cell,post,rebuilt,within,tolerance
 14,SPMO20 CAGR after tax,0.125,0.1331845510400922,False,0.003
 14,SPMO20 max drawdown after tax,-0.46,-0.4559502347628279,True,0.02
 14,SPMO20 x SPY,1.62,1.6950514907440175,False,0.05
-14,"SPMO20 x SPY, half premium",1.21,1.2203455453135668,True,0.05
+14,"SPMO20 x SPY, half premium",1.21,1.2199672204688536,True,0.05
 14,SPMO20 worst shortfall,-0.23,-0.1930669777575188,True,0.05
 14,SPMO20 ends ahead of SPY,0.95,0.8921971252566735,False,0.05
 14,"SPMO20 beat and fell less, all",0.92,0.9338034801718574,True,0.05
@@ -118,7 +118,7 @@ step,cell,post,rebuilt,within,tolerance
 14,SSO21 CAGR after tax,0.113,0.11299382087414678,True,0.003
 14,SSO21 max drawdown after tax,-0.49,-0.48597688603043193,True,0.02
 14,SSO21 x SPY,1.52,1.4964986047404876,True,0.05
-14,"SSO21 x SPY, half premium",1.19,1.1882974512093754,True,0.05
+14,"SSO21 x SPY, half premium",1.19,1.1880191426872933,True,0.05
 14,SSO21 worst shortfall,-0.2,-0.1871774388106544,True,0.05
 14,SSO21 ends ahead of SPY,0.94,0.8408624229979466,False,0.05
 14,"SSO21 beat and fell less, all",0.9,0.9047396582381894,True,0.05
@@ -127,40 +127,40 @@ step,cell,post,rebuilt,within,tolerance
 14,NOB CAGR after tax,0.127,0.12695187496431592,True,0.003
 14,NOB max drawdown after tax,-0.48,-0.47736196970981515,True,0.02
 14,NOB x SPY,1.55,1.5279530565373785,True,0.05
-14,"NOB x SPY, half premium",1.15,1.148810283193439,True,0.05
+14,"NOB x SPY, half premium",1.15,1.1485442570249524,True,0.05
 14,NOB worst shortfall,-0.22,-0.2119946107894587,True,0.05
 14,NOB ends ahead of SPY,0.93,0.813141683778234,False,0.05
 14,"NOB beat and fell less, all",0.75,0.7506525044711312,True,0.05
 14,"NOB beat and fell less, 2010+",0.03,0.033640075806420096,True,0.05
-14,UPRO_SMA CAGR before tax,0.149,0.14783374049392428,True,0.003
-14,UPRO_SMA CAGR after tax,0.138,0.13740317187211892,True,0.003
+14,UPRO_SMA CAGR before tax,0.149,0.14783372235407644,True,0.003
+14,UPRO_SMA CAGR after tax,0.138,0.13740315560162397,True,0.003
 14,UPRO_SMA max drawdown after tax,-0.43,-0.431688023917597,True,0.02
-14,UPRO_SMA x SPY,1.85,1.7770705911960472,False,0.05
-14,"UPRO_SMA x SPY, half premium",1.39,1.3573913336262982,True,0.05
-14,UPRO_SMA worst shortfall,-0.19,-0.18579022848078686,True,0.05
+14,UPRO_SMA x SPY,1.85,1.7770701485174283,False,0.05
+14,"UPRO_SMA x SPY, half premium",1.39,1.3569744771265029,True,0.05
+14,UPRO_SMA worst shortfall,-0.19,-0.18579032047880784,True,0.05
 14,UPRO_SMA ends ahead of SPY,0.97,0.8993839835728953,False,0.05
 14,"UPRO_SMA beat and fell less, all",0.93,0.9156159259219111,True,0.05
 14,"UPRO_SMA beat and fell less, 2010+",0.87,0.8409322829266952,True,0.05
 14,PBO of the six (excess over SPY),0.73,0.7222222222222222,True,0.2
-15,sma CAGR after tax,0.138,0.13740317187211892,True,0.003
+15,sma CAGR after tax,0.138,0.13740315560162397,True,0.003
 15,sma max drawdown,-0.43,-0.431688023917597,True,0.02
 15,sma switches a year,5.9,5.944191402251792,True,0.5
 15,"sma beat and fell less, all",0.93,0.9156159259219111,True,0.05
 15,"sma beat and fell less, half premium",0.88,0.881263350630904,True,0.05
 15,"sma beat and fell less, 2010+",0.87,0.8409322829266952,True,0.05
-15,sma_5 CAGR after tax,0.143,0.14291323244659426,True,0.003
+15,sma_5 CAGR after tax,0.143,0.14291323261791855,True,0.003
 15,sma_5 max drawdown,-0.42,-0.4146138124108114,True,0.02
 15,sma_5 switches a year,0.6,0.6355424769703173,True,0.5
 15,"sma_5 beat and fell less, all",0.75,0.7445829775215385,True,0.05
 15,"sma_5 beat and fell less, half premium",0.74,0.7434510065595655,True,0.05
 15,"sma_5 beat and fell less, 2010+",0.02,0.01647421995584471,True,0.05
-15,ema CAGR after tax,0.137,0.13629457674968704,True,0.003
+15,ema CAGR after tax,0.137,0.13629456300926157,True,0.003
 15,ema max drawdown,-0.43,-0.43115683622540535,True,0.02
 15,ema switches a year,10.6,10.579912998976459,True,0.5
 15,"ema beat and fell less, all",0.92,0.9172898964854108,True,0.05
-15,"ema beat and fell less, half premium",0.88,0.8760141893492244,True,0.05
+15,"ema beat and fell less, half premium",0.88,0.8747200587839282,True,0.05
 15,"ema beat and fell less, 2010+",0.84,0.8441833623866721,True,0.05
-15,ema_5 CAGR after tax,0.147,0.14744142852907038,True,0.003
+15,ema_5 CAGR after tax,0.147,0.1474414239161448,True,0.003
 15,ema_5 max drawdown,-0.41,-0.4117635092699745,True,0.02
 15,ema_5 switches a year,0.8,0.7850818833162744,True,0.5
 15,"ema_5 beat and fell less, all",0.93,0.9257114955781466,True,0.05
@@ -263,61 +263,61 @@ step,cell,post,rebuilt,within,tolerance
 15,band wins 10y windows starting before 1972,0.04,0.04158790170132325,True,0.05
 15,band wins 10y windows starting 1972+,0.96,0.9646182495344506,True,0.05
 16,sma switches a year,5.9,5.944191402251792,True,0.5
-16,sma CAGR after tax,0.138,0.13740317187211892,True,0.003
+16,sma CAGR after tax,0.138,0.13740315560162397,True,0.003
 16,sma max drawdown,-0.43,-0.431688023917597,True,0.02
-16,sma x SPY,1.85,1.7770705911960472,False,0.05
+16,sma x SPY,1.85,1.7770701485174283,False,0.05
 16,"sma beat and fell less, all",0.93,0.9156159259219111,True,0.05
 16,"sma beat and fell less, 2010+",0.87,0.8409322829266952,True,0.05
-16,sma Covid peak to trough,-0.325,-0.32520618026702275,True,0.01
+16,sma Covid peak to trough,-0.325,-0.32520613753256067,True,0.01
 16,sma_1 switches a year,2.9,2.8786335721596727,True,0.5
-16,sma_1 CAGR after tax,0.139,0.13951723492616597,True,0.003
+16,sma_1 CAGR after tax,0.139,0.13951723578708375,True,0.003
 16,sma_1 max drawdown,-0.43,-0.426497129210318,True,0.02
-16,sma_1 x SPY,1.93,1.8566077961730356,False,0.05
+16,sma_1 x SPY,1.93,1.8566077104742802,False,0.05
 16,"sma_1 beat and fell less, all",0.76,0.7555084820419878,True,0.05
 16,"sma_1 beat and fell less, 2010+",0.04,0.044467889729011584,True,0.05
-16,sma_1 Covid peak to trough,-0.373,-0.37278486083458395,True,0.01
+16,sma_1 Covid peak to trough,-0.373,-0.37278485857286836,True,0.01
 16,sma_2 switches a year,1.5,1.458009211873081,True,0.5
-16,sma_2 CAGR after tax,0.144,0.14404085623077756,True,0.003
+16,sma_2 CAGR after tax,0.144,0.14404086998466314,True,0.003
 16,sma_2 max drawdown,-0.42,-0.41842300140759825,True,0.02
-16,sma_2 x SPY,2.09,1.995184823340002,False,0.05
+16,sma_2 x SPY,2.09,1.9951852121721696,False,0.05
 16,"sma_2 beat and fell less, all",0.75,0.7527542867917535,True,0.05
 16,"sma_2 beat and fell less, 2010+",0.04,0.03636754391106422,True,0.05
-16,sma_2 Covid peak to trough,-0.34,-0.3403380200642766,True,0.01
+16,sma_2 Covid peak to trough,-0.34,-0.34033794557919883,True,0.01
 16,sma_3 switches a year,0.9,0.9346212896622313,True,0.5
-16,sma_3 CAGR after tax,0.144,0.14406960102240562,True,0.003
+16,sma_3 CAGR after tax,0.144,0.1440696073527714,True,0.003
 16,sma_3 max drawdown,-0.41,-0.4049100289530426,True,0.02
-16,sma_3 x SPY,2.08,1.9866378055123481,False,0.05
+16,sma_3 x SPY,2.08,1.9866379377502181,False,0.05
 16,"sma_3 beat and fell less, all",0.75,0.7527542867917535,True,0.05
 16,"sma_3 beat and fell less, 2010+",0.04,0.03636754391106422,True,0.05
-16,sma_3 Covid peak to trough,-0.352,-0.35199141865201367,True,0.01
+16,sma_3 Covid peak to trough,-0.352,-0.35199135021631356,True,0.01
 16,sma_5 switches a year,0.6,0.6355424769703173,True,0.5
-16,sma_5 CAGR after tax,0.143,0.14291323244659426,True,0.003
+16,sma_5 CAGR after tax,0.143,0.14291323261791855,True,0.003
 16,sma_5 max drawdown,-0.41,-0.4146138124108114,True,0.02
-16,sma_5 x SPY,2.0,1.9234519806591701,False,0.05
+16,sma_5 x SPY,2.0,1.9234519983149647,False,0.05
 16,"sma_5 beat and fell less, all",0.74,0.7445829775215385,True,0.05
 16,"sma_5 beat and fell less, 2010+",0.02,0.01647421995584471,True,0.05
-16,sma_5 Covid peak to trough,-0.352,-0.35199141865201367,True,0.01
+16,sma_5 Covid peak to trough,-0.352,-0.35199135021631345,True,0.01
 16,ema_5 switches a year,0.8,0.7850818833162744,True,0.5
-16,ema_5 CAGR after tax,0.147,0.14744142852907038,True,0.003
+16,ema_5 CAGR after tax,0.147,0.1474414239161448,True,0.003
 16,ema_5 max drawdown,-0.41,-0.4117635092699745,True,0.02
-16,ema_5 x SPY,2.16,2.0539217136566643,False,0.05
+16,ema_5 x SPY,2.16,2.053921545247785,False,0.05
 16,"ema_5 beat and fell less, all",0.93,0.9257114955781466,True,0.05
 16,"ema_5 beat and fell less, 2010+",0.86,0.8685938111684942,True,0.05
-16,ema_5 Covid peak to trough,-0.336,-0.33569090606395047,True,0.01
+16,ema_5 Covid peak to trough,-0.336,-0.3356908929819077,True,0.01
 16,closes3 switches a year,2.7,2.654324462640737,True,0.5
-16,closes3 CAGR after tax,0.142,0.1422597469995852,True,0.003
+16,closes3 CAGR after tax,0.142,0.14225975431451343,True,0.003
 16,closes3 max drawdown,-0.42,-0.4251628637972623,True,0.02
-16,closes3 x SPY,2.0,1.9181248987327637,False,0.05
+16,closes3 x SPY,2.0,1.9181250356187496,False,0.05
 16,"closes3 beat and fell less, all",0.75,0.7527542867917535,True,0.05
 16,"closes3 beat and fell less, 2010+",0.04,0.03636754391106422,True,0.05
-16,closes3 Covid peak to trough,-0.352,-0.35199141865201367,True,0.01
+16,closes3 Covid peak to trough,-0.352,-0.35199135021631345,True,0.01
 16,month_end switches a year,1.2,1.2337001023541454,True,0.5
-16,month_end CAGR after tax,0.14,0.14050081547920645,True,0.003
+16,month_end CAGR after tax,0.14,0.14050080689688982,True,0.003
 16,month_end max drawdown,-0.4,-0.404511368231904,True,0.02
-16,month_end x SPY,2.02,1.9409995719446511,False,0.05
+16,month_end x SPY,2.02,1.9409992867833492,False,0.05
 16,"month_end beat and fell less, all",0.91,0.9113499197115006,True,0.05
 16,"month_end beat and fell less, 2010+",0.83,0.8295535048167758,True,0.05
-16,month_end Covid peak to trough,-0.319,-0.31869393866308127,True,0.01
+16,month_end Covid peak to trough,-0.319,-0.31869389297555983,True,0.01
 16,SMA200 +-2% average 10y CAGR,0.183,0.18253028105648447,True,0.01
 16,SMA200 +-2% neighbourhood score,0.178,0.17727636194961469,True,0.01
 16,SMA200 +-2% CAGR 1928-1999,0.187,0.18653186659859133,True,0.01
@@ -348,12 +348,12 @@ step,cell,post,rebuilt,within,tolerance
 16,SMA200 band 2% switches a year,1.5,1.458205106878483,True,0.5
 16,SMA200 band 3% switches a year,1.1,1.053148132745571,True,0.5
 16,SMA200 band 5% switches a year,0.8,0.7696082508525327,True,0.5
-final,"SMA200 +-2% -> T-bills CAGR after tax, with the bug",0.144,0.14404085623077756,True,0.003
-final,corrected CAGR after tax,0.1407,0.14095732397374738,True,0.003
+final,"SMA200 +-2% -> T-bills CAGR after tax, with the bug",0.144,0.14404086998466314,True,0.003
+final,corrected CAGR after tax,0.1407,0.1409573376902542,True,0.003
 final,corrected max drawdown,-0.418,-0.4184067318360266,True,0.02
-final,corrected x SPY,2.08,1.9886157391459638,False,0.05
+final,corrected x SPY,2.08,1.9886161266897562,False,0.05
 final,SPY CAGR,0.083,0.083417161062439,True,0.003
 final,SPY max drawdown,-0.55,-0.55141274076624,True,0.02
 final,"ends ahead of SPY (share of windows), with the bug",0.98,0.9117043121149897,False,0.05
-final,"growth of $10,000, the pick",365000.0,365614.9528639361,True,36500.0
+final,"growth of $10,000, the pick",365000.0,365615.0704381906,True,36500.0
 final,"growth of $10,000, SPY",85000.0,85259.65583242862,True,8500.0

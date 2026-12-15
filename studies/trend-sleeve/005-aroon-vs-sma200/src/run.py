@@ -964,7 +964,7 @@ def figures(s: dict, extra: dict) -> None:
     _save(charts.bar(out, title="Share of the sessions out of the market, by era (Nasdaq)", subtitle="Sessions from 1986-11-03 to 2026-11-27 in which each rule holds T-bills; the Nasdaq states are shared by QQQ, QLD and TQQQ", y_title="share of sessions out", value_format="{:.0%}"), "fig03-out-of-market.png")
     # fig04: drawdowns of TQQQ with each rule
     dd = pd.DataFrame({lab: c_end[("TQQQ", k)] / c_end[("TQQQ", k)].cummax() - 1 for lab, k in (("Aroon(180) +-60", "Aroon"), ("SMA200 +-2%", "SMA200"), ("TQQQ held", "BH"))})
-    _save(charts.line(dd, title="TQQQ: drawdown with each rule, 1986 to 2026", benchmark="TQQQ held", dashes=True, y_title="drawdown", x_title="date", percent=True, subtitle=SUB), "fig04-drawdown.png")
+    _save(charts.drawdowns(dd, title="TQQQ: drawdown with each rule, 1986 to 2026", benchmark="TQQQ held", subtitle=SUB), "fig04-drawdown.png")
     # fig05: against buy-and-hold by era, on TQQQ and UPRO
     e5 = ("2000-02", "2003-09", "2010s", "2020-26", "2003-26", "all")
     bh = pd.DataFrame({f"{f} {r}": {era_label(e): h["NC"]["eras"][f][e][k] for e in e5} for f in ("TQQQ", "UPRO") for r, k in (("Aroon", "aroon_bh"), ("SMA200", "sma_bh"))}).astype(float) * 100

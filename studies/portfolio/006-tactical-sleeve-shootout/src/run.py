@@ -451,7 +451,7 @@ def figures(s: dict, art: dict) -> None:
     eq = pd.DataFrame({k.replace("|", " at "): keep[k]["long"] for k in names})
     sub = f"Core 55 GDE / 45 RSST + the slice at {tw:.0%}, after the single 15% tax, 5 bps, D+1 close, 10k USD + 1k USD a month (time-weighted), LONG"
     charts.save(charts.line(eq, title="Value of one unit of the account, by slice", subtitle=sub + ", log scale", log=True, benchmark=f"{REF} at {tw}", dashes=True), ASSETS / "fig01-equity-long.png")
-    charts.save(charts.line(eq / eq.cummax() - 1, title="Drawdown of the account, by slice", subtitle=sub, percent=True, benchmark=f"{REF} at {tw}", dashes=True), ASSETS / "fig02-drawdown-long.png")
+    charts.save(charts.drawdowns(eq / eq.cummax() - 1, title="Drawdown of the account, by slice", subtitle=sub, benchmark=f"{REF} at {tw}"), ASSETS / "fig02-drawdown-long.png")
     rows = s["objective"]["rows"]
     pts = pd.DataFrame([{"account": k.replace("|", " at "), "max drawdown": rows[k]["mdd_long"], "CAGR": rows[k]["cagr_long"]} for k in rows])
     charts.save(charts.scatter(pts, x="max drawdown", y="CAGR", label="account", title="CAGR against maximum drawdown, the 14 accounts (LONG)",

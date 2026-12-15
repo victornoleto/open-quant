@@ -345,7 +345,7 @@ def figures(s: dict, keep: dict, bench: dict) -> None:
     eq = pd.DataFrame(curves)
     sv(charts.line(eq, title="Value of one unit after tax", subtitle="Time-weighted (contributions are not returns), long panel 1988-2026, log scale", log=True, benchmark="SPY", dashes=True),
        "fig02-equity.png")
-    sv(charts.line(eq / eq.cummax() - 1, title="Drawdown from the peak", subtitle="The same curves, after tax", percent=True, benchmark="SPY", dashes=True), "fig03-drawdowns.png")
+    sv(charts.drawdowns(eq / eq.cummax() - 1, title="Drawdown from the peak", subtitle="The same curves, after tax", benchmark="SPY"), "fig03-drawdowns.png")
     drift = pd.DataFrame({"no transfer": keep["R|shortfall+never", "long"]["share"], "annual": keep["R|shortfall+annual", "long"]["share"], "band 5 points (in use)": keep[C.BASE, "long"]["share"]})
     sv(charts.line(drift, title="The sleeve's real share of the account", subtitle="Target 30%, shortfall contribution, long panel", percent=True, dashes=True), "fig04-share-drift.png")
     w = pd.DataFrame(s["windows_10y"])

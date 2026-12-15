@@ -486,7 +486,7 @@ def figures(s: dict, ser: dict) -> None:
     currency = charts.bar(f6, title="Real CAGR under three views of the currency", subtitle="1996-05 to 2026-10, after tax", y_title="a year", value_format="{:.1%}")
     sv(currency.update_yaxes(tickformat=".0%"), "fig06-currency.png")
     dd = pd.DataFrame({k: wealth[k] / wealth[k].cummax() - 1 for k in wealth.columns})
-    sv(charts.line(dd, title="Drawdown after inflation", subtitle="From the running peak of real wealth, month ends", y_title="drawdown", percent=True, benchmark=bench, dashes=True), "fig07-drawdowns.png")
+    sv(charts.drawdowns(dd, title="Drawdown after inflation", subtitle="From the running peak of real wealth, month ends", benchmark=bench), "fig07-drawdowns.png")
 
 
 def main() -> None:

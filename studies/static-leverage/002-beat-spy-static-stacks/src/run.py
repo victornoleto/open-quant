@@ -544,8 +544,7 @@ def figures(s: dict, extra: dict) -> None:
     eq = pd.DataFrame({n: curves[n]["base"] for n in NAMES})
     charts.save(charts.line(eq / eq.iloc[0], title="Growth of 1, 1987-2026", log=True, benchmark=BENCH_NAME,
                             y_title="growth of 1 (log)", x_title="date", subtitle=sub), ASSETS / "fig01-equity.png")
-    charts.save(charts.line(eq / eq.cummax() - 1, title="Drawdown from the previous peak", percent=True, benchmark=BENCH_NAME,
-                            y_title="drawdown", x_title="date", subtitle=sub), ASSETS / "fig02-drawdowns.png")
+    charts.save(charts.drawdowns(eq / eq.cummax() - 1, title="Drawdown from the previous peak", benchmark=BENCH_NAME, subtitle=sub), ASSETS / "fig02-drawdowns.png")
     pts = pd.DataFrame({"name": list(NAMES), "cagr": [s["strategies"][n]["headline"]["cagr"] * 100 for n in NAMES],
                         "depth": [-s["strategies"][n]["headline"]["max_drawdown"] * 100 for n in NAMES]})
     fig = charts.scatter(pts, x="depth", y="cagr", label="name", title="CAGR against maximum drawdown, full window",

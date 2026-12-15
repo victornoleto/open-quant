@@ -257,8 +257,7 @@ def figures(s: dict, extra: dict) -> None:
     rel = relative_equity(sm, bench)
     dd = pd.DataFrame({f"{main}, absolute": sm / sm.cummax() - 1, f"{main}, relative to SPY": rel / rel.cummax() - 1,
                        BENCH: bench / bench.cummax() - 1})
-    charts.save(charts.line(dd, title="Drawdown: absolute and relative to SPY", percent=True, benchmark=BENCH,
-                            y_title="drawdown", x_title="date",
+    charts.save(charts.drawdowns(dd, title="Drawdown: absolute and relative to SPY", benchmark=BENCH,
                             subtitle="The relative drawdown measures the fall of the strategy ÷ SPY ratio"),
                 ASSETS / "fig05-drawdowns.png")
 

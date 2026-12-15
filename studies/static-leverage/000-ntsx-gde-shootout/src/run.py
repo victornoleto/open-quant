@@ -525,8 +525,7 @@ def figures(s: dict, extra: dict) -> None:
     charts.save(charts.line(eq / eq.iloc[0], title="Growth of 1, 1986-2026", log=True, benchmark=BENCH_NAME,
                             y_title="growth of 1 (log)", x_title="date", subtitle=sub), ASSETS / "fig01-equity.png")
     dd = eq / eq.cummax() - 1
-    charts.save(charts.line(dd, title="Drawdown from the previous peak", percent=True, benchmark=BENCH_NAME,
-                            y_title="drawdown", x_title="date", subtitle=sub), ASSETS / "fig02-drawdowns.png")
+    charts.save(charts.drawdowns(dd, title="Drawdown from the previous peak", benchmark=BENCH_NAME, subtitle=sub), ASSETS / "fig02-drawdowns.png")
     roll = pd.DataFrame({n: P.rolling_cagr(curves[n]["base"], 10) for n in FIVE})
     charts.save(charts.line(roll, title="Rolling 10-year CAGR by entry date", percent=True, benchmark=BENCH_NAME,
                             y_title="annualised return of the next 10 years", x_title="entry date", subtitle=sub),
@@ -548,8 +547,8 @@ def figures(s: dict, extra: dict) -> None:
                             benchmark=BENCH_NAME, y_title="growth of 1 (log)", x_title="date",
                             subtitle="NTSX 66 / GDE 34 against NTSX 40 / GDE 35 / KMLM 25; KMLM simulated before 2020"),
                 ASSETS / "fig06-kmlm-edit.png")
-    charts.save(charts.line(pair / pair.cummax() - 1, title="The KMLM edit: drawdown from the previous peak", percent=True,
-                            benchmark=BENCH_NAME, y_title="drawdown", x_title="date",
+    charts.save(charts.drawdowns(pair / pair.cummax() - 1, title="The KMLM edit: drawdown from the previous peak",
+                            benchmark=BENCH_NAME,
                             subtitle="Same curves as the growth chart"), ASSETS / "fig07-kmlm-edit-drawdown.png")
 
 

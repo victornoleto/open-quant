@@ -303,7 +303,7 @@ def figures(s: dict, ser: dict) -> None:
     sv(charts.line(f1, title="R$ 1 in the trend book, the CDI and the Ibovespa", subtitle=f"{span}, before tax, log scale", y_title="R$", log=True,
                    benchmark="CDI", dashes=True), "fig01-equity.png")
     f2 = f1.drop(columns="CDI")
-    sv(charts.line(f2 / f2.cummax() - 1, title="Drawdowns", subtitle=span, percent=True, dashes=True), "fig02-drawdown.png")
+    sv(charts.drawdowns(f2 / f2.cummax() - 1, title="Drawdowns", subtitle=span), "fig02-drawdown.png")
     f3 = pd.DataFrame({f"{n} increment": c for n, c in ser["layer_curves"].items()}) - 1
     f3["no change"] = 0.0
     sv(charts.line(f3, title="What each layer adds to the last accepted book", subtitle=f"{span}; cumulative return of the daily differences", percent=True,

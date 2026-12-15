@@ -639,7 +639,7 @@ def figures(s: dict, extra: dict) -> None:
                          subtitle="Negative cells are a cost of holding ex-US; the 0% row is the reference"), "fig05-mix-heatmap.png")
 
     dd = pd.DataFrame({n: b["lv"][n] / b["lv"][n].cummax() - 1 for n in ("VTI", "VXUS", "VT", "SPY")})
-    _save(charts.line(dd, title="Drawdown from the previous peak, daily", percent=True, benchmark="SPY", dashes=True, y_title="drawdown", x_title="date", subtitle=SUB), "fig06-underwater.png")
+    _save(charts.drawdowns(dd, title="Drawdown from the previous peak, daily", benchmark="SPY", subtitle=SUB), "fig06-underwater.png")
 
     c36 = pd.DataFrame({"36-month correlation of VTI and VXUS": b["corr36"]})
     _save(charts.line(c36, title="How closely US and ex-US stocks move together", y_title="correlation of monthly returns", x_title="date", subtitle="36-month window; the simulated ex-US series closes before New York"),
@@ -671,7 +671,7 @@ def figures(s: dict, extra: dict) -> None:
                       subtitle="Below 1, the 60/30/10 is behind"), "fig11-applied-relative.png")
 
     uw = pd.DataFrame({n: a["allc"][n]["base"] / a["allc"][n]["base"].cummax() - 1 for n in ap})
-    _save(charts.line(uw, title="Drawdown of the applied portfolios", percent=True, benchmark="SPY", dashes=True, y_title="drawdown", x_title="date", subtitle="Daily closes"), "fig12-applied-underwater.png")
+    _save(charts.drawdowns(uw, title="Drawdown of the applied portfolios", benchmark="SPY", subtitle="Daily closes"), "fig12-applied-underwater.png")
 
 
 # ---- tables -----------------------------------------------------------------------------------------

@@ -609,8 +609,9 @@ def _save(fig, name: str) -> None:
     charts.save(fig, ASSETS / name)
 
 
-def _shade(fig, x0: str, x1: str, label: str):
-    fig.add_vrect(x0=x0, x1=x1, fillcolor="#999999", opacity=0.14, line_width=0, annotation_text=label, annotation_position="top left", annotation_font_size=12)
+def _shade(fig, x0: str, x1: str, label: str | None):
+    fig.add_vrect(x0=x0, x1=x1, fillcolor="#999999", opacity=0.14, line_width=0,
+                  **(dict(annotation_text=label, annotation_position="top left", annotation_font_size=12) if label else {}))
     return fig
 
 
@@ -636,8 +637,8 @@ def figures(s: dict, x: dict) -> None:
                      subtitle="1995 to 2026 (2026 to 2026-11-27); the years before 2016 are the proxy"), "fig03-calendar-diff.png")
 
     dd = d / d.cummax() - 1
-    _save(_shade(charts.line(dd, title="Drawdown from the previous peak, daily", percent=True, benchmark="SPY", dashes=True, y_title="drawdown", x_title="date",
-                             subtitle="SPMO and MTUM before their launches are the proxy (shaded)"), str(dd.index[0].date()), spmo_launch, "proxy: SPMO to 2015-10, MTUM to 2013-04"), "fig04-drawdowns.png")
+    _save(_shade(charts.drawdowns(dd, title="Drawdown from the previous peak, daily", benchmark="SPY",
+                             subtitle="SPMO and MTUM before their launches are the proxy (shaded): SPMO to 2015-10, MTUM to 2013-04"), str(dd.index[0].date()), spmo_launch, None), "fig04-drawdowns.png")
 
     fl = pd.DataFrame(s["crash"]["falls"]).T[["late_jul", "early_nov"]]
     fl.columns = ["end of July", "early November"]

@@ -1203,7 +1203,7 @@ def figures(s: dict, extra: dict) -> None:
     eq = pd.DataFrame({n: curves[n]["base"] for n in show})
     eq = eq / eq.iloc[0]
     _save(charts.line(eq, title="Growth of 1, 2000-2026", log=True, benchmark=BENCH, dashes=True, y_title="growth of 1 (log)", x_title="date", subtitle=SUB), "fig01-growth.png")
-    _save(charts.line(eq / eq.cummax() - 1, title="Drawdown from the previous peak", percent=True, benchmark=BENCH, dashes=True, y_title="drawdown", x_title="date", subtitle=SUB),
+    _save(charts.drawdowns(eq / eq.cummax() - 1, title="Drawdown from the previous peak", benchmark=BENCH, subtitle=SUB),
           "fig02-underwater.png")
 
     # the 10,626 mixes by ZROZ weight, with the named mixes on top

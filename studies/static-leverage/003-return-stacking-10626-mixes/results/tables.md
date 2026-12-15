@@ -207,7 +207,7 @@
 | H2 at least 90% of the 10,626 mixes beat SPY on both criteria | 97.3% (10342 of 10626) | pass |
 | H3 half premium: CAGR above SPY for the five mixes; no premium: max drawdown shallower than SPY | half CAGR ZMIX 9.8%, ZAV 10.0%, NOB 10.8%, EVEN 10.9%, HALF 11.0% (SPY 8.1%); no-premium max DD ZMIX -32.9%, ZAV -36.9%, NOB -49.9%, EVEN -48.4%, HALF -47.7% (SPY -55.1%) | pass |
 | H4 ZMIX beats 2x ZROZ and TMF on Sharpe and on calendar 2022 | Sharpe ZMIX 0.668, ZMIX_2XZROZ 0.634, ZMIX_TMF 0.615; 2022 ZMIX -17.1%, ZMIX_2XZROZ -28.3%, ZMIX_TMF -30.0% | pass |
-| H5 half premium: P(max DD worse than SPY's) at most 5% for ZMIX and ZAV, at least 40% for NOB_SSO, R30G60S10, R10G90 | ZMIX 2.4%, ZAV 1.4%, NOB_SSO 45.1%, R30G60S10 54.6%, R10G90 57.2% | pass |
+| H5 half premium: P(max DD worse than SPY's) at most 5% for ZMIX and ZAV, at least 40% for NOB_SSO, R30G60S10, R10G90 | ZMIX 2.4%, ZAV 1.4%, NOB_SSO 45.2%, R30G60S10 54.6%, R10G90 57.2% | pass |
 | H6 PBO of the 10,626 mixes at least 0.5 | 0.877 (10 blocks, 252 combinations) | pass |
 | H7 out of sample, with 5 bps, D+1 and 15% tax: C1's CAGR below NOB's, C2's Sharpe below ZMIX's, PBO of the 938 rules at least 0.5 | CAGR after tax C1 10.89% vs NOB 13.73%; Sharpe after tax C2 0.498 vs ZMIX 0.681; PBO 0.869 | pass |
 | H8 ZUPRO's longest stretch behind SPY at most half of ZAV's; the 53,130 search with worst point >= -15% holds 5% to 15% UPRO | stretch 36 vs 120 months; argmax RSST 5 / GDE 50 / SPMO 35 / UPRO 10 (worst point -14.1%) | pass |
@@ -217,7 +217,7 @@
 |---|---:|---:|---:|---:|
 | full (base) | 10626 | 97.3% | 98.6% | 98.6% |
 | half | 10626 | 89.5% | 91.5% | 97.7% |
-| none | 10626 | 40.5% | 43.5% | 96.4% |
+| none | 10626 | 40.3% | 43.3% | 96.4% |
 | full, SPMO proxy with no intercept | 10626 | 96.8% | 98.2% | 98.5% |
 
 <!-- sweep_dist_table -->
@@ -264,7 +264,7 @@
 | Premium kept | gold | trend | zroz | tlt | avuv | spmo |
 |---|---:|---:|---:|---:|---:|---:|
 | half | 3.42% | 1.56% | 1.49% | 1.07% | 1.44% | 1.78% |
-| none | 6.83% | 3.12% | 2.98% | 2.15% | 2.88% | 3.56% |
+| none | 6.84% | 3.12% | 2.98% | 2.15% | 2.88% | 3.56% |
 
 <!-- bonds_table -->
 | Portfolio | Weights | CAGR | CAGR, half premium | Sharpe (excess) | Max DD | Calendar 2022 | CAGR since 2022 |
@@ -290,7 +290,7 @@
 | EVEN | 17.8% | -47.2% | 13.0% | -46.2% |
 | HALF | 24.8% | -47.1% | 17.1% | -46.4% |
 | R40G60 | 31.4% | -48.3% | 20.5% | -47.6% |
-| NOB_SSO | 45.1% | -52.9% | 34.8% | -51.6% |
+| NOB_SSO | 45.2% | -52.9% | 34.8% | -51.6% |
 | R30G60S10 | 54.6% | -52.1% | 44.0% | -51.6% |
 | R10G90 | 57.2% | -52.5% | 45.7% | -51.3% |
 | ZMIX_2XZROZ | 13.1% | -36.7% | 7.7% | -33.6% |
@@ -405,7 +405,7 @@
 | NOB | 1.70 | 88.0% | -16.9% | -16.2% | 115 | 1.28 | -28.3% |
 | HALF | 1.94 | 90.3% | -23.4% | -22.9% | 116 | 1.39 | -35.2% |
 | ZUPRO | 1.77 | 91.2% | -17.7% | -16.8% | 36 | 1.36 | -23.1% |
-| REL | 1.92 | 96.5% | -14.9% | -13.0% | 40 | 1.45 | -19.5% |
+| REL | 1.92 | 96.5% | -14.9% | -13.0% | 40 | 1.44 | -19.5% |
 | R40G50U10 | 2.05 | 95.5% | -16.9% | -15.9% | 58 | 1.51 | -23.4% |
 
 <!-- rel_search_table -->
@@ -418,10 +418,10 @@
 | search_10626_zroz | full | -18% | RSST 35 / GDE 55 / UPRO 10 | 2.09 | -17.3% | 94.8% |
 | search_10626_zroz | full | -15% | RSST 40 / GDE 45 / AVUV 5 / UPRO 10 | 1.99 | -14.2% | 96.2% |
 | search_53130 | half | none | GDE 55 / UPRO 45 | 1.76 | -61.7% | 83.7% |
-| search_53130 | half | -18% | RSST 25 / GDE 40 / SPMO 20 / UPRO 15 | 1.54 | -17.8% | 94.6% |
+| search_53130 | half | -18% | RSST 25 / GDE 40 / SPMO 20 / UPRO 15 | 1.54 | -17.9% | 94.6% |
 | search_53130 | half | -15% | RSST 20 / GDE 45 / SPMO 25 / UPRO 10 | 1.50 | -14.5% | 90.8% |
 | search_10626_zroz | half | none | GDE 55 / UPRO 45 | 1.76 | -61.7% | 83.7% |
-| search_10626_zroz | half | -18% | RSST 35 / GDE 35 / UPRO 20 / ZROZ 10 | 1.54 | -17.6% | 94.4% |
+| search_10626_zroz | half | -18% | RSST 35 / GDE 35 / UPRO 20 / ZROZ 10 | 1.53 | -17.6% | 94.4% |
 | search_10626_zroz | half | -15% | RSST 45 / GDE 30 / AVUV 5 / UPRO 15 / ZROZ 5 | 1.47 | -14.3% | 93.0% |
 
 <!-- price_table -->
@@ -552,7 +552,7 @@
 | HALF | 14.2% / 11.5% / -46.4% | 14.2% / 11.4% / -46.4% | 18% | 16.6% | 24.8% |
 | NOB | 13.5% / 11.2% / -47.1% | 13.5% / 11.1% / -47.1% | 18% | 16.5% | 18.2% |
 | R40G60 | 14.6% / 11.6% / -47.6% | 14.6% / 11.6% / -47.6% | 23% | 20.8% | 31.4% |
-| NOB_SSO | 13.3% / 11.2% / -52.7% | 13.3% / 11.2% / -52.8% | 45% | 42.0% | 45.1% |
+| NOB_SSO | 13.3% / 11.2% / -52.7% | 13.3% / 11.2% / -52.8% | 45% | 42.0% | 45.2% |
 | R30G60S10 | 14.4% / 11.7% / -51.6% | 14.4% / 11.6% / -51.6% | 50% | 47.1% | 54.6% |
 | R10G90 | 15.3% / 11.8% / -51.3% | 15.3% / 11.7% / -51.3% | 53% | 50.1% | 57.2% |
 
@@ -579,7 +579,7 @@
 | NOB | 1.75 / 97% / -17% / 115 | 1.70 / 88% / -17% / 115 | 1.70 / 88% / -17% / 115 | 1.28 / -29% | 1.26 / -29% | 1.28 / -28% |
 | HALF | 2.02 / 97% / -23% / 116 | 1.94 / 90% / -23% / 116 | 1.94 / 90% / -23% / 116 | 1.39 / -36% | 1.36 / -36% | 1.39 / -35% |
 | ZUPRO | 1.84 / 98% / -18% / 36 | 1.78 / 91% / -18% / 36 | 1.77 / 91% / -18% / 36 | 1.37 / -23% | 1.35 / -23% | 1.36 / -23% |
-| REL | 2.01 / 99% / -15% / 40 | 1.93 / 97% / -15% / 40 | 1.92 / 97% / -15% / 40 | 1.46 / -20% | 1.42 / -20% | 1.45 / -19% |
+| REL | 2.01 / 99% / -15% / 40 | 1.93 / 97% / -15% / 40 | 1.92 / 97% / -15% / 40 | 1.46 / -20% | 1.42 / -20% | 1.44 / -19% |
 | R40G50U10 | 2.16 / 99% / -17% / 58 | 2.06 / 95% / -17% / 58 | 2.05 / 96% / -17% / 58 | 1.52 / -24% | 1.48 / -24% | 1.51 / -23% |
 
 <!-- parity_comments_table -->

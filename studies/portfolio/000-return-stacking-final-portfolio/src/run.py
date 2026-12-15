@@ -909,7 +909,7 @@ def figures(s: dict, extra: dict) -> None:
 
     dd = pd.DataFrame({LABEL[n]: S.curve(n, tax=TAX) for n in show})
     dd = dd / dd.cummax() - 1
-    _save(charts.line(dd, title="Drawdown from the previous peak, after tax", percent=True, benchmark="SPY", dashes=True, y_title="drawdown", x_title="date", subtitle=SUB), "fig02-drawdowns.png")
+    _save(charts.drawdowns(dd, title="Drawdown from the previous peak, after tax", benchmark="SPY", subtitle=SUB), "fig02-drawdowns.png")
 
     st = S.state("SPY", "sma_2")
     pos = C13.position(st, 2)

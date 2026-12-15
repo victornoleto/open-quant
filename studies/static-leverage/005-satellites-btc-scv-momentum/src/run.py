@@ -522,7 +522,7 @@ def figures(s: dict, x: dict) -> None:
     _save(_shade(f, first, rsst, "RSST is RSSTSIM here"), "fig01-growth-btc.png")
 
     dd = g / g.cummax() - 1
-    _save(charts.line(dd, title="Drawdown from the previous peak, daily", percent=True, benchmark="SPY", dashes=True, y_title="drawdown", x_title="date",
+    _save(charts.drawdowns(dd, title="Drawdown from the previous peak, daily", benchmark="SPY",
                       subtitle="Same portfolios as the growth chart, window of bitcoin (2014-09 to 2026-11)"), "fig02-drawdowns.png")
 
     gr = s["grid"]

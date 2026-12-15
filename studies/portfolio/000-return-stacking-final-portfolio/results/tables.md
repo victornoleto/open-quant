@@ -6,7 +6,7 @@
 | sessions | 6,768 |
 | first DBMFSIM return | 2000-01-04 |
 | real JPFP from | 2026-05-28 |
-| CPI CAGR since 1999-12 | 2.62% |
+| CPI CAGR since 1999-12 | 2.60% |
 | DBMF overlap rule | corr 0.896, CAGR gap +1.25 pp, deducted 0.85 |
 
 <!-- t_parity -->
@@ -137,7 +137,7 @@
 | no trend 1970 1999 | 14.2% | 13.6% | +0.6 | -43.9% | -44.9% |
 | half trend 1988 1999 | 18.2% | 19.0% | -0.8 | -24.4% | -19.2% |
 | full trend 1988 1999 | 20.5% | 19.0% | +1.6 | -21.7% | -19.2% |
-| gold real | 8.1% | 8.1% | +0.0 | -44.5% | -55.1% |
+| gold real | 8.1% | 8.1% | -0.0 | -44.5% | -55.1% |
 | co fall | 11.5% | 8.1% | +3.4 | -49.8% | -55.1% |
 | co fall zero | 9.5% | 8.1% | +1.4 | -51.3% | -55.1% |
 

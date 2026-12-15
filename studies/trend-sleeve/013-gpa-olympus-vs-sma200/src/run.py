@@ -1028,7 +1028,7 @@ def figures(s: dict, art: dict) -> None:
     ratio = pd.DataFrame({"Olympus / final portfolio": gr.OLYMPUS / gr.FINAL, "Olympus / ROT100": gr.OLYMPUS / gr.ROT100})
     _save(charts.line(ratio, title="Olympus wealth divided by the final portfolio's and by the 100% rotation's", subtitle=SUB + "; above 1 Olympus has more money", dashes=True, y_title="ratio", x_title="date"), "fig02-wealth-ratio.png")
     dd = pd.DataFrame({k: 100 * (gr[k] / gr[k].cummax() - 1) for k in keys})
-    _save(charts.line(dd, title="Drawdowns from the previous peak", subtitle=SUB, benchmark="SPY", dashes=True, y_title="drawdown (%)", x_title="date"), "fig03-drawdowns.png")
+    _save(charts.drawdowns(dd / 100, title="Drawdowns from the previous peak", subtitle=SUB, benchmark="SPY"), "fig03-drawdowns.png")
     dec = pd.DataFrame({k: [100 * s["parity"]["decades"][d][k]["cagr"] for d in s["parity"]["decades"]] for k in ("OLYMPUS", "ROT100", "FINAL")}, index=list(s["parity"]["decades"]))
     _save(charts.bar(dec, title="CAGR by decade", subtitle=SUB + "; the decades are cuts of the path from 1988", y_title="CAGR (% a year)", value_format="{:.1f}"), "fig04-cagr-by-decade.png")
     roll = pd.DataFrame({"Olympus beats final (CAGR)": [v["olympus_beats_final_cagr_pct"] for v in s["parity"]["rolling"].values()], "smaller drawdown than final": [v["olympus_smaller_dd_vs_final_pct"] for v in s["parity"]["rolling"].values()],

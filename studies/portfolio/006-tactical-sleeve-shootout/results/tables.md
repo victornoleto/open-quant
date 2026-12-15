@@ -145,7 +145,7 @@ Gates on AROON|0.3's daily difference over the M4UX before tax (REAL): 3 of 5 re
 
 | check | result | ok |
 |---|---|---|
-| FINAL_base_is_000 | abs diff 1.37e-08 | True |
+| FINAL_base_is_000 | abs diff 1.67e-16 | True |
 | M4UX_is_002 | max abs diff 0.00e+00 | True |
 | core_drift | max rel diff 4.44e-16 | True |
 | weights_sum | max abs diff 1.11e-16 | True |

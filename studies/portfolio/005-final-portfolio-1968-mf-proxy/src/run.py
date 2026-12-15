@@ -450,8 +450,9 @@ def relative_block(b: dict, run: dict) -> dict:
 
 
 # ---------------------------------------------------------------- the figures
-def shade_era(fig, label: str = "proxy era (1968-87)"):
-    fig.add_vrect(x0="1968-04-02", x1="1987-12-31", fillcolor="grey", opacity=0.15, layer="below", line_width=0, annotation_text=label, annotation_position="top left")
+def shade_era(fig, label: str | None = "proxy era (1968-87)"):
+    fig.add_vrect(x0="1968-04-02", x1="1987-12-31", fillcolor="grey", opacity=0.15, layer="below", line_width=0,
+                  **(dict(annotation_text=label, annotation_position="top left") if label else {}))
     return fig
 
 
@@ -467,9 +468,8 @@ def figures(b: dict, run: dict, num: dict, pr: dict) -> list[str]:
     f1.update_yaxes(tickformat="$~s")
     out.append(str(charts.save(shade_era(f1), ASSETS / "fig01-growth-1968.png")))
     dd = pd.DataFrame({label[c]: monthly(T[c] / T[c].cummax() - 1) for c in ("PORT_C2", "NO_MF", "6040", "SPY")})
-    f2 = charts.line(dd, title="Drawdown from the previous peak, 1968 to the end of the store", subtitle="Month-end values of the daily drawdown; the shaded years are the proxy era",
-                     y_title="Drawdown", percent=True, names=names, benchmark=label["SPY"], dashes=True)
-    out.append(str(charts.save(shade_era(f2), ASSETS / "fig02-drawdowns.png")))
+    f2 = charts.drawdowns(dd, title="Drawdown from the previous peak, 1968 to the end of the store", subtitle="Month-end values of the daily drawdown; the shaded years (1968-87) are the proxy era", names=names, benchmark=label["SPY"])
+    out.append(str(charts.save(shade_era(f2, None), ASSETS / "fig02-drawdowns.png")))  # the subtitle names the era: one label per panel would cover the 0% tick
     crises = {**C.CRISES, **{k: w for k, w in LONG_CRASHES.items()}}
     names_of = {"1969-70": "1968-70 bear (proxy era)", "1973-74": "1973-74 bear (proxy era)", "1980-82": "1980-82 rates (proxy era)", "1987": "Aug-Dec 1987 crash (proxy era)", "1990": "1990 summer sell-off",
                 "1998": "1998 summer sell-off", "2000-02": "2000-02 dot-com bear", "2008": "2007-09 financial crisis", "Covid": "2020 Covid crash", "2022": "2022 rates"}

@@ -490,8 +490,7 @@ def figures(s: dict, extra: dict) -> None:
     eq = pd.DataFrame({n: curves[n]["base"] for n in NAMES})
     charts.save(charts.line(eq / eq.iloc[0], title="Growth of 1, 1969-2026", log=True, benchmark=BENCH_NAME,
                             y_title="growth of 1 (log)", x_title="date", subtitle=sub), ASSETS / "fig01-equity.png")
-    charts.save(charts.line(eq / eq.cummax() - 1, title="Drawdown from the previous peak", percent=True, benchmark=BENCH_NAME,
-                            y_title="drawdown", x_title="date", subtitle=sub), ASSETS / "fig02-drawdowns.png")
+    charts.save(charts.drawdowns(eq / eq.cummax() - 1, title="Drawdown from the previous peak", benchmark=BENCH_NAME, subtitle=sub), ASSETS / "fig02-drawdowns.png")
     rob = {n: s["strategies"][n]["robustness"] for n in LEVERED}
     one = s["strategies"][VT1]["headline"]["sharpe"]
     ladder = pd.DataFrame({"rebuilt (CASHX + spread + fund cost)": [one] + [rob[n]["base"]["sharpe"] for n in LEVERED],

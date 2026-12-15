@@ -571,7 +571,7 @@ def figures(s: dict, x: dict) -> None:
                       subtitle="The risk-parity weight of bitcoin is 1 / (1 + ratio): a ratio of 4 is 20%, 1.6 is 38%"), "fig04-vol-ratio.png")
 
     dd = pd.DataFrame({n: main[n] / main[n].cummax() - 1 for n in ("RSSX", "GDE100", "GDE", "SPY")})
-    _save(charts.line(dd, title="Drawdown from the previous peak, daily", percent=True, benchmark="SPY", dashes=True, y_title="drawdown", x_title="date", subtitle=sub), "fig05-drawdowns.png")
+    _save(charts.drawdowns(dd, title="Drawdown from the previous peak, daily", benchmark="SPY", subtitle=sub), "fig05-drawdowns.png")
 
     cal = {n: s["funds"]["main"]["calendar"][n] for n in ("RSSX", "GDE", "SPY")}
     years = [y for y in cal["RSSX"] if y not in ("2016",)]

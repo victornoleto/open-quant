@@ -832,7 +832,7 @@ def figures(s: dict, extra: dict) -> None:
                             y_title="drop in assets (positive)", x_title="account leverage", subtitle="A mix is called when its drop since the last reset passes the drop that calls"),
                 ASSETS / "fig06-margin-calls.png")
     uw = eq / eq.cummax() - 1
-    charts.save(charts.line(uw, title="Drawdown from the previous peak", percent=True, benchmark=BENCH, y_title="drawdown", x_title="date", subtitle=sub),
+    charts.save(charts.drawdowns(uw, title="Drawdown from the previous peak", benchmark=BENCH, subtitle=sub),
                 ASSETS / "fig07-underwater.png")
 
 

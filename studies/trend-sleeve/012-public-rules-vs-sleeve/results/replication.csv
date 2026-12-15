@@ -1,9 +1,9 @@
 id,rule,delay,cost_bps,source,cagr_diff,mdd_diff,reproduces,rebuilt_cagr,published_cagr
 carlson_gross,CARLSON,1,5,carlson_orthogonal_alpha/REPORT.md:20 (Carlson primary gross),-0.0073530048,-0.019311685,True,0.155847,0.1632
-fs4_phase_median,FS4_P0..P4,1,5,"four-signal-letf/SPEC.md:10-11 (the set of phases is compared, not phase 0)",-0.0073084049,,True,0.2865916,0.2939
-fs4_phase_best,FS4_P0..P4,1,5,four-signal-letf/SPEC.md:10-11 and :28-30,-0.034955999,-0.093520709,False,0.294644,0.3296
-upro_buy_hold,UPRO held,0,0,four-signal-letf/SPEC.md:10,0.0024060739,3.1663141e-05,True,0.31020607,0.3078
-caa_author_std,CAA_AUTHOR_STD,0,0,"chimeric-asset-allocation/SPEC.md:16 (the author's universe, same close, no cost)",0.012540842,-0.0095982767,True,0.27204084,0.2595
+fs4_phase_median,FS4_P0..P4,1,5,"four-signal-letf/SPEC.md:10-11 (the set of phases is compared, not phase 0)",-0.0073083888,,True,0.28659161,0.2939
+fs4_phase_best,FS4_P0..P4,1,5,four-signal-letf/SPEC.md:10-11 and :28-30,-0.034955919,-0.09352065,False,0.29464408,0.3296
+upro_buy_hold,UPRO held,0,0,four-signal-letf/SPEC.md:10,0.0024060795,3.1781623e-05,True,0.31020608,0.3078
+caa_author_std,CAA_AUTHOR_STD,0,0,"chimeric-asset-allocation/SPEC.md:16 (the author's universe, same close, no cost)",0.012540851,-0.0095982767,True,0.27204085,0.2595
 gate_long,GATE,0,5,"github-tqqq-repos/SPEC.md:85; RELATORIO.md:63 (only fits the same close, not the declared one-day lag)",-0.01435527,-0.050516982,False,0.35154473,0.3659
 gate_real,GATE,0,5,github-tqqq-repos/SPEC.md:86; RELATORIO.md:64,-0.0040947925,-0.00036711518,True,0.42790521,0.432
 gate_tlt,GATE_TLT,1,5,github-tqqq-repos/SPEC.md:87; RELATORIO.md:65 (the author rebuilds the Treasury from the 10-year yield),-0.043404353,-0.02062492,False,0.36609565,0.4095

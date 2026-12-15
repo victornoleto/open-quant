@@ -622,7 +622,7 @@ def figures(s: dict, art: dict) -> None:
     for k in R.BENCHMARKS:
         e = art["eq"][k]
         dd[LABEL[k]] = e / e.cummax() - 1
-    charts.save(charts.line(pd.DataFrame(dd), title="Drawdown from the running high", percent=True, benchmark="SPY B&H", dashes=True,
+    charts.save(charts.drawdowns(pd.DataFrame(dd), title="Drawdown from the running high", benchmark="SPY B&H",
                             subtitle="Pass main (D+1, 5 bps), 1988-2026, before tax"), ASSETS / "fig06-drawdowns.png")
     qb = art["eq"]["qqq_bh"]
     rel = {LABEL[k]: relative_equity(art["eq"][k], qb) for k in ("quad_k2", "octa_k6_qld", "rearm_t35d60")}

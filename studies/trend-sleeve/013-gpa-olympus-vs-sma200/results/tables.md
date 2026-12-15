@@ -115,7 +115,7 @@
 <!-- t_gates -->
 | ruler | candidate | pbo | walk_forward | bootstrap | cost_stress | DSR p (family n) | PBO | walk-forward | swap | fails |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P | H3_ROTV | pass | pass | fail | pass | 1.000 | 0.31 | 7 of 8 | no | gates |
+| P | H3_ROTV | pass | pass | fail | pass | 1.000 | 0.31 | 6 of 8 | no | gates |
 | P | H4_ROTVR | pass | pass | fail | pass | 1.000 | 0.31 | 7 of 8 | no | gates |
 | W | OLYMPUS vs FINAL | pass | pass | fail | pass | 1.000 | 0.10 | 6 of 8 | no | p_cagr, gates |
 | W | GPA_OG vs FINAL | pass | fail | fail | pass | 1.000 | 0.10 | 5 of 8 | no | p_cagr, gates |
@@ -185,8 +185,8 @@
 <!-- t_identities -->
 | identity | this | cited | abs diff |
 |---|---|---|---|
-| S_base_is_017.cagr | 0.14999975 | 0.14999975 | 0.00e+00 |
-| FINAL_base_is_015.cagr | 0.13555676 | 0.13555676 | 0.00e+00 |
+| S_base_is_017.cagr | 0.14999982 | 0.14999975 | 6.71e-08 |
+| FINAL_base_is_015.cagr | 0.13555677 | 0.13555677 | 0.00e+00 |
 | FINAL_base_is_015.mdd | -0.40471187 | -0.40471187 | 1.67e-16 |
 | pre-pass is the simulator, OLYMPUS | 1.8e-15 | 0 | 1.8e-15 |
 | pre-pass is the simulator, GPA_OG | 2.8e-15 | 0 | 2.8e-15 |

@@ -49,7 +49,7 @@ Fifteen hypotheses (H1 to H14, with H5 split in two) with bars were registered i
 | sessions | 6,768 |
 | first DBMFSIM return | 2000-01-04 |
 | real JPFP from | 2026-05-28 |
-| CPI CAGR since 1999-12 | 2.62% |
+| CPI CAGR since 1999-12 | 2.60% |
 | DBMF overlap rule | corr 0.896, CAGR gap +1.25 pp, deducted 0.85 |
 
 The parity run compares 103 cells with the numbers printed in the post. The 81 cells of the Results table, the slice, the calendar years, the bug and the trend legs use the tolerances registered in `meta.yaml` (CAGR 0.3 points, Sharpe 0.03, volatility 0.5 points, drawdown 2 points, wealth ratios 0.05, window CAGR 0.5 points, switches 0.5 a year); the 22 re-check, gate and series cells use tolerances fixed in the code before the first run, wider than those (1 point for a re-check CAGR or edge, 0.10 for the bootstrap Sharpe interval, 0.15 for the PBO, 0.10 for the information ratio, 0.5 for its t, 30 for the largest n; the column `tolerance` of `results/parity.csv` has each one).
@@ -215,14 +215,14 @@ The post's re-check tested the 40/40/20 -> T-bills version; here every scenario 
 | no trend 1970 1999 | 14.2% | 13.6% | +0.6 | -43.9% | -44.9% |
 | half trend 1988 1999 | 18.2% | 19.0% | -0.8 | -24.4% | -19.2% |
 | full trend 1988 1999 | 20.5% | 19.0% | +1.6 | -21.7% | -19.2% |
-| gold real | 8.1% | 8.1% | +0.0 | -44.5% | -55.1% |
+| gold real | 8.1% | 8.1% | -0.0 | -44.5% | -55.1% |
 | co fall | 11.5% | 8.1% | +3.4 | -49.8% | -55.1% |
 | co fall zero | 9.5% | 8.1% | +1.4 | -51.3% | -55.1% |
 
 - **Windows** (the table is the base window; the cells compared with the post are on its window, to 2026-09-30): the edge over SPY is 4.8 to 6.2 points a year on the base window and 5.3 to 6.2 on the post's (start 2003: 5.8; end 2019: 5.5; end 2021: 6.2; without 2008: 5.3), inside the tolerance of the post's 6.2 to 7.1 range for each window.
 - **Long simulations**: 1988-2026 on the simulated trend leg (KMLMSIM until 2000, DBMFSIM after) the edge is 4.9 points. Outside 2000-2026 the edge is thin: 0.6 points in 1970-99 without a trend leg (the post: 1.8), -0.8 and +1.6 in 1988-99 with half and the whole trend leg (the post: 2.0 and 5.1, for 1985-99; KMLMSIM starts on 1987-12-31, so the window here is 1988-99), and the maximum drawdown is about SPY's in 1970-99 (-43.9% against -44.9%) and worse in 1988-99 with the half leg (-24.4% against -19.2%). The post's "partly" holds, and more than it says. The three cells are outside the tolerance and the cause was not isolated: the window (1988 against 1985), the portfolio (the post tested the 40/40/20 with T-bills; the 1970-99 cell has no trend leg at all) and the simulations differ.
 - **Against a global index** (VT, built as study static-leverage/001): the edge is 6.9 points a year on the base window and 7.3 on the post's (the post: 8.2); SPY itself beats VT by 1.4 points, so most of the edge is not "the US beat the world".
-- **Gold at -9.1% a year real** (the 1980-2001 pace, the gold leg keeping its noise): on the base window the portfolio's after-tax CAGR is 8.11%, level with SPY's, with a drawdown 10.6 points shallower; on the post's window it is 8.77% against SPY's 8.34%, an edge of 0.4 points against 5.9 for the unstressed portfolio (the post has 8.5% against 8.3%).
+- **Gold at -9.1% a year real** (the 1980-2001 pace, the gold leg keeping its noise): on the base window the portfolio's after-tax CAGR is 8.11%, level with SPY's, with a drawdown 10.6 points shallower; on the post's window it is 8.76% against SPY's 8.34%, an edge of 0.4 points against 5.9 for the unstressed portfolio (the post has 8.5% against 8.3%).
 - **Gold and trend falling with stocks** (0.3 times SPY's daily move whenever SPY is down 10% over 21 sessions): the drawdown is -49.8%, and -51.3% with every premium at zero; still shallower than SPY's -55.1%, as the post says (-49% to -51%), and the edge is 3.4 and 1.4 points on the base window (3.8 and 1.8 on the post's).
 - **"It's just leverage"**: SPY levered to the portfolio's volatility (1.16 times) makes 9.03% with a maximum drawdown of -61.4% on the post's window, against 15.36% and -39.7% for the portfolio before tax (the post: 9.1% and -61% against 15.3% and -41%; on the base window 8.75% against 14.65%). P(the portfolio's CAGR is higher) = 0.9995. The levered SPY is not charged the 5 bps of its daily rebalancing (a shortcut that flatters it).
 
