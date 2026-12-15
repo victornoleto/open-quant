@@ -128,6 +128,18 @@ The registered answer is **Aroon(180) at 30%**: about +4.9 points a year over th
 
 The account as held from 2026-12-15: 55% GDE / 45% RSST and LOGVOL at 30%, decided on the close and traded at the next open with limit orders (addendum 2; limit orders untested). The open is the registered pick, but over 2011-2026 it cannot be told apart from the next close. Being late is what costs: trading at the close two sessions after the signal cost the slice 10.0 points a year against the next open (LOGVOL on the real TQQQ, 2010-2026; study trend-sleeve/014, addendum 2).
 
+## Fund due diligence (Rule 6)
+
+The account held from 2026-12-15 (Decision) keeps GDE and RSST (the core) and LOGVOL's legs: TQQQ, TMF and T-bills, held as BIL. The figures are quoted from the due diligence of the studies that read them, all within a month; TMF was read for this study.
+
+| Fund | Role | Expense ratio | Net assets | Source | Risks and notes |
+|---|---|---|---|---|---|
+| GDE | 55% of the core | 0.20% net | US$357.8M on 2026-12-09 | WisdomTree's GDE page, read 2026-12-10 (study portfolio/002) | US-listed gold futures and US large-cap equities on the same dollar, through a subsidiary; live only since 2022-03-17; no notice of closure |
+| RSST | 45% of the core | 0.99% | US$521.7M on 2026-12-10 | [issuer page](https://www.returnstackedetfs.com/rsst-return-stacked-us-stocks-managed-futures/), read 2026-12-14 (study return-stacking/005) | 1 USD of US large-cap equity plus 1 USD of trend-following managed futures per 1 USD; live only since 2023-09-05; no notice of closure |
+| TQQQ | LOGVOL's 3x leg | 0.94% gross, 0.78% net; the page's waiver ran through 2026-09-30, so the net figure is unconfirmed | US$29.87B (page price block 2026-12-09) | ProShares' TQQQ page, read 2026-12-10 (study portfolio/002) | 3x the daily Nasdaq-100 return; other holding periods differ materially; swaps and futures; no notice of closure |
+| TMF | LOGVOL's bond leg while TMF is above its band | 0.90% (no gross/net split or waiver shown) | US$1.76B (no as-of date; page checked 2026-12-15) | [stockanalysis.com, TMF](https://stockanalysis.com/etf/tmf/), an aggregator, read 2026-12-15; the issuer's page refused (HTTP 403) | 3x the daily ICE BofA US Treasury Bond (20+ Y) index; inception 2009-04-16; very long duration at 3x, so a rate rise costs about three times a long Treasury fund; exposure method not shown by the aggregator; no notice of closure, merger or reverse split on the page |
+| BIL | LOGVOL's T-bill leg | 0.1352% gross | US$52.51B on 2026-12-08 | SPDR's BIL page, read 2026-12-10 (study portfolio/002) | tracks the Bloomberg 1-3 Month U.S. Treasury Bill Index; no notice of closure |
+
 ## Caveats
 
 - **Simulated history.** Before 2010-2011 every slice leg and, before 2022-2023, both core funds are simulations (portfolio/002's and the source studies' splices). SQQQ and TMF in the Aroon rule are the store's leveraged modifiers on QQQSIM and TLTSIM, not the real funds, even on REAL.
@@ -137,7 +149,7 @@ The account as held from 2026-12-15: 55% GDE / 45% RSST and LOGVOL at 30%, decid
 - **The post hoc pairwise P's** (Aroon against LOGVOL and the others) are not registered; they describe the tie and do not change the decision.
 - **The tax engine** keeps one average cost per side, where the Brazilian rule has one per asset in the account; this changes the year a gain is realized, not its total (portfolio/002).
 - **Execution (addendum 2).** The next open won the registered comparison on a window where it was already known to lead; on 2011-2026 the open and the close cannot be told apart. 15:30 is measured only from 2016, through QQQ as the Nasdaq-100 proxy, and the open's cost assumes a spread near 20 bps.
-- **No fund here is recommended.** GDE, RSST, TQQQ, UPRO, TMF, SQQQ, PSQ, ZROZ, BIL and IEF are historical series; no due diligence was read for this study.
+- **Tickers other than the five funds above.** UPRO, SQQQ, PSQ, ZROZ and IEF (the other candidates' legs) appear only as history; none is recommended or kept, and no due diligence was done for them.
 
 ## Reproduce
 
