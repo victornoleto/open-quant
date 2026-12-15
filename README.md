@@ -75,6 +75,10 @@ requests against snapshots of the library's own results, plus property tests and
 [tools/docs/testing.md](tools/docs/testing.md). It needs the market database. `scripts/check_english.sh` keeps
 versioned text in English.
 
+## Contributing
+
+Bug reports, rules to test and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 MIT
