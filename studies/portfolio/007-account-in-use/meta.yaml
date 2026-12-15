@@ -1,0 +1,136 @@
+slug: portfolio/007-account-in-use
+kind: study
+registered: 2026-12-15          # written and committed before any run of this study's code; no curve, weight or statistic of this study was read
+question: >
+  The account in use from 2026-12-15 (portfolio/006, addendum 1 to 3): 70% in a return-stacked core (55% GDE / 45% RSST) and 30% in LOGVOL (study trend-sleeve/014's Adaptive Trend
+  with the volatility on log returns, frozen). It was chosen in a shoot-out of slices and was never measured on its own. This study measures it in full, with no tuning: its
+  performance after tax against the core alone, SPY, QQQ, 60/40 and the shadows at 30% (M4UX, ADAPTIVE, AROON); rolling windows of 5, 10, 15 and 20 years with a fresh account per
+  monthly start; a stationary bootstrap with the same paths for every account at 10, 20 and 30 years, with the slice's edge at 100%, 50% and 0%; the rebalancing rule (whether the
+  monthly contribution should rebalance every bucket or only the 70/30 sides); and robustness to cost, delay, tax, entry date and crashes.
+hypotheses:
+  H1: "On LONG the account's after-tax CAGR is above the core alone and above SPY at paired P >= 0.95 each, and its maximum drawdown is no deeper than -55%."
+  H2: "In the 10-year rolling windows (fresh account per monthly start) the account's CAGR is above the core alone in >= 90% of the windows and above SPY in >= 90%."
+  H3: >
+    In the 20-year bootstrap, with the slice's full historical edge, P(account max DD deeper than -55%) <= 5% and P(account final above the core alone) >= 80%; with no edge
+    P(account final above the core alone) <= 50%.
+  H4: "No rebalancing configuration beats the current rule (d5) under the choice rule: the current rule stays."
+  H5: "f (d5, contribution by bucket shortfall) and g (contribution by side shortfall only) differ by less than 0.30 points of after-tax CAGR on LONG."
+  H6: "a NEVER: the slice's share of the account goes above 60% at some session of LONG and its LONG max DD is at least 5 points deeper than the current rule's."
+  H7: "The account's after-tax CAGR stays above the core alone's at cost x3, at D+2, at a 22.5% tax and from every entry date (LONG)."
+  H8: "The account's daily excess over the core alone (REAL, before tax) fails the deflated Sharpe at the family's n (p > 0.05)."
+family: core-sleeve-rebalancing
+n_trials: 7
+n_trials_note: >
+  7 = the rebalancing configurations a, b, c, d5 (= f, the current rule), d10, e and g, each an account judged by the choice rule. The account itself (LOGVOL at 30%) and the
+  shadows (M4UX, ADAPTIVE, AROON at 30%) were counted in family leveraged-sleeve-signal by study portfolio/006 and are not counted again. Not trials: the windows, the era, the
+  benchmarks, the rolling windows, the bootstrap paths and horizons, the edge scenarios, costs, delay, tax, entry dates, crashes, the proxy check and the integrity runs.
+power:
+  p_pass_required_gates: 0.534
+  expected_sharpe: 0.8
+  note: "oq_tools.validation.power.p_pass(years=38.8, sharpe=0.8, trials=7): table cell 20 years, Sharpe 0.8, n 20"
+account:                        # portfolio/006's account with LOGVOL at 30%, unchanged
+  core: {GDE: 0.55, RSST: 0.45}
+  slice: LOGVOL
+  target: 0.30
+  transfer: band
+  band: 0.05
+  contrib: 1000
+  contrib_mode: shortfall
+  core_band: null
+  cost: 0.0005
+  min_change: 0.05
+  tax_rate: 0.15
+  initial: 10000
+  tool: oq_tools.tactical.core_sleeve.simulate_account
+  execution:
+    LONG: "D+1 close (delay 1, exec close), as portfolio/006: the long panel has no opens"
+    REAL: "decided at the close, traded at the next open (portfolio/006 addendum 2 D1_OPEN, its `real_opens`)"
+    INTRA: "as REAL"
+  sources: "portfolio/006's `World` and `run` (002's `load()`: return-stacking/000's `build_funds(rsst='long')`), loaded by importlib, never copied"
+windows:
+  LONG: {from: 1988-01-04, to: 2026-11-06, decides: true}
+  REAL: {from: 2011-02-23, to: 2026-11-06}
+  INTRA: {from: 2016-01-04, to: 2026-11-06}
+  ERA: {from: 1968-04-02, to: 1987-12-31, decides: false,
+        note: "descriptive only: core = GDESIM less 0.20% a year (55%) + portfolio/005's STACK_GFP_XEQ_C2 less 0.99% a year (45%; C3 as the floor sensitivity); slice = LOGVOL on the S&P 500 into UPRO (portfolio/006 addendum 3). Another rule on another index."}
+proxy_gate:                     # a stop rule: any bar failing stops the study before the main run and the owner is asked
+  proxy: "return-stacking/000 `rsst_before(px, 'kmlm')`: static-leverage/002's SPY + KMLMSIM - cash less 0.99% a year"
+  against: RSSTSIM
+  overlap: [1999-12-31, 2023-09-05]
+  bars: {monthly_corr_min: 0.80, abs_cagr_diff_max: 0.03, abs_mdd_diff_max: 0.15}
+  reported: "annualized monthly tracking error (no veto)"
+benchmarks:                     # same contribution, tax and cost as the account
+  CORE: "the account at target 0"
+  SPY: "T:SPY held (core = {T:SPY: 1})"
+  QQQ: "T:QQQ held"
+  "60/40": "T:SPY 60 / T:IEF 40, core_band 1e-6 (monthly rebalance)"
+  shadows: {M4UX: 0.30, ADAPTIVE: 0.30, AROON: 0.30}
+rebalancing:                    # the 7 counted configurations; LONG and REAL, the account otherwise unchanged
+  a_NEVER: {transfer: never, contrib_mode: fixed}
+  b_ANNUAL: {transfer: annual, contrib_mode: shortfall}
+  c_MONTHLY: {transfer: monthly, contrib_mode: shortfall}
+  d5_BAND5: {transfer: band, band: 0.05, contrib_mode: shortfall, note: "= f, the current rule: the bucket shortfall pulls 70/30 and 55/45 with no sale"}
+  d10_BAND10: {transfer: band, band: 0.10, contrib_mode: shortfall}
+  e_DIRECTED: {transfer: never, contrib_mode: side}
+  g_SIDE: {transfer: band, band: 0.05, contrib_mode: side, note: "contribution split only between the sides; the core part bought at 55/45; the core never sold"}
+  report: [cagr_after_tax, irr, max_dd, tax_paid, turnover, transfers_year, share_min, share_max]
+  tools_added: "transfer='monthly' and contrib_mode='side' in simulate_account (the existing options unchanged)"
+choice_rule:                    # frozen
+  admissible_if: "max DD on LONG and on REAL no deeper than the current rule's (d5) minus 3 points"
+  winner: "the admissible configuration with the highest after-tax CAGR on LONG, only if it beats d5 at paired P >= 0.95 on LONG; otherwise d5 stays"
+  test: "portfolio/006's `p_over`: paired stationary bootstrap of the monthly log-return difference of the after-tax unit curves, 5,000 paths, mean block 12 months, seed 0"
+  thresholds: {dd_slack: 0.03, p_min: 0.95}
+  current: d5_BAND5
+rolling:
+  years: [5, 10, 15, 20]
+  starts: "first session of each month of LONG whose window ends by LONG's end"
+  account: "a fresh account per window: 10,000 USD + 1,000 USD a month, the 15% tax, liquidated at the window's end"
+  accounts: [ACCOUNT, CORE, SPY, QQQ, "60/40", M4UX, ADAPTIVE, AROON]
+  read: "per length: distribution (5/25/50/75/95th) of after-tax CAGR and max DD, % of windows above each benchmark"
+  caveat: "the windows overlap: far fewer independent cases than windows"
+monte_carlo:
+  tool: oq_tools.tactical.core_sleeve.joint_bootstrap
+  rows: "LONG sessions common to every series: the core alone (target 0) after tax, each slice alone (target 1, no contribution) after tax, and SPY, QQQ and 60/40 alone after tax; the same rows and seed for every call, so path i is the same days for every account"
+  benchmarks: "a benchmark alone is `shares=(1.0,)` with that benchmark as the sleeve"
+  paths: 5000
+  years: [10, 20, 30]
+  block: 63
+  band: 0.05
+  initial: 10000
+  contrib: 1000
+  every: 21
+  seed: 0
+  edge: {scenarios: [1.0, 0.5, 0.0], how: "shift = (1 - edge) x mean daily (LOGVOL alone - core alone), portfolio/002's `edge_shifts`"}
+  read: [p_dd_below_-0.55, p_beats_core, p_beats_spy, final_percentiles_5_25_50_75_95, irr_percentiles_5_25_50_75_95]
+  caveat: "transfers inside the bootstrap pay no tax (the tool takes each side's returns already after tax)"
+robustness:
+  costs: [2, 3]
+  delay: 2
+  tax: [0.0, 0.225]
+  entry_dates: [2000-01-03, 2003-01-02, 2008-01-02, 2011-02-23, 2015-01-02]
+  crashes: {"1987": [1987-08-25, 1987-12-04], "2000-02": [2000-03-24, 2002-10-09], "2008": [2007-10-09, 2009-03-09], "2020": [2020-02-19, 2020-03-23], "2022": [2021-11-19, 2022-12-28]}
+  crashes_note: "1987 only on ERA; the others on LONG"
+metrics: "portfolio/002's `stats` (IRR, CAGR, Sharpe, max DD, worst year, tax) + oq_tools.core.backtest.stats on the unit curve (Sortino, Ulcer) + time underwater (longest spell and share of sessions under the prior peak)"
+validation:
+  pbo: {blocks: 16, columns: "the 7 rebalancing configurations' daily unit returns on REAL, before tax"}
+  gates_on: "the account's daily excess over the core alone, REAL, before tax; rerun(m) reruns both at cost x m"
+  dsr: {family: leveraged-sleeve-signal, ledger_rows: 91}
+  walk_forward: {}
+  bootstrap: {}
+  cost_stress: {}
+  oos_block: {}
+  forward_stress: {}
+  dsr_rebalancing: "the choice-rule winner's (d5 if none) excess over d5 at n = 7, descriptive"
+seed: 0
+integrity:
+  I1_LOGVOL_is_006: {tolerance: 1.0e-9, how: "LOGVOL|0.3 at D+1 close equals portfolio/006 results/summary.json LONG and REAL rows (cagr, max_dd)"}
+  I2_open_is_006_addendum2: {tolerance: 1.0e-9, how: "REAL at D1 open equals portfolio/006 results/execution.json D1_OPEN (cagr, max_dd)"}
+  I3_core_drift: {tolerance: 1.0e-12, how: "target 0, no cost, tax or contribution: the account equals 55/45 GDE/RSST bought and held"}
+  I4_tool_unchanged: "every existing test of oq_tools.tactical.core_sleeve passes with the new options"
+datasets:
+  source: "oq_data.store through each source study's loaders; nothing is synced and nothing is written to the database; no external API"
+origin_post: null
+origin_studies: [portfolio/002-core-plus-m4ux, portfolio/005-final-portfolio-1968-mf-proxy, portfolio/006-tactical-sleeve-shootout, trend-sleeve/014-adaptive-trend, return-stacking/000-return-stacked-core, static-leverage/002-beat-spy-static-stacks]
+out_of_scope:
+  - "re-tuning LOGVOL, the 30% target or the 55/45 core"
+  - "any slice other than LOGVOL as the account's slice (the shadows are references)"

@@ -89,3 +89,4 @@ date,family,study,n_configs,source
 2026-12-14,leveraged-sleeve-signal,trend-sleeve/014-adaptive-trend,751,meta.yaml
 2026-12-14,leveraged-sleeve-signal,trend-sleeve/014-adaptive-trend addendum (LOGVOL),1,addendum.yaml
 2026-12-14,leveraged-sleeve-signal,portfolio/006-tactical-sleeve-shootout,14,meta.yaml
+2026-12-15,core-sleeve-rebalancing,portfolio/007-account-in-use,7,meta.yaml
