@@ -243,6 +243,34 @@ def test_the_annual_transfer_does_nothing_when_the_share_is_at_the_target():
     assert r.transfers.empty
 
 
+def test_the_monthly_transfer_fires_on_the_first_session_of_each_month():
+    idx = pd.bdate_range("2021-11-01", "2022-01-31")
+    c = dated(idx, A=100.0, B=np.where(idx < "2021-11-15", 100.0, 200.0))
+    r = account({"A": 1}, weights(idx, B=1.0), c, target=0.3, transfer="monthly").net
+    # 2021-11-01 is a first of month but the first session (no month change); January is already at the target
+    assert r.transfers.date.tolist() == [pd.Timestamp("2021-12-01")]
+    assert r.share.loc["2021-11-30"] == pytest.approx(6000 / 13000)
+    assert r.share.loc["2021-12-01"] == pytest.approx(0.3, abs=1e-12)
+
+
+def test_a_side_contribution_buys_the_core_at_its_weights():
+    idx = pd.bdate_range("2021-01-04", "2021-03-31")
+    up = np.where(idx < "2021-01-11", 100.0, 200.0)
+    c = dated(idx, A=up, C=100.0, B=up)
+    r = account({"A": 0.5, "C": 0.5}, weights(idx, B=1.0), c, target=0.3, transfer="never", contrib=1000,
+                contrib_mode="side").net
+    feb = r.ledger[r.ledger.date == "2021-02-01"]
+    # 7,000 A / 3,500 C / 6,000 B + 1,000: the sleeve is over 30%, so all 1,000 go to the core at 50/50, not to the short C
+    assert dict(zip(feb.ticker, feb.qty)) == {"A": pytest.approx(2.5), "C": pytest.approx(5)}
+
+
+def test_a_side_contribution_splits_by_the_shortfall_of_the_two_sides():
+    idx, c = _contrib_prices(50.0)
+    r = account({"A": 1}, weights(idx, B=1.0), c, target=0.3, transfer="never", contrib=1000, contrib_mode="side").net
+    mar = r.ledger[r.ledger.date == "2021-03-01"]  # as the bucket shortfall with one core ticker: 650 / 350
+    assert dict(zip(mar.book, mar.qty)) == {"sleeve": pytest.approx(13), "core": pytest.approx(3.5)}
+
+
 def test_a_sleeve_below_the_target_is_topped_up_from_the_core():
     idx = pd.bdate_range("2021-03-01", periods=10)
     c = dated(idx, A=100.0, B=np.where(idx < "2021-03-05", 100.0, 50.0))
@@ -426,7 +454,7 @@ def _ok():
 @pytest.mark.parametrize("kw, msg", [
     ({"target": 1.5}, "target must be in"),
     ({"target": -0.1}, "target must be in"),
-    ({"transfer": "monthly"}, "transfer must be one of"),
+    ({"transfer": "weekly"}, "transfer must be one of"),
     ({"contrib_mode": "x"}, "contrib_mode must be one of"),
     ({"exec": "open"}, "exec must be one of"),
     ({"band": 0}, "band must be > 0"),

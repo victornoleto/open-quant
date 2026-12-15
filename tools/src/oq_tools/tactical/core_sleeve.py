@@ -18,11 +18,14 @@ The day, in this order (session `i`, the sleeve orders as in `simulate(..., reba
    value after the money comes in: the sleeve gets `contrib × short(sleeve) / Σ short`, the core the rest, shared among its
    tickers by their own shortfall. The report of that study says "the side furthest below target"; the code that made its
    numbers splits by shortfall, and so does this. `"fixed"`: `target` to the sleeve and the rest to the core at its weights.
+   `"side"`: split between the two sides by their shortfall only, the core's part bought at the core's weights (it does
+   not steer the core's own mix);
    Inside the sleeve the money buys the positions of the day in proportion, and what was idle stays in cash;
 5. first session of a month and `core_band`: if some core weight is more than `core_band` away from its own, the core
    rebalances to its weights (it sells, so it realizes and pays tax);
 6. between the sides, at the close, when `0 < target < 1`: `transfer="band"` moves the sleeve back to `target` when its
-   share of the account is more than `band` away from it; `"annual"` does it on the first session of every year;
+   share of the account is more than `band` away from it; `"annual"` does it on the first session of every year and
+   `"monthly"` on the first session of every month;
    `"never"` leaves each side alone. The side that is over is sold pro rata (that realizes gain) and the other is bought
    in the proportion it already holds.
 
@@ -60,8 +63,8 @@ from oq_tools.core.backtest import TRADING_DAYS, xirr
 from oq_tools.core.sim import EXECUTIONS, Book, _prepare
 from oq_tools.validation.bootstrap import stationary_indices
 
-TRANSFERS = ("never", "band", "annual")
-CONTRIBS = ("shortfall", "fixed")
+TRANSFERS = ("never", "band", "annual", "monthly")
+CONTRIBS = ("shortfall", "fixed", "side")
 
 
 @dataclass
@@ -134,12 +137,14 @@ def _take_out(book: Book, day: int, amount: float, px: np.ndarray) -> float:
     return out
 
 
-def _shortfall(core: Book, sleeve: Book, wc: np.ndarray, target: float, contrib: float, px: np.ndarray):
-    """The part of `contrib` for the sleeve, and the weights of the part for the core."""
+def _shortfall(core: Book, sleeve: Book, wc: np.ndarray, target: float, contrib: float, px: np.ndarray,
+               by_side: bool = False):
+    """The part of `contrib` for the sleeve, and the weights of the part for the core. `by_side` measures the core's
+    shortfall as one bucket (its total against `1 - target`), not ticker by ticker."""
     cv = core.sh * px
     tot = _value(sleeve, px) + cv.sum() + contrib
     d_sleeve = max(0.0, target * tot - _value(sleeve, px))
-    d_core = np.maximum(0.0, (1 - target) * wc * tot - cv)
+    d_core = np.maximum(0.0, (1 - target) * (wc if not by_side else 1.0) * tot - (cv if not by_side else cv.sum()))
     to_sleeve = contrib * d_sleeve / (d_sleeve + d_core.sum())
     to_core = contrib - to_sleeve
     need = np.maximum(0.0, wc * (cv.sum() + to_core) - cv)
@@ -196,6 +201,9 @@ def _account(W: np.ndarray, O: np.ndarray, C: np.ndarray, idx: pd.DatetimeIndex,
         if new_month and contrib > 0:
             if contrib_mode == "shortfall":
                 to_sleeve, to_core, core_weights = _shortfall(core, sleeve, wc, target, contrib, px)
+            elif contrib_mode == "side":
+                to_sleeve, to_core, _ = _shortfall(core, sleeve, wc, target, contrib, px, by_side=True)
+                core_weights = wc
             else:
                 to_sleeve, to_core, core_weights = contrib * target, contrib * (1 - target), wc
             _put_in(sleeve, i, to_sleeve, px)
@@ -208,7 +216,8 @@ def _account(W: np.ndarray, O: np.ndarray, C: np.ndarray, idx: pd.DatetimeIndex,
         if i > 0 and 0 < target < 1 and transfer != "never":
             sv, kv = _value(sleeve, px), _value(core, px)
             share = sv / (sv + kv)
-            fire = abs(share - target) > band if transfer == "band" else new_year and abs(share - target) > 1e-9
+            period = {"annual": new_year, "monthly": new_month}.get(transfer, False)
+            fire = abs(share - target) > band if transfer == "band" else period and abs(share - target) > 1e-9
             if fire:
                 x = sv - target * (sv + kv)
                 if x > 0:
