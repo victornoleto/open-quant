@@ -2,7 +2,7 @@
 title: "Do you really need that much return? Contributions against returns on real history, with 2x, 3x, small-cap value, QQQ and NTSX+GDE"
 slug: static-leverage/006-contributions-vs-returns
 date: 2026-12-11
-status: draft
+status: published
 language: en
 origin_post:
   url: https://www.reddit.com/r/ETFs/comments/1c7f18k/do_you_really_need_all_this_profitability/

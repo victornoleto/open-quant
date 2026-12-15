@@ -39,7 +39,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### savings-rate
 
-- [static-leverage/006 · Do you really need that much return? Contributions against returns on real history, with 2x, 3x, small-cap value, QQQ and NTSX+GDE](static-leverage/006-contributions-vs-returns/REPORT.md) — draft
+- [static-leverage/006 · Do you really need that much return? Contributions against returns on real history, with 2x, 3x, small-cap value, QQQ and NTSX+GDE](static-leverage/006-contributions-vs-returns/REPORT.md) — published
 
 ## return-stacking
 
