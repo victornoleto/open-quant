@@ -1,5 +1,5 @@
 ---
-title: "Adaptive Trend (TQQQ, TMF, volatility sizing) replicates, keeps its edge when every setting moves by 25%, and is the first rule of the series to pass the frozen swap rule: +3.5 points a year over the base slice at P 1.00 with a drawdown 1.9 points shallower. The pass depends on TMF, and the rule cannot be told apart from TAT-NDXDIP-MACRO"
+title: "Adaptive Trend (TQQQ, TMF, volatility sizing) replicates, keeps its edge when every setting moves by 25%, and is the first rule of the series to pass the frozen swap rule at its registered fill: +3.5 points a year over the base slice at P 1.00 with a drawdown 1.9 points shallower. The pass depends on TMF, and the rule cannot be told apart from TAT-NDXDIP-MACRO"
 slug: trend-sleeve/014-adaptive-trend
 date: 2026-12-14
 status: draft
@@ -14,7 +14,7 @@ topics: [trend, dip-buy, volatility-sizing, tqqq, tmf, replication, ablation, ov
 related: [trend-sleeve/004-sleeve-signal-upgrades, trend-sleeve/007-tqqq-dipbuy-shield, trend-sleeve/012-public-rules-vs-sleeve, portfolio/000-return-stacking-final-portfolio]
 ---
 
-# Adaptive Trend (TQQQ, TMF, volatility sizing) replicates, keeps its edge when every setting moves by 25%, and is the first rule of the series to pass the frozen swap rule: +3.5 points a year over the base slice at P 1.00 with a drawdown 1.9 points shallower. The pass depends on TMF, and the rule cannot be told apart from TAT-NDXDIP-MACRO
+# Adaptive Trend (TQQQ, TMF, volatility sizing) replicates, keeps its edge when every setting moves by 25%, and is the first rule of the series to pass the frozen swap rule at its registered fill: +3.5 points a year over the base slice at P 1.00 with a drawdown 1.9 points shallower. The pass depends on TMF, and the rule cannot be told apart from TAT-NDXDIP-MACRO
 
 **TL;DR**
 

@@ -94,7 +94,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 ### trend
 
-- [trend-sleeve/014 · Adaptive Trend (TQQQ, TMF, volatility sizing) replicates, keeps its edge when every setting moves by 25%, and is the first rule of the series to pass the frozen swap rule: +3.5 points a year over the base slice at P 1.00 with a drawdown 1.9 points shallower. The pass depends on TMF, and the rule cannot be told apart from TAT-NDXDIP-MACRO](trend-sleeve/014-adaptive-trend/REPORT.md) — draft
+- [trend-sleeve/014 · Adaptive Trend (TQQQ, TMF, volatility sizing) replicates, keeps its edge when every setting moves by 25%, and is the first rule of the series to pass the frozen swap rule at its registered fill: +3.5 points a year over the base slice at P 1.00 with a drawdown 1.9 points shallower. The pass depends on TMF, and the rule cannot be told apart from TAT-NDXDIP-MACRO](trend-sleeve/014-adaptive-trend/REPORT.md) — draft
 
 ## composer
 
