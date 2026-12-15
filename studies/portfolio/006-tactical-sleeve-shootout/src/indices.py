@@ -1,6 +1,6 @@
 """Study portfolio/006, addendum 3 (`addendum3.yaml`): the seven rules on the Nasdaq-100 and on the S&P 500, each beside the index held and its 3x fund held.
 
-`uv run python studies/portfolio/006-tactical-sleeve-shootout/src/indices.py` writes results/indices.json, results/indices.md and assets/fig04 to fig07; `--tables` rewrites the
+`uv run python studies/portfolio/006-tactical-sleeve-shootout/src/indices.py` writes results/indices.json, results/indices.md and assets/fig04 to fig08; `--tables` rewrites the
 table from the JSON with no run. The rules, the prices and the account are run.py's (loaded, not copied). Nothing here writes to the database.
 """
 
@@ -11,6 +11,7 @@ import sys
 import time
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -97,23 +98,49 @@ def tables(s: dict) -> str:
     return "\n".join(out)
 
 
+def end_labels(fig, eq: pd.DataFrame, gap: float = 0.045) -> None:
+    """Each line's name at its right end instead of a legend, in the line's color, pushed apart by at least `gap` of the log axis (reading must not depend on color)."""
+    y = np.log10(eq.iloc[-1]).sort_values()
+    step = gap * (np.log10(eq.max().max()) - np.log10(eq.min().min()))
+    at = y.to_numpy().copy()
+    for i in range(1, len(at)):
+        at[i] = max(at[i], at[i - 1] + step)
+    color = {t.name: t.line.color for t in fig.data}
+    for name, v in zip(y.index, at):
+        fig.add_annotation(x=1.005, xref="paper", xanchor="left", y=float(v), yref="y", text=name, font=dict(color=color[name], size=13))
+    fig.update_layout(showlegend=False, margin=dict(r=230, t=96))
+
+
+def risk_chart(pts: pd.DataFrame, title: str, subtitle: str, path: Path) -> None:
+    fig = charts.scatter(pts, x="dd", y="cagr", label="rule", color="kind" if "kind" in pts else None, title=title, subtitle=subtitle,
+                         x_title="maximum drawdown", y_title="return a year, after tax")
+    pad = 0.14 * (pts["dd"].max() - pts["dd"].min())
+    fig.update_xaxes(tickformat=".0%", range=[pts["dd"].min() - pad, pts["dd"].max() + pad])
+    fig.update_yaxes(tickformat=".0%")
+    charts.save(fig, path)
+
+
 def figures(s: dict, units: dict) -> None:
     for (b, title), n in zip((("NDX", "Nasdaq-100"), ("SPX", "S&P 500")), (4, 6)):
         idx = INDEX[b]
         order = [k for k in ("LOGVOL", "AROON", "SMA200", "TAT", "MED44", "M4UX", "TQQQ", "UPRO") if k in units[b]]      # ADAPTIVE overlaps LOGVOL: table only
         eq = pd.DataFrame({NAMES[k]: units[b][k] for k in (*order, idx)})
         start = s["blocks"][b]["window"][0][:4]
-        sub = "100% in each rule, after a 15% tax on realized gains, 5 bps a side, traded one session after the signal, log scale. Simulated before the funds existed"
-        fig = charts.line(eq, title=f"{title}: growth of $1 since {start}", subtitle=sub, log=True, benchmark=NAMES[idx], dashes=True)
+        fig = charts.line(eq, title=f"{title}: growth of $1 since {start}", log=True, benchmark=NAMES[idx],
+                          subtitle="100% in each rule, after a 15% tax on realized gains, 5 bps a side, traded one session after the signal, log scale. Simulated before the funds existed")
+        fig.update_yaxes(tickvals=[10.0 ** k for k in range(-1, 7)], ticktext=["$0.1", "$1", "$10", "$100", "$1k", "$10k", "$100k", "$1M"])
+        end_labels(fig, eq)
         charts.save(fig, R.ASSETS / f"fig{n:02d}-{b.lower()}-growth.png")
         rows = s["blocks"][b]["rows"]
         pts = pd.DataFrame([{"rule": NAMES[k], "dd": r["mdd"], "cagr": r["cagr"], "kind": "held" if k in (idx, "TQQQ", "UPRO") else "timing rule"}
                             for k, r in rows.items() if k != "ADAPTIVE"])
-        fig = charts.scatter(pts, x="dd", y="cagr", label="rule", color="kind", title=f"{title}: return against the worst drawdown since {start}",
-                             subtitle="Up and to the right is better. Same runs as the growth chart", x_title="maximum drawdown", y_title="return a year, after tax")
-        fig.update_xaxes(tickformat=".0%")
-        fig.update_yaxes(tickformat=".0%")
-        charts.save(fig, R.ASSETS / f"fig{n + 1:02d}-{b.lower()}-risk.png")
+        risk_chart(pts, f"{title}: return against the worst drawdown since {start}", "Up and to the right is better. Same runs as the growth chart",
+                   R.ASSETS / f"fig{n + 1:02d}-{b.lower()}-risk.png")
+    acc = json.loads((R.RESULTS / "summary.json").read_text())["objective"]["rows"]
+    label = {"BASE": NAMES["SMA200"]}
+    pts = pd.DataFrame([{"rule": label.get(c, NAMES.get(c)), "dd": acc[f"{c}|0.3"]["mdd_long"], "cagr": acc[f"{c}|0.3"]["cagr_long"]} for c in R.CANDS])
+    risk_chart(pts, "The same portfolio with each rule as its 30% slice, 1988-2026", "70% in a 55 GDE / 45 RSST core, after tax. Up and to the right is better",
+               R.ASSETS / "fig08-account-risk.png")
 
 
 def main() -> None:

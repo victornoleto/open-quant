@@ -67,6 +67,8 @@ After the single 15% tax, 5 bps a side, D+1 close; gap and P against the M4UX at
 | LOGVOL 30% | 23.2% | -37.4% | 0.85 | -17.5% | 26.3% | -32.3% | +4.72 | 1.000 | yes |
 | MED44 30% | 22.2% | -47.6% | 0.77 | -33.3% | 27.0% | -42.7% | +3.64 | 0.991 | yes |
 
+![Return against drawdown of the 30% accounts](assets/fig08-account-risk.png)
+
 The objective is decided by a CAGR ranking among the admissible pairs, and the top three are within 0.4 points. Measured with the same paired bootstrap (not registered, descriptive), AROON 30% over LOGVOL 30% has P 0.53 on LONG and 0.30 on REAL; over ADAPTIVE 30%, 0.60 and 0.33. The data cannot tell them apart in return; they differ in risk.
 
 ![CAGR against maximum drawdown](assets/fig03-cagr-vs-drawdown.png)
@@ -107,6 +109,53 @@ At 4x and 6x the cost (20 and 30 bps a side; the multiplier also hits the core's
 - **The edge of the open is not established.** The rule decides on INTRA, and the slice-alone run of study trend-sleeve/014 had already shown that the open led there (`seen_before`). Over 2011-2026 the open's lead shrinks to 0.45 points at P 0.70. On the slice alone, year by year (`slice_by_year` in `results/execution.json`), the open trailed the next close in 4 of the 5 years from 2011 to 2015 and led in 7 of the 10 from 2016 to 2025. In the point estimates the open is not worse on REAL by any reading (CAGR, drawdown, worst year), provided the opening spread stays below about 20 bps a side (at 20 bps it is 26.30% against 26.33%).
 - **The 15:30 comparison rests on a few years.** On the slice alone the same-close bound ends 2025 53% richer than the 15:30 decision, while 2020 and 2026 go the other way (0.90 and 0.85) and most other years are within 2%. The gap is a few volatile stretches, not a steady cost.
 - **In practice:** decide on the close of t, trade at the open of t+1 with limit orders near the opening price, not market orders into the opening auction. The simulation fills exactly at the open; limit orders were not tested and carry a risk of not filling. This is the execution of the forward record from 2026-12-15.
+
+## The rules on each index (addendum 3)
+
+`addendum3.yaml` (commit 8a4b21a, registered before its run) puts the seven rules on the Nasdaq-100 and on the S&P 500, each beside the index held and its 3x fund held, under the slice-alone account (100% in the rule, 5 bps, D+1 close, the 15% tax). It is descriptive: the settings are the frozen ones, nothing is selected and the account does not change. SMA200 on the Nasdaq is QQQ's own average into TQQQ; BASE elsewhere in this report is the S&P version. The M4UX has no S&P version. A hold never realizes a gain, so "sold at the end" charges it the tax it postponed. Numbers: `results/indices.md`.
+
+### Nasdaq-100, 1987-01-02 to 2026-11-06
+
+| rule | CAGR | CAGR sold at the end | max DD | Sharpe | worst year | 10-year windows above QQQ | 2011-2026: CAGR / max DD |
+|---|---|---|---|---|---|---|---|
+| LOGVOL | 40.2% | 39.9% | -55.6% | 0.87 | -35.6% | 100% | 46.6% / -50.4% |
+| ADAPTIVE | 40.1% | 39.8% | -55.6% | 0.87 | -36.2% | 100% | 45.8% / -50.4% |
+| MED44 | 34.3% | 34.0% | -63.1% | 0.77 | -52.2% | 100% | 47.2% / -61.6% |
+| TAT | 33.0% | 32.7% | -83.8% | 0.74 | -49.0% | 100% | 38.3% / -59.7% |
+| AROON | 31.0% | 30.7% | -89.8% | 0.70 | -65.1% | 99% | 39.8% / -67.3% |
+| M4UX | 22.9% | 22.8% | -76.4% | 0.64 | -41.6% | 99% | 30.6% / -39.8% |
+| SMA200 | 18.0% | 17.9% | -85.0% | 0.53 | -53.7% | 79% | 24.5% / -63.3% |
+| **QQQ held** | 14.5% | 14.1% | -83.0% | 0.54 | -41.7% | n/a | 17.9% / -35.1% |
+| TQQQ held | 12.1% | 11.7% | -100.0% | 0.50 | -91.8% | 58% | 36.4% / -81.7% |
+
+![Growth of one dollar on the Nasdaq-100](assets/fig04-ndx-growth.png)
+
+![Return against drawdown on the Nasdaq-100](assets/fig05-ndx-risk.png)
+
+- **Every rule beat QQQ, and TQQQ held did not** (12.1% against 14.5%, with a drawdown of practically everything in 2000-09).
+- **The drawdown is what separates them.** ADAPTIVE, LOGVOL, MED44 and the M4UX fell less than QQQ's -83.0%; TAT, the SMA200 and Aroon fell as much or more.
+- **From 2011 the bar is higher:** TQQQ held made 36.4%, above the SMA200 and the M4UX.
+
+### S&P 500, 1962-01-02 to 2026-11-06
+
+| rule | CAGR | CAGR sold at the end | max DD | Sharpe | worst year | 10-year windows above SPY | 1987-2026: CAGR / max DD | 2011-2026: CAGR / max DD |
+|---|---|---|---|---|---|---|---|---|
+| LOGVOL | 17.1% | 17.0% | -65.4% | 0.49 | -47.6% | 78% | 23.7% / -65.4% | 27.9% / -58.2% |
+| ADAPTIVE | 17.1% | 16.9% | -65.4% | 0.49 | -48.0% | 78% | 23.8% / -65.4% | 27.6% / -58.5% |
+| TAT | 15.6% | 15.5% | -82.0% | 0.46 | -46.0% | 62% | 20.7% / -82.0% | 25.0% / -61.2% |
+| SMA200 | 13.9% | 13.8% | -79.9% | 0.43 | -49.2% | 72% | 14.7% / -79.3% | 18.7% / -58.5% |
+| MED44 | 12.8% | 12.7% | -87.5% | 0.39 | -70.1% | 64% | 16.2% / -87.5% | 16.3% / -76.8% |
+| **SPY held** | 10.5% | 10.2% | -55.1% | 0.42 | -36.7% | n/a | 11.2% / -55.1% | 13.7% / -33.7% |
+| UPRO held | 8.3% | 8.1% | -98.5% | 0.33 | -86.0% | 36% | 12.0% / -98.5% | 27.1% / -76.8% |
+| AROON | 5.0% | 4.8% | -95.3% | 0.25 | -77.8% | 42% | 7.0% / -95.3% | 11.5% / -83.0% |
+
+![Growth of one dollar on the S&P 500](assets/fig06-spx-growth.png)
+
+![Return against drawdown on the S&P 500](assets/fig07-spx-risk.png)
+
+- **Five of the six rules beat SPY in return and none had a shallower drawdown.** The best Sharpe is 0.49 against SPY's 0.42.
+- **Aroon lost to SPY and to UPRO held.** Its settings come from the Nasdaq.
+- **The edge is smaller and less steady than on the Nasdaq:** the best rule was above SPY in 78% of the 10-year windows, against 100% above QQQ. The windows overlap, so they are far fewer independent cases than the count suggests.
 
 ## Robustness
 
@@ -158,6 +207,7 @@ The account held from 2026-12-15 (Decision) keeps GDE and RSST (the core) and LO
 ```sh
 systemd-run --user --scope uv run python studies/portfolio/006-tactical-sleeve-shootout/src/run.py   # about two minutes; figures need kaleido outside a pipe
 uv run python studies/portfolio/006-tactical-sleeve-shootout/src/execution.py   # addendum 2; needs study trend-sleeve/014's 30m bars of QQQ, TQQQ and TMF in the store
+systemd-run --user --scope uv run python studies/portfolio/006-tactical-sleeve-shootout/src/indices.py   # addendum 3, seconds
 uv run pytest -p no:cacheprovider studies/portfolio/006-tactical-sleeve-shootout/tests
 ```
 
