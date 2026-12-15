@@ -134,3 +134,8 @@ origin_studies: [portfolio/002-core-plus-m4ux, portfolio/005-final-portfolio-196
 out_of_scope:
   - "re-tuning LOGVOL, the 30% target or the 55/45 core"
   - "any slice other than LOGVOL as the account's slice (the shadows are references)"
+proxy_gate_outcome:             # appended 2026-12-15 after src/proxy.py ran, before any account of this study was simulated
+  result: "fails: monthly correlation 0.747 (bar 0.80); CAGR difference -0.9 points a year and max DD difference -6.7 points pass; tracking error 13.5% a year (results/proxy.json)"
+  decision: >
+    The owner, asked as the stop rule requires, keeps LONG from 1988 as the deciding window (as studies portfolio/002 and /006). The proxy errs on the conservative side over the
+    overlap (less return, a deeper drawdown). The failure is reported in the Caveats; the registered entry date 2000-01-03 shows the account on RSSTSIM only.
