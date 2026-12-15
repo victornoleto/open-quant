@@ -115,6 +115,7 @@ Generated from each REPORT.md frontmatter by `uv run python -m oq_tools.report.s
 
 - [portfolio/002 · A 30% M4UX sleeve lifts a 55 GDE / 45 RSST core from 14.7% to 21.6% IRR after tax (1988-2026; 17.2% to 22.7% on real ETFs) with a shallower worst year on the long panel, but with no sleeve edge it beats the core in only 42% of 10-year paths, and the acceptance bootstrap (62.6%) and the tax rule of selling GDE against RSST (+12.6% tax, bar 20%) do not pass](portfolio/002-core-plus-m4ux/REPORT.md) — published
 - [portfolio/006 · The tactical slice shoot-out: under a high-risk objective frozen before the run (the highest after-tax CAGR with the account's drawdown no deeper than -55% and P 0.95 over the M4UX), Aroon(180) at 30% wins by 0.1 point over Adaptive Trend on log volatility, a tie the data cannot separate, bought with a drawdown 7 points deeper](portfolio/006-tactical-sleeve-shootout/REPORT.md) — published
+- [portfolio/007 · The account in use measured in full: 55 GDE / 45 RSST plus LOGVOL at 30% makes 23.2% a year after tax from 1988 (core alone 15.0%, SPY 11.3%) with a -37.4% drawdown, beats the core in every 10-year window, and no rebalancing rule beats the one in use at P 0.95; it fails the deflated Sharpe, and with no slice edge it beats the core in only a third of 20-year paths](portfolio/007-account-in-use/REPORT.md) — published
 
 ### monte-carlo
 
