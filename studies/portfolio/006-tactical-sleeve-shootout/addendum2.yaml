@@ -1,0 +1,36 @@
+slug: portfolio/006-tactical-sleeve-shootout
+kind: addendum
+registered: 2026-12-14          # after the main run and addendum 1 (the owner's pick of LOGVOL at 30%), before any run below
+reason: >
+  Addendum 1 trades LOGVOL's slice at the close of t+1 (D1_CLOSE), the study's account convention. The owner asks whether the next open is better, and the validation of
+  study trend-sleeve/014 (its addendum2.yaml) measured on the slice alone that a decision at 15:30 traded at the same close (T1530_MOC) is a third option. This addendum runs the
+  owner's account (55% GDE / 45% RSST core, LOGVOL at 30%, meta.yaml `account`) at the three fills on the real-ETF window and fixes the execution before the forward record.
+n_trials: 0                     # the fills and costs are execution, not trials (meta.yaml n_trials_note); no TRIALS.csv row
+seen_before: >
+  Not blind. In this study: LOGVOL 30% at D1_CLOSE on REAL (26.33%, -32.3%) and at D2_CLOSE on LONG. In study trend-sleeve/014's addendum 2, the slice alone on the real TQQQ
+  (no tax, 10 bps): 2016-2026 D1_OPEN 55.99%, T1530_MOC 53.26%, D1_CLOSE 49.07%; 2010-2026 D1_OPEN 55.58%, D1_CLOSE 54.91%. The account at these fills was not run.
+candidate: {rule: LOGVOL, weight: 0.30}
+fills:
+  D1_CLOSE: "registered (meta.yaml account: delay 1, exec close): decided at the close of t, traded at the close of t+1"
+  D1_OPEN: "decided at the close of t, traded at the open of t+1 (simulate_account exec next_open, held delay 0)"
+  T1530_MOC: "decided at 15:30 ET of t (study trend-sleeve/014's `execution.machine_at` and `band_state_at`, ^NDX through QQQ's 30m bars, TMF's own state at 15:30), traded at the close of t (delay 0, exec close); before the first 30m session, the close decision"
+  SAME_CLOSE: "decided and traded at the close of t: not executable, an optimistic bound, labelled so"
+prices:
+  opens: >
+    The core keeps study portfolio/002's opens. LOGVOL's legs (T:TQQQ, T:TMF) carry their closes as opens in the main run; here, on the sessions where the real fund has a bar,
+    the open is the level x (open / close) of that day's yfinance bar (the adjusted scale of study trend-sleeve/014's `_legs`). T:CASH has no open (its close).
+windows:
+  REAL: {from: 2011-02-23, to: 2026-11-06, fills: [D1_CLOSE, D1_OPEN, SAME_CLOSE]}
+  INTRA: {from: 2016-01-04, to: 2026-11-06, fills: [D1_CLOSE, D1_OPEN, T1530_MOC, SAME_CLOSE], decides: true}
+costs:
+  base_bps: 5                   # meta.yaml account cost, every trade of the account
+  open_stress: [4, 6]           # D1_OPEN at 4x and 6x the cost (20 and 30 bps a side). Limit: the multiplier also applies to the core's trades (contributions, transfers, tax sales)
+read: "for each fill and window: after-tax CAGR of the unit curve, IRR, maximum drawdown, worst year, sleeve trades a year; paired P (meta.yaml `tests.bootstrap`) of each fill over D1_CLOSE"
+decision_rule: >
+  On INTRA, a fill replaces D1_CLOSE as the account's execution only if its after-tax CAGR is higher with a paired P of at least 0.95 over D1_CLOSE, and its maximum drawdown is
+  no more than 2 points deeper than D1_CLOSE's on INTRA and (where it runs) on REAL; among several, the highest CAGR. If none qualifies, the data do not separate the fills: the
+  report says so, and the owner picks among the fills that pass the drawdown clause as a practical choice, recorded as such. SAME_CLOSE never qualifies (not executable).
+hypotheses:
+  H9: "On INTRA, D1_OPEN's account beats D1_CLOSE's with paired P >= 0.95 (the slice alone led by 6.9 points a year there)."
+  H10: "On INTRA, T1530_MOC's account beats D1_CLOSE's with paired P >= 0.95."
+  H11: "On REAL, D1_OPEN at 6x cost still has a higher after-tax CAGR than D1_CLOSE at 1x."
