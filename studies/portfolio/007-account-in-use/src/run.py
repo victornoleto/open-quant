@@ -479,7 +479,8 @@ def figures(s: dict, art: dict) -> None:
     sub = "After the single 15% tax, 5 bps, 10k USD + 1k USD a month (time-weighted), LONG 1988-2026"
     charts.save(charts.line(eq, title="The account in use against the core, SPY, QQQ and 60/40", subtitle=sub + ", log scale", log=True, benchmark="SPY", dashes=True),
                 ASSETS / "fig01-equity-long.png")
-    charts.save(charts.line(eq / eq.cummax() - 1, title="Drawdown of the account and its benchmarks", subtitle=sub, percent=True, benchmark="SPY", dashes=True),
+    dd = eq[["ACCOUNT", "CORE", "SPY"]]
+    charts.save(charts.line(dd / dd.cummax() - 1, title="Drawdown of the account, the core alone and SPY", subtitle=sub, percent=True, benchmark="SPY", dashes=True),
                 ASSETS / "fig02-drawdown-long.png")
     rl = s["rolling"]
     bars = pd.DataFrame({n: [100 * rl[y]["cagr"][n]["p50"] for y in rl] for n in names}, index=[f"{y} y" for y in rl])
@@ -487,13 +488,14 @@ def figures(s: dict, art: dict) -> None:
                            y_title="median CAGR (%)", value_format="{:.1f}"),
                 ASSETS / "fig03-rolling-median.png")
     h = s["monte_carlo"]["horizons"]["20"]
-    pts = pd.DataFrame({k: [v["final"][q] for q in ("p5", "p25", "p50", "p75", "p95")] for k, v in h.items()}, index=["p5", "p25", "p50", "p75", "p95"]).T
-    charts.save(charts.bar(pts, title="Final wealth after 20 bootstrapped years, by percentile", subtitle="The same 5,000 paths for every account; 10k USD + 1k USD a month"),
-                ASSETS / "fig04-mc-final-20y.png")
+    pts = pd.DataFrame({k: [100 * v["irr"][q] for q in ("p5", "p50", "p95")] for k, v in h.items()}, index=["5th percentile", "median", "95th percentile"]).T
+    charts.save(charts.bar(pts, title="Investor IRR after 20 bootstrapped years", subtitle="The same 5,000 paths for every account; 10k USD + 1k USD a month; ACCOUNT@e = the slice keeping e of its edge",
+                           y_title="IRR (% a year)", value_format="{:.0f}"), ASSETS / "fig04-mc-irr-20y.png")
     rb = s["rebalancing"]["rows"]
-    sc = pd.DataFrame([{"config": k, "max drawdown": r["long"]["max_dd"], "CAGR": r["long"]["cagr"]} for k, r in rb.items()])
-    charts.save(charts.scatter(sc, x="max drawdown", y="CAGR", label="config", title="The seven rebalancing rules: CAGR against maximum drawdown (LONG)",
-                               subtitle="After tax; d5 = f is the rule in use"), ASSETS / "fig05-rebalancing.png")
+    sc = pd.DataFrame([{"config": k.split("_")[0], "max drawdown (%)": 100 * r["long"]["max_dd"], "CAGR (%)": 100 * r["long"]["cagr"]} for k, r in rb.items()
+                       if k in s["rebalancing"]["choice"]["admissible"]])
+    charts.save(charts.scatter(sc, x="max drawdown (%)", y="CAGR (%)", label="config", title="The admissible rebalancing rules: CAGR against maximum drawdown (LONG)",
+                               subtitle="After tax; d5 is the rule in use; a and e (never sell, -50%) are off the chart"), ASSETS / "fig05-rebalancing.png")
     ee = pd.DataFrame({n: art["era_units"][f"{n}|era"] for n in ("ACCOUNT", "CORE", "SPY", "60/40")})
     charts.save(charts.line(ee, title="1968-87: the account with LOGVOL on the S&P 500 and the proxy core", subtitle="Descriptive only: another rule on another index; log scale",
                             log=True, benchmark="SPY", dashes=True), ASSETS / "fig06-era.png")
