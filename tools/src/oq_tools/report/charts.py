@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 LIGHT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 DARK = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
@@ -135,6 +136,51 @@ def area(series: pd.Series, *, title: str, subtitle: str | None = None, y_title:
     fig.update_yaxes(tickformat=".0%", hoverformat=".1%")
     fig.update_layout(showlegend=False)
     return _layout(fig, title, subtitle, y_title)
+
+
+def drawdowns(df: pd.DataFrame, *, title: str, subtitle: str | None = None, benchmark: str | None = None,
+              names: list[str] | None = None, freq: str | None = "W") -> go.Figure:
+    """Drawdowns (fractions at or below zero) as stacked panels: one filled series each, on one shared depth scale,
+    with `benchmark` as a thin black line behind every panel. Overlaid on one axis, drawdowns that sit near zero and
+    cross all the time cannot be told apart; panels read as "above or below the black line", with no color needed.
+
+    A date index is resampled to the worst value of each `freq` period (None keeps it as is): the troughs stay exact,
+    the day-to-day noise goes. Each panel names its series and its worst depth in text."""
+    if benchmark is not None and benchmark not in df.columns:
+        raise ValueError(f"benchmark {benchmark!r} is not a column of the frame: {list(df.columns)}")
+    if (df.dropna(how="all") > 0).any().any():
+        raise ValueError("drawdowns() draws drawdowns: every value must be at or below zero")
+    if freq and isinstance(df.index, pd.DatetimeIndex):
+        df = df.resample(freq).min().dropna(how="all")
+    names = [n for n in (names or df.columns) if n != benchmark]
+    _slots(names)
+    panels = [c for c in df.columns if c != benchmark]
+    # One column keeps every panel on the same time axis; past four series it grows too tall, so two columns.
+    n = len(panels)
+    cols = 1 if n <= 4 else 2
+    rows, panel, gap = -(-n // cols), 260 if n <= 2 else 200, 56  # px: the gap stays one label row
+    fig = make_subplots(rows=rows, cols=cols, shared_xaxes="all", horizontal_spacing=0.06,
+                        vertical_spacing=gap / (rows * panel + (rows - 1) * gap))
+    for k, col in enumerate(panels):
+        r, c, i = k // cols + 1, k % cols + 1, names.index(col)
+        if benchmark is not None:
+            fig.add_trace(go.Scatter(x=df.index, y=df[benchmark], name=str(benchmark), mode="lines", meta={"oq": BENCHMARK},
+                                     line=dict(color=BENCHMARK["light"], width=1, dash="solid")), row=r, col=c)
+        fig.add_trace(go.Scatter(x=df.index, y=df[col], name=str(col), mode="lines", fill="tozeroy", meta=_meta(i),
+                                 line=dict(color=LIGHT[i], width=1.5), fillcolor=LIGHT[i] + "33"), row=r, col=c)
+        text = f"<b>{col}</b>  worst {df[col].min():.1%}"
+        if benchmark is not None and k == 0:  # said once; the black line means the same in every panel
+            text += f"   ·   black line: {benchmark}, worst {df[benchmark].min():.1%}"
+        axes = fig.get_subplot(r, c)
+        x, y = axes.xaxis.plotly_name.replace("axis", ""), axes.yaxis.plotly_name.replace("axis", "")
+        fig.add_annotation(text=text, xref=f"{x} domain", yref=f"{y} domain", x=0, y=1, xanchor="left",
+                           yanchor="bottom", yshift=6, font=dict(size=13))
+        fig.update_yaxes(matches="y" if k else None, showticklabels=c == 1, row=r, col=c)
+        fig.update_xaxes(showticklabels=k + cols >= n, row=r, col=c)  # dates under the last panel of each column
+    fig.update_yaxes(tickformat=".0%", hoverformat=".1%")
+    fig.update_layout(showlegend=False)
+    fig = _layout(fig, title, subtitle, None, height=TOP + 8 + rows * panel + (rows - 1) * gap + 56)
+    return fig.update_layout(margin_t=TOP + 8)  # the first panel's label takes the legend's row
 
 
 def bar(df: pd.DataFrame, *, title: str, subtitle: str | None = None, y_title: str | None = None,

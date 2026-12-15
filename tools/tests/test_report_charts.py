@@ -121,6 +121,27 @@ def test_log_axis_labels_minor_ticks_with_full_numbers():
     assert charts.line(df, title="t", log=True).layout.yaxis.tickformat == "~g"
 
 
+def test_drawdowns_give_each_series_its_own_panel_over_the_benchmark():
+    idx = pd.bdate_range("2020-01-01", periods=400)
+    dd = pd.DataFrame({k: np.minimum(0, np.sin(np.arange(400) / (5 + i))) / (4 + i) for i, k in enumerate(["A", "B", "SPY"])}, idx)
+    fig = charts.drawdowns(dd, title="T", benchmark="SPY")
+    fills = [t for t in fig.data if t.fill == "tozeroy"]
+    assert [t.name for t in fills] == ["A", "B"]  # one filled panel per series, the benchmark has none
+    assert [t.line.color for t in fills] == charts.LIGHT[:2]
+    ghosts = [t for t in fig.data if t.name == "SPY"]
+    assert len(ghosts) == 2 and {t.yaxis for t in ghosts} == {"y", "y2"}  # the benchmark sits behind every panel
+    assert all(t.meta["oq"] == charts.BENCHMARK and t.line.dash == "solid" for t in ghosts)
+    assert len(fills[0].x) < len(idx) / 4  # weekly troughs, not daily noise
+    assert fills[0].y.min() == pytest.approx(dd["A"].min())  # the trough survives the resampling
+    assert fig.layout.yaxis.matches == fig.layout.yaxis2.matches or fig.layout.yaxis2.matches == "y"  # one depth scale
+    labels = " ".join(a.text for a in fig.layout.annotations)
+    assert "A" in labels and "B" in labels and "SPY" in labels and "%" in labels  # names and worst depth in text
+    with pytest.raises(ValueError, match="at or below zero"):
+        charts.drawdowns(dd.abs(), title="T")
+    with pytest.raises(ValueError, match="benchmark 'x' is not a column"):
+        charts.drawdowns(dd, title="T", benchmark="x")
+
+
 def test_dashes_are_opt_in():
     fig = charts.line(DF, title="T", dashes=True)
     assert [t.line.dash for t in fig.data] == charts.DASHES[:4]
@@ -148,3 +169,16 @@ def test_horizontal_bars_keep_labels_apart_and_room_for_values():
     assert pos.layout.xaxis.range[0] == 0 and pos.layout.xaxis.range[1] > 0.396 + 0.03
     plain = charts.bar(neg, title="B", orientation="h")
     assert plain.layout.xaxis.range is None
+
+
+def test_drawdowns_past_four_series_take_two_columns_and_need_no_benchmark():
+    idx = pd.date_range("2020-01-31", periods=60, freq="ME")
+    dd = pd.DataFrame({f"s{i}": np.minimum(0, np.sin(np.arange(60) / (3 + i))) / 5 for i in range(5)}, idx)
+    fig = charts.drawdowns(dd, title="T", freq=None)
+    assert len(fig.data) == 5 and all(t.fill == "tozeroy" for t in fig.data)  # no benchmark: no black line
+    assert len(fig.data[0].x) == 60  # freq=None keeps the index as it is
+    assert {t.xaxis for t in fig.data} == {"x", "x2", "x3", "x4", "x5"}
+    assert fig.layout.xaxis.domain[1] < 0.5 < fig.layout.xaxis2.domain[0]  # two columns side by side
+    assert "black line" not in " ".join(a.text for a in fig.layout.annotations)
+    two = charts.drawdowns(dd[["s0", "s1"]], title="T")
+    assert len(two.layout.annotations) == 2 and two.layout.height < fig.layout.height
