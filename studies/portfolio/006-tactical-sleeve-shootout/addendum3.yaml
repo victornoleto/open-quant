@@ -1,0 +1,40 @@
+slug: portfolio/006-tactical-sleeve-shootout
+kind: addendum
+registered: 2026-12-15          # after the main run and addenda 1 and 2, before any run of the index comparison below
+reason: >
+  The main run compares the rules inside one account and reads the slice alone on mixed ground: the base slice trades the S&P while the others trade the Nasdaq, and no row holds
+  the index. The owner asks for the seven rules against the Nasdaq-100 and against the S&P 500, one section each, for the post that presents this study. Every rule is run on both
+  indexes where it can be, with its own frozen settings, beside the index held and its 3x fund held.
+n_trials: 0                     # the same rules on other data and the index held: descriptive, no selection; no TRIALS.csv row
+decides: nothing                # the account (addenda 1 and 2) does not change whatever the numbers say
+seen_before: >
+  Not blind. The main run has the slice alone on the Nasdaq from 1987 for AROON, M4UX, TAT, ADAPTIVE, LOGVOL and MED44, and on the S&P from 1962 for BASE, ADAPTIVE_SPX and
+  AROON_SPX. Studies trend-sleeve/005, /007 and /014 ran QQQ, TQQQ, SPY and UPRO held and the SMA200 on QQQ in other windows and tax conventions. New here: TAT, LOGVOL and MED44
+  on the S&P, and every row beside the index under this study's account.
+account: "meta.yaml `slice_alone`: target 1, no contribution, 5 bps a side, decided at the close of t and traded at the close of t+1, 15% on realized gains, paid the next January"
+rules:
+  NDX:                          # signal on the Nasdaq-100 (or QQQ), 3x leg TQQQ
+    SMA200: "study trend-sleeve/007's TAT-NDX200: QQQ against its SMA200 with a 2% band, TQQQ or IEF"
+    AROON: main run
+    TAT: main run
+    ADAPTIVE: main run
+    LOGVOL: main run
+    MED44: main run
+    M4UX: main run
+  SPX:                          # the same settings on the S&P 500 (^GSPC or SPY), 3x leg UPRO
+    SMA200: "BASE, main run"
+    AROON: "AROON_SPX, main run"
+    TAT: "study trend-sleeve/007's adopted cell on SPYSIM: UPRO, SPY while the trend is off with no recession alarm, IEF otherwise"
+    ADAPTIVE: "ADAPTIVE_SPX, main run"
+    LOGVOL: "ADAPTIVE_SPX with the volatility on log returns"
+    MED44: "study trend-sleeve/012's function with UPROSIM in place of TQQQSIM; the NFCI veto cannot act before 1971, when the index starts"
+    M4UX: "not run: its signals are a fixed set of funds built around the Nasdaq, so it has no S&P version"
+holds: {NDX: [QQQ, TQQQ], SPX: [SPY, UPRO]}
+windows:
+  NDX: {from: 1987-01-02, to: 2026-11-06}
+  SPX: {from: 1962-01-02, to: 2026-11-06}
+  SPX_1987: {from: 1987-01-02, to: 2026-11-06, note: "the S&P on the Nasdaq's window, its own run"}
+  FUNDS: {from: 2011-02-23, to: 2026-11-06, note: "both indexes, its own run: the 3x funds exist"}
+read: >
+  CAGR of the after-tax unit curve, CAGR after selling everything at the end (the holds never realize before, so only this one charges them the tax), maximum drawdown, Sharpe,
+  worst year, and the share of rolling 10-year windows (first session of each month) whose end value is above the index held.
