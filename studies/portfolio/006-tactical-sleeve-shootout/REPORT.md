@@ -21,6 +21,7 @@ related: [portfolio/002-core-plus-m4ux, trend-sleeve/005-aroon-vs-sma200, trend-
 - **The overfit is the usual one.** The PBO of the 14 accounts is 0.17, but the winner's excess over the M4UX fails the deflated Sharpe at the family's n of 138 million trials (p 1.00) and at n = 14 alone (p 0.61), and its bootstrap interval spans zero: 3 of the 5 required gates pass. On the S&P before 1986 Aroon's slice makes 0.9% a year against 6.9% for T-bills.
 - **The drawdown being bought:** -44.5% on the account (LONG), -60% at the 5th percentile of the bootstrap, -27% in its worst calendar year. LOGVOL at 30% would buy -37.4%, -50.5% and -17.5%.
 - **Decision (addendum, after the results):** the slice moves from the M4UX to **LOGVOL at 30%**, the lower-risk end of the tie. The pick among the tied rules is post hoc; leaving the M4UX is the robust part. From 2026-12-15 it is tracked out of sample against M4UX, ADAPTIVE and AROON shadows (`addendum.yaml`).
+- **Execution (addendum 2):** the account trades at the **next open** (decided on the close of t, traded at the open of t+1). It beat the next close on 2016-2026 (+1.9 points, P 0.999), but on 2011-2026 the two are not separable (+0.45, P 0.70), and the window was chosen knowing the open led there. A decision at 15:30 traded at the close does not beat the next close.
 
 ## Why
 
@@ -105,6 +106,24 @@ Registered in `addendum.yaml` after the report draft: the account's slice become
 - **Stop and review** if the account falls more than 55% from its peak after 2026-12-15, or if LOGVOL's slice trails the M4UX shadow by more than 10 points cumulative at a review date.
 - **State at registration** (bars to 2026-12-11): the Nasdaq-100 is 6.7% under its SMA200, and the trend has been off since 2026-11-20, when the dip state was stopped out. TMF is under its own band, so the rule's target is 100% T-bills. The switch therefore sells the M4UX's legs (a realized result under the single 15% tax) and parks the slice in T-bills until the rule turns on.
 
+## Execution (addendum 2)
+
+`addendum2.yaml` (commit 235bc55, registered before its run) runs the owner's account at three fills: 55% GDE / 45% RSST, LOGVOL at 30%, 5 bps and the single 15% tax. Addendum 1 traded at the next close. The three fills are the next close (D1_CLOSE), the next open (D1_OPEN), and a decision at 15:30 New York time traded at that day's close (T1530_MOC). The 15:30 decision comes from study trend-sleeve/014's addendum 2. It reads the Nasdaq-100 through QQQ's 30-minute bars, which exist from 2016, so the decision window is 2016-01-04 to 2026-11-06 (INTRA). SAME_CLOSE trades at the close the decision reads, so it is an optimistic bound, not a fill. LOGVOL's legs get the real funds' opens (level x open / close of the day's bar). The D1_CLOSE run equals this study's REAL row exactly. Numbers: `results/execution.md`.
+
+| fill | REAL 2011-2026: CAGR after tax | max DD | worst year | INTRA 2016-2026: CAGR after tax | max DD | gap vs D1 close (pts) | P(above D1 close) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D1 close (addendum 1) | 26.33% | -32.3% | -17.7% | 29.22% | -32.0% | | |
+| **D1 open** | 26.78% | -31.6% | -14.3% | 31.14% | -31.5% | +1.92 | 0.999 |
+| 15:30, traded at the close | — | — | — | 29.10% | -32.7% | -0.13 | 0.453 |
+| same close (bound, not executable) | 26.46% | -34.2% | -15.5% | 31.21% | -32.3% | +1.98 | 0.991 |
+
+At 4x and 6x the cost (20 and 30 bps a side; the multiplier also hits the core's trades), D1 open makes 26.30% and 25.88% on REAL, against 26.33% for D1 close at 5 bps (H11 falls). The sleeve trades about 8 times a year at every fill.
+
+- **By the registered rule the execution becomes the next open** (H9 holds, H10 falls). The open beats the next close on INTRA at P 0.999 with a drawdown 0.5 points shallower. The 15:30 decision does not beat the next close.
+- **The edge of the open is not established.** The rule decides on INTRA, and the slice-alone run of study trend-sleeve/014 had already shown that the open led there (`seen_before`). Over 2011-2026 the open's lead shrinks to 0.45 points at P 0.70. On the slice alone, year by year (`slice_by_year` in `results/execution.json`), the open trailed the next close in 4 of the 5 years from 2011 to 2015 and led in 7 of the 10 from 2016 to 2025. What is solid is that the open is not worse on REAL by any reading (CAGR, drawdown, worst year), provided the opening spread stays near 20 bps or less.
+- **The 15:30 comparison rests on a few years.** On the slice alone the same-close bound ends 2025 53% richer than the 15:30 decision, while 2020 and 2026 go the other way (0.90 and 0.85) and most other years are within 2%. The gap is a few volatile stretches, not a steady cost.
+- **In practice:** decide on the close of t, trade at the open of t+1 with limit orders near the opening price, not market orders into the opening auction. This is the execution of the forward record from 2026-12-15.
+
 ## Conclusion / what I'd run
 
 The registered answer is **Aroon(180) at 30%**: about +4.9 points a year over the M4UX at 30% after tax from 1988, with an account drawdown of about -45%. Read beside its neighbours, though, the objective picked the top of a three-way tie in return, and the one with the most risk: LOGVOL at 30% earns the same within noise (P 0.53 either way on LONG, ahead on REAL) with a drawdown 7 points shallower, a far better slice-alone history (no -90% leg) and a sixth of the chance of breaching -55% in the bootstrap. The objective as frozen ranks on CAGR alone, so I report Aroon as its result. If I were to move money, the case is for **LOGVOL (or ADAPTIVE) at 30%**: it clears every clause by a wide margin, and the drawdown I would be buying is about -37% on the history and -50% at the 5th percentile of 20-year paths. That choice is made after seeing the results, so it would be a new decision with its own pre-registration, not this study's verdict. The move out of the M4UX itself is the robust finding: five different Nasdaq rules beat it at P 0.99 or more, at both weights, through cost, delay and both windows. None of them passes the deflated Sharpe at the honest n, so the edge is historical, not established.
@@ -116,12 +135,14 @@ The registered answer is **Aroon(180) at 30%**: about +4.9 points a year over th
 - **A timing smoke** (seven account runs, no statistic read) ran after the pre-registration was written and staged, before its commit finished (the pre-commit suite takes several minutes).
 - **The post hoc pairwise P's** (Aroon against LOGVOL and the others) are not registered; they describe the tie and do not change the decision.
 - **The tax engine** keeps one average cost per side, where the Brazilian rule has one per asset in the account; this changes the year a gain is realized, not its total (portfolio/002).
+- **Execution (addendum 2).** The next open won the registered comparison on a window where it was already known to lead; on 2011-2026 the open and the close cannot be told apart. 15:30 is measured only from 2016, through QQQ as the Nasdaq-100 proxy, and the open's cost assumes a spread near 20 bps.
 - **No fund here is recommended.** GDE, RSST, TQQQ, UPRO, TMF, SQQQ, PSQ, ZROZ, BIL and IEF are historical series; no due diligence was read for this study.
 
 ## Reproduce
 
 ```sh
 systemd-run --user --scope uv run python studies/portfolio/006-tactical-sleeve-shootout/src/run.py   # about two minutes; figures need kaleido outside a pipe
+uv run python studies/portfolio/006-tactical-sleeve-shootout/src/execution.py   # addendum 2; needs study trend-sleeve/014's 30m bars of QQQ, TQQQ and TMF in the store
 uv run pytest -p no:cacheprovider studies/portfolio/006-tactical-sleeve-shootout/tests
 ```
 
