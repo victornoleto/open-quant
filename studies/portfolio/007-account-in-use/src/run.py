@@ -480,7 +480,7 @@ def figures(s: dict, art: dict) -> None:
     charts.save(charts.line(eq, title="The account in use against the core, SPY, QQQ and 60/40", subtitle=sub + ", log scale", log=True, benchmark="SPY", dashes=True),
                 ASSETS / "fig01-equity-long.png")
     dd = eq[["ACCOUNT", "CORE", "SPY"]]
-    charts.save(charts.line(dd / dd.cummax() - 1, title="Drawdown of the account, the core alone and SPY", subtitle=sub, percent=True, benchmark="SPY", dashes=True),
+    charts.save(charts.drawdowns(dd / dd.cummax() - 1, title="Drawdown of the account, the core alone and SPY", subtitle=sub + "; weekly troughs", benchmark="SPY"),
                 ASSETS / "fig02-drawdown-long.png")
     rl = s["rolling"]
     bars = pd.DataFrame({n: [100 * rl[y]["cagr"][n]["p50"] for y in rl] for n in names}, index=[f"{y} y" for y in rl])
