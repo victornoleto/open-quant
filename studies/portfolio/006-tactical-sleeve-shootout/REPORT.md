@@ -1,8 +1,8 @@
 ---
 title: "The tactical slice shoot-out: under a high-risk objective frozen before the run (the highest after-tax CAGR with the account's drawdown no deeper than -55% and P 0.95 over the M4UX), Aroon(180) at 30% wins by 0.1 point over Adaptive Trend on log volatility, a tie the data cannot separate, bought with a drawdown 7 points deeper"
 slug: portfolio/006-tactical-sleeve-shootout
-date: 2026-12-14
-status: draft
+date: 2026-12-15
+status: published
 language: en
 origin_post: null
 series: portfolio
